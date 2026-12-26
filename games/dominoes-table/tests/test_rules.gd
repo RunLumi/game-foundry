@@ -308,7 +308,7 @@ func play_out(number: int, mode: String) -> Dictionary:
 func _whole_rounds() -> void:
 	var outs := {"domino": 0, "block": 0, "tie": 0}
 	var bad := 0
-	for mode in R.MODES:
+	for mode in ["draw", "block"]:  # All Fives: tests/test_fives.gd
 		for n in range(1, 121):
 			var st := play_out(n, mode)
 			if st["phase"] != "over" or not R.valid(st):

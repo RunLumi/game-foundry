@@ -53,6 +53,19 @@ static func t(text: String) -> String:
 	return String(TranslationServer.translate(text))
 
 
+const NUMBERS := ["blank", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+
+
+## A tile's spoken name for screen readers: "nine-four", "double five".
+static func spoken_pair(a: int, b: int) -> String:
+	return t("double %s") % t(NUMBERS[a]) if a == b else "%s-%s" % [t(NUMBERS[a]), t(NUMBERS[b])]
+
+
+## Right to left for Arabic, Hebrew, Persian and Urdu.
+static func rtl() -> bool:
+	return TranslationServer.get_locale().split("_")[0] in ["ar", "he", "fa", "ur"]
+
+
 ## Sets the game's language: a locale from LANGS, or "" for the device language.
 static func apply(lang: String) -> void:
 	TranslationServer.set_locale(lang if is_known(lang) else device_locale())

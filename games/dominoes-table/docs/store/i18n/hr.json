@@ -1,10 +1,10 @@
 {
   "lang": "hr",
   "status": "machine translation — native review pending",
-  "subtitle": "Domino bez oglasa i tajmera",
-  "keywords": "domino,kocke,domine,vuci,blokiraj,dupla šestica,klasično,izvanmrežno,protiv računala,stolna igra",
-  "short_description": "Izvanmrežni domino protiv računala. Bez oglasa, tajmera i računa.",
-  "promotional_text": "Vucite ili blokirajte domine za mirnim stolom, s jasnim kockama i savjetima koji se sami objašnjavaju.",
-  "description": "Igrajte klasični domino protiv računala izvanmrežno, bez oglasa, tajmera i računa.\n\nNačini Vuci i Blokiraj, partije do 100, kocke koje se mogu igrati podignute su i osvijetljene, savjeti koji prikazuju kocku i objašnjavaju zašto, te jasan broj preostalih kocki. Poništi vraća vaš posljednji potez do kraja runde. Odaberite opušteno računalo ili oštriju varijantu koja broji kocke koje vidi.\n\nVelike kocke, visok kontrast i veći tekst ugrađeni su. Izbornici, pravila i savjeti su na 76 jezika.\n\nBez računa, kupnji ili praćenja. Vaša partija sprema se na uređaj.",
-  "release_notes": "Izbornici, pravila i savjeti sada su na 76 jezika. Odaberite jedan pod Jezik u izborniku ili slijedite jezik uređaja. Poništi također vraća vašu posljednju kocku ili dodavanje."
+  "subtitle": "Meksički vlak i All Fives",
+  "keywords": "domino,domine,pločice,klasične igre,društvena igra,bez interneta,bez oglasa,za jednoga",
+  "short_description": "Meksički vlak, All Fives, s vučenjem i s blokadom. Bez interneta i oglasa.",
+  "promotional_text": "Novo: Meksički vlak sa svim vlakovima na jednom zaslonu i All Fives s bodovima prikazanima prije poteza.",
+  "description": "Četiri igre domina na jednom mirnom stolu: Meksički vlak, All Fives, igra s vučenjem i s blokadom. Igrajte protiv računala bez interneta, bez oglasa, bez mjerača vremena i bez računa.\n\nMEKSIČKI VLAK\nSvi su vlakovi na jednom zaslonu. Zastavica označava vlakove na koje smijete igrati, a broj pokazuje čemu sljedeća pločica mora odgovarati. Jedan dodir slaže vaše pločice u najduži vlak. Igrajte protiv jednog, dva ili tri računala kroz 5 ili 10 rundi s kompletom do dvostruke devetke. Nakon svake runde sve su ruke otkrivene.\n\nALL FIVES\nStol umjesto vas zbraja otvorene krajeve. Pločice koje donose bodove pokazuju ih prije nego što ih odigrate. To možete isključiti.\n\nS VUČENJEM I S BLOKADOM\nKlasični domino do dvostruke šestice, do 100 bodova.\n\nPOŠTEN STOL\nRačunala nikada ne gledaju vaše pločice i svi vuku iz iste promiješane hrpe. Odaberite opuštenog ili oštrog protivnika.\n\nLAKO ZA ČITANJE, LAKO ZA PONIŠTAVANJE\nPločice koje možete odigrati su podignute. Poništi vraća vaše poteze do kraja runde. Savjeti pokazuju pločicu i kažu zašto. Veći tekst, visok kontrast i manje pokreta nalaze se u izborniku. Svaka igra čuva svoje stanje kad prijeđete na drugu.\n\nIzbornici, pravila i savjeti dostupni su na 76 jezika. Igre se spremaju na vaš uređaj. Bez kupnji. Aplikacija šalje anonimnu statistiku korištenja, koju možete isključiti u izborniku.",
+  "release_notes": "Dvije nove igre. Meksički vlak: svi vlakovi na jednom zaslonu, zastavice na otvorenima i gumb koji slaže vaš najduži vlak. All Fives: stol zbraja otvorene krajeve i pokazuje koliko bi donijela svaka pločica. Svaka igra čuva svoje stanje kad prijeđete na drugu. Na malim telefonima tekst je veći."
 }

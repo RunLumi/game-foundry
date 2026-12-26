@@ -15,7 +15,14 @@ const PIPS := {
 	4: [Vector2(0.27, 0.27), Vector2(0.73, 0.27), Vector2(0.27, 0.73), Vector2(0.73, 0.73)],
 	5: [Vector2(0.27, 0.27), Vector2(0.73, 0.27), Vector2(0.5, 0.5), Vector2(0.27, 0.73), Vector2(0.73, 0.73)],
 	6: [Vector2(0.27, 0.25), Vector2(0.73, 0.25), Vector2(0.27, 0.5), Vector2(0.73, 0.5), Vector2(0.27, 0.75), Vector2(0.73, 0.75)],
+	7: [Vector2(0.22, 0.22), Vector2(0.78, 0.22), Vector2(0.22, 0.5), Vector2(0.5, 0.5), Vector2(0.78, 0.5), Vector2(0.22, 0.78), Vector2(0.78, 0.78)],
+	8: [Vector2(0.22, 0.22), Vector2(0.5, 0.22), Vector2(0.78, 0.22), Vector2(0.22, 0.5), Vector2(0.78, 0.5), Vector2(0.22, 0.78), Vector2(0.5, 0.78), Vector2(0.78, 0.78)],
+	9: [Vector2(0.22, 0.22), Vector2(0.5, 0.22), Vector2(0.78, 0.22), Vector2(0.22, 0.5), Vector2(0.5, 0.5), Vector2(0.78, 0.5), Vector2(0.22, 0.78), Vector2(0.5, 0.78), Vector2(0.78, 0.78)],
 }
+## Mexican Train tiles go up to nine: each number also has its own pip colour, as on the sets
+## sold for this game. The colour helps; the count of pips decides.
+const NINE_INKS := {0: Color("#1B1F1D"), 1: Color("#1F5FA8"), 2: Color("#1D6E3F"), 3: Color("#B3261E"), 4: Color("#5F5400"),
+	5: Color("#0A6570"), 6: Color("#8A2A7B"), 7: Color("#9A4300"), 8: Color("#3B3F9E"), 9: Color("#1B1F1D")}
 
 var a := 0  # first half: left, or top when vertical
 var b := 0
@@ -43,6 +50,11 @@ var last := false:
 var dimmed := false:
 	set(v):
 		dimmed = v
+		queue_redraw()
+## All Fives: the points this tile would score, written on its middle (0: nothing).
+var points := 0:
+	set(v):
+		points = v
 		queue_redraw()
 var look: Dictionary = {}
 
@@ -111,15 +123,29 @@ static func paint(ci: CanvasItem, r: Rect2, first: int, second: int, is_vertical
 
 
 static func _pips(ci: CanvasItem, half: Rect2, n: int, is_vertical: bool, lk: Dictionary) -> void:
-	var ink: Color = lk.get("ink", Color("#1B1F1D"))
+	var ink: Color = NINE_INKS[clampi(n, 0, 9)] if lk.get("nine", false) else lk.get("ink", Color("#1B1F1D"))
 	var pad := minf(half.size.x, half.size.y) * 0.1
 	var inner := half.grow(-pad)
-	var rad := maxf(2.0, minf(half.size.x, half.size.y) * 0.105)
-	for p in PIPS[clampi(n, 0, 6)]:
+	var rad := maxf(2.0, minf(half.size.x, half.size.y) * (0.105 if n <= 6 else 0.095))
+	for p in PIPS[clampi(n, 0, 9)]:
 		var q: Vector2 = p if is_vertical else Vector2(p.y, p.x)
 		var pos := inner.position + Vector2(q.x * inner.size.x, q.y * inner.size.y)
 		ci.draw_circle(pos, rad, ink)
 		ci.draw_circle(pos + Vector2(-rad * 0.28, -rad * 0.28), rad * 0.34, Color(1, 1, 1, 0.2))
+
+
+## A gold pill with dark text: the points a tile or an open end would give.
+static func pill(ci: CanvasItem, at: Vector2, text: String, lk: Dictionary, px: int) -> void:
+	var f: Font = lk["font"]
+	var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+	var box := Rect2(at - Vector2(w / 2.0 + 5.0, px * 0.6), Vector2(w + 10.0, px * 1.2))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = lk["gold"]
+	sb.border_color = lk["ink"]
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(int(px * 0.6))
+	ci.draw_style_box(sb, box)
+	ci.draw_string(f, Vector2(at.x - w / 2.0, at.y + px * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, lk["ink"])
 
 
 func _draw() -> void:
@@ -168,6 +194,8 @@ func _draw() -> void:
 		var cx := size.x / 2.0
 		var tri := PackedVector2Array([Vector2(cx - 9, lift - 19), Vector2(cx + 9, lift - 19), Vector2(cx, lift - 8)])
 		draw_colored_polygon(tri, gold)
+	if points > 0 and look.has("font"):
+		pill(self, Vector2(r.get_center().x, r.end.y + 7.0), "+%d" % points, look, 18)
 	if last:
 		var bar := StyleBoxFlat.new()
 		bar.bg_color = gold

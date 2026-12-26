@@ -1,10 +1,10 @@
 {
   "lang": "en",
   "status": "English master (source text)",
-  "subtitle": "Dominoes, no ads or timer",
-  "keywords": "dominoes,domino,tiles,draw,block,double six,classic,offline,vs computer,table game,strategy",
-  "short_description": "Offline dominoes vs the computer. No ads, no timer, no account, undo any move.",
-  "promotional_text": "Draw or block dominoes with a calm table, clear tiles and hints that explain themselves.",
-  "description": "Play classic dominoes against the computer, offline, with no ads, no timer and no account.\n\nDraw and Block modes, matches to 100, playable tiles lifted and lit, hints that show the tile and say why, and a clear boneyard count. Undo takes back your last move until the round ends. Choose a relaxed computer, or a sharper one that counts the tiles it can see.\n\nLarge tiles, high contrast and larger text are built in. Menus, rules and hints are in 76 languages.\n\nNo accounts, purchases or tracking. Your match saves on your device.",
-  "release_notes": "Menus, rules and hints now come in 76 languages. Pick one under Language in the menu, or follow your device. Undo also takes back your last tile or pass."
+  "subtitle": "Mexican Train & All Fives",
+  "keywords": "domino,dominos,muggins,draw,block,double six,double nine,tiles,classic,board,no wifi,no ads,solo",
+  "short_description": "Mexican Train, All Fives, Draw and Block. Offline, no ads, no timer.",
+  "promotional_text": "New: Mexican Train with every train on one screen, and All Fives with the points shown before you play.",
+  "description": "Four domino games on one calm table: Mexican Train, All Fives, Draw and Block. Play the computer offline, with no ads, no timer and no account.\n\nMEXICAN TRAIN\nEvery train is on one screen. A flag marks the trains you may play on, and a number shows what the next tile must match. One tap lays your tiles out as your longest train. Play one, two or three computers over 5 or 10 rounds with a double-nine set. After each round every hand lies face up.\n\nALL FIVES\nThe table adds up the open ends for you. Tiles that score show their points before you play them. You can switch that off.\n\nDRAW AND BLOCK\nClassic double-six dominoes to 100.\n\nA FAIR TABLE\nThe computers never look at your tiles, and everyone draws from the same shuffle. Choose a relaxed opponent or a sharp one.\n\nEASY TO READ, EASY TO UNDO\nTiles you can play are raised. Undo takes back your moves until the round ends. Hints show the tile and say why. Larger text, high contrast and reduced motion are in the menu. Each game keeps its place when you change to another.\n\nMenus, rules and hints are in 76 languages. Your games are saved on your device. No purchases. The app sends anonymous usage statistics, which you can turn off in the menu.",
+  "release_notes": "Two new games. Mexican Train: every train on one screen, flags on the open ones, and a button that lays out your longest train. All Fives: the table adds up the open ends and shows what each tile would score. Each game keeps its place when you change to another. Text is larger on small phones."
 }

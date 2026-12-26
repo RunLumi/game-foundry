@@ -7,6 +7,7 @@ const Tile = preload("res://scripts/domino_tile.gd")
 var value := 0
 var side := "r"
 var vis := 30.0  # drawn square, centred in the (larger) touch area
+var points := 0  # All Fives: what the chosen tile would score here
 var lit := false:
 	set(v):
 		lit = v
@@ -44,11 +45,14 @@ func _draw() -> void:
 		sb.shadow_color = Color(gold, 0.5)
 		sb.shadow_size = 6
 		draw_style_box(sb, r)
-		var arrow_x := -1.0 if side == "l" else 1.0
-		var tip := Vector2(c.x + arrow_x * (vis / 2.0 + 9.0), c.y)
-		var base := c.x + arrow_x * (vis / 2.0 + 1.0)
-		draw_colored_polygon(PackedVector2Array([tip, Vector2(base, c.y - 8), Vector2(base, c.y + 8)]), on_table)
-		_pips(r, ink)
+		var out: Vector2 = {"l": Vector2.LEFT, "r": Vector2.RIGHT, "u": Vector2.UP, "d": Vector2.DOWN}[side]
+		var cross := Vector2(out.y, out.x) * 8.0
+		var foot := c + out * (vis / 2.0 + 1.0)
+		draw_colored_polygon(PackedVector2Array([c + out * (vis / 2.0 + 9.0), foot - cross, foot + cross]), on_table)
+		if points > 0 and look.has("font"):
+			Tile.pill(self, c, "+%d" % points, look, 18)
+		else:
+			_pips(r, ink)
 	else:
 		var col: Color = ghost_col if ghost_col.a > 0.0 else Color(on_table, 0.62)
 		var tl := r.position

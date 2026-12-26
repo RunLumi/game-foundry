@@ -991,8 +991,8 @@
    "text": "도미노"
   },
   "game.dominoes-table.blurb": {
-   "en": "A free dominoes game that plays fully offline, with no ads, no timer and no account.",
-   "text": "광고, 타이머, 계정 없이 완전히 오프라인으로 즐기는 무료 도미노 게임입니다."
+   "en": "A free offline app with four domino games against the computer: Mexican Train, All Fives, Draw and Block.",
+   "text": "컴퓨터와 겨루는 도미노 게임 네 가지를 담은 무료 오프라인 앱입니다: 멕시칸 트레인, 올 파이브스, 드로, 블록."
   },
   "game.mancala-shore.type": {
    "en": "Mancala",

@@ -9,6 +9,7 @@ const Look = preload("res://scripts/kit/skin.gd")
 const Tile = preload("res://scripts/domino_tile.gd")
 const Slot = preload("res://scripts/end_slot.gd")
 const I18n = preload("res://scripts/i18n.gd")
+const Cross = preload("res://scripts/cross_layout.gd")
 
 const GAP := 6.0
 const GLIDE_S := 0.2
@@ -16,7 +17,9 @@ const OPP_H := 56.0
 const MID_H := 58.0
 const LIFT_PAD := 26.0
 const CHAIN_MIN := 120.0
+const CROSS_MIN := 172.0  # All Fives needs room for four arms
 const SLOT_TOUCH := 48.0
+const COUNT_H := 28.0
 
 var host = null
 var root: Control = null
@@ -32,6 +35,10 @@ var chip_label: Label = null
 var ghost: _Ghost = null
 var slot_l: Slot = null
 var slot_r: Slot = null
+var slot_u: Slot = null
+var slot_d: Slot = null
+var count_box: _Count = null
+var folds: _Folds = null
 var backs: Array = []
 var tiles: Dictionary = {}
 var snap := true
@@ -43,6 +50,7 @@ var hand_h := 91.0
 var chain_s := 36.0
 var hand_rows := 1
 var per_row := 7
+var _laid: Dictionary = {}  # tiles laid on the table in this pass
 
 
 func _init(h) -> void:
@@ -71,6 +79,12 @@ func build() -> void:
 		backs.append(b)
 	slot_l = _slot("l")
 	slot_r = _slot("r")
+	slot_u = _slot("u")
+	slot_d = _slot("d")
+	folds = _Folds.new(host)
+	root.add_child(folds)
+	count_box = _Count.new(host)
+	root.add_child(count_box)
 	yard = _Boneyard.new(host)
 	yard.pressed.connect(host.tap_boneyard)
 	root.add_child(yard)
@@ -186,10 +200,12 @@ func place_all() -> void:
 	hand_rows = maxi(1, ceili(float(hand.size()) / per_row))
 	var hand_block: float = LIFT_PAD + hand_rows * hand_h + (hand_rows - 1) * GAP + 8.0
 	var y_chain: float = OPP_H + 6.0
-	var chain_h: float = maxf(CHAIN_MIN, h - y_chain - MID_H - hand_block - 12.0)
-	root.custom_minimum_size.y = y_chain + CHAIN_MIN + MID_H + hand_block + 12.0
+	var least := CROSS_MIN if st["mode"] == "fives" else CHAIN_MIN
+	var chain_h: float = maxf(least, h - y_chain - MID_H - hand_block - 12.0)
+	root.custom_minimum_size.y = y_chain + least + MID_H + hand_block + 12.0
 	var y_mid: float = y_chain + chain_h + 6.0
 	var y_hand: float = y_mid + MID_H + 2.0
+	_laid = {}
 	_place_opponent(w, 0.0, st)
 	table_panel.position = Vector2(0, y_chain)
 	table_panel.size = Vector2(w, chain_h)
@@ -219,7 +235,7 @@ func _place_opponent(w: float, y: float, st: Dictionary) -> void:
 	# instead of running under it.
 	var name_w := maxf(_text_w(opp_name), 40.0)
 	_label_at(opp_name, Vector2(4, y), Vector2(name_w, OPP_H))
-	_label_at(opp_score, Vector2(4.0 + name_w + 6.0, y), Vector2(66, OPP_H), str(host.scores[1]))
+	_label_at(opp_score, Vector2(4.0 + name_w + 6.0, y), Vector2(66, OPP_H), str(host.shown_scores()[1]))
 	var n: int = (st["hands"][1] as Array).size()
 	var bw := 22.0 if small else 26.0
 	var bh := 38.0 if small else 46.0
@@ -244,6 +260,15 @@ func _place_chain(w: float, y: float, area_h: float, st: Dictionary) -> void:
 	ghost.visible = empty
 	slot_l.visible = not empty
 	slot_r.visible = not empty
+	slot_l.side = "l"
+	slot_r.side = "r"
+	slot_u.visible = false
+	slot_d.visible = false
+	folds.visible = false
+	count_box.visible = st["mode"] == "fives" and not empty
+	if st["mode"] == "fives" and not empty:
+		_place_cross(w, y, area_h, st)
+		return
 	if empty:
 		var gs := clampf(area_h * 0.12, 34.0, 56.0)
 		ghost.size = Vector2(gs * 2.0, gs)
@@ -261,31 +286,85 @@ func _place_chain(w: float, y: float, area_h: float, st: Dictionary) -> void:
 	var e_l: int = e["l"]
 	var e_r: int = e["r"]
 	var sel_places: Array = host.selected_places()
+	slot_l.points = 0
+	slot_r.points = 0
 	_place_slot(slot_l, Vector2(x0, y0) + pos[0], s, e_l, "l" in sel_places, w)
 	_place_slot(slot_r, Vector2(x0, y0) + pos[chain.size() + 1], s, e_r, "r" in sel_places, w)
 	for i in chain.size():
 		var link: Dictionary = chain[i]
-		var t: int = link["t"]
-		var d: Tile = tile(t)
-		var was_shown := d.visible
-		d.visible = true
-		d.vertical = false
-		d.set_pips(link["l"], link["r"])
-		d.make_inert()
-		d.lit = false
-		d.chosen = false
-		d.hinted = false
-		d.dimmed = false
-		d.last = t == host.last_t
-		d.custom_minimum_size = Vector2(2.0 * s, s)
-		d.size = Vector2(2.0 * s, s)
-		d.pivot_offset = d.size / 2.0
-		d.z_index = 2
-		d.accessibility_name = I18n.t("Chain tile %s") % R.spoken(t)
-		if not was_shown and spawn.has(t):
-			d.position = spawn[t]
-			d.set_meta("placed", true)
-		_move(d, Vector2(x0, y0) + pos[i + 1])
+		_lay(link["t"], Rect2(Vector2(x0, y0) + pos[i + 1], Vector2(2.0 * s, s)), link["l"], link["r"])
+
+
+## One tile on the table: its place, and the numbers left and right (or top and bottom).
+func _lay(t: int, r: Rect2, first: int, second: int) -> void:
+	_laid[t] = true
+	var d: Tile = tile(t)
+	var was_shown := d.visible
+	d.visible = true
+	d.vertical = r.size.y > r.size.x
+	d.set_pips(first, second)
+	d.make_inert()
+	d.lit = false
+	d.chosen = false
+	d.hinted = false
+	d.dimmed = false
+	d.points = 0
+	d.last = t == host.last_t
+	d.custom_minimum_size = r.size
+	d.size = r.size
+	d.pivot_offset = d.size / 2.0
+	d.z_index = 2
+	d.accessibility_name = I18n.t("Chain tile %s") % R.spoken(t)
+	if not was_shown and spawn.has(t):
+		d.position = spawn[t]
+		d.set_meta("placed", true)
+	_move(d, r.position)
+
+
+## All Fives: the spinner in the middle, up to four arms around it, and above them what the
+## open ends add up to.
+func _place_cross(w: float, y: float, area_h: float, st: Dictionary) -> void:
+	var c := Cross.counts_of(st)
+	var size := Vector2(w - 16.0, area_h - COUNT_H - 14.0)
+	var lay := Cross.plan(c["counts"], c["spin"], size)
+	var from := Vector2(8.0, y + COUNT_H + 6.0)
+	chain_s = lay["s"]
+	var chain: Array = st["chain"]
+	var mid: int = c["mid"]
+	var at_mid: Dictionary = chain[mid]
+	_lay(at_mid["t"], Rect2(from + lay["mid"].position, lay["mid"].size), at_mid["l"], at_mid["r"])
+	var open := R.open_ends(st)
+	var chosen: Array = host.selected_places()
+	var hidden: Array = []
+	for end in lay["arms"]:
+		var arm: Dictionary = lay["arms"][end]
+		for k in arm["tiles"]:
+			var link: Dictionary
+			match end:
+				"l":
+					link = chain[mid - 1 - int(k["i"])]
+				"r":
+					link = chain[mid + 1 + int(k["i"])]
+				_:
+					link = R.arms(st)[end][k["i"]]
+			var inner: int = link["r"] if end == "l" else link["l"]
+			var outer: int = link["l"] if end == "l" else link["r"]
+			var ahead: bool = k["dir"].x + k["dir"].y > 0.0
+			_lay(link["t"], Rect2(from + k["rect"].position, k["rect"].size), inner if ahead else outer, outer if ahead else inner)
+		var sl: Slot = {"l": slot_l, "r": slot_r, "u": slot_u, "d": slot_d}[end]
+		var way: Vector2 = arm["dir"]
+		var side: String = {Vector2.LEFT: "l", Vector2.RIGHT: "r", Vector2.UP: "u", Vector2.DOWN: "d"}[way.round()]
+		sl.visible = true
+		sl.points = R.gain(st, 0, host.sel, end) if end in chosen and host.show_points else 0
+		sl.side = end
+		_place_slot(sl, from + arm["slot"].position, lay["s"], open[end], end in chosen, w)
+		sl.side = side
+		if arm["fold"] != null:
+			hidden.append(Rect2(from + arm["fold"].position, arm["fold"].size))
+	folds.visible = not hidden.is_empty()
+	folds.spots = hidden
+	folds.queue_redraw()
+	count_box.show_count(R.count(st), Rect2(w / 2.0 - 60.0, y + 3.0, 120.0, COUNT_H))
 
 
 func _place_slot(sl: Slot, at: Vector2, s: float, value: int, lit: bool, w: float) -> void:
@@ -299,7 +378,10 @@ func _place_slot(sl: Slot, at: Vector2, s: float, value: int, lit: bool, w: floa
 	sl.position = Vector2(clampf(p.x, 0.0, w - node.x), p.y)
 	sl.z_index = 6 if lit else 1
 	var word: String = I18n.t(R.WORDS[value])
-	if sl.side == "l":
+	if sl.side in ["u", "d"]:
+		var where := I18n.t("Upper end, %s") if sl.side == "u" else I18n.t("Lower end, %s")
+		sl.accessibility_name = where % word
+	elif sl.side == "l":
 		sl.accessibility_name = I18n.t("Left end, %s. Tap to play the chosen tile here") % word if lit else I18n.t("Left end, %s") % word
 	else:
 		sl.accessibility_name = I18n.t("Right end, %s. Tap to play the chosen tile here") % word if lit else I18n.t("Right end, %s") % word
@@ -307,7 +389,7 @@ func _place_slot(sl: Slot, at: Vector2, s: float, value: int, lit: bool, w: floa
 
 
 func _place_mid(w: float, y: float, st: Dictionary) -> void:
-	var draw_mode: bool = st["mode"] == "draw"
+	var draw_mode: bool = st["mode"] != "block"
 	var n_yard: int = (st["boneyard"] as Array).size()
 	yard.visible = draw_mode
 	yard_count.visible = draw_mode
@@ -325,7 +407,7 @@ func _place_mid(w: float, y: float, st: Dictionary) -> void:
 		x_you = 114.0
 	var you_w := maxf(_text_w(you_name), 40.0)
 	_label_at(you_name, Vector2(x_you, y), Vector2(you_w, MID_H))
-	_label_at(you_score, Vector2(x_you + you_w + 6.0, y), Vector2(72, MID_H), str(host.scores[0]))
+	_label_at(you_score, Vector2(x_you + you_w + 6.0, y), Vector2(72, MID_H), str(host.shown_scores()[0]))
 	var total: int = R.hand_pips(st["hands"][0])
 	chip_label.text = str(total)
 	chip.accessibility_name = I18n.t("Pips in your hand: %d") % total
@@ -364,6 +446,7 @@ func _place_hand(w: float, y0: float, hand: Array, st: Dictionary) -> void:
 		d.chosen = t == host.sel
 		d.hinted = t == host.hint_tile
 		d.dimmed = my_turn and not playable.is_empty() and not ok
+		d.points = _best_gain(st, t) if ok and host.show_points else 0
 		var word: String = R.spoken(t)
 		if d.chosen:
 			d.accessibility_name = I18n.t("%s, chosen") % word
@@ -373,18 +456,35 @@ func _place_hand(w: float, y0: float, hand: Array, st: Dictionary) -> void:
 			d.accessibility_name = I18n.t("%s, no match") % word
 		else:
 			d.accessibility_name = word
+		if d.points > 0:
+			d.accessibility_name += ", " + I18n.t("scores %d") % d.points
 		if not was_shown and spawn.has(t):
 			d.position = spawn[t]
 			d.set_meta("placed", true)
 		_move(d, Vector2(x, y))
 
 
+## The most points tile t can score now (All Fives), else 0.
+func _best_gain(st: Dictionary, t: int) -> int:
+	var best := 0
+	if st["mode"] == "fives":
+		for end in R.places(st, t):
+			best = maxi(best, R.gain(st, 0, t, end))
+	return best
+
+
 func _hide_unused(st: Dictionary) -> void:
 	var shown := {}
 	for t in st["hands"][0]:
 		shown[t] = true
-	for link in st["chain"]:
-		shown[link["t"]] = true
+	for run in [st["chain"], R.arms(st)["u"], R.arms(st)["d"]]:
+		for link in run:
+			shown[link["t"]] = true
+	if folds.visible:
+		for t in tiles:
+			# A folded tile was not laid in this pass: only the ones placed now stay.
+			if shown.has(t) and not t in st["hands"][0] and not t in _laid:
+				shown.erase(t)
 	for t in tiles:
 		if not shown.has(t):
 			var d: Tile = tiles[t]
@@ -465,6 +565,57 @@ class _Boneyard extends Button:
 	func _notification(what: int) -> void:
 		if what in [NOTIFICATION_FOCUS_ENTER, NOTIFICATION_FOCUS_EXIT]:
 			queue_redraw()
+
+
+## All Fives: what the open ends add up to. Gold when it is a multiple of five.
+class _Count extends Control:
+	var host = null
+	var n := 0
+
+	func _init(h) -> void:
+		host = h
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		z_index = 3
+
+	func show_count(v: int, r: Rect2) -> void:
+		n = v
+		position = r.position
+		size = r.size
+		accessibility_name = I18n.t("The open ends add up to %d") % v
+		queue_redraw()
+
+	func _draw() -> void:
+		var c := size / 2.0
+		var fives := R.fives(n) > 0
+		var sb := StyleBoxFlat.new()
+		sb.set_corner_radius_all(14)
+		sb.bg_color = host.GOLD if fives else host.TABLE_DEEP
+		sb.border_color = host.GOLD if fives else Color(host.ON_TABLE, 0.45)
+		sb.set_border_width_all(1)
+		draw_style_box(sb, Rect2(c - Vector2(48, 13), Vector2(96, 26)))
+		var ink: Color = host.INK if fives else host.ON_TABLE
+		# Two open ends and "=": the sum of the numbers at the ends.
+		for x in [-34.0, -14.0]:
+			draw_rect(Rect2(c + Vector2(x - 6.0, -6.0), Vector2(12, 12)), ink, false, 2.0)
+		draw_line(c + Vector2(-27, 0), c + Vector2(-21, 0), ink, 2.0)
+		draw_line(c + Vector2(-24, -3), c + Vector2(-24, 3), ink, 2.0)
+		draw_string(host.f_num, c + Vector2(-3, 7), "= %d" % n, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, ink)
+
+
+## A long arm with its middle folded away: three dots in the gap.
+class _Folds extends Control:
+	var host = null
+	var spots: Array = []
+
+	func _init(h) -> void:
+		host = h
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		for r in spots:
+			for i in 3:
+				var along: float = (i - 1) * r.size.x * 0.3
+				draw_circle(r.get_center() + Vector2(along, 0), 2.0, host.ON_TABLE)
 
 
 ## A tile with pips as the pip-total icon.

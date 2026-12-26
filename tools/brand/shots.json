@@ -595,24 +595,7 @@
    "Menus and hints in 76 languages"
   ]
  ],
- "dominoes-table": [
-  [
-   "launch",
-   "No timer, no ads"
-  ],
-  [
-   "mid",
-   "Hints show the move"
-  ],
-  [
-   "help",
-   "Rules one tap away"
-  ],
-  [
-   "win",
-   "Out in one"
-  ]
- ],
+ "dominoes-table": [["train_sort", "Mexican Train: every train on one screen"], ["train_pick", "A flag shows where you may play"], ["fives", "All Fives: the table adds up the ends"], ["fives_pick", "See the points before you play"], ["train_end", "After the round, every hand face up"], ["mid", "Classic Draw and Block, to 100"], ["train_menu", "Four games, each keeps its place"], ["train_help", "Every mark explained, one tap away"]],
  "ten-pair-table": [
   [
    "launch",

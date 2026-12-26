@@ -22,6 +22,8 @@ static func _score(st: Dictionary, who: int, p: Dictionary) -> int:
 	var s := R.pips(t) * 10
 	if R.is_double(t) and hand.size() > 3:
 		s += 120
+	if st["mode"] == "fives":
+		return s + 40 * R.gain(st, who, t, p["end"])
 	var keep := shows_after(st, t, p["end"])
 	for o in hand:
 		if o != t and (R.low(o) == keep or R.high(o) == keep):
@@ -56,7 +58,63 @@ static func choose_sharp(st: Dictionary, who: int) -> Dictionary:
 	return best
 
 
+## All Fives, sharp: its own points, less what the other side can expect to score next. That is
+## worked out from the tiles it cannot see, all equally likely; it never looks at your hand.
+static func _sharp_fives(st: Dictionary, who: int, p: Dictionary) -> int:
+	var t: int = p["tile"]
+	var after := R.play(st, who, t, p["end"])
+	var s: float = 40.0 * (R.pts(after)[who] - R.pts(st)[who]) + 6.0 * R.pips(t)
+	if (after["hands"][who] as Array).is_empty():
+		return int(s) + 4000
+	if R.is_double(t) and (st["hands"][who] as Array).size() > 3:
+		s += 60.0
+	var open := R.open_ends(after)
+	var gains: Array = []
+	for x in _unseen(after, who):
+		var best := 0
+		for end in open:
+			if R.low(x) == open[end] or R.high(x) == open[end]:
+				best = maxi(best, _gain_unseen(after, x, end, open))
+		gains.append(best)
+	gains.sort()
+	gains.reverse()
+	var held := float((st["hands"][1 - who] as Array).size()) / maxf(1.0, gains.size())
+	var none_better := 1.0
+	for g in gains:
+		if g == 0:
+			break
+		s -= 40.0 * g * held * none_better
+		none_better *= 1.0 - held
+	return int(s) + 100000
+
+
+## Tiles that are neither in `who`'s hand nor on the table.
+static func _unseen(st: Dictionary, who: int) -> Array:
+	var known := {}
+	for t in st["hands"][who]:
+		known[t] = true
+	for run in [st["chain"], R.arms(st)["u"], R.arms(st)["d"]]:
+		for link in run:
+			known[int(link["t"])] = true
+	return range(28).filter(func(t: int) -> bool: return not known.has(t))
+
+
+## The points tile x would score on `end`, from the count alone.
+static func _gain_unseen(st: Dictionary, x: int, end: String, open: Dictionary) -> int:
+	var other := R.high(x) if R.low(x) == open[end] else R.low(x)
+	var adds := R.pips(x) if R.is_double(x) else other
+	var chain: Array = st["chain"]
+	# A single tile on the table: the new tile covers one half and the other still counts.
+	if chain.size() == 1:
+		var t: int = chain[0]["t"]
+		var rest := R.pips(t) if R.is_double(t) else R.pips(t) - int(open[end])
+		return R.fives(rest + adds)
+	return R.fives(R.count(st) - R.end_count(st, end) + adds)
+
+
 static func _sharp_score(st: Dictionary, who: int, p: Dictionary) -> int:
+	if st["mode"] == "fives":
+		return _sharp_fives(st, who, p)
 	var t: int = p["tile"]
 	var hand: Array = st["hands"][who]
 	var after: Array = []
@@ -106,13 +164,22 @@ static func hint(st: Dictionary, who: int) -> Dictionary:
 	var p := choose(st, who)
 	if p.is_empty():
 		var e := R.ends(st)
+		if st["mode"] == "fives":
+			if R.can_draw(st, who):
+				return {"kind": "draw", "why": _t("None of your tiles fits an open end. Draw from the boneyard.")}
+			return {"kind": "pass", "why": _t("None of your tiles fits an open end, and the boneyard is empty. Pass.")}
 		if R.can_draw(st, who):
 			return {"kind": "draw", "why": _t("Nothing fits the %d or the %d. Draw from the boneyard.") % [e["l"], e["r"]]}
 		return {"kind": "pass", "why": _t("Nothing fits the %d or the %d, and the boneyard is empty. Pass.") % [e["l"], e["r"]]}
 	var t: int = p["tile"]
 	var e2 := R.ends(st)
 	var why := ""
-	if e2["l"] < 0:
+	var points := R.gain(st, who, t, p["end"])
+	if points > 0:
+		why = _t("Play the %s: the open ends then add up to %d.") % [R.name_of(t), points]
+	elif st["mode"] == "fives" and e2["l"] >= 0 and not (R.is_double(t) and (st["hands"][who] as Array).size() > 3):
+		why = _t("No tile scores here. The %s gets rid of the most pips.") % R.name_of(t)
+	elif e2["l"] < 0:
 		var lead := "Lead with the %s: your heaviest double." if R.is_double(t) else "Lead with the %s: your heaviest tile."
 		why = _t(lead) % R.name_of(t)
 	elif R.is_double(t) and (st["hands"][who] as Array).size() > 3:

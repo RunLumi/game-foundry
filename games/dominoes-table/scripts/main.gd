@@ -14,6 +14,17 @@ const Board = preload("res://scripts/board.gd")
 const Sheets = preload("res://scripts/sheets.gd")
 const Tile = preload("res://scripts/domino_tile.gd")
 const I18n = preload("res://scripts/i18n.gd")
+const PageKit = preload("res://scripts/page_kit.gd")
+const SaveFile = preload("res://scripts/save_file.gd")
+const TrainGame = preload("res://scripts/train_game.gd")
+const Stage = preload("res://scripts/qa_stage.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
+
+## Rises with every store build; the review request is allowed once per release.
+const RELEASE := 4
+## The four games on the table. The first three share the double-six set and `st`; Mexican
+## Train keeps its own state in `train`.
+const GAMES := ["draw", "block", "fives", "train"]
 
 const TABLE := Color("#1F3A33")
 const TABLE_DEEP := Color("#14261F")
@@ -62,6 +73,13 @@ var opp_level := "relaxed"
 ## "" follows the device language; otherwise a locale from I18n.LANGS.
 var lang := ""
 var pending: Variant = null
+## All Fives: write the points on the tiles and ends that score.
+var show_points := true
+## Rounds left behind when you changed the game: mode -> {"state", "scores", "round_no"}.
+var parked: Dictionary = {}
+var train: TrainGame
+var review := ReviewBridge.new()
+var _ai_run := 0
 
 var f_title: Font
 var f_num: Font
@@ -88,7 +106,9 @@ var key_btn: Button
 func _ready() -> void:
 	motion.owner = self
 	instant = DisplayServer.get_name() == "headless"
+	train = TrainGame.new(self)
 	_load()
+	review.load_state()
 	I18n.apply(lang)
 	_fonts()
 	motion.reduced_motion = reduced_motion
@@ -97,16 +117,37 @@ func _ready() -> void:
 	_build()
 	Display.watch(self)
 	get_viewport().size_changed.connect(_layout)
-	if pending is Dictionary and _restore(pending):
-		pass
-	else:
+	var on_train := is_train()
+	if not (pending is Dictionary and _restore(pending)):
+		mode = "draw" if on_train else mode
 		start_round(round_no)
 	pending = null
+	if on_train:
+		mode = "train"
+		train.open()
+		_layout()
+		return
 	_layout()
 	if st["phase"] == "over":
 		sheets.show_round_end.call_deferred()
 	elif st["turn"] == 1:
 		_ai_turn()
+
+
+## Back on Android: a sheet closes first (the language list returns to the menu); with no
+## sheet open the game saves and leaves. Godot's own quit is off in project.godot.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.is_open():
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
+
+
+func is_train() -> bool:
+	return mode == "train"
 
 
 func _fonts() -> void:
@@ -120,38 +161,39 @@ func _fonts() -> void:
 	look = {
 		"ivory": IVORY, "thick": THICK, "ink": INK, "back": TILE_BACK, "back_ink": GOLD, "gold": GOLD,
 		"edge": Color(0, 0, 0, 0.35), "stud": Color("#8A5A12"), "on_table": ON_TABLE,
-		"veil": Color(0.08, 0.13, 0.11, 0.32),
+		"veil": Color(0.08, 0.13, 0.11, 0.32), "font": f_num,
 	}
 
 
 # ── persistence ─────────────────────────────────────────────────────────────
-func _is_num(v: Variant) -> bool:
-	return (v is int or v is float) and not is_nan(float(v)) and not is_inf(float(v))
-
-
-func _int_or(v: Variant, lo: int, hi: int, fallback: int) -> int:
-	return clampi(int(v), lo, hi) if _is_num(v) else fallback
-
-
 func _load() -> void:
 	var s := read_data()
-	round_no = _int_or(s.get("round_no"), 1, 999999, 1)
-	var sc: Variant = s.get("scores")
-	scores = [0, 0]
-	if sc is Array and sc.size() == 2:
-		scores = [_int_or(sc[0], 0, 999, 0), _int_or(sc[1], 0, 999, 0)]
+	round_no = SaveFile.int_or(s.get("round_no"), 1, 999999, 1)
+	scores = _scores_of(s.get("scores"))
 	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH.size())
-	coach_step = clampi(int(c), 0, COACH.size()) if _is_num(c) else COACH.size()
+	coach_step = clampi(int(c), 0, COACH.size()) if SaveFile.is_num(c) else COACH.size()
 	reduced_motion = s.get("reduced_motion", false) == true
-	mode = str(s.get("mode", "draw")) if str(s.get("mode", "draw")) in R.MODES else "draw"
-	games_played = _int_or(s.get("games_played"), 0, 1000000, 0)
-	games_won = _int_or(s.get("games_won"), 0, games_played, 0)
-	rounds_played = _int_or(s.get("rounds_played"), 0, 1000000, 0)
-	rounds_won = _int_or(s.get("rounds_won"), 0, rounds_played, 0)
+	mode = str(s.get("mode", "draw")) if str(s.get("mode", "draw")) in GAMES else "draw"
+	show_points = s.get("show_points", true) != false
+	train.restore(s.get("train"))
+	parked = {}
+	var rest: Variant = s.get("parked")
+	if rest is Dictionary:
+		for m in rest:
+			if m in R.MODES and rest[m] is Dictionary and R.valid(rest[m].get("state")) and str(rest[m]["state"]["mode"]) == m:
+				parked[m] = {"state": R.normalised(rest[m]["state"]), "scores": _scores_of(rest[m].get("scores"))}
+	games_played = SaveFile.int_or(s.get("games_played"), 0, 1000000, 0)
+	games_won = SaveFile.int_or(s.get("games_won"), 0, games_played, 0)
+	rounds_played = SaveFile.int_or(s.get("rounds_played"), 0, 1000000, 0)
+	rounds_won = SaveFile.int_or(s.get("rounds_won"), 0, rounds_played, 0)
 	opp_level = str(s.get("opp_level", "relaxed")) if str(s.get("opp_level", "relaxed")) in OPP_LEVELS else "relaxed"
 	var l := str(s.get("lang", ""))
 	lang = l if I18n.is_known(l) else ""
 	pending = s.get("game")
+
+
+func _scores_of(v: Variant) -> Array:
+	return [SaveFile.int_or(v[0], 0, 999, 0), SaveFile.int_or(v[1], 0, 999, 0)] if v is Array and v.size() == 2 else [0, 0]
 
 
 func snapshot() -> Dictionary:
@@ -185,29 +227,15 @@ func persist() -> void:
 	save_data({"round_no": round_no, "scores": scores, "coach": coach_step, "reduced_motion": reduced_motion,
 		"mode": mode, "games_played": games_played, "games_won": games_won,
 		"rounds_played": rounds_played, "rounds_won": rounds_won, "opp_level": opp_level, "lang": lang,
-		"game": snapshot()})
+		"show_points": show_points, "game": snapshot(), "parked": parked, "train": train.to_dict()})
 
 
 func save_data(v: Dictionary) -> bool:
-	var f := FileAccess.open(SAVE + ".tmp", FileAccess.WRITE)
-	if f == null:
-		push_warning("Save failed: %s" % FileAccess.get_open_error())
-		return false
-	f.store_string(JSON.stringify({"version": 1, "state": v}))
-	f.close()
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE + ".tmp"), ProjectSettings.globalize_path(SAVE)) == OK
+	return SaveFile.write(SAVE, v)
 
 
 func read_data() -> Dictionary:
-	if not FileAccess.file_exists(SAVE):
-		return {}
-	var f := FileAccess.open(SAVE, FileAccess.READ)
-	if f == null or f.get_length() > 400000:
-		return {}
-	var v: Variant = JSON.parse_string(f.get_as_text())
-	if v is Dictionary and v.get("version") == 1 and v.get("state") is Dictionary:
-		return v["state"]
-	return {}
+	return SaveFile.read(SAVE)
 
 
 # ── language ────────────────────────────────────────────────────────────────
@@ -220,23 +248,11 @@ func set_language(code: String) -> void:
 	note = ""
 	warn = ""
 	why_text = ""
-	var gone: Array[Node] = []
-	for c in get_children():
-		if c.name != "FeedbackAudio":
-			gone.append(c)
-	# The kit binds viewport signals to controls (safe area); those connections outlive the
-	# controls, so drop the ones bound to anything we are about to free.
-	var resized := get_viewport().size_changed
-	for conn in resized.get_connections():
-		var cb: Callable = conn["callable"]
-		for arg in cb.get_bound_arguments():
-			if arg is Node and gone.any(func(n: Node) -> bool: return n == arg or n.is_ancestor_of(arg)):
-				resized.disconnect(cb)
-				break
-	for c in gone:
-		remove_child(c)
-		c.queue_free()
+	PageKit.clear(self)
 	_fonts()
+	train.note = ""
+	train.warn = ""
+	train.why = ""
 	board = Board.new(self)
 	sheets = Sheets.new(self)
 	_build()
@@ -247,38 +263,6 @@ func set_language(code: String) -> void:
 
 
 # ── build ───────────────────────────────────────────────────────────────────
-func _ghost(text: String, a11y: String, w: float) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 48)
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var pad := Vector4(8, 6, 8, 6)
-	Look.dress(b, {"normal": Look.box(Color(0, 0, 0, 0), 24, ON_TABLE.darkened(0.25), 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"hover": Look.box(SLOT, 24, ON_TABLE, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"pressed": Look.box(GOLD, 24, GOLD_EDGE, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"disabled": Look.box(Color(0, 0, 0, 0), 24, ON_TABLE.darkened(0.6), 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"focus": Look.focus_ring(GOLD, 24), "ink": ON_TABLE, "ink_disabled": ON_TABLE.darkened(0.45)}, f_ui_bold, 18)
-	return b
-
-
-func _key_button(text: String, a11y: String, w: float) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 52)
-	var pad := Vector4(8, 6, 8, 6)
-	var normal := Look.key(GOLD, 14, GOLD_EDGE, 4)
-	var hover := Look.key(GOLD.lightened(0.08), 14, GOLD_EDGE, 4)
-	for sb in [normal, hover]:
-		(sb as StyleBoxFlat).content_margin_left = pad.x
-		(sb as StyleBoxFlat).content_margin_right = pad.z
-	Look.dress(b, {"normal": normal, "hover": hover, "pressed": Look.box(GOLD_EDGE, 14, GOLD_EDGE, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"disabled": Look.box(SLOT, 14, SLOT, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"focus": Look.focus_ring(ON_TABLE, 14), "ink": INK, "ink_disabled": SLOT_EDGE}, f_ui_bold, 18)
-	return b
-
-
 func _build() -> void:
 	var bg := ColorRect.new()
 	bg.color = TABLE
@@ -312,14 +296,14 @@ func _build() -> void:
 	var title := Look.label(titles, "Dominoes Table", f_title, 24, ON_TABLE, HORIZONTAL_ALIGNMENT_LEFT, true)
 	title.accessibility_name = "Dominoes Table"  # the name stays in English, as on the store
 	title_sub = Look.label(titles, "", f_ui, 16, ON_TABLE.darkened(0.06), HORIZONTAL_ALIGNMENT_LEFT, true)
-	help_btn = _ghost("?", tr("Help"), 48)
+	help_btn = PageKit.ghost(self, "?", tr("Help"), 48)
 	help_btn.add_theme_font_override("font", f_title)
 	help_btn.add_theme_font_size_override("font_size", 24)
 	help_btn.pressed.connect(func() -> void:
 		motion.press(help_btn)
 		sheets.open_help())
 	row.add_child(help_btn)
-	menu_btn = _ghost(tr("Menu"), tr("Open menu"), 76)
+	menu_btn = PageKit.ghost(self, tr("Menu"), tr("Open menu"), 76)
 	menu_btn.pressed.connect(func() -> void:
 		motion.press(menu_btn)
 		sheets.open_menu())
@@ -331,6 +315,14 @@ func _build() -> void:
 	page.add_child(board.root)
 	board.build()
 	board.root.resized.connect(board.snap_place)
+	train.board = TrainGame.TrainBoard.new(self, train)
+	train.board.root = Control.new()
+	train.board.root.custom_minimum_size = Vector2(0, 400)
+	train.board.root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	train.board.root.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(train.board.root)
+	train.board.build()
+	train.board.root.resized.connect(train.board.place_all)
 	status = Look.label(page, "", f_ui_bold, 18, ON_TABLE, HORIZONTAL_ALIGNMENT_CENTER, true)
 	status.custom_minimum_size.y = 30
 	status.accessibility_name = tr("Status")
@@ -339,34 +331,26 @@ func _build() -> void:
 	actions.add_theme_constant_override("v_separation", 8)
 	actions.alignment = FlowContainer.ALIGNMENT_CENTER
 	page.add_child(actions)
-	undo_btn = _ghost(tr("Undo"), tr("Undo"), 68)
+	undo_btn = PageKit.ghost(self, tr("Undo"), tr("Undo"), 68)
 	undo_btn.pressed.connect(func() -> void:
 		motion.press(undo_btn)
 		undo())
 	actions.add_child(undo_btn)
-	hint_btn = _ghost(tr("Hint"), tr("Hint"), 68)
+	hint_btn = PageKit.ghost(self, tr("Hint"), tr("Hint"), 68)
 	hint_btn.pressed.connect(func() -> void:
 		motion.press(hint_btn)
 		hint())
 	actions.add_child(hint_btn)
-	key_btn = _key_button(tr("Draw"), tr("Draw"), 116)
+	key_btn = PageKit.key(self, tr("Draw"), tr("Draw"), 116)
 	key_btn.pressed.connect(func() -> void:
 		motion.press(key_btn)
 		_on_key())
 	actions.add_child(key_btn)
 	scroll.resized.connect(_fit_page)
-	fx_layer = _layer()
+	fx_layer = PageKit.layer(self)
 	fx_layer.z_index = 90
-	sheet_layer = _layer()
+	sheet_layer = PageKit.layer(self)
 	sheet_layer.z_index = 100
-
-
-func _layer() -> Control:
-	var c := Control.new()
-	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(c)
-	return c
 
 
 func _layout() -> void:
@@ -390,6 +374,7 @@ func _clear_marks() -> void:
 func start_round(n: int) -> void:
 	sheets.close_sheets()
 	round_no = clampi(n, 1, 999999)
+	mode = mode if mode in R.MODES else str(st.get("mode", "draw"))
 	st = R.deal(round_no, mode)
 	undo_stack.clear()
 	_clear_marks()
@@ -398,6 +383,7 @@ func start_round(n: int) -> void:
 	warn = ""
 	last_t = -1
 	busy = false
+	_ai_run += 1
 	persist()
 	render()
 	if st["turn"] == 1 and is_inside_tree():
@@ -406,19 +392,52 @@ func start_round(n: int) -> void:
 
 func new_game() -> void:
 	sheets.close_sheets()
+	if is_train():
+		train.new_game()
+		return
 	scores = [0, 0]
 	start_round(round_no + 1)
 
 
+## Changes the game. The round you leave stays as it is and waits for you.
 func set_mode(m: String) -> void:
-	if not m in R.MODES:
+	if not m in GAMES or m == mode:
+		return
+	sheets.close_sheets()
+	_ai_run += 1
+	busy = false
+	train.leave()
+	undo_stack.clear()
+	train.undo_stack.clear()
+	if m == "train":
+		mode = m
+		train.open()
 		return
 	mode = m
-	new_game()
+	if str(st["mode"]) != m:
+		parked[st["mode"]] = {"state": st, "scores": scores}
+		if parked.has(m):
+			st = parked[m]["state"]
+			scores = parked[m]["scores"]
+			round_no = int(st["number"])
+			parked.erase(m)
+		else:
+			scores = [0, 0]
+			start_round(1)
+			return
+	_clear_marks()
+	last_t = -1
+	note = ""
+	warn = ""
+	why_text = ""
+	persist()
+	render()
+	if st["turn"] == 1 and st["phase"] == "play":
+		_ai_turn()
 
 
 func next_round() -> void:
-	if R.match_winner(scores) >= 0:
+	if R.match_winner(scores, mode) >= 0:
 		new_game()
 	else:
 		start_round(round_no + 1)
@@ -462,6 +481,9 @@ func _push_undo() -> void:
 
 
 func undo() -> void:
+	if is_train():
+		train.undo()
+		return
 	if not can_undo():
 		return
 	st = undo_stack.pop_back()
@@ -475,7 +497,7 @@ func undo() -> void:
 
 
 func tap_boneyard() -> void:
-	if busy or st["phase"] == "over" or st["mode"] != "draw":
+	if busy or st["phase"] == "over" or st["mode"] == "block":
 		return
 	if not R.can_draw(st, 0):
 		if st["turn"] != 0:
@@ -512,10 +534,13 @@ func tap_tile(t: int) -> void:
 	var places := R.places(st, t)
 	if places.is_empty():
 		var e := R.ends(st)
+		var several := R.arms_open(st)
 		if R.can_draw(st, 0):
 			_refuse(tr("Nothing fits. Draw a tile."), t)
 		elif R.can_pass(st, 0):
 			_refuse(tr("Nothing fits. Pass."), t)
+		elif several:
+			_refuse(tr("That tile fits no open end."), t)
 		elif e["l"] == e["r"]:
 			_refuse(tr("Needs a %d.") % e["l"], t)
 		else:
@@ -540,12 +565,14 @@ func tap_end(side: String) -> void:
 
 func _play(t: int, end: String) -> void:
 	_push_undo()
+	var before: int = R.pts(st)[0]
 	st = R.play(st, 0, t, end)
 	last_t = t
 	_clear_marks()
 	note = ""
 	warn = ""
 	coach_step = mini(coach_step + 1, COACH.size())
+	_say_points(0, before)
 	Feedback.play("place", self)
 	if st["phase"] == "over":
 		render()
@@ -556,6 +583,21 @@ func _play(t: int, end: String) -> void:
 		if board.tiles.has(t):
 			motion.pop(board.tile(t), 0.5)
 		_ai_turn()
+
+
+## All Fives: the status line says what a play has just scored.
+func _say_points(who: int, before: int) -> void:
+	var got: int = R.pts(st)[who] - before
+	if got > 0:
+		note = (tr("You score %d.") if who == 0 else tr("Computer scores %d.")) % got
+
+
+## Your score and the computer's as shown: the game so far and, in All Fives, this round's points.
+func shown_scores() -> Array:
+	if st["phase"] == "over":
+		return scores
+	var p := R.pts(st)
+	return [int(scores[0]) + p[0], int(scores[1]) + p[1]]
 
 
 func pass_turn() -> void:
@@ -576,6 +618,13 @@ func pass_turn() -> void:
 
 
 func _on_key() -> void:
+	if is_train():
+		if train.st["phase"] == "over":
+			_pause_for_review()
+		train.on_key()
+		return
+	if st["phase"] == "over":
+		_pause_for_review()
 	if st["phase"] == "over":
 		next_round()
 	elif can_draw_now():
@@ -584,19 +633,31 @@ func _on_key() -> void:
 		pass_turn()
 
 
+## Going on after a finished, saved round is the natural pause: the bridge decides whether the
+## system's review request may show now (three days of play first, once a release, 120 days apart).
+func _pause_for_review() -> void:
+	review.maybe_request_review(RELEASE, not busy)
+
+
+## Counts a finished round, and the game when it was the last round.
+func count_round(won: bool, game_over: bool, game_won: bool) -> void:
+	rounds_played += 1
+	if won:
+		rounds_won += 1
+	if game_over:
+		games_played += 1
+		if game_won:
+			games_won += 1
+	review.record_completion(maxi(rounds_played, review.completions() + 1))
+
+
 func _end_round() -> void:
 	# A finished round is final: undo never crosses it, because its score is already added.
 	undo_stack.clear()
 	var res: Dictionary = st["result"]
-	scores = R.add_score(scores, res)
-	rounds_played += 1
-	if int(res.get("winner", -1)) == 0:
-		rounds_won += 1
-	var mw := R.match_winner(scores)
-	if mw >= 0:
-		games_played += 1
-		if mw == 0:
-			games_won += 1
+	scores = R.add_score(R.add_score(R.add_score(scores, {"winner": 0, "points": R.pts(st)[0]}), {"winner": 1, "points": R.pts(st)[1]}), res)
+	var mw := R.match_winner(scores, mode)
+	count_round(int(res.get("winner", -1)) == 0, mw >= 0, mw == 0)
 	busy = false
 	persist()
 	render()
@@ -606,14 +667,17 @@ func _end_round() -> void:
 # ── the computer ────────────────────────────────────────────────────────────
 func _ai_turn() -> void:
 	busy = true
+	_ai_run += 1
 	render()
 	if instant or reduced_motion or not is_inside_tree():
-		_ai_play()
+		_ai_play(_ai_run)
 	else:
-		get_tree().create_timer(AI_DELAY).timeout.connect(_ai_play)
+		get_tree().create_timer(AI_DELAY).timeout.connect(_ai_play.bind(_ai_run))
 
 
-func _ai_play() -> void:
+func _ai_play(run: int) -> void:
+	if run != _ai_run:
+		return  # the round it belonged to is no longer on the table
 	if not is_inside_tree() or st["turn"] != 1 or st["phase"] != "play":
 		busy = false
 		render()
@@ -628,10 +692,12 @@ func _ai_play() -> void:
 		note = tr("Computer drew %d, then passed.") % drew if drew > 0 else tr("Computer passed.")
 	else:
 		var t: int = p["tile"]
+		var before: int = R.pts(st)[1]
 		st = R.play(st, 1, t, p["end"])
 		last_t = t
 		board.spawn[t] = board.opp_anchor
 		note = tr("Computer drew %d, played %s.") % [drew, R.name_of(t)] if drew > 0 else tr("Computer played %s.") % R.name_of(t)
+		_say_points(1, before)
 	busy = false
 	Feedback.play("place", self)
 	if st["phase"] == "over":
@@ -643,6 +709,9 @@ func _ai_play() -> void:
 
 # ── hint ────────────────────────────────────────────────────────────────────
 func hint() -> void:
+	if is_train():
+		train.hint()
+		return
 	if not my_turn():
 		return
 	sel = -1
@@ -656,23 +725,9 @@ func hint() -> void:
 
 
 # ── render ──────────────────────────────────────────────────────────────────
-func result_line() -> String:
-	var res: Dictionary = st["result"]
-	var winner: int = res.get("winner", -1)
-	var pts: int = res.get("points", 0)
-	match str(res.get("kind", "")):
-		"domino":
-			return tr("You went out. You score %d.") % pts if winner == 0 else tr("Computer went out. It scores %d.") % pts
-		"block":
-			return tr("Blocked. You win by %d.") % pts if winner == 0 else tr("Blocked. Computer wins by %d.") % pts
-		"tie":
-			return tr("Blocked. A tie, no score.")
-	return tr("Round over.")
-
-
 func status_text() -> String:
 	if st["phase"] == "over":
-		return result_line()
+		return sheets.result_line(st["result"])
 	if busy:
 		return tr("Computer is thinking.")
 	if warn != "":
@@ -694,131 +749,49 @@ func status_text() -> String:
 	return tr("Your turn: play a raised tile.")
 
 
-func mode_name() -> String:
-	return tr("mode|Draw") if st["mode"] == "draw" else tr("mode|Block")
+func mode_name(m: String = "") -> String:
+	return tr({"draw": "mode|Draw", "block": "mode|Block", "fives": "All Fives", "train": "Mexican Train"}[m if m != "" else str(st["mode"])])
 
 
 func render() -> void:
 	if not is_inside_tree() or board == null or board.root == null or status == null or st.is_empty():
 		return
-	title_sub.text = tr("Round %d · %s · to %d") % [round_no, mode_name(), R.TARGET]
-	status.text = status_text()
-	undo_btn.disabled = not can_undo()
-	hint_btn.disabled = not my_turn()
-	var over: bool = st["phase"] == "over"
-	var forced_draw := can_draw_now()
-	var forced_pass := can_pass_now()
-	key_btn.visible = over or forced_draw or forced_pass
+	var on := is_train()
+	board.root.visible = not on
+	train.board.root.visible = on
+	if on and train.st.is_empty():
+		return
+	title_sub.text = train.subtitle() if on else tr("Round %d · %s · to %d") % [round_no, mode_name(), R.target(st["mode"])]
+	status.text = train.status_text() if on else status_text()
+	undo_btn.disabled = not (train.can_undo() if on else can_undo())
+	hint_btn.disabled = not (train.my_turn() if on else my_turn())
+	var over: bool = (train.st if on else st)["phase"] == "over"
+	var draws: bool = train.can_draw_now() if on else can_draw_now()
+	key_btn.visible = over or draws or (train.can_pass_now() if on else can_pass_now())
 	if over:
-		key_btn.text = tr("New game") if R.match_winner(scores) >= 0 else tr("Next round")
-	elif forced_draw:
-		key_btn.text = tr("Draw")
+		var done: bool = train.last_round() if on else R.match_winner(scores, st["mode"]) >= 0
+		key_btn.text = tr("New game") if done else tr("Next round")
 	else:
-		key_btn.text = tr("Pass")
+		key_btn.text = tr("Draw") if draws else tr("Pass")
 	key_btn.accessibility_name = key_btn.text
-	board.place_all()
+	if on:
+		train.board.place_all()
+	else:
+		board.place_all()
 
 
-# ── QA hooks (tests, tools/qa_shot.gd, store capture) ───────────────────────
-## A fresh deterministic round, coach done, player to lead.
+# ── QA hooks (tests, tools/qa_shot.gd, store capture): see qa_stage.gd ───────
 func qa_reset(seed_no: int) -> void:
-	instant = true
-	scores = [0, 0]
-	coach_step = COACH.size()
-	if seed_no > 999:
-		# Store capture passes a date seed: keep the title to a believable round number.
-		seed_no = seed_no % 40 + 1
-	start_round(seed_no if seed_no % 2 == 1 else seed_no + 1)
+	Stage.reset(self, seed_no)
 
 
-## Plays n of your turns through the game's own methods (draw when forced, else the computer's choice).
-## A run of several turns stops while you still hold two tiles, so a capture shows a table mid-round.
 func qa_play_moves(n: int) -> void:
-	for _i in n:
-		if not my_turn():
-			break
-		if n > 1 and (st["hands"][0] as Array).size() <= 2:
-			break
-		while can_draw_now():
-			tap_boneyard()
-		if can_pass_now():
-			pass_turn()
-			continue
-		var p := AI.choose(st, 0)
-		if p.is_empty():
-			break
-		tap_tile(p["tile"])
-		if sel >= 0:
-			tap_end(p["end"])
+	Stage.play_moves(self, n)
 
 
-## A crafted table. `links` are [left, right] pairs in chain order; hands are [a, b] pairs.
 func _qa_table(links: Array, mine: Array, theirs: Array, game_mode: String) -> void:
-	var chain: Array = []
-	var used := {}
-	for lk in links:
-		var t := R.tile_id(lk[0], lk[1])
-		chain.append({"t": t, "l": lk[0], "r": lk[1]})
-		used[t] = true
-	var hands: Array = [[], []]
-	for pr in mine:
-		hands[0].append(R.tile_id(pr[0], pr[1]))
-	for pr in theirs:
-		hands[1].append(R.tile_id(pr[0], pr[1]))
-	for h in hands:
-		for t in h:
-			used[t] = true
-	var yard: Array = []
-	for t in 28:
-		if not used.has(t):
-			yard.append(t)
-	mode = game_mode
-	st = {"mode": game_mode, "number": round_no, "hands": hands, "boneyard": yard, "chain": chain,
-		"turn": 0, "phase": "play", "passes": 0, "result": {}}
-	undo_stack.clear()
-	_clear_marks()
-	last_t = chain.back()["t"] if not chain.is_empty() else -1
-	render()
+	Stage.table(self, links, mine, theirs, game_mode)
 
 
 func qa_mode(m: String) -> void:
-	instant = true
-	coach_step = COACH.size()
-	match m:
-		"launch":
-			start_round(1)
-		"mid", "help":
-			qa_reset(9)
-			qa_play_moves(4)
-			if my_turn() and st["phase"] == "play":
-				hint()
-			if m == "help":
-				sheets.open_help()
-		"lead":
-			qa_reset(3)
-		"block":
-			qa_reset(3)
-			_qa_table([[6, 6], [6, 0]], [[1, 2], [3, 3]], [[1, 1], [2, 4]], "block")
-		"out":
-			qa_reset(3)
-			_qa_table([[3, 3], [3, 5], [5, 1], [1, 4]], [[4, 2]], [[6, 6], [5, 5], [2, 6], [0, 0]], "draw")
-			tap_tile(R.tile_id(4, 2))
-		"helpkey":
-			qa_reset(9)
-			qa_play_moves(4)
-			sheets.open_help()
-			var sc := sheets.help_root.get_parent() as ScrollContainer
-			(func() -> void:
-				await get_tree().process_frame
-				await get_tree().process_frame
-				sc.scroll_vertical = 100000).call_deferred()
-		"menu":
-			qa_reset(5)
-			sheets.open_menu()
-		"win":
-			qa_reset(3)
-			scores = [92, 60]
-			_qa_table([[3, 3], [3, 5], [5, 1], [1, 4]], [[4, 2]], [[6, 6], [5, 5], [2, 6], [0, 0]], "draw")
-			tap_tile(R.tile_id(4, 2))
-	instant = DisplayServer.get_name() == "headless"
-	render()
+	Stage.show_mode(self, m)
