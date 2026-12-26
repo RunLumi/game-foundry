@@ -2,8 +2,8 @@
   "schema_version": 1,
   "game_slug": "dominoes-table",
   "stage": "draft",
-  "player_job": "Play Dominoes Table offline against the computer with unlimited undo and hints that explain themselves, with no ads, account or timer.",
-  "distinctness": "Dominoes Table is a single-player dominoes game with its own rules engine, board, palette and layout, distinct from the other games in this catalog.",
+  "player_job": "Play Mexican Train, All Fives, Draw or Block offline against the computer, see where a tile may go and what it scores, with no ads, account or timer.",
+  "distinctness": "The only dominoes game in this catalog: four traditional games on one table with shared progress. Box Forecast and the card tables have other pieces, rules and layouts.",
   "stop_test": "If the app is not in the US App Store top 10 for 'dominoes offline' within 30 days of going live, or brings fewer than 300 installs in 60 days, stop investing.",
   "intents": [
     {
@@ -12,18 +12,18 @@
       "locale": "en-US",
       "primary_query": "dominoes offline",
       "secondary_queries": [
-        "dominoes",
-        "dominoes no ads"
+        "mexican train dominoes",
+        "all fives dominoes"
       ],
       "evidence": {
         "status": "observed",
-        "source": "iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
-        "metric": "top-10 rating counts for the query",
-        "value": "see scan CSV",
-        "coverage": "US App Store only; no popularity, install or MAU data",
-        "competitor_audit": "see scan CSV row",
-        "gap": "whether a calm ad-free offline app can rank is the thing being tested"
+        "source": "iTunes Search API (US, software) and the newest customer reviews of ten apps, read by script; nothing installed or played",
+        "observed_on": "2026-12-27",
+        "metric": "organic order and rating counts per query",
+        "value": "'mexican train dominoes': 177 results, ours absent; ratings of the top ten 0 to 21,717. 'mexican train offline': 174, ours absent; top ten includes train-ticket apps. 'all fives dominoes': 177, ours absent; six of the top ten above 2,800 ratings, up to 227,056. 'dominoes offline': 187, ours absent from the results.",
+        "coverage": "US App Store only; no search volume, installs or player age",
+        "competitor_audit": "Repeated 1 to 3 star complaints. Mexican Train (507291922, 592085815, 6449468935, 1550508597, 1488225820, 1310405703): computers always win or cheat, a computer's draw is not shown, no written rules, hands not shown after a round, freezes, ads, no way to arrange your train. All Fives (1225888584, 1434957889, 922516896): points that cannot be followed, ads after every hand.",
+        "gap": "whether an ad-free game with visible rules, draws and scoring is found and kept is the thing being tested"
       },
       "metadata_file": "games/dominoes-table/docs/store/en-US.json",
       "native_review": {
@@ -38,8 +38,8 @@
       "locale": "en-US",
       "primary_query": "dominoes offline",
       "secondary_queries": [
-        "dominoes",
-        "dominoes no ads"
+        "mexican train dominoes",
+        "all fives dominoes"
       ],
       "evidence": {
         "status": "unknown",
@@ -62,18 +62,28 @@
   "claim_trace": [
     {
       "claim": "Plays offline, no ads, no account, anonymous usage statistics that can be turned off",
-      "build_evidence": "Godot build with no ads or third-party analytics SDKs; first-party usage telemetry only (games/dominoes-table/project.godot, export_presets.cfg)",
-      "test_evidence": "tools/run_game_tests.sh games/dominoes-table"
+      "build_evidence": "Godot build with no ads or third-party analytics SDKs; first-party usage telemetry only (project.godot, export_presets.cfg)",
+      "test_evidence": "tests/test_release_config.gd"
     },
     {
-      "claim": "Computer opponent at three levels with unlimited undo",
-      "build_evidence": "games/dominoes-table/scripts/rules.gd",
-      "test_evidence": "games/dominoes-table/tests/test_rules.gd"
+      "claim": "Mexican Train with every train on one screen, one to three computers, 5 or 10 rounds, double-nine set",
+      "build_evidence": "scripts/train_rules.gd, train_board.gd",
+      "test_evidence": "tests/test_train_rules.gd, test_train_scene.gd, test_fit.gd"
     },
     {
-      "claim": "Undo, hints and a reason for each hint",
-      "build_evidence": "games/dominoes-table/scripts/main.gd, sheets.gd",
-      "test_evidence": "games/dominoes-table/tests/test_scene.gd, test_help_sheet.gd"
+      "claim": "All Fives adds up the open ends and shows the points before you play",
+      "build_evidence": "scripts/rules.gd, board.gd",
+      "test_evidence": "tests/test_fives.gd"
+    },
+    {
+      "claim": "Computers never look at your tiles; everyone draws from the same shuffle; two levels",
+      "build_evidence": "scripts/ai.gd, train_ai.gd",
+      "test_evidence": "tests/test_fives.gd, test_train_rules.gd (hidden tiles swapped, seats compared over 600 deals), test_opponent_level.gd"
+    },
+    {
+      "claim": "Undo until the round ends, hints with a reason, each game keeps its place",
+      "build_evidence": "scripts/main.gd, train_game.gd, sheets.gd",
+      "test_evidence": "tests/test_undo_stress.gd, test_hint_legal.gd, test_games_keep.gd"
     }
   ],
   "web": {

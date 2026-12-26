@@ -4,6 +4,7 @@ extends SceneTree
 ## and 7:1 with the High contrast setting on. The background is the nearest
 ## opaque StyleBoxFlat / ColorRect / gradient behind the text.
 const Display = preload("res://scripts/kit/display.gd")
+const Tile = preload("res://scripts/domino_tile.gd")
 const NORMAL := 4.5
 const LARGE := 3.0
 const HIGH := 7.0
@@ -19,7 +20,7 @@ func expect(ok: bool, message: String) -> void:
 
 
 func _initialize() -> void:
-	var watchdog := create_timer(20.0)
+	var watchdog := create_timer(60.0)
 	watchdog.timeout.connect(func() -> void:
 		push_error("contrast test watchdog")
 		quit(1))
@@ -33,6 +34,22 @@ func _run() -> void:
 	root.add_child(scene)
 	for i in range(6):
 		await process_frame
+	for n in Tile.NINE_INKS:
+		var r := Display.ratio(Tile.NINE_INKS[n], scene.IVORY)
+		expect(r >= NORMAL, "Mexican Train pips for %d reach %.1f:1 on ivory (%.2f)" % [n, NORMAL, r])
+	for mode in ["fives", "fives_help", "train", "train_pick", "train_help", "train_menu", "train_end", "launch"]:
+		scene.sheets.close_sheets()
+		scene.qa_mode(mode)
+		for high_on in [false, true]:
+			Display.set_high_contrast(high_on)
+			Display.apply(scene)
+			await process_frame
+			var bad := Display.contrast_failures(scene, HIGH if high_on else NORMAL, HIGH if high_on else LARGE)
+			expect(bad.is_empty(), "%s%s: text contrast; low: %s" % [mode, " (high contrast)" if high_on else "", "; ".join(bad)])
+		Display.set_high_contrast(false)
+		Display.apply(scene)
+	scene.sheets.close_sheets()
+	await process_frame
 	var low := Display.contrast_failures(scene, NORMAL, LARGE)
 	expect(low.is_empty(), "text contrast >= %.1f:1 (large %.1f:1); low: %s" % [NORMAL, LARGE, "; ".join(low)])
 	Display.set_high_contrast(true)

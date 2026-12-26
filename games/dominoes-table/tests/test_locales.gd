@@ -14,7 +14,11 @@ const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896)]
 const MIN_PT := 44.0
+## The languages are shared out over four files, so that each part ends in about a minute.
+const PARTS := 4
+const MODES := ["mid", "block", "help", "win", "fives_pick", "fives_help", "train_pick", "train_help", "train_menu", "train_end"]
 const PLACEHOLDER := "%0?\\d*[ds]"
+var part := 0
 var checks: int = 0
 var failures: int = 0
 var english: Dictionary = {}
@@ -89,7 +93,7 @@ func _check_screen(scene: Node, loc: String, where: String, translated: Dictiona
 	for c in _texts(scene):
 		var ctl := c as Control
 		# What is drawn: atr() applies the control's own auto-translation, as Godot does.
-		var text := ctl.atr(str(ctl.get("text"))).replace(" ✓", "")
+		var text := ctl.atr(str(ctl.get("text"))).replace(" ✓", "").replace("\u00a0✓", "")
 		var r := ctl.get_global_rect()
 		var tag := "%s %s: \"%s\"" % [loc, where, text.left(40)]
 		expect(r.position.x >= -1.0 and r.end.x <= width + 1.0, "%s stays on screen (x %d..%d of %d)" % [tag, int(r.position.x), int(r.end.x), int(width)])
@@ -140,6 +144,20 @@ func _board_spacing(scene: Node, loc: String) -> void:
 	expect(opp.end.x <= opp_score.position.x + 0.5, "%s: the computer's name ends before its score" % loc)
 
 
+## Mexican Train: a name ends before its number, the number before the tiles, and the end of
+## every train stays on the row.
+func _train_rows(scene: Node, loc: String) -> void:
+	for row in scene.train.board.rows:
+		if not row.visible:
+			continue
+		var name_end: float = row.name_label.position.x + row.name_label.size.x
+		expect(row.mexican or name_end <= row.count_label.position.x + 0.5, "%s: a player's name ends before the number of tiles" % loc)
+		expect(row.mexican or row.count_label.position.x + row.count_label.size.x <= row.tag + 6.5, "%s: the number of tiles ends before the train" % loc)
+		var shown: int = row._shown()
+		expect(shown >= mini(1, row.run.size()) and row._slot(shown).end.x + 13.0 <= row.size.x, "%s: the open end stays on the row (%d of %d)" % [loc, int(row._slot(shown).end.x), int(row.size.x)])
+		expect(row.tag < row.size.x * 0.5, "%s: the name leaves room for the train" % loc)
+
+
 func _run() -> void:
 	Display.clear_saved()
 	var locales := _table_checks()
@@ -149,7 +167,10 @@ func _run() -> void:
 	await _settle(6)
 	locales.sort()
 	var unreadable: Array = []
-	for loc in locales:
+	for n in locales.size():
+		if n % PARTS != part:
+			continue
+		var loc: String = locales[n]
 		var t := TranslationServer.get_translation_object(loc)
 		var translated: Dictionary = {}
 		for key in english:
@@ -172,7 +193,7 @@ func _run() -> void:
 				Display.apply(scene)
 				await _settle()
 				_check_screen(scene, loc, where + " menu", translated)
-				for m in ["mid", "block", "help", "win"]:
+				for m in MODES:
 					scene.sheets.close_sheets()
 					scene.qa_mode(m)
 					Display.apply(scene)
@@ -180,6 +201,8 @@ func _run() -> void:
 					_check_screen(scene, loc, "%s %s" % [where, m], translated)
 					if m == "mid":
 						_board_spacing(scene, "%s %s" % [loc, where])
+					if m == "train_pick":
+						_train_rows(scene, "%s %s" % [loc, where])
 		if loc in ["en", "ar", "zh_Hant", "ta", "my"]:
 			scene.sheets.open_languages()
 			Display.apply(scene)

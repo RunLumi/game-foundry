@@ -1,10 +1,10 @@
 {
   "lang": "fi",
   "status": "machine translation — native review pending",
-  "subtitle": "Domino ilman mainoksia",
-  "keywords": "domino,kivet,dominot,nosta,estä,tupla kuusi,klassinen,offline,konetta vastaan,pöytäpeli,strategia",
-  "short_description": "Offline-domino konetta vastaan. Ei mainoksia, ajastinta tai tiliä.",
-  "promotional_text": "Nosta tai estä dominoja rauhallisella pöydällä, selkeillä kivillä ja vihjeillä, jotka selittävät itse itsensä.",
-  "description": "Pelaa klassista dominoa konetta vastaan offline-tilassa, ilman mainoksia, ajastinta ja tiliä.\n\nNosto- ja estotilat, ottelut 100 pisteeseen, pelattavat kivet nostetaan ja valaistaan, vihjeet näyttävät kiven ja kertovat miksi, sekä selkeä jäljellä olevien kivien laskuri. Kumoa palauttaa viimeisen siirtosi kierroksen loppuun asti. Valitse rento kone tai terävämpi, joka laskee näkemänsä kivet.\n\nIsot kivet, korkea kontrasti ja suurempi teksti ovat sisäänrakennettuja. Valikot, säännöt ja vihjeet ovat 76 kielellä.\n\nEi tilejä, ostoksia tai seurantaa. Ottelusi tallennetaan laitteellesi.",
-  "release_notes": "Valikot, säännöt ja vihjeet ovat nyt 76 kielellä. Valitse kieli valikon Kieli-kohdasta tai seuraa laitteesi kieltä. Kumoa palauttaa myös viimeisen kivesi tai passin."
+  "subtitle": "Meksikon juna ja All Fives",
+  "keywords": "domino,dominopeli,meksikon juna,mexican train,laatat,klassikko,lautapeli,offline,yksin",
+  "short_description": "Meksikon juna, All Fives, nosto ja blokki. Ilman verkkoa, mainoksia ja kelloa.",
+  "promotional_text": "Uutta: Meksikon juna, jossa kaikki junat näkyvät kerralla, ja All Fives, jossa pisteet näkyvät ennen siirtoa.",
+  "description": "Neljä dominopeliä yhdellä rauhallisella pöydällä: Meksikon juna, All Fives, Nostopeli ja Blokkipeli. Pelaa tietokonetta vastaan ilman verkkoa, ilman mainoksia, ilman ajastinta ja ilman tiliä.\n\nMEKSIKON JUNA\nKaikki junat näkyvät yhdellä näytöllä. Lippu merkitsee junat, joihin saat pelata, ja luku näyttää, mihin seuraavan laatan pitää sopia. Yksi napautus asettaa laattasi pisimmäksi junaksesi. Pelaa yhtä, kahta tai kolmea tietokonetta vastaan 5 tai 10 erää tuplayhdeksikön sarjalla. Jokaisen erän jälkeen kaikki kädet näkyvät kuvapuoli ylöspäin.\n\nALL FIVES\nPöytä laskee avoimet päät yhteen puolestasi. Pisteitä antavat laatat näyttävät pisteensä ennen pelaamista. Näytön voi kytkeä pois.\n\nNOSTO JA BLOKKI\nPerinteinen tuplakuutosen domino sataan pisteeseen.\n\nREILU PÖYTÄ\nTietokoneet eivät koskaan katso laattojasi, ja kaikki nostavat samasta sekoituksesta. Valitse rento tai terävä vastustaja.\n\nHELPPO LUKEA, HELPPO PERUA\nPelattavat laatat ovat koholla. Voit perua siirtosi, kunnes erä päättyy. Vihjeet näyttävät laatan ja kertovat syyn. Suurempi teksti, vahva kontrasti ja liikkeen vähennys ovat valikossa. Jokainen peli säilyttää tilanteensa, kun vaihdat toiseen.\n\nValikot, säännöt ja vihjeet ovat saatavilla 76 kielellä. Pelisi tallennetaan laitteellesi. Ei ostoksia. Sovellus lähettää nimettömiä käyttötilastoja, jotka voit kytkeä pois valikosta.",
+  "release_notes": "Kaksi uutta peliä. Meksikon juna: kaikki junat yhdellä näytöllä, liput avoimissa ja painike, joka asettaa pisimmän junasi. All Fives: pöytä laskee avoimet päät yhteen ja näyttää, mitä kukin laatta antaisi. Jokainen peli säilyttää tilanteensa, kun vaihdat toiseen. Teksti on suurempi pienissä puhelimissa."
 }

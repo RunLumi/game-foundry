@@ -1,10 +1,10 @@
 {
   "lang": "sl",
   "status": "machine translation — native review pending",
-  "subtitle": "Domine brez oglasov",
-  "keywords": "domine,kocke,ploščice,vleci,blokiraj,dvojna šestica,klasika,brez povezave,proti računalniku",
-  "short_description": "Domine brez povezave proti računalniku. Brez oglasov in časovnika.",
-  "promotional_text": "Vlecite ali blokirajte domine za mirno mizo, z jasnimi ploščicami in namigi, ki se razlagajo sami.",
-  "description": "Igrajte klasične domine proti računalniku brez povezave, brez oglasov, časovnika in računa.\n\nNačina Vleci in Blokiraj, igre do 100, igralne ploščice se dvignejo in osvetlijo, namigi pokažejo ploščico in povedo zakaj, ter jasno štetje preostalih ploščic. Razveljavi vrne vašo zadnjo potezo do konca kroga. Izberite sproščen računalnik ali ostrejšega, ki šteje ploščice, ki jih vidi.\n\nVelike ploščice, visok kontrast in večje besedilo so vgrajeni. Meniji, pravila in namigi so v 76 jezikih.\n\nBrez računov, nakupov ali sledenja. Vaša igra se shrani v napravo.",
-  "release_notes": "Meniji, pravila in namigi so zdaj na voljo v 76 jezikih. V meniju izberite enega pod Jezik ali sledite jeziku naprave. Razveljavi vrne tudi vašo zadnjo ploščico ali pas."
+  "subtitle": "Mehiški vlak in All Fives",
+  "keywords": "domino,domine,kamni,klasične igre,namizna igra,brez povezave,brez oglasov,za enega",
+  "short_description": "Mehiški vlak, All Fives, z vlečenjem in z blokado. Brez povezave in oglasov.",
+  "promotional_text": "Novo: Mehiški vlak z vsemi vlaki na enem zaslonu in All Fives s točkami, prikazanimi pred potezo.",
+  "description": "Štiri igre z dominami na eni umirjeni mizi: Mehiški vlak, All Fives, igra z vlečenjem in z blokado. Igrajte proti računalniku brez povezave, brez oglasov, brez merjenja časa in brez računa.\n\nMEHIŠKI VLAK\nVsi vlaki so na enem zaslonu. Zastavica označuje vlake, na katere lahko igrate, število pa pokaže, s čim se mora ujemati naslednji kamen. En dotik razporedi vaše kamne v najdaljši vlak. Igrajte proti enemu, dvema ali trem računalnikom 5 ali 10 krogov s kompletom do dvojne devetke. Po vsakem krogu so vse roke odkrite.\n\nALL FIVES\nMiza namesto vas sešteje odprte konce. Kamni, ki prinesejo točke, jih pokažejo, preden jih odigrate. To lahko izklopite.\n\nZ VLEČENJEM IN Z BLOKADO\nKlasične domine do dvojne šestice, do 100 točk.\n\nPOŠTENA MIZA\nRačunalniki nikoli ne gledajo vaših kamnov in vsi vlečejo iz iste premešane zaloge. Izberite umirjenega ali ostrega nasprotnika.\n\nLAHKO BRANJE, LAHKO RAZVELJAVLJANJE\nKamni, ki jih lahko odigrate, so dvignjeni. Razveljavi vrne vaše poteze do konca kroga. Namigi pokažejo kamen in povedo, zakaj. Večje besedilo, visok kontrast in manj gibanja so v meniju. Vsaka igra ohrani svoje stanje, ko preklopite na drugo.\n\nMeniji, pravila in namigi so v 76 jezikih. Igre se shranijo v vašo napravo. Brez nakupov. Aplikacija pošilja anonimno statistiko uporabe, ki jo lahko izklopite v meniju.",
+  "release_notes": "Dve novi igri. Mehiški vlak: vsi vlaki na enem zaslonu, zastavice na odprtih in gumb, ki razporedi vaš najdaljši vlak. All Fives: miza sešteje odprte konce in pokaže, koliko bi prinesel vsak kamen. Vsaka igra ohrani svoje stanje, ko preklopite na drugo. Na majhnih telefonih je besedilo večje."
 }
