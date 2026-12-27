@@ -18,7 +18,7 @@ All eight projects passed their existing Godot import, rule, persistence, and sc
 
 **Remaining release blockers:** permanent bundle/package IDs, production icons, final support and privacy URLs, signed release artifacts and keys, physical-device QA, audience and market gates, age/content and privacy declarations, price and territory decisions, and account-owner confirmations.
 
-**Related issue:** [#4 — validate Godot native iOS/Android export and privacy SDK options](https://github.com/streamentry/game-foundry/issues/4)
+**Related issue:** [#4 — validate Godot native iOS/Android export and privacy SDK options](https://github.com/RunLumi/game-foundry/issues/4)
 
 **Current status:** Partial. Local native export proofs exist for Kakuro only; signed store builds and physical-device checks remain open.
 

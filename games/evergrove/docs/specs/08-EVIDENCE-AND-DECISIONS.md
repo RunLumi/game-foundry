@@ -8,7 +8,7 @@ The original audit SHA is a **historical reference**, not today's Unity build. N
 
 ## Audit claim ledger — proof before promotion
 
-**Immutable audited source baseline:** [`84713febd1e9d5921706d1916132b309b74a604f`](https://github.com/streamentry/game-foundry/commit/84713febd1e9d5921706d1916132b309b74a604f), captured on 2026-11-22. This was the audited source snapshot, not evidence that a later code change passed Unity. Any tested release candidate must pin its **own** source SHA and binary checksum.
+**Immutable audited source baseline:** [`84713febd1e9d5921706d1916132b309b74a604f`](https://github.com/RunLumi/game-foundry/commit/84713febd1e9d5921706d1916132b309b74a604f), captured on 2026-11-22. This was the audited source snapshot, not evidence that a later code change passed Unity. Any tested release candidate must pin its **own** source SHA and binary checksum.
 
 | Claim | State at audit baseline | Evidence necessary to advance | Expires on |
 | --- | --- | --- | --- |
