@@ -1,10 +1,10 @@
 {
-  "lang": "lt",
-  "status": "machine translation — native review pending",
-  "subtitle": "Keturi į eilę",
-  "keywords": "keturi į eilę,diskas,strategija,stalo žaidimas,neprisijungus,2 žaidėjai,prieš kompiuterį",
-  "short_description": "Keturi į eilę neprisijungus prieš kompiuterį. Be skelbimų, laikmačio, paskyros.",
-  "promotional_text": "Mesk diskus ir sustatyk keturis į eilę. Trys lygiai, paaiškinantys patarimai, neribotas atšaukimas.",
-  "description": "Numesk diską ir sustatyk keturis į eilę, kol kompiuteris tai padarys. Žaisk neprisijungęs, be skelbimų, laikmačio ir paskyros.\n\n• Trys kompiuterio lygiai: lengvas, vidutinis ir sunkus\n• Du žaidėjai viename telefone\n• Patarimai paryškina stulpelį ir paaiškina, kodėl tai geriausias ėjimas\n• Neribotas atšaukimas\n• Mažas žiedas pažymi paskutinį padėtą diską\n• Jūsų pergalės kiekviename lygyje, meniu\n• Didesnis tekstas, didelis kontrastas, mažesnis judesys ir garso bei vibracijos jungikliai\n• Žaidimas išsaugomas jūsų įrenginyje\n\nBe paskyrų, pirkinių ar sekimo. Siunčia anoniminę naudojimo statistiką, kurią galima išjungti nustatymuose.",
-  "release_notes": "Patarimai dabar tiksliai sako, kodėl stulpelis geriausias. Mažas žiedas pažymi paskutinį padėtą diską. Meniu rodo jūsų pergales kiekviename lygyje. Žaidimas dabar kalba daugiau nei 30 kalbų."
+ "lang": "lt",
+ "status": "machine translation — native review pending",
+ "subtitle": "Dviejų žaidimas, be skelbimų",
+ "keywords": "keturi į eilę,diskas,strategija,neprisijungus,logika,kompiuteris",
+ "short_description": "Keturi į eilę neprisijungus prieš kompiuterį. Be skelbimų, laikmačio, paskyros.",
+ "promotional_text": "Mesk diskus ir sustatyk keturis į eilę. 150 galvosūkių, paaiškinantys patarimai, neribotas atšaukimas.",
+ "description": "Numesk diską ir sustatyk keturis į eilę, kol kompiuteris tai padarys. Žaisk neprisijungęs, be skelbimų, laikmačio ir paskyros.\n\n• Šeši kompiuterio lygiai, nuo lengvo iki eksperto. Po kelių pergalių ar pralaimėjimų iš eilės žaidimas siūlo kitą lygį aukštyn ar žemyn\n• Du žaidėjai viename telefone su savo vardais\n• 150 galvosūkių: laimėkite per 2, 3 ar 4 ėjimus. Kiekvienas patikrintas tiksliu sprendikliu, o klaidingas bandymas parodo stulpelį, kuris jus sustabdo\n• Pasirinkite diskų spalvas. Viena pusė visada pilna, kita su žiedu, todėl galite atskirti ir be spalvų\n• Patarimai nušviečia stulpelį ir pasako, kodėl tai geras ėjimas\n• Neribotas atšaukimas diskui, nukritusiam į netinkamą stulpelį\n• Jūsų pergalės kiekviename lygyje rodomos meniu\n• Didesnis tekstas, didelis kontrastas, mažesnis judesys ir garso bei vibracijos jungikliai\n• Žaidimas išsaugomas įrenginyje po kiekvieno ėjimo\n• 39 kalbos žaidime (mašininiai vertimai, laukiama gimtosios kalbos peržiūros)\n\nBe paskyrų, pirkinių ir sekimo. Siunčia anoniminę naudojimo statistiką, kurią galite išjungti nustatymuose.",
+ "release_notes": "Naujiena: 150 galvosūkių (laimėti per 2, 3 ar 4 ėjimus), trys nauji kompiuterio lygiai nuo lengvo iki eksperto, vardai dviem žaidėjams ir diskų spalvų pasirinkimas. Žaidimas dabar tinka mažiems telefonams su didesniu tekstu."
 }

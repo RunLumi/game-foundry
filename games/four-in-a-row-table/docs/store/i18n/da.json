@@ -1,10 +1,10 @@
 {
-  "lang": "da",
-  "status": "machine translation — native review pending",
-  "subtitle": "Fire på stribe",
-  "keywords": "fire på stribe,stribe,brik,strategi,brætspil,offline,2 spillere,mod computer,uden annoncer",
-  "short_description": "Fire på stribe offline mod computeren. Ingen annoncer, timer eller konto.",
-  "promotional_text": "Læg brikker og få fire på stribe. Tre niveauer, hints der forklarer sig selv, ubegrænset fortryd.",
-  "description": "Læg en brik og få fire på stribe, før computeren gør det. Spil offline uden annoncer, timer og konto.\n\n• Tre computerniveauer: let, mellem og svær\n• To spillere på én telefon\n• Hints fremhæver kolonnen og forklarer, hvorfor det er det bedste træk\n• Ubegrænset fortryd\n• En lille ring markerer den sidst lagte brik\n• Dine sejre på hvert niveau, vist i menuen\n• Større tekst, høj kontrast, reducer bevægelse samt kontakter for lyd og vibration\n• Dit spil gemmes på din enhed\n\nIngen konti, køb eller sporing. Sender anonyme brugsstatistikker, som kan slås fra under Indstillinger.",
-  "release_notes": "Hints siger nu præcis, hvorfor en kolonne er bedst. En lille ring markerer den sidst lagte brik. Menuen viser dine sejre på hvert niveau. Spillet taler nu mere end 30 sprog."
+ "lang": "da",
+ "status": "machine translation — native review pending",
+ "subtitle": "Brætspil for to, uden annoncer",
+ "keywords": "fire på stribe,brik,strategi,offline,logik,computer,lommespil",
+ "short_description": "Fire på stribe offline mod computeren. Ingen annoncer, timer eller konto.",
+ "promotional_text": "Læg brikker og få fire på stribe. 150 gåder, hints der forklarer sig selv, ubegrænset fortryd.",
+ "description": "Læg en brik og få fire på stribe, før computeren gør det. Spil offline uden annoncer, timer og konto.\n\n• Seks computerniveauer, fra let til ekspert. Efter nogle få sejre eller nederlag i træk tilbyder spillet næste niveau op eller ned\n• To spillere på én telefon, med jeres egne navne\n• 150 gåder: vind på 2, 3 eller 4 træk. Hver er kontrolleret af en præcis løser, og et forkert forsøg viser den kolonne, der stopper dig\n• Vælg brikkernes farver. Den ene side er altid fyldt og den anden har en ring, så de kan skelnes uden farve\n• Hints lyser kolonnen op og siger, hvorfor det er et godt træk\n• Ubegrænset fortryd, til brikken der røg i den forkerte kolonne\n• Dine sejre på hvert niveau vises i menuen\n• Større tekst, høj kontrast, reduceret bevægelse og kontakter for lyd og vibration\n• Dit spil gemmes på enheden efter hvert træk\n• 39 sprog i spillet (maskinoversættelser, afventer gennemgang af en indfødt)\n\nIngen konti, køb eller sporing. Sender anonym brugsstatistik, som du kan slå fra under Indstillinger.",
+ "release_notes": "Nyt: 150 gåder (vind på 2, 3 eller 4 træk), tre nye computerniveauer fra let til ekspert, navne til to spillere og valg af brikfarver. Spillet passer nu også på små telefoner med større tekst."
 }

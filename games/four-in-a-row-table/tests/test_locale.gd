@@ -182,6 +182,18 @@ func _screens(scene: Node, label: String, check: Callable) -> void:
 	scene.sheets.open_help()
 	await _settle(3)
 	check.call(scene, label + " help")
+	scene.sheets.more.open_puzzles()
+	await _settle(3)
+	check.call(scene, label + " puzzles")
+	scene.names = ["", ""]
+	scene.sheets.more.open_players()
+	await _settle(3)
+	check.call(scene, label + " names and colors")
+	scene.qa_mode("puzzle_done")
+	await _settle(3)
+	check.call(scene, label + " puzzle solved")
+	scene.new_game()
+	scene.streak = 2
 	scene.qa_mode("win")
 	await _settle(3)
 	scene.sheets.close_sheets()

@@ -86,3 +86,12 @@ The game follows the phone's language, or a choice under Menu › Language (endo
 - Pass-and-play has no "hand the phone over" screen.
 - The 38 translations are machine drafts; no native speaker has reviewed them. Chinese, Japanese and Korean glyphs come from system fonts and are checked on macOS captures only, not on iOS or Android.
 - Not tested on a real device or with players. Age fit is not validated.
+
+
+## 1.1.0 additions (2026-12-27)
+- **Faint discs.** A puzzle try that fails is never played or marked as an error. The board shows it as a see-through disc in a dashed ring, together with the answer that stops it. This is the unconventional choice of this version: rivals say "wrong", we show why.
+- **Colors.** Four solid and four ringed disc colors. Solid ones are strong and ringed ones pale, so any pair differs in lightness as well as in shape; all reach 3:1 against board, hole and page (`tests/test_players.gd`). Red with yellow is not offered: that pair belongs to another product.
+- **Names and colors sit in a sheet at the top of the screen**, so the phone's keyboard never covers a name field.
+- **The status line always has room for two lines**, so the board does not move under a finger.
+- **Base layout 375 x 640.** On an iPhone SE the page used to shrink as a whole to about three quarters, text included.
+- **Return nudges: not built.**

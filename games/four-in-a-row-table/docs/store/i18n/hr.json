@@ -1,10 +1,10 @@
 {
-  "lang": "hr",
-  "status": "machine translation — native review pending",
-  "subtitle": "Četiri u nizu",
-  "keywords": "četiri u nizu,disk,strategija,društvena igra,izvan mreže,2 igrača,protiv računala",
-  "short_description": "Četiri u nizu izvan mreže protiv računala. Bez oglasa, tajmera i računa.",
-  "promotional_text": "Ubacujte diskove i poredajte četiri. Tri razine, savjeti koji objašnjavaju, neograničeno poništavanje.",
-  "description": "Ubacite disk i poredajte četiri prije računala. Igrajte izvan mreže bez oglasa, tajmera i računa.\n\n• Tri razine računala: lako, srednje i teško\n• Dva igrača na jednom telefonu\n• Savjeti osvjetljavaju stupac i objašnjavaju zašto je to najbolji potez\n• Neograničeno poništavanje\n• Mali prsten označava zadnji postavljeni disk\n• Vaše pobjede po razini, u izborniku\n• Veći tekst, visok kontrast, smanjeno kretanje i prekidači za zvuk i vibraciju\n• Igra se sprema na vaš uređaj\n\nBez računa, kupnji i praćenja. Šalje anonimnu statistiku korištenja, koja se može isključiti u Postavkama.",
-  "release_notes": "Savjeti sada točno kažu zašto je stupac najbolji. Mali prsten označava zadnji postavljeni disk. Izbornik prikazuje vaše pobjede na svakoj razini. Igra sada govori na više od 30 jezika."
+ "lang": "hr",
+ "status": "machine translation — native review pending",
+ "subtitle": "Dvoje igrača, bez oglasa",
+ "keywords": "četiri u nizu,disk,strategija,izvan mreže,dva igrača,protiv računala,logika,zagonetke",
+ "short_description": "Četiri u nizu izvan mreže protiv računala ili prijatelja, uz 150 zagonetki.",
+ "promotional_text": "Ubacujte diskove i poredajte četiri. 150 zagonetki, šest razina protiv računala i imena i boje za dva igrača. Bez oglasa i tajmera.",
+ "description": "Ubacite disk i poredajte četiri prije računala. Igrajte izvan mreže bez oglasa, tajmera i računa.\n\n• Šest razina protiv računala, od Lagane do Stručnjaka. Nakon nekoliko pobjeda ili poraza zaredom igra nudi sljedeću razinu gore ili dolje\n• Dva igrača na jednom telefonu, s vašim imenima\n• 150 zagonetki: pobijedite u 2, 3 ili 4 poteza. Svaka je provjerena točnim rješavačem, a pogrešan pokušaj pokazuje stupac koji vas zaustavlja\n• Odaberite boje žetona. Jedna strana je uvijek puna, a druga s prstenom, pa ih razlikujete i bez boje\n• Savjeti osvjetljavaju stupac i objašnjavaju zašto je to dobar potez\n• Neograničeno poništavanje za žeton koji je pao u krivi stupac\n• Vaše pobjede na svakoj razini, prikazane u izborniku\n• Veći tekst, visok kontrast, smanjeno kretanje i prekidači za zvuk i vibraciju\n• Igra se sprema na vaš uređaj nakon svakog poteza\n• 39 jezika u igri (strojni prijevodi, čeka se pregled izvornog govornika)\n\nBez računa, kupnji i praćenja. Šalje anonimnu statistiku korištenja, koju možete isključiti u Postavkama.",
+ "release_notes": "Novo: 150 zagonetki (pobijedite u 2, 3 ili 4 poteza), tri nove razine protiv računala od Lagane do Stručnjaka, imena za dva igrača i izbor boja žetona. Igra sada stane i na manje telefone uz veći tekst."
 }

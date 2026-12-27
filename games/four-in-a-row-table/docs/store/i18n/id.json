@@ -1,10 +1,10 @@
 {
-  "lang": "id",
-  "status": "machine translation — native review pending",
-  "subtitle": "Empat Berderet",
-  "keywords": "empat berderet,cakram,strategi,permainan papan,offline,2 pemain,lawan komputer,tanpa iklan",
-  "short_description": "Empat Berderet offline melawan komputer. Tanpa iklan, pengatur waktu, atau akun.",
-  "promotional_text": "Jatuhkan cakram dan susun empat berderet. Tiga level, petunjuk yang menjelaskan sendiri, urungkan tanpa batas.",
-  "description": "Jatuhkan cakram dan susun empat berderet sebelum komputer. Main offline tanpa iklan, pengatur waktu, dan akun.\n\n• Tiga level komputer: Mudah, Sedang, dan Sulit\n• Dua pemain di satu ponsel\n• Petunjuk menyorot kolom dan menjelaskan mengapa itu langkah terbaik\n• Urungkan tanpa batas\n• Cincin kecil menandai cakram terakhir yang dimainkan\n• Kemenangan Anda di setiap level, di menu\n• Teks lebih besar, kontras tinggi, kurangi gerakan, dan sakelar suara dan getar\n• Permainan Anda disimpan di perangkat Anda\n\nTanpa akun, pembelian, atau pelacakan. Mengirim statistik penggunaan anonim, yang bisa dimatikan di Pengaturan.",
-  "release_notes": "Petunjuk kini menjelaskan dengan tepat mengapa sebuah kolom adalah yang terbaik. Cincin kecil menandai cakram terakhir yang dimainkan. Menu menampilkan kemenangan Anda di setiap level. Game ini kini mendukung lebih dari 30 bahasa."
+ "lang": "id",
+ "status": "machine translation — native review pending",
+ "subtitle": "Papan 2 pemain, tanpa iklan",
+ "keywords": "empat berderet,cakram,strategi,offline,lawan komputer,teka-teki",
+ "short_description": "Empat Berderet offline melawan komputer atau teman. 150 teka-teki, tanpa iklan.",
+ "promotional_text": "Jatuhkan cakram dan susun empat berderet. Tiga level, petunjuk yang menjelaskan langkah, urungkan tanpa batas.",
+ "description": "Jatuhkan cakram dan susun empat berderet. Main melawan komputer, pecahkan teka-teki, atau serahkan telepon kepada teman. Offline, tanpa iklan, pengatur waktu, dan akun.\n\n• Enam level komputer, dari Lembut sampai Ahli. Setelah beberapa kemenangan atau kekalahan beruntun, permainan menawarkan level yang lebih tinggi atau lebih rendah\n• Dua pemain di satu telepon, dengan nama masing-masing\n• 150 teka-teki: menang dalam 2, 3, atau 4 langkah. Setiap teka-teki diperiksa dengan solver yang tepat, dan percobaan yang salah menunjukkan kolom yang menghentikan Anda\n• Pilih warna cakram. Satu sisi selalu penuh dan sisi lain berlingkar, jadi Anda bisa membedakannya tanpa warna\n• Petunjuk menyorot kolom dan menjelaskan mengapa itu langkah yang baik\n• Urungkan tanpa batas, untuk cakram yang jatuh di kolom yang salah\n• Kemenangan Anda di setiap level ditampilkan di menu\n• Teks lebih besar, kontras tinggi, kurangi gerakan, serta sakelar Suara dan Getaran\n• Permainan tersimpan di perangkat setelah setiap langkah\n• 39 bahasa dalam permainan (terjemahan mesin, menunggu tinjauan penutur asli)\n\nTanpa akun, pembelian, atau pelacakan. Mengirim statistik penggunaan anonim, yang dapat Anda matikan di Pengaturan.",
+ "release_notes": "Baru: 150 teka-teki (menang dalam 2, 3, atau 4 langkah), tiga level komputer tambahan dari Lembut sampai Ahli, nama untuk dua pemain, dan pilihan warna cakram. Permainan kini lebih pas di telepon kecil dengan teks besar."
 }

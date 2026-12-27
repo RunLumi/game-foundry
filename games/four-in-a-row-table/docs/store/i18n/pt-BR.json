@@ -1,10 +1,10 @@
 {
-  "lang": "pt-BR",
-  "status": "machine translation — native review pending",
-  "subtitle": "Quatro em linha",
-  "keywords": "quatro em linha,alinhar quatro,ficha,estratégia,jogo de tabuleiro,offline,2 jogadores",
-  "short_description": "Quatro em linha offline contra o computador. Sem anúncios, cronômetro ou conta.",
-  "promotional_text": "Solte fichas e alinhe quatro. Três níveis, dicas que se explicam e desfazer ilimitado.",
-  "description": "Solte uma ficha e alinhe quatro antes do computador. Jogue offline, sem anúncios, sem cronômetro e sem conta.\n\n• Três níveis contra o computador: Fácil, Médio e Difícil\n• Dois jogadores em um único celular\n• As dicas destacam a coluna e explicam por que é a melhor jogada\n• Desfazer ilimitado\n• Um anel pequeno marca a última ficha jogada\n• Suas vitórias por nível, no menu\n• Texto maior, alto contraste, reduzir movimento e chaves de som e vibração\n• Seu jogo é salvo no seu dispositivo\n\nSem contas, compras ou rastreamento. Envia estatísticas de uso anônimas, que podem ser desativadas nas Configurações.",
-  "release_notes": "As dicas agora dizem exatamente por que uma coluna é a melhor. Um anel pequeno marca a última ficha jogada. O menu mostra suas vitórias em cada nível. O jogo agora fala mais de 30 idiomas."
+ "lang": "pt-BR",
+ "status": "machine translation — native review pending",
+ "subtitle": "Jogo para 2, sem anúncios",
+ "keywords": "quatro em linha,ficha,estratégia,jogo de tabuleiro,offline,contra computador,quebra-cabeça",
+ "short_description": "Quatro em linha offline contra o computador ou um amigo. Sem anúncios.",
+ "promotional_text": "Solte fichas e alinhe quatro. Três níveis, dicas que explicam a jogada e desfazer ilimitado.",
+ "description": "Solte uma ficha e alinhe quatro. Jogue contra o computador, resolva um quebra-cabeça ou passe o celular para um amigo. Offline, sem anúncios, sem cronômetro e sem conta.\n\n• Seis níveis de computador, de Tranquilo a Especialista. Depois de algumas vitórias ou derrotas seguidas, o jogo sugere subir ou descer de nível\n• Dois jogadores no mesmo celular, com seus próprios nomes\n• 150 quebra-cabeças: vença em 2, 3 ou 4 jogadas. Cada um foi verificado por um solucionador exato, e uma tentativa errada mostra a coluna que te impede\n• Escolha as cores das fichas. Um lado é sempre sólido e o outro tem um anel, assim você diferencia as duas sem depender de cor\n• As dicas destacam a coluna e explicam por que é uma boa jogada\n• Desfazer ilimitado, para a ficha que caiu na coluna errada\n• Suas vitórias em cada nível aparecem no menu\n• Texto maior, Alto contraste, Reduzir movimento e chaves de Som e Vibração\n• Seu jogo é salvo no aparelho depois de cada jogada\n• 39 idiomas no jogo (traduções automáticas, aguardando revisão de falante nativo)\n\nSem contas, compras ou rastreamento. Envia estatísticas de uso anônimas, que você pode desativar em Configurações.",
+ "release_notes": "Novidades: 150 quebra-cabeças (vença em 2, 3 ou 4 jogadas), mais três níveis de computador, de Tranquilo a Especialista, nomes para dois jogadores e escolha das cores das fichas. O jogo agora cabe melhor em celulares pequenos com texto grande."
 }

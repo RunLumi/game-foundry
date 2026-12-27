@@ -71,8 +71,8 @@ func _old_save() -> void:
 	_write_text('{"version":1,"state":{"number":3,"mode":"cpu","level":2,"scores":[1,0]}}')
 	var s := _fresh()
 	await _settle(5)
-	expect(s.level_wins == [0, 0, 0], "an old save without level_wins loads as zeros")
-	expect(s.firsts_shown == [false, false, false], "an old save without firsts loads as all not shown")
+	expect(s.level_wins == [0, 0, 0, 0, 0, 0], "an old save without level_wins loads as zeros")
+	expect(s.firsts_shown == [false, false, false, false, false, false], "an old save without firsts loads as all not shown")
 	expect(s.level == 2 and s.number == 3, "an old save keeps its level and number")
 	s.queue_free()
 	await _settle(2)
@@ -82,31 +82,31 @@ func _corrupt() -> void:
 	_write_text('{"version":1,"state":{"level_wins":"x","firsts":[1]}}')
 	var a := _fresh()
 	await _settle(5)
-	expect(a.level_wins == [0, 0, 0], "a string level_wins loads as zeros")
-	expect(a.firsts_shown == [false, false, false], "a malformed firsts loads as all false")
+	expect(a.level_wins == [0, 0, 0, 0, 0, 0], "a string level_wins loads as zeros")
+	expect(a.firsts_shown == [false, false, false, false, false, false], "a malformed firsts loads as all false")
 	a.queue_free()
 	await _settle(2)
 
 	_write_text('{"version":1,"state":{"level_wins":[-5,"a",null],"firsts":[true,"x",true]}}')
 	var b := _fresh()
 	await _settle(5)
-	expect(b.level_wins == [0, 0, 0], "negative, text and null level_wins entries load as zeros")
-	expect(b.firsts_shown == [false, false, false], "a firsts list with a non-bool entry loads as all false")
+	expect(b.level_wins == [0, 0, 0, 0, 0, 0], "negative, text and null level_wins entries load as zeros")
+	expect(b.firsts_shown == [false, false, false, false, false, false], "a firsts list with a non-bool entry loads as all false")
 	b.queue_free()
 	await _settle(2)
 
 	_write_text('{"version":1,"state":{"level_wins":[2000000,2.5,"3"],"firsts":[false,false,false]}}')
 	var c := _fresh()
 	await _settle(5)
-	expect(c.level_wins == [1000000, 2, 0], "level_wins clamps large values, floors fractions and zeroes text")
-	expect(c.firsts_shown == [true, true, false], "a level with wins already counts as shown")
+	expect(c.level_wins == [1000000, 2, 0, 0, 0, 0], "level_wins clamps large values, floors fractions and zeroes text")
+	expect(c.firsts_shown == [true, true, false, false, false, false], "a level with wins already counts as shown")
 	c.queue_free()
 	await _settle(2)
 
 	_write_text('{"version":1,"state":{"level_wins":[0,2,0]}}')
 	var d := _fresh()
 	await _settle(5)
-	expect(d.firsts_shown == [false, true, false], "wins at Medium without a firsts key mark Medium's first as shown")
+	expect(d.firsts_shown == [false, true, false, false, false, false], "wins at Medium without a firsts key mark Medium's first as shown")
 	d.queue_free()
 	await _settle(2)
 
@@ -119,8 +119,8 @@ func _wins() -> void:
 	s.qa_mode("win")
 	await _settle(4)
 	expect(s.st["over"] and s.st["winner"] == 1, "the computer-mode win ends the game for you")
-	expect(s.level_wins == [0, 1, 0], "a win at Medium counts at Medium only")
-	expect(s.firsts_shown == [false, true, false], "the first win at Medium is marked shown")
+	expect(s.level_wins == [0, 1, 0, 0, 0, 0], "a win at Medium counts at Medium only")
+	expect(s.firsts_shown == [false, true, false, false, false, false], "the first win at Medium is marked shown")
 	expect(_sheet_count(s, "First win against Medium.") == 1, "the first win at Medium shows its line once")
 	s.queue_free()
 	await _settle(2)
@@ -128,26 +128,26 @@ func _wins() -> void:
 	# Reload: the count and the shown flag persist, and the restored finished game adds no line.
 	var r := _fresh()
 	await _settle(5)
-	expect(r.level_wins == [0, 1, 0] and r.level == 1, "the Medium win persists across a restart")
-	expect(r.firsts_shown == [false, true, false], "the shown flag persists across a restart")
+	expect(r.level_wins == [0, 1, 0, 0, 0, 0] and r.level == 1, "the Medium win persists across a restart")
+	expect(r.firsts_shown == [false, true, false, false, false, false], "the shown flag persists across a restart")
 	expect(_sheet_count(r, "First win against") == 0, "a restored finished game does not repeat the first-win line")
 
 	# Undo takes the win back, but the first-win line is not reset.
 	r.undo()
-	expect(r.level_wins == [0, 0, 0] and r.firsts_shown == [false, true, false], "undo takes the Medium win back and keeps the shown flag")
+	expect(r.level_wins == [0, 0, 0, 0, 0, 0] and r.firsts_shown == [false, true, false, false, false, false], "undo takes the Medium win back and keeps the shown flag")
 	expect(r.games_won == 0 and r.games_played == 0, "undo takes back the win in the counts too")
 
 	# A win at Medium again after the undo: still no repeat of the first-win line.
 	r.qa_mode("win")
 	await _settle(4)
-	expect(r.level_wins == [0, 1, 0], "winning again at Medium counts again")
+	expect(r.level_wins == [0, 1, 0, 0, 0, 0], "winning again at Medium counts again")
 	expect(_sheet_count(r, "First win against") == 0, "the first-win line does not repeat after an undo")
 
 	# A second distinct win at Medium shows no line either.
 	r.new_game()
 	r.qa_mode("win")
 	await _settle(4)
-	expect(r.level_wins == [0, 2, 0], "a second win at Medium is counted")
+	expect(r.level_wins == [0, 2, 0, 0, 0, 0], "a second win at Medium is counted")
 	expect(_sheet_count(r, "First win against") == 0, "a second win at the same level shows no first-win line")
 
 	# A first win at Easy shows its own line once.
@@ -155,7 +155,7 @@ func _wins() -> void:
 	r.set_opponent("cpu", 0)
 	r.qa_mode("win")
 	await _settle(4)
-	expect(r.level_wins == [1, 2, 0], "a win at Easy counts at Easy")
+	expect(r.level_wins == [1, 2, 0, 0, 0, 0], "a win at Easy counts at Easy")
 	expect(_sheet_count(r, "First win against Easy.") == 1, "the first win at Easy shows its line once")
 
 	# The menu shows the tally with level names and the same accessible text.

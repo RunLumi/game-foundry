@@ -2,8 +2,8 @@
   "schema_version": 1,
   "game_slug": "four-in-a-row-table",
   "stage": "draft",
-  "player_job": "Play Four in a Row Table offline against the computer with unlimited undo and hints that explain themselves, with no ads, account or timer.",
-  "distinctness": "Four in a Row Table is a single-player board game with its own rules engine, board, palette and layout, distinct from the other games in this catalog.",
+  "player_job": "Play four in a row offline: against a computer of the right strength, against someone on the same phone, or as short puzzles; with unlimited undo and no ads, account or timer.",
+  "distinctness": "Six measured computer levels, 150 proven win-in-N puzzles that show the answer to a wrong try on the board, and named two-player games. No other game in this catalog drops discs into columns.",
   "stop_test": "If the app is not in the US App Store top 10 for 'four in a row offline' within 30 days of going live, or brings fewer than 300 installs in 60 days, stop investing.",
   "intents": [
     {
@@ -12,18 +12,19 @@
       "locale": "en-US",
       "primary_query": "four in a row offline",
       "secondary_queries": [
+        "four in a row 2 player",
         "four in a row",
         "four in a row no ads"
       ],
       "evidence": {
         "status": "observed",
-        "source": "iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
+        "source": "iTunes Search API, limit 200; docs/research/aso-daily/20261227b.md",
+        "observed_on": "2026-12-27",
         "metric": "top-10 rating counts for the query",
-        "value": "see scan CSV",
+        "value": "3840; 116594; 3368; 4244; 4669; 2336; 1; 1; 13; 3; ours #34. For \"four in a row 2 player\": 2336; 3840; 4669; 3368; 116594; 12634; 4244; 91; 57; 147; ours not in the results",
         "coverage": "US App Store only; no popularity, install or MAU data",
-        "competitor_audit": "see scan CSV row",
-        "gap": "whether a calm ad-free offline app can rank is the thing being tested"
+        "competitor_audit": "321 recent reviews of 11 apps, 134 at 1-3 stars: ads 29, strength of the computer or levels 31, two people or online 13",
+        "gap": "rank effect of 1.1.0, retention, real phones"
       },
       "metadata_file": "games/four-in-a-row-table/docs/store/en-US.json",
       "native_review": {
@@ -38,18 +39,19 @@
       "locale": "en-US",
       "primary_query": "four in a row offline",
       "secondary_queries": [
+        "four in a row 2 player",
         "four in a row",
         "four in a row no ads"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "not yet read",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": "unknown"
+        "status": "observed",
+        "source": "https://play.google.com/store/search?q=four%20in%20a%20row%20offline&c=apps&hl=en_US&gl=US",
+        "observed_on": "2026-12-27",
+        "metric": "position in the search results",
+        "value": "ours is 4th of 30 apps shown",
+        "coverage": "US Google Play, one browser read, signed-in state of the pane unknown; rating counts are not shown",
+        "competitor_audit": "see docs/research/aso-daily/20261227b.md",
+        "gap": "installs, volume and stability of the position"
       },
       "metadata_file": "games/four-in-a-row-table/docs/store/en-US.json",
       "native_review": {
@@ -66,14 +68,29 @@
       "test_evidence": "tools/run_game_tests.sh games/four-in-a-row-table"
     },
     {
-      "claim": "Computer opponent at three levels with unlimited undo",
-      "build_evidence": "games/four-in-a-row-table/scripts/rules.gd",
-      "test_evidence": "games/four-in-a-row-table/tests/test_rules.gd"
+      "claim": "Six computer levels with unlimited undo",
+      "build_evidence": "games/four-in-a-row-table/scripts/ai.gd, deep.gd",
+      "test_evidence": "games/four-in-a-row-table/tests/test_levels.gd, test_expert.gd, test_rules.gd"
     },
     {
       "claim": "Undo, hints and a reason for each hint",
       "build_evidence": "games/four-in-a-row-table/scripts/main.gd, sheets.gd",
       "test_evidence": "games/four-in-a-row-table/tests/test_scene.gd, test_help_sheet.gd"
+    },
+    {
+      "claim": "150 puzzles checked by an exact solver; a wrong try shows the column that stops it",
+      "build_evidence": "games/four-in-a-row-table/scripts/puzzles.gd, puzzle_data.gd, puzzle_desk.gd",
+      "test_evidence": "games/four-in-a-row-table/tests/test_puzzle_proof_a.gd to _d.gd, test_puzzles.gd, test_puzzle_scene.gd"
+    },
+    {
+      "claim": "Two players on one phone with their own names; a choice of disc colors",
+      "build_evidence": "games/four-in-a-row-table/scripts/more_sheets.gd, disc.gd",
+      "test_evidence": "games/four-in-a-row-table/tests/test_players.gd"
+    },
+    {
+      "claim": "39 languages in the game (machine translations, native review pending)",
+      "build_evidence": "games/four-in-a-row-table/i18n/src",
+      "test_evidence": "games/four-in-a-row-table/tests/test_locale.gd, test_font_cover.gd"
     }
   ],
   "web": {
