@@ -148,5 +148,6 @@
  "Undone.": "Адменена.",
  "%s, place %d, %s%d points": "%s, месца %d, %s%d ачкоў",
  "Share anonymous usage statistics": "Дзяліцца ананімнай статыстыкай выкарыстання",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Адпраўляе на наш уласны сервер ананімныя лічбы адкрыццяў праграмы і часу гульні. Выключыце, каб спыніць адпраўку і выдаліць іх з гэтай прылады."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Адпраўляе на наш уласны сервер ананімныя лічбы адкрыццяў праграмы і часу гульні. Выключыце, каб спыніць адпраўку і выдаліць іх з гэтай прылады.",
+ "From the next game. This one goes to %d.": "З наступнай гульні. Гэтая ідзе да %d."
 }

@@ -148,5 +148,6 @@
  "Undone.": "Atšaukta.",
  "%s, place %d, %s%d points": "%s, vieta %d, %s%d taškai",
  "Share anonymous usage statistics": "Bendrinti anoniminę naudojimo statistiką",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Siunčia anoniminius programos atidarymų ir žaidimo laiko skaičius į mūsų pačių serverį. Išjunkite, kad siuntimas sustotų ir duomenys būtų ištrinti iš šio įrenginio."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Siunčia anoniminius programos atidarymų ir žaidimo laiko skaičius į mūsų pačių serverį. Išjunkite, kad siuntimas sustotų ir duomenys būtų ištrinti iš šio įrenginio.",
+ "From the next game. This one goes to %d.": "Nuo kito žaidimo. Šis – iki %d."
 }

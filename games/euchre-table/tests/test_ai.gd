@@ -141,7 +141,7 @@ func _initialize() -> void:
 	# Hints carry reasons that name the key cards.
 	var hand := [R.card(2, R.JACK), R.card(1, R.JACK), R.card(2, R.ACE), R.card(0, R.ACE), R.card(2, 0)]
 	var c1: Dictionary = AI.round1(hand, 0, 3, R.card(2, 4))
-	expect(c1["call"] and str(c1["reason"]).contains("J♥"), "a strong hand orders up: %s" % c1["reason"])
+	expect(c1["call"] and str(c1["reason"]) == "About 4 tricks: right bower and left bower.", "a strong hand orders up: %s" % c1["reason"])
 	var weak := [R.card(0, 0), R.card(1, 1), R.card(3, 3), R.card(0, 1), R.card(1, 3)]
 	var c2: Dictionary = AI.round1(weak, 0, 1, R.card(2, R.JACK))
 	expect(not c2["call"] and str(c2["reason"]).length() > 8, "a weak hand passes: %s" % c2["reason"])

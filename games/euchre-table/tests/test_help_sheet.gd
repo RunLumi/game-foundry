@@ -3,7 +3,23 @@ extends SceneTree
 ## the sheet; it shows the rules in three steps and a key that explains every
 ## mark on the table; "Why?" says no hint yet, then explains the last hint;
 ## Close hides the sheet and gives focus back to the Help button.
-const KEY_TEXTS := ["winning the trick", "can't play", "tricks won", "named trump", "sitting out", "not named yet", "trump suit", "going alone", "points to win", "cards just played"]
+## Every text of the key in sheets.gd open_help(), word for word.
+const KEY_TEXTS := [
+	"Gold edge: the card winning the trick so far",
+	"Faded and lower: you can't play it now",
+	"Rings: tricks won, five in a hand",
+	"Suit before the rings: this player named trump",
+	"Dash: sitting out, partner is alone",
+	"Amber disc: the trump suit",
+	"Small 1: a player is going alone",
+	"Rings under the score: points to win",
+	"Tick: they named trump and made it",
+	"Cross: they named trump and were euchred",
+	"Star: they euchred the callers",
+	"Arrow: undo your last call or card",
+	"Lamp: a hint",
+	"Two cards: the last trick and who won it",
+]
 const NO_HINT := "No hint used this hand yet."
 var checks := 0
 var failures := 0
@@ -73,12 +89,9 @@ func _run() -> void:
 	for node in scene.get_tree().get_nodes_in_group("help_key"):
 		if sheet != null and sheet.is_ancestor_of(node):
 			names.append(str((node as Control).accessibility_name))
-	expect(names.size() >= 7, "the key has an entry for every mark (%d)" % names.size())
+	expect(names.size() == KEY_TEXTS.size(), "the key has one entry per text (%d of %d)" % [names.size(), KEY_TEXTS.size()])
 	for wanted in KEY_TEXTS:
-		var found := false
-		for item in names:
-			found = found or item.contains(wanted)
-		expect(found, "the key explains: %s" % wanted)
+		expect(names.has(wanted), "the key explains: %s" % wanted)
 	var why: Label = sheet.find_child("WhyLabel", true, false) if sheet != null else null
 	expect(why != null and why.text == NO_HINT, "Why? says no hint is used yet")
 	var close := _close_button(sheet)

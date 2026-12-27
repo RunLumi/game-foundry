@@ -148,5 +148,6 @@
  "Undone.": "ተቀልብሷል።",
  "%s, place %d, %s%d points": "%s፣ ቦታ %d፣ %s%d ነጥቦች",
  "Share anonymous usage statistics": "ስም-አልባ የአጠቃቀም ስታቲስቲክስ አጋራ",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "የመተግበሪያ መክፈቻዎችን እና የጨዋታ ጊዜን ስም-አልባ ቆጠራዎች ወደ የራሳችን አገልጋይ ይልካል። መላክን ለማቆም እና ከዚህ መሣሪያ ለመሰረዝ ያጥፉት።"
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "የመተግበሪያ መክፈቻዎችን እና የጨዋታ ጊዜን ስም-አልባ ቆጠራዎች ወደ የራሳችን አገልጋይ ይልካል። መላክን ለማቆም እና ከዚህ መሣሪያ ለመሰረዝ ያጥፉት።",
+ "From the next game. This one goes to %d.": "ከሚቀጥለው ጨዋታ። ይህኛው እስከ %d ነው።"
 }

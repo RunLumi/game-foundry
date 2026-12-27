@@ -148,5 +148,6 @@
  "Undone.": "ຍົກເລີກແລ້ວ.",
  "%s, place %d, %s%d points": "%s, ອັນດັບ %d, %s%d ແຕ້ມ",
  "Share anonymous usage statistics": "ແບ່ງປັນສະຖິຕິການນຳໃຊ້ແບບບໍ່ລະບຸຕົວຕົນ",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ສົ່ງຈຳນວນການເປີດແອັບ ແລະ ເວລາຫຼິ້ນແບບບໍ່ລະບຸຕົວຕົນ ໄປຫາເຊີບເວີຂອງພວກເຮົາເອງ. ປິດມັນເພື່ອຢຸດການສົ່ງ ແລະ ລຶບອອກຈາກອຸປະກອນນີ້."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ສົ່ງຈຳນວນການເປີດແອັບ ແລະ ເວລາຫຼິ້ນແບບບໍ່ລະບຸຕົວຕົນ ໄປຫາເຊີບເວີຂອງພວກເຮົາເອງ. ປິດມັນເພື່ອຢຸດການສົ່ງ ແລະ ລຶບອອກຈາກອຸປະກອນນີ້.",
+ "From the next game. This one goes to %d.": "ມີຜົນຕັ້ງແຕ່ເກມໜ້າ. ເກມນີ້ຫຼິ້ນຮອດ %d."
 }

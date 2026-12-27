@@ -13,9 +13,10 @@ extends RefCounted
 ## Cards are ints 0..23: suit = c / 6 (clubs, diamonds, hearts, spades),
 ## rank = c % 6 (0 is the nine, 2 the jack, 5 the ace).
 
+const I18n = preload("res://scripts/i18n.gd")
+
 const SUITS := ["C", "D", "H", "S"]
 const RANKS := ["9", "10", "J", "Q", "K", "A"]
-const GLYPHS := ["♣", "♦", "♥", "♠"]
 const SUIT_WORDS := ["clubs", "diamonds", "hearts", "spades"]
 const RANK_WORDS := ["nine", "ten", "jack", "queen", "king", "ace"]
 const JACK := 2
@@ -62,12 +63,13 @@ static func deck() -> Array:
 	return d
 
 
+## In words: no bundled font has the suit symbols.
 static func name_card(c: int) -> String:
-	return RANKS[rank(c)] + GLYPHS[suit(c)]
+	return I18n.t("%s of %s") % [I18n.t(RANK_WORDS[rank(c)]), suit_word(suit(c))]
 
 
-static func words(c: int) -> String:
-	return "%s of %s" % [RANK_WORDS[rank(c)], SUIT_WORDS[suit(c)]]
+static func suit_word(s: int) -> String:
+	return I18n.t(SUIT_WORDS[s])
 
 
 static func is_right(c: int, trump: int) -> bool:
@@ -96,12 +98,12 @@ static func power(c: int, trump: int) -> int:
 	return rank(c) + (10 if is_trump(c, trump) else 0)
 
 
-## Short name that says a bower is a bower.
+## A bower goes by its own name.
 static func call_name(c: int, trump: int) -> String:
 	if is_right(c, trump):
-		return "%s (right bower)" % name_card(c)
+		return I18n.t("right bower")
 	if is_left(c, trump):
-		return "%s (left bower)" % name_card(c)
+		return I18n.t("left bower")
 	return name_card(c)
 
 
@@ -146,10 +148,10 @@ static func illegal_reason(hand: Array, trick: Array, trump: int, c: int) -> Str
 		return ""
 	var led := eff_suit(trick[0], trump)
 	if led == trump:
-		return "Follow trump (%s) while you hold one." % SUIT_WORDS[trump]
+		return I18n.t("Follow trump (%s) while you hold one.") % suit_word(trump)
 	if is_left(c, trump):
-		return "That jack counts as trump now. Follow %s." % SUIT_WORDS[led]
-	return "Follow %s while you hold one." % SUIT_WORDS[led]
+		return I18n.t("That jack counts as trump now. Follow %s.") % suit_word(led)
+	return I18n.t("Follow %s while you hold one.") % suit_word(led)
 
 
 ## True when card a beats card b in a trick whose led suit is `led`.
@@ -210,22 +212,18 @@ static func score_hand(tricks: Array, maker: int, alone: bool) -> Dictionary:
 	var march := took == 5
 	if euchred:
 		delta[1 - mt] = 2
-		lines[1 - mt].append({"text": "Euchred them", "pts": 2})
-		lines[mt].append({"text": "Called, took %d" % took, "pts": 0})
+		lines[1 - mt].append({"text": I18n.t("Euchred them"), "pts": 2})
+		lines[mt].append({"text": I18n.t("Called, took %d") % took, "pts": 0})
 	elif march:
 		var pts := 4 if alone else 2
 		delta[mt] = pts
-		lines[mt].append({"text": "All 5 tricks%s" % (" alone" if alone else ""), "pts": pts})
-		lines[1 - mt].append({"text": "Took 0", "pts": 0})
+		lines[mt].append({"text": I18n.t("All 5 tricks, alone") if alone else I18n.t("All 5 tricks"), "pts": pts})
+		lines[1 - mt].append({"text": I18n.t("Took %d") % 0, "pts": 0})
 	else:
 		delta[mt] = 1
-		lines[mt].append({"text": "Called, took %d" % took, "pts": 1})
-		lines[1 - mt].append({"text": "Took %d" % (5 - took), "pts": 0})
+		lines[mt].append({"text": I18n.t("Called, took %d") % took, "pts": 1})
+		lines[1 - mt].append({"text": I18n.t("Took %d") % (5 - took), "pts": 0})
 	return {"delta": delta, "euchred": euchred, "march": march, "lines": lines, "maker_team": mt}
-
-
-static func seat_word(s: int) -> String:
-	return ["you", "West", "Partner", "East"][s]
 
 
 ## Winning team index, or -1 while the game goes on.

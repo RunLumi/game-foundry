@@ -148,5 +148,6 @@
  "Undone.": "செயல் நீக்கப்பட்டது.",
  "%s, place %d, %s%d points": "%s, இடம் %d, %s%d புள்ளிகள்",
  "Share anonymous usage statistics": "அநாமதேய பயன்பாட்டுப் புள்ளிவிவரங்களைப் பகிர்",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ஆப் திறக்கப்பட்ட எண்ணிக்கை மற்றும் விளையாட்டு நேரத்தின் அநாமதேய எண்ணிக்கைகளை எங்கள் சொந்த சர்வருக்கு அனுப்புகிறது. அனுப்புவதை நிறுத்தவும் இந்தச் சாதனத்திலிருந்து நீக்கவும் இதை அணைக்கவும்."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ஆப் திறக்கப்பட்ட எண்ணிக்கை மற்றும் விளையாட்டு நேரத்தின் அநாமதேய எண்ணிக்கைகளை எங்கள் சொந்த சர்வருக்கு அனுப்புகிறது. அனுப்புவதை நிறுத்தவும் இந்தச் சாதனத்திலிருந்து நீக்கவும் இதை அணைக்கவும்.",
+ "From the next game. This one goes to %d.": "அடுத்த விளையாட்டிலிருந்து. இது %d வரை."
 }

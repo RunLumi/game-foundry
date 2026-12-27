@@ -148,5 +148,6 @@
  "Undone.": "Poništeno.",
  "%s, place %d, %s%d points": "%s, mesto %d, %s%d poena",
  "Share anonymous usage statistics": "Дели анонимну статистику коришћења",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Шаље на наш сопствени сервер анонимне бројеве отварања апликације и времена играња. Искључите да бисте зауставили слање и избрисали их са овог уређаја."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Шаље на наш сопствени сервер анонимне бројеве отварања апликације и времена играња. Искључите да бисте зауставили слање и избрисали их са овог уређаја.",
+ "From the next game. This one goes to %d.": "Од следеће игре. Ова иде до %d."
 }

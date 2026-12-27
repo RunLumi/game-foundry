@@ -158,8 +158,8 @@ func _run() -> void:
 	btn.pressed.emit()
 	await _settle(2)
 	var labels := _sheet_labels(scene)
-	var who: String = "you" if lt["winner"] == 0 else str(scene.seat_name(lt["winner"]))
-	expect(labels.has("Won by %s" % who), "the sheet says Won by %s (%s)" % [who, labels])
+	var won: String = "You won the trick." if lt["winner"] == 0 else "%s won the trick." % scene.seat_name(lt["winner"])
+	expect(labels.has(won), "the sheet says \"%s\" (%s)" % [won, labels])
 	var seat_order: Array[String] = []
 	for l in labels:
 		if l in SEAT_NAMES:

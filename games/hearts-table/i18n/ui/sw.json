@@ -148,5 +148,6 @@
  "Undone.": "Imetenduliwa.",
  "%s, place %d, %s%d points": "%s, nafasi %d, %s%d pointi",
  "Share anonymous usage statistics": "Shiriki takwimu za matumizi bila kutambulisha",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Hutuma hesabu zisizotambulisha za mara programu inapofunguliwa na muda wa kucheza kwa seva yetu wenyewe. Zima ili kuacha kutuma na kuzifuta kwenye kifaa hiki."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Hutuma hesabu zisizotambulisha za mara programu inapofunguliwa na muda wa kucheza kwa seva yetu wenyewe. Zima ili kuacha kutuma na kuzifuta kwenye kifaa hiki.",
+ "From the next game. This one goes to %d.": "Kuanzia mchezo ujao. Huu unaishia %d."
 }

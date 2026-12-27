@@ -148,5 +148,6 @@
  "Undone.": "Naibalik.",
  "%s, place %d, %s%d points": "%s, pwesto %d, %s%d puntos",
  "Share anonymous usage statistics": "Ibahagi ang anonymous na istatistika ng paggamit",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Nagpapadala ng anonymous na bilang ng pagbukas ng app at oras ng paglalaro sa sarili naming server. I-off ito para itigil ang pagpapadala at burahin ang mga ito sa device na ito."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Nagpapadala ng anonymous na bilang ng pagbukas ng app at oras ng paglalaro sa sarili naming server. I-off ito para itigil ang pagpapadala at burahin ang mga ito sa device na ito.",
+ "From the next game. This one goes to %d.": "Mula sa susunod na laro. Hanggang %d ang larong ito."
 }

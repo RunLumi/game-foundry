@@ -148,5 +148,6 @@
  "Undone.": "Angret.",
  "%s, place %d, %s%d points": "%s, plass %d, %s%d poeng",
  "Share anonymous usage statistics": "Del anonym bruksstatistikk",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sender anonyme tellinger av appåpninger og spilletid til vår egen server. Slå av for å stoppe sendingen og slette dem fra denne enheten."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sender anonyme tellinger av appåpninger og spilletid til vår egen server. Slå av for å stoppe sendingen og slette dem fra denne enheten.",
+ "From the next game. This one goes to %d.": "Fra neste spill. Dette går til %d."
 }

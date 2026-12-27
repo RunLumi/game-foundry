@@ -29,14 +29,16 @@ func _initialize() -> void:
 	const H := 2
 	const S := 3
 	expect(R.deck().size() == 24, "24 cards")
-	expect(R.name_card(card("AS")) == "A♠" and R.name_card(card("10H")) == "10♥", "card names")
-	expect(R.words(card("QD")) == "queen of diamonds", "card words")
+	expect(R.name_card(card("AS")) == "ace of spades" and R.name_card(card("10H")) == "ten of hearts", "card names")
+	expect(R.name_card(card("QD")) == "queen of diamonds", "card words")
 	expect(R.same_colour(C) == S and R.same_colour(H) == D, "same-colour suits")
 	# Bowers: hearts trump, jack of diamonds is the left bower.
 	expect(R.is_right(card("JH"), H) and R.is_left(card("JD"), H), "bowers for hearts")
 	expect(R.eff_suit(card("JD"), H) == H and R.eff_suit(card("JD"), C) == D, "left bower follows trump only")
 	expect(R.power(card("JH"), H) > R.power(card("JD"), H) and R.power(card("JD"), H) > R.power(card("AH"), H), "right > left > ace")
-	expect(R.call_name(card("JD"), H).contains("left bower"), "left bower is named")
+	expect(R.call_name(card("JD"), H) == "left bower", "left bower is named")
+	expect(R.call_name(card("JH"), H) == "right bower", "right bower is named")
+	expect(R.call_name(card("QD"), H) == "queen of diamonds", "other cards keep their name")
 	# Following suit: the left bower is trump, not its printed suit.
 	var hand := cards(["JD", "9D", "AH", "KC", "10S"])
 	expect(R.legal(hand, cards(["QD"]), H) == cards(["9D"]), "left bower does not follow diamonds")

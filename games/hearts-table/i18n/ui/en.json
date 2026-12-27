@@ -148,5 +148,6 @@
  "Undone.": "Undone.",
  "%s, place %d, %s%d points": "%s, place %d, %s%d points",
  "Share anonymous usage statistics": "Share anonymous usage statistics",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.",
+ "From the next game. This one goes to %d.": "From the next game. This one goes to %d."
 }

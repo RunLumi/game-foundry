@@ -148,5 +148,6 @@
  "Undone.": "Ontdoen.",
  "%s, place %d, %s%d points": "%s, plek %d, %s%d punte",
  "Share anonymous usage statistics": "Deel anonieme gebruikstatistieke",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Stuur anonieme tellings van toepassingsopeninge en speeltyd na ons eie bediener. Skakel dit af om die stuur te stop en dit van hierdie toestel te verwyder."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Stuur anonieme tellings van toepassingsopeninge en speeltyd na ons eie bediener. Skakel dit af om die stuur te stop en dit van hierdie toestel te verwyder.",
+ "From the next game. This one goes to %d.": "Vanaf die volgende spel. Hierdie een gaan tot %d."
 }

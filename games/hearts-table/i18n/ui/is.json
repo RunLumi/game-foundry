@@ -148,5 +148,6 @@
  "Undone.": "Afturkallað.",
  "%s, place %d, %s%d points": "%s, sæti %d, %s%d stig",
  "Share anonymous usage statistics": "Deila nafnlausum notkunartölum",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sendir nafnlausar talningar á opnunum forritsins og leiktíma á okkar eigin netþjón. Slökktu á þessu til að hætta sendingum og eyða þeim úr þessu tæki."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sendir nafnlausar talningar á opnunum forritsins og leiktíma á okkar eigin netþjón. Slökktu á þessu til að hætta sendingum og eyða þeim úr þessu tæki.",
+ "From the next game. This one goes to %d.": "Frá næsta leik. Þessi fer upp í %d."
 }

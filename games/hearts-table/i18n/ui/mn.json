@@ -148,5 +148,6 @@
  "Undone.": "Буцаагдсан.",
  "%s, place %d, %s%d points": "%s, байр %d, %s%d оноо",
  "Share anonymous usage statistics": "Нэргүй ашиглалтын статистик хуваалцах",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Аппыг нээсэн тоо, тоглосон хугацааны нэргүй тооллогыг манай өөрийн сервер рүү илгээнэ. Илгээхийг зогсоож, энэ төхөөрөмжөөс устгахын тулд унтраана уу."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Аппыг нээсэн тоо, тоглосон хугацааны нэргүй тооллогыг манай өөрийн сервер рүү илгээнэ. Илгээхийг зогсоож, энэ төхөөрөмжөөс устгахын тулд унтраана уу.",
+ "From the next game. This one goes to %d.": "Дараагийн тоглоомоос. Энэ нь %d хүртэл."
 }

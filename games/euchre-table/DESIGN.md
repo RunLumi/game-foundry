@@ -16,7 +16,7 @@ The app opens straight into the first hand's trump call. A coach line teaches by
 2. "Follow suit. Trump beats every other suit."
 3. "Your side needs 3 of the 5 tricks."
 
-Your first card is about 2 taps in (Order up or Pass, then a card). Signature moment: the plaque stamps MADE, SET or EUCHRE and the scoring sheet shows the hand line by line.
+Your first card is about 2 taps in (Order up or Pass, then a card). Signature moment: a tick, a cross or a star stamps the plaque and the scoring sheet shows the hand line by line.
 
 ## Core loop & pacing
 Deal five each, turn one card, two calling rounds (computer seats decide in 0.6 s), five tricks (0.55 s per computer card, 0.9 s to read a finished trick), score, next hand. A game is 10 points (about 10–16 hands), or 5 for a short game. No timer; nothing moves while it is your turn.
@@ -25,7 +25,16 @@ Deal five each, turn one card, two calling rounds (computer seats decide in 0.6 
 A table record in the menu (games, won, euchres, marches) and "This game": one line per finished hand, newest first, the last 12 shown (for example "Hand 3 · ♠ · our call · Us +2"; a set hand adds "euchre"). The ledger holds at most 40 hands, is cleared by a new game and saved as an optional `ledger` key; a missing or malformed value loads as empty. No streaks, currency, energy, notifications or ads.
 
 ## Last trick
-A 48 pt icon button in the action row (two drawn card outlines, accessibility name "Last trick") opens a short sheet with the cards of the trick just collected, in play order, each with its seat name; the winning card is lifted with an amber edge and the sheet says "Won by …". It is disabled until the first trick of a hand is collected, cleared at each deal, and saved inside the hand snapshot (`last_trick`, optional) so undo and resume restore it. The "?" key explains the icon.
+A 52 px icon button in the action row (two drawn card outlines, accessibility name "Last trick") opens a short sheet with the cards of the trick just collected, in play order, each with its seat name; the winning card is lifted with an amber edge and the sheet says who won. It is disabled until the first trick of a hand is collected, cleared at each deal, and saved inside the hand snapshot (`last_trick`, optional). After the hand it opens the hand review.
+
+## Hand review and practice (1.1.0)
+Low reviews of euchre apps complain, after adverts, that deals are rigged and that the partner plays badly for no visible reason. So the score sheet offers two things:
+- **See how it was played** (`review.gd`): page 0 shows the four hands as dealt, the turned card and who named trump; pages 1 to 5 show a trick each, every computer card with the reason the computer had (`hand_log.gd`, codes from `ai.gd`). Never during a hand: a reason can give cards away.
+- **Play this deal again**: the same cards and dealer. Practice changes no score, record or list of hands; the header says so.
+The log is an optional key of the hand snapshot and is checked on load.
+
+## Length of a game
+10 or 5 points. A game that already passed the new length is never cut short: the choice waits for the next game (`next_target`), and the menu says so. In 1.0.1 the switch ended such a game without recording it.
 
 ## Visual system
 | Token | Hex | Use |
@@ -43,7 +52,12 @@ A 48 pt icon button in the action row (two drawn card outlines, accessibility na
 
 Contrast is checked live by `tests/test_contrast.gd`, also with High contrast on. Type: **Literata** (titles, scores) + **Nunito** (UI), both OFL in `fonts/`. No other catalog title uses this pairing.
 
-Marks, never colour alone: the winning card is lifted with an amber edge; unplayable cards are faded *and* lowered; rings fill with tricks won; the caller's chip carries the trump suit mark; a dash marks the partner sitting out; the trump badge is a hollow ring until trump is named, then a filled amber disc with the suit; a small "1" marks a lone caller. Every mark has an accessibility name and a line in the "?" key.
+**No suit is ever text.** The bundled fonts have no suit symbols and Godot finds no fallback on iOS: version 1.0.1 showed cards without suits and three blank buttons where trump is named (seen on the iOS simulator, 2026-12-27). Suits, icons, stamps and ticks are drawn (`marks.gd`, `kit/card_face.gd`); sentences name the suit in words. `test_symbols` guards it.
+
+Marks, never colour alone: the winning card is lifted with an amber edge; unplayable cards are faded *and* lowered; rings fill with tricks won; the caller's chip carries the trump suit; a dash marks the partner sitting out; an amber disc shows the trump suit once it is named; a small "1" marks a lone caller; a tick, a cross or a star says how the hand went for each side. Undo is an arrow, Hint a lamp, Last trick two cards. Every mark has an accessibility name and a line in the "?" key.
+
+## Windows and languages
+Designed at 375x640, three card sizes (`table.gd`): full, small, and tiny for Larger text in a short window. The play page never scrolls (`test_fit`, six window sizes). The call buttons take one line, or two lines beside the turned card when a language needs it. 76 languages (`i18n/`, machine drafts, native review pending); the table never mirrors, menus and headers do. Android Back closes the open sheet.
 
 ## Events (E2)
 | Event | Sound | Motion | Status line |
