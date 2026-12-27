@@ -151,6 +151,7 @@ class ReleaseAuditTests(unittest.TestCase):
                 plat = (r.get("platform") or "").strip()
                 state = (r.get("state") or "").strip()
                 checked = (r.get("checked") or "").strip()
+                release_setting = (r.get("release_setting") or "").strip()
                 if None in r or any(v is None for v in r.values()):
                     issues.append(f"line {idx} ({game}): wrong column count")
                 if not game:
@@ -159,6 +160,8 @@ class ReleaseAuditTests(unittest.TestCase):
                     issues.append(f"line {idx} ({game}): unexpected platform {plat!r}")
                 if not state:
                     issues.append(f"line {idx} ({game}): empty state")
+                if plat == "iOS" and release_setting.upper() == "MANUAL":
+                    issues.append(f"line {idx} ({game}): iOS release_setting must not be MANUAL")
                 if not re.match(r"^\d{4}-\d{2}-\d{2}", checked):
                     issues.append(f"line {idx} ({game}): invalid checked date {checked!r}")
         self.assertEqual(issues, [])

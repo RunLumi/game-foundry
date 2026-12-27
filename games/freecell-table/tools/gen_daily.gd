@@ -4,6 +4,7 @@ extends SceneTree
 ## Usage: godot --headless --path games/freecell-table -s tools/gen_daily.gd -- <first_day> <count>
 ## Prints "day,deal,solution_length" lines; tools/merge_daily.py writes scripts/daily_deals.gd.
 const R = preload("res://scripts/rules.gd")
+const Solver = preload("res://scripts/solver.gd")
 
 
 func _init() -> void:
@@ -14,7 +15,7 @@ func _init() -> void:
 		var found := false
 		for k in 10:
 			var n := 500000 + d * 10 + k
-			var p := R.solve(R.deal(n), 4000)
+			var p := Solver.solve(R.deal(n), 4000)
 			if not p.is_empty():
 				print("%d,%d,%d" % [d, n, p.size()])
 				found = true

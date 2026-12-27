@@ -1,37 +1,26 @@
 extends RefCounted
-## Hint search for FreeCell Table: the solver line a hint follows, its cache, and the
-## one-move guess when no sure line is found. `h` is the main scene; its hint_* vars hold the state.
+## The kept winning line that hints follow, and the one-move guess for a deal that is not known
+## to be winnable. `h` is the main scene; its hint_* vars hold the state.
 
 const R = preload("res://scripts/rules.gd")
-const BUDGET := 1000  # solver steps a hint may spend looking for a sure way out (main.hint_ms caps the time)
+
+
+## A position with its places: the line names columns and cells by number, so the same cards in
+## other places need a new line.
+static func place(st: Dictionary) -> String:
+	return str([st["cols"], st["cells"], st["found"]])
 
 
 ## The next move of the last solver line, when the player has just played its first move.
 static func cached_move(h) -> Dictionary:
-	if h.hint_line.is_empty() or R.key(h.st) != h.hint_line_key:
+	if h.hint_line.is_empty() or place(h.st) != h.hint_line_key:
 		return {}
 	h.hint_line = h.hint_line.slice(1)
 	if h.hint_line.is_empty() or not R.can_move(h.st, h.hint_line[0]):
 		h._clear_hint_line()
 		return {}
-	h.hint_line_key = R.key(h._settled(R.apply(h.st, h.hint_line[0])))
+	h.hint_line_key = place(h._settled(R.apply(h.st, h.hint_line[0])))
 	return h.hint_line[0]
-
-
-## Runs the solver from the current position and keeps its line. Returns the first move or {}.
-static func solved_move(h) -> Dictionary:
-	var k := R.key(h.st)
-	if k == h.hint_fail_key:
-		return {}
-	h.hint_solves += 1
-	var line := R.solve(R.copy(h.st), BUDGET, h.auto_home, h.hint_ms)
-	if line.is_empty():
-		h._clear_hint_line()
-		h.hint_fail_key = k
-		return {}
-	h.hint_line = line
-	h.hint_line_key = R.key(h._settled(R.apply(h.st, line[0])))
-	return line[0]
 
 
 ## The best one-move guess by score. Moves that just undo the last move are passed over unless

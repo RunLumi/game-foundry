@@ -43,7 +43,7 @@ The Unity 6.3 project previously pinned the uGUI **2.6.0** core package, which b
 
 ## Specification control (2026-11-22 v2)
 
-**Source audited at immutable SHA:** [`84713febd1e9d5921706d1916132b309b74a604f`](https://github.com/streamentry/game-foundry/commit/84713febd1e9d5921706d1916132b309b74a604f). This is a historic *audit baseline*, not a completed Unity build. The current source branch may include subsequent fixes.
+**Source audited at immutable SHA:** [`84713febd1e9d5921706d1916132b309b74a604f`](https://github.com/RunLumi/game-foundry/commit/84713febd1e9d5921706d1916132b309b74a604f). This is a historic *audit baseline*, not a completed Unity build. The current source branch may include subsequent fixes.
 
 **Responsible roles:** Product Owner; Gameplay Engineer; Unity/Release Engineer; UX & Accessibility QA; Localization Lead; independent Native Reviewer; Research Moderator; Store/Legal Owner. Roles are accountability categories, **not assigned individuals**. Each Ready feature needs a real assignee.
 
