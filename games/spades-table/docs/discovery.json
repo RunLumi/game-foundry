@@ -18,13 +18,13 @@
       ],
       "evidence": {
         "status": "observed",
-        "source": "iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
-        "metric": "top-10 rating counts for 'spades offline'",
-        "value": "#1 'Spades - Offline' 1,344 ratings, #2 34, #4 344, #9 25",
+        "source": "iTunes Search API, US, first 200 results; earlier scan: docs/research/offline-aso-keyword-scan-2026-12-13.csv",
+        "observed_on": "2026-12-27",
+        "metric": "our position and the leaders for 'spades offline'",
+        "value": "ours not among 187 results; leaders: 'Spades - Offline' 1,350 ratings (4.6), 'Spades *' 432,162 (4.64), 'Spades - Offline Card Game' 36 (4.42)",
         "coverage": "US App Store only; no popularity score, install or MAU data for this query",
-        "competitor_audit": "4 of the top 10 for 'spades offline' have under 1,500 ratings; several are not updated recently",
-        "gap": "Low-rating apps titled 'offline' rank high; whether a new app can is the thing being tested"
+        "competitor_audit": "607 recent US reviews of seven leading apps read on 2026-12-27; 297 have 1 to 3 stars. By keyword: ads 116, the computer partner or players 89, rigged or unfair deals 47 (a review can count twice).",
+        "gap": "Recurring complaint: the partner underbids, takes needless bags and breaks its own side's Nil. 1.1.0 answers with calibrated bids, play to set, and an open review of all four hands. Whether that moves search position is unknown."
       },
       "metadata_file": "games/spades-table/docs/store/en-US.json",
       "native_review": {
@@ -76,6 +76,16 @@
       "claim": "Undo, hints and a scoring sheet after every hand",
       "build_evidence": "games/spades-table/scripts/main.gd, sheets.gd",
       "test_evidence": "games/spades-table/tests/test_scene.gd, test_help_sheet.gd"
+    },
+    {
+      "claim": "See all four hands, every bid and the reason for each computer card after a hand",
+      "build_evidence": "games/spades-table/scripts/hand_log.gd, review.gd",
+      "test_evidence": "games/spades-table/tests/test_review.gd, test_reasons.gd"
+    },
+    {
+      "claim": "Play the same deal again as practice; the score stays",
+      "build_evidence": "games/spades-table/scripts/main.gd (replay_deal)",
+      "test_evidence": "games/spades-table/tests/test_practice.gd"
     }
   ],
   "web": {

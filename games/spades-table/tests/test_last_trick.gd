@@ -159,7 +159,8 @@ func _run() -> void:
 	await _settle(2)
 	var labels := _sheet_labels(scene)
 	var who: String = "you" if lt["winner"] == 0 else str(scene.seat_name(lt["winner"]))
-	expect(labels.has("Won by %s" % who), "the sheet says Won by %s (%s)" % [who, labels])
+	var won := "You won the trick." if lt["winner"] == 0 else "%s won the trick." % who
+	expect(labels.has(won), "the sheet says %s (%s)" % [won, labels])
 	var seat_order: Array[String] = []
 	for l in labels:
 		if l in SEAT_NAMES:
@@ -215,6 +216,7 @@ func _run() -> void:
 	var again := _new_scene(false)
 	expect(again.last_trick == kept, "a relaunch restores the same last trick")
 	expect(again.hands[0] == hand_before, "a relaunch restores the same hand")
+	await _settle(2)  # the scene finishes its deferred relayout before it is freed
 	again.step_timer.stop()
 	again.queue_free()
 	await _settle(1)
@@ -240,6 +242,7 @@ func _run() -> void:
 	var old := _new_scene(false)
 	expect(old.phase == saved_phase and old.hands[0] == saved_hand, "a save without last_trick still resumes the hand")
 	expect(old.last_trick.is_empty() and not old.can_peek(), "a save without last_trick has no last trick")
+	await _settle(2)
 	old.step_timer.stop()
 	old.queue_free()
 	await _settle(1)
@@ -259,6 +262,7 @@ func _run() -> void:
 		var corrupt := _new_scene(false)
 		expect(corrupt.last_trick.is_empty(), "corrupt last trick %s loads as none" % str(bad))
 		expect(corrupt.phase == saved_phase and corrupt.hands[0] == saved_hand, "corrupt last trick %s keeps the hand" % str(bad))
+		await _settle(2)  # as above: no free before the deferred relayout
 		corrupt.step_timer.stop()
 		corrupt.queue_free()
 		await _settle(1)

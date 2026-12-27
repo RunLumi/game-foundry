@@ -1,8 +1,8 @@
 extends RefCounted
 ## Spades Table heads-up display: header ("?" and Menu), team plaques, seat chips
 ## around the table, the spades-broken badge, the bid pad, the status line and the
-## action row (Undo, Hint, main key). Builds once; render() only updates. Reads
-## the host's state; changes it only through the host's methods.
+## action row (Undo, Hint, Last trick, main key). Builds once; render() only updates.
+## Reads the host's state; changes it only through the host's methods.
 
 const R = preload("res://scripts/rules.gd")
 const I18n = preload("res://scripts/i18n.gd")
@@ -10,6 +10,7 @@ const Look = preload("res://scripts/kit/skin.gd")
 const Pips = preload("res://scripts/pips.gd")
 const TableLayout = preload("res://scripts/table.gd")
 const Display = preload("res://scripts/kit/display.gd")
+const Marks = preload("res://scripts/marks.gd")
 
 const FELT := Color("#1D393E")
 const ON_FELT := Color("#EAF1EC")
@@ -23,9 +24,13 @@ const BRASS := Color("#F2C14E")
 const BRASS_EDGE := Color("#9C7417")
 const CHIP := Color("#2A4C52")
 const SHADOW := Color(0, 0, 0, 0.35)
+const BUTTON := 52.0  # the round icon buttons: 52 px, above the 44 px target floor
+const BID_MIN := 46.0  # seven of them and their gaps fill the narrowest table (347 px)
+const BID_GAP := 3
 
 var host = null
 var built := false
+var title: Label
 var title_sub: Label
 var help_btn: Button
 var menu_btn: Button
@@ -36,58 +41,54 @@ var bid_pad: GridContainer
 var bid_buttons: Array = []
 var status: Label
 var undo_btn: Button
+var undo_icon: Marks.Icon
 var hint_btn: Button
-var key_btn: Button
+var hint_icon: Marks.Icon
 var last_btn: Button
-var last_icon: LastTrickIcon
+var last_icon: Marks.Icon
+var key_btn: Button
 
 
 func _init(h) -> void:
 	host = h
 
 
-func _ghost_button(text: String, a11y: String, w: float, max_w: float = 0.0) -> Button:
+func _ghost_button(text: String, a11y: String) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 48)
+	b.custom_minimum_size = Vector2(BUTTON, BUTTON)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	# The button grows to fit its word (up to max_w), so a long word never breaks mid-word;
-	# one step down to 16 px, then anything longer wraps inside the button instead of widening the page.
-	var cap := maxf(w, max_w)
-	var fs := 18
-	var text_w: float = (host.f_ui_bold as Font).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	if text_w + 26.0 > cap:
-		fs = 16
-		text_w = (host.f_ui_bold as Font).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	b.custom_minimum_size.x = clampf(ceilf(text_w) + 26.0, w, cap)
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Look.dress(b, {"normal": Look.box(Color(0, 0, 0, 0), 24, ON_FELT.darkened(0.25), 2),
 		"hover": Look.box(CHIP, 24, ON_FELT, 2), "pressed": Look.box(BRASS, 24, BRASS_EDGE, 2),
 		"disabled": Look.box(Color(0, 0, 0, 0), 24, ON_FELT.darkened(0.6), 2),
-		"focus": Look.focus_ring(BRASS, 24), "ink": ON_FELT, "ink_disabled": ON_FELT.darkened(0.45)}, host.f_ui_bold, fs)
+		"focus": Look.focus_ring(BRASS, 24), "ink": ON_FELT, "ink_disabled": ON_FELT.darkened(0.45)}, host.f_ui_bold, 18)
 	return b
 
 
 func build_header(page: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
+	row.layout_direction = I18n.direction()
 	row.add_theme_constant_override("separation", 8)
 	page.add_child(row)
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", -2)
 	row.add_child(titles)
-	var title := Look.label(titles, I18n.t("Spades Table"), host.f_title, 28, ON_FELT)
-	title.accessibility_name = I18n.t("Spades Table")
+	title = Look.label(titles, "Spades Table", host.f_title, 26, ON_FELT)
+	title.accessibility_name = "Spades Table"
 	title_sub = Look.label(titles, "", host.f_ui, 16, ON_FELT.darkened(0.1))
-	help_btn = _ghost_button("?", I18n.t("Help"), 48)
-	help_btn.add_theme_font_override("font", host.f_title)
-	help_btn.add_theme_font_size_override("font_size", 24)
+	title_sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	help_btn = _ghost_button("?", I18n.t("Help"))
+	# Without fallbacks: a tall script (Burmese) would stretch the round button.
+	help_btn.add_theme_font_override("font", Look.font("res://fonts/Alegreya-Variable.ttf", 700))
+	help_btn.add_theme_font_size_override("font_size", 20)
 	help_btn.pressed.connect(func() -> void:
 		host.motion.press(help_btn)
 		host.sheets.open_help())
 	row.add_child(help_btn)
-	menu_btn = _ghost_button(I18n.t("Menu"), I18n.t("Open menu"), 84, 136)
+	menu_btn = _ghost_button("", I18n.t("Open menu"))
+	menu_btn.add_child(Marks.Icon.new("menu", ON_FELT))
 	menu_btn.pressed.connect(func() -> void:
 		host.motion.press(menu_btn)
 		host.sheets.open_menu())
@@ -96,6 +97,7 @@ func build_header(page: VBoxContainer) -> void:
 
 func build_scores(page: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
+	row.layout_direction = I18n.direction()
 	row.add_theme_constant_override("separation", 10)
 	page.add_child(row)
 	for t in 2:
@@ -118,11 +120,14 @@ func build_scores(page: VBoxContainer) -> void:
 		sq.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		sq.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		top.add_child(sq)
-		var bags_l := Look.label(top, "", host.f_ui_bold, 16, INK, HORIZONTAL_ALIGNMENT_RIGHT)
+		var bags_l := Look.label(top, "", host.f_ui_bold, 16, INK, HORIZONTAL_ALIGNMENT_RIGHT, false)
 		bags_l.size_flags_horizontal = Control.SIZE_SHRINK_END
 		var mid := HBoxContainer.new()
 		v.add_child(mid)
-		var num := Look.label(mid, "0", host.f_num, 32, col, HORIZONTAL_ALIGNMENT_LEFT, false)
+		# Digits only, so no fallback fonts: a tall script (Burmese) would double the height.
+		var digits := Look.font("res://fonts/Alegreya-Variable.ttf", 800, {}, {"lnum": 1, "tnum": 1})
+		var num := Look.label(mid, "0", digits, 32, col, HORIZONTAL_ALIGNMENT_LEFT, false)
+		num.text_direction = Control.TEXT_DIRECTION_LTR  # a minus stays before its number in Arabic
 		# MADE or SET (or a longer translation) wraps inside the plaque instead of widening the page.
 		var stamp := Look.label(mid, "", host.f_title, 20, col, HORIZONTAL_ALIGNMENT_RIGHT)
 		# It takes the room beside the score, so a long word steps down in size and only
@@ -149,7 +154,7 @@ func build_table(table: Control) -> void:
 	table.add_child(felt)
 	for s in [1, 2, 3]:
 		var box := PanelContainer.new()
-		box.add_theme_stylebox_override("panel", Look.box(CHIP, 12, Color("#3F6B72"), 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(8, 4, 8, 4)))
+		box.add_theme_stylebox_override("panel", Look.box(CHIP, 12, Color("#3F6B72"), 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(4, 4, 4, 4)))
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.custom_minimum_size = Vector2(TableLayout.CHIP_W, 0)
 		table.add_child(box)
@@ -168,19 +173,23 @@ func build_table(table: Control) -> void:
 	spade_badge = SpadeBadge.new()
 	spade_badge.ink = ON_FELT
 	spade_badge.lit = BRASS
-	spade_badge.font = host.f_num
+	spade_badge.hollow = Color("#24474D")  # the table felt
 	spade_badge.size = Vector2(36, 36)
 	table.add_child(spade_badge)
 	bid_pad = GridContainer.new()
 	bid_pad.columns = 7
-	bid_pad.add_theme_constant_override("h_separation", 6)
-	bid_pad.add_theme_constant_override("v_separation", 6)
+	bid_pad.add_theme_constant_override("h_separation", BID_GAP)
+	bid_pad.add_theme_constant_override("v_separation", BID_GAP)
 	table.add_child(bid_pad)
 	for n in 14:
 		var b := Button.new()
 		b.text = I18n.t("Nil") if n == 0 else str(n)
 		b.accessibility_name = I18n.t("Bid Nil") if n == 0 else I18n.t("Bid %d") % n
-		b.custom_minimum_size = Vector2(44, 44)
+		# The grid's width never grows with a long word: the text clips with an
+		# ellipsis, and the accessible name above says it in full.
+		b.clip_text = true
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		b.custom_minimum_size = Vector2(BID_MIN, BID_MIN)
 		b.toggle_mode = false
 		b.pressed.connect(func() -> void:
 			host.motion.press(b)
@@ -199,12 +208,38 @@ func _clip_name(l: Label) -> void:
 	l.accessibility_name = l.text
 
 
+## A bid label is 18 px; a longer one ("Nil" in some languages) steps down to the 16 px floor.
+## Bigger bid buttons where the table has room (table.gd measures it).
+func size_bids(to: Vector2, columns: int) -> void:
+	bid_pad.columns = columns
+	if (bid_buttons[0] as Button).custom_minimum_size == to:
+		return
+	for b in bid_buttons:
+		(b as Button).custom_minimum_size = to
+		_dress_bid(b, host.bid_pick == bid_buttons.find(b), false)
+
+
+func _bid_font_size(b: Button) -> int:
+	var f := host.f_ui_bold as Font
+	for px in [22, 18]:
+		if px == 22 and b.custom_minimum_size.y < 54.0:
+			continue
+		if f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x <= b.custom_minimum_size.x - 10.0:
+			return px
+	return 16
+
+
 func _dress_bid(b: Button, picked: bool, suggested: bool) -> void:
 	var fill := BRASS if picked else IVORY
 	var edge := INK if suggested else (BRASS_EDGE if picked else Color("#9DB7B2"))
 	var w := 3 if suggested or picked else 1
-	Look.dress(b, {"normal": Look.box(fill, 10, edge, w), "hover": Look.box(fill.lightened(0.05), 10, INK, 2),
-		"pressed": Look.box(BRASS, 10, BRASS_EDGE, 2), "focus": Look.focus_ring(BRASS, 10), "ink": INK}, host.f_ui_bold, 16 if b.text == "Nil" else 18)
+	var pad := Vector4(3, 4, 3, 4)  # the default side padding would cut "10" and "Nil"
+	Look.dress(b, {"normal": _bid_box(fill, edge, w, pad), "hover": _bid_box(fill.lightened(0.05), INK, 2, pad),
+		"pressed": _bid_box(BRASS, BRASS_EDGE, 2, pad), "focus": Look.focus_ring(BRASS, 10), "ink": INK}, host.f_ui_bold, _bid_font_size(b))
+
+
+func _bid_box(fill: Color, edge: Color, w: int, pad: Vector4) -> StyleBoxFlat:
+	return Look.box(fill, 10, edge, w, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad)
 
 
 func build_status(page: VBoxContainer) -> void:
@@ -216,29 +251,37 @@ func build_status(page: VBoxContainer) -> void:
 
 func build_actions(page: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+	row.layout_direction = I18n.direction()
+	row.add_theme_constant_override("separation", 8)
 	page.add_child(row)
-	undo_btn = _ghost_button(I18n.t("Undo"), I18n.t("Undo"), 80, 112)
+	undo_btn = _ghost_button("", I18n.t("Undo"))
+	undo_icon = Marks.Icon.new("undo", ON_FELT)
+	undo_btn.add_child(undo_icon)
 	undo_btn.pressed.connect(func() -> void:
 		host.motion.press(undo_btn)
 		host.undo())
 	row.add_child(undo_btn)
-	hint_btn = _ghost_button(I18n.t("Hint"), I18n.t("Hint"), 80, 112)
+	hint_btn = _ghost_button("", I18n.t("Hint"))
+	hint_icon = Marks.Icon.new("hint", ON_FELT)
+	hint_btn.add_child(hint_icon)
 	hint_btn.pressed.connect(func() -> void:
 		host.motion.press(hint_btn)
 		host.hint())
 	row.add_child(hint_btn)
-	last_btn = _ghost_button("", I18n.t("Last trick"), 44)
-	last_icon = LastTrickIcon.new()
+	last_btn = _ghost_button("", I18n.t("Last trick"))
+	last_icon = Marks.Icon.new("last", ON_FELT)
 	last_btn.add_child(last_icon)
 	last_btn.pressed.connect(func() -> void:
 		host.motion.press(last_btn)
-		host.sheets.open_last_trick())
+		if host.phase == "hand_end" and not host.hand_log.is_empty():
+			host.sheets.open_review(13)
+		else:
+			host.sheets.open_last_trick())
 	row.add_child(last_btn)
 	key_btn = Button.new()
-	key_btn.custom_minimum_size = Vector2(0, 52)
+	key_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a second line, never a wider row
+	key_btn.custom_minimum_size = Vector2(0, 56)
 	key_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	key_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Look.dress(key_btn, {"normal": Look.key(COPPER, 14, COPPER_EDGE, 4), "hover": Look.key(COPPER.lightened(0.08), 14, COPPER_EDGE, 4),
 		"pressed": Look.box(COPPER_EDGE, 14, COPPER_EDGE, 1), "disabled": Look.box(Color("#3F6166"), 14, Color("#3F6166"), 1),
 		"focus": Look.focus_ring(ON_FELT, 14), "ink": INK, "ink_disabled": ON_FELT}, host.f_ui_bold, 20)
@@ -262,13 +305,14 @@ func _on_key() -> void:
 
 func render() -> void:
 	var phase: String = host.phase
-	title_sub.text = I18n.t("Hand %d · to %d") % [host.hand_no, host.target]
+	title_sub.text = I18n.t("Practice: the score stays.") if host.practice else I18n.t("Hand %d · to %d") % [host.hand_no, host.target]
+	title_sub.accessibility_name = title_sub.text
 	for t in 2:
 		var p: Dictionary = plaques[t]
 		(p["num"] as Label).text = str(host.scores[t])
 		(p["num"] as Label).accessibility_name = I18n.t("%s score %d") % [I18n.t("Us") if t == 0 else I18n.t("Them"), host.scores[t]]
 		(p["bags"] as Label).text = str(host.bags[t])
-		(p["bags"] as Label).accessibility_name = I18n.t("%d bags") % host.bags[t]
+		(p["bags"] as Label).accessibility_name = (I18n.t("%d bag") if host.bags[t] == 1 else I18n.t("%d bags")) % host.bags[t]
 		var b0: int = host.bids[t]
 		var b1: int = host.bids[t + 2]
 		var team_bid := -1 if b0 < 0 or b1 < 0 else R.contract(host.bids, t)
@@ -281,14 +325,18 @@ func render() -> void:
 	spade_badge.set_broken(host.broken)
 	var bidding: bool = phase == "bid" and host.turn == 0
 	bid_pad.visible = bidding
+	spade_badge.visible = not bidding  # spades cannot be broken yet, and the pad needs the room
 	for n in 14:
 		var b: Button = bid_buttons[n]
 		_dress_bid(b, host.bid_pick == n, false)
 	status.text = host.status_text()
 	undo_btn.disabled = not host.can_undo()
-	last_btn.disabled = not host.can_peek()
-	last_icon.set_lit(host.can_peek())
+	undo_icon.set_lit(not undo_btn.disabled)
 	hint_btn.disabled = not ((phase == "bid" or phase == "play") and host.turn == 0)
+	hint_icon.set_lit(not hint_btn.disabled)
+	var review_ready: bool = phase == "hand_end" and not host.hand_log.is_empty()
+	last_btn.disabled = not (host.can_peek() or review_ready)
+	last_icon.set_lit(not last_btn.disabled)
 	key_btn.disabled = false
 	match phase:
 		"bid":
@@ -305,8 +353,7 @@ func render() -> void:
 	_fit_key_text()
 
 
-## The key button keeps one line where it can: 20 px, then down to the 16 px floor; only
-## then does a long translation wrap (two 16 px lines still fit the 52 px button).
+## The key keeps its words whole and takes two lines at most: 20 px, then down to the 16 px floor.
 func _fit_key_text() -> void:
 	var room := key_btn.size.x - 28.0
 	if room <= 0.0:
@@ -314,10 +361,17 @@ func _fit_key_text() -> void:
 	var f := host.f_ui_bold as Font
 	var scale: float = Display.LARGE_SCALE if Display.large_text else 1.0
 	var fs := int(round(20 * scale))
-	while fs > 16 and f.get_string_size(key_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+	while fs > 16 and not _key_fits(f, fs, room):
 		fs -= 1
 	key_btn.set_meta(&"_display_px", maxi(16, int(round(fs / scale))))
 	key_btn.add_theme_font_size_override("font_size", fs)
+
+
+func _key_fits(f: Font, fs: int, room: float) -> bool:
+	for word in key_btn.text.split(" "):
+		if f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+			return false
+	return f.get_multiline_string_size(key_btn.text, HORIZONTAL_ALIGNMENT_LEFT, room, fs).y <= f.get_height(fs) * 2.2
 
 
 ## The hand-end mark on each plaque: MADE or SET.
@@ -356,42 +410,13 @@ func clear_stamps() -> void:
 		(p["stamp"] as Label).visible = false
 
 
-## Last-trick icon: two overlapping card outlines and a small curved arrow.
-class LastTrickIcon:
-	extends Control
-	var ink := ON_FELT
-	var lit := true
-	var card := Vector2(16, 22)
-
-	func _init() -> void:
-		custom_minimum_size = Vector2(28, 28)
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	func set_lit(on: bool) -> void:
-		if on != lit:
-			lit = on
-			queue_redraw()
-
-	func _draw() -> void:
-		var c := size * 0.5
-		var col := ink if lit else ink.darkened(0.45)
-		_card(c + Vector2(-3, -3), -0.2, col)
-		_card(c + Vector2(4, 2), 0.16, col)
-		draw_arc(c + Vector2(0, 11), 9.0, PI * 1.15, PI * 1.85, 16, col, 2.0, true)
-
-	func _card(center: Vector2, angle: float, col: Color) -> void:
-		draw_set_transform(center, angle, Vector2.ONE)
-		draw_style_box(Look.box(Color(0, 0, 0, 0), 3, col, 2), Rect2(-card * 0.5, card))
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-
-
-## Round badge: hollow ring before spades are broken, filled once they are.
+## Round badge: a hollow spade before spades are broken (the middle shows the felt under it),
+## a brass disc with an ink spade once they are.
 class SpadeBadge:
 	extends Control
 	var ink := Color.WHITE
 	var lit := Color.YELLOW
-	var font: Font = null
+	var hollow := Color("#24474D")
 	var broken := false
 
 	func set_broken(on: bool) -> void:
@@ -409,6 +434,6 @@ class SpadeBadge:
 		if broken:
 			draw_circle(c, r, lit)
 		draw_arc(c, r, 0, TAU, 32, lit if broken else ink, 2.0, true)
-		var f: Font = font if font != null else get_theme_default_font()
-		var gs := f.get_string_size("♠", HORIZONTAL_ALIGNMENT_LEFT, -1, 22)
-		draw_string(f, c + Vector2(-gs.x * 0.5, 8), "♠", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#1E2629") if broken else Color(ink, 0.8))
+		Marks.spade(self, c, r * 1.15, Color("#1E2629") if broken else ink)
+		if not broken:
+			Marks.spade(self, c, r * 0.72, hollow)

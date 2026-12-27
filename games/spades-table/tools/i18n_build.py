@@ -24,6 +24,8 @@ PLACEHOLDER = re.compile(r"%0?\d*[ds]")
 # Words that may stay the same as English in a translation (names, symbols, loanwords).
 SAME_OK = {"Spades Table", "Menu", "Nil", "Status", "Language", "Sound", "Vibration", "Help", "Undo", "Hint",
            "Play", "Partner", "West", "Spades", "Hand", "OK", "Device language"}
+# Words that really are the same in that language (as in games/hearts-table/tools/i18n_build.py).
+SAME_IN = {"da": {"Support"}, "de": {"Support"}, "sv": {"Support"}}
 
 
 def problems(lang: str, source: dict) -> list[str]:
@@ -47,7 +49,7 @@ def problems(lang: str, source: dict) -> list[str]:
             out.append(f"{lang}: too long for {key!r} ({len(value)} chars)")
         if "|" in value:
             out.append(f"{lang}: context prefix leaked into {key!r}")
-        if value == english and key not in SAME_OK and not key.startswith("%"):
+        if value == english and key not in SAME_OK and key not in SAME_IN.get(lang, ()) and not key.startswith("%"):
             out.append(f"{lang}: still English: {key!r}")
     extra = set(data) - set(source)
     if extra:

@@ -21,6 +21,7 @@ const SIZES := [Vector2i(375, 667), Vector2i(414, 896)]
 const MIN_PT := 44.0
 ## Enforced floor on shipped languages. Set to 31 once every language has its table.
 const REQUIRE_MIN_LANGS := 31
+const PARTS := 4  # the work is split in four: test_locales_b, _c and _d take the other parts
 ## The release target: English plus 30 languages.
 const RELEASE_LANGUAGES := 30
 const PLACEHOLDER := "%0?\\d*[ds]"
@@ -29,6 +30,7 @@ var failures: int = 0
 var english: Dictionary = {}
 var rx := RegEx.create_from_string(PLACEHOLDER)
 var reported: Dictionary = {}
+var part := 0
 
 
 func expect(ok: bool, message: String) -> void:
@@ -94,6 +96,8 @@ func _texts(node: Node) -> Array:
 
 func _check_screen(scene: Node, loc: String, where: String, translated: Dictionary) -> void:
 	var width: float = scene.get_viewport().get_visible_rect().size.x
+	if scene.sheets.page == "":
+		expect(scene.page.get_combined_minimum_size().y <= scene.scroll.size.y + 0.5, "%s %s: the page does not scroll (%d > %d)" % [loc, where, int(scene.page.get_combined_minimum_size().y), int(scene.scroll.size.y)])
 	var english_only: Dictionary = {}
 	for key in english:
 		if String(translated.get(key, english[key])) != String(english[key]):
@@ -148,6 +152,21 @@ func _plaque_spacing(scene: Node, loc: String) -> void:
 		expect(name_r.position.y < num_r.position.y, "%s: a seat name sits above its score" % loc)
 
 
+## Store builds add this switch through the telemetry autoload; test builds have none, so it is
+## added here the same way.
+func _add_statistics_switch(scene: Node) -> void:
+	var anchor: Node = scene.sheet_layer.find_child("DisplayHighContrastToggle", true, false)
+	expect(anchor != null, "the menu has the switch that the statistics switch follows")
+	if anchor == null:
+		return
+	var b := anchor.duplicate(0) as Button
+	b.name = "TelemetryShareToggle"
+	b.text = "Share anonymous usage statistics"
+	b.accessibility_name = b.text
+	anchor.get_parent().add_child(b)
+	expect(b.text == String(TranslationServer.translate("Share anonymous usage statistics")) and b.accessibility_name == b.text, "the statistics switch speaks %s" % TranslationServer.get_locale())
+
+
 func _run() -> void:
 	Display.clear_saved()
 	var locales := _table_checks()
@@ -157,7 +176,10 @@ func _run() -> void:
 	await _settle(6)
 	locales.sort()
 	var unreadable: Array = []
-	for loc in locales:
+	for k in locales.size():
+		if k % PARTS != part:
+			continue
+		var loc: String = locales[k]
 		var t := TranslationServer.get_translation_object(loc)
 		var translated: Dictionary = {}
 		for key in english:
@@ -177,10 +199,11 @@ func _run() -> void:
 				root.size = size
 				var where := "%dx%d%s" % [size.x, size.y, " large" if large else ""]
 				scene.sheets.open_menu()
+				_add_statistics_switch(scene)
 				Display.apply(scene)
 				await _settle()
 				_check_screen(scene, loc, where + " menu", translated)
-				for m in ["bid", "mid", "help", "hand", "win", "last"]:
+				for m in ["bid", "mid", "nil", "practice", "help", "hand", "review", "review_deal", "last", "win", "menu"]:
 					scene.sheets.close_sheets()
 					scene.qa_mode(m)
 					Display.apply(scene)
@@ -194,7 +217,7 @@ func _run() -> void:
 			await _settle()
 			_check_screen(scene, loc, "language list", translated)
 	# A device locale that ships nothing falls back to English; regional ones find their table.
-	for pair in [["de_AT", "de"], ["pt_PT", "pt"], ["pt_BR", "pt_BR"], ["es_AR", "es_MX"], ["es_ES", "es"],
+	for pair in [["de_AT", "de"], ["pt_PT", "pt"], ["pt_BR", "pt_BR"], ["es_AR", "es_MX"], ["es_ES", "es"], ["es_MX", "es_MX"], ["fr_FR", "fr"], ["fr_CA", "fr_CA"],
 			["zh_CN", "zh_Hans"], ["zh_Hant_TW", "zh_Hant"], ["zh_TW", "zh_Hant"], ["nn_NO", "nb"], ["xx_YY", "en"]]:
 		expect(I18n.best_match(pair[0]) == pair[1], "device locale %s maps to %s (got %s)" % [pair[0], pair[1], I18n.best_match(pair[0])])
 	# Right to left scripts mirror the menus; the card table keeps its seats.

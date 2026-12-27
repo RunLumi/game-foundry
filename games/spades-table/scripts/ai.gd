@@ -1,7 +1,7 @@
 extends RefCounted
 ## Spades Table computer players: bidding and card play from what a seated player
 ## can see (own hand, bids, cards played, who showed out of a suit). Every choice
-## comes with a one-sentence reason, which the player's Hint uses too. Pure.
+## comes with a reason code (hand_log.gd has the words), which the Hint uses too. Pure.
 ##
 ## Context dictionary for play: hand, seat, trick (cards in play order), leader,
 ## bids[4], tricks[4], broken, seen (every card played this hand, current trick too),
@@ -9,6 +9,17 @@ extends RefCounted
 
 const R = preload("res://scripts/rules.gd")
 const I18n = preload("res://scripts/i18n.gd")
+# The other team counts as at risk when its unmade tricks are at most this many
+# more than the tricks left in the hand.
+const SET_SLACK := 1
+# Added to the estimate before rounding to a bid; hands under 3 tricks get BID_BIAS_LOW. Tuned for
+# points, not for the average: a missed bid costs far more than a bag, so a bid that matched the
+# average hand (0.4 and 0.5) lost 4 points a hand to version 1.0.2 (DESIGN.md, The computer players).
+const BID_BIAS := 0.1
+const BID_BIAS_LOW := 0.3
+# A lead of a six or lower can slip under the cards of a Nil bidder.
+const PROBE_RANK := 4
+const LOW_LEAD := 6  # an eight or lower counts as a low lead
 
 
 # ── bidding ─────────────────────────────────────────────────────────────────
@@ -87,7 +98,8 @@ static func choose_bid(hand: Array, partner_bid: int) -> int:
 	if partner_bid != R.NIL and nil_ok(hand):
 		return R.NIL
 	var e: float = estimate(hand)["tricks"]
-	return clampi(int(roundf(e)), 1, 13)
+	var bias := BID_BIAS_LOW if e < 3.0 else BID_BIAS
+	return clampi(int(roundf(e + bias)), 1, 13)
 
 
 ## Suggested bid and the reason, for the player's Hint.
@@ -160,7 +172,17 @@ static func _is_nil(ctx: Dictionary, seat: int) -> bool:
 	return int(ctx["bids"][seat]) == R.NIL
 
 
-## Lowest card from the shortest plain suit (to make a is_void), else lowest spade.
+## A Nil that can still be made: no trick taken yet.
+static func _live_nil(ctx: Dictionary, seat: int) -> bool:
+	return _is_nil(ctx, seat) and int(ctx["tricks"][seat]) == 0
+
+
+## Opponents of the seat, by seat number.
+static func _opponents(seat: int) -> Array:
+	return [R.next_seat(seat), (seat + 3) % 4]
+
+
+## Lowest card from the shortest plain suit (to make a suit void), else lowest spade.
 static func _discard(hand: Array, legal: Array) -> int:
 	var plain := _plain(legal)
 	if plain.is_empty():
@@ -177,16 +199,17 @@ static func _discard(hand: Array, legal: Array) -> int:
 	return best
 
 
-static func _pick(card: int, reason: String) -> Dictionary:
-	return {"card": card, "reason": reason}
+static func _pick(card: int, code: String) -> Dictionary:
+	return {"card": card, "code": code}
 
 
 # ── play ────────────────────────────────────────────────────────────────────
+## {card, code} for the seat to play.
 static func choose(ctx: Dictionary) -> Dictionary:
 	var hand: Array = ctx["hand"]
 	var legal := R.legal(hand, ctx["trick"], ctx["broken"])
 	if legal.size() == 1:
-		return _pick(legal[0], I18n.t("It is the only card you can play."))
+		return _pick(legal[0], "only")
 	if (ctx["trick"] as Array).is_empty():
 		return _lead(ctx, legal)
 	return _follow(ctx, legal)
@@ -196,22 +219,55 @@ static func _lead(ctx: Dictionary, legal: Array) -> Dictionary:
 	var hand: Array = ctx["hand"]
 	var seen: Array = ctx["seen"]
 	var seat: int = ctx["seat"]
-	if _is_nil(ctx, seat):
+	if _is_nil(ctx, seat):  # broken or not: a Nil bidder's tricks never help the contract
 		var plain := _plain(legal)
-		return _pick(lowest(plain if not plain.is_empty() else legal), I18n.t("Lead low to stay out of tricks for your Nil."))
+		var low := lowest(plain if not plain.is_empty() else legal)
+		return _pick(low, "nil_lead" if _live_nil(ctx, seat) and R.rank(low) <= LOW_LEAD else _low_code(low))
 	var masters: Array = legal.filter(func(c: int) -> bool: return is_master(c, hand, seen))
-	var opp_voids: Array = []
-	for s in [R.next_seat(seat), R.partner(R.next_seat(seat))]:
-		opp_voids.append_array(ctx["voids"][s])
+	var opp_voids := _opp_voids(ctx)
 	var safe_masters: Array = masters.filter(func(c: int) -> bool:
 		return R.suit(c) == R.SPADE or not R.suit(c) in opp_voids)
-	if _is_nil(ctx, R.partner(seat)) and not safe_masters.is_empty():
-		return _pick(highest(safe_masters), I18n.t("Lead a winner to shield your partner's Nil."))
-	if team_need(ctx) > 0 and not safe_masters.is_empty():
+	if _live_nil(ctx, R.partner(seat)) and not safe_masters.is_empty():
+		return _pick(highest(safe_masters), "shield")
+	# A Nil is tested early, while its bidder still holds high cards, and before winners are cashed.
+	var nil_seat := _live_opp_nil(ctx)
+	var probe := _probe_card(ctx, legal, nil_seat) if nil_seat >= 0 else -1
+	if probe >= 0 and R.rank(probe) <= PROBE_RANK:
+		return _pick(probe, "probe")
+	if (team_need(ctx) > 0 or _opp_at_risk(ctx)) and not safe_masters.is_empty():
 		var plain_m := _plain(safe_masters)
-		var c: int = highest(plain_m) if not plain_m.is_empty() else highest(safe_masters)
-		return _pick(c, I18n.t("No one can beat %s, so lead it.") % R.name_card(c))
-	# Lead low from the longest plain suit the opponents can still follow.
+		return _pick(highest(plain_m if not plain_m.is_empty() else safe_masters), "boss")
+	if probe >= 0 and R.rank(probe) <= LOW_LEAD:
+		return _pick(probe, "probe")
+	return _low_lead(ctx, legal, opp_voids)
+
+
+static func _opp_voids(ctx: Dictionary) -> Array:
+	var out: Array = []
+	for s in _opponents(int(ctx["seat"])):
+		out.append_array(ctx["voids"][s])
+	return out
+
+
+## The opponent with a Nil still alive (no tricks yet), or -1.
+static func _live_opp_nil(ctx: Dictionary) -> int:
+	for o in _opponents(int(ctx["seat"])):
+		if _live_nil(ctx, o):
+			return o
+	return -1
+
+
+## Lowest plain card in a suit the live Nil bidder has not shown out of, or -1.
+static func _probe_card(ctx: Dictionary, legal: Array, nil_seat: int) -> int:
+	var voids: Array = ctx["voids"][nil_seat]
+	var ok := _plain(legal).filter(func(c: int) -> bool: return not R.suit(c) in voids)
+	return lowest(ok) if not ok.is_empty() else -1
+
+
+## Lowest card of the longest plain suit the opponents can follow. Each reason is claimed only
+## when it is true: "low" for the longest suit, "soft" for another low card, "rest" for what is left.
+static func _low_lead(ctx: Dictionary, legal: Array, opp_voids: Array) -> Dictionary:
+	var hand: Array = ctx["hand"]
 	var plain := _plain(legal)
 	var pool: Array = plain.filter(func(c: int) -> bool: return not R.suit(c) in opp_voids)
 	if pool.is_empty():
@@ -224,65 +280,164 @@ static func _lead(ctx: Dictionary, legal: Array) -> Dictionary:
 			best = c
 	if R.suit(best) == R.SPADE:
 		best = lowest(pool)
-	return _pick(best, I18n.t("Lead low from your longest suit and keep your winners."))
+	if _is_low_of_longest(hand, best):
+		return _pick(best, "low")
+	if R.rank(best) > LOW_LEAD:
+		best = lowest(pool)
+	return _pick(best, _low_code(best))
 
 
-static func _follow(ctx: Dictionary, legal: Array) -> Dictionary:
-	var hand: Array = ctx["hand"]
+static func _low_code(c: int) -> String:
+	return "soft" if R.rank(c) <= LOW_LEAD else "rest"
+
+
+## True when c is the lowest card of its suit in hand and no other plain suit in hand is longer.
+static func _is_low_of_longest(hand: Array, c: int) -> bool:
+	var s := R.suit(c)
+	if s == R.SPADE or R.rank(c) > LOW_LEAD:
+		return false
+	var n := R.count_suit(hand, s)
+	return hand.all(func(h: int) -> bool:
+		return (R.suit(h) == R.SPADE or R.count_suit(hand, R.suit(h)) <= n) and (R.suit(h) != s or R.rank(h) >= R.rank(c)))
+
+
+## Facts about the trick in progress, so each rule can test its claim directly.
+static func _view(ctx: Dictionary, legal: Array) -> Dictionary:
 	var trick: Array = ctx["trick"]
-	var seen: Array = ctx["seen"]
-	var seat: int = ctx["seat"]
-	var leader: int = ctx["leader"]
+	var hand: Array = ctx["hand"]
 	var led := R.suit(trick[0])
 	var wi := R.winning_index(trick)
 	var win_card: int = trick[wi]
-	var win_seat := R.seat_of(leader, wi)
-	var partner_wins := R.team(win_seat) == R.team(seat)
-	var last := trick.size() == 3
+	var win_seat := R.seat_of(int(ctx["leader"]), wi)
 	var winners: Array = legal.filter(func(c: int) -> bool: return R.beats(c, win_card, led))
 	var losers: Array = legal.filter(func(c: int) -> bool: return not R.beats(c, win_card, led))
-	var is_void := R.count_suit(hand, led) == 0
-	# Your own Nil: stay under the winning card.
+	return {"legal": legal, "trick": trick, "led": led, "win_card": win_card, "win_seat": win_seat,
+		"partner_wins": R.team(win_seat) == R.team(int(ctx["seat"])),
+		"last": trick.size() == 3, "is_void": R.count_suit(hand, led) == 0,
+		"winners": winners, "losers": losers}
+
+
+static func _follow(ctx: Dictionary, legal: Array) -> Dictionary:
+	var seat: int = ctx["seat"]
+	var v := _view(ctx, legal)
+	if _live_nil(ctx, seat):
+		return _nil_follow(legal, v)
 	if _is_nil(ctx, seat):
-		if not losers.is_empty():
-			var plain_l := _plain(losers)
-			return _pick(highest(plain_l if not plain_l.is_empty() else losers), I18n.t("Stay under %s to keep your Nil.") % R.name_card(win_card))
-		return _pick(highest(legal), I18n.t("Every card wins here, so spend your highest."))
+		return _broken_nil_follow(ctx, v)
 	var p := R.partner(seat)
-	# Partner bid Nil: take the trick from them, or play high before they do.
-	if _is_nil(ctx, p) and int(ctx["tricks"][p]) == 0:
-		var partner_played := trick.size() > (p - leader + 4) % 4
-		if partner_played and win_seat == p and not winners.is_empty():
-			return _pick(lowest(winners), I18n.t("Cover your partner's Nil by taking the trick."))
-		if not partner_played and not winners.is_empty():
-			return _pick(highest(winners), I18n.t("Play high so your partner can stay under it."))
-	# An opponent bid Nil and is winning: let them keep it.
-	if _is_nil(ctx, win_seat) and R.team(win_seat) != R.team(seat) and int(ctx["tricks"][win_seat]) == 0 and not losers.is_empty():
-		return _pick(lowest(losers), I18n.t("Let the Nil bidder keep this trick."))
-	var need := team_need(ctx)
-	if need <= 0:
-		if not losers.is_empty():
-			return _pick(highest(losers), I18n.t("Your team has its bid; duck to avoid a bag."))
-		return _pick(lowest(winners), I18n.t("Every card wins, so win cheaply."))
-	if partner_wins:
-		var safe: bool = last or is_master(win_card, hand, seen) or R.suit(win_card) == R.SPADE and not is_void
-		var sure_over: Array = winners.filter(func(c: int) -> bool: return is_master(c, hand, seen) and R.suit(c) == led)
-		if not safe and not sure_over.is_empty():
-			return _pick(lowest(sure_over), I18n.t("Make your partner's trick safe with a card that can't be beaten."))
-		if not losers.is_empty():
-			return _pick(_discard(hand, losers) if is_void else lowest(losers), I18n.t("Your partner is winning this trick."))
+	if _live_nil(ctx, p):
+		var r := _partner_nil(ctx, v)
+		if not r.is_empty():
+			return r
+	var ws: int = v["win_seat"]
+	if _live_nil(ctx, ws) and R.team(ws) != R.team(seat) and not v["losers"].is_empty():
+		return _pick(lowest(v["losers"]), "leave")
+	if team_need(ctx) <= 0:
+		return _made_follow(ctx, v)
+	if v["partner_wins"]:
+		var h := _help_partner(ctx, v)
+		if not h.is_empty():
+			return h
+	return _chase(ctx, v)
+
+
+## Own Nil: stay under the winning card, or spend the highest card when every card wins.
+static func _nil_follow(legal: Array, v: Dictionary) -> Dictionary:
+	if not v["losers"].is_empty():
+		var plain_l := _plain(v["losers"])
+		return _pick(highest(plain_l if not plain_l.is_empty() else v["losers"]), "under")
+	return _pick(highest(legal), "over")
+
+
+## The Nil is lost, and more tricks would only be bags: take one to set the other team, else duck.
+static func _broken_nil_follow(ctx: Dictionary, v: Dictionary) -> Dictionary:
+	if not v["partner_wins"] and not v["winners"].is_empty() and _opp_at_risk(ctx):
+		return _pick(lowest(v["winners"]), "set")
+	if not v["losers"].is_empty():
+		return _pick(highest(v["losers"]), "below")
+	return _pick(lowest(v["winners"]), "cheap")
+
+
+## Partner bid Nil and has no trick yet: take the trick from them, or play high before they do.
+static func _partner_nil(ctx: Dictionary, v: Dictionary) -> Dictionary:
+	var p := R.partner(int(ctx["seat"]))
+	var partner_played: bool = v["trick"].size() > (p - int(ctx["leader"]) + 4) % 4
+	var winners: Array = v["winners"]
 	if winners.is_empty():
-		return _pick(_discard(hand, legal) if is_void else lowest(legal), I18n.t("You can't win this one, so keep your good cards."))
-	if last:
-		var c := lowest(winners)
-		return _pick(c, I18n.t("Win it as cheaply as you can."))
-	if is_void:
-		return _pick(lowest(winners), I18n.t("Trump with a low spade to win the trick."))
+		return {}
+	if partner_played and int(v["win_seat"]) == p:
+		return _pick(lowest(winners), "cover")
+	if not partner_played:
+		return _pick(highest(winners), "high")
+	return {}
+
+
+## Team has its bid: set the other team when it can still miss, else duck the trick.
+static func _made_follow(ctx: Dictionary, v: Dictionary) -> Dictionary:
+	var winners: Array = v["winners"]
+	if not v["partner_wins"] and not winners.is_empty() and _opp_at_risk(ctx):
+		return _pick(lowest(winners), "set")
+	if not v["losers"].is_empty():
+		return _pick(highest(v["losers"]), "duck")
+	return _pick(lowest(winners), "cheap")
+
+
+## True when the other team still needs tricks, can still make them, and the tricks left are few.
+static func _opp_at_risk(ctx: Dictionary) -> bool:
+	var seat: int = ctx["seat"]
+	var t := (R.team(seat) + 1) % 2
+	var need := R.contract(ctx["bids"], t) - R.counted_tricks(ctx["bids"], ctx["tricks"], t)
+	var left := 13
+	for n in ctx["tricks"]:
+		left -= int(n)
+	return need > 0 and need <= left and left - need <= SET_SLACK
+
+
+## Partner is winning and the team still needs tricks: keep the partner's trick, or make it safe.
+static func _help_partner(ctx: Dictionary, v: Dictionary) -> Dictionary:
+	var hand: Array = ctx["hand"]
+	var seen: Array = ctx["seen"]
+	var win_card: int = v["win_card"]
+	var led: int = v["led"]
+	var safe: bool = v["last"] or is_master(win_card, hand, seen) \
+		or (R.suit(win_card) == R.SPADE and not v["is_void"])
+	var winners: Array = v["winners"]
+	var losers: Array = v["losers"]
+	var sure_over: Array = winners.filter(func(c: int) -> bool:
+		return is_master(c, hand, seen) and R.suit(c) == led)
+	if not safe and not sure_over.is_empty() and not _may_be_trumped(ctx, v):
+		return _pick(lowest(sure_over), "safe")
+	if not losers.is_empty():
+		return _pick(_discard(hand, losers) if v["is_void"] else lowest(losers), "partner")
+	return {}
+
+
+## True when an opponent still to play has shown out of the suit led.
+static func _may_be_trumped(ctx: Dictionary, v: Dictionary) -> bool:
+	for i in range((v["trick"] as Array).size() + 1, 4):
+		var s := R.seat_of(int(ctx["leader"]), i)
+		if R.team(s) != R.team(int(ctx["seat"])) and int(v["led"]) in ctx["voids"][s]:
+			return true
+	return false
+
+
+## Team needs tricks and the partner is not winning: take the trick as cheaply as it can be done.
+static func _chase(ctx: Dictionary, v: Dictionary) -> Dictionary:
+	var hand: Array = ctx["hand"]
+	var seen: Array = ctx["seen"]
+	var winners: Array = v["winners"]
+	var losers: Array = v["losers"]
+	if winners.is_empty():
+		return _pick(lowest(v["legal"]), "lost")
+	if v["is_void"]:
+		return _pick(lowest(winners), "trump")
+	if v["last"]:
+		return _pick(lowest(winners), "win")
 	var sure: Array = winners.filter(func(c: int) -> bool: return is_master(c, hand, seen))
 	if not sure.is_empty():
-		return _pick(lowest(sure), I18n.t("%s can't be beaten in this suit.") % R.name_card(lowest(sure)))
-	if trick.size() == 2:
-		return _pick(highest(winners), I18n.t("Third seat plays high to force out the big cards."))
-	if not losers.is_empty():
-		return _pick(lowest(losers), I18n.t("Second seat plays low and waits."))
-	return _pick(lowest(winners), I18n.t("Win it as cheaply as you can."))
+		return _pick(lowest(sure), "boss")
+	if v["trick"].size() == 2:
+		return _pick(highest(winners), "third")
+	if losers.is_empty():
+		return _pick(lowest(winners), "cheap")
+	return _pick(lowest(losers), "second")
