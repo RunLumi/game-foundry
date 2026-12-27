@@ -69,7 +69,7 @@ class ReleaseTypeTests(unittest.TestCase):
                 ):
                     if f"{key}={expected}" not in txt:
                         bad.append(f"{ep.parent.name}: missing {key}={expected}")
-        self.assertGreaterEqual(checked, 21)
+        self.assertGreaterEqual(checked, 22)
         self.assertEqual(bad, [])
 
 
