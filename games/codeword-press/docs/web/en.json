@@ -3,62 +3,66 @@
   "category": "word-puzzles",
   "game_type": "Codeword",
   "also_called": [],
-  "seo_title": "Codeword Offline, No Ads | Codeword Press",
-  "meta_description": "Codeword Press is a free offline codeword puzzle with 16 original cipher crosswords, large squares, no ads and no timer, played in English.",
-  "answer": "Codeword Press is a free codeword puzzle that plays fully offline, with no ads, no timer and no account. Each number in the grid stands for one letter, and the same number is always the same letter. It has 16 original cipher crosswords, two codes given to start each one, and a short word list that helps you begin. The puzzles are in English.",
+  "seo_title": "Codewords and Cryptograms, Offline, No Ads | Codeword Press",
+  "meta_description": "Codeword Press is a free offline word game with 64 codewords and 100 original cryptograms, large letters, hints that explain themselves, no ads and no timer.",
+  "answer": "Codeword Press is a free codeword puzzle that plays fully offline, with no ads, no timer and no account. Every number stands for one letter, and the same number is always the same letter. It holds two games: 64 codewords, which are crosswords with numbers in place of clues, and 100 cryptograms, original sayings written in numbers. Each of the 164 puzzles can be reasoned out from the letters given at the start. The puzzles are in English; the menus come in 76 languages.",
   "how_to_play": [
-    "Each numbered square stands for one letter. The same number is always the same letter, so every square with that number takes that letter.",
-    "Tap a numbered square, and every square with that number lights up. Then choose a letter, and it fills them all at once.",
-    "Use the word list to help. Each word is crossed off when it appears in the grid, and every listed word must be used once.",
-    "Check tells you how many codes are wrong, without saying which ones. Undo and clear code fix a mistake.",
-    "The puzzle is solved when every code has a letter and the grid checks out."
+    "Every number stands for one letter, the same everywhere. Some letters are given at the start.",
+    "Tap a numbered square, then choose its letter. The letter appears on every square with that number.",
+    "In a codeword the English words cross. In a cryptogram they make a saying, so short words are a good start.",
+    "Each key shows the number its letter stands on, so the keyboard is also the key to the cipher.",
+    "When every letter is right the puzzle is stamped PRINTED, and a cryptogram shows its whole sentence."
   ],
   "rules_notes": [
     {
-      "heading": "What does the cipher key show?",
-      "text": "The cipher key at the top lists every code you have cracked, so the whole code table is visible at a glance."
+      "heading": "What is the difference between a codeword and a cryptogram?",
+      "text": "Both hide letters behind numbers. A codeword is a crossword grid without clues: the crossing words help you. A cryptogram is a sentence: its short words and its meaning help you."
     },
     {
-      "heading": "How is a wrong code shown?",
-      "text": "Check does not point at a square. It counts the codes that do not match yet, and the status line says how many. Undo or clear the code to fix it."
+      "heading": "How is a wrong letter shown?",
+      "text": "The tick counts the letters that are not right without naming them. There is no penalty, and Undo goes back step by step."
     }
   ],
   "tips": [
-    "Start with a number that appears in many squares. Once its code is set, that letter helps you read several words at once.",
-    "Use the word list. A bank word that fits the letters you already know often reveals the next code.",
-    "When Check reports a wrong code, undo the code you placed last before you look anywhere else.",
-    "The Today button in the menu opens the press chosen for today's date."
+    "Start with a number that stands on many squares. In English the most common letter is E.",
+    "A word of one letter in a cryptogram is A or I.",
+    "Look for a word with only one open square and read it aloud.",
+    "The first sixteen codewords come with a word list. They are a good way to learn."
   ],
   "faq": [
     {
-      "q": "Does Hint solve a code for me?",
-      "a": "Yes, one code at a time. Hint fills one code with its letter. It is free and can be used as often as you like, and Undo takes it back."
+      "q": "Does the hint solve the puzzle for me?",
+      "a": "Only as much as you want. The first tap on the lamp shows the word to look at. The second tap writes one letter, and the help page explains why. Hints are free and unlimited."
     },
     {
       "q": "How many puzzles are in Codeword Press?",
-      "a": "16 original cipher crosswords. Each one starts with two codes given, and every puzzle saves on your device as you go."
+      "a": "164: sixteen small codewords with a word list, 48 larger ones without, and 100 cryptograms. All of them are open from the start, and your letters are kept on your device."
+    },
+    {
+      "q": "Is there only one answer to each puzzle?",
+      "a": "We checked every puzzle with a program that never guesses, against a list of about 8,000 English words. Each one led to a single answer."
     },
     {
       "q": "Can I type on a hardware keyboard?",
-      "a": "Yes. Letters from a hardware keyboard work as well as the on-screen keyboard."
+      "a": "Yes. Letters, Backspace and Undo work from a hardware keyboard."
     }
   ],
   "sources": [
     {
-      "claim": "16 original cipher crosswords, number stands for one letter, two codes given, word list ticks off when it appears, cipher key, Check counts wrong codes, Undo clear code, English, offline, no timer",
+      "claim": "two games, 164 puzzles, 76 menu languages, hints, no ads, no timer, offline",
       "file": "games/codeword-press/docs/store/en-US.json"
     },
     {
-      "claim": "codes and letters, two code clues given, four-word bank, free hint one code at a time, Undo clear Check restart, today's press in the menu, hardware-keyboard letters, 16 original assisted cipher grids",
-      "file": "games/codeword-press/README.md"
+      "claim": "64 codewords, 100 cryptograms, sixteen with a word list, given letters, keys show numbers, tick, lamp in two taps",
+      "file": "games/codeword-press/DESIGN.md"
     },
     {
-      "claim": "codes, bank, givens of two per puzzle, assign and complete rules, hint picks a code",
+      "claim": "every puzzle solved without guessing against the proof vocabulary",
+      "file": "games/codeword-press/tools/build_puzzles.py"
+    },
+    {
+      "claim": "assign, hint, complete",
       "file": "games/codeword-press/scripts/rules.gd"
-    },
-    {
-      "claim": "Hint fills the lowest-effort code with its answer letter, Check counts wrong codes, Today button in the menu",
-      "file": "games/codeword-press/scripts/main.gd"
     }
   ]
 }

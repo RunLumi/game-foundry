@@ -1,20 +1,16 @@
 # Codeword Press
 
-Independent Godot 4.7.2 GDScript offline engineering playtest, no account, network, ads, payments or store release.
+Offline Godot 4.7.2 word game with two forms of one puzzle: **codewords** (64 grids) and **cryptograms** (100 original sayings). Every number stands for one letter. On the App Store and Google Play.
 
-## Play
-Each numbered square represents a letter; the same number always uses the same letter. Assign a letter to all cells of a code. Two code clues are given. A four-word bank assists beginners; every displayed word must be used once. Undo, clear, a free hint (one code at a time), Check, restart, today's press in the menu, hardware-keyboard letters, local resume.
-
-## Run
 ```bash
-godot --headless --path games/codeword-press --editor --import --quit
-godot --headless --path games/codeword-press --script res://tests/test_rules.gd
-godot --headless --path games/codeword-press --script res://tests/test_scene.gd
-godot --headless --path games/codeword-press --script res://tests/test_journey.gd
-godot --path games/codeword-press
+godot --headless --path games/codeword-press --import
+tools/run_game_tests.sh games/codeword-press
+python3 tools/words_proof.py        # from this folder: the vocabulary for the proofs
+python3 tools/build_puzzles.py      # grids and sayings; do not rerun for released puzzles
+python3 tools/i18n_build.py         # checks i18n/ui/*.json and builds strings.csv
 ```
 
-## Limits
-16 original assisted cipher grids. Uniqueness is established only with the given bank and clues, not an open English dictionary. This is a mini codeword variant, not a large conventional crossword. Full-size grid and editorial difficulty remain future work.
+`scripts/rules.gd` rules, `games.gd` the two lists, `board.gd` and `cell.gd` the puzzle, `keyboard.gd` the keys, `main.gd` flow and saving, `sheets.gd` help, menu, lists. Design: [DESIGN.md](DESIGN.md).
 
-See [10K MAU research](../../docs/research/ten-niche-games-10k-mau-2026-12-01.md). Device QA, accessibility and age-40+ playtests, retention, distribution and economics unverified. Not production approval.
+## Limits
+One answer is proven inside `tools/words_proof.txt`, not in every English dictionary. Grids are at most 8x8. Interface translations are machine drafts. Not verified: phones, screen readers, players aged 40 and over.
