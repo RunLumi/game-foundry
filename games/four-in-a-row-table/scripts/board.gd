@@ -61,6 +61,7 @@ var face_rect := Rect2()
 var marker_col := 3
 var hint_col := -1
 var line_cells: Array = []
+var ghosts: Array = []              # a puzzle try that fails: [row, column, player] of the try and its answer
 var line_t := 1.0
 var last_moves := 0
 var last_cell := Vector2i(-1, -1)   # the newest disc, whether or not its mark is shown
@@ -311,6 +312,12 @@ func set_marker(col: int) -> void:
 	overlay.queue_redraw()
 
 
+func set_ghosts(list: Array) -> void:
+	ghosts = list
+	if overlay != null:
+		overlay.queue_redraw()
+
+
 func set_hint(col: int) -> void:
 	hint_col = col
 
@@ -375,6 +382,7 @@ class _Overlay extends Control:
 		_draw_chevron()
 		_draw_line()
 		_draw_last()
+		_draw_ghosts()
 
 	## The last-move mark: a gold ring with a gold dot, outlined in ink so it reads on coral
 	## and cream. Drawn still (no pulse), so reduced motion changes nothing.
@@ -389,6 +397,11 @@ class _Overlay extends Control:
 		var dot: float = rr * 0.35
 		draw_circle(c, dot + 1.5, ink)
 		draw_circle(c, dot, Disc.GOLD)
+
+	## Faint discs in dashed rings: what was tried, and the answer that stops it.
+	func _draw_ghosts() -> void:
+		for g in b.ghosts:
+			Disc.draw_ghost(self, b.cell_center(g[0], g[1]), b.cell * Disc.HOLE_FRAC, g[2])
 
 	func _draw_chevron() -> void:
 		if not b.marker.visible:

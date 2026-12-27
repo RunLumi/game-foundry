@@ -1,10 +1,10 @@
 {
-  "lang": "it",
-  "status": "machine translation — native review pending",
-  "subtitle": "Quattro in fila",
-  "keywords": "quattro in fila,allineare quattro,disco,strategia,gioco da tavolo,offline,2 giocatori",
-  "short_description": "Quattro in fila offline contro il computer. Niente pubblicità, timer o account.",
-  "promotional_text": "Lascia cadere i dischi e allinea quattro. Tre livelli, suggerimenti che si spiegano, annullamento illimitato.",
-  "description": "Lascia cadere un disco e allinea quattro prima del computer. Gioca offline senza pubblicità, senza timer e senza account.\n\n• Tre livelli contro il computer: Facile, Medio e Difficile\n• Due giocatori su un solo telefono\n• I suggerimenti illuminano la colonna e spiegano perché è la mossa migliore\n• Annullamento illimitato\n• Un piccolo anello segna l'ultimo disco giocato\n• Le tue vittorie per livello, nel menu\n• Testo più grande, alto contrasto, riduci movimento e interruttori per suono e vibrazione\n• La partita viene salvata sul tuo dispositivo\n\nNessun account, acquisto o tracciamento. Invia statistiche d'uso anonime, disattivabili nelle Impostazioni.",
-  "release_notes": "I suggerimenti ora spiegano esattamente perché una colonna è la migliore. Un piccolo anello segna l'ultimo disco giocato. Il menu mostra le tue vittorie per ogni livello. Il gioco ora parla più di 30 lingue."
+ "lang": "it",
+ "status": "machine translation — native review pending",
+ "subtitle": "2 giocatori, senza pubblicità",
+ "keywords": "quattro in fila,allineare quattro,disco,strategia,offline,due giocatori,logica,enigmi",
+ "short_description": "Quattro in fila offline contro il computer o un amico, con 150 enigmi.",
+ "promotional_text": "Lascia cadere i dischi e allinea quattro. 150 enigmi, sei livelli contro il computer e nomi e colori per due giocatori. Niente pubblicità o timer.",
+ "description": "Lascia cadere un disco e allinea quattro prima del computer. Gioca offline senza pubblicità, senza timer e senza account.\n\n• Sei livelli contro il computer, da Facile a Esperto. Dopo alcune vittorie o sconfitte consecutive, il gioco propone il livello successivo, più alto o più basso\n• Due giocatori su un solo telefono, con i vostri nomi\n• 150 enigmi: vinci in 2, 3 o 4 mosse. Ognuno è stato verificato con un solutore esatto, e un tentativo sbagliato mostra la colonna che ti blocca\n• Scegli i colori dei dischi. Un lato è sempre pieno e l'altro ha un anello, così li distingui anche senza colore\n• I suggerimenti illuminano la colonna e spiegano perché è una buona mossa\n• Annullamento illimitato, per il disco finito nella colonna sbagliata\n• Le tue vittorie per ogni livello, mostrate nel menu\n• Testo più grande, alto contrasto, movimento ridotto e interruttori per suono e vibrazione\n• La partita viene salvata sul dispositivo dopo ogni mossa\n• 39 lingue nel gioco (traduzioni automatiche, revisione madrelingua in attesa)\n\nNessun account, acquisto o tracciamento. Invia statistiche d'uso anonime, che puoi disattivare nelle Impostazioni.",
+ "release_notes": "Novità: 150 enigmi (vinci in 2, 3 o 4 mosse), tre livelli in più contro il computer, da Facile a Esperto, nomi per due giocatori e la scelta dei colori dei dischi. Il gioco ora si adatta anche ai telefoni piccoli, con testo più grande."
 }

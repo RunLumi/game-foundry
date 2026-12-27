@@ -1,10 +1,10 @@
 {
-  "lang": "tr",
-  "status": "machine translation — native review pending",
-  "subtitle": "Yan yana dört",
-  "keywords": "yan yana dört,disk,strateji,masa oyunu,çevrimdışı,2 oyuncu,bilgisayara karşı,reklamsız",
-  "short_description": "Bilgisayara karşı çevrimdışı yan yana dört. Reklam, zamanlayıcı veya hesap yok.",
-  "promotional_text": "Diskleri bırakın ve dördü yan yana dizin. Üç seviye, kendini açıklayan ipuçları, sınırsız geri alma.",
-  "description": "Bilgisayardan önce bir disk bırakın ve dördü yan yana dizin. Reklamsız, zamanlayıcısız ve hesapsız çevrimdışı oynayın.\n\n• Bilgisayarın üç seviyesi: Kolay, Orta ve Zor\n• Tek telefonda iki oyuncu\n• İpuçları sütunu vurgular ve neden en iyi hamle olduğunu açıklar\n• Sınırsız geri alma\n• Küçük bir halka son konan diski işaretler\n• Her seviyedeki galibiyetleriniz, menüde\n• Daha büyük metin, yüksek kontrast, azaltılmış hareket ve ses ile titreşim anahtarları\n• Oyununuz cihazınızda kaydedilir\n\nHesap, satın alma veya izleme yok. Anonim kullanım istatistikleri gönderir; bunu Ayarlar'dan kapatabilirsiniz.",
-  "release_notes": "İpuçları artık bir sütunun neden en iyi olduğunu tam olarak söylüyor. Küçük bir halka son konan diski işaretler. Menü her seviyedeki galibiyetlerinizi gösterir. Oyun artık 30'dan fazla dilde."
+ "lang": "tr",
+ "status": "machine translation — native review pending",
+ "subtitle": "2 kişilik oyun, reklamsız",
+ "keywords": "yan yana dört,disk,strateji,masa oyunu,çevrimdışı,bilgisayara karşı,bulmaca",
+ "short_description": "Bilgisayara ya da arkadaşınıza karşı çevrimdışı. 150 bulmaca, reklam yok.",
+ "promotional_text": "Diskleri bırakın ve dördü yan yana dizin. Üç seviye, hamleyi açıklayan ipuçları, sınırsız geri alma.",
+ "description": "Bir disk bırakın ve dördü yan yana dizin. Bilgisayara karşı oynayın, bir bulmacayı çözün veya telefonu bir arkadaşınıza verin. Çevrimdışı, reklamsız, zamanlayıcısız ve hesapsız.\n\n• Kolaydan Uzmana kadar altı bilgisayar seviyesi. Arka arkaya birkaç galibiyet veya mağlubiyetten sonra oyun bir üst veya alt seviye önerir\n• Aynı telefonda, kendi adlarıyla iki oyuncu\n• 150 bulmaca: 2, 3 veya 4 hamlede kazanın. Her biri kesin bir çözücüyle denetlenmiştir ve yanlış bir deneme sizi durduran sütunu gösterir\n• Disk renklerini seçin. Bir taraf her zaman dolu, diğeri halkalıdır; böylece rengi görmeden de ayırt edebilirsiniz\n• İpuçları sütunu aydınlatır ve neden iyi bir hamle olduğunu açıklar\n• Yanlış sütuna düşen disk için sınırsız geri alma\n• Her seviyedeki galibiyetleriniz menüde görünür\n• Büyük yazı, Yüksek kontrast, Hareketi azalt ve Ses ile Titreşim anahtarları\n• Oyununuz her hamleden sonra cihazınızda kaydedilir\n• Oyunda 39 dil (makine çevirisi, ana dil incelemesi bekleniyor)\n\nHesap, satın alma veya izleme yok. Ayarlar'dan kapatabileceğiniz anonim kullanım istatistikleri gönderir.",
+ "release_notes": "Yeni: 150 bulmaca (2, 3 veya 4 hamlede kazanın), Kolaydan Uzmana kadar üç ek bilgisayar seviyesi, iki oyuncu için adlar ve disk rengi seçimi. Oyun artık büyük yazılı küçük telefonlara daha iyi sığıyor."
 }

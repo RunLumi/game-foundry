@@ -1,10 +1,10 @@
 {
-  "lang": "pl",
-  "status": "machine translation — native review pending",
-  "subtitle": "Czwórki w rzędzie",
-  "keywords": "czwórki w rzędzie,krążek,strategia,gra planszowa,offline,2 graczy,przeciw komputerowi",
-  "short_description": "Czwórki w rzędzie offline przeciw komputerowi. Bez reklam, zegara i konta.",
-  "promotional_text": "Wrzucaj krążki i ułóż cztery w rzędzie. Trzy poziomy, podpowiedzi, które wyjaśniają same siebie, cofanie bez limitu.",
-  "description": "Wrzuć krążek i ułóż cztery w rzędzie, zanim zrobi to komputer. Graj offline bez reklam, zegara i konta.\n\n• Trzy poziomy komputera: łatwy, średni i trudny\n• Dwoje graczy na jednym telefonie\n• Podpowiedzi podświetlają kolumnę i wyjaśniają, dlaczego to najlepszy ruch\n• Cofanie bez limitu\n• Mały pierścień oznacza ostatnio położony krążek\n• Twoje wygrane na każdym poziomie, w menu\n• Większy tekst, wysoki kontrast, ograniczona animacja oraz przełączniki dźwięku i wibracji\n• Gra zapisuje się na Twoim urządzeniu\n\nBez kont, zakupów i śledzenia. Wysyła anonimowe statystyki użycia, które można wyłączyć w Ustawieniach.",
-  "release_notes": "Podpowiedzi teraz dokładnie mówią, dlaczego kolumna jest najlepsza. Mały pierścień oznacza ostatnio położony krążek. Menu pokazuje Twoje wygrane na każdym poziomie. Gra obsługuje teraz ponad 30 języków."
+ "subtitle": "Planszówka 2 os., bez reklam",
+ "keywords": "czwórki w rzędzie,krążek,strategia,offline,logika,klasyczna",
+ "short_description": "Czwórki w rzędzie z komputerem lub znajomym, 150 zagadek. Offline, bez reklam.",
+ "promotional_text": "Nowość: 150 zagadek do wygrania w 2, 3 lub 4 ruchach, sześć poziomów komputera i imiona oraz kolory dla dwóch graczy. Bez reklam i zegara.",
+ "description": "Wrzuć krążek i ustaw cztery w rzędzie. Graj z komputerem, rozwiąż zagadkę albo podaj telefon znajomemu. Offline, bez reklam, zegara i konta.\n\n• Sześć poziomów komputera, od Łagodnego po Eksperta. Po kilku wygranych lub przegranych z rzędu gra proponuje wyższy lub niższy poziom\n• Dwóch graczy na jednym telefonie, z własnymi imionami\n• 150 zagadek: wygraj w 2, 3 lub 4 ruchach. Każda została sprawdzona dokładnym solverem, a błędna próba pokazuje kolumnę, która cię zatrzymuje\n• Wybierz kolory krążków. Jedna strona jest zawsze pełna, a druga obwiedziona, więc odróżnisz je bez koloru\n• Podpowiedzi podświetlają kolumnę i mówią, dlaczego to dobry ruch\n• Nieograniczone cofanie, dla krążka, który wpadł do złej kolumny\n• Twoje wygrane na każdym poziomie, pokazane w menu\n• Większy tekst, Wysoki kontrast, Ogranicz ruch oraz przełączniki Dźwięku i Wibracji\n• Gra zapisuje się na urządzeniu po każdym ruchu\n• 39 języków w grze (tłumaczenia maszynowe, czeka na weryfikację native)\n\nBez kont, zakupów i śledzenia. Wysyła anonimowe statystyki użycia, które możesz wyłączyć w Ustawieniach.",
+ "release_notes": "Nowość: 150 zagadek (wygrana w 2, 3 lub 4 ruchach), trzy dodatkowe poziomy komputera, imiona dla dwóch graczy i wybór kolorów krążków. Gra mieści się teraz na mniejszych telefonach z większym tekstem.",
+ "lang": "pl",
+ "status": "machine translation — native review pending"
 }

@@ -2138,14 +2138,16 @@ What do the Hint reasons mean? A hint names one reason: a winning column, a bloc
 Who opens each game? Games are numbered and alternate. Odd-numbered games open with Player 1, and even-numbered games open with Player 2. The same game number always gives the same opener and the same Easy replies.
 
 Features:
-- Three computer levels: Easy, Medium and Hard
-- Two players on one phone
-- Hints light up the column and say why it is the best move
-- Unlimited undo
-- A small ring marks the last disc played
+- Six computer levels, from Gentle to Expert. After a few wins or losses in a row, the game offers the next step up or down
+- Two players on one phone, with your own names
+- 150 puzzles: win in 2, 3 or 4 moves. Each one has been checked by an exact solver, and a wrong try shows the column that stops you
+- Choose your disc colors. One side is always solid and the other ringed, so you can tell them apart without color
+- Hints light up the column and say why it is a good move
+- Unlimited undo, for the disc that went in the wrong column
 - Your wins at each level, shown in the menu
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
-- Your game saves on your device
+- Your game saves on your device after every move
+- 39 languages in the game (machine translations, native review pending)
 
 Tips:
 - Look for a column that makes two winning squares at once. Your opponent can only block one of them.

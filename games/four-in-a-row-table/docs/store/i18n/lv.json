@@ -1,10 +1,10 @@
 {
-  "lang": "lv",
-  "status": "machine translation — native review pending",
-  "subtitle": "Četri rindā",
-  "keywords": "četri rindā,disks,stratēģija,galda spēle,bezsaistē,2 spēlētāji,pret datoru",
-  "short_description": "Četri rindā bezsaistē pret datoru. Bez reklāmām, taimera un konta.",
-  "promotional_text": "Metiet diskus un sakārtojiet četrus rindā. Trīs līmeņi, skaidrojoši padomi, neierobežota atsaukšana.",
-  "description": "Nometiet disku un sakārtojiet četrus rindā pirms datora. Spēlējiet bezsaistē bez reklāmām, taimera un konta.\n\n• Trīs datora līmeņi: viegls, vidējs un grūts\n• Divi spēlētāji vienā tālrunī\n• Padomi izgaismo kolonnu un paskaidro, kāpēc tas ir labākais gājiens\n• Neierobežota atsaukšana\n• Mazs gredzens atzīmē pēdējo nolikto disku\n• Jūsu uzvaras katrā līmenī, izvēlnē\n• Lielāks teksts, augsts kontrasts, samazināta kustība un skaņas un vibrācijas slēdži\n• Spēle tiek saglabāta jūsu ierīcē\n\nBez kontiem, pirkumiem vai izsekošanas. Sūta anonīmu lietošanas statistiku, ko var izslēgt iestatījumos.",
-  "release_notes": "Padomi tagad precīzi saka, kāpēc kolonna ir labākā. Mazs gredzens atzīmē pēdējo nolikto disku. Izvēlne rāda jūsu uzvaras katrā līmenī. Spēle tagad runā vairāk nekā 30 valodās."
+ "lang": "lv",
+ "status": "machine translation — native review pending",
+ "subtitle": "Divi spēlētāji, bez reklāmām",
+ "keywords": "četri rindā,disks,stratēģija,bezsaistē,divi spēlētāji,pret datoru,loģika,puzles",
+ "short_description": "Četri rindā bezsaistē pret datoru vai draugu, ar 150 puzlēm.",
+ "promotional_text": "Metiet diskus un sakārtojiet četrus rindā. 150 puzles, seši datora līmeņi un vārdi un krāsas diviem spēlētājiem. Bez reklāmām un taimera.",
+ "description": "Nometiet disku un sakārtojiet četrus rindā pirms datora. Spēlējiet bezsaistē bez reklāmām, taimera un konta.\n\n• Seši datora līmeņi, no Viegla līdz Ekspertam. Pēc vairākām uzvarām vai zaudējumiem pēc kārtas spēle piedāvā nākamo līmeni augstāk vai zemāk\n• Divi spēlētāji vienā tālrunī ar jūsu vārdiem\n• 150 puzles: uzvariet 2, 3 vai 4 gājienos. Katra ir pārbaudīta ar precīzu risinātāju, un nepareizs mēģinājums parāda kolonnu, kas jūs aptur\n• Izvēlieties disku krāsas. Viena puse vienmēr ir pilna, otra ar gredzenu, lai atšķirtu arī bez krāsas\n• Padomi izgaismo kolonnu un paskaidro, kāpēc tas ir labs gājiens\n• Neierobežota atsaukšana diskam, kas nokrita nepareizā kolonnā\n• Jūsu uzvaras katrā līmenī, izvēlnē\n• Lielāks teksts, augsts kontrasts, samazināta kustība un skaņas un vibrācijas slēdži\n• Spēle saglabājas jūsu ierīcē pēc katra gājiena\n• 39 valodas spēlē (mašīntulkojumi, gaida dzimtās valodas pārskatīšanu)\n\nBez kontiem, pirkumiem vai izsekošanas. Sūta anonīmu lietošanas statistiku, ko var izslēgt iestatījumos.",
+ "release_notes": "Jaunumi: 150 puzles (uzvariet 2, 3 vai 4 gājienos), trīs papildu datora līmeņi no Viegla līdz Ekspertam, vārdi diviem spēlētājiem un disku krāsu izvēle. Spēle tagad labi darbojas arī mazos tālruņos ar lielāku tekstu."
 }

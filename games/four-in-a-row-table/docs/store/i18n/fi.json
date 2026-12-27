@@ -1,10 +1,10 @@
 {
-  "lang": "fi",
-  "status": "machine translation — native review pending",
-  "subtitle": "Neljä suoraan",
-  "keywords": "neljä suoraan,neljä peräkkäin,nappula,strategia,lautapeli,offline,2 pelaajaa",
-  "short_description": "Neljä suoraan offline tietokonetta vastaan. Ei mainoksia, ajastinta eikä tiliä.",
-  "promotional_text": "Pudota nappuloita ja saa neljä peräkkäin. Kolme tasoa, vihjeet selittävät itsensä, peruutus rajaton.",
-  "description": "Pudota nappula ja saa neljä peräkkäin ennen tietokonetta. Pelaa offline ilman mainoksia, ajastinta ja tiliä.\n\n• Kolme tietokonetasoa: helppo, keskitaso ja vaikea\n• Kaksi pelaajaa samalla puhelimella\n• Vihjeet valaisevat sarakkeen ja kertovat, miksi se on paras siirto\n• Rajaton peruutus\n• Pieni rengas merkitsee viimeksi pudotetun nappulan\n• Voitot tasoittain valikossa\n• Suurempi teksti, korkea kontrasti, vähennä liikettä sekä ääni- ja värinäkytkimet\n• Peli tallentuu laitteellesi\n\nEi tilejä, ostoksia tai seurantaa. Lähettää nimettömiä käyttötilastoja, jotka voi kytkeä pois asetuksista.",
-  "release_notes": "Vihjeet kertovat nyt tarkasti, miksi sarake on paras. Pieni rengas merkitsee viimeksi pudotetun nappulan. Valikko näyttää voittosi jokaisella tasolla. Peli puhuu nyt yli 30 kieltä."
+ "subtitle": "Lautapeli 2:lle, ei mainoksia",
+ "keywords": "neljä peräkkäin,nappula,strategia,offline,logiikka,klassikko,pulma",
+ "short_description": "Neljä suoraan tietokonetta tai ystävää vastaan, 150 pulmaa. Ei mainoksia.",
+ "promotional_text": "Uutta: 150 pulmaa voitettavaksi 2, 3 tai 4 siirrolla, kuusi tietokonetasoa sekä nimet ja värit kahdelle pelaajalle. Ei mainoksia eikä ajastinta.",
+ "description": "Pudota nappula ja saa neljä peräkkäin. Pelaa tietokonetta vastaan, ratkaise pulma tai anna puhelin ystävälle. Offline, ei mainoksia, ei ajastinta eikä tiliä.\n\n• Kuusi tietokonetasoa, Rauhallisesta Asiantuntijaan. Muutaman peräkkäisen voiton tai tappion jälkeen peli tarjoaa seuraavan tason ylös tai alas\n• Kaksi pelaajaa samalla puhelimella omilla nimillä\n• 150 pulmaa: voita 2, 3 tai 4 siirrolla. Jokainen on tarkistettu tarkalla ratkaisijalla, ja väärä yritys näyttää sarakkeen, joka pysäyttää sinut\n• Valitse nappuloidesi värit. Toinen puoli on aina täytetty ja toinen renkaallinen, joten erotat ne ilman väriäkin\n• Vihjeet valaisevat sarakkeen ja kertovat, miksi siirto on hyvä\n• Rajaton peruutus, väärään sarakkeeseen pudonneelle nappulalle\n• Voittosi kullakin tasolla näkyvät valikossa\n• Suurempi teksti, Suuri kontrasti, Vähennä liikettä sekä Ääni- ja Värinäkytkimet\n• Peli tallentuu laitteelle jokaisen siirron jälkeen\n• 39 kieltä pelissä (konekäännöksiä, natiivi tarkistus odottaa)\n\nEi tilejä, ostoja eikä seurantaa. Lähettää anonyymejä käyttötilastoja, jotka voi kytkeä pois Asetuksista.",
+ "release_notes": "Uutta: 150 pulmaa, kolme lisätasoa tietokoneelle Rauhallisesta Asiantuntijaan, nimet kahdelle pelaajalle ja nappuloiden värivalinta. Peli sopii nyt pienemmille puhelimille isommalla tekstillä.",
+ "lang": "fi",
+ "status": "machine translation — native review pending"
 }

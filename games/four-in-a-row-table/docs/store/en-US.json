@@ -7,33 +7,33 @@
  "source_locale": "en-US",
  "apple": {
   "name": "Four in a Row Table: Offline",
-  "subtitle": "Four in a Row, no ads",
-  "promotional_text": "Drop discs, line up four. Three levels, hints that explain themselves, unlimited undo.",
-  "description": "Drop a disc, line up four before the computer does. Play offline with no ads, no timer and no account.\n\n• Three computer levels: Easy, Medium and Hard\n• Two players on one phone\n• Hints light up the column and say why it is the best move\n• Unlimited undo\n• A small ring marks the last disc played\n• Your wins at each level, shown in the menu\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n• Your game saves on your device\n\nNo accounts, purchases or tracking. Sends anonymous usage statistics, which you can turn off in Settings.",
-  "keywords": "four in a row,drop,disc,line up four,strategy,board game,offline,2 player,vs computer",
-  "release_notes": "Hints now say exactly why a column is best. A small ring marks the last disc played. The menu shows your wins at each level. The game now speaks more than 30 languages.",
+  "subtitle": "2 Player Board Game, No Ads",
+  "promotional_text": "New: 150 puzzles to win in 2, 3 or 4 moves, six computer levels, and names and colors for two players. No ads, no timer.",
+  "description": "Drop a disc, line up four. Play the computer, solve a puzzle, or hand the phone to a friend. Offline, with no ads, no timer and no account.\n\n• Six computer levels, from Gentle to Expert. After a few wins or losses in a row, the game offers the next step up or down\n• Two players on one phone, with your own names\n• 150 puzzles: win in 2, 3 or 4 moves. Each one has been checked by an exact solver, and a wrong try shows the column that stops you\n• Choose your disc colors. One side is always solid and the other ringed, so you can tell them apart without color\n• Hints light up the column and say why it is a good move\n• Unlimited undo, for the disc that went in the wrong column\n• Your wins at each level, shown in the menu\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n• Your game saves on your device after every move\n• 39 languages in the game (machine translations, native review pending)\n\nNo accounts, purchases or tracking. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "keywords": "4,two,discs,drop,line,up,strategy,puzzle,levels,family,friend,logic,classic,simple,tactics,duel,hint",
+  "release_notes": "New: 150 puzzles (win in 2, 3 or 4 moves), three more computer levels, from Gentle to Expert, names for two players, and a choice of disc colors. The game now fits small phones with larger text.",
   "support_url": "https://runlumi.app/games/four-in-a-row-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "review_items": {
-   "purpose": "Four in a Row Table: Offline is an original, offline single-player board game with large on-screen controls and no ads, purchases or sign-in.",
+   "purpose": "Four in a Row Table: Offline is an original, offline board game for one person against the computer or two people on one phone, with 150 original puzzles, large on-screen controls and no ads, purchases or sign-in.",
    "setup": "no account, login, sample file or configuration. Launch the app and a game starts with a short guide.",
    "material": "not applicable. Traditional public-domain game. No real money, wagering, prizes or purchases. All art and text are original to this app."
   }
  },
  "google_play": {
   "title": "Four in a Row Table: Offline",
-  "short_description": "Offline Four in a Row vs the computer. No ads, no timer, no account.",
-  "full_description": "Drop a disc, line up four before the computer does. Play offline with no ads, no timer and no account.\n\n• Three computer levels: Easy, Medium and Hard\n• Two players on one phone\n• Hints light up the column and say why it is the best move\n• Unlimited undo\n• A small ring marks the last disc played\n• Your wins at each level, shown in the menu\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n• Your game saves on your device\n\nNo accounts, purchases or tracking. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "short_description": "Two players or the computer, plus 150 puzzles. Offline, no ads, no timer.",
+  "full_description": "Drop a disc, line up four. Play the computer, solve a puzzle, or hand the phone to a friend. Offline, with no ads, no timer and no account.\n\n• Six computer levels, from Gentle to Expert. After a few wins or losses in a row, the game offers the next step up or down\n• Two players on one phone, with your own names\n• 150 puzzles: win in 2, 3 or 4 moves. Each one has been checked by an exact solver, and a wrong try shows the column that stops you\n• Choose your disc colors. One side is always solid and the other ringed, so you can tell them apart without color\n• Hints light up the column and say why it is a good move\n• Unlimited undo, for the disc that went in the wrong column\n• Your wins at each level, shown in the menu\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n• Your game saves on your device after every move\n• 39 languages in the game (machine translations, native review pending)\n\nNo accounts, purchases or tracking. Sends anonymous usage statistics, which you can turn off in Settings.",
   "support_url": "https://runlumi.app/games/four-in-a-row-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "support_email": "hi@mosselora.com",
-  "release_notes": "Hints now say exactly why a column is best. A small ring marks the last disc played. The menu shows your wins at each level. The game now speaks more than 30 languages."
+  "release_notes": "New: 150 puzzles (win in 2, 3 or 4 moves), three more computer levels, from Gentle to Expert, names for two players, and a choice of disc colors. The game now fits small phones with larger text."
  },
  "release_decisions": {
   "bundle_id": "com.streamentry.fourinarowtable",
   "package_id": "com.streamentry.fourinarowtable",
-  "version_name": "1.0.1",
-  "version_code": 2,
+  "version_name": "1.1.0",
+  "version_code": 3,
   "price": "free",
   "territories": "all available",
   "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling)",
@@ -43,6 +43,6 @@
   "audience_fit_40_plus": "unknown",
   "apple_id": "6846748381"
  },
- "keyword_status": "targets 'four in a row offline' (see docs/research/top-20-offline-aso-games-2026-12-13.md); Apple top-10 scan 2026-12-13; no popularity score (unknown)",
+ "keyword_status": "targets 'four in a row offline' and 'four in a row 2 player' (docs/research/aso-daily/20261227b.md); no popularity score (unknown)",
  "english_review": "not yet reviewed by the account owner"
 }
