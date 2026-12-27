@@ -559,24 +559,7 @@
    "Rules one tap away"
   ]
  ],
- "four-in-a-row-table": [
-  [
-   "launch",
-   "No timer, no ads"
-  ],
-  [
-   "mid",
-   "Hints show the move"
-  ],
-  [
-   "help",
-   "Rules one tap away"
-  ],
-  [
-   "win",
-   "Win in four"
-  ]
- ],
+ "four-in-a-row-table": [["puzzle_wrong", "150 puzzles that show you why"], ["two", "Two players, one phone"], ["mid", "Hints show the move and say why"], ["menu", "Six levels, from Gentle to Expert"], ["puzzle_done", "Win in 2, 3 or 4 moves"], ["players", "Choose your disc colors"], ["win", "No ads, no timer, plays offline"], ["puzzles", "Pick any puzzle, in any order"]],
  "mine-sweep-table": [
   [
    "mid",

@@ -15,6 +15,14 @@ const Disc = preload("res://scripts/disc.gd")
 const Board = preload("res://scripts/board.gd")
 const Sheets = preload("res://scripts/sheets.gd")
 const I18n = preload("res://scripts/i18n.gd")
+const Fallbacks = preload("res://scripts/font_fallbacks.gd")
+const SaveFile = preload("res://scripts/save_file.gd")
+const Puzzles = preload("res://scripts/puzzles.gd")
+const Desk = preload("res://scripts/puzzle_desk.gd")
+const Deep = preload("res://scripts/deep.gd")
+const PageKit = preload("res://scripts/page_kit.gd")
+const QA = preload("res://scripts/qa_hooks.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 
 const PAGE := Color("#072228")
 const PAGE_DEEP := Color("#02100F")
@@ -27,7 +35,9 @@ const CORAL := Color("#F26B5B")
 const CORAL_EDGE := Color("#A83A2C")
 const GOLD := Color("#F2C14E")
 
-const SAVE := "user://four_in_a_row_v1.json"
+## Raise with every store release (the build number): the system review request is made at
+## most once per release.
+const RELEASE := 3
 const COACH := [
 	"Tap a column to drop your disc.",
 	"Line up four in any direction.",
@@ -35,10 +45,12 @@ const COACH := [
 ]
 const AI_DELAY := 0.7
 const END_DELAY := 0.9
+const REST_S := 1.6  # a pause after a finished game before anything else may appear
+const STEP_AFTER := 2  # this many wins or losses in a row at a level offers the next one
 
 var number := 1
-var mode := "cpu"
-var level := 1
+var mode := "cpu"      # "cpu", "two" (two people) or "puzzle"
+var level := 0         # an index into AI.LEVEL_NAMES; a new player starts at Easy
 var scores: Array = [0, 0]
 var st: Dictionary = {}
 var marks: Array = []
@@ -53,8 +65,15 @@ var reduced_motion := false
 var instant := false
 var games_played := 0
 var games_won := 0
-var level_wins: Array = [0, 0, 0]          # wins against the computer at Easy, Medium, Hard
-var firsts_shown: Array = [false, false, false]  # the first-win line has been shown at that level
+var level_wins: Array = SaveFile.counts(null, AI.LEVELS, 0)   # wins per level, as AI.LEVEL_NAMES
+var firsts_shown: Array = SaveFile.flags(null, AI.LEVELS)     # the first-win line has been shown there
+var streak := 0                            # wins (+) or losses (-) in a row at this level
+var counted := {}                          # {mode, level} the finished game was counted under
+var names: Array = ["", ""]                # the two players' names; "" reads as Player 1 or 2
+var desk := Desk.new(self)                 # the puzzles
+var review := ReviewBridge.new()
+var thinker: Thread = null                 # Expert's search
+var think_id := 0                          # a finished search counts only if this has not moved on
 var pending: Variant = null
 var lang := ""                             # the chosen language; "" follows the phone
 var last_ai_col := -1                      # the column the computer last played (for its line)
@@ -86,6 +105,7 @@ var seat_active: Array = [-1, -1]
 
 func _ready() -> void:
 	motion.owner = self
+	review.load_state()
 	instant = DisplayServer.get_name() == "headless"
 	_fonts()
 	_load()
@@ -98,22 +118,24 @@ func _ready() -> void:
 	_construct()
 	Display.watch(self)
 	get_viewport().size_changed.connect(_layout)
-	var restored := false
-	if pending is Dictionary:
-		var g: Dictionary = R.restore(pending)
-		if not g.is_empty():
-			st = g
-			number = int(g["number"])
-			_restore_marks(pending.get("undo", []))
-			restored = true
+	var opened: Dictionary = pending if pending is Dictionary else {}
 	pending = null
-	if not restored:
+	var in_puzzle := mode == "puzzle"
+	if in_puzzle:
+		mode = "two" if str(opened.get("table_mode")) == "two" else "cpu"
+	if not _restore_table(opened.get("game"), opened.get("undo")):
 		start_game(number)
+	if opened.get("puzzle_moves") is Array:
+		desk.paused = (opened["puzzle_moves"] as Array).filter(SaveFile.is_num)
+	if in_puzzle:
+		desk.put_table_aside(mode)
+		desk.show(desk.n, opened.get("puzzle_moves"))
 	_layout()
 	board.sync(st, false)
 	board.show_line(false)
 	if st["over"]:
-		sheets.show_game_end.call_deferred()
+		if mode != "puzzle":
+			sheets.show_game_end.call_deferred()
 	elif _computer_turn():
 		_ai_turn()
 
@@ -126,47 +148,44 @@ func _fonts() -> void:
 	_font_fallbacks()
 
 
-## Explicit CJK fallbacks on every game font, ordered for the current language.
-func _font_fallbacks() -> void:
-	var loc := TranslationServer.get_locale()
-	for pair in [[f_title, 700], [f_num, 700], [f_ui, 400], [f_ui_bold, 700], [ThemeDB.fallback_font, 400]]:
-		if pair[0] is Font:
-			(pair[0] as Font).fallbacks = I18n.fallbacks(loc, pair[1])
+## Fallback fonts for the current language; without a font for it, English rather than blanks.
+func _font_fallbacks(with_names: bool = false) -> void:
+	if not Fallbacks.attach([f_ui, f_ui_bold, f_title, f_num], with_names) and DisplayServer.get_name() != "headless":
+		push_warning("No font draws %s here; showing English" % TranslationServer.get_locale())
+		TranslationServer.set_locale("en")
 
 
 # ── persistence ─────────────────────────────────────────────────────────────
-func _is_num(v: Variant) -> bool:
-	return (v is int or v is float) and not is_nan(float(v)) and not is_inf(float(v))
-
-
-func _int_or(v: Variant, lo: int, hi: int, fallback: int) -> int:
-	return clampi(int(v), lo, hi) if _is_num(v) else fallback
-
-
 func _load() -> void:
-	var s := read_data()
-	number = _int_or(s.get("number"), 1, 999999, 1)
-	mode = "two" if s.get("mode") == "two" else "cpu"
-	level = _int_or(s.get("level"), 0, 2, 1)
+	var s := SaveFile.read()
+	number = SaveFile.int_or(s.get("number"), 1, 999999, 1)
+	mode = s["mode"] if s.get("mode") in ["two", "puzzle"] else "cpu"
+	level = SaveFile.int_or(s.get("level"), 0, AI.LEVELS - 1, 0)
 	var sc: Variant = s.get("scores")
-	scores = [0, 0]
-	if sc is Array and sc.size() == 2:
-		scores = [_int_or(sc[0], 0, 9999, 0), _int_or(sc[1], 0, 9999, 0)]
+	scores = SaveFile.counts(sc, 2, 9999) if sc is Array and sc.size() == 2 else [0, 0]
 	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH.size())
-	coach_step = clampi(int(c), 0, COACH.size()) if _is_num(c) else COACH.size()
+	coach_step = SaveFile.int_or(c, 0, COACH.size(), COACH.size())
 	reduced_motion = s.get("reduced_motion", false) == true
 	lang = _saved_lang(s.get("lang"))
-	games_played = _int_or(s.get("games_played"), 0, 1000000, 0)
-	games_won = _int_or(s.get("games_won"), 0, games_played, 0)
-	level_wins = _load_level_wins(s.get("level_wins"))
-	firsts_shown = _load_firsts(s.get("firsts"))
-	for i in 3:
+	games_played = SaveFile.int_or(s.get("games_played"), 0, 1000000, 0)
+	games_won = SaveFile.int_or(s.get("games_won"), 0, games_played, 0)
+	level_wins = SaveFile.counts(s.get("level_wins"), AI.LEVELS, 1000000)
+	firsts_shown = SaveFile.flags(s.get("firsts"), AI.LEVELS)
+	for i in AI.LEVELS:
 		if int(level_wins[i]) > 0:
 			firsts_shown[i] = true
-	var g: Variant = s.get("game")
-	if g is Dictionary:
-		pending = g.duplicate()
-		pending["undo"] = s.get("undo", [])
+	streak = SaveFile.int_or(s.get("streak"), -999, 999, 0)
+	var ct: Variant = s.get("counted")
+	if ct is Dictionary and ct.get("mode") is String and SaveFile.is_num(ct.get("level")):
+		counted = {"mode": ct["mode"], "level": int(ct["level"])}
+	var nm: Variant = s.get("names")
+	for i in 2:
+		names[i] = SaveFile.clean_name(nm[i]) if nm is Array and nm.size() == 2 else ""
+	var sk: Variant = s.get("skin")
+	Disc.skin = [SaveFile.int_or(sk[0], 0, 3, 0), SaveFile.int_or(sk[1], 0, 3, 0)] if sk is Array and sk.size() == 2 else [0, 0]
+	desk.n = SaveFile.int_or(s.get("puzzle"), 1, Puzzles.count(), 1)
+	desk.solved = SaveFile.unpack(s.get("solved"), Puzzles.count())
+	pending = s
 
 
 ## Optional key: the chosen language. "" (follow the phone) is the default; anything that is not
@@ -180,26 +199,6 @@ func _saved_lang(raw: Variant) -> String:
 	return ""
 
 
-## Optional key: three counts. Anything malformed reads as zero.
-func _load_level_wins(raw: Variant) -> Array:
-	var out := [0, 0, 0]
-	if raw is Array and raw.size() == 3:
-		for i in 3:
-			out[i] = _int_or(raw[i], 0, 1000000, 0)
-	return out
-
-
-## Optional key: three flags. Any malformed entry reads as all false.
-func _load_firsts(raw: Variant) -> Array:
-	var out := [false, false, false]
-	if not (raw is Array and raw.size() == 3):
-		return out
-	for v in raw:
-		if not (v is bool):
-			return out
-	return raw.duplicate()
-
-
 ## True when the game that just ended is the first win at the current level and its line is due.
 func first_win_due() -> bool:
 	return mode == "cpu" and st["winner"] == 1 and int(level_wins[level]) == 1 and not firsts_shown[level]
@@ -211,45 +210,29 @@ func mark_first_shown() -> void:
 	persist()
 
 
-func _restore_marks(raw: Variant) -> void:
+## Opens a saved table game with its undo steps. False when it is not a legal game.
+func _restore_table(raw: Variant, undo_marks: Variant) -> bool:
+	var g: Dictionary = R.restore(raw)
+	if g.is_empty():
+		return false
+	st = g
+	number = int(g["number"])
 	marks.clear()
-	if not (raw is Array):
-		return
-	var n: int = (st["moves"] as Array).size()
 	var prev := -1
-	for m in raw:
-		if _is_num(m) and int(m) > prev and int(m) < n:
+	for m in (undo_marks if undo_marks is Array else []):
+		if SaveFile.is_num(m) and int(m) > prev and int(m) < (st["moves"] as Array).size():
 			marks.append(int(m))
 			prev = int(m)
+	return true
 
 
 func persist() -> void:
-	save_data({"number": number, "mode": mode, "level": level, "scores": scores, "coach": coach_step,
-		"reduced_motion": reduced_motion, "lang": lang, "games_played": games_played, "games_won": games_won,
-		"level_wins": level_wins, "firsts": firsts_shown,
-		"game": {"number": st["number"], "moves": st["moves"]}, "undo": marks})
-
-
-func save_data(v: Dictionary) -> bool:
-	var f := FileAccess.open(SAVE + ".tmp", FileAccess.WRITE)
-	if f == null:
-		push_warning("Save failed: %s" % FileAccess.get_open_error())
-		return false
-	f.store_string(JSON.stringify({"version": 1, "state": v}))
-	f.close()
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE + ".tmp"), ProjectSettings.globalize_path(SAVE)) == OK
-
-
-func read_data() -> Dictionary:
-	if not FileAccess.file_exists(SAVE):
-		return {}
-	var f := FileAccess.open(SAVE, FileAccess.READ)
-	if f == null or f.get_length() > 100000:
-		return {}
-	var v: Variant = JSON.parse_string(f.get_as_text())
-	if v is Dictionary and v.get("version") == 1 and v.get("state") is Dictionary:
-		return v["state"]
-	return {}
+	var table: Dictionary = desk.shelf if mode == "puzzle" else {"number": st["number"], "moves": st["moves"], "undo": marks, "mode": mode}
+	SaveFile.write({"number": table["number"], "mode": mode, "table_mode": table["mode"], "level": level, "scores": scores,
+		"coach": coach_step, "reduced_motion": reduced_motion, "lang": lang, "games_played": games_played, "games_won": games_won,
+		"level_wins": level_wins, "firsts": firsts_shown, "streak": streak, "counted": counted, "names": names, "skin": Disc.skin,
+		"puzzle": desk.n, "solved": SaveFile.pack(desk.solved, Puzzles.count()), "puzzle_moves": st["moves"] if mode == "puzzle" else desk.paused,
+		"game": {"number": table["number"], "moves": table["moves"]}, "undo": table["undo"]})
 
 
 # ── build ───────────────────────────────────────────────────────────────────
@@ -278,48 +261,16 @@ func relocalize() -> void:
 	seat_counts.clear()
 	seat_active = [-1, -1]
 	if hint_col >= 0 and not st.is_empty() and not st["over"]:
-		why_text = AI.hint(st)["why"]
+		why_text = _advice()["why"]
+	note = ""
 	if said != "":
 		said = _said_text(last_ai_col)
 	_construct()
+	board.set_hint(hint_col)
 	_layout()
 	board.sync(st, false)
 	board.show_line(false)
 	render()
-
-
-func _ghost(text: String, a11y: String, w: float) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 48)
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var pad := Vector4(8, 6, 8, 6)
-	var clear := Color(0, 0, 0, 0)
-	Look.dress(b, {"normal": Look.box(clear, 24, ON_PAGE.darkened(0.25), 2, clear, 0, Vector2.ZERO, pad),
-		"hover": Look.box(BOARD, 24, ON_PAGE, 2, clear, 0, Vector2.ZERO, pad),
-		"pressed": Look.box(CORAL, 24, CORAL_EDGE, 2, clear, 0, Vector2.ZERO, pad),
-		"disabled": Look.box(clear, 24, ON_PAGE.darkened(0.6), 2, clear, 0, Vector2.ZERO, pad),
-		"focus": Look.focus_ring(GOLD, 24), "ink": ON_PAGE, "ink_disabled": ON_PAGE.darkened(0.45)}, f_ui_bold, 18)
-	return b
-
-
-func _key_button(text: String, a11y: String, w: float) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 52)
-	var pad := Vector4(8, 6, 8, 6)
-	var clear := Color(0, 0, 0, 0)
-	var normal := Look.key(CORAL, 14, CORAL_EDGE, 4)
-	var hover := Look.key(CORAL.lightened(0.08), 14, CORAL_EDGE, 4)
-	for sb in [normal, hover]:
-		(sb as StyleBoxFlat).content_margin_left = pad.x
-		(sb as StyleBoxFlat).content_margin_right = pad.z
-	Look.dress(b, {"normal": normal, "hover": hover, "pressed": Look.box(CORAL_EDGE, 14, CORAL_EDGE, 1, clear, 0, Vector2.ZERO, pad),
-		"disabled": Look.box(BOARD, 14, BOARD, 1, clear, 0, Vector2.ZERO, pad),
-		"focus": Look.focus_ring(ON_PAGE, 14), "ink": INK, "ink_disabled": BOARD_RIM}, f_ui_bold, 18)
-	return b
 
 
 func _build() -> void:
@@ -347,7 +298,7 @@ func _build() -> void:
 	SafeArea.attach(scroll)
 	_build_header()
 	_build_seats()
-	page.add_child(_spacer(1.0))
+	page.add_child(PageKit.spacer(1.0))
 	board.root = Control.new()
 	board.root.custom_minimum_size = Vector2(0, 340)
 	board.root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -359,10 +310,10 @@ func _build() -> void:
 	board.build()
 	board.root.resized.connect(board.layout)
 	status = Look.label(page, "", f_ui_bold, 18, ON_PAGE, HORIZONTAL_ALIGNMENT_CENTER, true)
-	status.custom_minimum_size.y = 30
+	status.custom_minimum_size.y = 50  # room for two lines, so the board never shifts under a finger
 	status.accessibility_name = I18n.t("Status")
 	_build_actions()
-	page.add_child(_spacer(1.3))
+	page.add_child(PageKit.spacer(1.3))
 	scroll.resized.connect(_fit_page)
 	page.minimum_size_changed.connect(board.layout, CONNECT_DEFERRED)
 	fx_layer = _layer()
@@ -382,14 +333,15 @@ func _build_header() -> void:
 	var title := Look.label(titles, I18n.t("Four in a Row"), f_title, 24, ON_PAGE, HORIZONTAL_ALIGNMENT_LEFT, true)
 	title.accessibility_name = I18n.t("Four in a Row")
 	title_sub = Look.label(titles, "", f_ui, 16, ON_PAGE.darkened(0.08), HORIZONTAL_ALIGNMENT_LEFT, true)
-	help_btn = _ghost(I18n.t("?"), I18n.t("Help"), 48)
+	help_btn = PageKit.ghost(self, I18n.t("?"), I18n.t("Help"), 48)
 	help_btn.add_theme_font_override("font", f_title)
 	help_btn.add_theme_font_size_override("font_size", 24)
 	help_btn.pressed.connect(func() -> void:
 		motion.press(help_btn)
 		sheets.open_help())
 	row.add_child(help_btn)
-	menu_btn = _ghost(I18n.t("Menu"), I18n.t("Open menu"), 76)
+	menu_btn = PageKit.ghost(self, "", I18n.t("Open menu"), 48)
+	menu_btn.add_child(PageKit.MenuLines.new(ON_PAGE))
 	menu_btn.pressed.connect(func() -> void:
 		motion.press(menu_btn)
 		sheets.open_menu())
@@ -405,15 +357,15 @@ func _build_seats() -> void:
 		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(panel)
 		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 8)
+		h.add_theme_constant_override("separation", 6)
 		panel.add_child(h)
 		var d := Disc.new(who, true)
-		d.custom_minimum_size = Vector2(34, 34)
+		d.custom_minimum_size = Vector2(30, 30)
 		d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		h.add_child(d)
 		var nm := Look.label(h, "", f_ui_bold, 18, ON_PAGE, HORIZONTAL_ALIGNMENT_LEFT, false)
 		nm.clip_text = true
-		nm.resized.connect(_fit_seat_name.bind(nm))
+		nm.resized.connect(PageKit.fit_seat_name.bind(nm))
 		nm.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		var ct := Look.label(h, "0", f_num, 26, GOLD, HORIZONTAL_ALIGNMENT_RIGHT, false)
 		ct.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -429,29 +381,24 @@ func _build_actions() -> void:
 	actions.add_theme_constant_override("v_separation", 8)
 	actions.alignment = FlowContainer.ALIGNMENT_CENTER
 	page.add_child(actions)
-	undo_btn = _ghost(I18n.t("Undo"), I18n.t("Undo"), 76)
+	undo_btn = PageKit.ghost(self, I18n.t("Undo"), I18n.t("Undo"), 76)
 	undo_btn.pressed.connect(func() -> void:
 		motion.press(undo_btn)
 		undo())
 	actions.add_child(undo_btn)
-	hint_btn = _ghost(I18n.t("Hint"), I18n.t("Hint"), 76)
+	hint_btn = PageKit.ghost(self, I18n.t("Hint"), I18n.t("Hint"), 76)
 	hint_btn.pressed.connect(func() -> void:
 		motion.press(hint_btn)
 		hint())
 	actions.add_child(hint_btn)
-	key_btn = _key_button(I18n.t("Play again"), I18n.t("Play again"), 140)
+	key_btn = PageKit.key_button(self, I18n.t("Play again"), I18n.t("Play again"), 140)
 	key_btn.pressed.connect(func() -> void:
 		motion.press(key_btn)
-		new_game())
+		if mode == "puzzle":
+			desk.next()
+		else:
+			new_game())
 	actions.add_child(key_btn)
-
-
-func _spacer(ratio: float) -> Control:
-	var c := Control.new()
-	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	c.size_flags_stretch_ratio = ratio
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return c
 
 
 func _layer() -> Control:
@@ -468,22 +415,6 @@ func _layout() -> void:
 	render()
 
 
-## A long seat name ("Computadora", "Datamaskinen") steps down from its display size until it
-## fits its chip, never below the 16 px floor; Larger text is respected as the starting size.
-func _fit_seat_name(nm: Label) -> void:
-	if nm.size.x <= 0.0 or nm.text == "":
-		return
-	if not nm.has_meta(&"_display_px"):
-		nm.set_meta(&"_display_px", nm.get_theme_font_size("font_size"))
-	var base: int = int(nm.get_meta(&"_display_px"))
-	var px: int = int(round(base * Display.LARGE_SCALE)) if Display.large_text else base
-	var f: Font = nm.get_theme_font("font")
-	while px > 16 and f.get_string_size(nm.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > nm.size.x:
-		px -= 1
-	if nm.get_theme_font_size("font_size") != px:
-		nm.add_theme_font_size_override("font_size", px)
-
-
 func _fit_page() -> void:
 	if scroll == null or margin == null:
 		return
@@ -493,7 +424,7 @@ func _fit_page() -> void:
 # ── flow ────────────────────────────────────────────────────────────────────
 func seat_name(who: int) -> String:
 	if mode == "two":
-		return I18n.t("Player %d") % who
+		return names[who - 1] if names[who - 1] != "" else I18n.t("Player %d") % who
 	return I18n.t("You") if who == 1 else I18n.t("Computer")
 
 
@@ -506,11 +437,12 @@ func start_game(n: int) -> void:
 	preview_col = 3
 	note = ""
 	said = ""
-	busy = false
+	_stop_thinking()
 	persist()
 
 
 func new_game() -> void:
+	desk.leave()
 	start_game(number + 1)
 	board.sync(st, false)
 	board.show_line(false)
@@ -521,9 +453,12 @@ func new_game() -> void:
 
 ## Switch who you play. Changing only the level applies to the game in progress.
 func set_opponent(new_mode: String, new_level: int) -> void:
+	desk.leave()
 	var changed_mode := new_mode != mode
+	if changed_mode or new_level != level:
+		streak = 0
 	mode = "two" if new_mode == "two" else "cpu"
-	level = clampi(new_level, 0, 2)
+	level = clampi(new_level, 0, AI.LEVELS - 1)
 	if changed_mode:
 		_clear_marks()
 		note = ""
@@ -534,13 +469,14 @@ func set_opponent(new_mode: String, new_level: int) -> void:
 
 
 func _computer_turn() -> bool:
-	return mode == "cpu" and st["turn"] == 2 and not st["over"]
+	return mode != "two" and st["turn"] == 2 and not st["over"]
 
 
 func _clear_marks() -> void:
 	hint_col = -1
 	if board != null:
 		board.set_hint(-1)
+		board.set_ghosts([])
 
 
 func my_turn() -> bool:
@@ -569,13 +505,15 @@ func undo() -> void:
 	var n: int = marks[i]
 	marks = marks.slice(0, i)
 	st = R.rewind(st, n)
-	if was_over and winner > 0:
+	if was_over and winner > 0 and mode != "puzzle":
+		streak = 0
 		scores[winner - 1] = maxi(0, int(scores[winner - 1]) - 1)
-		if mode == "cpu":
+		if str(counted.get("mode", mode)) == "cpu":
+			var lv := clampi(int(counted.get("level", level)), 0, AI.LEVELS - 1)
 			games_played = maxi(0, games_played - 1)
 			if winner == 1:
 				games_won = maxi(0, games_won - 1)
-				level_wins[level] = maxi(0, int(level_wins[level]) - 1)
+				level_wins[lv] = maxi(0, int(level_wins[lv]) - 1)
 	sheets.close_sheets()
 	_clear_marks()
 	why_text = ""
@@ -606,14 +544,17 @@ func set_preview(col: int) -> void:
 
 func tap_column(col: int) -> void:
 	set_preview(col)
+	board.set_ghosts([])
 	if st["over"]:
-		_refuse("Game over. Tap Play again.")
+		_refuse("Solved. Tap Next puzzle." if mode == "puzzle" else "Game over. Tap Play again.")
 		return
 	if not my_turn():
 		_refuse("Wait for the computer.")
 		return
 	if not R.can_drop(st, col):
 		_refuse("That column is full.", col)
+		return
+	if mode == "puzzle" and not desk.allows(col):
 		return
 	marks.append((st["moves"] as Array).size())
 	st = R.drop(st, col)
@@ -640,11 +581,16 @@ func _after_move(col: int, sound: String) -> void:
 
 
 func _end_game() -> void:
+	if mode == "puzzle":
+		desk.finish()
+		return
 	var w: int = st["winner"]
 	if w > 0:
 		scores[w - 1] = int(scores[w - 1]) + 1
+		counted = {"mode": mode, "level": level}
 		if mode == "cpu":
 			games_played += 1
+			streak = maxi(streak, 0) + 1 if w == 1 else mini(streak, 0) - 1
 			if w == 1:
 				games_won += 1
 				level_wins[level] = int(level_wins[level]) + 1
@@ -653,6 +599,7 @@ func _end_game() -> void:
 	persist()
 	board.show_line(true)
 	render()
+	_round_over()
 	if instant or reduced_motion or not is_inside_tree():
 		sheets.show_game_end.call_deferred()
 	else:
@@ -663,37 +610,109 @@ func _end_game() -> void:
 
 # ── the computer ────────────────────────────────────────────────────────────
 func _ai_turn() -> void:
+	_stop_thinking()
 	busy = true
 	render()
-	if instant or reduced_motion or not is_inside_tree():
-		_ai_play()
-	else:
-		get_tree().create_timer(AI_DELAY).timeout.connect(_ai_play)
+	if instant or not is_inside_tree():
+		_ai_play(_ai_choice())
+		return
+	var id := think_id
+	var began := Time.get_ticks_msec()
+	var deep := mode == "cpu" and level == AI.EXPERT
+	if deep:
+		thinker = Thread.new()
+		var board_now := R.copy(st)
+		if thinker.start(func() -> int: return Deep.new().pick(board_now)) != OK:
+			thinker = null
+	while thinker != null and thinker.is_alive():
+		await get_tree().process_frame
+		if id != think_id:
+			return
+	var col := int(thinker.wait_to_finish()) if thinker != null else _ai_choice()
+	thinker = null
+	var rest := 0.0 if reduced_motion else AI_DELAY - (Time.get_ticks_msec() - began) / 1000.0
+	if rest > 0.0:
+		await get_tree().create_timer(rest).timeout
+	if id == think_id:
+		_ai_play(col)
 
 
-func _ai_play() -> void:
-	if not is_inside_tree() or not _computer_turn():
-		busy = false
+## Drops a search or a waiting answer: a new game, an undo or a closed screen comes first.
+func _stop_thinking() -> void:
+	think_id += 1
+	busy = false
+	if thinker != null:
+		thinker.wait_to_finish()
+		thinker = null
+
+
+func _exit_tree() -> void:
+	_stop_thinking()
+
+
+func _ai_choice() -> int:
+	return Puzzles.defend(st, maxi(1, desk.left())) if mode == "puzzle" else AI.pick(st, level)
+
+
+func _ai_play(col: int) -> void:
+	busy = false
+	if not is_inside_tree() or not _computer_turn() or not R.can_drop(st, col):
 		render()
 		return
-	var col := AI.pick(st, level)
 	st = R.drop(st, col)
 	last_ai_col = col
-	said = _said_text(col)
-	busy = false
+	said = "" if mode == "puzzle" else _said_text(col)
 	_after_move(col, "place")
 
 
+# ── between games ───────────────────────────────────────────────────────────
+## After a few wins or losses in a row: the next level up or down, or -1.
+func offered_level() -> int:
+	if mode != "cpu" or absi(streak) < STEP_AFTER:
+		return -1
+	var at := AI.LEVEL_ORDER.find(level) + signi(streak)
+	return AI.LEVEL_ORDER[at] if at >= 0 and at < AI.LEVELS else -1
+
+
+## A finished game or a solved puzzle, whatever the result. The pause after it is the one place
+## for the system review request; the bridge decides, and does nothing without its plugin.
+func _round_over() -> void:
+	review.record_completion(review.completions() + 1)
+	if not instant and is_inside_tree():
+		get_tree().create_timer(REST_S).timeout.connect(at_rest)
+
+
+func at_rest() -> void:
+	review.maybe_request_review(RELEASE, not st.is_empty() and st["over"] and not busy)
+
+
+## Android's Back button: closes the open sheet, or steps back to the menu; with no sheet open
+## the game saves and leaves. Godot's own quit is off in project.godot.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.is_open():
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
+
+
 # ── hint ────────────────────────────────────────────────────────────────────
+func _advice() -> Dictionary:
+	return desk.advice() if mode == "puzzle" else AI.hint(st)
+
+
 func hint() -> void:
 	if not my_turn():
 		return
-	var h := AI.hint(st)
+	var h := _advice()
 	hint_col = h["col"]
 	why_text = h["why"]
 	note = ""
 	said = ""
 	board.set_hint(hint_col)
+	board.set_ghosts([])
 	set_preview(hint_col)
 	if coach_step == 2:
 		coach_step = COACH.size()
@@ -714,31 +733,40 @@ func status_text() -> String:
 		if st["winner"] == 0:
 			return I18n.t("The board is full. It is a draw.")
 		if mode == "two":
-			return I18n.t("Player %d wins with four in a row.") % st["winner"]
+			return I18n.t("%s wins with four in a row.") % names[st["winner"] - 1] if names[st["winner"] - 1] != "" \
+				else I18n.t("Player %d wins with four in a row.") % st["winner"]
 		return I18n.t("You win with four in a row.") if st["winner"] == 1 else I18n.t("Computer wins with four in a row.")
 	if busy:
 		return I18n.t("Computer is thinking.")
 	if note != "":
 		return I18n.t(note)
-	if coach_step < COACH.size():
+	if coach_step < COACH.size() and mode != "puzzle":
 		return I18n.t(COACH[coach_step])
 	if said != "":
 		return said
 	if hint_col >= 0:
 		return I18n.t("Try the lit column.")
+	if mode == "puzzle":
+		var k := desk.left()
+		return I18n.t("Win on this move.") if k == 1 else I18n.t("Win in %d moves. Tap a column.") % k
 	if mode == "two":
-		return I18n.t("Player %d: tap a column.") % st["turn"]
+		return I18n.t("%s: tap a column.") % names[st["turn"] - 1] if names[st["turn"] - 1] != "" \
+			else I18n.t("Player %d: tap a column.") % st["turn"]
 	return I18n.t("Your turn: tap a column.")
 
 
 func render() -> void:
 	if not is_inside_tree() or board == null or board.root == null or status == null or st.is_empty():
 		return
-	title_sub.text = I18n.t("Game %d · %s") % [number, I18n.t("Two players") if mode == "two" else I18n.t(AI.LEVEL_NAMES[level])]
+	title_sub.text = I18n.t("Puzzle %d · Win in %d") % [desk.n, Puzzles.goal(desk.n)] if mode == "puzzle" \
+		else I18n.t("Game %d · %s") % [number, I18n.t("Two players") if mode == "two" else I18n.t(AI.LEVEL_NAMES[level])]
 	status.text = status_text()
 	undo_btn.disabled = not can_undo()
 	hint_btn.disabled = not my_turn()
+	hint_btn.visible = not st["over"]  # room for the main button beside Undo
 	key_btn.visible = st["over"]
+	key_btn.text = I18n.t("Next puzzle" if mode == "puzzle" else "Play again")
+	key_btn.accessibility_name = key_btn.text
 	for i in 2:
 		var who := i + 1
 		var active: bool = not st["over"] and st["turn"] == who
@@ -746,82 +774,25 @@ func render() -> void:
 			seat_active[i] = int(active)
 			var edge := GOLD if active else Color(ON_PAGE, 0.22)
 			seat_panels[i].add_theme_stylebox_override("panel", Look.box(SEAT, 14, edge, 3 if active else 1,
-				Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(10, 6, 12, 6)))
+				Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(8, 6, 10, 6)))
 		seat_names[i].text = seat_name(who)
-		_fit_seat_name(seat_names[i])
+		PageKit.fit_seat_name(seat_names[i])
 		seat_counts[i].text = str(scores[i])
+		seat_counts[i].visible = mode != "puzzle"
 		seat_panels[i].accessibility_name = I18n.t("%s, %s disc, %d won%s") % [seat_name(who),
 			I18n.t("solid") if who == 1 else I18n.t("ringed"), scores[i], I18n.t(", to move") if active else ""]
 	board.marker_col = preview_col
 	board.sync(st, false)
 
 
-# ── QA hooks (tests, tools/qa_shot.gd, store capture) ───────────────────────
-## A fresh deterministic game against the computer, coach done, you to move.
+# ── QA hooks (tests, tools/qa_shot.gd, store capture): see qa_hooks.gd ──────
 func qa_reset(seed_no: int) -> void:
-	instant = true
-	mode = "cpu"
-	scores = [0, 0]
-	coach_step = COACH.size()
-	start_game(seed_no if seed_no % 2 == 1 else seed_no + 1)
-	board.sync(st, false)
-	board.show_line(false)
-	render()
+	QA.reset(self, seed_no)
 
 
-## Plays n of your moves through the game's own methods (the hint's column each time).
 func qa_play_moves(n: int) -> void:
-	for _i in n:
-		if not my_turn() or st["over"]:
-			break
-		tap_column(AI.hint(st)["col"])
+	QA.play_moves(self, n)
 
 
 func qa_mode(m: String) -> void:
-	instant = true
-	coach_step = COACH.size()
-	match m:
-		"launch":
-			start_game(1)
-			coach_step = 0
-		"mid", "help":
-			qa_reset(7)
-			_qa_moves([3, 3, 2, 4, 3, 2, 4, 4])
-			hint()
-			if m == "help":
-				sheets.open_help()
-		"win":
-			qa_reset(3)
-			_qa_moves([3, 2, 3, 2, 3, 1, 3])
-		"helpkey":
-			qa_mode("help")
-			(func() -> void:
-				for sc in sheet_layer.find_children("*", "ScrollContainer", true, false):
-					(sc as ScrollContainer).scroll_vertical = 100000).call_deferred()
-		"board_win":
-			qa_mode("win")
-			sheets.close_sheets.call_deferred()
-		"draw":
-			qa_reset(1)
-			_qa_moves([6, 3, 5, 2, 2, 5, 5, 2, 6, 3, 6, 2, 4, 6, 3, 0, 5, 5, 3, 4, 6, 6, 2, 5, 2, 4, 0, 4, 1, 3, 1, 0, 4, 1, 1, 1, 0, 1, 0, 3, 4, 0])
-		"menu":
-			qa_reset(5)
-			sheets.open_menu()
-	instant = DisplayServer.get_name() == "headless"
-	board.sync(st, false)
-	board.show_line(false)
-	render()
-
-
-## Plays both sides' columns in order, the computer's replies skipped (qa only).
-func _qa_moves(cols: Array) -> void:
-	mode = "cpu"
-	for c in cols:
-		if st["over"]:
-			break
-		marks.append((st["moves"] as Array).size())
-		st = R.drop(st, c)
-	preview_col = cols.back()
-	board.marker_col = preview_col
-	if st["over"]:
-		_end_game()
+	QA.mode(self, m)

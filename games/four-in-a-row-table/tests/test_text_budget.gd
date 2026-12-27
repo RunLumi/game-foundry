@@ -4,6 +4,8 @@ extends SceneTree
 ## most 10 words, and button labels. No other instruction text. Checked on the
 ## first launch (with the coach), mid-game with a hint, after a win, after a draw
 ## and in two-player mode.
+const R = preload("res://scripts/rules.gd")
+const Puzzles = preload("res://scripts/puzzles.gd")
 const STATUS_MAX := 10
 const ALLOWED := ["Four in a Row", "You", "Computer", "Player 1", "Player 2"]
 var checks := 0
@@ -99,6 +101,21 @@ func _run() -> void:
 	for i in 2:
 		await process_frame
 	_audit(scene, "after a refused tap")
+	for m in ["puzzle", "puzzle_wrong", "puzzle_done"]:
+		scene.qa_mode(m)
+		for i in 2:
+			await process_frame
+		_audit(scene, m)
+	# The longest thing the game says about a wrong try in any puzzle.
+	var longest := 0
+	for n in range(1, Puzzles.count() + 1):
+		scene.desk.open(n)
+		for c in 7:
+			var st: Dictionary = scene.st
+			if R.can_drop(st, c) and not Puzzles.judge(st, c, Puzzles.goal(n))["ok"]:
+				scene.tap_column(c)
+				longest = maxi(longest, _words(scene.status.text))
+	expect(longest > 3 and longest <= STATUS_MAX, "a wrong try is explained within %d words (longest %d)" % [STATUS_MAX, longest])
 	scene.queue_free()
 	await process_frame
 	_clean()

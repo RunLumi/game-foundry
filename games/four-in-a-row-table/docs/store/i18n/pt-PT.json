@@ -1,10 +1,10 @@
 {
-  "lang": "pt-PT",
-  "status": "machine translation — native review pending",
-  "subtitle": "Quatro em linha",
-  "keywords": "quatro em linha,alinhar quatro,peça,estratégia,jogo de tabuleiro,offline,2 jogadores",
-  "short_description": "Quatro em linha offline vs computador. Sem anúncios, temporizador ou conta.",
-  "promotional_text": "Largue peças e alinhe quatro. Três níveis, dicas que se explicam e anulação ilimitada.",
-  "description": "Largue uma peça e alinhe quatro antes do computador. Jogue offline, sem anúncios, sem temporizador e sem conta.\n\n• Três níveis contra o computador: Fácil, Médio e Difícil\n• Dois jogadores num só telemóvel\n• As dicas realçam a coluna e explicam porque é a melhor jogada\n• Anulação ilimitada\n• Um anel pequeno assinala a última peça jogada\n• As suas vitórias por nível, no menu\n• Texto maior, alto contraste, reduzir movimento e interruptores de som e vibração\n• O seu jogo é guardado no seu dispositivo\n\nSem contas, compras ou rastreio. Envia estatísticas de utilização anónimas, que podem ser desativadas nas Definições.",
-  "release_notes": "As dicas agora dizem exatamente porque é que uma coluna é a melhor. Um anel pequeno assinala a última peça jogada. O menu mostra as suas vitórias em cada nível. O jogo fala agora mais de 30 idiomas."
+ "lang": "pt-PT",
+ "status": "machine translation — native review pending",
+ "subtitle": "Jogo a dois, sem anúncios",
+ "keywords": "alinhar quatro,peça,estratégia,offline,lógica,computador",
+ "short_description": "Quatro em linha offline vs computador. Sem anúncios, temporizador ou conta.",
+ "promotional_text": "Largue peças e alinhe quatro. 150 enigmas, dicas que se explicam e anulação ilimitada.",
+ "description": "Largue uma peça e alinhe quatro antes do computador. Jogue offline, sem anúncios, sem temporizador e sem conta.\n\n• Seis níveis contra o computador, de Fácil a Especialista. Depois de algumas vitórias ou derrotas seguidas, o jogo sugere o nível seguinte, acima ou abaixo\n• Dois jogadores num só telemóvel, com os vossos nomes\n• 150 enigmas: vença em 2, 3 ou 4 jogadas. Cada um foi verificado por um resolvedor exato, e uma tentativa errada mostra a coluna que o trava\n• Escolha as cores das peças. Um lado é sempre cheio e o outro tem anel, para as distinguir sem cor\n• As dicas iluminam a coluna e explicam porque é uma boa jogada\n• Anulação ilimitada, para a peça que caiu na coluna errada\n• As suas vitórias em cada nível aparecem no menu\n• Texto maior, alto contraste, movimento reduzido e interruptores de som e vibração\n• O jogo guarda-se no dispositivo após cada jogada\n• 39 idiomas no jogo (traduções automáticas, à espera de revisão por falante nativo)\n\nSem contas, compras ou rastreio. Envia estatísticas de utilização anónimas, que pode desligar nas Definições.",
+ "release_notes": "Novidades: 150 enigmas (vença em 2, 3 ou 4 jogadas), três novos níveis do computador, de Fácil a Especialista, nomes para dois jogadores e escolha das cores das peças. O jogo agora cabe em telemóveis pequenos com texto maior."
 }

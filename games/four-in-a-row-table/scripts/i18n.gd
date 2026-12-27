@@ -27,7 +27,7 @@ static func t(key: String) -> String:
 
 ## Applies a saved choice; "" follows the phone's language (Godot picks the closest match).
 static func apply(code: String) -> void:
-	TranslationServer.set_locale(OS.get_locale() if code == "" else code)
+	TranslationServer.set_locale(best_match(OS.get_locale()) if code == "" else code)
 
 
 ## The languages the picker offers: those with a loaded translation, English always.
@@ -47,41 +47,21 @@ static func name_of(code: String) -> String:
 	return str(NAMES.get(code, code))
 
 
-## System families for Chinese, Japanese and Korean, per platform (Apple names first, then
-## the Noto families Android and desktop Linux ship). The bundled Latin fonts have no CJK
-## glyphs, and the engine's automatic fallback can settle on a kana-only face that has no
-## kanji, so each script gets its own explicit fallback.
-const CJK := {
-	"ja": ["Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans CJK JP", "Noto Sans JP"],
-	"zh_CN": ["Heiti SC", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC"],
-	"zh_TW": ["Heiti TC", "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC"],
-	"ko": ["Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR"],
-}
-
-
-## Fallback fonts for the current language: its own CJK family first (so shared Han
-## characters take that language's forms), then the others, so the language picker's own
-## names always render.
-static func fallbacks(locale: String, weight: int) -> Array[Font]:
-	var order: Array = []
-	for code in CJK:
-		if locale.begins_with(code) or (code == "zh_CN" and locale in ["zh", "zh_SG", "zh_Hans"]) or (code == "zh_TW" and locale in ["zh_HK", "zh_MO", "zh_Hant"]):
-			order.append(code)
-	for code in CJK:
-		if not order.has(code):
-			order.append(code)
-	var out: Array[Font] = []
-	if DisplayServer.get_name() == "headless":
-		return out  # no system fonts to look up; tests measure with the bundled fonts
-	for code in order:
-		var names := PackedStringArray()
-		for n in CJK[code]:
-			if OS.get_system_font_path(n, weight) != "":
-				names.append(n)
-		if names.is_empty():
-			continue  # not on this device: the engine's own system fallback still applies
-		var f := SystemFont.new()
-		f.font_names = names
-		f.font_weight = weight
-		out.append(f)
-	return out
+## The device's locale, with the script or region decided where our tables need it.
+static func best_match(os_locale: String) -> String:
+	var loc := os_locale.replace("-", "_")
+	match loc.split("_")[0].to_lower():
+		"zh":
+			var hant := loc.contains("Hant") or loc.ends_with("_TW") or loc.ends_with("_HK") or loc.ends_with("_MO")
+			return "zh_TW" if hant else "zh_CN"
+		"pt":
+			return "pt_PT" if loc.ends_with("_PT") else "pt_BR"
+		"no", "nn":
+			return "nb"
+		"tl":
+			return "fil"
+		"iw":
+			return "he"
+		"in":
+			return "id"
+	return os_locale

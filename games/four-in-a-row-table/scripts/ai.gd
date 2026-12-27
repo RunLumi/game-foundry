@@ -1,6 +1,8 @@
 extends RefCounted
-## The computer. Easy: takes a win, blocks a loss, otherwise a seeded random column.
-## Medium: negamax to depth 4. Hard: alpha-beta to depth 7. Both search on 49-bit
+## The computer. Gentle: seeded random, and it overlooks some wins and many blocks.
+## Easy: takes a win, blocks a loss, otherwise a seeded random column. Steady: Easy, but about
+## two moves in three look ahead.
+## Medium: negamax to depth 4. Hard: alpha-beta to depth 7. Expert: deep.gd. All search on 49-bit
 ## bitboards (7 bits per column: 6 cells and a guard bit) and are fully deterministic:
 ## equal scores go to the column nearest the middle.
 
@@ -8,7 +10,19 @@ const R = preload("res://scripts/rules.gd")
 const I18n = preload("res://scripts/i18n.gd")
 
 ## Level names are source keys: translate at the point of display (I18n.t).
-const LEVEL_NAMES := ["Easy", "Medium", "Hard"]
+## The numbers are stored in saves, so the levels added in 1.1.0 come last; LEVEL_ORDER
+## is the order from weakest to strongest.
+const LEVEL_NAMES := ["Easy", "Medium", "Hard", "Gentle", "Expert", "Steady"]
+const LEVEL_ORDER := [3, 0, 5, 1, 2, 4]
+const LEVELS := 6
+const GENTLE := 3
+const EXPERT := 4
+const STEADY := 5
+const GENTLE_SEES_WIN := 0.7
+const GENTLE_SEES_BLOCK := 0.45
+## How often Steady looks two moves ahead; the other moves are Easy's. Chosen by playing it
+## against its neighbours (Medium beat Easy in 199 of 200 games, which is a cliff, not a step).
+const STEADY_THINKS := 0.7
 const DEPTHS := [0, 4, 7]
 const ORDER := [3, 2, 4, 1, 5, 0, 6]
 const WIN := 10000
@@ -27,6 +41,8 @@ const REASONS := {
 	"lost": "Play %s. Every column is risky now; this one risks least.",
 	"middle": "Play %s. It holds the middle, where most lines of four pass.",
 	"safe": "Play %s. It gives the other player no quick win.",
+	"force": "Play %s. It threatens four, so they must block.",
+	"quiet": "Play %s. Whatever they answer, you still win in %d.",
 }
 
 
@@ -179,26 +195,44 @@ static func _search(pos: int, mask: int, n: int, depth: int) -> int:
 
 # ── easy ────────────────────────────────────────────────────────────────────
 static func _easy(st: Dictionary) -> int:
+	return _casual(st, 1.0, 1.0)
+
+
+## A player who notices a win or a block only some of the time, and else drops anywhere.
+static func _casual(st: Dictionary, sees_win: float, sees_block: float) -> int:
 	var me: int = st["turn"]
-	var wins := R.winning_cols(st, me)
-	if not wins.is_empty():
-		return wins[0]
-	var blocks := R.winning_cols(st, R.other(me))
-	if not blocks.is_empty():
-		return blocks[0]
-	var legal := R.legal_cols(st)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(st["number"]) * 1009 + (st["moves"] as Array).size() * 31 + 7
-	return legal[rng.randi_range(0, legal.size() - 1)]
+	var legal := R.legal_cols(st)
+	var anywhere: int = legal[rng.randi_range(0, legal.size() - 1)]
+	var wins := R.winning_cols(st, me)
+	if not wins.is_empty() and (sees_win >= 1.0 or rng.randf() < sees_win):
+		return wins[0]
+	var blocks := R.winning_cols(st, R.other(me))
+	if not blocks.is_empty() and (sees_block >= 1.0 or rng.randf() < sees_block):
+		return blocks[0]
+	return anywhere
 
 
-## The computer's column at level 0 (Easy), 1 (Medium) or 2 (Hard).
+static func _steady(st: Dictionary, thinks: float) -> int:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(st["number"]) * 7919 + (st["moves"] as Array).size() * 53 + 11
+	return best_col(st, 3) if rng.randf() < thinks else _easy(st)
+
+
+## The computer's column at a level (an index into LEVEL_NAMES).
 static func pick(st: Dictionary, level: int) -> int:
 	if st["over"]:
 		return -1
-	var lv := clampi(level, 0, 2)
+	var lv := clampi(level, 0, LEVELS - 1)
 	if lv == 0:
 		return _easy(st)
+	if lv == GENTLE:
+		return _casual(st, GENTLE_SEES_WIN, GENTLE_SEES_BLOCK)
+	if lv == STEADY:
+		return _steady(st, STEADY_THINKS)
+	if lv == EXPERT:
+		return load("res://scripts/deep.gd").new().pick(st)
 	return best_col(st, DEPTHS[lv])
 
 

@@ -1,10 +1,10 @@
 {
-  "lang": "sl",
-  "status": "machine translation — native review pending",
-  "subtitle": "Štiri v vrsto",
-  "keywords": "štiri v vrsto,žeton,strategija,družabna igra,brez povezave,2 igralca,proti računalniku",
-  "short_description": "Štiri v vrsto brez povezave proti računalniku. Brez oglasov in računa.",
-  "promotional_text": "Spuščajte žetone in postavite štiri v vrsto. Tri stopnje, namigi, ki se razložijo sami, neomejeno razveljavljanje.",
-  "description": "Spustite žeton in postavite štiri v vrsto, preden to stori računalnik. Igrajte brez povezave, brez oglasov, časovnika in računa.\n\n• Tri stopnje računalnika: lahka, srednja in težka\n• Dva igralca na enem telefonu\n• Namigi osvetlijo stolpec in povedo, zakaj je to najboljša poteza\n• Neomejeno razveljavljanje\n• Majhen obroček označuje zadnji položen žeton\n• Vaše zmage na vsaki stopnji, v meniju\n• Večje besedilo, visok kontrast, zmanjšano gibanje ter stikala za zvok in vibracije\n• Igra se shrani v vaši napravi\n\nBrez računov, nakupov ali sledenja. Pošilja anonimno statistiko uporabe, ki jo je mogoče izklopiti v Nastavitvah.",
-  "release_notes": "Namigi zdaj natančno povedo, zakaj je stolpec najboljši. Majhen obroček označuje zadnji položen žeton. Meni prikazuje vaše zmage na vsaki stopnji. Igra zdaj govori več kot 30 jezikov."
+ "lang": "sl",
+ "status": "machine translation — native review pending",
+ "subtitle": "2 igralca, igra brez oglasov",
+ "keywords": "štiri v vrsto,žeton,strategija,brez povezave,dva igralca,proti računalniku,logika,uganke",
+ "short_description": "Štiri v vrsto brez povezave proti računalniku ali prijatelju, s 150 ugankami.",
+ "promotional_text": "Spuščajte žetone in postavite štiri v vrsto. 150 ugank, šest stopenj računalnika ter imena in barve za dva igralca. Brez oglasov in časovnika.",
+ "description": "Spustite žeton in postavite štiri v vrsto, preden to stori računalnik. Igrajte brez povezave, brez oglasov, časovnika in računa.\n\n• Šest stopenj računalnika, od Lahke do Strokovnjaške. Po nekaj zmagah ali porazih zapored igra ponudi naslednjo stopnjo navzgor ali navzdol\n• Dva igralca na enem telefonu, z vašimi imeni\n• 150 ugank: zmagajte v 2, 3 ali 4 potezah. Vsaka je preverjena z natančnim reševalnikom, poskus, ki ni pravilen, pa pokaže stolpec, ki vas ustavi\n• Izberite barve žetonov. Ena stran je vedno polna, druga pa z obročem, tako da ju razlikujete tudi brez barve\n• Namigi osvetlijo stolpec in povedo, zakaj je to dobra poteza\n• Neomejeno razveljavljanje za žeton, ki je padel v napačen stolpec\n• Vaše zmage na vsaki stopnji, v meniju\n• Večje besedilo, visok kontrast, zmanjšano gibanje ter stikala za zvok in vibracije\n• Igra se po vsaki potezi shrani v vaši napravi\n• 39 jezikov v igri (strojni prevodi, pregled materinskih govorcev je v teku)\n\nBrez računov, nakupov ali sledenja. Pošilja anonimno statistiko uporabe, ki jo lahko izklopite v Nastavitvah.",
+ "release_notes": "Novo: 150 ugank (zmagajte v 2, 3 ali 4 potezah), tri dodatne stopnje računalnika od Lahke do Strokovnjaške, imena za dva igralca in izbira barv žetonov. Igra se zdaj prilagodi tudi manjšim telefonom z večjim besedilom."
 }

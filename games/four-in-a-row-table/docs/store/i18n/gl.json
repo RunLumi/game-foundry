@@ -1,10 +1,10 @@
 {
-  "lang": "gl",
-  "status": "machine translation — native review pending",
-  "subtitle": "Catro en liña",
-  "keywords": "catro en liña,ficha,estratexia,xogo de mesa,sen conexión,2 xogadores,contra o ordenador",
-  "short_description": "Catro en liña offline contra o ordenador. Sen anuncios, temporizador nin conta.",
-  "promotional_text": "Deixa caer fichas e aliña catro. Tres niveis, pistas que se explican e desfacer ilimitado.",
-  "description": "Deixa caer unha ficha e aliña catro antes que o ordenador. Xoga sen conexión, sen anuncios, sen temporizador e sen conta.\n\n• Tres niveis contra o ordenador: fácil, medio e difícil\n• Dous xogadores nun mesmo teléfono\n• As pistas iluminan a columna e explican por que é a mellor xogada\n• Desfacer ilimitado\n• Un anel pequeno marca a última ficha xogada\n• As túas vitorias por nivel, no menú\n• Texto máis grande, alto contraste, reducir o movemento e interruptores de son e vibración\n• A túa partida gárdase no teu dispositivo\n\nSen contas, compras nin seguimento. Envía estatísticas de uso anónimas, que se poden desactivar en Axustes.",
-  "release_notes": "As pistas agora din exactamente por que unha columna é a mellor. Un anel pequeno marca a última ficha xogada. O menú amosa as túas vitorias en cada nivel. O xogo fala xa máis de 30 idiomas."
+ "lang": "gl",
+ "status": "machine translation — native review pending",
+ "subtitle": "Para dous, sen anuncios",
+ "keywords": "catro en liña,ficha,estratexia,lóxica,offline,ordenador",
+ "short_description": "Contra outro xogador ou o ordenador. 150 crebacabezas, offline, sen anuncios.",
+ "promotional_text": "Novo: 150 crebacabezas para gañar en 2, 3 ou 4 xogadas, seis niveis de ordenador, e nomes e cores para dous xogadores. Sen anuncios nin reloxo.",
+ "description": "Bota unha ficha e aliña catro. Xoga contra o ordenador, resolve un crebacabezas ou pasa o teléfono a un amigo. Sen conexión, sen anuncios, sen reloxo e sen conta.\n\n• Seis niveis de ordenador, de Suave a Experto. Despois de varias vitorias ou derrotas seguidas, o xogo ofrece pasar ao nivel superior ou inferior\n• Dous xogadores nun mesmo teléfono, cos vosos nomes\n• 150 crebacabezas: gañar en 2, 3 ou 4 xogadas. Cada un foi comprobado por un resolvedor exacto, e un intento errado mostra a columna que vos detén\n• Escolla as cores das fichas. Un lado é sempre sólido e o outro con anel, para distinguilas sen usar a cor\n• As pistas iluminan a columna e explican por que é unha boa xogada\n• Desfacer ilimitado, para a ficha que caeu na columna equivocada\n• As vosas vitorias en cada nivel aparecen no menú\n• Texto maior, Alto contraste, Reducir movemento, e interruptores de Son e Vibración\n• A partida gárdase no voso dispositivo despois de cada xogada\n• 39 idiomas no xogo (traducións automáticas, pendentes de revisión nativa)\n\nSen contas, compras nin seguimento. Envía estatísticas de uso anónimas, que pode desactivar en Axustes.",
+ "release_notes": "Novo: 150 crebacabezas (gañar en 2, 3 ou 4 xogadas), tres niveis de ordenador máis, de Suave a Experto, nomes para dous xogadores e elección de cores das fichas. O xogo encaixa agora en teléfonos pequenos con texto maior."
 }
