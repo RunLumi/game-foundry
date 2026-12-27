@@ -14,6 +14,10 @@ const Board = preload("res://scripts/board.gd")
 const Sheets = preload("res://scripts/sheets.gd")
 const Daily = preload("res://scripts/daily.gd")
 const HintSearch = preload("res://scripts/hint_search.gd")
+const Advisor = preload("res://scripts/advisor.gd")
+const Solver = preload("res://scripts/solver.gd")
+const Deals = preload("res://scripts/deals.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 const TargetCard = preload("res://scripts/target_card.gd")
 const Milestones = preload("res://scripts/milestones.gd")
 const I18n = preload("res://scripts/i18n.gd")
@@ -33,8 +37,12 @@ const CARD_BLUE := Color("#1F5AA6")
 const CARD_GREEN := Color("#2E6B3A")
 
 const SAVE := "user://freecell_v1.json"
-const UNDO_DEPTH := 120
-var hint_ms := 400  # and at most this long, so a hint never stalls the table (tests may set 0: steps only)
+const UNDO_DEPTH := 1000  # steps kept in a session: more than a deal takes
+const UNDO_SAVED := 200  # steps that survive closing the game
+## Raise with every store release (the build number): the system review request is made at
+## most once per version.
+const RELEASE := 3
+const REST_S := 1.5  # the pause after a finished deal before the review request may show
 const COACH := [
 	"Tap a card, then tap where it goes.",
 	"Build down, alternating colours.",
@@ -42,6 +50,8 @@ const COACH := [
 ]
 const SUIT_WORD := ["clubs", "diamonds", "hearts", "spades"]
 const NO_MOVES_WHY := "No moves left. Undo, or start the deal again."
+const ROOM_WHY := "A run moves one card at a time through the empty places. Free cells: %d. Other empty columns: %d. That makes room for %d."
+const NO_WAY_WHY := "No way to win found from here. Go back takes you to a place where this deal can still be won."
 
 var deal_no := 1
 var st: Dictionary = {}
@@ -53,7 +63,11 @@ var hint_line: Array = []  # solver line from the last sure hint; the first move
 var hint_line_key := ""  # R.key of the position after hint_line[0] is played
 var hint_sure := true  # false when the hint is a one-move guess with no known way out
 var hint_solves := 0  # how many times the solver ran (tests check the cache)
-var hint_fail_key := ""  # R.key of the last position where the solver found no line (not searched again)
+var advisor := Advisor.new()
+var hint_asked := false  # the running search answers a tap on Hint (not only a stuck table)
+var advice_key := ""  # R.key of the position the advisor's answer belongs to
+var round_counted := false  # this deal already counts as a finished round for the review pause
+var review := ReviewBridge.new()
 var why_text := ""
 var note := ""
 var coach_step := 0
@@ -77,6 +91,7 @@ var today_override := -1  # tests and captures pin "today" to a day index
 var pending: Variant = null
 var lang := ""  # the chosen language; "" follows the phone
 var why_move: Dictionary = {}  # the last hinted move, explained again after a language change
+var why_room: Array = []  # the numbers of the last refused run: free cells, empty columns, room
 var why_none := false  # the last hint found no move at all
 
 var f_title: Font
@@ -106,6 +121,8 @@ func _ready() -> void:
 	motion.owner = self
 	_fonts()
 	_load()
+	review.load_state()
+	advisor.answered.connect(_on_answer)
 	# Language is applied before any control is built. Every string is translated explicitly
 	# (I18n.t), so the scene itself must not translate text a second time.
 	I18n.apply(lang)
@@ -121,6 +138,25 @@ func _ready() -> void:
 		new_deal(deal_no)
 	pending = null
 	_layout()
+	if stuck():
+		_look_back()
+
+
+func _process(_delta: float) -> void:
+	if advisor.busy:
+		advisor.step()
+
+
+## Android's Back: a sheet closes first (the language list returns to the menu); with no sheet
+## open the game saves and leaves. Godot's own quit is off in project.godot.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.is_open():
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
 
 
 func _fonts() -> void:
@@ -137,8 +173,10 @@ func _fonts() -> void:
 
 ## Bundled fallbacks (Nunito, Lato Greek) ahead of the system ones, so Greek, Cyrillic and
 ## Vietnamese never fall to a device font; then explicit CJK fallbacks for the current language.
-func _font_fallbacks() -> void:
-	FontChain.apply(f_title, f_num, f_ui, f_ui_bold)
+func _font_fallbacks(with_names: bool = false) -> void:
+	if not FontChain.apply(f_title, f_num, f_ui, f_ui_bold, with_names):
+		push_warning("No readable font for locale %s; showing English" % TranslationServer.get_locale())
+		TranslationServer.set_locale("en")
 
 
 # ── persistence ─────────────────────────────────────────────────────────────
@@ -190,7 +228,7 @@ func _saved_lang(raw: Variant) -> String:
 
 func snapshot() -> Dictionary:
 	var hist: Array = []
-	for h in undo_stack.slice(maxi(0, undo_stack.size() - 40)):
+	for h in undo_stack.slice(maxi(0, undo_stack.size() - UNDO_SAVED)):
 		hist.append(h)
 	return {"deal": deal_no, "state": st, "moves": moves, "done": done, "undo": hist, "daily": daily_day}
 
@@ -215,11 +253,10 @@ func _restore(g: Dictionary) -> bool:
 	sel = {}
 	hint_move = {}
 	_clear_hint_line()
-	why_text = ""
-	why_move = {}
-	why_none = false
+	_clear_why()
 	note = ""
 	last_seal = 0
+	round_counted = done or stuck()  # it ended before it was put away: no second count, no review request
 	return true
 
 
@@ -277,8 +314,13 @@ func relocalize() -> void:
 	if why_text != "":
 		if why_none:
 			why_text = I18n.t(NO_MOVES_WHY)
-		elif not why_move.is_empty() and why_move in R.legal_moves(st):
+		elif not why_room.is_empty():
+			why_text = I18n.t(ROOM_WHY) % why_room
+		elif not why_move.is_empty():
 			why_text = _hint_why(why_move, hint_sure)
+		else:
+			why_text = I18n.t(NO_WAY_WHY) if can_go_back() else ""
+	note = ""
 	_construct()
 	_layout()
 
@@ -314,7 +356,7 @@ func _build() -> void:
 	margin = MarginContainer.new()
 	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + side, 8)
+		margin.add_theme_constant_override("margin_" + side, 4)  # the cards need the width
 	margin.add_theme_constant_override("margin_top", 8)
 	margin.add_theme_constant_override("margin_bottom", 12)
 	scroll.add_child(margin)
@@ -325,7 +367,7 @@ func _build() -> void:
 	SafeArea.attach(scroll)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	page.add_child(row)
+	page.add_child(_inset(row))
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", -2)
@@ -347,7 +389,7 @@ func _build() -> void:
 		sheets.open_menu())
 	row.add_child(menu_btn)
 	board.root = Control.new()
-	board.root.custom_minimum_size = Vector2(0, 420)
+	board.root.custom_minimum_size = Vector2(0, 320)
 	board.root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board.root.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(board.root)
@@ -356,9 +398,11 @@ func _build() -> void:
 	status = Look.label(page, "", f_ui_bold, 18, ON_FELT, HORIZONTAL_ALIGNMENT_CENTER)
 	status.custom_minimum_size.y = 30
 	status.accessibility_name = I18n.t("Status")
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 8)
-	page.add_child(actions)
+	# Undo and Hint, then the key button: beside them when it fits, below them when it does not.
+	var actions := HFlowContainer.new()
+	actions.add_theme_constant_override("h_separation", 8)
+	actions.add_theme_constant_override("v_separation", 8)
+	page.add_child(_inset(actions))
 	undo_btn = _ghost(I18n.t("Undo"), I18n.t("Undo"), 84)
 	undo_btn.pressed.connect(func() -> void:
 		motion.press(undo_btn)
@@ -386,6 +430,15 @@ func _build() -> void:
 	sheet_layer.z_index = 100
 
 
+## The rows above and below the cards keep a little more room at the sides than the cards do.
+func _inset(row: Control) -> MarginContainer:
+	var box := MarginContainer.new()
+	box.add_theme_constant_override("margin_left", 6)
+	box.add_theme_constant_override("margin_right", 6)
+	box.add_child(row)
+	return box
+
+
 func _layer() -> Control:
 	var c := Control.new()
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -408,6 +461,8 @@ func _fit_page() -> void:
 func _on_key() -> void:
 	if done or R.won(st):
 		next_deal()
+	elif can_go_back():
+		go_back()
 	elif stuck():
 		undo()
 
@@ -430,12 +485,11 @@ func new_deal(n: int, daily: int = -1) -> void:
 	sel = {}
 	hint_move = {}
 	_clear_hint_line()
-	why_text = ""
-	why_move = {}
-	why_none = false
+	_clear_why()
 	note = ""
 	done = false
 	recorded = false
+	round_counted = false
 	last_seal = 0
 	_settle_home()
 	persist()
@@ -472,7 +526,7 @@ func play_daily() -> void:
 ## otherwise the numbered deal after it.
 func next_deal() -> void:
 	if daily_day < 0:
-		new_deal(deal_no + 1)
+		new_deal(Deals.next_after(deal_no))
 		return
 	if not done and moves > 0:
 		games_played += 1
@@ -484,13 +538,24 @@ func next_deal() -> void:
 		sheets.close_sheets()
 		persist()
 		render()
+		if stuck():
+			_look_back()
 		return
 	recorded = true
-	new_deal(home_deal + 1)
+	new_deal(Deals.next_after(home_deal))
 
 
 func previous_deal() -> void:
-	new_deal(maxi(1, (home_deal if daily_day >= 0 else deal_no) - 1))
+	if has_previous():
+		new_deal(Deals.before(_numbered()))
+
+
+func has_previous() -> bool:
+	return Deals.before(_numbered()) > 0
+
+
+func _numbered() -> int:
+	return home_deal if daily_day >= 0 else deal_no
 
 
 func restart_deal() -> void:
@@ -501,6 +566,7 @@ func restart_deal() -> void:
 	sel = {}
 	hint_move = {}
 	_clear_hint_line()
+	_clear_why()
 	note = ""
 	done = false
 	last_seal = 0
@@ -511,6 +577,22 @@ func restart_deal() -> void:
 
 func _settle_home() -> void:
 	st = _settled(st)
+
+
+## The menu switch. Turning it on sends the safe cards home at once, so hints and the table agree.
+func set_auto_home(on: bool) -> void:
+	auto_home = on
+	hint_move = {}
+	_clear_hint_line()
+	_clear_why()
+	if not done:
+		_settle_home()
+		if R.won(st):
+			_finish()
+	persist()
+	render()
+	if stuck():
+		_look_back()
 
 
 ## The same position with safe cards sent home (pure; used by hints to predict the table).
@@ -624,31 +706,51 @@ func tap_slot(kind: String, j: int) -> void:
 	if done or sel.is_empty():
 		return
 	hint_move = {}
+	if kind == "cell" and sel["from"] == "cell":  # it is in a free cell already: put it down
+		sel = {}
+		render()
+		return
 	_try({"from": sel["from"], "i": sel["i"], "to": kind, "j": j, "n": sel["n"] if kind != "found" and kind != "cell" else 1}, -1)
 
 
 func _why_not(m: Dictionary) -> String:
 	var cards := selected_cards()
 	if m["to"] == "cell":
-		return "Free cells hold one card." if int(sel["n"]) > 1 else "That free cell is full."
+		return "Free cells hold one card."
 	if m["to"] == "found":
 		return "Aces first, then up in order." if int(sel["n"]) == 1 else "Send one card at a time."
 	if m["to"] == "col" and not cards.is_empty():
 		var dest: Array = st["cols"][m["j"]]
 		if dest.is_empty() or R.can_stack(cards[0], dest[dest.size() - 1]):
-			return "Not enough free cells for that run."
+			return ""  # _try says how many cards fit
 	return "One lower, other colour."
+
+
+## A run that is longer than the room for it: the status line says how many cards fit now, and
+## "Why?" behind the "?" button explains where that number comes from.
+func _room_note(m: Dictionary) -> String:
+	var to_empty: bool = (st["cols"][m["j"]] as Array).is_empty()
+	var room := R.max_run(st, to_empty)
+	var empty := R.empty_cols(st) - (1 if to_empty else 0)
+	_clear_why()
+	why_room = [R.free_cells(st), empty, room]
+	why_text = I18n.t(ROOM_WHY) % why_room
+	return I18n.t("Room for %d now, and this run has %d.") % [room, int(sel["n"])]
 
 
 func _try(m: Dictionary, shake_card: int) -> void:
 	if not R.can_move(st, m):
 		note = _why_not(m)
+		if note == "":
+			note = _room_note(m)
 		Feedback.play("error", self)
 		if shake_card >= 0:
 			motion.shake(face(shake_card))
 		render()
 		return
 	_push_undo()
+	_clear_advice()
+	_clear_why()
 	st = R.apply(st, m)
 	moves += 1
 	sel = {}
@@ -661,6 +763,8 @@ func _try(m: Dictionary, shake_card: int) -> void:
 		_finish()
 	persist()
 	render()
+	if stuck():
+		_look_back()
 
 
 func _finish() -> void:
@@ -679,6 +783,22 @@ func _finish() -> void:
 	persist()
 	render.call_deferred()
 	sheets.show_win.call_deferred()
+	_round_over()
+
+
+## A deal won or stuck is a finished round, whatever the result. The pause after it is the one
+## place for the system review request; the bridge decides, and does nothing without its plugin.
+func _round_over() -> void:
+	if round_counted:
+		return
+	round_counted = true
+	review.record_completion(maxi(games_played, review.completions() + 1))
+	if not instant and is_inside_tree():
+		get_tree().create_timer(REST_S).timeout.connect(at_rest)
+
+
+func at_rest() -> void:
+	review.maybe_request_review(RELEASE, (done or stuck()) and not advisor.busy)
 
 
 func _push_undo() -> void:
@@ -695,11 +815,12 @@ func undo() -> void:
 	if not can_undo():
 		return
 	var h: Dictionary = undo_stack.pop_back()
-	st = h["state"]
+	st = _settled(h["state"])
 	moves = int(h["moves"])
 	sel = {}
 	hint_move = {}
 	_clear_hint_line()
+	_clear_why()
 	note = ""
 	last_seal = 0
 	Feedback.play("tap", self)
@@ -708,52 +829,150 @@ func undo() -> void:
 
 
 # ── hint ────────────────────────────────────────────────────────────────────
-## Hints the first move of a sure way out (the solver's line). When there is none, it falls
-## back to the best one-move guess and says so. The line is reused while the player follows it.
+## Lights the first move of a way to win. When the search finds none, no move is lit: the
+## key button offers the way back to a place that can still be won.
 func hint() -> void:
 	if done:
 		return
 	sel = {}
-	if R.legal_moves(st).is_empty():
-		_clear_hint_line()
+	note = ""
+	if stuck():
 		hint_move = {}
 		hint_sure = true
 		why_text = I18n.t(NO_MOVES_WHY)
 		why_none = true
 		why_move = {}
-		note = "No moves left."
+		if back_to() == Advisor.NONE and not advisor.busy:
+			_look_back()
 		render()
 		return
-	var best := HintSearch.cached_move(self)
-	if best.is_empty():
-		best = HintSearch.solved_move(self)
-	if not best.is_empty():
-		hint_sure = true
-		hint_move = best
-		why_text = _why(best)
-		why_move = best
-		why_none = false
-		note = ""
-		Feedback.play("tap", self)
+	var next := HintSearch.cached_move(self)
+	if not next.is_empty():
+		_light(next)
 		render()
 		return
+	if advisor.busy and hint_asked:
+		return
+	if advice_key == R.key(st) and not advisor.busy:
+		_on_answer()  # asked again: the same answer, without a second search
+		return
+	_ask(false)
+
+
+## Looks for the way back from a table with no move left.
+func _look_back() -> void:
+	_round_over()
+	_ask(true)
+
+
+func _ask(dead: bool) -> void:
+	_clear_advice()
+	hint_solves += 1
+	hint_asked = not dead
+	advice_key = R.key(st)
+	advisor.ask(st, undo_stack, daily_day >= 0 or Deals.winnable(deal_no), auto_home, dead, instant)
+	render()
+
+
+func _on_answer() -> void:
+	if hint_asked:
+		if advisor.found:
+			hint_line = advisor.line
+			hint_line_key = HintSearch.place(_settled(R.apply(st, hint_line[0])))
+			_light(hint_line[0])
+		elif back_to() != Advisor.NONE:
+			hint_move = {}
+			hint_sure = false
+			_clear_why()
+			why_text = I18n.t(NO_WAY_WHY)
+		else:
+			_light_best_guess()
+	render()
+
+
+func _light(m: Dictionary) -> void:
+	hint_sure = true
+	hint_move = m
+	_clear_why()
+	why_move = m
+	why_text = _hint_why(m, true)
+	Feedback.play("tap", self)
+
+
+## Only for a deal that is not known to be winnable (an old save): the best single move, said so.
+func _light_best_guess() -> void:
 	hint_sure = false
 	hint_move = HintSearch.greedy(self)
 	why_move = hint_move
 	why_none = hint_move.is_empty()
-	if hint_move.is_empty():
-		why_text = I18n.t(NO_MOVES_WHY)
-		note = "No moves left."
-	else:
-		why_text = _hint_why(hint_move, false)
-		note = ""
-		Feedback.play("tap", self)
+	why_text = I18n.t(NO_MOVES_WHY) if why_none else _hint_why(hint_move, false)
+	Feedback.play("tap", self)
+
+
+## Where Go back leads: an index in the undo history, Advisor.START, or Advisor.NONE.
+func back_to() -> int:
+	if done or advisor.busy or advice_key != R.key(st) or (advisor.back_to == Advisor.START and moves == 0):
+		return Advisor.NONE
+	return advisor.back_to
+
+
+func can_go_back() -> bool:
+	return back_to() != Advisor.NONE
+
+
+## How many moves Go back takes back (all of them for the start of the deal).
+func back_moves() -> int:
+	var to := back_to()
+	if to == Advisor.NONE:
+		return 0
+	return moves if to == Advisor.START else moves - int(undo_stack[to]["moves"])
+
+
+func go_back() -> void:
+	var to := back_to()
+	if to == Advisor.NONE:
+		return
+	if to == Advisor.START:
+		restart_deal()
+		note = "From here it can be won."
+		render()
+		return
+	var h: Dictionary = undo_stack[to]
+	var line := advisor.line
+	undo_stack = undo_stack.slice(0, to)
+	st = _settled(h["state"])
+	moves = int(h["moves"])
+	sel = {}
+	_clear_hint_line()
+	hint_line = line
+	hint_line_key = HintSearch.place(_settled(R.apply(st, line[0])))
+	_light(line[0])
+	note = "From here it can be won."
+	last_seal = 0
+	Feedback.play("place", self)
+	persist()
 	render()
+
+
+## Forgets the advisor's answer and stops a running search.
+func _clear_advice() -> void:
+	advisor.clear()
+	hint_asked = false
+	advice_key = ""
+
+
+## The sentence behind "?" is about the cards on the table; once they move it is gone.
+func _clear_why() -> void:
+	why_text = ""
+	why_move = {}
+	why_room = []
+	why_none = false
 
 
 func _clear_hint_line() -> void:
 	hint_line = []
 	hint_line_key = ""
+	_clear_advice()
 
 
 func card_name(c: int) -> String:
@@ -761,23 +980,30 @@ func card_name(c: int) -> String:
 	return I18n.t("%s of %s") % [rn, I18n.t(SUIT_WORD[R.suit(c)])]
 
 
-## A hint's sentence: the move's reason, with a note when no sure way out is known.
+## A hint's sentence: what the move does, and whether it is part of a way to win.
 func _hint_why(m: Dictionary, sure: bool) -> String:
-	return _why(m) if sure else I18n.t("%s No sure way out found from here; Undo may help.") % _why(m)
+	return "%s %s" % [_why(m), I18n.t("This move is part of a way to win.")] if sure else I18n.t("%s No sure way out found from here; Undo may help.") % _why(m)
 
 
 func _why(m: Dictionary) -> String:
-	var card: int = st["cells"][m["i"]] if m["from"] == "cell" else (st["cols"][m["i"]] as Array)[(st["cols"][m["i"]] as Array).size() - int(m["n"])]
+	var col: Array = [] if m["from"] == "cell" else st["cols"][m["i"]]
+	var card: int = st["cells"][m["i"]] if m["from"] == "cell" else col[col.size() - int(m["n"])]
+	var below: int = col[col.size() - int(m["n"]) - 1] if col.size() > int(m["n"]) else -1
 	match m["to"]:
 		"found":
 			return I18n.t("The %s can go home: it is next in its suit.") % card_name(card)
 		"cell":
-			return I18n.t("No better move. Park the %s in a free cell.") % card_name(card)
-		_:
-			var dest: Array = st["cols"][m["j"]]
-			if dest.is_empty():
-				return I18n.t("The %s fills the empty column, which frees more room.") % card_name(card)
-			return I18n.t("The %s fits on the %s: one lower, other colour.") % [card_name(card), card_name(dest[dest.size() - 1])]
+			if below == -1:
+				return I18n.t("Park the %s in a free cell: that empties its column.") % card_name(card)
+			return I18n.t("Park the %s in a free cell: that uncovers the %s.") % [card_name(card), card_name(below)]
+	var dest: Array = st["cols"][m["j"]]
+	if not dest.is_empty():
+		return I18n.t("The %s fits on the %s: one lower, other colour.") % [card_name(card), card_name(dest[dest.size() - 1])]
+	if m["from"] == "cell":
+		return I18n.t("Move the %s to the empty column: that frees a cell.") % card_name(card)
+	if below == -1:
+		return I18n.t("Try the lit move.")
+	return I18n.t("Move the %s to the empty column: that uncovers the %s.") % [card_name(card), card_name(below)]
 
 
 # ── render ──────────────────────────────────────────────────────────────────
@@ -786,8 +1012,12 @@ func status_text() -> String:
 		return I18n.t("Deal won.")
 	if note != "":
 		return I18n.t(note)
+	if advisor.busy:
+		return I18n.t("Looking for a way to win.") if hint_asked else I18n.t("No moves left.")
 	if stuck():
-		return I18n.t("No moves left. Try Undo.")
+		return I18n.t("Stuck, but this deal can be won.") if can_go_back() else I18n.t("No moves left. Try Undo.")
+	if can_go_back():
+		return I18n.t("No way to win found from here.")
 	if coach_step < COACH.size():
 		return I18n.t(COACH[coach_step])
 	if not hint_move.is_empty():
@@ -802,43 +1032,17 @@ func render() -> void:
 	status.text = status_text()
 	undo_btn.disabled = not can_undo()
 	hint_btn.disabled = done
-	key_btn.visible = done or stuck()
-	key_btn.text = I18n.t("Next deal") if done else I18n.t("Undo")
-	_fit_actions()
+	key_btn.visible = done or stuck() or can_go_back()
+	key_btn.text = I18n.t("Next deal") if done else (_back_text() if can_go_back() else I18n.t("Undo"))
 	key_btn.accessibility_name = key_btn.text
 	board.place_all()
 
 
-## The action row (Undo, Hint, the key button) steps its text down together, never below 16 px,
-## until the row fits the phone. Longer languages take smaller labels; the row never widens the page.
-func _fit_actions() -> void:
-	var row: Container = undo_btn.get_parent()
-	var budget := get_viewport_rect().size.x - 32.0
-	var delta := 0
-	while true:
-		undo_btn.add_theme_font_size_override("font_size", maxi(16, 18 - delta))
-		hint_btn.add_theme_font_size_override("font_size", maxi(16, 18 - delta))
-		key_btn.add_theme_font_size_override("font_size", maxi(16, 20 - delta))
-		var w := 8.0 * maxf(row.get_child_count() - 1, 0)
-		for b in row.get_children():
-			w += (b as Control).get_combined_minimum_size().x
-		if w <= budget or delta >= 4:
-			break
-		delta += 1
-	# The wide key button ("Next deal") wraps onto two lines rather than push the row past
-	# the screen edge; Undo and Hint are single short words and keep their whole text.
-	key_btn.autowrap_mode = TextServer.AUTOWRAP_OFF
-	if _row_min_width(row) > budget:
-		key_btn.autowrap_mode = TextServer.AUTOWRAP_WORD
-
-
-## Width the visible buttons of a row need.
-func _row_min_width(row: Container) -> float:
-	var shown: Array = row.get_children().filter(func(b): return (b as Control).visible)
-	var w := 8.0 * maxf(shown.size() - 1, 0)
-	for b in shown:
-		w += (b as Control).get_combined_minimum_size().x
-	return w
+func _back_text() -> String:
+	var n := back_moves()
+	if back_to() == Advisor.START:
+		return I18n.t("Start over")
+	return I18n.t("Go back 1 move") if n == 1 else I18n.t("Go back %d moves") % n
 
 
 func face(c: int) -> CardFace:
@@ -870,6 +1074,11 @@ func qa_mode(mode: String) -> void:
 			hint()
 		"stuck":
 			new_deal(11982)
+		"lost":  # a position with no way to win, asked for a hint
+			_qa_wander(9)
+			hint()
+		"room":  # a run that is longer than the room for it
+			_qa_room()
 		"win", "seal":
 			if mode == "seal":  # the win that earns the tenth-deal seal
 				games_played = 9
@@ -910,13 +1119,46 @@ func qa_mode(mode: String) -> void:
 	render()
 
 
+## Plays deals from n on the careless way (always the best-looking single move), until the helper
+## finds no way to win any more but the table is not stuck.
+func _qa_wander(n: int) -> void:
+	while true:
+		new_deal(n)
+		for k in 40:
+			var m := HintSearch.greedy(self)
+			if m.is_empty():
+				break
+			_push_undo()
+			st = _settled(R.apply(st, m))
+			moves += 1
+			if not stuck() and k % 3 == 2:
+				_ask(false)
+				if not advisor.found and back_to() >= 0:
+					return
+		n = Deals.next_after(n)
+
+
+## Deal 4 after ten careless moves: a run of three fits a card, and there is room for two.
+func _qa_room() -> void:
+	new_deal(4)
+	for k in 10:
+		var m := HintSearch.greedy(self)
+		_push_undo()
+		st = _settled(R.apply(st, m))
+		moves += 1
+	sel = {"from": "col", "i": 7, "n": 3}
+	_try({"from": "col", "i": 7, "to": "col", "j": 4, "n": 3}, -1)
+
+
 ## Plays the first n moves of a solver line (tests and store captures use it).
 func _qa_play(n: int) -> void:
-	var path := R.solve(st, 40000)  # from the current position, after safe cards went home
+	var path := Solver.solve(st, 40000, auto_home)  # from the current position, after safe cards went home
 	for k in mini(n, path.size()):
 		_push_undo()
 		st = R.apply(st, path[k])
 		moves += 1
+		if auto_home:
+			_settle_home()
 		if R.won(st):
 			_finish()
 			break

@@ -482,23 +482,27 @@
  "freecell-table": [
   [
    "launch",
-   "FreeCell, no timer, no ads"
+   "FreeCell. No ads, no timer"
+  ],
+  [
+   "lost",
+   "Stuck? Go back to where you can win"
   ],
   [
    "mid",
-   "Hints follow a winning line"
+   "Hints that lead to a win"
   ],
   [
-   "fit",
-   "See where each card can go"
+   "room",
+   "It tells you how many cards fit"
   ],
   [
    "daily",
-   "A new daily deal, checked winnable"
+   "A new deal every day"
   ],
   [
-   "seal",
-   "Quiet seals for deals won"
+   "win",
+   "9,999 deals, and all can be won"
   ]
  ],
  "pyramid-table": [

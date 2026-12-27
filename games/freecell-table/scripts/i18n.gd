@@ -59,14 +59,20 @@ const CJK := {
 }
 
 
+## Which family of Han letterforms a locale reads: script first, then region.
+static func cjk_key(locale: String) -> String:
+	if locale.begins_with("ja") or locale.begins_with("ko"):
+		return locale.left(2)
+	var parts := locale.split("_")
+	return "zh_TW" if "Hant" in parts or (not "Hans" in parts and ("TW" in parts or "HK" in parts or "MO" in parts)) else "zh_CN"
+
+
 ## Fallback fonts for the current language: its own CJK family first (so shared Han
 ## characters take that language's forms), then the others, so the language picker's own
 ## names always render.
 static func fallbacks(locale: String, weight: int) -> Array[Font]:
 	var order: Array = []
-	for code in CJK:
-		if locale.begins_with(code) or (code == "zh_CN" and locale in ["zh", "zh_SG", "zh_Hans"]) or (code == "zh_TW" and locale in ["zh_HK", "zh_MO", "zh_Hant"]):
-			order.append(code)
+	order.append(cjk_key(locale))
 	for code in CJK:
 		if not order.has(code):
 			order.append(code)

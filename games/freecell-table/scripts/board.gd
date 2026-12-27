@@ -11,11 +11,11 @@ const TargetMark = preload("res://scripts/target_mark.gd")
 const I18n = preload("res://scripts/i18n.gd")
 const MARK_ON_CARD := Color("#0E5566")
 
-const GAP := 4.0
+const GAP := 2.0  # eight cards of 44 pt fit a 375 pt phone only with narrow gaps
 const GLIDE_S := 0.2
+const TIGHT := 15.0  # the smallest step between the cards of a column
 const MARK_Z := 80  # above every card on the table, below the sheets
 const CAN_TAKE := ", can take it"
-const SUIT_GLYPH := ["♣", "♦", "♥", "♠"]
 const SUIT_WORD := ["Clubs", "Diamonds", "Hearts", "Spades"]
 
 var host = null
@@ -34,10 +34,9 @@ func _init(h) -> void:
 	host = h
 
 
-func _slot(a11y: String, glyph: String, cb: Callable) -> Button:
+func _slot(a11y: String, cb: Callable) -> Button:
 	var b := Button.new()
 	b.accessibility_name = a11y
-	b.text = glyph
 	b.flat = false
 	b.focus_mode = Control.FOCUS_ALL
 	b.pressed.connect(cb)
@@ -55,17 +54,25 @@ func _dress(b: Button, lit: bool) -> void:
 
 func build_slots() -> void:
 	for k in R.CELLS:
-		var b := _slot(I18n.t("Free cell %d, empty") % (k + 1), "", host.tap_slot.bind("cell", k))
+		var b := _slot(I18n.t("Free cell %d, empty") % (k + 1), host.tap_slot.bind("cell", k))
 		cell_slots.append(b)
 		_dress(b, false)
 	for s in 4:
-		var b := _slot(I18n.t("%s foundation, empty") % I18n.t(SUIT_WORD[s]), SUIT_GLYPH[s], host.tap_slot.bind("found", s))
+		var b := _slot(I18n.t("%s foundation, empty") % I18n.t(SUIT_WORD[s]), host.tap_slot.bind("found", s))
+		b.draw.connect(_draw_suit.bind(b, s))
 		found_slots.append(b)
 		_dress(b, false)
 	for i in R.COLS:
-		var b := _slot(I18n.t("Empty column %d") % (i + 1), "", host.tap_slot.bind("col", i))
+		var b := _slot(I18n.t("Empty column %d") % (i + 1), host.tap_slot.bind("col", i))
 		col_slots.append(b)
 		_dress(b, false)
+
+
+## The suit of an empty foundation, as a shape: the bundled fonts have no suit characters, and
+## on an iPhone the four places then looked the same.
+func _draw_suit(b: Button, s: int) -> void:
+	if not host.st.is_empty() and host.st["found"][s] == 0:
+		CardFace.draw_suit(b, R.SUITS[s], b.size * 0.5, minf(b.size.x, b.size.y) * 0.62, host.SLOT_EDGE)
 
 
 func snap_place() -> void:
@@ -103,9 +110,11 @@ func place_all() -> void:
 	for col in st["cols"]:
 		max_len = maxi(max_len, (col as Array).size())
 	var avail: float = maxf(root.size.y - (ch + 14.0) - ch, 60.0)
-	var off: float = clampf(avail / float(maxi(max_len - 1, 1)), 15.0, ch * 0.56)
+	var off: float = clampf(avail / float(maxi(max_len - 1, 1)), TIGHT, ch * 0.56)
 	col_off = off
-	root.custom_minimum_size.y = ch + 14.0 + ch + off * 12.0
+	# Only what the longest column needs at its tightest: asking for more pushed the buttons below
+	# the edge of a short phone.
+	root.custom_minimum_size.y = ch + 14.0 + ch + TIGHT * (max_len - 1)
 	var lit_cell := -1
 	var lit_col := -1
 	var lit_found := false
@@ -130,7 +139,7 @@ func place_all() -> void:
 		var n: int = st["found"][s]
 		var fname := I18n.t("%s foundation, empty") % I18n.t(SUIT_WORD[s]) if n == 0 else I18n.t("%s foundation, %d cards") % [I18n.t(SUIT_WORD[s]), n]
 		b.accessibility_name = fname + _suffix(takes, "found:%d" % s)
-		b.text = SUIT_GLYPH[s] if n == 0 else ""
+		b.queue_redraw()
 	for i in R.COLS:
 		var b: Button = col_slots[i]
 		var col: Array = st["cols"][i]

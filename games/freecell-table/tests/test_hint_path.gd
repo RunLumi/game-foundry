@@ -47,20 +47,36 @@ func _same(a: Dictionary, b: Dictionary) -> bool:
 	return a["from"] == b["from"] and a["i"] == b["i"] and a["to"] == b["to"] and a["j"] == b["j"] and a["n"] == b["n"]
 
 
-## With the cap on, a hint where no sure line is found returns within the cap (plus slack),
-## and asking again from the same position does not search again.
-func _check_cap(scene: Node) -> void:
-	scene.hint_ms = 400
-	scene.new_deal(1)
-	var t0 := Time.get_ticks_msec()
+## On a phone the search runs in slices. The longest slice must fit a few frames, the answer must
+## be the one that a search in one go gives, and a move ends a search that is running.
+func _check_slices(scene: Node) -> void:
+	scene.new_deal(3017)  # left out of the numbered deals because its search is a long one
+	scene.instant = false
 	scene.hint()
-	var spent := Time.get_ticks_msec() - t0
-	expect(spent < 900, "a capped hint answers in under 0.9 s (%d ms)" % spent)
+	expect(scene.advisor.busy and scene.status_text() == "Looking for a way to win.", "a long search says that it is looking")
 	var solves: int = scene.hint_solves
-	if not scene.hint_sure:
-		scene.hint()
-		expect(scene.hint_solves == solves, "an unsure position is not searched twice")
-	scene.hint_ms = 0
+	scene.hint()
+	expect(scene.hint_solves == solves, "a second tap does not start a second search")
+	var worst := 0
+	var slices := 0
+	while scene.advisor.busy and slices < 1000:
+		slices += 1
+		var t0 := Time.get_ticks_usec()
+		scene.advisor.step()
+		worst = maxi(worst, Time.get_ticks_usec() - t0)
+	print("long search: %d slices, longest %.1f ms" % [slices, worst / 1000.0])
+	expect(slices > 5 and not scene.advisor.busy and worst < 120000, "it ends, in short slices")
+	expect(not scene.hint_sure and not scene.hint_move.is_empty() and scene.why_text.contains(FALLBACK), "with no way found at the start, the guess says that it is one")
+	expect(not scene.can_go_back(), "and the start offers no way back to itself")
+	solves = scene.hint_solves
+	scene.hint()
+	expect(scene.hint_solves == solves and not scene.advisor.busy, "an unsure position is not searched twice")
+	scene.new_deal(3017)
+	scene.hint()
+	expect(scene.advisor.busy, "another long search runs")
+	_follow(scene, R.legal_moves(scene.st)[0])
+	expect(not scene.advisor.busy and scene.hint_move.is_empty(), "a move ends it")
+	scene.instant = true
 
 
 func _run() -> void:
@@ -70,12 +86,6 @@ func _run() -> void:
 	scene.instant = true
 	root.add_child(scene)
 	await _settle(5)
-	# The time cap (hint_ms) is checked on its own below; the play-through counts solver
-	# steps only, so its results do not depend on how fast this machine is.
-	var cap: int = scene.hint_ms
-	expect(cap > 0 and cap <= 500, "a hint's search is capped at half a second or less (%d ms)" % cap)
-	scene.hint_ms = 0
-
 	# Eight deals, played only by hints. Every hint is legal, the fallback text matches the
 	# hint_sure flag, and a deal won by hints alone used sure hints only.
 	var won_by_hint := 0
@@ -105,7 +115,7 @@ func _run() -> void:
 		if won:
 			won_by_hint += 1
 			expect(all_sure, "deal %d was won with sure hints only" % n)
-	expect(won_by_hint >= 6, "hints alone win at least 6 of 8 deals (%d)" % won_by_hint)
+	expect(won_by_hint == 8, "hints alone win every one of 8 deals (%d)" % won_by_hint)
 	times.sort()
 	var median: float = times[times.size() / 2]
 	var worst: float = times[times.size() - 1]
@@ -160,7 +170,7 @@ func _run() -> void:
 		scene.hint()
 		expect(scene.hint_move.is_empty() and scene.why_text == NO_MOVES, "a stuck deal says there are no moves left")
 
-	_check_cap(scene)
+	_check_slices(scene)
 
 	scene.queue_free()
 	await _settle(2)

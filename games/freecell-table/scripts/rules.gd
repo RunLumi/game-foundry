@@ -253,49 +253,6 @@ static func _score(st: Dictionary) -> int:
 	return s
 
 
-## Best-first search for a winning line. Returns the moves, or [] if the budget ran out.
-## settled: every position has its safe cards sent home first, as the table does after a move,
-## so the line is playable on a table that settles (hints use it when auto-home is on).
-## max_ms > 0 also stops the search after that many milliseconds (hints keep the table responsive).
-static func solve(start: Dictionary, budget: int = 60000, settled := false, max_ms := 0) -> Array:
-	var t0 := Time.get_ticks_msec()
-	var s0 := settle_all(start) if settled else start
-	var open: Array = [[_score(s0), 0, s0, []]]
-	var seen := {key(s0): true}
-	var steps := 0
-	var tick := 0
-	while not open.is_empty() and steps < budget:
-		var best := 0
-		for k in open.size():
-			if open[k][0] > open[best][0]:
-				best = k
-		var node: Array = open[best]
-		open.remove_at(best)
-		var st: Dictionary = node[2]
-		if won(st):
-			return node[3]
-		steps += 1
-		if max_ms > 0 and Time.get_ticks_msec() - t0 > max_ms:
-			break
-		var moves := legal_moves(st)
-		for m in moves:
-			var nx := apply(st, m)
-			if settled:
-				nx = settle_all(nx)
-			var k2 := key(nx)
-			if seen.has(k2):
-				continue
-			seen[k2] = true
-			tick += 1
-			var path: Array = (node[3] as Array).duplicate()
-			path.append(m)
-			open.append([_score(nx) - path.size() / 4, tick, nx, path])
-		if open.size() > 4000:
-			open.sort_custom(func(a, b): return a[0] > b[0])
-			open.resize(2000)
-	return []
-
-
 ## True if a state holds each of the 52 cards exactly once (foundation cards are implied).
 static func valid(st: Variant) -> bool:
 	if not (st is Dictionary) or not st.has("cols") or not st.has("cells") or not st.has("found"):
