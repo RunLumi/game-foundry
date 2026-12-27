@@ -5,6 +5,7 @@ const R = preload("res://scripts/rules.gd")
 const AI = preload("res://scripts/ai.gd")
 const Disc = preload("res://scripts/disc.gd")
 const Display = preload("res://scripts/kit/display.gd")
+const Fallbacks = preload("res://scripts/font_fallbacks.gd")
 const I18n = preload("res://scripts/i18n.gd")
 const SaveFile = preload("res://scripts/save_file.gd")
 var checks := 0
@@ -165,9 +166,13 @@ func _run() -> void:
 
 	# Larger text: every sheet keeps inside a small phone in every language, and all switches are translated.
 	Display.set_large_text(true)
+	var skipped: Array = []
 	for code in I18n.LANGS:
 		s.set_language(code)
 		s.relocalize()
+		if OS.get_name() == "Linux" and not Fallbacks.renders(s.f_ui, Fallbacks.translated_sample()):
+			skipped.append(code)  # no font for it on the CI image: placeholder boxes have no real width
+			continue
 		for open in [s.sheets.open_menu, s.sheets.open_help, s.sheets.more.open_puzzles, s.sheets.more.open_players]:
 			open.call()
 			Display.apply(s)
@@ -178,6 +183,8 @@ func _run() -> void:
 					edge = maxf(edge, (c as Control).get_global_rect().end.x)
 			expect(edge <= 375.5, "%s, Larger text: the %s sheet ends at %d of 375" % [code, s.sheets.page, edge])
 	Display.set_large_text(false)
+	print("not measured here for want of a font: ", skipped)
+	expect(OS.get_name() == "Linux" or skipped.is_empty(), "every language is measured on a Mac")
 	s.set_language("de")
 	s.relocalize()
 	s.sheets.open_menu()
