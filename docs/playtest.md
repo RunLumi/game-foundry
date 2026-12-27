@@ -4,7 +4,7 @@
 
 ## Produce a preview
 
-- Use [GitHub Actions → Browser Playtest Build](https://github.com/streamentry/game-foundry/actions/workflows/web-preview.yml) and select **Run workflow**, or open a PR touching `games/takuzu-lab/`.
+- Use [GitHub Actions → Browser Playtest Build](https://github.com/RunLumi/game-foundry/actions/workflows/web-preview.yml) and select **Run workflow**, or open a PR touching `games/takuzu-lab/`.
 - CI imports the Godot 4.7.2 project, runs rules/uniqueness/save/scene tests, installs the **official matching export template** with a SHA-512 checksum verification, exports a **single-threaded** WebGL2 build, and smoke-tests every exported asset over loopback HTTP.
 - Download the `takuzu-lab-web-playtest` artifact from the successful workflow run (retained for 7 days). It includes the exported `index.html`, `index.js`, `index.wasm`, `index.pck`, build provenance and checksums.
 - Extract the artifact and host it locally:
