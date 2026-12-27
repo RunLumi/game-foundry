@@ -69,7 +69,7 @@ class ReleaseTypeTests(unittest.TestCase):
                 ):
                     if f"{key}={expected}" not in txt:
                         bad.append(f"{ep.parent.name}: missing {key}={expected}")
-        self.assertGreaterEqual(checked, 27)
+        self.assertGreaterEqual(checked, 28)
         self.assertEqual(bad, [])
 
     def test_ios_export_presets_declare_non_exempt_encryption(self):
