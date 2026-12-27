@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Gjør all tekst en fjerdedel større.",
  "Uses the strongest text colours for easier reading.": "Bruker de sterkeste tekstfargene for enklere lesing.",
  "Share anonymous usage statistics": "Del anonym bruksstatistikk",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sender anonyme tellinger av appåpninger og spilletid til vår egen server. Slå av for å stoppe sendingen og slette dem fra denne enheten."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sender anonyme tellinger av appåpninger og spilletid til vår egen server. Slå av for å stoppe sendingen og slette dem fra denne enheten.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golfkabal",
+ "Each game keeps its place when you change to another.": "Hvert spill beholder stillingen når du bytter til et annet.",
+ "Clear all seven columns.": "Tøm alle sju kolonnene.",
+ "Clear all 35 cards from the seven columns.": "Fjern alle 35 kortene fra de sju kolonnene.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Trykk på det forreste kortet i en kolonne hvis det er én høyere eller lavere enn stabelkortet. Ess og konge er ikke naboer.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Forreste kort: trykk på det hvis det er én høyere eller lavere enn stabelkortet",
+ "Beside the pile: the two ranks that fit now": "Ved bunken: de to verdiene som passer nå",
+ "Flag: this column is clear": "Flagg: denne kolonnen er tom",
+ "The %s is next to the %s and clears its column.": "%s står ved siden av %s og tømmer kolonnen sin.",
+ "The %s is next to the %s and frees the card behind it.": "%s står ved siden av %s og frigjør kortet bak.",
+ "Fits: %s or %s": "Passer: %s eller %s",
+ "Fits: %s": "Passer: %s",
+ "Ace and King are not neighbours.": "Ess og konge er ikke naboer."
 }

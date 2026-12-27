@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "מגדיל את כל הטקסט ברבע.",
  "Uses the strongest text colours for easier reading.": "משתמש בצבעי הטקסט החזקים ביותר לקריאה קלה יותר.",
  "Share anonymous usage statistics": "שיתוף נתוני שימוש אנונימיים",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "שולח לשרת שלנו ספירות אנונימיות של פתיחות האפליקציה וזמן המשחק. כיבוי מפסיק את השליחה ומוחק אותן מהמכשיר הזה."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "שולח לשרת שלנו ספירות אנונימיות של פתיחות האפליקציה וזמן המשחק. כיבוי מפסיק את השליחה ומוחק אותן מהמכשיר הזה.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "גולף",
+ "Golf Solitaire": "סוליטר גולף",
+ "Each game keeps its place when you change to another.": "כל משחק נשמר במקומו כשעוברים למשחק אחר.",
+ "Clear all seven columns.": "נקו את כל שבע העמודות.",
+ "Clear all 35 cards from the seven columns.": "נקו את כל 35 הקלפים משבע העמודות.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "הקישו על הקלף הקדמי בעמודה אם הוא גבוה או נמוך ב-1 מקלף הערימה. אס ומלך אינם שכנים.",
+ "Front card: tap it if it is one higher or lower than the pile card": "קלף קדמי: הקישו עליו אם הוא גבוה או נמוך ב-1 מקלף הערימה",
+ "Beside the pile: the two ranks that fit now": "ליד הערימה: שתי הדרגות שמתאימות עכשיו",
+ "Flag: this column is clear": "דגל: העמודה הזאת נוקתה",
+ "The %s is next to the %s and clears its column.": "ה%s ליד ה%s ומנקה את העמודה שלו.",
+ "The %s is next to the %s and frees the card behind it.": "ה%s ליד ה%s ומשחרר את הקלף שמאחוריו.",
+ "Fits: %s or %s": "מתאים: %s או %s",
+ "Fits: %s": "מתאים: %s",
+ "Ace and King are not neighbours.": "אס ומלך אינם שכנים."
 }

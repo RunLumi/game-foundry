@@ -94,6 +94,8 @@ func _run() -> void:
 	Display.apply(scene)
 	root.size = Vector2i(390, 844)
 	await _settle(3)
+	scene.change_game("golf")  # the taps start in Golf and find the menu's way back to TriPeaks
+	await _settle(2)
 
 	# F2 / T3: random taps, including double taps, never wedge the game.
 	var rng := RandomNumberGenerator.new()

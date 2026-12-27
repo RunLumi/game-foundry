@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Збільшує весь текст на чверть.",
  "Uses the strongest text colours for easier reading.": "Використовує найконтрастніші кольори тексту для зручнішого читання.",
  "Share anonymous usage statistics": "Надсилати анонімну статистику використання",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Надсилає на наш власний сервер анонімні лічильники запусків застосунку й часу гри. Вимкніть, щоб припинити надсилання й видалити їх із цього пристрою."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Надсилає на наш власний сервер анонімні лічильники запусків застосунку й часу гри. Вимкніть, щоб припинити надсилання й видалити їх із цього пристрою.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Гольф",
+ "Golf Solitaire": "Пасьянс «Гольф»",
+ "Each game keeps its place when you change to another.": "Кожна гра зберігається, коли ви переходите до іншої.",
+ "Clear all seven columns.": "Приберіть усі сім стовпців.",
+ "Clear all 35 cards from the seven columns.": "Приберіть усі 35 карт із семи стовпців.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Торкніться передньої карти стовпця, якщо вона на одиницю вищого або нижчого номіналу за карту в купці. Туз і король не сусіди.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Передня карта: торкніться, якщо вона на одиницю вищого або нижчого номіналу за карту в купці",
+ "Beside the pile: the two ranks that fit now": "Біля купки: два номінали, що пасують зараз",
+ "Flag: this column is clear": "Прапорець: цей стовпець порожній",
+ "The %s is next to the %s and clears its column.": "%s поруч із %s і звільняє свій стовпець.",
+ "The %s is next to the %s and frees the card behind it.": "%s поруч із %s і відкриває карту позаду.",
+ "Fits: %s or %s": "Пасує: %s або %s",
+ "Fits: %s": "Пасує: %s",
+ "Ace and King are not neighbours.": "Туз і король не сусіди."
 }

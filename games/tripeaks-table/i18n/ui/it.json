@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Ingrandisce tutto il testo di un quarto.",
  "Uses the strongest text colours for easier reading.": "Usa i colori di testo più forti per leggere più facilmente.",
  "Share anonymous usage statistics": "Condividi statistiche d'uso anonime",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Invia al nostro server conteggi anonimi delle aperture dell'app e del tempo di gioco. Disattivalo per interrompere l'invio e cancellarli da questo dispositivo."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Invia al nostro server conteggi anonimi delle aperture dell'app e del tempo di gioco. Disattivalo per interrompere l'invio e cancellarli da questo dispositivo.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Solitario Golf",
+ "Each game keeps its place when you change to another.": "Ogni gioco conserva la sua partita quando passi a un altro.",
+ "Clear all seven columns.": "Libera tutte e sette le colonne.",
+ "Clear all 35 cards from the seven columns.": "Togli tutte le 35 carte dalle sette colonne.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Tocca la carta davanti di una colonna se è una più alta o più bassa della carta della pila. Asso e re non sono vicini.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Carta davanti: tocca se è una più alta o più bassa della carta della pila",
+ "Beside the pile: the two ranks that fit now": "Accanto alla pila: i due valori che ora vanno bene",
+ "Flag: this column is clear": "Bandierina: questa colonna è libera",
+ "The %s is next to the %s and clears its column.": "Il %s è accanto al %s e libera la sua colonna.",
+ "The %s is next to the %s and frees the card behind it.": "Il %s è accanto al %s e libera la carta dietro.",
+ "Fits: %s or %s": "Vanno bene: %s o %s",
+ "Fits: %s": "Va bene: %s",
+ "Ace and King are not neighbours.": "Asso e re non sono vicini."
 }

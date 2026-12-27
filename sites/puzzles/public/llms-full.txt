@@ -538,40 +538,43 @@ Questions:
 URL: https://runlumi.app/games/tripeaks-table/
 Available: App Store (https://apps.apple.com/us/app/id6846724131); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.tripeakstable)
 
-TriPeaks Table is a free, offline TriPeaks solitaire game for one player. You clear the 28 cards of three overlapping peaks by playing open cards one rank higher or lower than the pile card, with Ace and King as neighbours. When nothing fits, you turn a card from the stock. Numbered deals, unlimited undo and a hint are included. There are no ads, no timer, no wagers and no account.
+TriPeaks Table is a free, offline card game for one player with two solitaires: TriPeaks and Golf. In both you clear the table by playing open cards one rank higher or lower than the pile card. A solver checked every deal, and deals that cannot be won are left out. When you are stuck, one button goes back to the last place where the deal could still be won. No ads, no timer, no wagers, no account.
 
 How to play:
-1. Clear all 28 cards from the three peaks. Only the bottom row starts face up, and a card turns face up when both cards on top of it are gone.
-2. One card starts the pile. Tap an open card that is exactly one rank higher or lower than the pile card. Suit does not matter.
-3. Ace and King are neighbours, so a King can be followed by an Ace. A run does not continue past the Ace, so King, Ace, 2 is not a run.
-4. When nothing fits, tap the stock to turn the next card onto the pile. That costs a move and ends your run.
-5. You win when all 28 peak cards are cleared. You are stuck when the stock is empty and no open card fits.
+1. TriPeaks: clear all 28 cards from the three peaks. Only the bottom row starts face up, and a card turns face up when both cards on top of it are gone. Ace and King are neighbours.
+2. Golf: clear 35 cards from seven columns of five. Every card lies face up, and only the front card of a column can be played. Ace and King are not neighbours, so only a 2 fits an Ace and only a Queen fits a King.
+3. One card starts the pile. Tap an open card that is exactly one rank higher or lower than the pile card. Suit does not matter.
+4. When nothing fits, tap the stock to turn the next card onto the pile. That costs a move.
+5. You win when the table is clear. You are stuck when the stock is empty and no open card fits.
 
 What is the run counter? The run counter counts the peak cards played in a row since the stock was last turned. Ten pips under the peaks fill as the run grows. It is a display only: there is no score beyond the cards left and the moves used.
 
-Are the numbered deals winnable? Deals are numbered, and a deal number always gives the same layout. No claim is made that every number is solvable. A test of the built-in solver on a sample of deals found that most can be cleared and a few cannot.
+Can every deal be won? Yes. A solver searched every line of every deal. Of TriPeaks deals 1 to 6,500, 181 cannot be won and are left out. Of 40,000 Golf shuffles, 18,224 can be won; Golf deals only from those, the easier ones first. A deal can still be lost by the way it is played.
 
-What does Hint do? Hint runs a bounded search. If it finds a line that clears the table, it lights the first card or the stock move of that line. Otherwise it lights the open card that turns the most cards face up. The Why? sheet explains the last hint in one sentence.
+What does Go back do? When the table is stuck, or a hint finds no way to win, Go back returns to the last position that could still be won and lights the move that keeps it so.
 
-Which TriPeaks rules does this build use? TriPeaks Table deals 52 cards: 28 on the three peaks, 23 in the stock, and one card to start the pile. Suit does not matter, and the only wrap is Ace and King.
+What do the two cards beside the pile mean in Golf? They show the rank below and the rank above the pile card: the two ranks that fit now. An Ace or a King has one neighbour, so one card shows.
+
+What does Hint do? Hint lights the first move of a way to win, or says plainly that none is left. The Why? line on the ? sheet explains the last hint.
 
 Features:
+- Change between TriPeaks and Golf at any time: each game keeps its place, its deals and its record
 - Every deal can be won: the built-in solver checked each one, and deals that cannot be won are left out
 - Stuck? One button takes you back to the last place where the deal could still be won
 - A new daily deal, the same for everyone. Miss a day and you lose nothing
-- More than 4,800 numbered deals: finish one, the next is a tap away
+- More than 4,800 numbered TriPeaks deals and 5,000 Golf deals: finish one, the next is a tap away
 - Hints show the next move of a way to win, or say plainly that none is left; tap ? to see why
 - Undo all the way back to the first card
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every move
-- Game text in 39 languages (machine translations, native review pending); English is the reference
+- Game text in 76 languages (machine translations, native review pending); English is the reference
 
 Tips:
-- Work from the bottom row up. Each card you clear there may turn a card above it face up.
-- Play several cards in a row before you turn the stock. Each turn of the stock ends the run, so a longer run keeps the run counter growing.
-- Keep the stock for when nothing fits. It is the only way to get a new pile card, and it costs a move.
-- If you are unsure, press Hint to light a card, then tap ? and Why? to read the reason.
+- TriPeaks: work from the bottom row up. Each card you clear there may turn a card above it face up.
+- Golf: look at the Kings and Aces first. Each has only one rank that fits, so plan how to reach them.
+- Golf: keep the columns about the same length, so that more ranks stay open.
+- Keep the stock for when nothing fits. It is the only way to get a new pile card.
 
 Questions:
 - Is TriPeaks Table free? Yes. TriPeaks Table is free to download and play. There are no ads, no in-app purchases and no subscription.
@@ -579,9 +582,11 @@ Questions:
 - Which devices can I play TriPeaks Table on? TriPeaks Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does TriPeaks Table collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. TriPeaks Table has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in TriPeaks Table? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
-- Is every deal winnable? No. A few deals cannot be cleared, and no claim is made that every numbered deal is solvable.
+- Is every deal winnable? Yes, in both games. Deals without a winning line are left out. You can still get stuck, and then one button goes back to the last place where the deal could be won.
 - Can I play a numbered deal again? Yes. A deal number always gives the same layout, so the same deal comes back when you open it again.
+- Do TriPeaks and Golf share a deal? No. Each game keeps its own deals, daily deal and record, and waits for you as you left it when you change to the other.
 - Does the run counter add points? No. The run counter is a display only. The game keeps no score beyond the cards left and the moves used.
+- Does Golf Solitaire keep score over nine holes? No. The game shows cards left and moves. With unlimited undo a nine-hole score would say little.
 - How far back can I undo? As far back as you like. Undo steps back over each move, one at a time.
 
 ## Number puzzles

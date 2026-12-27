@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Agrandit tout le texte d'un quart.",
  "Uses the strongest text colours for easier reading.": "Utilise les couleurs de texte les plus contrastées pour une lecture plus facile.",
  "Share anonymous usage statistics": "Partager des statistiques d'utilisation anonymes",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envoie à notre propre serveur des décomptes anonymes d'ouvertures de l'app et de temps de jeu. Désactivez pour arrêter l'envoi et les effacer de cet appareil."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envoie à notre propre serveur des décomptes anonymes d'ouvertures de l'app et de temps de jeu. Désactivez pour arrêter l'envoi et les effacer de cet appareil.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Solitaire Golf",
+ "Each game keeps its place when you change to another.": "Chaque jeu garde sa partie quand vous passez à un autre.",
+ "Clear all seven columns.": "Videz les sept colonnes.",
+ "Clear all 35 cards from the seven columns.": "Retirez les 35 cartes des sept colonnes.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Touchez la carte de devant d'une colonne si elle est d'un rang plus haut ou plus bas que la carte de pile. L'as et le roi ne sont pas voisins.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Carte de devant : touchez-la si elle est d'un rang plus haut ou plus bas que la carte de pile",
+ "Beside the pile: the two ranks that fit now": "Près de la pile : les deux rangs qui vont maintenant",
+ "Flag: this column is clear": "Drapeau : cette colonne est vide",
+ "The %s is next to the %s and clears its column.": "Le %s est à côté du %s et vide sa colonne.",
+ "The %s is next to the %s and frees the card behind it.": "Le %s est à côté du %s et libère la carte derrière lui.",
+ "Fits: %s or %s": "Vont : %s ou %s",
+ "Fits: %s": "Va : %s",
+ "Ace and King are not neighbours.": "L'as et le roi ne sont pas voisins."
 }

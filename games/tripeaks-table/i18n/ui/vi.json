@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Tăng cỡ toàn bộ chữ thêm một phần tư.",
  "Uses the strongest text colours for easier reading.": "Dùng màu chữ đậm nhất để dễ đọc hơn.",
  "Share anonymous usage statistics": "Chia sẻ thống kê sử dụng ẩn danh",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Gửi số lần mở ứng dụng và thời gian chơi ẩn danh về máy chủ riêng của chúng tôi. Tắt đi để ngừng gửi và xóa chúng khỏi thiết bị này."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Gửi số lần mở ứng dụng và thời gian chơi ẩn danh về máy chủ riêng của chúng tôi. Tắt đi để ngừng gửi và xóa chúng khỏi thiết bị này.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf Solitaire",
+ "Each game keeps its place when you change to another.": "Mỗi trò giữ nguyên tiến trình khi bạn chuyển sang trò khác.",
+ "Clear all seven columns.": "Dọn hết cả bảy cột.",
+ "Clear all 35 cards from the seven columns.": "Gỡ cả 35 lá khỏi bảy cột.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Chạm vào lá ngoài cùng của một cột nếu nó cao hơn hoặc thấp hơn lá trong chồng đúng một bậc. Át và K không là láng giềng.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Lá ngoài cùng: chạm nếu nó cao hơn hoặc thấp hơn lá trong chồng đúng một bậc",
+ "Beside the pile: the two ranks that fit now": "Cạnh chồng: hai bậc đánh được lúc này",
+ "Flag: this column is clear": "Cờ: cột này đã trống",
+ "The %s is next to the %s and clears its column.": "%s nằm cạnh %s và dọn trống cột của nó.",
+ "The %s is next to the %s and frees the card behind it.": "%s nằm cạnh %s và giải phóng lá phía sau.",
+ "Fits: %s or %s": "Đánh được: %s hoặc %s",
+ "Fits: %s": "Đánh được: %s",
+ "Ace and King are not neighbours.": "Át và K không là láng giềng."
 }

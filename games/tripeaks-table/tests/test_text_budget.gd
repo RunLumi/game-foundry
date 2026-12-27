@@ -4,7 +4,7 @@ extends SceneTree
 ## most 10 words, and button labels. No other instruction text. Checked while
 ## calling (with the first-launch coach) and mid-deal.
 const STATUS_MAX := 10
-const ALLOWED := ["TriPeaks Table", "♣", "♦", "♥", "♠"]
+const ALLOWED := ["TriPeaks Table", "Golf Solitaire", "♣", "♦", "♥", "♠"]
 var checks := 0
 var failures := 0
 
@@ -69,6 +69,11 @@ func _run() -> void:
 	for i in 2:
 		await process_frame
 	_audit(scene, "mid-deal")
+	for mode in ["golf_start", "golf", "golf_stuck"]:
+		scene.qa_mode(mode)
+		for i in 2:
+			await process_frame
+		_audit(scene, mode)
 	scene.queue_free()
 	await process_frame
 	_clean()

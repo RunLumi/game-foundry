@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Maakt alle tekst een kwart groter.",
  "Uses the strongest text colours for easier reading.": "Gebruikt de sterkste tekstkleuren voor makkelijker lezen.",
  "Share anonymous usage statistics": "Anonieme gebruiksstatistieken delen",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Stuurt anonieme tellingen van app-starts en speeltijd naar onze eigen server. Zet het uit om het versturen te stoppen en ze van dit apparaat te wissen."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Stuurt anonieme tellingen van app-starts en speeltijd naar onze eigen server. Zet het uit om het versturen te stoppen en ze van dit apparaat te wissen.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf-solitaire",
+ "Each game keeps its place when you change to another.": "Elk spel bewaart zijn stand als je naar een ander spel gaat.",
+ "Clear all seven columns.": "Maak alle zeven kolommen leeg.",
+ "Clear all 35 cards from the seven columns.": "Haal alle 35 kaarten uit de zeven kolommen.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Tik op de voorste kaart van een kolom als die één hoger of lager is dan de stapelkaart. Aas en heer zijn geen buren.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Voorste kaart: tik erop als die één hoger of lager is dan de stapelkaart",
+ "Beside the pile: the two ranks that fit now": "Naast de stapel: de twee waarden die nu passen",
+ "Flag: this column is clear": "Vlag: deze kolom is leeg",
+ "The %s is next to the %s and clears its column.": "De %s ligt naast de %s en maakt zijn kolom leeg.",
+ "The %s is next to the %s and frees the card behind it.": "De %s ligt naast de %s en maakt de kaart erachter vrij.",
+ "Fits: %s or %s": "Past: %s of %s",
+ "Fits: %s": "Past: %s",
+ "Ace and King are not neighbours.": "Aas en heer zijn geen buren."
 }

@@ -7,16 +7,25 @@ extends RefCounted
 
 ## [Godot locale, name of the language in that language]. English first, then by code.
 const LANGS := [
-	["en", "English"], ["ar", "العربية"], ["bg", "Български"], ["bn", "বাংলা"],
+	["en", "English"], ["af", "Afrikaans"], ["am", "አማርኛ"], ["ar", "العربية"],
+	["az", "Azərbaycan"], ["be", "Беларуская"], ["bg", "Български"], ["bn", "বাংলা"],
 	["ca", "Català"], ["cs", "Čeština"], ["da", "Dansk"], ["de", "Deutsch"],
-	["el", "Ελληνικά"], ["es", "Español"], ["fa", "فارسی"], ["fi", "Suomi"],
-	["fil", "Filipino"], ["fr", "Français"], ["he", "עברית"], ["hi", "हिन्दी"],
-	["hr", "Hrvatski"], ["hu", "Magyar"], ["id", "Bahasa Indonesia"], ["it", "Italiano"],
-	["ja", "日本語"], ["ko", "한국어"], ["ms", "Bahasa Melayu"], ["nb", "Norsk"],
-	["nl", "Nederlands"], ["pl", "Polski"], ["pt", "Português (Portugal)"], ["pt_BR", "Português (Brasil)"],
-	["ro", "Română"], ["ru", "Русский"], ["sk", "Slovenčina"], ["sv", "Svenska"],
-	["th", "ไทย"], ["tr", "Türkçe"], ["uk", "Українська"], ["ur", "اردو"],
-	["vi", "Tiếng Việt"], ["zh_Hans", "简体中文"], ["zh_Hant", "繁體中文"],
+	["el", "Ελληνικά"], ["es", "Español (España)"], ["es_MX", "Español (Latinoamérica)"],
+	["et", "Eesti"], ["eu", "Euskara"], ["fa", "فارسی"], ["fi", "Suomi"], ["fil", "Filipino"],
+	["fr", "Français"], ["fr_CA", "Français (Canada)"], ["gl", "Galego"], ["gu", "ગુજરાતી"],
+	["he", "עברית"], ["hi", "हिन्दी"], ["hr", "Hrvatski"], ["hu", "Magyar"], ["hy", "Հայերեն"],
+	["id", "Bahasa Indonesia"], ["is", "Íslenska"], ["it", "Italiano"], ["ja", "日本語"],
+	["ka", "ქართული"], ["kk", "Қазақ тілі"], ["km", "ខ្មែរ"], ["kn", "ಕನ್ನಡ"], ["ko", "한국어"],
+	["ky", "Кыргызча"], ["lo", "ລາວ"], ["lt", "Lietuvių"], ["lv", "Latviešu"],
+	["mk", "Македонски"], ["ml", "മലയാളം"], ["mn", "Монгол"], ["mr", "मराठी"],
+	["ms", "Bahasa Melayu"], ["my", "မြန်မာ"], ["nb", "Norsk"], ["ne", "नेपाली"],
+	["nl", "Nederlands"], ["or", "ଓଡ଼ିଆ"], ["pa", "ਪੰਜਾਬੀ"], ["pl", "Polski"],
+	["pt", "Português (Portugal)"], ["pt_BR", "Português (Brasil)"], ["rm", "Rumantsch"],
+	["ro", "Română"], ["ru", "Русский"], ["si", "සිංහල"], ["sk", "Slovenčina"],
+	["sl", "Slovenščina"], ["sq", "Shqip"], ["sr", "Српски"], ["sv", "Svenska"],
+	["sw", "Kiswahili"], ["ta", "தமிழ்"], ["te", "తెలుగు"], ["th", "ไทย"], ["tr", "Türkçe"],
+	["uk", "Українська"], ["ur", "اردو"], ["vi", "Tiếng Việt"], ["zh_Hans", "简体中文"],
+	["zh_Hant", "繁體中文"], ["zu", "isiZulu"],
 ]
 
 ## Han characters need an explicit family; Japanese, Chinese and Korean draw them
@@ -84,6 +93,10 @@ static func best_match(os_locale: String) -> String:
 		return "he"
 	if lang == "in":
 		return "id"
+	if lang == "es":
+		return "es" if loc == "es" or loc.ends_with("_ES") else "es_MX"
+	if lang == "fr":
+		return "fr_CA" if loc.ends_with("_CA") else "fr"
 	if lang == "pt":
 		return "pt" if loc.ends_with("_PT") else "pt_BR"
 	return lang if is_known(lang) else "en"

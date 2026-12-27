@@ -258,6 +258,10 @@ static func _ints(v: Variant) -> Array:
 ## True if v is a well-formed state: 52 distinct cards across the open tableau,
 ## the stock and the waste, with the right shape. Damaged saves fail this.
 static func valid(st: Variant) -> bool:
+	return valid_for(st, TAB)
+
+
+static func valid_for(st: Variant, places: int) -> bool:
 	if not st is Dictionary:
 		return false
 	for k in ["tab", "stock", "waste"]:
@@ -266,7 +270,7 @@ static func valid(st: Variant) -> bool:
 	var r: Variant = st.get("run")
 	if not (r is int or r is float) or is_nan(float(r)) or is_inf(float(r)) or float(r) < 0.0 or float(r) > 1000.0:
 		return false
-	if (st["tab"] as Array).size() != TAB:
+	if (st["tab"] as Array).size() != places:
 		return false
 	var seen := {}
 	var open := 0

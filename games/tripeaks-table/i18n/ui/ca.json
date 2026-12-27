@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Fa tot el text un quart més gran.",
  "Uses the strongest text colours for easier reading.": "Usa els colors de text més intensos per llegir millor.",
  "Share anonymous usage statistics": "Comparteix estadístiques d'ús anònimes",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia recomptes anònims d'obertures de l'app i de temps de joc al nostre propi servidor. Desactiva-ho per deixar d'enviar-los i esborrar-los d'aquest dispositiu."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia recomptes anònims d'obertures de l'app i de temps de joc al nostre propi servidor. Desactiva-ho per deixar d'enviar-los i esborrar-los d'aquest dispositiu.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Solitari Golf",
+ "Each game keeps its place when you change to another.": "Cada joc conserva la seva partida quan canvies a un altre.",
+ "Clear all seven columns.": "Buida les set columnes.",
+ "Clear all 35 cards from the seven columns.": "Treu les 35 cartes de les set columnes.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Toca la carta del davant d'una columna si és una més alta o més baixa que la carta de la pila. L'as i el rei no són veïns.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Carta del davant: toca-la si és una més alta o més baixa que la carta de la pila",
+ "Beside the pile: the two ranks that fit now": "Al costat de la pila: els dos valors que ara encaixen",
+ "Flag: this column is clear": "Banderí: aquesta columna és buida",
+ "The %s is next to the %s and clears its column.": "El %s és al costat del %s i buida la seva columna.",
+ "The %s is next to the %s and frees the card behind it.": "El %s és al costat del %s i allibera la carta de darrere.",
+ "Fits: %s or %s": "Encaixen: %s o %s",
+ "Fits: %s": "Encaixa: %s",
+ "Ace and King are not neighbours.": "L'as i el rei no són veïns."
 }

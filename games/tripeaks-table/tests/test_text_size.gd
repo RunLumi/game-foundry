@@ -46,13 +46,19 @@ func _run() -> void:
 		await process_frame
 	var seen := 0
 	var small: Array[String] = []
-	for node in scene.find_children("*", "Control", true, false):
-		if not _texty(node):
-			continue
-		seen += 1
-		var px := _px(node)
-		if px < MIN_PX:
-			small.append("%s at %d px" % [_describe(node), px])
+	for mode in ["", "golf", "golf_stuck", "golf_menu", "golf_help", "golf_win"]:
+		if mode != "":
+			scene.qa_mode(mode)
+			await process_frame
+		for node in scene.find_children("*", "Control", true, false):
+			if not _texty(node):
+				continue
+			seen += 1
+			var px := _px(node)
+			if px < MIN_PX:
+				small.append("%s %s at %d px" % [mode, _describe(node), px])
+	scene.sheets.close_sheets()
+	await process_frame
 	expect(seen > 0, "scene has text controls")
 	expect(small.is_empty(), "all text is at least %d px; too small: %s" % [MIN_PX, ", ".join(small)])
 	for node in scene.find_children("*", "ScrollContainer", true, false):

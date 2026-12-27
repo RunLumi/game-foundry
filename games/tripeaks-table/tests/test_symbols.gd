@@ -35,7 +35,7 @@ func _run() -> void:
 	for i in 5:
 		await process_frame
 	expect(not _bundled(scene.f_num, "♠".unicode_at(0)), "the check itself notices a missing symbol")
-	for mode in ["launch", "mid", "stuck", "back", "lost", "help", "menu", "daily", "win"]:
+	for mode in ["launch", "mid", "stuck", "back", "lost", "help", "menu", "daily", "win", "golf", "golf_stuck", "golf_menu", "golf_help", "golf_win"]:
 		scene.qa_mode(mode)
 		for i in 3:
 			await process_frame

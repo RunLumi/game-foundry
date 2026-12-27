@@ -19,6 +19,12 @@ The first real move is one tap. Signature moment: the last card flies to the pil
 ## Signature: Go back
 Reviews of the leading TriPeaks games call them rigged or impossible to win (19 of 296 low reviews read on 2026-12-26). In simulation, a casual player is stuck in about half of all winnable deals, and the win was lost a median of 27 moves before the table got stuck. Undo alone cannot help, because nothing shows how far to go. So the game knows: only winnable deals are offered, and a stuck table shows one amber button, "Go back N moves", to the last position that can still be won. It takes the place of the run pips, so nothing on the table moves. While it shows, Next deal is drawn quieter.
 
+## Golf (1.2.0)
+The same table, mown: seven stripes of lighter felt, one under each column, all cards face up. Two hollow cards beside the pile show the ranks that fit, each with an arrow (down for the lower, up for the higher). They are read off the pile card, so they give nothing away. **Signature:** when a column is cleared, a small amber flag rises in it (0.3 s; still with Reduce motion). Won: seven flags. Deals run from easy to hard, so the first ones can be won by feel and the late ones ask for a plan. Run pips belong to TriPeaks, where a run turns cards over; Golf has none. The game is changed at the top of the menu, and each keeps its place.
+
+## Not doing
+Nine-hole scoring, jokers or extra cards, levels, coins, a separate Golf app (same players, same move, same reason to come back).
+
 ## Core loop & pacing
 Tap an open card that is one rank from the pile card, or turn the stock. No timer; nothing moves unless you move. Cards glide 0.2 s to the pile. Undo reaches the first card, also after a restart (a deal is at most 51 moves). Stuck is detected (stock empty, nothing fits) and offers Go back, Undo and Next deal.
 
@@ -60,6 +66,8 @@ Type: **Fraunces** (titles, numbers, ranks) + **Nunito** (UI), both OFL in `font
 Marks, never colour alone: a lit card is lifted with a thick amber outline (shape plus colour), the hinted stock gets a thick outline, face-down cards show a back pattern against open ivory faces, run pips are filled when counted and hollow when not, and the stock carries its count as a number. Every card, the stock and the pile has an accessibility name ("6 of clubs", "Face-down card", "Stock, 23 cards left. Turn the next card.", "Pile card, 7 of hearts", "Run of 3").
 
 ## Layout
+The page is laid out for 375 x 640 and grows, so text keeps its size on small phones (down to 360 x 592). Golf: seven columns 4 px apart, cards 44 to 72 px wide, no overlap between columns, rows 0.4 to 0.75 card heights apart; rank and suit of every covered card stay visible.
+
 Cards are 44-64 px wide (47 px on a 414 pt phone), 1.4 times as tall. The bottom row of ten cards overlaps its neighbours by a few pixels, with the card on the right on top, so each card is still a whole tappable rectangle of at least 44 x 44. The visible part of a card that sits under its right neighbour is 7 to 9 px narrower than its button; the rank and suit are in the upper-left corner, always visible. Row spacing grows with the screen height (0.5 to 0.95 card heights), the stock and pile sit at the foot of the board, the run pips on the right.
 
 ## Motion language
@@ -70,6 +78,7 @@ Cards are 44-64 px wide (47 px on a 414 pt phone), 1.4 times as tall. The bottom
 | Hint | card lifts with an amber outline | static lift |
 | Illegal tap | short shake and a reason | reason only |
 | Deal won | celebration burst | none |
+| Column cleared (Golf) | flag rises in 0.3 s | flag stands |
 
 ## Audio direction
 Kit sounds: soft tap, card place, a low error tone, a flourish for a cleared deal. Sound and Vibration switches are in the menu.

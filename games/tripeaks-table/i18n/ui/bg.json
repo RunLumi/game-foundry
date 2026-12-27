@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Увеличава целия текст с една четвърт.",
  "Uses the strongest text colours for easier reading.": "Използва най-силните цветове на текста за по-лесно четене.",
  "Share anonymous usage statistics": "Споделяне на анонимна статистика за използването",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Изпраща анонимен брой отваряния на приложението и време за игра до нашия собствен сървър. Изключете, за да спрете изпращането и да ги изтриете от това устройство."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Изпраща анонимен брой отваряния на приложението и време за игра до нашия собствен сървър. Изключете, за да спрете изпращането и да ги изтриете от това устройство.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Голф",
+ "Golf Solitaire": "Голф пасианс",
+ "Each game keeps its place when you change to another.": "Всяка игра се запазва, когато преминете към друга.",
+ "Clear all seven columns.": "Разчистете и седемте колони.",
+ "Clear all 35 cards from the seven columns.": "Махнете всичките 35 карти от седемте колони.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Докоснете предната карта на колона, ако е с една по-голяма или по-малка от картата на купчината. Асо и поп не са съседи.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Предна карта: докоснете я, ако е с една по-голяма или по-малка от картата на купчината",
+ "Beside the pile: the two ranks that fit now": "До купчината: двата ранга, които пасват сега",
+ "Flag: this column is clear": "Флагче: тази колона е разчистена",
+ "The %s is next to the %s and clears its column.": "%s е до %s и разчиства колоната си.",
+ "The %s is next to the %s and frees the card behind it.": "%s е до %s и освобождава картата зад себе си.",
+ "Fits: %s or %s": "Пасват: %s или %s",
+ "Fits: %s": "Пасва: %s",
+ "Ace and King are not neighbours.": "Асо и поп не са съседи."
 }

@@ -10,9 +10,10 @@ extends SceneTree
 ## The work is split in four (test_locales_b, _c and _d take the other languages).
 const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
+const SaveFile = preload("res://scripts/save_file.gd")
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896)]
 const MIN_PT := 44.0
-const RELEASE_LANGUAGES := 30
+const RELEASE_LANGUAGES := 75
 const PLACEHOLDER := "%0?\\d*[ds]"
 const PARTS := 4
 var part := 0
@@ -180,7 +181,7 @@ func _run() -> void:
 				Display.apply(scene)
 				await _settle()
 				_check_screen(scene, loc, where + " menu", translated)
-				for m in ["mid", "stuck", "back", "lost", "help", "daily", "win"]:
+				for m in ["mid", "stuck", "back", "lost", "help", "daily", "win", "golf", "golf_stuck", "golf_help"]:
 					scene.sheets.close_sheets()
 					scene.qa_mode(m)
 					Display.apply(scene)
@@ -192,14 +193,14 @@ func _run() -> void:
 			await _settle()
 			_check_screen(scene, loc, "language list", translated)
 	# A device locale that ships nothing falls back to English; regional ones find their table.
-	for pair in [["de_AT", "de"], ["pt_PT", "pt"], ["pt_BR", "pt_BR"], ["es_AR", "es"], ["es_MX", "es"], ["fr_CA", "fr"],
+	for pair in [["de_AT", "de"], ["pt_PT", "pt"], ["pt_BR", "pt_BR"], ["es_ES", "es"], ["es_AR", "es_MX"], ["es_MX", "es_MX"], ["fr_FR", "fr"], ["fr_CA", "fr_CA"],
 			["zh_CN", "zh_Hans"], ["zh_Hant_TW", "zh_Hant"], ["zh_TW", "zh_Hant"], ["nn_NO", "nb"], ["xx_YY", "en"]]:
 		expect(I18n.best_match(pair[0]) == pair[1], "device locale %s maps to %s (got %s)" % [pair[0], pair[1], I18n.best_match(pair[0])])
 	# An old save has no "lang" key and must load as the device language; a saved language is kept.
-	scene.save_data({"deal_no": 3})
+	SaveFile.write({"deal_no": 3})
 	scene._load()
 	expect(scene.lang == "", "a save without a language key loads as the device language")
-	scene.save_data({"deal_no": 3, "lang": "en"})
+	SaveFile.write({"deal_no": 3, "lang": "en"})
 	scene._load()
 	expect(scene.lang == "en", "a saved language is kept")
 	Display.set_large_text(false)

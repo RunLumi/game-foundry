@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Menjadikan semua teks lebih besar seperempat.",
  "Uses the strongest text colours for easier reading.": "Menggunakan warna teks paling kuat untuk bacaan yang lebih mudah.",
  "Share anonymous usage statistics": "Kongsi statistik penggunaan tanpa nama",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Menghantar kiraan tanpa nama bagi pembukaan apl dan masa bermain ke pelayan kami sendiri. Matikan untuk berhenti menghantar dan memadamkannya daripada peranti ini."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Menghantar kiraan tanpa nama bagi pembukaan apl dan masa bermain ke pelayan kami sendiri. Matikan untuk berhenti menghantar dan memadamkannya daripada peranti ini.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf Solitaire",
+ "Each game keeps its place when you change to another.": "Setiap permainan kekal apabila anda bertukar ke permainan lain.",
+ "Clear all seven columns.": "Kosongkan ketujuh-tujuh lajur.",
+ "Clear all 35 cards from the seven columns.": "Alih semua 35 kad dari tujuh lajur.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Ketik kad paling depan dalam lajur jika ia satu nilai lebih tinggi atau lebih rendah daripada kad timbunan. As dan Raja tidak bersebelahan.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Kad depan: ketik jika ia satu nilai lebih tinggi atau lebih rendah daripada kad timbunan",
+ "Beside the pile: the two ranks that fit now": "Di sebelah timbunan: dua nilai yang sesuai sekarang",
+ "Flag: this column is clear": "Bendera: lajur ini kosong",
+ "The %s is next to the %s and clears its column.": "%s berada di sebelah %s dan mengosongkan lajurnya.",
+ "The %s is next to the %s and frees the card behind it.": "%s berada di sebelah %s dan membebaskan kad di belakangnya.",
+ "Fits: %s or %s": "Sesuai: %s atau %s",
+ "Fits: %s": "Sesuai: %s",
+ "Ace and King are not neighbours.": "As dan Raja tidak bersebelahan."
 }

@@ -5,8 +5,8 @@ extends RefCounted
 ## A search that needs longer runs in small slices, one per frame. The solver remembers every
 ## dead end of the deal, so each slice goes on from where the last one stopped.
 
-const R = preload("res://scripts/rules.gd")
-const Solver = preload("res://scripts/solver.gd")
+const Games = preload("res://scripts/games.gd")
+const Solver = preload("res://scripts/solver.gd")  # its answers; Golf's solver has the same three
 
 const FIRST_SLICE := 6000  # positions looked at in the frame of the tap: enough for most answers
 const SLICE := 2500
@@ -18,7 +18,7 @@ var line: Array = []  # a winning line from the position in question, or empty
 var back_to := -1  # index in the history of the last winnable position, or -1
 var lost := false  # proven: the current position cannot be won
 
-var _solver: Solver = null
+var _solver: RefCounted = null
 var _deal_key := ""
 var _now: Dictionary = {}
 var _history: Array = []
@@ -33,13 +33,14 @@ func clear() -> void:
 	lost = false
 
 
-## start: the deal as dealt. history: earlier positions as [{state, moves}], oldest first.
+## game_id: a key of Games.TABLE. start: the deal as dealt. history: earlier positions as [{state, moves}], oldest first.
 ## Looks for a win from `now` first, then backwards through the history.
-func ask(start: Dictionary, now: Dictionary, history: Array, at_once: bool) -> void:
+func ask(game_id: String, start: Dictionary, now: Dictionary, history: Array, at_once: bool) -> void:
 	clear()
-	var key := R.key(start)
+	var game: Dictionary = Games.TABLE[game_id]
+	var key: String = game_id + game["rules"].key(start)
 	if key != _deal_key:
-		_solver = Solver.new(start)
+		_solver = game["solver"].new(start)
 		_deal_key = key
 	_now = now
 	_history = history
@@ -52,8 +53,8 @@ func ask(start: Dictionary, now: Dictionary, history: Array, at_once: bool) -> v
 func step(budget: int = SLICE) -> void:
 	while busy and budget > 0:
 		var here: bool = _at == _history.size()
-		var res := _solver.search(_now if here else _history[_at]["state"], budget)
-		budget -= maxi(_solver.nodes, 1)
+		var res: int = _solver.search(_now if here else _history[_at]["state"], budget)
+		budget -= maxi(int(_solver.nodes), 1)
 		if res == Solver.UNSURE:
 			return
 		if res == Solver.WON:

@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Увеличивает весь текст на четверть.",
  "Uses the strongest text colours for easier reading.": "Использует самые контрастные цвета текста для удобного чтения.",
  "Share anonymous usage statistics": "Отправлять анонимную статистику использования",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Отправляет на наш собственный сервер анонимные счётчики запусков приложения и времени игры. Выключите, чтобы прекратить отправку и удалить их с этого устройства."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Отправляет на наш собственный сервер анонимные счётчики запусков приложения и времени игры. Выключите, чтобы прекратить отправку и удалить их с этого устройства.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Гольф",
+ "Golf Solitaire": "Пасьянс «Гольф»",
+ "Each game keeps its place when you change to another.": "Каждая игра сохраняется, когда вы переходите в другую.",
+ "Clear all seven columns.": "Уберите все семь столбцов.",
+ "Clear all 35 cards from the seven columns.": "Уберите все 35 карт из семи столбцов.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Коснитесь передней карты столбца, если она на одно значение выше или ниже карты в стопке. Туз и король не соседи.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Передняя карта: коснитесь, если она на одно значение выше или ниже карты в стопке",
+ "Beside the pile: the two ranks that fit now": "Рядом со стопкой: два значения, которые подходят сейчас",
+ "Flag: this column is clear": "Флажок: этот столбец пуст",
+ "The %s is next to the %s and clears its column.": "%s рядом с %s и освобождает свой столбец.",
+ "The %s is next to the %s and frees the card behind it.": "%s рядом с %s и открывает карту позади.",
+ "Fits: %s or %s": "Подходит: %s или %s",
+ "Fits: %s": "Подходит: %s",
+ "Ace and King are not neighbours.": "Туз и король не соседи."
 }

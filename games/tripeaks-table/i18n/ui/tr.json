@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Tüm metni dörtte bir oranında büyütür.",
  "Uses the strongest text colours for easier reading.": "Daha kolay okunması için en güçlü metin renklerini kullanır.",
  "Share anonymous usage statistics": "Anonim kullanım istatistiklerini paylaş",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Uygulama açılışlarının ve oyun süresinin anonim sayımlarını kendi sunucumuza gönderir. Göndermeyi durdurmak ve bu cihazdan silmek için kapatın."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Uygulama açılışlarının ve oyun süresinin anonim sayımlarını kendi sunucumuza gönderir. Göndermeyi durdurmak ve bu cihazdan silmek için kapatın.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf Solitaire",
+ "Each game keeps its place when you change to another.": "Başka oyuna geçtiğinizde her oyun kaldığı yerde durur.",
+ "Clear all seven columns.": "Yedi sütunun tümünü temizle.",
+ "Clear all 35 cards from the seven columns.": "Yedi sütundaki 35 kartın tümünü kaldır.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Bir sütunun öndeki kartı yığın kartından bir fazla ya da bir eksikse dokun. As ile Papaz komşu değildir.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Öndeki kart: yığın kartından bir fazla ya da bir eksikse dokun",
+ "Beside the pile: the two ranks that fit now": "Yığının yanında: şimdi uyan iki değer",
+ "Flag: this column is clear": "Bayrak: bu sütun boş",
+ "The %s is next to the %s and clears its column.": "%s, %s kartının yanında ve sütununu boşaltır.",
+ "The %s is next to the %s and frees the card behind it.": "%s, %s kartının yanında ve arkasındaki kartı serbest bırakır.",
+ "Fits: %s or %s": "Uyan: %s veya %s",
+ "Fits: %s": "Uyan: %s",
+ "Ace and King are not neighbours.": "As ile Papaz komşu değildir."
 }

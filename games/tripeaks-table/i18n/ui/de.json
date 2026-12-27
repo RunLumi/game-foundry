@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Vergrößert allen Text um ein Viertel.",
  "Uses the strongest text colours for easier reading.": "Verwendet die kräftigsten Textfarben für besseres Lesen.",
  "Share anonymous usage statistics": "Anonyme Nutzungsstatistiken teilen",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sendet anonyme Zählungen von App-Starts und Spielzeit an unseren eigenen Server. Ausschalten beendet das Senden und löscht sie von diesem Gerät."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sendet anonyme Zählungen von App-Starts und Spielzeit an unseren eigenen Server. Ausschalten beendet das Senden und löscht sie von diesem Gerät.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf-Patience",
+ "Each game keeps its place when you change to another.": "Jedes Spiel behält seinen Stand, wenn du zu einem anderen wechselst.",
+ "Clear all seven columns.": "Räume alle sieben Spalten ab.",
+ "Clear all 35 cards from the seven columns.": "Räume alle 35 Karten aus den sieben Spalten ab.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Tippe die vorderste Karte einer Spalte an, wenn sie eine Stufe höher oder tiefer als die Grundkarte ist. Ass und König sind hier keine Nachbarn.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Vorderste Karte: tippe sie an, wenn sie eine Stufe höher oder tiefer als die Grundkarte ist",
+ "Beside the pile: the two ranks that fit now": "Neben dem Stapel: die zwei Werte, die jetzt passen",
+ "Flag: this column is clear": "Fahne: Diese Spalte ist leer",
+ "The %s is next to the %s and clears its column.": "Die %s liegt neben der %s und räumt ihre Spalte ab.",
+ "The %s is next to the %s and frees the card behind it.": "Die %s liegt neben der %s und legt die Karte dahinter frei.",
+ "Fits: %s or %s": "Passt: %s oder %s",
+ "Fits: %s": "Passt: %s",
+ "Ace and King are not neighbours.": "Ass und König sind hier keine Nachbarn."
 }

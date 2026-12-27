@@ -26,6 +26,12 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
+func _ratio(a: Color, b: Color) -> float:
+	var x := a.srgb_to_linear().get_luminance()
+	var y := b.srgb_to_linear().get_luminance()
+	return (maxf(x, y) + 0.05) / (minf(x, y) + 0.05)
+
+
 func _run() -> void:
 	Display.clear_saved()
 	root.size = Vector2i(390, 844)
@@ -33,6 +39,19 @@ func _run() -> void:
 	root.add_child(scene)
 	for i in range(6):
 		await process_frame
+	for mode in ["golf", "golf_stuck", "golf_menu", "golf_help", "golf_win", "menu", "win", "language"]:
+		scene.qa_mode(mode)
+		await process_frame
+		await process_frame
+		var found := Display.contrast_failures(scene, NORMAL, LARGE)
+		expect(found.is_empty(), "%s: text contrast >= %.1f:1; low: %s" % [mode, NORMAL, "; ".join(found)])
+		scene.sheets.close_sheets()
+	# The marks on the Golf table are drawn, not text controls.
+	const Marks := preload("res://scripts/golf_marks.gd")
+	for pair in [[Marks.INK, scene.FELT, 7.0], [Marks.EDGE, scene.FELT, 3.0], [Marks.PENNANT, Marks.STRIPE, 3.0], [Marks.POLE, Marks.STRIPE, 3.0]]:
+		expect(_ratio(pair[0], pair[1]) >= pair[2], "Golf mark %s on %s reaches %.1f:1" % pair)
+	scene.qa_mode("mid")
+	await process_frame
 	var low := Display.contrast_failures(scene, NORMAL, LARGE)
 	expect(low.is_empty(), "text contrast >= %.1f:1 (large %.1f:1); low: %s" % [NORMAL, LARGE, "; ".join(low)])
 	Display.set_high_contrast(true)

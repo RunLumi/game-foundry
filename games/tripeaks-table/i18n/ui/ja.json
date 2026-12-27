@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "すべての文字を4分の1大きくします。",
  "Uses the strongest text colours for easier reading.": "読みやすいように、最も濃い文字色を使います。",
  "Share anonymous usage statistics": "匿名の利用統計を送信する",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "アプリの起動回数とプレイ時間の匿名の集計を当社のサーバーに送信します。オフにすると送信を停止し、この端末から削除します。"
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "アプリの起動回数とプレイ時間の匿名の集計を当社のサーバーに送信します。オフにすると送信を停止し、この端末から削除します。",
+ "TriPeaks": "TriPeaks",
+ "Golf": "ゴルフ",
+ "Golf Solitaire": "ゴルフ・ソリティア",
+ "Each game keeps its place when you change to another.": "別のゲームに切り替えても、それぞれの続きは保存されます。",
+ "Clear all seven columns.": "7つの列をすべて空にします。",
+ "Clear all 35 cards from the seven columns.": "7つの列から35枚すべてを取り除きます。",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "列の手前のカードが台札より1つ上か下ならタップします。AとKは隣同士ではありません。",
+ "Front card: tap it if it is one higher or lower than the pile card": "手前のカード：台札より1つ上か下ならタップします",
+ "Beside the pile: the two ranks that fit now": "台札の横：今置ける2つの数字",
+ "Flag: this column is clear": "旗：この列は空です",
+ "The %s is next to the %s and clears its column.": "%s は %s の隣にあり、その列が空になります。",
+ "The %s is next to the %s and frees the card behind it.": "%s は %s の隣にあり、後ろのカードが使えます。",
+ "Fits: %s or %s": "置ける：%s か %s",
+ "Fits: %s": "置ける：%s",
+ "Ace and King are not neighbours.": "AとKは隣同士ではありません。"
 }
