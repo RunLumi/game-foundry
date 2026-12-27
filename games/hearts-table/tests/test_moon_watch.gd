@@ -182,7 +182,7 @@ func _simulate() -> Array:
 		if dir != R.HOLD:
 			var passes: Array = []
 			for s in 4:
-				passes.append(AI.choose_pass(hands[s])["cards"])
+				passes.append(AI.choose_pass(hands[s]))
 			for s in 4:
 				for c in passes[s]:
 					hands[s].erase(c)
@@ -199,7 +199,7 @@ func _simulate() -> Array:
 			for i in 4:
 				var seat := R.seat_of(leader, i)
 				var ctx := {"hand": hands[seat], "seat": seat, "trick": trick, "leader": leader,
-					"first": seen.size() < 4, "broken": broken, "seen": seen, "voids": voids}
+					"first": seen.size() < 4, "broken": broken, "seen": seen, "voids": voids, "won": won}
 				var c: int = AI.choose(ctx)["card"]
 				if not trick.is_empty() and R.suit(c) != R.suit(trick[0]) and not R.suit(trick[0]) in voids[seat]:
 					voids[seat].append(R.suit(trick[0]))

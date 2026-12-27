@@ -102,6 +102,12 @@ static func best_match(os_locale: String) -> String:
 	return lang if is_known(lang) else "en"
 
 
+## Right to left for Arabic, Hebrew, Persian and Urdu. Menus mirror; the card table does not.
+static func direction() -> Control.LayoutDirection:
+	var code := TranslationServer.get_locale().split("_")[0]
+	return Control.LAYOUT_DIRECTION_RTL if code in ["ar", "he", "fa", "ur"] else Control.LAYOUT_DIRECTION_LTR
+
+
 static func name_of(lang: String) -> String:
 	for p in LANGS:
 		if p[0] == lang:

@@ -420,30 +420,14 @@
   ]
  ],
  "hearts-table": [
-  [
-   "launch",
-   "Hearts against the computer"
-  ],
-  [
-   "mid",
-   "See who is winning the trick"
-  ],
-  [
-   "moon",
-   "A crescent marks a moon run"
-  ],
-  [
-   "hand",
-   "Lowest score wins"
-  ],
-  [
-   "help",
-   "Rules and hints, one tap away"
-  ],
-  [
-   "win",
-   "Play to 100, or a short game"
-  ]
+   ["mid", "Hearts against the computer"],
+   ["review", "See why each card was played"],
+   ["review_deal", "See what everyone passed"],
+   ["pass", "Pass three cards"],
+   ["moon", "A crescent warns of a moon shot"],
+   ["hand", "Play the same deal again"],
+   ["help", "Rules in pictures, one tap away"],
+   ["win", "No ads, no timer, no coins"]
  ],
  "euchre-table": [
   [

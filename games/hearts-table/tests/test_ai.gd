@@ -4,9 +4,16 @@ extends SceneTree
 ## computer takes clearly fewer points than a seat that plays at random.
 const R = preload("res://scripts/rules.gd")
 const AI = preload("res://scripts/ai.gd")
+const HandLog = preload("res://scripts/hand_log.gd")
 const HANDS := 400
 var checks := 0
 var failures := 0
+
+
+func _clean() -> void:
+	for p in ["user://hearts_v1.json", "user://hearts_v1.json.tmp"]:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 
 
 func expect(ok: bool, message: String) -> void:
@@ -31,14 +38,13 @@ func play_hand(rng: RandomNumberGenerator, hand_no: int, random_seat: int) -> Di
 	if dir != R.HOLD:
 		var passes: Array = []
 		for s in 4:
-			var p: Dictionary = AI.choose_pass(hands[s])
-			var cards: Array = p["cards"]
+			var cards: Array = AI.choose_pass(hands[s])
 			var distinct := {}
 			for c in cards:
 				distinct[c] = true
 				if not c in hands[s]:
 					bad = "passed a card not held"
-			if cards.size() != 3 or distinct.size() != 3 or str(p["reason"]).length() < 8:
+			if cards.size() != 3 or distinct.size() != 3:
 				bad = "bad pass by seat %d" % s
 			passes.append(cards)
 		for s in 4:
@@ -52,6 +58,7 @@ func play_hand(rng: RandomNumberGenerator, hand_no: int, random_seat: int) -> Di
 	var taken := [0, 0, 0, 0]
 	var seen: Array = []
 	var voids: Array = [[], [], [], []]
+	var won: Array = [[], [], [], []]
 	var broken := false
 	var leader := R.first_leader(hands)
 	for t in 13:
@@ -63,11 +70,11 @@ func play_hand(rng: RandomNumberGenerator, hand_no: int, random_seat: int) -> Di
 			if s == random_seat:
 				c = legal[rng.randi_range(0, legal.size() - 1)]
 			else:
-				var ctx := {"hand": hands[s], "seat": s, "trick": trick, "leader": leader, "first": t == 0,
-					"broken": broken, "seen": seen, "voids": voids}
+				var ctx := {"hand": hands[s], "seat": s, "trick": trick.duplicate(), "leader": leader, "first": t == 0,
+					"broken": broken, "seen": seen.duplicate(), "voids": voids, "won": won}
 				var pick: Dictionary = AI.choose(ctx)
 				c = pick["card"]
-				if str(pick["reason"]).length() < 8:
+				if not HandLog.WHY.has(pick["code"]):
 					bad = "no reason for %s" % R.name_card(c)
 			if not c in legal:
 				bad = "illegal %s by seat %d" % [R.name_card(c), s]
@@ -82,11 +89,15 @@ func play_hand(rng: RandomNumberGenerator, hand_no: int, random_seat: int) -> Di
 			seen.append(c)
 		var w := R.seat_of(leader, R.winning_index(trick))
 		taken[w] += R.trick_points(trick)
+		for c in trick:
+			if R.points_of(c) > 0:
+				won[w].append(c)
 		leader = w
 	return {"taken": taken, "bad": bad, "cards": seen.size()}
 
 
 func _initialize() -> void:
+	_clean()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 20261213
 	var errors: Array = []
@@ -117,7 +128,8 @@ func _initialize() -> void:
 	expect(ai_avg < random_avg * 0.8, "the computer takes fewer points than random play (%.2f vs %.2f)" % [ai_avg, random_avg])
 	# The pass always sends the queen of spades from a short spade suit.
 	var hand := [R.QUEEN_SPADES, 37, 36, 0, 1, 2, 3, 13, 14, 15, 16, 17, 39]
-	var p: Dictionary = AI.choose_pass(hand)
-	expect(R.QUEEN_SPADES in p["cards"] and str(p["reason"]).contains("queen"), "passes the queen of spades: %s" % p["reason"])
+	var p: Array = AI.choose_pass(hand)
+	expect(p.size() == 3 and R.QUEEN_SPADES in p, "passes the queen of spades: %s" % str(p))
+	_clean()
 	print("ai checks=%d failures=%d ai_avg=%.2f random_avg=%.2f moons=%d" % [checks, failures, ai_avg, random_avg, moons])
 	quit(1 if failures > 0 else 0)
