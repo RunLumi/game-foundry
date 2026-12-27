@@ -84,6 +84,27 @@ class ReleaseTypeTests(unittest.TestCase):
                 missing.append(ep.parent.name)
         self.assertEqual(missing, [])
 
+    def test_mobile_export_presets_core_invariants(self):
+        import re
+        presets = sorted((ROOT / "games").glob("*/export_presets.cfg"))
+        self.assertGreaterEqual(len(presets), 93)
+        issues = []
+        for ep in presets:
+            slug = ep.parent.name
+            txt = ep.read_text(encoding="utf-8", errors="replace")
+            if 'platform="Android"' in txt and "permissions/internet=true" not in txt:
+                issues.append(f"{slug}: Android missing permissions/internet=true")
+            if 'platform="iOS"' in txt and "architectures/arm64=true" not in txt:
+                issues.append(f"{slug}: iOS missing architectures/arm64=true")
+            mb = re.search(r'application/bundle_identifier="([^"]+)"', txt)
+            mp = re.search(r'package/unique_name="([^"]+)"', txt)
+            if mb and mp and mb.group(1) != mp.group(1):
+                issues.append(f"{slug}: bundle_id {mb.group(1)!r} != package {mp.group(1)!r}")
+            mmin = re.search(r'application/min_ios_version="([^"]*)"', txt)
+            if mmin and mmin.group(1) != "15.0":
+                issues.append(f"{slug}: unexpected min_ios_version {mmin.group(1)!r}")
+        self.assertEqual(issues, [])
+
 
 if __name__ == "__main__":
     unittest.main()
