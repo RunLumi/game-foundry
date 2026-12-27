@@ -34,6 +34,18 @@ class DocsLinksTests(unittest.TestCase):
         broken = find_broken_local_links(ROOT)
         self.assertEqual(broken, [], f"Broken local markdown links: {broken}")
 
+    def test_active_docs_do_not_use_moved_streamentry_repo_url(self):
+        stale = []
+        md_files = sorted(ROOT.glob("*.md")) + sorted((ROOT / "docs").rglob("*.md"))
+        for md in md_files:
+            rel = md.relative_to(ROOT).as_posix()
+            if rel.startswith(("docs/game-improve-runs/", "docs/research/")):
+                continue
+            text = md.read_text(encoding="utf-8", errors="ignore")
+            if "github.com/streamentry/game-foundry" in text:
+                stale.append(rel)
+        self.assertEqual(stale, [], f"Active docs still reference moved repo URL: {stale}")
+
     def test_detects_broken_relative_link_and_ignores_external(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
