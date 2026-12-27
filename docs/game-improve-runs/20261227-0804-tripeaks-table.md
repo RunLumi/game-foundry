@@ -47,10 +47,18 @@ G1, G3, G8, L2 (Golf rules restated in the tests, every deal proven, hints true)
 Phones, tablets, simulators, Android, VoiceOver and TalkBack, airplane mode, players of any age, whether the two ranks beside the pile help (the question of the queue), whether players find Golf in the menu, whether the simulated casual player is like a person, the review prompt, native review of 75 languages (unsure by the translators' own account: Romansh most of all; "front card", "flag" and the name of Golf in several). Return nudges are not built. No backup or export of progress. Real playing cards (founder, 2026-12-20): the shared deck does not exist.
 
 ## Merge
-Written after the merge.
+[streamentry/game-foundry#629](https://github.com/streamentry/game-foundry/pull/629), merged as f81a4b034 with 38 of 38 checks green on the final head, read before the merge.
 
 ## Store (2026-12-27)
-Written after the release.
+- **Build:** signed 1.2.0 (3), IPA and AAB, from 4f9e03aa9; main holds the same game folder (tree 8206cf2a3). Read back from the packages: iPhone bundle ID, version, signature, privacy manifest (Coarse Location, Device ID, Product Interaction; no tracking); Android signature, permissions INTERNET and VIBRATE, no advertising ID. Not run on a phone.
+- **Google Play: 1.2.0 (3) sent, not approved, not live. Google's quick checks passed and Play Console says "now in review" (read at 09:05, UTC+7).** 1.1.0 (2), sent on 2026-12-26, was approved and stays live meanwhile. One edit: full rollout, 87 listings, new header, eight pictures, release notes in 87 languages. The console lists "Change app icon", but the file is the live icon, pixel for pixel. Data safety was corrected with 1.1.0 and still matches; the console asks for no declaration.
+- **App Store: ready, not submitted.** Version 1.1.0, never submitted, became 1.2.0; build 3 is VALID and attached; 50 locales with "What's New"; eight pictures in the 6.9 inch set; review notes that say where Golf is; automatic release. **Blocked by a sign-in:** App Privacy says "Data Not Collected", which is false for this build. The browser pane was signed out at 08:05 and at 08:52. 1.0.0 stays live.
+- **Web page:** runlumi.app/games/tripeaks-table shows both games. Deployed by CI, Worker version f9f12720-7986-4821-8b82-1cc7025b395f, IndexNow 200 for 17 URLs.
 
 ## For the next run
-Written after the release.
+1. **Thirteen iPhone games may be able to move without the sign-in.** Each has a newer build that was uploaded between 2026-12-04 and 2026-12-18, waited for an older version, and was forgotten once that was approved: Minesweeper Table 1.0.2 (3), Cribbage Table 1.0.2 (9), Thermometer Studio 1.1.0 (9), and 1.0.2 (9) of Numberlink Paths, One Path, Pipe Garden, Quiet Camp, Renzoku Meadow, Ripple Rooms, Sliding Tiles, Star Atlas, Vowel Garden and Word Square Studio. Found in the ledger, with the live versions read by API; the builds themselves were not opened. They are older than the usage statistics (2026-12-19), so "Data Not Collected" should be true for them: check that in each package first.
+2. **One sign-in to App Store Connect still frees ten games.** App Privacy, then submit: TriPeaks Table, Dominoes Table, Chess Puzzles Table, Word Ladder Lane, Canasta Table, Pinochle Parlor; publish App Privacy and submit: Long Acre; create the records of Persimmon Go, Hopstitch and Millpond. TriPeaks Table: `STORE_VERSION=1.2.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json tripeaks-table`.
+3. **Order the TriPeaks deals from easy to hard as well**, with the same simulated player; and look at the other games that deal "only winnable" (FreeCell, Pyramid).
+4. The queue: rank 5, Shut the Box, needs a host in the stores first; rank 7, Daily Cryptograms, is next; rank 9, Spider, and rank 12, Chicken Foot, have hosts.
+5. Suits in Lithuanian, Bengali and Thai: check the sibling card games.
+6. Google removed Gin Rummy Table on 2026-12-23; the appeal is still open (read in Play Console at 08:20).
