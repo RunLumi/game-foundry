@@ -72,6 +72,18 @@ class ReleaseTypeTests(unittest.TestCase):
         self.assertGreaterEqual(checked, 22)
         self.assertEqual(bad, [])
 
+    def test_ios_export_presets_declare_non_exempt_encryption(self):
+        missing = []
+        presets = sorted((ROOT / "games").glob("*/export_presets.cfg"))
+        self.assertGreaterEqual(len(presets), 93)
+        for ep in presets:
+            txt = ep.read_text(encoding="utf-8", errors="replace")
+            if 'platform="iOS"' not in txt:
+                continue
+            if "<key>ITSAppUsesNonExemptEncryption</key><false/>" not in txt:
+                missing.append(ep.parent.name)
+        self.assertEqual(missing, [])
+
 
 if __name__ == "__main__":
     unittest.main()
