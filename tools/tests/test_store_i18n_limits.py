@@ -66,7 +66,15 @@ class StoreI18nLimitsTests(unittest.TestCase):
         for path in files:
             slug = path.parents[2].name
             data = json.loads(path.read_text(encoding="utf-8"))
-            kw = (data.get("apple") or {}).get("keywords") or ""
+            ap = data.get("apple") or {}
+            gp = data.get("google_play") or {}
+            for key, lim in (("name", 30), ("subtitle", 30), ("promotional_text", 170), ("description", 4000)):
+                if len(ap.get(key) or "") > lim:
+                    issues.append(f"{slug}/en-US.json: apple.{key} > {lim} chars")
+            for key, lim in (("title", 30), ("short_description", 80), ("full_description", 4000)):
+                if len(gp.get(key) or "") > lim:
+                    issues.append(f"{slug}/en-US.json: google_play.{key} > {lim} chars")
+            kw = ap.get("keywords") or ""
             if not kw:
                 continue
             if len(kw.encode("utf-8")) > 100:
