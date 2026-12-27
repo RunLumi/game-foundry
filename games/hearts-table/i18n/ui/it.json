@@ -148,5 +148,6 @@
  "Undone.": "Annullato.",
  "%s, place %d, %s%d points": "%s, posto %d, %s%d punti",
  "Share anonymous usage statistics": "Condividi statistiche d'uso anonime",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Invia al nostro server conteggi anonimi delle aperture dell'app e del tempo di gioco. Disattivalo per interrompere l'invio e cancellarli da questo dispositivo."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Invia al nostro server conteggi anonimi delle aperture dell'app e del tempo di gioco. Disattivalo per interrompere l'invio e cancellarli da questo dispositivo.",
+ "From the next game. This one goes to %d.": "Dalla prossima partita. Questa va a %d."
 }

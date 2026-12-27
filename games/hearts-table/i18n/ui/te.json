@@ -148,5 +148,6 @@
  "Undone.": "రద్దు చేయబడింది.",
  "%s, place %d, %s%d points": "%s, స్థానం %d, %s%d పాయింట్లు",
  "Share anonymous usage statistics": "అనామక వినియోగ గణాంకాలను పంచుకోండి",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "యాప్ తెరిచిన సార్లు మరియు ఆడిన సమయం యొక్క అనామక లెక్కలను మా సొంత సర్వర్‌కు పంపుతుంది. పంపడం ఆపడానికి మరియు ఈ పరికరం నుండి తొలగించడానికి దీన్ని ఆఫ్ చేయండి."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "యాప్ తెరిచిన సార్లు మరియు ఆడిన సమయం యొక్క అనామక లెక్కలను మా సొంత సర్వర్‌కు పంపుతుంది. పంపడం ఆపడానికి మరియు ఈ పరికరం నుండి తొలగించడానికి దీన్ని ఆఫ్ చేయండి.",
+ "From the next game. This one goes to %d.": "వచ్చే ఆట నుంచి. ఈ ఆట %d వరకు."
 }

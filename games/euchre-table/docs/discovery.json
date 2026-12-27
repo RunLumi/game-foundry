@@ -18,13 +18,13 @@
       ],
       "evidence": {
         "status": "observed",
-        "source": "iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
-        "metric": "top-10 rating counts for 'euchre offline'",
-        "value": "#1 'Euchre - Card Game Offline' 18,081 ratings; #2 'Euchre Offline' 1; 'Euchre Card Club: Offline' 0; 'Just Euchre' 1",
+        "source": "iTunes Search API, US, first results; customer review feed of six rivals",
+        "observed_on": "2026-12-27",
+        "metric": "our position and the rating counts of the first ten for 'euchre offline'",
+        "value": "179 results, ours not among them. #1 'Euchre - Card Game Offline' 18,511 ratings; #2 'Euchre Offline' 1; four of the first ten under 300 ratings. 'euchre no ads' 165 results, 'euchre' 179, 'euchre card game' 191: ours in none.",
         "coverage": "US App Store only; no popularity score, install or MAU data for this query",
-        "competitor_audit": "several top-10 apps titled 'offline' have 0-1 ratings; one has 18K",
-        "gap": "Low-rating apps titled 'offline' rank high; whether a new app can is the thing being tested"
+        "competitor_audit": "595 recent reviews of Euchre 3D, Euchre Classic Card Game, Super Euchre!, Euchre - Card Game Offline, Euchre - Play online & offline, Euchre - Classic Card Games; 366 have 1 to 3 stars. Word match: adverts 170, partner or computer play 60, rigged or repeated deals 48.",
+        "gap": "Why the game is not found for its own primary phrase; whether players open the hand review; nothing about players over 40"
       },
       "metadata_file": "games/euchre-table/docs/store/en-US.json",
       "native_review": {

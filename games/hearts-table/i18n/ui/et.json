@@ -148,5 +148,6 @@
  "Undone.": "Tagasi võetud.",
  "%s, place %d, %s%d points": "%s, koht %d, %s%d punkti",
  "Share anonymous usage statistics": "Jaga anonüümset kasutusstatistikat",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Saadab rakenduse avamiste ja mänguaja anonüümsed loendused meie oma serverisse. Lülita see välja, et saatmine lõpetada ja andmed sellest seadmest kustutada."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Saadab rakenduse avamiste ja mänguaja anonüümsed loendused meie oma serverisse. Lülita see välja, et saatmine lõpetada ja andmed sellest seadmest kustutada.",
+ "From the next game. This one goes to %d.": "Järgmisest mängust. See käib %d punktini."
 }

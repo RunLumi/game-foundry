@@ -148,5 +148,6 @@
  "Undone.": "Đã hoàn tác.",
  "%s, place %d, %s%d points": "%s, vị trí %d, %s%d điểm",
  "Share anonymous usage statistics": "Chia sẻ thống kê sử dụng ẩn danh",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Gửi số lần mở ứng dụng và thời gian chơi ẩn danh về máy chủ riêng của chúng tôi. Tắt đi để ngừng gửi và xóa chúng khỏi thiết bị này."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Gửi số lần mở ứng dụng và thời gian chơi ẩn danh về máy chủ riêng của chúng tôi. Tắt đi để ngừng gửi và xóa chúng khỏi thiết bị này.",
+ "From the next game. This one goes to %d.": "Áp dụng từ trận sau. Trận này chơi đến %d."
 }

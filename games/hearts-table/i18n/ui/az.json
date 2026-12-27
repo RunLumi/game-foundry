@@ -148,5 +148,6 @@
  "Undone.": "Geri alındı.",
  "%s, place %d, %s%d points": "%s, yer %d, %s%d xal",
  "Share anonymous usage statistics": "Anonim istifadə statistikasını paylaş",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Tətbiqin açılma sayını və oyun müddətini anonim şəkildə öz serverimizə göndərir. Göndərməni dayandırmaq və bu cihazdan silmək üçün söndürün."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Tətbiqin açılma sayını və oyun müddətini anonim şəkildə öz serverimizə göndərir. Göndərməni dayandırmaq və bu cihazdan silmək üçün söndürün.",
+ "From the next game. This one goes to %d.": "Növbəti oyundan. Bu oyun %d xaladək."
 }

@@ -148,5 +148,6 @@
  "Undone.": "Rückgängig gemacht.",
  "%s, place %d, %s%d points": "%s, Platz %d, %s%d Punkte",
  "Share anonymous usage statistics": "Anonyme Nutzungsstatistiken teilen",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sendet anonyme Zählungen von App-Starts und Spielzeit an unseren eigenen Server. Ausschalten beendet das Senden und löscht sie von diesem Gerät."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sendet anonyme Zählungen von App-Starts und Spielzeit an unseren eigenen Server. Ausschalten beendet das Senden und löscht sie von diesem Gerät.",
+ "From the next game. This one goes to %d.": "Ab dem nächsten Spiel. Dieses geht bis %d."
 }

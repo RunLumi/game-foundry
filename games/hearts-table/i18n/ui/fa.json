@@ -148,5 +148,6 @@
  "Undone.": "بازگردانده شد.",
  "%s, place %d, %s%d points": "%s، جایگاه %d، %s%d امتیاز",
  "Share anonymous usage statistics": "اشتراک‌گذاری آمار استفادهٔ ناشناس",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "تعداد ناشناس دفعات باز شدن برنامه و مدت بازی را به سرور خودمان می‌فرستد. برای توقف ارسال و حذف آن‌ها از این دستگاه، آن را خاموش کنید."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "تعداد ناشناس دفعات باز شدن برنامه و مدت بازی را به سرور خودمان می‌فرستد. برای توقف ارسال و حذف آن‌ها از این دستگاه، آن را خاموش کنید.",
+ "From the next game. This one goes to %d.": "از بازی بعد. این بازی تا %d است."
 }

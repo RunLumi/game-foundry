@@ -5,7 +5,7 @@
   "also_called": [],
   "seo_title": "Euchre Offline vs Computer, No Ads | Euchre Table",
   "meta_description": "Euchre Table is a free, offline euchre game: you and a computer partner against two computer opponents. No ads, no timer and no account.",
-  "answer": "Euchre Table is a free, offline partnership euchre game. You and a computer partner play a 24-card euchre hand against two computer opponents, to 10 points or a short game to 5. Each hand has two rounds of trump calling, stick the dealer and the option to go alone. There are no ads, no timer, no wagers and no account.",
+  "answer": "Euchre Table is a free, offline partnership euchre game. You and a computer partner play 24-card euchre against two computer opponents, to 10 points or a short game to 5, with two rounds of trump calling, stick the dealer and going alone. After a hand you can see all four hands and the reason for each computer card, then play the same deal again as practice. No ads, no timer, no wagers and no account.",
   "how_to_play": [
     "Each player gets five cards from a 24-card deck, and the next card is turned face up. Going round from the dealer's left, each player may order it up as trump or pass. If it is ordered up, the dealer takes it and discards one.",
     "If everyone passes, each player may name any other suit or pass. If everyone passes again, the dealer must name a suit. The caller may go alone, and then the partner sits out.",
@@ -31,7 +31,7 @@
     "Before you call, count your trumps and check whether you hold either jack. Holding both bowers gives you two tricks that no other card can beat.",
     "When your partner calls trump, lead trump early to draw out the opponents' trumps, then play your side suits.",
     "A left bower counts as trump, not as its printed suit. If its printed suit is led, you cannot follow with it.",
-    "If you are unsure of a play, press Hint to see the card on the table, then tap ? and Why? to read the reason."
+    "If you are unsure of a play, tap the lamp to see the suggested card on the table, then tap ? and read Why? for the reason."
   ],
   "faq": [
     {
@@ -44,11 +44,19 @@
     },
     {
       "q": "What do the rings under each name mean?",
-      "a": "The rings under each name fill as that player wins tricks, five in a hand. A trump badge shows the trump suit and stays a hollow ring until trump is named."
+      "a": "The rings under each name fill as that player wins tricks, five in a hand. A suit in front of the rings marks the player who named trump, and an amber disc on the table shows the trump suit."
     },
     {
-      "q": "Can I undo a call or a card?",
-      "a": "Yes. Undo steps back over your last call or card. The Last trick button shows the cards just played and who won them."
+      "q": "Why did my partner play that card?",
+      "a": "When the hand is over, choose See how it was played. It shows the four hands as they were dealt and then each trick, with a short reason for every card the computer players chose. The reasons wait until the end of the hand because they could give cards away."
+    },
+    {
+      "q": "Can I play the same deal again?",
+      "a": "Yes. After a hand, choose Play this deal again. You get the same cards and the same dealer as practice: the score, the record and the list of hands do not change."
+    },
+    {
+      "q": "Which languages does the game speak?",
+      "a": "76 languages. English is the reference; the other 75 are machine translations that native speakers have not reviewed yet."
     }
   ],
   "sources": [
@@ -75,6 +83,10 @@
     {
       "claim": "offline, no ads, no timer, no wagers, no account, short game to 5, Last trick, scoring sheet, hint",
       "file": "games/euchre-table/docs/store/en-US.json"
+    },
+    {
+      "claim": "hand review after the hand, reasons for computer cards, play this deal again as practice",
+      "file": "games/euchre-table/scripts/review.gd"
     }
   ]
 }

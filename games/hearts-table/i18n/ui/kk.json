@@ -148,5 +148,6 @@
  "Undone.": "Қайтарылды.",
  "%s, place %d, %s%d points": "%s, орын %d, %s%d ұпай",
  "Share anonymous usage statistics": "Анонимді пайдалану статистикасын бөлісу",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Қолданбаның ашылу санын және ойын уақытын анонимді түрде өз серверімізге жібереді. Жіберуді тоқтатып, осы құрылғыдан жою үшін өшіріңіз."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Қолданбаның ашылу санын және ойын уақытын анонимді түрде өз серверімізге жібереді. Жіберуді тоқтатып, осы құрылғыдан жою үшін өшіріңіз.",
+ "From the next game. This one goes to %d.": "Келесі ойыннан бастап. Бұл ойын %d ұпайға дейін."
 }

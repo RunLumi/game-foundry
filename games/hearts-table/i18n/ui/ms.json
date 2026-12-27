@@ -148,5 +148,6 @@
  "Undone.": "Telah dibuat asal.",
  "%s, place %d, %s%d points": "%s, tempat %d, %s%d mata",
  "Share anonymous usage statistics": "Kongsi statistik penggunaan tanpa nama",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Menghantar kiraan tanpa nama bagi pembukaan apl dan masa bermain ke pelayan kami sendiri. Matikan untuk berhenti menghantar dan memadamkannya daripada peranti ini."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Menghantar kiraan tanpa nama bagi pembukaan apl dan masa bermain ke pelayan kami sendiri. Matikan untuk berhenti menghantar dan memadamkannya daripada peranti ini.",
+ "From the next game. This one goes to %d.": "Berkuat kuasa mulai permainan seterusnya. Yang ini hingga %d."
 }

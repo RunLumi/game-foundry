@@ -148,5 +148,6 @@
  "Undone.": "U zhbë.",
  "%s, place %d, %s%d points": "%s, vendi %d, %s%d pikë",
  "Share anonymous usage statistics": "Ndaj statistika anonime të përdorimit",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Dërgon në serverin tonë numërime anonime të hapjeve të aplikacionit dhe kohës së lojës. Fike për të ndaluar dërgimin dhe për t'i fshirë nga kjo pajisje."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Dërgon në serverin tonë numërime anonime të hapjeve të aplikacionit dhe kohës së lojës. Fike për të ndaluar dërgimin dhe për t'i fshirë nga kjo pajisje.",
+ "From the next game. This one goes to %d.": "Nga loja tjetër. Kjo shkon deri në %d."
 }

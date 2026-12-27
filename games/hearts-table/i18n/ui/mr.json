@@ -148,5 +148,6 @@
  "Undone.": "पूर्ववत केले.",
  "%s, place %d, %s%d points": "%s, स्थान %d, %s%d गुण",
  "Share anonymous usage statistics": "अनामिक वापर आकडेवारी शेअर करा",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ॲप उघडण्याची संख्या आणि खेळण्याच्या वेळेची अनामिक मोजणी आमच्या स्वतःच्या सर्व्हरवर पाठवते. पाठवणे थांबवण्यासाठी आणि या डिव्हाइसवरून हटवण्यासाठी हे बंद करा."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ॲप उघडण्याची संख्या आणि खेळण्याच्या वेळेची अनामिक मोजणी आमच्या स्वतःच्या सर्व्हरवर पाठवते. पाठवणे थांबवण्यासाठी आणि या डिव्हाइसवरून हटवण्यासाठी हे बंद करा.",
+ "From the next game. This one goes to %d.": "पुढच्या खेळापासून लागू. हा खेळ %d पर्यंत."
 }

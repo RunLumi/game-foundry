@@ -148,5 +148,6 @@
  "Undone.": "ರದ್ದುಮಾಡಲಾಗಿದೆ.",
  "%s, place %d, %s%d points": "%s, ಸ್ಥಾನ %d, %s%d ಅಂಕ",
  "Share anonymous usage statistics": "ಅನಾಮಧೇಯ ಬಳಕೆಯ ಅಂಕಿಅಂಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ಆ್ಯಪ್ ತೆರೆದ ಸಂಖ್ಯೆ ಮತ್ತು ಆಟದ ಸಮಯದ ಅನಾಮಧೇಯ ಎಣಿಕೆಗಳನ್ನು ನಮ್ಮದೇ ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ಕಳುಹಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಲು ಮತ್ತು ಈ ಸಾಧನದಿಂದ ಅಳಿಸಲು ಇದನ್ನು ಆಫ್ ಮಾಡಿ."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ಆ್ಯಪ್ ತೆರೆದ ಸಂಖ್ಯೆ ಮತ್ತು ಆಟದ ಸಮಯದ ಅನಾಮಧೇಯ ಎಣಿಕೆಗಳನ್ನು ನಮ್ಮದೇ ಸರ್ವರ್‌ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ಕಳುಹಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಲು ಮತ್ತು ಈ ಸಾಧನದಿಂದ ಅಳಿಸಲು ಇದನ್ನು ಆಫ್ ಮಾಡಿ.",
+ "From the next game. This one goes to %d.": "ಮುಂದಿನ ಆಟದಿಂದ. ಈ ಆಟ %d ವರೆಗೆ."
 }

@@ -148,5 +148,6 @@
  "Undone.": "പഴയപടിയാക്കി.",
  "%s, place %d, %s%d points": "%s, സ്ഥാനം %d, %s%d പോയിന്റ്",
  "Share anonymous usage statistics": "അജ്ഞാത ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ പങ്കിടുക",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ആപ്പ് തുറന്നതിന്റെയും കളിച്ച സമയത്തിന്റെയും അജ്ഞാത എണ്ണങ്ങൾ ഞങ്ങളുടെ സ്വന്തം സെർവറിലേക്ക് അയയ്ക്കുന്നു. അയയ്ക്കുന്നത് നിർത്താനും ഈ ഉപകരണത്തിൽ നിന്ന് മായ്ക്കാനും ഇത് ഓഫാക്കുക."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ആപ്പ് തുറന്നതിന്റെയും കളിച്ച സമയത്തിന്റെയും അജ്ഞാത എണ്ണങ്ങൾ ഞങ്ങളുടെ സ്വന്തം സെർവറിലേക്ക് അയയ്ക്കുന്നു. അയയ്ക്കുന്നത് നിർത്താനും ഈ ഉപകരണത്തിൽ നിന്ന് മായ്ക്കാനും ഇത് ഓഫാക്കുക.",
+ "From the next game. This one goes to %d.": "അടുത്ത കളി മുതൽ. ഈ കളി %d വരെ."
 }

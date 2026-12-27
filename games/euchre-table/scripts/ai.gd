@@ -9,6 +9,7 @@ extends RefCounted
 ## tricks[4], seen (every card played this hand), voids (4 Arrays of suits).
 
 const R = preload("res://scripts/rules.gd")
+const I18n = preload("res://scripts/i18n.gd")
 
 ## Expected tricks needed before a computer calls, and before it goes alone.
 const CALL_AT := 2.4
@@ -123,20 +124,21 @@ static func _decide(hand: Array, seat: int, est: float, t: int, must: bool) -> D
 	var names: Array = []
 	for c in info["key"]:
 		names.append(R.call_name(c, t))
+	var n := int(roundf(maxf(est, 0.0)))
 	var why: String
 	if not call:
-		why = "About %.0f tricks with %s as trump: not enough to call." % [maxf(est, 0.0), R.SUIT_WORDS[t]]
-		if names.is_empty():
-			why = "No bowers or aces for %s: pass." % R.SUIT_WORDS[t]
+		why = I18n.t("No bowers or aces for %s.") % R.suit_word(t) if names.is_empty() \
+			else I18n.t("About %d tricks with %s as trump: not enough to call.") % [n, R.suit_word(t)]
+	elif must and est < CALL_AT:
+		why = I18n.t("You must name a suit; %s is your strongest.") % R.suit_word(t)
+	elif names.size() >= 2:
+		why = I18n.t("About %d tricks: %s and %s.") % [n, names[0], names[1]]
+	elif names.size() == 1:
+		why = I18n.t("About %d tricks: %s.") % [n, names[0]]
 	else:
-		why = "%s: about %d tricks" % [R.SUIT_WORDS[t].capitalize(), int(roundf(est))]
-		if not names.is_empty():
-			why += ": " + ", ".join(names)
-		why += "."
-		if must and est < CALL_AT:
-			why = "You must name a suit; %s is your strongest." % R.SUIT_WORDS[t]
-		if alone:
-			why += " Go alone."
+		why = I18n.t("About %d tricks.") % n
+	if alone:
+		why += " " + I18n.t("Go alone.")
 	return {"call": call, "alone": alone, "est": est, "reason": why, "suit": t}
 
 
@@ -148,6 +150,19 @@ static func is_master(c: int, hand: Array, seen: Array, trump: int) -> bool:
 		if o == c or o in hand or o in seen:
 			continue
 		if R.eff_suit(o, trump) == s and R.power(o, trump) > R.power(c, trump):
+			return false
+	return true
+
+
+## True when nobody can beat c in a trick any more: no higher card of its suit is out, and no
+## trump either when c is not one.
+static func is_sure(c: int, hand: Array, seen: Array, trump: int) -> bool:
+	if not is_master(c, hand, seen, trump):
+		return false
+	if R.is_trump(c, trump):
+		return true
+	for o in range(R.DECK_SIZE):
+		if R.is_trump(o, trump) and not o in hand and not o in seen:
 			return false
 	return true
 
@@ -201,8 +216,9 @@ static func _discard(hand: Array, legal: Array, trump: int) -> int:
 	return best
 
 
-static func _pick(c: int, reason: String) -> Dictionary:
-	return {"card": c, "reason": reason}
+## A choice with the reason in words (for your hint) and as a code (hand_log.gd keeps it).
+static func _pick(c: int, code: String, reason: String) -> Dictionary:
+	return {"card": c, "code": code, "reason": reason}
 
 
 # ── play ────────────────────────────────────────────────────────────────────
@@ -211,7 +227,7 @@ static func choose(ctx: Dictionary) -> Dictionary:
 	var trump: int = ctx["trump"]
 	var legal := R.legal(hand, ctx["trick"], trump)
 	if legal.size() == 1:
-		return _pick(legal[0], "It is the only card you can play.")
+		return _pick(legal[0], "only", I18n.t("It is the only card you can play."))
 	if (ctx["trick"] as Array).is_empty():
 		return _lead(ctx, legal)
 	return _follow(ctx, legal)
@@ -227,20 +243,22 @@ static func _lead(ctx: Dictionary, legal: Array) -> Dictionary:
 	var top_trumps: Array = trumps.filter(func(c: int) -> bool: return is_master(c, hand, seen, trump))
 	if makers and not top_trumps.is_empty() and trumps.size() >= 2:
 		var c := highest(top_trumps, trump)
-		return _pick(c, "%s is the top trump left: lead it to pull theirs." % R.call_name(c, trump))
+		return _pick(c, "pull", I18n.t("Top trump left: %s. Lead it to draw out theirs.") % R.call_name(c, trump))
 	var off_masters: Array = legal.filter(func(c: int) -> bool:
 		return not R.is_trump(c, trump) and is_master(c, hand, seen, trump))
 	if not off_masters.is_empty():
 		var c := highest(off_masters, trump)
-		return _pick(c, "No one can beat %s in its suit, so cash it." % R.name_card(c))
+		return _pick(c, "cash", I18n.t("Nothing left in this suit could beat it."))
 	if makers and int(ctx["maker"]) == R.partner(seat) and not trumps.is_empty():
 		var c := highest(trumps, trump)
-		return _pick(c, "Partner called trump: lead trump to help.")
+		return _pick(c, "help", I18n.t("Your partner named trump: lead trump to help."))
 	if makers and not top_trumps.is_empty():
 		var c := highest(top_trumps, trump)
-		return _pick(c, "%s is the top trump left." % R.call_name(c, trump))
+		return _pick(c, "top", I18n.t("Top trump left: %s.") % R.call_name(c, trump))
 	var c := _discard(hand, legal, trump)
-	return _pick(c, "Lead low from a short suit and keep your trumps.")
+	if R.is_trump(c, trump):
+		return _pick(c, "low", I18n.t("Only trumps left, so the lowest one leads."))
+	return _pick(c, "short", I18n.t("Lead from your shortest suit and keep your trumps."))
 
 
 static func _follow(ctx: Dictionary, legal: Array) -> Dictionary:
@@ -260,16 +278,20 @@ static func _follow(ctx: Dictionary, legal: Array) -> Dictionary:
 	var is_void := R.count_suit(hand, led, trump) == 0
 	if partner_wins:
 		var safe: bool = last or is_master(win_card, hand, seen, trump)
+		if winners.size() == legal.size():
+			return _pick(lowest(legal, trump), "cheap", I18n.t("Win it as cheaply as you can."))
 		if safe or winners.is_empty():
-			return _pick(_discard(hand, legal, trump) if is_void else lowest(legal, trump), "Your partner is winning this trick.")
+			return _pick(_discard(hand, legal, trump) if is_void else lowest(legal, trump), "partner", I18n.t("Your partner is winning this trick."))
 	if winners.is_empty():
-		return _pick(_discard(hand, legal, trump) if is_void else lowest(legal, trump), "You can't win this one, so keep your good cards.")
+		return _pick(_discard(hand, legal, trump) if is_void else lowest(legal, trump), "cant", I18n.t("You can't win this one, so keep your good cards."))
 	var sure: Array = winners.filter(func(c: int) -> bool: return is_master(c, hand, seen, trump))
 	if last:
-		return _pick(lowest(winners, trump), "Win it as cheaply as you can.")
+		return _pick(lowest(winners, trump), "cheap", I18n.t("Win it as cheaply as you can."))
 	if not sure.is_empty():
 		var c := lowest(sure, trump)
-		return _pick(c, "%s can't be beaten here." % R.call_name(c, trump))
+		if is_sure(c, hand, seen, trump):
+			return _pick(c, "sure", I18n.t("Can't be beaten here: %s.") % R.call_name(c, trump))
+		return _pick(c, "cash", I18n.t("Nothing left in this suit could beat it."))
 	if is_void:
-		return _pick(lowest(winners, trump), "Trump in low to take the trick.")
-	return _pick(lowest(winners, trump), "Win it as cheaply as you can.")
+		return _pick(lowest(winners, trump), "ruff", I18n.t("Trump in low to take the trick."))
+	return _pick(lowest(winners, trump), "cheap", I18n.t("Win it as cheaply as you can."))

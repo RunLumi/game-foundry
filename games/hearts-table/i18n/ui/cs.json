@@ -148,5 +148,6 @@
  "Undone.": "Vráceno zpět.",
  "%s, place %d, %s%d points": "%s, místo %d, %s%d bodů",
  "Share anonymous usage statistics": "Sdílet anonymní statistiky používání",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Odesílá anonymní počty spuštění aplikace a dobu hraní na náš vlastní server. Vypnutím odesílání zastavíte a data z tohoto zařízení smažete."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Odesílá anonymní počty spuštění aplikace a dobu hraní na náš vlastní server. Vypnutím odesílání zastavíte a data z tohoto zařízení smažete.",
+ "From the next game. This one goes to %d.": "Od příští hry. Tato jde do %d."
 }

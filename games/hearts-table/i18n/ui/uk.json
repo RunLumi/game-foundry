@@ -148,5 +148,6 @@
  "Undone.": "Скасовано.",
  "%s, place %d, %s%d points": "%s, місце %d, %s%d очок",
  "Share anonymous usage statistics": "Надсилати анонімну статистику використання",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Надсилає на наш власний сервер анонімні лічильники запусків застосунку й часу гри. Вимкніть, щоб припинити надсилання й видалити їх із цього пристрою."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Надсилає на наш власний сервер анонімні лічильники запусків застосунку й часу гри. Вимкніть, щоб припинити надсилання й видалити їх із цього пристрою.",
+ "From the next game. This one goes to %d.": "З наступної гри. Ця триває до %d."
 }

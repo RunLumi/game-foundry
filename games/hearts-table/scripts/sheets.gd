@@ -283,10 +283,16 @@ func open_menu(refocus: String = "") -> void:
 		for f in host.faces.values():
 			(f as CardFace).queue_redraw()
 		host.persist()))
-	v.add_child(_switch("ShortGameToggle", "Short game: play to 50", host.target == 50, func(on: bool) -> void:
-		host.target = 50 if on else 100
-		host.persist()
-		host.render()))
+	var length_note := Look.label(null, "", host.f_ui, 16, INK)
+	length_note.name = "LengthNote"
+	var say_length := func() -> void:
+		length_note.visible = host.next_target > 0
+		length_note.text = I18n.t("From the next game. This one goes to %d.") % host.target
+	v.add_child(_switch("ShortGameToggle", "Short game: play to 50", host.chosen_length() == 50, func(on: bool) -> void:
+		host.set_length(50 if on else 100)
+		say_length.call()))
+	v.add_child(length_note)
+	say_length.call()
 	Feedback.attach_toggles(host)
 	# The kit's switches translate their own text; their spoken names and explanations come from here.
 	for n in ["FeedbackSoundToggle", "FeedbackVibrationToggle", "DisplayLargeTextToggle", "DisplayHighContrastToggle"]:

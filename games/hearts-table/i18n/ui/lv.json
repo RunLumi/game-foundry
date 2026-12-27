@@ -148,5 +148,6 @@
  "Undone.": "Atsaukts.",
  "%s, place %d, %s%d points": "%s, vieta %d, %s%d punkti",
  "Share anonymous usage statistics": "Kopīgot anonīmu lietošanas statistiku",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sūta uz mūsu pašu serveri anonīmus lietotnes atvēršanas reižu un spēles laika skaitus. Izslēdziet, lai pārtrauktu sūtīšanu un dzēstu tos no šīs ierīces."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sūta uz mūsu pašu serveri anonīmus lietotnes atvēršanas reižu un spēles laika skaitus. Izslēdziet, lai pārtrauktu sūtīšanu un dzēstu tos no šīs ierīces.",
+ "From the next game. This one goes to %d.": "No nākamās spēles. Šī ir līdz %d."
 }

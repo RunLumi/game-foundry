@@ -148,5 +148,6 @@
  "Undone.": "Отменено.",
  "%s, place %d, %s%d points": "%s, место %d, %s%d очков",
  "Share anonymous usage statistics": "Отправлять анонимную статистику использования",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Отправляет на наш собственный сервер анонимные счётчики запусков приложения и времени игры. Выключите, чтобы прекратить отправку и удалить их с этого устройства."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Отправляет на наш собственный сервер анонимные счётчики запусков приложения и времени игры. Выключите, чтобы прекратить отправку и удалить их с этого устройства.",
+ "From the next game. This one goes to %d.": "Со следующей игры. Эта идёт до %d."
 }

@@ -148,5 +148,6 @@
  "Undone.": "Razveljavljeno.",
  "%s, place %d, %s%d points": "%s, mesto %d, %s%d točk",
  "Share anonymous usage statistics": "Deli anonimno statistiko uporabe",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Na naš lastni strežnik pošilja anonimna števila odprtij aplikacije in časa igranja. Izklopite, da ustavite pošiljanje in jih izbrišete iz te naprave."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Na naš lastni strežnik pošilja anonimna števila odprtij aplikacije in časa igranja. Izklopite, da ustavite pošiljanje in jih izbrišete iz te naprave.",
+ "From the next game. This one goes to %d.": "Od naslednje igre. Ta teče do %d."
 }

@@ -148,5 +148,6 @@
  "Undone.": "Desfeito.",
  "%s, place %d, %s%d points": "%s, posição %d, %s%d pontos",
  "Share anonymous usage statistics": "Compartilhar estatísticas de uso anônimas",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia contagens anônimas de aberturas do app e do tempo de jogo para o nosso próprio servidor. Desative para parar o envio e apagá-las deste dispositivo."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia contagens anônimas de aberturas do app e do tempo de jogo para o nosso próprio servidor. Desative para parar o envio e apagá-las deste dispositivo.",
+ "From the next game. This one goes to %d.": "A partir do próximo jogo. Este vai até %d."
 }

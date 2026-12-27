@@ -58,6 +58,7 @@ var received: Array = []
 var queen_taker := -1
 var result: Dictionary = {}
 var target := 100
+var next_target := 0  # a length chosen while this game is past it: it starts with the next game
 var selected := -1
 var hint_card := -1
 var why_text := ""
@@ -163,6 +164,8 @@ func _load() -> void:
 	hand_no = int(hn) if hn != null else 1
 	var tg: Variant = s.get("target", 100)
 	target = int(tg) if _is_num(tg) and int(tg) in TARGETS else 100
+	var nt: Variant = s.get("next_target", 0)
+	next_target = int(nt) if _is_num(nt) and int(nt) in TARGETS else 0
 	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH.size())
 	coach_step = clampi(int(c), 0, COACH.size()) if _is_num(c) else COACH.size()
 	reduced_motion = s.get("reduced_motion", false) == true
@@ -276,7 +279,7 @@ func _restore_hand(h: Variant) -> bool:
 
 
 func persist() -> void:
-	save_data({"scores": scores, "hand_no": hand_no, "target": target,
+	save_data({"scores": scores, "hand_no": hand_no, "target": target, "next_target": next_target,
 		"coach": coach_step, "reduced_motion": reduced_motion, "four_colour": four_colour,
 		"games_played": games_played, "games_won": games_won, "moons": moons,
 		"clean_hands": clean_hands, "game_recorded": game_recorded, "hand": hand_snapshot(), "lang": lang})
@@ -453,8 +456,7 @@ func deal() -> void:
 	if step_timer != null:
 		step_timer.stop()
 	if R.winner(scores, target) >= 0:
-		phase = "finished"
-		render()
+		_finish()
 		return
 	var d := R.deck()
 	if next_seed >= 0:
@@ -516,7 +518,29 @@ func new_game() -> void:
 	scores = [0, 0, 0, 0]
 	hand_no = 1
 	game_recorded = false
+	if next_target > 0:
+		target = next_target
+		next_target = 0
 	deal()
+
+
+## The length of a game, 100 or 50 points. A game that is already past the new length, or over,
+## is never cut short: the change then waits for the next game.
+func set_length(points: int) -> void:
+	if not points in TARGETS:
+		return
+	next_target = 0
+	if points != target:
+		if R.winner(scores, target) >= 0 or scores.max() >= points:
+			next_target = points
+		else:
+			target = points
+	persist()
+	render()
+
+
+func chosen_length() -> int:
+	return next_target if next_target > 0 else target
 
 
 func toggle_pass(c: int) -> void:
@@ -714,12 +738,19 @@ func _record_game() -> void:
 		games_won = mini(games_won + 1, games_played)
 
 
+## The game is over. Recorded here as well: a game saved by 1.0.1 can reach its end without a
+## last hand, when the length was changed to one that a player had already passed.
+func _finish() -> void:
+	_record_game()
+	phase = "finished"
+	persist()
+	render()
+
+
 func next_hand() -> void:
 	sheets.close_sheets()
 	if R.winner(scores, target) >= 0:
-		phase = "finished"
-		persist()
-		render()
+		_finish()
 		sheets.show_win()
 		return
 	deal()

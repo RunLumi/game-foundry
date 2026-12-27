@@ -148,5 +148,6 @@
  "Undone.": "בוטל.",
  "%s, place %d, %s%d points": "%s, מקום %d, %s%d נקודות",
  "Share anonymous usage statistics": "שיתוף נתוני שימוש אנונימיים",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "שולח לשרת שלנו ספירות אנונימיות של פתיחות האפליקציה וזמן המשחק. כיבוי מפסיק את השליחה ומוחק אותן מהמכשיר הזה."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "שולח לשרת שלנו ספירות אנונימיות של פתיחות האפליקציה וזמן המשחק. כיבוי מפסיק את השליחה ומוחק אותן מהמכשיר הזה.",
+ "From the next game. This one goes to %d.": "מהמשחק הבא. המשחק הזה עד %d."
 }

@@ -148,5 +148,6 @@
  "Undone.": "Kuhlehliswe.",
  "%s, place %d, %s%d points": "%s, isikhundla %d, %s%d amaphuzu",
  "Share anonymous usage statistics": "Yabelana ngezibalo zokusetshenziswa ezingaziwa",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Ithumela izibalo ezingaziwa zokuvulwa kohlelo lokusebenza nesikhathi sokudlala kuseva yethu. Ivale ukuze uyeke ukuthumela futhi uzisuse kule divayisi."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Ithumela izibalo ezingaziwa zokuvulwa kohlelo lokusebenza nesikhathi sokudlala kuseva yethu. Ivale ukuze uyeke ukuthumela futhi uzisuse kule divayisi.",
+ "From the next game. This one goes to %d.": "Kusukela emdlalweni olandelayo. Lo uphela ku-%d."
 }

@@ -448,27 +448,35 @@
  "euchre-table": [
   [
    "call",
-   "Euchre against the computer"
+   "Euchre with a computer partner"
+  ],
+  [
+   "review",
+   "See why each card was played"
+  ],
+  [
+   "review_deal",
+   "All four hands, once it is over"
   ],
   [
    "mid",
-   "See who is winning the trick"
-  ],
-  [
-   "last",
-   "Look back at the last trick"
+   "The winning card has a gold edge"
   ],
   [
    "hand",
-   "Callers need three tricks"
+   "Play the same deal again"
+  ],
+  [
+   "alone",
+   "Go alone for four points"
   ],
   [
    "help",
-   "Rules and hints, one tap away"
+   "Rules in pictures, one tap away"
   ],
   [
    "win",
-   "Play to 10, or a short game"
+   "No ads, no timer, no coins"
   ]
  ],
  "freecell-table": [
@@ -575,7 +583,40 @@
    "Rules one tap away"
   ]
  ],
- "four-in-a-row-table": [["puzzle_wrong", "150 puzzles that show you why"], ["two", "Two players, one phone"], ["mid", "Hints show the move and say why"], ["menu", "Six levels, from Gentle to Expert"], ["puzzle_done", "Win in 2, 3 or 4 moves"], ["players", "Choose your disc colors"], ["win", "No ads, no timer, plays offline"], ["puzzles", "Pick any puzzle, in any order"]],
+ "four-in-a-row-table": [
+  [
+   "puzzle_wrong",
+   "150 puzzles that show you why"
+  ],
+  [
+   "two",
+   "Two players, one phone"
+  ],
+  [
+   "mid",
+   "Hints show the move and say why"
+  ],
+  [
+   "menu",
+   "Six levels, from Gentle to Expert"
+  ],
+  [
+   "puzzle_done",
+   "Win in 2, 3 or 4 moves"
+  ],
+  [
+   "players",
+   "Choose your disc colors"
+  ],
+  [
+   "win",
+   "No ads, no timer, plays offline"
+  ],
+  [
+   "puzzles",
+   "Pick any puzzle, in any order"
+  ]
+ ],
  "mine-sweep-table": [
   [
    "mid",

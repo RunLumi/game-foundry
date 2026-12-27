@@ -148,5 +148,6 @@
  "Undone.": "Cofnięto.",
  "%s, place %d, %s%d points": "%s, miejsce %d, %s%d pkt",
  "Share anonymous usage statistics": "Udostępniaj anonimowe statystyki użycia",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Wysyła na nasz własny serwer anonimowe liczby uruchomień aplikacji i czasu gry. Wyłącz, aby zatrzymać wysyłanie i usunąć je z tego urządzenia."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Wysyła na nasz własny serwer anonimowe liczby uruchomień aplikacji i czasu gry. Wyłącz, aby zatrzymać wysyłanie i usunąć je z tego urządzenia.",
+ "From the next game. This one goes to %d.": "Od następnej gry. Ta trwa do %d."
 }
