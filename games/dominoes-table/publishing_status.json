@@ -1,0 +1,35 @@
+{
+  "product": "Dominoes Table",
+  "type": "game",
+  "bundle_id": "com.streamentry.dominoestable",
+  "version": "1.1.0",
+  "build": "4",
+  "commit": "9fbf590b7",
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2026-12-27T07:05:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "live",
+      "published": true,
+      "store_id": "6846755596",
+      "reason_code": "owner_action",
+      "reason": "1.0.1 (2) is live. 1.1.0 (4) from 9fbf590b7 is uploaded, VALID and attached: 50 locales, eight pictures, review notes, automatic release. Not submitted: App Privacy could not be read without a sign-in and was declared Data Not Collected, which is false for this first iPhone build with usage statistics. Not checked: phones, players, native review of translations.",
+      "next_action": "Owner: sign in to App Store Connect and set App Privacy (Product Interaction, Device ID, Coarse Location; analytics; not linked; no tracking). Then run asc_submit.py with STORE_VERSION=1.1.0.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2026-12-27T07:05:00+07:00"
+    },
+    "google_play": {
+      "status": "live",
+      "published": true,
+      "store_id": "com.streamentry.dominoestable",
+      "reason_code": null,
+      "reason": "1.0.2 (3) is live. 1.1.0 (4) from 9fbf590b7 was sent for review: full rollout, 87 listings, new header, eight pictures, Data safety changed to match the usage statistics. Not approved.",
+      "next_action": "Wait for Google (up to 7 days or more).",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2026-12-27T07:05:00+07:00"
+    }
+  }
+}

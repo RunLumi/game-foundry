@@ -44,3 +44,22 @@ G1, G3, G8 (two rule sets with second readings, legal and true hints), G4 (undo 
 
 ## Not verified
 Phones, tablets, simulators, Android, VoiceOver and TalkBack, airplane mode, players of any age, whether players see every train they may use (the question of the queue), whether 5 rounds are the right length, the review prompt, native review of 75 languages (unsure by the translators' own account: the words for spinner, hub and barrier almost everywhere; the name All Fives). Return nudges are not built. No backup or export of progress.
+
+## Merge
+[streamentry/game-foundry#626](https://github.com/streamentry/game-foundry/pull/626), merged as 9fbf590b7 with 57 of 57 checks green on the final head, read before the merge.
+
+## Store (2026-12-27)
+- **Build:** signed 1.1.0 (4), IPA and AAB, from the game folder that main holds at 9fbf590b7 (same tree hash). Read back from the packages: iPhone bundle ID, version, signature, privacy manifest (Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking); Android signature, permissions INTERNET and VIBRATE, no advertising ID. Not run on a phone.
+- **Google Play: 1.1.0 (4) sent at about 07:00 (UTC+7), not approved, not live.** Google's quick checks passed and Play Console says "now in review". 1.0.2 (3) stays live. Full rollout, 87 listings, new header, eight pictures, release notes in 87 languages. **Data safety changed** from "no data" (true for 1.0.2, false for this build) to approximate location, app interactions, device or other IDs: collected, not shared, optional, analytics, encrypted, no accounts, deleted within 90 days (as the privacy page says). The other declarations of 2026-12-18 were not opened again.
+- **App Store: ready, not submitted.** Build 4 is VALID and attached to version 1.1.0; 50 locales with "What's New"; eight pictures in the 6.9 inch set (the old 6.5 inch pictures removed); review notes; automatic release. **Blocked by a sign-in:** App Privacy was declared "Data Not Collected", and this is the first iPhone build of the game with usage statistics. The browser pane was signed out at 06:05 and 06:55. 1.0.1 stays live. Build 3 (1.0.2), uploaded on 2026-12-18, was never submitted and is superseded.
+- **Web page:** runlumi.app/games/dominoes-table shows the four games. Deployed by CI, Worker version 5d838cd4-6a4e-4058-bd4d-bb1c26ce3286, IndexNow 200 for 17 URLs.
+
+## Also in this run: Canasta Table on Google Play
+1.0.0 (1), whose computer can stop playing, was waiting in the first review. Its Data safety answers were read in Play Console and match the build with statistics, so 1.1.0 (2) was built from main and replaced it before anyone could install it (the public page answers 404). 87 listings, quick checks passed, in review; not approved, not live. The iPhone version still waits for the same sign-in.
+
+## For the next run
+1. **One sign-in to App Store Connect now frees ten games.** App Privacy, then submit: Dominoes Table, Chess Puzzles Table, Word Ladder Lane, TriPeaks Table, Canasta Table, Pinochle Parlor; publish App Privacy and submit: Long Acre; create the records of Persimmon Go, Hopstitch and Millpond. Dominoes Table: `STORE_VERSION=1.1.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json dominoes-table`.
+2. **Other live Android games may have the same false "no data" answer** once their next build carries statistics: read Data safety before every upload.
+3. Other games with a 414x896 page probably also shrink their text on small phones (found in Chess Puzzles Table and here).
+4. The queue: rank 5, Shut the Box, is next; rank 12, Chicken Foot, can reuse the Mexican Train table.
+5. A tool trap: `codex exec` waits for ever on standard input when it runs in the background; close it with `< /dev/null`.

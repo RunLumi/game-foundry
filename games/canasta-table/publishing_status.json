@@ -5,9 +5,9 @@
   "version": "1.1.0",
   "build": "2",
   "commit": "1d81db429",
-  "stage": "uploaded",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-26T02:10:00+07:00",
+  "updated_at": "2026-12-27T07:05:00+07:00",
   "stores": {
     "app_store": {
       "status": "not_submitted",
@@ -21,15 +21,15 @@
       "checked_at": "2026-12-26T02:05:00+07:00"
     },
     "google_play": {
-      "status": "submitted",
+      "status": "in_review",
       "published": false,
       "store_id": "com.streamentry.canastatable",
-      "reason_code": "gate_failed",
-      "reason": "Read via the Play API on 2026-12-26: another task put 1.0.0 (code 1) on the production track; the public page is still 404. Code 1 has the fault that stops the computer's turn. The Data safety answers could not be read.",
-      "next_action": "Check the Data safety answers in Play Console, then replace code 1 with the 1.1.0 bundle (code 2).",
+      "reason_code": null,
+      "reason": "1.1.0 (2) from 9fbf590b7 replaced 1.0.0 (1), whose computer could stop playing, in the first review. 87 listings. Data safety was read again and matches the build; the other answers of 2026-12-25 and 26 were not opened. Not approved, not live.",
+      "next_action": "Wait for Google (up to 7 days or more).",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-26T00:35:00+07:00"
+      "checked_at": "2026-12-27T07:05:00+07:00"
     }
   }
 }
