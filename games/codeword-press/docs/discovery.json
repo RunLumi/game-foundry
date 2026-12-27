@@ -2,29 +2,30 @@
   "schema_version": 1,
   "game_slug": "codeword-press",
   "stage": "draft",
-  "player_job": "Decode cipher crosswords where every number hides one letter, using a large on-screen keyboard, offline with no ads or timer.",
-  "distinctness": "Our only cipher codeword crossword puzzle; differs from Daily Fill-In (word-fit), Vowel Garden and Word Square Studio. Original dark-slate letterpress visual system and Literata + Atkinson Hyperlegible type pairing; no competitor names, art or puzzles used.",
-  "stop_test": "If 28 days after the next store update is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'codeword crossword puzzles' in the iTunes Search API, stop investing in this intent and revisit.",
+  "player_job": "Decode codewords (crosswords with numbers in place of clues) and cryptograms (a saying written in numbers) offline at your own pace, with large letters, hints that explain themselves, and no ads, timer or account.",
+  "distinctness": "Our only substitution-cipher game. Two forms of one mechanic, codewords and cryptograms, share one page and one keyboard; differs from Daily Fill-In (word fit), Acrostic Notes (clues), Vowel Garden and Word Square Studio. Original night-press look, Literata with Atkinson Hyperlegible; all grids and sayings are ours.",
+  "stop_test": "If 1.1.0 is not in the US App Store top 50 for 'codeword puzzle' or 'cryptogram offline' 30 days after release, or the title brings fewer than 300 installs in 60 days, stop investing.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "codeword crossword puzzles",
+      "primary_query": "codeword puzzle",
       "secondary_queries": [
-        "cipher crossword",
-        "codeword offline",
-        "codebreaker word puzzle"
+        "codewords",
+        "codeword puzzles offline",
+        "cryptogram offline",
+        "cryptograms no ads"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "status": "observed",
+        "source": "iTunes Search API https://itunes.apple.com/search?term=<term>&entity=software&country=us&limit=200 and the public customer review feed",
+        "observed_on": "2026-12-27",
+        "metric": "result count, rating counts of the first ten, our place; recurring 1-3 star complaints",
+        "value": "'codeword puzzle' 170 results, first ten 0 to 243250 ratings, four of them under 300; 'codewords' 161; 'codeword puzzles offline' 184; 'codeword crossword puzzles' 181; 'cryptogram' 183, first ten 782 to 243250 ratings; 'cryptogram offline' 181; 'cryptograms no ads' 148. Ours in none of them; first for its own name. 538 recent reviews of seven rivals: 226 at 1-3 stars; of the 81 low ones for Cryptogram: Word Brain Puzzle 55 name ads, of the 85 for PlaySimple Cryptogram 58",
+        "coverage": "US App Store only; one day; no search volume, install or MAU data",
+        "competitor_audit": "Codeword Unlimited (1799 ratings, last updated 2024-01), Codewords Pro (263), Cryptogram: Word Brain Puzzle (243250), PlaySimple Cryptogram (26757), Cryptogram Cryptoquip Puzzles (1927); read from the store only, none was played",
+        "gap": "No ads at all, hints that say why, everyday words only, squares and keys sized for reading"
       },
       "metadata_file": "games/codeword-press/docs/store/en-US.json",
       "native_review": {
@@ -37,10 +38,12 @@
       "platform": "google_play",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "codeword crossword puzzles",
+      "primary_query": "codeword puzzle",
       "secondary_queries": [
-        "cipher crossword",
-        "codeword offline"
+        "codewords",
+        "codeword puzzles offline",
+        "cryptogram offline",
+        "cryptograms no ads"
       ],
       "evidence": {
         "status": "unknown",
@@ -67,9 +70,14 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py"
     },
     {
-      "claim": "Cipher codeword crossword puzzles with large keyboard and no timer",
-      "build_evidence": "games/codeword-press/scripts/",
-      "test_evidence": "tools/run_game_tests.sh games/codeword-press"
+      "claim": "164 puzzles, each solvable by reasoning alone",
+      "build_evidence": "games/codeword-press/tools/build_puzzles.py, scripts/presses.gd, scripts/sayings.gd",
+      "test_evidence": "games/codeword-press/tests/test_puzzles.gd, tests/test_hints.gd, tests/test_rules.gd"
+    },
+    {
+      "claim": "Menus in 76 languages; puzzles in English",
+      "build_evidence": "games/codeword-press/i18n/",
+      "test_evidence": "games/codeword-press/tests/test_locales.gd"
     }
   ],
   "web": {

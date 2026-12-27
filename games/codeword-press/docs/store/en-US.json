@@ -6,24 +6,24 @@
   "status": "draft — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Codeword Press",
-    "subtitle": "Crack the cipher crossword",
-    "promotional_text": "Pick a number, choose a letter, and watch it ripple into every square that shares it. A quiet night-press puzzle for careful solvers.",
-    "description": "A cipher crossword in a calm, night-time print shop. Every number in the grid stands for one letter, and the same number is always the same letter. Two codes are given to start you off.\n\nTap a numbered square and every square with that number lights up. Choose a letter and it fills them all at once. The cipher key at the top shows every code you've cracked, and a short word list helps beginners: each word is crossed off when it appears in the grid.\n\n• 16 original cipher crosswords\n• Large, readable squares and a big keyboard\n• Undo, clear code, and Check, which tells you how many codes are wrong without saying which\n• Every puzzle saves on this device\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nThe puzzles are in English.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "cipher,crossword,codebreaker,word puzzle,decode,letters,offline,large print",
-    "release_notes": "First release: 16 cipher crosswords, a cipher key that tracks every code, and a large keyboard.",
+    "name": "Codeword Press: Cryptograms",
+    "subtitle": "Offline word puzzles, no ads",
+    "promotional_text": "New: a hundred cryptograms with original sayings, and 48 larger codewords without a word list. No ads, no timer, and hints that show you where to look.",
+    "description": "Two calm code-breaking games in one quiet print shop. Every number stands for one letter, and the same number is always the same letter. Find one, and it appears everywhere at once.\n\nCODEWORDS\nCrosswords with numbers instead of clues. Start with small grids and a word list, then move on to larger ones where only the crossing words help you.\n\nCRYPTOGRAMS\nA hundred original sayings, written for this game. Start with the short words and watch the sentence appear.\n\nEVERY PUZZLE CAN BE REASONED OUT\nEach of the 164 puzzles was checked by a solver that never guesses.\n\nHELP THAT TEACHES\nTap the lamp and it shows you which word to look at. Tap again for the letter. \"Why?\" explains it in one sentence. Hints are free and unlimited.\n\nEASY TO READ, EASY TO PLAY\n• Large letters, large keys, and every key shows the number its letter stands on\n• Switches for larger text, high contrast, reduced motion, sound and vibration\n• No timer, no lives, no penalty for a wrong letter\n• Undo as often as you like\n• Both games keep your place on this device\n\nThe puzzles are in English. The menus come in 76 languages.\n\nPlays offline. No ads, no account, nothing to buy. Sends anonymous usage statistics, which you can turn off in the menu.",
+    "keywords": "cipher,crossword,quotes,decode,codebreaker,letters,large print,secret,logic,seniors,calm,relax",
+    "release_notes": "• New game: Cryptograms, a hundred original sayings to decode\n• 48 new codewords, larger and without a word list\n• The lamp first shows where to look, then the letter, and \"Why?\" explains it\n• Keys show the number each letter stands on\n• Help behind the \"?\" button\n• The menus now come in 76 languages\n\nYour printed puzzles and your letters are still there.",
     "support_url": "https://runlumi.app/games/codeword-press/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "review_items": {
-      "purpose": "Codeword Press is a codeword (cipher crossword) puzzle game: an original, offline single-player game for adults who enjoy calm, unhurried play. It has large on-screen controls and no ads, purchases or sign-in.",
-      "setup": "no account, login, sample file or configuration. Launch the app and the first puzzle opens with a short guide. Tap a numbered square, then a letter on the on-screen keyboard, to fill every square with that number. Undo, clear code and Check are on screen; the menu lists all 16 puzzles. Progress is saved on the device only.",
-      "material": "not applicable. All puzzles, word lists, text and art are original to this app."
+      "purpose": "Codeword Press holds two code-breaking word games: codewords (crosswords in which every number stands for one letter) and cryptograms (a saying written in numbers). It is an offline single-player game for adults who enjoy calm, unhurried play. It has large on-screen controls and no ads, purchases or sign-in.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first codeword opens. Tap a numbered square, then a letter on the on-screen keyboard, to fill every square with that number. The lamp shows where to look and, on a second tap, the letter. To see the second game, open the menu (top right) and choose Cryptograms. \"All puzzles\" in the menu lists every puzzle; none is locked. Progress is saved on the device only.",
+      "material": "not applicable. All puzzles, sayings, word lists, text and art are original to this app."
     }
   },
   "google_play": {
-    "title": "Codeword Press",
-    "short_description": "Every number hides one letter. Decode the grid with a big keyboard and no timer.",
-    "full_description": "A cipher crossword in a calm, night-time print shop. Every number in the grid stands for one letter, and the same number is always the same letter. Two codes are given to start you off.\n\nTap a numbered square and every square with that number lights up. Choose a letter and it fills them all at once. The cipher key at the top shows every code you've cracked, and a short word list helps beginners: each word is crossed off when it appears in the grid.\n\n• 16 original cipher crosswords\n• Large, readable squares and a big keyboard\n• Undo, clear code, and Check, which tells you how many codes are wrong without saying which\n• Every puzzle saves on this device\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nThe puzzles are in English.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Codeword Press: Cryptograms",
+    "short_description": "Codewords and cryptograms without ads. Every number is a letter. No timer.",
+    "full_description": "Two calm code-breaking games in one quiet print shop. Every number stands for one letter, and the same number is always the same letter. Find one, and it appears everywhere at once.\n\nCODEWORDS\nCrosswords with numbers instead of clues. Start with small grids and a word list, then move on to larger ones where only the crossing words help you.\n\nCRYPTOGRAMS\nA hundred original sayings, written for this game. Start with the short words and watch the sentence appear.\n\nEVERY PUZZLE CAN BE REASONED OUT\nEach of the 164 puzzles was checked by a solver that never guesses.\n\nHELP THAT TEACHES\nTap the lamp and it shows you which word to look at. Tap again for the letter. \"Why?\" explains it in one sentence. Hints are free and unlimited.\n\nEASY TO READ, EASY TO PLAY\n• Large letters, large keys, and every key shows the number its letter stands on\n• Switches for larger text, high contrast, reduced motion, sound and vibration\n• No timer, no lives, no penalty for a wrong letter\n• Undo as often as you like\n• Both games keep your place on this device\n\nThe puzzles are in English. The menus come in 76 languages.\n\nPlays offline. No ads, no account, nothing to buy. Sends anonymous usage statistics, which you can turn off in the menu.",
     "support_url": "https://runlumi.app/games/codeword-press/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com"
@@ -31,8 +31,8 @@
   "release_decisions": {
     "bundle_id": "com.streamentry.codewordpress",
     "package_id": "com.streamentry.codewordpress",
-    "version_name": "1.0.1",
-    "version_code": 8,
+    "version_name": "1.1.0",
+    "version_code": 9,
     "price": "free",
     "territories": "all available — English-language puzzles",
     "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling) — owner to confirm",

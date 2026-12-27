@@ -36,9 +36,16 @@ static func assign(p: Dictionary,a: Array,n: int,c: String) -> Array:
             next[other]=""
     next[n]=c
     return next
+## Words of a puzzle, each a list of squares. The sixteen small presses share SLOTS.
+static func slots(p: Dictionary) -> Array:
+    return p.get("slots", SLOTS)
+static func width(p: Dictionary) -> int:
+    return p.get("w", 5)
 static func complete(p: Dictionary,a: Array) -> bool:
     if not valid(p,a):
         return false
+    if not p.has("bank"):  # one answer only, proven by tools/build_puzzles.py
+        return used_codes(p).all(func(n): return a[n]==p["answer"][n])
     var words: Array = []
     for slot in SLOTS:
         var w=""
@@ -71,51 +78,62 @@ static func used_codes(p: Dictionary) -> Array:
             out.append(c)
     out.sort()
     return out
+## The next piece of help: the first wrong letter if there is one, otherwise a letter of the word
+## with the fewest open squares, the longest of them when several have. slot is the word to look at.
 static func hint(p: Dictionary, a: Array) -> Dictionary:
     if complete(p, a):
         return {}
-    var used: Array = used_codes(p)
-    for n in used:
-        if n in p["givens"]:
-            continue
+    for n in used_codes(p):
         if a[n] != "" and a[n] != p["answer"][n]:
-            return {"code": n, "letter": p["answer"][n], "kind": "fix"}
-    var best_k := -1
-    var best_empty := 999
-    for k in range(SLOTS.size()):
+            return {"code": n, "letter": p["answer"][n], "kind": "fix", "slot": slot_with(p, n)}
+    var best := -1
+    var fewest := 999
+    var all: Array = slots(p)
+    for k in all.size():
         var empty := 0
-        for pos in SLOTS[k]:
+        for pos in all[k]:
             if a[p["codes"][pos]] == "":
                 empty += 1
-        if empty > 0 and empty < best_empty:
-            best_empty = empty
-            best_k = k
-    if best_k >= 0:
-        var pick := -1
-        for pos in SLOTS[best_k]:
-            var code: int = p["codes"][pos]
-            if code > 0 and a[code] == "" and not (code in p["givens"]):
-                if pick < 0 or code < pick:
-                    pick = code
-        if pick > 0:
-            return {"code": pick, "letter": p["answer"][pick], "kind": "fill"}
-    for n in used:
-        if a[n] == "" and not (n in p["givens"]):
-            return {"code": n, "letter": p["answer"][n], "kind": "fill"}
-    return {}
-static func next_open(p: Dictionary, a: Array, from: int) -> int:
-    var used: Array = used_codes(p)
-    var order: Array = []
-    for n in used:
-        if n > from:
-            order.append(n)
-    for n in used:
-        if n <= from:
-            order.append(n)
-    for n in order:
-        if a[n] == "" and not (n in p["givens"]):
-            return n
-    return 0
+        if empty > 0 and (empty < fewest or (empty == fewest and all[k].size() > all[best].size())):
+            fewest = empty
+            best = k
+    if best < 0:
+        return {}
+    var pick := 0
+    for pos in all[best]:  # the missing letter that fills the most squares
+        var n: int = p["codes"][pos]
+        if a[n] == "" and (pick == 0 or p["codes"].count(n) > p["codes"].count(pick)):
+            pick = n
+    return {"code": pick, "letter": p["answer"][pick], "kind": "fill", "slot": best}
+static func slot_with(p: Dictionary, n: int) -> int:
+    var all: Array = slots(p)
+    for k in all.size():
+        for pos in all[k]:
+            if p["codes"][pos] == n:
+                return k
+    return -1
+## The word on slot k as it reads now; an open square is the mark `gap`.
+static func reading(p: Dictionary, a: Array, k: int, gap: String = "") -> String:
+    var w := ""
+    for pos in slots(p)[k]:
+        var c: String = a[p["codes"][pos]]
+        w += c if c != "" else gap
+    return w
+## True for each word whose squares are all filled and right.
+static func words_done(p: Dictionary, a: Array) -> Array:
+    return slots(p).map(func(s): return s.all(func(pos): return a[p["codes"][pos]] == p["answer"][p["codes"][pos]]))
+static func wrong_count(p: Dictionary, a: Array) -> int:
+    return used_codes(p).filter(func(n): return a[n] != "" and a[n] != p["answer"][n]).size()
+static func filled(p: Dictionary, a: Array) -> bool:
+    return used_codes(p).all(func(n): return a[n] != "")
+## The next open square after square `from` in reading order, or -1.
+static func next_square(p: Dictionary, a: Array, from: int) -> int:
+    var codes: Array = p["codes"]
+    for step in range(1, codes.size() + 1):
+        var q := posmod(from + step, codes.size())
+        if codes[q] > 0 and a[codes[q]] == "":
+            return q
+    return -1
 static func step_code(p: Dictionary, from: int, dir: int) -> int:
     var free: Array = []
     for n in used_codes(p):
@@ -128,5 +146,3 @@ static func step_code(p: Dictionary, from: int, dir: int) -> int:
         return free[0] if dir > 0 else free[free.size() - 1]
     var step := 1 if dir > 0 else -1
     return free[posmod(idx + step, free.size())]
-static func daily_index(day: int) -> int:
-    return posmod(day * 7 + 3, LEVELS.size())

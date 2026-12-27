@@ -49,20 +49,36 @@
  ],
  "codeword-press": [
   [
-   "launch",
-   "Every number hides a letter"
+   "grid",
+   "Every number is one letter"
+  ],
+  [
+   "saying",
+   "And a hundred cryptograms"
+  ],
+  [
+   "grid_hint",
+   "Stuck? The lamp shows where to look"
+  ],
+  [
+   "saying_win",
+   "No ads. No timer. No lives."
+  ],
+  [
+   "grid_big",
+   "164 puzzles you can reason out"
+  ],
+  [
+   "grid_help",
+   "Rules in pictures, one tap away"
+  ],
+  [
+   "shelf",
+   "Every puzzle open from the start"
   ],
   [
    "mid",
-   "One letter fills every match"
-  ],
-  [
-   "win",
-   "Press printed"
-  ],
-  [
-   "menu",
-   "Big keys. Calm nights."
+   "Start small, with a word list"
   ]
  ],
  "cribbage-table": [

@@ -1766,31 +1766,31 @@ Questions:
 URL: https://runlumi.app/games/codeword-press/
 Available: App Store (https://apps.apple.com/us/app/id6841287037); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.codewordpress)
 
-Codeword Press is a free codeword puzzle that plays fully offline, with no ads, no timer and no account. Each number in the grid stands for one letter, and the same number is always the same letter. It has 16 original cipher crosswords, two codes given to start each one, and a short word list that helps you begin. The puzzles are in English.
+Codeword Press is a free codeword puzzle that plays fully offline, with no ads, no timer and no account. Every number stands for one letter, and the same number is always the same letter. It holds two games: 64 codewords, which are crosswords with numbers in place of clues, and 100 cryptograms, original sayings written in numbers. Each of the 164 puzzles can be reasoned out from the letters given at the start. The puzzles are in English; the menus come in 76 languages.
 
 How to play:
-1. Each numbered square stands for one letter. The same number is always the same letter, so every square with that number takes that letter.
-2. Tap a numbered square, and every square with that number lights up. Then choose a letter, and it fills them all at once.
-3. Use the word list to help. Each word is crossed off when it appears in the grid, and every listed word must be used once.
-4. Check tells you how many codes are wrong, without saying which ones. Undo and clear code fix a mistake.
-5. The puzzle is solved when every code has a letter and the grid checks out.
+1. Every number stands for one letter, the same everywhere. Some letters are given at the start.
+2. Tap a numbered square, then choose its letter. The letter appears on every square with that number.
+3. In a codeword the English words cross. In a cryptogram they make a saying, so short words are a good start.
+4. Each key shows the number its letter stands on, so the keyboard is also the key to the cipher.
+5. When every letter is right the puzzle is stamped PRINTED, and a cryptogram shows its whole sentence.
 
-What does the cipher key show? The cipher key at the top lists every code you have cracked, so the whole code table is visible at a glance.
+What is the difference between a codeword and a cryptogram? Both hide letters behind numbers. A codeword is a crossword grid without clues: the crossing words help you. A cryptogram is a sentence: its short words and its meaning help you.
 
-How is a wrong code shown? Check does not point at a square. It counts the codes that do not match yet, and the status line says how many. Undo or clear the code to fix it.
+How is a wrong letter shown? The tick counts the letters that are not right without naming them. There is no penalty, and Undo goes back step by step.
 
 Features:
-- 16 original cipher crosswords
-- Large, readable squares and a big keyboard
-- Undo, clear code, and Check, which tells you how many codes are wrong without saying which
-- Every puzzle saves on this device
-- Larger text, High contrast, Reduce motion, and Sound and Vibration switches
+- Large letters, large keys, and every key shows the number its letter stands on
+- Switches for larger text, high contrast, reduced motion, sound and vibration
+- No timer, no lives, no penalty for a wrong letter
+- Undo as often as you like
+- Both games keep your place on this device
 
 Tips:
-- Start with a number that appears in many squares. Once its code is set, that letter helps you read several words at once.
-- Use the word list. A bank word that fits the letters you already know often reveals the next code.
-- When Check reports a wrong code, undo the code you placed last before you look anywhere else.
-- The Today button in the menu opens the press chosen for today's date.
+- Start with a number that stands on many squares. In English the most common letter is E.
+- A word of one letter in a cryptogram is A or I.
+- Look for a word with only one open square and read it aloud.
+- The first sixteen codewords come with a word list. They are a good way to learn.
 
 Questions:
 - Is Codeword Press free? Yes. Codeword Press is free to download and play. There are no ads, no in-app purchases and no subscription.
@@ -1798,9 +1798,10 @@ Questions:
 - Which devices can I play Codeword Press on? Codeword Press is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does Codeword Press collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Codeword Press has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Codeword Press? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
-- Does Hint solve a code for me? Yes, one code at a time. Hint fills one code with its letter. It is free and can be used as often as you like, and Undo takes it back.
-- How many puzzles are in Codeword Press? 16 original cipher crosswords. Each one starts with two codes given, and every puzzle saves on your device as you go.
-- Can I type on a hardware keyboard? Yes. Letters from a hardware keyboard work as well as the on-screen keyboard.
+- Does the hint solve the puzzle for me? Only as much as you want. The first tap on the lamp shows the word to look at. The second tap writes one letter, and the help page explains why. Hints are free and unlimited.
+- How many puzzles are in Codeword Press? 164: sixteen small codewords with a word list, 48 larger ones without, and 100 cryptograms. All of them are open from the start, and your letters are kept on your device.
+- Is there only one answer to each puzzle? We checked every puzzle with a program that never guesses, against a list of about 8,000 English words. Each one led to a single answer.
+- Can I type on a hardware keyboard? Yes. Letters, Backspace and Undo work from a hardware keyboard.
 
 ### Acrostic Notes (Acrostic)
 
