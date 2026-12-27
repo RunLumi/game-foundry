@@ -141,6 +141,28 @@ class ReleaseAuditTests(unittest.TestCase):
             ]
         self.assertEqual(bad, [], f"iOS rows missing canonical Apple ID: {bad}")
 
+    def test_repository_csv_rows_are_structurally_valid(self):
+        import csv
+        import re
+        issues = []
+        with (ROOT / "store" / "release-status.csv").open(encoding="utf-8", newline="") as f:
+            for idx, r in enumerate(csv.DictReader(f), start=2):
+                game = (r.get("game") or "").strip()
+                plat = (r.get("platform") or "").strip()
+                state = (r.get("state") or "").strip()
+                checked = (r.get("checked") or "").strip()
+                if None in r or any(v is None for v in r.values()):
+                    issues.append(f"line {idx} ({game}): wrong column count")
+                if not game:
+                    issues.append(f"line {idx}: empty game")
+                if plat not in {"iOS", "Android"}:
+                    issues.append(f"line {idx} ({game}): unexpected platform {plat!r}")
+                if not state:
+                    issues.append(f"line {idx} ({game}): empty state")
+                if not re.match(r"^\d{4}-\d{2}-\d{2}", checked):
+                    issues.append(f"line {idx} ({game}): invalid checked date {checked!r}")
+        self.assertEqual(issues, [])
+
     def test_missing_live_rows_detected_and_suggested(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
