@@ -12,7 +12,6 @@ const I18n = preload("res://scripts/i18n.gd")
 
 const SUITS := ["C", "D", "H", "S"]
 const RANKS := ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
-const GLYPHS := ["♣", "♦", "♥", "♠"]
 const SUIT_WORDS := ["clubs", "diamonds", "hearts", "spades"]
 const RANK_WORDS := ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
 	"jack", "queen", "king", "ace"]
@@ -52,8 +51,9 @@ static func deck() -> Array:
 	return d
 
 
+## A card in words, translated: "ten of spades". No suit symbol is ever printed.
 static func name_card(c: int) -> String:
-	return RANKS[rank(c)] + GLYPHS[suit(c)]
+	return words(c)
 
 
 static func words(c: int) -> String:
@@ -100,7 +100,7 @@ static func illegal_reason(hand: Array, trick: Array, broken: bool, c: int) -> S
 		return ""
 	if trick.is_empty():
 		return I18n.t("Spades can't lead until one has been played on another suit.")
-	return I18n.t("Follow %s while you hold one.") % SUIT_WORDS[suit(trick[0])]
+	return I18n.t("Follow %s while you hold one.") % I18n.t(SUIT_WORDS[suit(trick[0])])
 
 
 ## True when card a beats card b in a trick whose led suit is `led`.
@@ -196,7 +196,7 @@ static func score_hand(bids: Array, tricks: Array, bags: Array) -> Dictionary:
 
 
 static func seat_word(s: int) -> String:
-	return [I18n.t("you"), I18n.t("West"), I18n.t("Partner"), "East"][s]
+	return [I18n.t("you"), I18n.t("West"), I18n.t("Partner"), I18n.t("East")][s]
 
 
 ## Winning team index, or -1 while the game goes on (a tie at or above the target plays on).

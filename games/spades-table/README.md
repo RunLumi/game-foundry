@@ -13,7 +13,8 @@ Offline Godot 4.7.2 / GDScript partnership spades: you and a computer partner ag
 
 ## Code
 - `scripts/rules.gd` pure rules and scoring; `scripts/ai.gd` pure computer bidding and play, with a one-line reason for each choice.
-- `scripts/main.gd` state, save/resume, undo, hints and coach; `scripts/hud.gd` header, team plaques, seat chips, bid pad and action row; `scripts/table.gd` card layout and trick animations; `scripts/sheets.gd` the "?" help, menu, hand and win sheets; `scripts/pips.gd` bid/trick rings.
+- `scripts/main.gd` state, save/resume, undo, hints and coach; `scripts/hud.gd` header, team plaques, seat chips, bid pad and action row; `scripts/table.gd` card layout and trick animations; `scripts/sheets.gd` the "?" help, menu, hand and win sheets; `scripts/pips.gd` bid/trick rings; `scripts/marks.gd` drawn icons and the spade.
+- `scripts/hand_log.gd` the record of a hand with the reason for each computer card; `scripts/review.gd` "See how it was played"; `scripts/foundry/` the system review request.
 - `scripts/last_trick.gd` the last-trick record; `scripts/qa_hooks.gd` QA modes; `scripts/hand_check.gd` save validation; `scripts/i18n.gd` + `scripts/language.gd` languages (`i18n/ui/*.json` → `tools/i18n_build.py` → `i18n/strings.csv`).
 - `scripts/kit/` is the vendored Parlor kit. Fonts: Alegreya + Manrope (OFL).
 
@@ -25,4 +26,4 @@ godot --path games/spades-table
 ```
 
 ## Validation limits
-The tests check the rules, the last-trick peek, 1,500+ random actions with undo and save/relaunch, 200 hands of hint legality, 76 languages at two phone sizes, 400 seeded AI hands (all plays legal and explained), a full short game through the real scene, save/resume, undo, the help sheet, the text budget, contrast, 16 px text, safe area and a 3,000-tap sweep. Real-device QA, age fit with adults 40+, search demand and retention are unverified.
+See DESIGN.md, Evidence tests, and the latest run log in `docs/game-improve-runs/`. Real-device QA, age fit with adults 40+, search demand, retention and native review of 75 languages are unverified.

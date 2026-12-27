@@ -258,7 +258,10 @@ func _reload() -> void:
 ## Frees a scene. The kit's safe-area hook binds a callback to the viewport's size_changed
 ## for each control; those links are dropped first, as the game never frees its own scene.
 func _free_scene(s: Node) -> void:
-	# Let queued calls on the scene's nodes run first, while the nodes still exist.
+	# Let queued calls on the scene's nodes run first, while the nodes still exist (the language
+	# relayout waits one frame, then reads the scene).
+	await process_frame
+	await process_frame
 	await process_frame
 	var vp := s.get_viewport()
 	for c in vp.size_changed.get_connections():

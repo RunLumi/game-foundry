@@ -25,7 +25,9 @@ func cards(list: Array) -> Array:
 
 func _initialize() -> void:
 	expect(R.deck().size() == 52, "52 cards")
-	expect(R.name_card(card("AS")) == "A♠" and R.name_card(card("10H")) == "10♥", "card names")
+	# Cards are named in words, never with suit characters (the bundled fonts lack them).
+	expect(R.name_card(card("AS")) == "ace of spades" and R.name_card(card("10H")) == "ten of hearts", "card names in words")
+	expect(R.name_card(card("AS")) == R.words(card("AS")) and not R.name_card(card("AS")).contains("♠"), "name_card and words agree, no suit symbol")
 	expect(R.words(card("QD")) == "queen of diamonds", "card words")
 	# Legal leads: spades unbroken.
 	var hand := cards(["AS", "2S", "KH", "3C"])

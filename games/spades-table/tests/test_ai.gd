@@ -1,10 +1,14 @@
 extends SceneTree
 ## Computer players over 400 seeded hands: every bid in range, every card legal,
-## 13 tricks a hand, every choice has a reason, and bidding is honest enough
-## that teams make their contract most of the time.
+## 13 tricks a hand, every choice carries a reason code that is true, and bidding is
+## honest enough that teams make their contract most of the time.
 const R = preload("res://scripts/rules.gd")
 const AI = preload("res://scripts/ai.gd")
 const HANDS := 400
+# Every reason code the table can show (hand_log.gd WHY). A play always has one.
+const CODES := ["only", "nil_lead", "shield", "boss", "low", "probe", "under", "over", "cover",
+	"high", "leave", "duck", "cheap", "safe", "partner", "lost", "win", "trump", "third",
+	"second", "set", "soft", "rest", "below"]
 var checks := 0
 var failures := 0
 
@@ -46,8 +50,8 @@ func play_hand(rng: RandomNumberGenerator, dealer: int) -> Dictionary:
 			var c: int = pick["card"]
 			if not c in R.legal(hands[s], trick, broken):
 				bad = "illegal %s by seat %d" % [R.name_card(c), s]
-			if str(pick["reason"]).length() < 8:
-				bad = "no reason for %s" % R.name_card(c)
+			if not str(pick["code"]) in CODES:
+				bad = "unknown code %s for %s" % [pick["code"], R.name_card(c)]
 			if not trick.is_empty() and R.suit(c) != R.suit(trick[0]) and not R.suit(trick[0]) in voids[s]:
 				voids[s].append(R.suit(trick[0]))
 			if R.suit(c) == R.SPADE:
@@ -92,15 +96,16 @@ func _initialize() -> void:
 				nils += 1
 				if out["tricks"][seat] == 0:
 					nils_made += 1
-	expect(errors.is_empty(), "every computer play is legal and explained: %s" % [errors.slice(0, 3)])
+	expect(errors.is_empty(), "every computer play is legal and has a true code: %s" % [errors.slice(0, 3)])
 	var rate := float(made) / maxf(1.0, contracts)
 	var bag_rate := float(bags) / maxf(1.0, contracts)
 	expect(rate >= 0.55, "teams make their contract at least 55%% of the time (%.2f)" % rate)
-	expect(bag_rate <= 2.5, "bids are not wildly low: %.2f bags per contract" % bag_rate)
+	expect(bag_rate <= 1.05, "few bags are taken: %.2f per contract (1.15 in version 1.0.2)" % bag_rate)
 	expect(nils <= HANDS, "Nil stays occasional (%d in %d hands)" % [nils, HANDS])
-	# Hints: a bid hint and a play hint carry a reason.
+	# Hints: a bid hint carries a reason and names the sure tricks.
 	var hand := [51, 50, 38, 25, 12, 0, 1, 2, 3, 13, 14, 15, 26]
 	var bh: Dictionary = AI.bid_hint(hand, -1)
-	expect(bh["bid"] >= 1 and str(bh["reason"]).contains("A♠"), "bid hint names sure tricks: %s" % bh["reason"])
+	expect(bh["bid"] >= 1 and str(bh["reason"]).contains(R.name_card(51)), "bid hint names sure tricks: %s" % bh["reason"])
+	expect(bh["bid"] == AI.choose_bid(hand, -1), "bid hint shows the bid the computer makes")
 	print("ai checks=%d failures=%d made=%.2f bags/contract=%.2f nils=%d (%d made)" % [checks, failures, rate, bag_rate, nils, nils_made])
 	quit(1 if failures > 0 else 0)

@@ -15,21 +15,23 @@ const TableLayout = preload("res://scripts/table.gd")
 const Sheets = preload("res://scripts/sheets.gd")
 const Hud = preload("res://scripts/hud.gd")
 const LastTrick = preload("res://scripts/last_trick.gd")
+const HandLog = preload("res://scripts/hand_log.gd")
 const QaHooks = preload("res://scripts/qa_hooks.gd")
 const I18n = preload("res://scripts/i18n.gd")
 const HC = preload("res://scripts/hand_check.gd")
 const Language = preload("res://scripts/language.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
+
+## Raise with every store release (the build number): the system review request is made at
+## most once per release.
+const RELEASE := 4
+const REST_S := 2.5
 
 # ── tokens (DESIGN.md §Visual system) ───────────────────────────────────────
 const FELT := Color("#1D393E")
 const FELT_DEEP := Color("#14292D")
-const ON_FELT := Color("#EAF1EC")
 const IVORY := Color("#FBF7EE")
 const INK := Color("#1E2629")
-const US := Color("#1D6A85")
-const THEM := Color("#A4502A")
-const COPPER := Color("#D9894A")
-const COPPER_EDGE := Color("#8E4F22")
 const BRASS := Color("#F2C14E")
 const CARD_RED := Color("#B3261E")
 const CARD_BLUE := Color("#1F5AA6")
@@ -51,6 +53,7 @@ const COACH := [
 # ── state ───────────────────────────────────────────────────────────────────
 var scores: Array = [0, 0]
 var bags: Array = [0, 0]
+var bags_before: Array = [0, 0]  # the bags before this deal was first played; practice scores against them
 var dealer := 3
 var hand_no := 1
 var hands: Array = [[], [], [], []]
@@ -66,6 +69,10 @@ var voids: Array = [[], [], [], []]
 var phase := "bid"  # bid, play, trick, hand_end, finished
 var result: Dictionary = {}
 var target := 500
+var next_target := 0  # a length chosen while this game is past it: it starts with the next game
+var practice := false  # the same deal played again; it changes no score and no record
+var hand_log: Dictionary = {}  # the deal, bids and tricks of this hand (hand_log.gd)
+var review := ReviewBridge.new()
 var selected := -1
 var bid_pick := -1
 var hint_card := -1
@@ -109,7 +116,10 @@ var hud
 
 func _ready() -> void:
 	motion.owner = self
+	# Every string is translated explicitly (I18n.t), so the scene must not translate it again.
+	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_load()
+	review.load_state()
 	I18n.apply(lang)
 	_fonts()
 	motion.reduced_motion = reduced_motion
@@ -126,6 +136,19 @@ func _ready() -> void:
 	else:
 		_pump()
 	_layout()
+	Language.relayout_soon(self)  # the page has its real width from the next frame on
+
+
+## Android's Back: a sheet closes first (the language list returns to the menu); with no sheet
+## open the game saves and leaves. Godot's own quit is off in project.godot.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.is_open():
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
 
 
 func _fonts() -> void:
@@ -162,13 +185,15 @@ func _load() -> void:
 	hand_no = int(hn) if hn != null else 1
 	var tg: Variant = s.get("target", 500)
 	target = int(tg) if HC.is_num(tg) and int(tg) in TARGETS else 500
+	var nt: Variant = s.get("next_target", 0)
+	next_target = int(nt) if HC.is_num(nt) and int(nt) in TARGETS else 0
 	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH.size())
 	coach_step = clampi(int(c), 0, COACH.size()) if HC.is_num(c) else COACH.size()
 	reduced_motion = HC.flag(s.get("reduced_motion", false))
 	four_colour = HC.flag(s.get("four_colour", false))
+	look["four_color"] = four_colour
 	var lg: Variant = s.get("lang", "")
 	lang = str(lg) if I18n.is_known(str(lg)) else ""
-	look["four_color"] = four_colour
 	var gp: Variant = HC.int_in(s.get("games_played", 0), 0, 100000)
 	games_played = int(gp) if gp != null else 0
 	var gw: Variant = HC.int_in(s.get("games_won", 0), 0, games_played)
@@ -185,76 +210,31 @@ func hand_snapshot() -> Dictionary:
 	if phase != "bid" and phase != "play" and phase != "trick":
 		return {}
 	return {"hands": hands.duplicate(true), "bids": bids.duplicate(), "tricks": tricks.duplicate(),
-		"trick": trick.duplicate(), "last_trick": last_trick.duplicate(true), "leader": leader, "turn": turn, "broken": broken,
-		"seen": seen.duplicate(), "voids": voids.duplicate(true), "phase": phase}
+		"trick": trick.duplicate(), "last_trick": last_trick.duplicate(true), "leader": leader, "turn": turn,
+		"broken": broken, "seen": seen.duplicate(), "voids": voids.duplicate(true), "phase": phase,
+		"practice": practice, "bags_before": bags_before.duplicate(), "log": hand_log.duplicate(true)}
 
 
 ## Puts back a hand saved by hand_snapshot(). Any doubt returns false and a fresh hand is dealt.
-func _restore_hand(h: Variant) -> bool:
-	if not (h is Dictionary) or R.winner(scores, target) >= 0:
+## A practice hand may be put back after the game is over: it changes no score.
+func _restore_hand(saved: Variant) -> bool:
+	var h := HC.hand(saved)
+	if h.is_empty() or (R.winner(scores, target) >= 0 and not h["practice"]):
 		return false
-	var ph: Variant = h.get("phase")
-	if not ph in ["bid", "play", "trick"]:
-		return false
-	var hv: Variant = h.get("hands")
-	if not (hv is Array) or hv.size() != 4:
-		return false
-	var new_hands: Array = []
-	for x in hv:
-		var cl: Variant = HC.card_list(x)
-		if cl == null or cl.size() > 13:
-			return false
-		new_hands.append(cl)
-	var tr: Variant = HC.card_list(h.get("trick"))
-	var sn: Variant = HC.card_list(h.get("seen"))
-	var bv: Variant = h.get("bids")
-	var tv: Variant = h.get("tricks")
-	var vv: Variant = h.get("voids")
-	var ld: Variant = HC.int_in(h.get("leader"), 0, 3)
-	var tn: Variant = HC.int_in(h.get("turn"), 0, 3)
-	if null in [tr, sn, ld, tn] or not (bv is Array) or bv.size() != 4 or not (tv is Array) or tv.size() != 4:
-		return false
-	if not (vv is Array) or vv.size() != 4 or tr.size() > 4:
-		return false
-	var new_bids: Array = []
-	var new_tricks: Array = []
-	var taken := 0
-	for i in 4:
-		var b: Variant = HC.int_in(bv[i], -1, 13)
-		var t: Variant = HC.int_in(tv[i], 0, 13)
-		if b == null or t == null:
-			return false
-		new_bids.append(b)
-		new_tricks.append(t)
-		taken += int(t)
-	# Every card is either in a hand or already seen; nothing repeats.
-	var all: Dictionary = {}
-	for cl in new_hands:
-		for c in cl:
-			all[c] = true
-	for c in sn:
-		all[c] = true
-	if all.size() != 52 or taken * 4 + tr.size() != sn.size():
-		return false
-	if not HC.fits_phase(str(ph), int(ld), int(tn), new_bids, new_hands, tr, sn):
-		return false
-	var new_voids: Array = []
-	for x in vv:
-		var vs: Variant = HC.card_list(x)
-		if vs == null or vs.any(func(v: int) -> bool: return v > 3):
-			return false
-		new_voids.append(vs)
-	hands = new_hands
-	bids = new_bids
-	tricks = new_tricks
-	trick = tr
-	seen = sn
-	voids = new_voids
-	last_trick = LastTrick.valid(h.get("last_trick"))
-	leader = int(ld)
-	turn = int(tn)
-	broken = HC.flag(h.get("broken", false))
-	phase = str(ph)
+	hands = h["hands"]
+	bids = h["bids"]
+	tricks = h["tricks"]
+	trick = h["trick"]
+	seen = h["seen"]
+	voids = h["voids"]
+	last_trick = h["last_trick"]
+	leader = h["leader"]
+	turn = h["turn"]
+	phase = h["phase"]
+	broken = h["broken"]
+	practice = h["practice"]
+	hand_log = h["log"]
+	bags_before = h["bags_before"] if not h["bags_before"].is_empty() else bags.duplicate()
 	selected = -1
 	bid_pick = -1
 	hint_card = -1
@@ -264,36 +244,22 @@ func _restore_hand(h: Variant) -> bool:
 
 func persist() -> void:
 	save_data({"scores": scores, "bags": bags, "dealer": dealer, "hand_no": hand_no, "target": target,
-		"coach": coach_step, "reduced_motion": reduced_motion, "four_colour": four_colour,
-		"games_played": games_played, "games_won": games_won, "best_hand": best_hand,
-		"nils_made": nils_made, "game_recorded": game_recorded, "hand": hand_snapshot(), "lang": lang})
+		"next_target": next_target, "coach": coach_step, "reduced_motion": reduced_motion,
+		"four_colour": four_colour, "games_played": games_played, "games_won": games_won,
+		"best_hand": best_hand, "nils_made": nils_made, "game_recorded": game_recorded,
+		"hand": hand_snapshot(), "lang": lang})
 
 
 func save_data(v: Dictionary) -> bool:
-	var f := FileAccess.open(SAVE + ".tmp", FileAccess.WRITE)
-	if f == null:
-		push_warning("Save failed: %s" % FileAccess.get_open_error())
-		return false
-	f.store_string(JSON.stringify({"version": 1, "state": v}))
-	f.close()
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE + ".tmp"), ProjectSettings.globalize_path(SAVE)) == OK
+	return HC.write_state(SAVE, v)
 
 
 func read_data() -> Dictionary:
-	if not FileAccess.file_exists(SAVE):
-		return {}
-	var f := FileAccess.open(SAVE, FileAccess.READ)
-	if f == null or f.get_length() > 65536:
-		return {}
-	var v: Variant = JSON.parse_string(f.get_as_text())
-	if v is Dictionary and v.get("version") == 1 and v.get("state") is Dictionary:
-		return v["state"]
-	return {}
+	return HC.read_state(SAVE)
 
 
 # ── build ───────────────────────────────────────────────────────────────────
 func _build() -> void:
-	layout_direction = I18n.direction()
 	var bg := ColorRect.new()
 	bg.color = FELT
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -322,7 +288,7 @@ func _build() -> void:
 	table.custom_minimum_size = Vector2(0, layout.table_min())
 	table.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	table.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	table.layout_direction = Control.LAYOUT_DIRECTION_LTR  # the seats keep their places in every language
+	table.layout_direction = Control.LAYOUT_DIRECTION_LTR  # seats and cards never mirror
 	page.add_child(table)
 	hud.build_table(table)
 	table.resized.connect(layout.snap_place)
@@ -333,12 +299,14 @@ func _build() -> void:
 	hand_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(hand_area)
 	layout.hand_area = hand_area
-	hand_area.resized.connect(layout.snap_place)
+	hand_area.item_rect_changed.connect(layout.snap_place)  # it can move without changing size
 	hud.build_actions(page)
-	scroll.resized.connect(_fit_page)
+	scroll.resized.connect(func() -> void: _layout.call_deferred())
+	page.minimum_size_changed.connect(_on_page_grew)
 	fx_layer = _layer()
 	fx_layer.z_index = 90
 	sheet_layer = _layer()
+	sheet_layer.layout_direction = I18n.direction()
 	sheet_layer.z_index = 100
 	step_timer = Timer.new()
 	step_timer.one_shot = true
@@ -355,13 +323,15 @@ func _layer() -> Control:
 
 
 func _layout() -> void:
-	var was: bool = layout.compact
-	layout.compact = get_viewport_rect().size.y < TableLayout.COMPACT_BELOW_H
-	if was != layout.compact or table.custom_minimum_size.y != layout.table_min():
-		table.custom_minimum_size.y = layout.table_min()
-		layout.hand_area.custom_minimum_size.y = layout.hand_area_h()
 	_fit_page()
 	render()
+
+
+## Larger text was switched: pick the card sizes again.
+func _on_page_grew() -> void:
+	if layout.fitted_large != Display.large_text:
+		layout.fitted_large = Display.large_text
+		_layout.call_deferred()
 
 
 ## The page fills the visible height, so the table grows into spare room and the
@@ -374,15 +344,15 @@ func _fit_page() -> void:
 
 # ── flow ────────────────────────────────────────────────────────────────────
 func seat_name(s: int) -> String:
-	return I18n.t(["You", "West", "Partner", "East"][s])
+	return I18n.t("You") if s == 0 else R.seat_word(s)
 
 
 func deal() -> void:
 	if step_timer != null:
 		step_timer.stop()
+	practice = false
 	if R.winner(scores, target) >= 0:
-		phase = "finished"
-		render()
+		_finish()
 		return
 	var d := R.deck()
 	if next_seed >= 0:
@@ -399,6 +369,14 @@ func deal() -> void:
 	hands = [[], [], [], []]
 	for i in 52:
 		hands[(dealer + 1 + i) % 4].append(d[i])
+	bags_before = bags.duplicate()
+	_open_hand()
+
+
+## The deal is made: bidding starts after the dealer. Practice re-deals through here too.
+func _open_hand() -> void:
+	layout.settle()
+	hand_log = HandLog.fresh(hands, dealer)
 	hands[0] = R.sorted_hand(hands[0])
 	bids = [-1, -1, -1, -1]
 	tricks = [0, 0, 0, 0]
@@ -424,6 +402,18 @@ func deal() -> void:
 	_pump()
 
 
+## The hand just played, dealt again with the same cards and the same dealer. Practice: it
+## changes no score and no record.
+func replay_deal() -> void:
+	if phase != "hand_end" or hand_log.is_empty():
+		return
+	sheets.close_sheets()
+	practice = true
+	hands = hand_log["hands"].duplicate(true)
+	dealer = int(hand_log["dealer"])
+	_open_hand()
+
+
 func _hand_faces() -> Array:
 	var out: Array = []
 	for c in hands[0]:
@@ -437,7 +427,29 @@ func new_game() -> void:
 	hand_no = 1
 	dealer = 3
 	game_recorded = false
+	if next_target > 0:
+		target = next_target
+		next_target = 0
 	deal()
+
+
+## The length of a game, 500 or 300 points. A game that is already past the new length, or over,
+## is never cut short: the change then waits for the next game.
+func set_length(points: int) -> void:
+	if not points in TARGETS:
+		return
+	next_target = 0
+	if points != target:
+		if R.winner(scores, target) >= 0 or scores.max() >= points:
+			next_target = points
+		else:
+			target = points
+	persist()
+	render()
+
+
+func chosen_length() -> int:
+	return next_target if next_target > 0 else target
 
 
 ## The bid order runs from the seat after the dealer; `turn` is the next bidder.
@@ -472,6 +484,7 @@ func _after_bid(seat: int) -> void:
 	if bids_done():
 		phase = "play"
 		turn = leader
+		HandLog.set_bids(hand_log, bids)
 	persist()
 	render()
 	_pump()
@@ -513,7 +526,8 @@ func play_human(c: int) -> void:
 	_pump()
 
 
-func _play(seat: int, c: int) -> void:
+func _play(seat: int, c: int, code: String = "") -> void:
+	HandLog.add_card(hand_log, code)
 	if not trick.is_empty() and R.suit(c) != R.suit(trick[0]) and not R.suit(trick[0]) in voids[seat]:
 		voids[seat].append(R.suit(trick[0]))
 	if R.suit(c) == R.SPADE and not broken:
@@ -527,12 +541,15 @@ func _play(seat: int, c: int) -> void:
 	Feedback.play("place", self)
 	if trick.size() == 4:
 		phase = "trick"
-		var w := R.seat_of(leader, R.winning_index(trick))
-		note = I18n.t("%s won the trick.") % seat_name(w)
+		note = won_by(R.seat_of(leader, R.winning_index(trick)))
 	else:
 		turn = R.next_seat(seat)
 		if turn == 0:
 			note = I18n.t("Your turn.")
+
+
+func won_by(seat: int) -> String:
+	return I18n.t("You won the trick.") if seat == 0 else I18n.t("%s won the trick.") % seat_name(seat)
 
 
 ## Clears a finished trick to its winner and moves on.
@@ -542,6 +559,7 @@ func collect() -> void:
 	var w := R.seat_of(leader, R.winning_index(trick))
 	tricks[w] += 1
 	last_trick = LastTrick.make(trick, leader, w)
+	HandLog.add_trick(hand_log, trick, leader, w)
 	layout.collect(trick.duplicate(), w)
 	trick = []
 	leader = w
@@ -562,27 +580,34 @@ func can_peek() -> bool:
 	return not last_trick.is_empty()
 
 
+## Scores the hand for display. A practice hand scores against the bags it was first dealt
+## with and changes nothing else.
 func _end_hand() -> void:
-	result = R.score_hand(bids, tricks, bags)
-	var before := scores.duplicate()
-	for t in 2:
-		scores[t] = clampi(int(scores[t]) + int(result["delta"][t]), -5000, 5000)
-	bags = result["bags"]
-	result["before"] = before
+	result = R.score_hand(bids, tricks, bags_before)
+	result["before"] = scores.duplicate()
 	result["bids"] = bids.duplicate()
 	result["tricks"] = tricks.duplicate()
-	best_hand = maxi(best_hand, int(result["delta"][0]))
-	if bids[0] == 0 and tricks[0] == 0:
-		nils_made += 1
 	phase = "hand_end"
 	undo_stack = []
-	hand_no += 1
-	if R.winner(scores, target) >= 0:
-		_record_game()
+	if not practice:
+		_count_hand()
 	persist()
 	render()
 	hud.stamp_hand(result)
 	sheets.show_hand(result)
+
+
+## The finished hand joins the score and the records; at the target so does the game.
+func _count_hand() -> void:
+	for t in 2:
+		scores[t] = clampi(int(scores[t]) + int(result["delta"][t]), -5000, 5000)
+	bags = result["bags"]
+	best_hand = maxi(best_hand, int(result["delta"][0]))
+	if bids[0] == 0 and tricks[0] == 0:
+		nils_made += 1
+	hand_no += 1
+	if R.winner(scores, target) >= 0:
+		_record_game()
 
 
 func _record_game() -> void:
@@ -592,14 +617,30 @@ func _record_game() -> void:
 	games_played = mini(games_played + 1, 100000)
 	if R.winner(scores, target) == 0:
 		games_won = mini(games_won + 1, games_played)
+	review.record_completion(maxi(games_played, review.completions() + 1))
+
+
+## The game is over. Recorded here as well: a game saved by 1.0.x can reach its end without a
+## last hand, when the length was changed to one that a player had already passed.
+func _finish() -> void:
+	practice = false
+	_record_game()
+	phase = "finished"
+	persist()
+	render()
+	if not instant and is_inside_tree():
+		get_tree().create_timer(REST_S).timeout.connect(at_rest)
+
+
+## The one place for the system review request: a finished game, saved, nothing moving.
+func at_rest() -> void:
+	review.maybe_request_review(RELEASE, phase == "finished")
 
 
 func next_hand() -> void:
 	sheets.close_sheets()
 	if R.winner(scores, target) >= 0:
-		phase = "finished"
-		persist()
-		render()
+		_finish()
 		sheets.show_win()
 		return
 	deal()
@@ -623,6 +664,9 @@ func _pump() -> void:
 
 
 func _on_step() -> void:
+	if sheets.is_open():  # the table waits while you read
+		step_timer.start(0.3)
+		return
 	_auto_step()
 	render()
 	_pump()
@@ -648,7 +692,8 @@ func _auto_step() -> void:
 				_after_bid(turn)
 		"play":
 			if turn != 0:
-				_play(turn, AI.choose(context(turn))["card"])
+				var pick: Dictionary = AI.choose(context(turn))
+				_play(turn, pick["card"], pick["code"])
 				persist()
 		"trick":
 			collect()
@@ -670,7 +715,7 @@ func hint() -> void:
 		var p: Dictionary = AI.choose(context(0))
 		hint_card = p["card"]
 		selected = hint_card
-		why_text = I18n.t("%s: %s") % [R.name_card(hint_card), p["reason"]]
+		why_text = I18n.t("Play: %s.") % R.name_card(hint_card) + " " + HandLog.why_text(p["code"])
 		note = I18n.t("Hint: %s.") % R.name_card(hint_card)
 	else:
 		return
@@ -693,7 +738,9 @@ func undo() -> void:
 		return
 	step_timer.stop()
 	var snap: Dictionary = undo_stack.pop_back()
+	layout.settle()
 	_restore_hand(snap)
+	why_text = ""  # it explained the position before
 	note = I18n.t("Undone.")
 	persist()
 	Feedback.play("page", self)
@@ -711,7 +758,7 @@ func set_language(code: String) -> void:
 func status_text() -> String:
 	if phase == "finished":
 		var w := R.winner(scores, target)
-		return I18n.t("%s won %d–%d.") % [I18n.t("Your team") if w == 0 else I18n.t("Them"), scores[w], scores[1 - w]]
+		return "%s  %d–%d" % [I18n.t("You and Partner won") if w == 0 else I18n.t("West and East won"), scores[w], scores[1 - w]]
 	if coach_step < COACH.size():
 		var step_phase: String = ["bid", "play", "play"][coach_step]
 		if phase == step_phase and (coach_step != 1 or turn == 0):
@@ -727,6 +774,7 @@ func render() -> void:
 	if not is_inside_tree() or hud == null or not hud.built:
 		return
 	hud.render()
+	layout.fit()
 	layout.place_all()
 
 
@@ -743,12 +791,10 @@ func face(c: int) -> CardFace:
 	return f
 
 
+# ── QA hooks (tools/qa_shot.gd, store capture) ──────────────────────────────
 func qa_reset(seed_value: int) -> void:
 	QaHooks.reset(self, seed_value)
 
 
 func qa_mode(mode: String) -> void:
-	if "@" in mode:  # "mid@ka": switch language first, for translated captures
-		set_language(mode.get_slice("@", 1))
-		mode = mode.get_slice("@", 0)
-	QaHooks.mode(self, mode)
+	QaHooks.run(self, mode)

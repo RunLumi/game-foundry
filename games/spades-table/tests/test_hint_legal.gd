@@ -7,6 +7,7 @@ extends SceneTree
 ## and each card they play must be legal for them.
 const R = preload("res://scripts/rules.gd")
 const AI = preload("res://scripts/ai.gd")
+const HandLog = preload("res://scripts/hand_log.gd")
 const HANDS := 200
 const MAX_WORDS := 16
 var checks := 0
@@ -39,8 +40,16 @@ func _clean() -> void:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
 
 
+## A card name ("ace of spades") counts as one word, as it did when cards were printed as symbols.
+func _counted(reason: String) -> String:
+	var out := reason
+	for c in R.deck():
+		out = out.replace(R.name_card(c), "card")
+	return out
+
+
 func _check_reason(reason: String, where: String) -> void:
-	var words: PackedStringArray = reason.split(" ", false)
+	var words: PackedStringArray = _counted(reason).split(" ", false)
 	expect(not reason.strip_edges().is_empty(), "%s: reason is not empty" % where)
 	expect(words.size() <= MAX_WORDS, "%s: reason has %d words, the limit is %d: %s" % [where, words.size(), MAX_WORDS, reason])
 	expect(reason.ends_with("."), "%s: reason ends with a full stop: %s" % [where, reason])
@@ -134,8 +143,11 @@ func _human_play(scene: Node) -> void:
 	expect(card in legal, "the play hint is a legal card (%s)" % R.name_card(card))
 	var p: Dictionary = AI.choose(scene.context(0))
 	expect(p["card"] == card, "the play hint is the computer's choice for you")
-	_check_reason(p["reason"], "play hint for you")
-	expect(scene.why_text == "%s: %s" % [R.name_card(card), p["reason"]], "the play Why? text names the card and its reason")
+	# AI.choose returns a code (hand_log.gd WHY), never a sentence: the sentence is looked up here.
+	expect(not p.has("reason") and HandLog.why_text(p["code"]) != "", "the play choice carries a known code")
+	var reason := HandLog.why_text(p["code"])
+	_check_reason(reason, "play hint for you")
+	expect(scene.why_text == "Play: %s. %s" % [R.name_card(card), reason], "the play Why? text names the card and its reason: %s" % scene.why_text)
 	# The other seats' choices from this same position: legal for them and explained.
 	for s in [1, 2, 3]:
 		if scene.hands[s].is_empty():
@@ -143,7 +155,8 @@ func _human_play(scene: Node) -> void:
 		var q: Dictionary = AI.choose(scene.context(s))
 		expect(q["card"] in scene.hands[s], "computer seat %d chooses a card it holds" % s)
 		expect(q["card"] in R.legal(scene.hands[s], scene.trick, scene.broken), "computer seat %d's choice is legal" % s)
-		_check_reason(q["reason"], "computer seat %d" % s)
+		expect(HandLog.why_text(q["code"]) != "", "computer seat %d's choice carries a known code" % s)
+		_check_reason(HandLog.why_text(q["code"]), "computer seat %d" % s)
 		computer_positions += 1
 	scene.play_human(card)
 
@@ -152,6 +165,7 @@ func _computer_play(scene: Node, seat: int) -> void:
 	var p: Dictionary = AI.choose(scene.context(seat))
 	var legal: Array = R.legal(scene.hands[seat], scene.trick, scene.broken)
 	expect(p["card"] in legal, "computer seat %d plays a legal card (%s)" % [seat, R.name_card(p["card"])])
-	_check_reason(p["reason"], "computer seat %d turn" % seat)
+	expect(not p.has("reason") and HandLog.why_text(p["code"]) != "", "computer seat %d's choice carries a known code" % seat)
+	_check_reason(HandLog.why_text(p["code"]), "computer seat %d turn" % seat)
 	computer_positions += 1
 	scene._play(seat, p["card"])
