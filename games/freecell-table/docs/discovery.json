@@ -2,29 +2,29 @@
  "schema_version": 1,
  "game_slug": "freecell-table",
  "stage": "draft",
- "player_job": "Play classic FreeCell offline with a daily deal the solver has won, numbered deals, unlimited undo and hints that explain themselves, with no ads, account or timer.",
+ "player_job": "Play classic FreeCell with no ads, on deals that can all be won, with hints that lead to a win and a way back when a position is lost, offline and without an account or timer.",
  "distinctness": "FreeCell is an open-information single-player solitaire (eight columns, four free cells, four foundations): its own rules engine and solver, board and tap-to-move UI, teal-and-coral palette and Fraunces + Nunito type pairing, unlike the trick-taking card games in this catalog.",
- "stop_test": "Met on 2026-12-17: top 10 for 'freecell offline' (#6). Next: if FreeCell Table is not in the US App Store top 50 for 'freecell' within 30 days of 1.0.1 going live, or brings fewer than 300 installs in 60 days, stop investing in FreeCell.",
+ "stop_test": "Read on 2026-12-27: not in the results for 'freecell offline', 'freecell' or 'freecell no ads' on the US App Store (it was #6 for 'freecell offline' on 2026-12-17, days after release); #18 for 'freecell' and #20 for 'freecell offline' on Google Play. If FreeCell Table is not in the US App Store top 20 for 'freecell no ads' 30 days after 1.1.0 goes live there, or brings fewer than 300 installs in 60 days, stop investing in FreeCell.",
  "intents": [
   {
    "platform": "apple",
    "market": "US",
    "locale": "en-US",
-   "primary_query": "freecell offline",
+   "primary_query": "freecell no ads",
    "secondary_queries": [
+    "freecell offline",
     "freecell",
-    "freecell no ads",
     "freecell solitaire"
    ],
    "evidence": {
     "status": "observed",
-    "source": "iTunes Search API (term=freecell offline / freecell, country=us, limit=200) read 2026-12-17; Apple public review feed for the 'freecell' top 10; docs/research/aso-daily/20261217.md; Appfigures reading from docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-    "observed_on": "2026-12-17",
-    "metric": "top-10 rating counts for 'freecell'; Appfigures popularity 51 / competitiveness 64 (one reading)",
-    "value": "FreeCell Table: Offline is #6 of 183 for 'freecell offline' and #169 of 173 for 'freecell' (2026-12-17); 'FreeCell Ad-Free' (48 ratings) ranks #6 for 'freecell'; 125 of 202 recent 1-3 star reviews of the 'freecell' top 10 mention ads",
+    "source": "iTunes Search API (country=us, entity=software, limit=200), Apple search hints (storefront 143441-1) and Apple's public review feed, read 2026-12-27; docs/research/aso-daily/20261227c.md",
+    "observed_on": "2026-12-27",
+    "metric": "result position and rating counts of the top 10",
+    "value": "'freecell no ads': 178 results, the first three have 30, 48 and 13 ratings and carry the phrase in their names; ours is not in the results. Apple suggests 'freecell no ads' and 'freecell ad free'.",
     "coverage": "US App Store only; no popularity score, install or MAU data for this query",
-    "competitor_audit": "Top 10 for 'freecell' is led by 530K-, 135K- and 258K-rating apps; 6 of 10 updated in 90 days; ads are the dominant complaint (125 of 202 low-star reviews), then pay/subscription (28) and crashes/freezes (11). A daily challenge and stats are standard in the leaders.",
-    "gap": "Ad-free, timer-free FreeCell with a daily deal checked winnable by a solver and explained hints; whether it climbs from 'freecell offline' to 'freecell' is the thing being tested"
+    "competitor_audit": "Of 121 recent 1-3 star reviews of 6 FreeCell apps, 72 are about ads. Others: stacks that will not move, no way to tell what is possible, hidden cards. 7 of 13 apps gave no readable reviews.",
+    "gap": "No ads, only deals that can be won, a way back from a lost position, and the reason when a run cannot move. Whether the name change brings a rank is the thing being tested."
    },
    "metadata_file": "games/freecell-table/docs/store/en-US.json",
    "native_review": {
@@ -44,14 +44,14 @@
     "freecell solitaire"
    ],
    "evidence": {
-    "status": "unknown",
-    "source": "not yet read",
-    "observed_on": "",
-    "metric": "",
-    "value": null,
-    "coverage": "",
-    "competitor_audit": "",
-    "gap": "unknown"
+    "status": "observed",
+    "source": "Google Play search pages (hl=en_US, gl=US), read 2026-12-27 in a browser signed in to a Google account",
+    "observed_on": "2026-12-27",
+    "metric": "position in the search page",
+    "value": "#18 of 30 for 'freecell', #20 of 23 for 'freecell offline', not among 13 for 'freecell no ads'",
+    "coverage": "one read, US English",
+    "competitor_audit": "First: MobilityWare, au.com.bure, card.freecell.solitaire.pro, Microsoft Solitaire Collection. Not opened.",
+    "gap": "same as on the App Store"
    },
    "metadata_file": "games/freecell-table/docs/store/en-US.json",
    "native_review": {
@@ -68,9 +68,9 @@
    "test_evidence": "tools/run_game_tests.sh games/freecell-table"
   },
   {
-   "claim": "Numbered deals that can be won, checked by a solver on sample deals",
-   "build_evidence": "games/freecell-table/scripts/rules.gd",
-   "test_evidence": "games/freecell-table/tests/test_rules.gd"
+   "claim": "Every deal can be won: 9,999 numbered deals",
+   "build_evidence": "games/freecell-table/scripts/deals.gd, tools/prove_deals.gd",
+   "test_evidence": "games/freecell-table/tests/test_deals.gd; all ranges of tools/prove_deals.gd run on 2026-12-27"
   },
   {
    "claim": "Undo, hints and a reason for each hint",
@@ -81,6 +81,16 @@
    "claim": "A daily deal, the same for every player, checked winnable by the built-in solver; missing a day costs nothing",
    "build_evidence": "games/freecell-table/scripts/daily.gd, scripts/daily_deals.gd (built by tools/gen_daily.gd and tools/merge_daily.py)",
    "test_evidence": "games/freecell-table/tests/test_daily.gd"
+  },
+  {
+   "claim": "Go back takes you to an earlier place in the deal that can still be won",
+   "build_evidence": "games/freecell-table/scripts/advisor.gd, main.gd",
+   "test_evidence": "games/freecell-table/tests/test_go_back.gd"
+  },
+  {
+   "claim": "The game tells you how many cards of a run fit now, and why",
+   "build_evidence": "games/freecell-table/scripts/main.gd",
+   "test_evidence": "games/freecell-table/tests/test_go_back.gd"
   }
  ],
  "web": {

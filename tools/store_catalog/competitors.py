@@ -74,25 +74,31 @@ def search(term: str, own_names: set[str]) -> list[dict]:
     return picked[:5]
 
 
-def reviews(track_id: int, attempts: int = 4) -> list[dict] | None:
+def reviews(track_id: int, attempts: int = 8, wait: float = 1.5) -> list[dict] | None:
     """The app's most recent U.S. reviews, or None when the feed could not be read.
+
+    Apple often answers 200 with a valid feed that has no entries, also for apps with hundreds
+    of thousands of ratings; the same address then works seconds later (2026-12-27). An empty
+    answer is therefore asked again past the cache, and if it stays empty it is None (unknown),
+    never "0 reviews". An app that really has no reviews looks the same and is unknown too.
 
     The feed fails intermittently under bursts of requests (on 2026-12-01 it returned nothing for
     20 of 33 terms, including apps with thousands of ratings). A failure is retried with backoff
     and, if it persists, reported as None so callers write "unknown" instead of "0 reviews".
     """
     url = f"https://itunes.apple.com/us/rss/customerreviews/page=1/id={track_id}/sortby=mostrecent/json"
-    feed = None
+    entries: list = []
     for attempt in range(attempts):
         try:
-            feed = fetch(url)
-            break
+            entries = fetch(url + (f"?r={attempt}" if attempt else "")).get("feed", {}).get("entry", [])
         except Exception as exc:  # noqa: BLE001 - network/HTTP/JSON errors are all retried
             print(f"review feed {track_id} attempt {attempt + 1}: {exc}", file=sys.stderr)
-            time.sleep(2 ** attempt)
-    if feed is None:
+        if entries:
+            break
+        if attempt + 1 < attempts:
+            time.sleep(wait)
+    if not entries:
         return None
-    entries = feed.get("feed", {}).get("entry", [])
     if isinstance(entries, dict):
         entries = [entries]
     out = []

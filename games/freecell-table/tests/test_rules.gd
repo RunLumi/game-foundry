@@ -1,5 +1,6 @@
 extends SceneTree
 const R = preload("res://scripts/rules.gd")
+const Solver = preload("res://scripts/solver.gd")
 var checks := 0
 var failures := 0
 
@@ -70,7 +71,7 @@ func _initialize() -> void:
 	var solved := 0
 	for number in [1, 2, 3, 4, 5, 6]:
 		var st2 := R.deal(number)
-		var path := R.solve(st2, 40000)
+		var path := Solver.solve(st2, 40000)
 		if path.is_empty():
 			continue
 		var cur := st2

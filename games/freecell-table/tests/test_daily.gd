@@ -3,6 +3,7 @@ extends SceneTree
 ## returns the numbered deal, a cleared daily is recorded and survives a reload, and
 ## nothing about a missed day is lost or shown as a broken streak.
 const R = preload("res://scripts/rules.gd")
+const Solver = preload("res://scripts/solver.gd")
 const Daily = preload("res://scripts/daily.gd")
 const Table = preload("res://scripts/daily_deals.gd")
 const SAVE := "user://freecell_v1.json"
@@ -42,7 +43,7 @@ func _table() -> void:
 	# Spot-check: the solver wins sampled entries, and replaying its line is legal.
 	for i in [0, 16, deals.size() / 2, deals.size() - 1]:
 		var st := R.deal(int(deals[i]))
-		var path := R.solve(st, 4000)
+		var path := Solver.solve(st, 4000)
 		var ok := not path.is_empty()
 		for m in path:
 			if not R.can_move(st, m):
