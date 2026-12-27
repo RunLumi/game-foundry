@@ -1,6 +1,6 @@
 # 09 — Execution control: gates, evidence and release authority
 
-**Version:** 2 (2026-11-22 audit integration). **Immutable audit baseline:** [`84713febd1e9d5921706d1916132b309b74a604f`](https://github.com/streamentry/game-foundry/commit/84713febd1e9d5921706d1916132b309b74a604f). This is the source snapshot audited before the changes in this specification, **not** an assertion that the modified branch has been built.
+**Version:** 2 (2026-11-22 audit integration). **Immutable audit baseline:** [`84713febd1e9d5921706d1916132b309b74a604f`](https://github.com/RunLumi/game-foundry/commit/84713febd1e9d5921706d1916132b309b74a604f). This is the source snapshot audited before the changes in this specification, **not** an assertion that the modified branch has been built.
 
 **Canonical machine-readable register:** [verification-matrix.json](verification-matrix.json): all **37 feature IDs**, owner *roles*, milestone gate, dependencies, player-visible outcome, verification IDs, evidence paths and stop/rollback conditions; plus **46 named test contracts**. The [feature backlog](02-FEATURE-BACKLOG.md) is the human-facing explanation. New feature or requirement changes must update both; CI rejects drift.
 

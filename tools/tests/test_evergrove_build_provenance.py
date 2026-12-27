@@ -14,7 +14,7 @@ from evergrove_build_provenance import (
 )
 
 SHA = "a" * 40
-URL = "https://github.com/streamentry/game-foundry/actions/runs/1"
+URL = "https://github.com/RunLumi/game-foundry/actions/runs/1"
 
 
 class UnityBuildProvenanceTests(unittest.TestCase):
