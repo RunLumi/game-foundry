@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Mărește tot textul cu un sfert.",
  "Uses the strongest text colours for easier reading.": "Folosește cele mai puternice culori ale textului pentru citire mai ușoară.",
  "Share anonymous usage statistics": "Trimite statistici de utilizare anonime",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Trimite către propriul nostru server numărări anonime ale deschiderilor aplicației și ale timpului de joc. Dezactivează pentru a opri trimiterea și a le șterge de pe acest dispozitiv."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Trimite către propriul nostru server numărări anonime ale deschiderilor aplicației și ale timpului de joc. Dezactivează pentru a opri trimiterea și a le șterge de pe acest dispozitiv.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Pasianță Golf",
+ "Each game keeps its place when you change to another.": "Fiecare joc își păstrează partida când treceți la altul.",
+ "Clear all seven columns.": "Golește toate cele șapte coloane.",
+ "Clear all 35 cards from the seven columns.": "Scoate toate cele 35 de cărți din cele șapte coloane.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Atinge cartea din față a unei coloane dacă are un rang mai mare sau mai mic decât cartea din teanc. Asul și regele nu sunt vecini.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Cartea din față: atinge-o dacă are un rang mai mare sau mai mic decât cartea din teanc",
+ "Beside the pile: the two ranks that fit now": "Lângă teanc: cele două valori care se potrivesc acum",
+ "Flag: this column is clear": "Steag: această coloană e goală",
+ "The %s is next to the %s and clears its column.": "%s este lângă %s și își golește coloana.",
+ "The %s is next to the %s and frees the card behind it.": "%s este lângă %s și eliberează cartea din spate.",
+ "Fits: %s or %s": "Se potrivesc: %s sau %s",
+ "Fits: %s": "Se potrivește: %s",
+ "Ace and King are not neighbours.": "Asul și regele nu sunt vecini."
 }

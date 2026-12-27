@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Suurentaa kaiken tekstin neljänneksen.",
  "Uses the strongest text colours for easier reading.": "Käyttää vahvimpia tekstivärejä helpomman lukemisen takia.",
  "Share anonymous usage statistics": "Jaa nimettömiä käyttötilastoja",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Lähettää nimettömiä määriä sovelluksen avauksista ja peliajasta omalle palvelimellemme. Kytke pois, niin lähettäminen loppuu ja tiedot poistetaan tältä laitteelta."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Lähettää nimettömiä määriä sovelluksen avauksista ja peliajasta omalle palvelimellemme. Kytke pois, niin lähettäminen loppuu ja tiedot poistetaan tältä laitteelta.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf-pasianssi",
+ "Each game keeps its place when you change to another.": "Jokainen peli säilyttää tilanteensa, kun vaihdat toiseen.",
+ "Clear all seven columns.": "Tyhjennä kaikki seitsemän saraketta.",
+ "Clear all 35 cards from the seven columns.": "Poista kaikki 35 korttia seitsemästä sarakkeesta.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Napauta sarakkeen etummaista korttia, jos se on yhtä korkeampi tai matalampi kuin pinokortti. Ässä ja kuningas eivät ole naapureita.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Etummainen kortti: napauta, jos se on yhtä korkeampi tai matalampi kuin pinokortti",
+ "Beside the pile: the two ranks that fit now": "Pinon vieressä: kaksi nyt sopivaa arvoa",
+ "Flag: this column is clear": "Lippu: tämä sarake on tyhjä",
+ "The %s is next to the %s and clears its column.": "%s on %s:n vieressä ja tyhjentää sarakkeensa.",
+ "The %s is next to the %s and frees the card behind it.": "%s on %s:n vieressä ja vapauttaa takanaan olevan kortin.",
+ "Fits: %s or %s": "Sopivat: %s tai %s",
+ "Fits: %s": "Sopii: %s",
+ "Ace and King are not neighbours.": "Ässä ja kuningas eivät ole naapureita."
 }

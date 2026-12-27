@@ -3,12 +3,17 @@ extends RefCounted
 ## Unwinnable.CHECKED_TO, are kept for the daily deal. A deal with no winning line is skipped,
 ## so every deal the game offers can be won (proof: tools/build_deals.py, tests/test_deals.gd).
 
+const R = preload("res://scripts/rules.gd")
 const Unwinnable = preload("res://scripts/unwinnable.gd")
 const NUMBERED := 5000
 const DAY_ZERO := [2026, 12, 1]
 const KEEP_DAYS := 400  # days of cleared daily deals kept in the save
 
 static var _daily: Array = []
+
+
+static func start(n: int) -> Dictionary:
+	return R.deal(n)
 
 
 static func winnable(n: int) -> bool:

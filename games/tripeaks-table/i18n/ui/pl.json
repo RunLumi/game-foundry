@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Powiększa cały tekst o jedną czwartą.",
  "Uses the strongest text colours for easier reading.": "Używa najmocniejszych kolorów tekstu dla łatwiejszego czytania.",
  "Share anonymous usage statistics": "Udostępniaj anonimowe statystyki użycia",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Wysyła na nasz własny serwer anonimowe liczby uruchomień aplikacji i czasu gry. Wyłącz, aby zatrzymać wysyłanie i usunąć je z tego urządzenia."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Wysyła na nasz własny serwer anonimowe liczby uruchomień aplikacji i czasu gry. Wyłącz, aby zatrzymać wysyłanie i usunąć je z tego urządzenia.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Pasjans Golf",
+ "Each game keeps its place when you change to another.": "Każda gra zachowuje swój stan, gdy przechodzisz do innej.",
+ "Clear all seven columns.": "Opróżnij wszystkie siedem kolumn.",
+ "Clear all 35 cards from the seven columns.": "Zdejmij wszystkie 35 kart z siedmiu kolumn.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Dotknij przedniej karty w kolumnie, jeśli jest o jeden wyższa lub niższa od karty na stosie. As i król nie sąsiadują.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Przednia karta: dotknij, jeśli jest o jeden wyższa lub niższa od karty na stosie",
+ "Beside the pile: the two ranks that fit now": "Obok stosu: dwie wartości, które teraz pasują",
+ "Flag: this column is clear": "Flaga: ta kolumna jest pusta",
+ "The %s is next to the %s and clears its column.": "%s jest obok %s i opróżnia swoją kolumnę.",
+ "The %s is next to the %s and frees the card behind it.": "%s jest obok %s i uwalnia kartę za sobą.",
+ "Fits: %s or %s": "Pasuje: %s lub %s",
+ "Fits: %s": "Pasuje: %s",
+ "Ace and King are not neighbours.": "As i król nie sąsiadują."
 }

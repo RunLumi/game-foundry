@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Zvětší veškerý text o čtvrtinu.",
  "Uses the strongest text colours for easier reading.": "Používá nejsytější barvy textu pro snazší čtení.",
  "Share anonymous usage statistics": "Sdílet anonymní statistiky používání",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Odesílá anonymní počty spuštění aplikace a dobu hraní na náš vlastní server. Vypnutím odesílání zastavíte a data z tohoto zařízení smažete."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Odesílá anonymní počty spuštění aplikace a dobu hraní na náš vlastní server. Vypnutím odesílání zastavíte a data z tohoto zařízení smažete.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Pasiáns Golf",
+ "Each game keeps its place when you change to another.": "Každá hra si pamatuje svůj stav, když přejdete na jinou.",
+ "Clear all seven columns.": "Vyčisti všech sedm sloupců.",
+ "Clear all 35 cards from the seven columns.": "Odeber všech 35 karet ze sedmi sloupců.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Klepni na přední kartu sloupce, je-li o jednu vyšší nebo nižší než karta na hromádce. Eso a král spolu nesousedí.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Přední karta: klepni, je-li o jednu vyšší nebo nižší než karta na hromádce",
+ "Beside the pile: the two ranks that fit now": "Vedle hromádky: dvě hodnoty, které teď sedí",
+ "Flag: this column is clear": "Praporek: tento sloupec je prázdný",
+ "The %s is next to the %s and clears its column.": "%s je vedle %s a vyčistí svůj sloupec.",
+ "The %s is next to the %s and frees the card behind it.": "%s je vedle %s a uvolní kartu za sebou.",
+ "Fits: %s or %s": "Sedí: %s nebo %s",
+ "Fits: %s": "Sedí: %s",
+ "Ace and King are not neighbours.": "Eso a král spolu nesousedí."
 }

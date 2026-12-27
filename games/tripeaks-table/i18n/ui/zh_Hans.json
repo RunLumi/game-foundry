@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "所有文字放大四分之一。",
  "Uses the strongest text colours for easier reading.": "使用对比最强的文字颜色，便于阅读。",
  "Share anonymous usage statistics": "共享匿名使用统计",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我们自己的服务器发送应用打开次数和游戏时长的匿名统计。关闭后将停止发送，并从此设备删除这些数据。"
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我们自己的服务器发送应用打开次数和游戏时长的匿名统计。关闭后将停止发送，并从此设备删除这些数据。",
+ "TriPeaks": "TriPeaks",
+ "Golf": "高尔夫",
+ "Golf Solitaire": "高尔夫纸牌接龙",
+ "Each game keeps its place when you change to another.": "切换到别的游戏时，每个游戏的进度都会保留。",
+ "Clear all seven columns.": "清空全部七列。",
+ "Clear all 35 cards from the seven columns.": "移走七列中的全部 35 张牌。",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "若某列最前面的牌比当前牌大或小一点，就点它。A 和 K 不相邻。",
+ "Front card: tap it if it is one higher or lower than the pile card": "最前面的牌：如果它比当前牌大或小一点，就点它",
+ "Beside the pile: the two ranks that fit now": "当前牌旁：现在能接的两个点数",
+ "Flag: this column is clear": "小旗：这一列已清空",
+ "The %s is next to the %s and clears its column.": "%s 与 %s 相邻，清空它所在的列。",
+ "The %s is next to the %s and frees the card behind it.": "%s 与 %s 相邻，释放它后面的牌。",
+ "Fits: %s or %s": "可接：%s 或 %s",
+ "Fits: %s": "可接：%s",
+ "Ace and King are not neighbours.": "A 和 K 不相邻。"
 }

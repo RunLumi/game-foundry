@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Makes all text a quarter larger.",
  "Uses the strongest text colours for easier reading.": "Uses the strongest text colours for easier reading.",
  "Share anonymous usage statistics": "Share anonymous usage statistics",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf Solitaire",
+ "Each game keeps its place when you change to another.": "Each game keeps its place when you change to another.",
+ "Clear all seven columns.": "Clear all seven columns.",
+ "Clear all 35 cards from the seven columns.": "Clear all 35 cards from the seven columns.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Front card: tap it if it is one higher or lower than the pile card",
+ "Beside the pile: the two ranks that fit now": "Beside the pile: the two ranks that fit now",
+ "Flag: this column is clear": "Flag: this column is clear",
+ "The %s is next to the %s and clears its column.": "The %s is next to the %s and clears its column.",
+ "The %s is next to the %s and frees the card behind it.": "The %s is next to the %s and frees the card behind it.",
+ "Fits: %s or %s": "Fits: %s or %s",
+ "Fits: %s": "Fits: %s",
+ "Ace and King are not neighbours.": "Ace and King are not neighbours."
 }

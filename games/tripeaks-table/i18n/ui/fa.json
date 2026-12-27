@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "همه متن‌ها را یک‌چهارم بزرگ‌تر می‌کند.",
  "Uses the strongest text colours for easier reading.": "برای خواندن آسان‌تر، پررنگ‌ترین رنگ‌های متن را به کار می‌برد.",
  "Share anonymous usage statistics": "اشتراک‌گذاری آمار استفادهٔ ناشناس",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "تعداد ناشناس دفعات باز شدن برنامه و مدت بازی را به سرور خودمان می‌فرستد. برای توقف ارسال و حذف آن‌ها از این دستگاه، آن را خاموش کنید."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "تعداد ناشناس دفعات باز شدن برنامه و مدت بازی را به سرور خودمان می‌فرستد. برای توقف ارسال و حذف آن‌ها از این دستگاه، آن را خاموش کنید.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "گلف",
+ "Golf Solitaire": "پاسیانس گلف",
+ "Each game keeps its place when you change to another.": "وقتی به بازی دیگری می‌روید، هر بازی در همان‌جا می‌ماند.",
+ "Clear all seven columns.": "هر هفت ستون را خالی کن.",
+ "Clear all 35 cards from the seven columns.": "هر ۳۵ کارت را از هفت ستون بردار.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "روی کارت جلویی یک ستون بزن اگر یک درجه بالاتر یا پایین‌تر از کارت وسط است. آس و شاه همسایه نیستند.",
+ "Front card: tap it if it is one higher or lower than the pile card": "کارت جلویی: اگر یک درجه بالاتر یا پایین‌تر از کارت وسط است روی آن بزن",
+ "Beside the pile: the two ranks that fit now": "کنار وسط: دو رتبه‌ای که الان جور می‌شوند",
+ "Flag: this column is clear": "پرچم: این ستون خالی شده",
+ "The %s is next to the %s and clears its column.": "%s کنار %s است و ستونش را خالی می‌کند.",
+ "The %s is next to the %s and frees the card behind it.": "%s کنار %s است و کارت پشتش را آزاد می‌کند.",
+ "Fits: %s or %s": "جور: %s یا %s",
+ "Fits: %s": "جور: %s",
+ "Ace and King are not neighbours.": "آس و شاه همسایه نیستند."
 }

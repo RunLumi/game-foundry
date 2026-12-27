@@ -46,7 +46,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Hanafuda Garden](https://runlumi.app/games/hanafuda-garden/): Hanafuda. Hanafuda Garden is a free, offline hanafuda card game in a koi-koi style. Available: App Store (https://apps.apple.com/us/app/id6841286913); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.hanafudagarden).
 - [FreeCell Table](https://runlumi.app/games/freecell-table/): FreeCell. FreeCell Table is a free, offline FreeCell solitaire game. Available: App Store (https://apps.apple.com/us/app/id6846711531); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.freecelltable).
 - [Pyramid Table](https://runlumi.app/games/pyramid-table/): Pyramid Solitaire. Pyramid Table is a free, offline Pyramid solitaire game for one player. Available: App Store (https://apps.apple.com/us/app/id6846721044); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.pyramidtable).
-- [TriPeaks Table](https://runlumi.app/games/tripeaks-table/): TriPeaks Solitaire. TriPeaks Table is a free, offline TriPeaks solitaire game for one player. Available: App Store (https://apps.apple.com/us/app/id6846724131); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.tripeakstable).
+- [TriPeaks Table](https://runlumi.app/games/tripeaks-table/): TriPeaks Solitaire. TriPeaks Table is a free, offline card game for one player with two solitaires: TriPeaks and Golf. Available: App Store (https://apps.apple.com/us/app/id6846724131); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.tripeakstable).
 
 ## Number puzzles (https://runlumi.app/games/number-puzzles/)
 

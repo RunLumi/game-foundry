@@ -1,11 +1,14 @@
 extends RefCounted
-## TriPeaks Table board: three overlapping peaks of 3, 6, 9 and 10 cards, with the stock,
-## the pile card and the run pips under them. Positions come from the board width, so the
+## The table. TriPeaks: three overlapping peaks of 3, 6, 9 and 10 cards. Golf: seven columns of
+## five. Under them the stock, the pile card and the run pips (TriPeaks) or the two ranks that fit (Golf). Positions come from the board width, so the
 ## same code fits a phone, a tablet and a landscape window. The host owns all state.
 ## Cards are at least 44 px wide; in a row neighbours overlap by a few pixels and the
 ## card on the right sits on top, so every card is a whole tappable rectangle.
 
 const R = preload("res://scripts/rules.gd")
+const Golf = preload("res://scripts/golf_rules.gd")
+const GolfMarks = preload("res://scripts/golf_marks.gd")
+const Explain = preload("res://scripts/explain.gd")
 const Look = preload("res://scripts/kit/skin.gd")
 const CardFace = preload("res://scripts/kit/card_face.gd")
 const I18n = preload("res://scripts/i18n.gd")
@@ -16,6 +19,7 @@ const PIP_SIZE := 12.0
 const PIP_GAP := 6.0
 const MIN_CARD := 44.0
 const MAX_WIDTH := 560.0
+const COLUMN_GAP := 4.0
 
 
 ## Three soft peak silhouettes behind the cards. Pure decoration; ignores taps.
@@ -71,6 +75,8 @@ class MenuLines extends Control:
 var host = null
 var root: Control = null
 var art: PeaksArt = null
+var green: GolfMarks.Green = null
+var fits: GolfMarks.FitMarks = null
 var stock_btn: Button = null
 var pile_btn: Button = null
 var pips: PipStrip = null
@@ -95,6 +101,8 @@ func build_slots() -> void:
 	root.clip_contents = true
 	art = PeaksArt.new()
 	root.add_child(art)
+	green = GolfMarks.Green.new()
+	root.add_child(green)
 	stock_btn = Button.new()
 	stock_btn.focus_mode = Control.FOCUS_ALL
 	stock_btn.pressed.connect(host.tap_stock)
@@ -105,6 +113,9 @@ func build_slots() -> void:
 	root.add_child(pile_btn)
 	pips = PipStrip.new()
 	root.add_child(pips)
+	fits = GolfMarks.FitMarks.new()
+	fits.font = host.f_num
+	root.add_child(fits)
 	back_btn = Button.new()
 	back_btn.name = "GoBackButton"
 	back_btn.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -150,25 +161,32 @@ func dims() -> void:
 	var w: float = maxf(root.size.x, 300.0)
 	var tw := minf(w, MAX_WIDTH)
 	ox = (w - tw) / 2.0
-	cw = clampf(floorf(tw * 0.13), MIN_CARD, 72.0)
+	cw = clampf(floorf((tw - 6.0 * COLUMN_GAP) / 7.0 if golf() else tw * 0.13), MIN_CARD, 72.0)
 	ch = floorf(cw * 1.4)
-	step = (tw - cw) / 9.0
+	step = (tw - cw) / (6.0 if golf() else 9.0)
 	stock_pos = Vector2(ox, root.size.y - ch - 4.0)
 	area_bottom = stock_pos.y - 18.0
 	var avail: float = area_bottom - 14.0
-	row_dy = clampf((avail - ch) / 3.0 * 0.9, ch * 0.5, ch * 1.0)
-	var tall := ch + 3.0 * row_dy
+	var last_row := 4.0 if golf() else 3.0
+	row_dy = clampf((avail - ch) / last_row * 0.9, ch * (0.4 if golf() else 0.5), ch * (0.75 if golf() else 1.0))
+	var tall := ch + last_row * row_dy
 	top_y = 14.0 + maxf(0.0, (avail - tall) * 0.5)
 	pile_pos = stock_pos + Vector2(cw + 14.0, 0.0)
 
 
+func golf() -> bool:
+	return host.rules == Golf
+
+
 func pos(i: int) -> Vector2:
+	if golf():
+		return Vector2(ox + (i % Golf.COLS) * step, top_y + (i / Golf.COLS) * row_dy)
 	return Vector2(ox + R.X2[i] * 0.5 * step, top_y + R.ROW_OF[i] * row_dy)
 
 
-## The minimum height the board needs: peaks at half-card row spacing plus the stock row.
+## The minimum height the board needs: the rows at their closest, plus the stock row.
 func min_height() -> float:
-	return ch * 3.5 + 40.0
+	return ch * (3.6 if golf() else 3.5) + 40.0
 
 
 func _geo(ctl: Control, p: Vector2, size: Vector2) -> void:
@@ -204,8 +222,12 @@ func place_all() -> void:
 			hint_draw = true
 	art.position = Vector2.ZERO
 	art.size = root.size
-	art.peaks = _peaks()
+	art.visible = not golf()
+	art.peaks = _peaks() if art.visible else []
 	art.queue_redraw()
+	green.visible = golf()
+	if golf():
+		_place_green(st)
 	# stock
 	var n_stock: int = (st["stock"] as Array).size()
 	_dress_stock(hint_draw)
@@ -215,7 +237,7 @@ func place_all() -> void:
 	stock_btn.z_index = 5
 	# pile
 	_geo(pile_btn, pile_pos, Vector2(cw, ch))
-	pile_btn.accessibility_name = I18n.t("Pile card, %s") % host.card_name(R.top(st))
+	pile_btn.accessibility_name = I18n.t("Pile card, %s") % host.card_name(host.rules.top(st))
 	pile_btn.z_index = 5
 	# run pips
 	var run := int(st["run"])
@@ -226,7 +248,10 @@ func place_all() -> void:
 	pips.queue_redraw()
 	# the way back
 	var back: int = host.back_moves()
-	pips.visible = back == 0
+	pips.visible = back == 0 and not golf()
+	fits.visible = back == 0 and golf() and not host.done
+	if fits.visible:
+		_place_fits(st)
 	back_btn.visible = back > 0
 	if back > 0:
 		var left := pile_pos.x + cw + 14.0
@@ -242,12 +267,12 @@ func place_all() -> void:
 	for c in 52:
 		host.face(c).visible = false
 	var tab: Array = st["tab"]
-	for i in R.TAB:
+	for i in tab.size():
 		var c: int = tab[i]
 		if c == -1:
 			continue
 		var f: CardFace = host.face(c)
-		f.face_down = not R.exposed(st, i)
+		f.face_down = not golf() and not R.exposed(st, i)
 		_card(c, pos(i), 10 + i, i == hint_i, true)
 	var waste: Array = st["waste"]
 	if not waste.is_empty():
@@ -259,6 +284,31 @@ func place_all() -> void:
 			f.set_meta("placed", true)
 		host.fly_card = -1
 		_card(t, pile_pos, 45, false, false)
+
+
+func _place_green(st: Dictionary) -> void:
+	green.position = Vector2.ZERO
+	green.size = root.size
+	var rects: Array[Rect2] = []
+	var empty: Array[bool] = []
+	for c in Golf.COLS:
+		var p := pos(c)
+		rects.append(Rect2(p - Vector2(1.0, 6.0), Vector2(cw + 2.0, 4.0 * row_dy + ch + 12.0)))
+		empty.append(st["tab"][c] == -1)
+	green.show_table(rects, empty, snap or host.reduced_motion or host.instant)
+
+
+## The ranks that go on the pile card next: read off the pile, so nothing hidden is given away.
+func _place_fits(st: Dictionary) -> void:
+	var on: int = Golf.rank(Golf.top(st))
+	var next := Golf.fitting_ranks(st)
+	fits.ranks = next.map(func(r: int) -> Array: return [Golf.RANKS[r], signi(r - on)])
+	var names := next.map(func(r: int) -> String: return Explain.rank_name(r))
+	fits.accessibility_name = I18n.t("Fits: %s or %s") % names if names.size() == 2 else I18n.t("Fits: %s") % names
+	var card := Vector2(cw * 0.86, ch * 0.86).floor()
+	var w := GolfMarks.FitMarks.width(card)
+	_geo(fits, Vector2(pile_pos.x + cw + 14.0, stock_pos.y + (ch - card.y) / 2.0), Vector2(w, card.y))
+	fits.queue_redraw()
 
 
 func _card(c: int, p: Vector2, z: int, lit: bool, interactive: bool) -> void:

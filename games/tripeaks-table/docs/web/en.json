@@ -5,15 +5,15 @@
   "also_called": [
     "Tri Peaks"
   ],
-  "seo_title": "TriPeaks Solitaire Offline, No Ads | TriPeaks Table",
-  "meta_description": "TriPeaks Table is free, offline TriPeaks solitaire with numbered deals, undo and a hint that shows why. No ads, no timer.",
-  "answer": "TriPeaks Table is a free, offline TriPeaks solitaire game for one player. You clear the 28 cards of three overlapping peaks by playing open cards one rank higher or lower than the pile card, with Ace and King as neighbours. When nothing fits, you turn a card from the stock. Numbered deals, unlimited undo and a hint are included. There are no ads, no timer, no wagers and no account.",
+  "seo_title": "TriPeaks & Golf Solitaire Offline, No Ads | TriPeaks Table",
+  "meta_description": "Free, offline TriPeaks and Golf solitaire. Every deal can be won, with a daily deal, undo and hints that say why. No ads, no timer.",
+  "answer": "TriPeaks Table is a free, offline card game for one player with two solitaires: TriPeaks and Golf. In both you clear the table by playing open cards one rank higher or lower than the pile card. A solver checked every deal, and deals that cannot be won are left out. When you are stuck, one button goes back to the last place where the deal could still be won. No ads, no timer, no wagers, no account.",
   "how_to_play": [
-    "Clear all 28 cards from the three peaks. Only the bottom row starts face up, and a card turns face up when both cards on top of it are gone.",
+    "TriPeaks: clear all 28 cards from the three peaks. Only the bottom row starts face up, and a card turns face up when both cards on top of it are gone. Ace and King are neighbours.",
+    "Golf: clear 35 cards from seven columns of five. Every card lies face up, and only the front card of a column can be played. Ace and King are not neighbours, so only a 2 fits an Ace and only a Queen fits a King.",
     "One card starts the pile. Tap an open card that is exactly one rank higher or lower than the pile card. Suit does not matter.",
-    "Ace and King are neighbours, so a King can be followed by an Ace. A run does not continue past the Ace, so King, Ace, 2 is not a run.",
-    "When nothing fits, tap the stock to turn the next card onto the pile. That costs a move and ends your run.",
-    "You win when all 28 peak cards are cleared. You are stuck when the stock is empty and no open card fits."
+    "When nothing fits, tap the stock to turn the next card onto the pile. That costs a move.",
+    "You win when the table is clear. You are stuck when the stock is empty and no open card fits."
   ],
   "rules_notes": [
     {
@@ -21,36 +21,48 @@
       "text": "The run counter counts the peak cards played in a row since the stock was last turned. Ten pips under the peaks fill as the run grows. It is a display only: there is no score beyond the cards left and the moves used."
     },
     {
-      "heading": "Are the numbered deals winnable?",
-      "text": "Deals are numbered, and a deal number always gives the same layout. No claim is made that every number is solvable. A test of the built-in solver on a sample of deals found that most can be cleared and a few cannot."
+      "heading": "Can every deal be won?",
+      "text": "Yes. A solver searched every line of every deal. Of TriPeaks deals 1 to 6,500, 181 cannot be won and are left out. Of 40,000 Golf shuffles, 18,224 can be won; Golf deals only from those, the easier ones first. A deal can still be lost by the way it is played."
+    },
+    {
+      "heading": "What does Go back do?",
+      "text": "When the table is stuck, or a hint finds no way to win, Go back returns to the last position that could still be won and lights the move that keeps it so."
+    },
+    {
+      "heading": "What do the two cards beside the pile mean in Golf?",
+      "text": "They show the rank below and the rank above the pile card: the two ranks that fit now. An Ace or a King has one neighbour, so one card shows."
     },
     {
       "heading": "What does Hint do?",
-      "text": "Hint runs a bounded search. If it finds a line that clears the table, it lights the first card or the stock move of that line. Otherwise it lights the open card that turns the most cards face up. The Why? sheet explains the last hint in one sentence."
-    },
-    {
-      "heading": "Which TriPeaks rules does this build use?",
-      "text": "TriPeaks Table deals 52 cards: 28 on the three peaks, 23 in the stock, and one card to start the pile. Suit does not matter, and the only wrap is Ace and King."
+      "text": "Hint lights the first move of a way to win, or says plainly that none is left. The Why? line on the ? sheet explains the last hint."
     }
   ],
   "tips": [
-    "Work from the bottom row up. Each card you clear there may turn a card above it face up.",
-    "Play several cards in a row before you turn the stock. Each turn of the stock ends the run, so a longer run keeps the run counter growing.",
-    "Keep the stock for when nothing fits. It is the only way to get a new pile card, and it costs a move.",
-    "If you are unsure, press Hint to light a card, then tap ? and Why? to read the reason."
+    "TriPeaks: work from the bottom row up. Each card you clear there may turn a card above it face up.",
+    "Golf: look at the Kings and Aces first. Each has only one rank that fits, so plan how to reach them.",
+    "Golf: keep the columns about the same length, so that more ranks stay open.",
+    "Keep the stock for when nothing fits. It is the only way to get a new pile card."
   ],
   "faq": [
     {
       "q": "Is every deal winnable?",
-      "a": "No. A few deals cannot be cleared, and no claim is made that every numbered deal is solvable."
+      "a": "Yes, in both games. Deals without a winning line are left out. You can still get stuck, and then one button goes back to the last place where the deal could be won."
     },
     {
       "q": "Can I play a numbered deal again?",
       "a": "Yes. A deal number always gives the same layout, so the same deal comes back when you open it again."
     },
     {
+      "q": "Do TriPeaks and Golf share a deal?",
+      "a": "No. Each game keeps its own deals, daily deal and record, and waits for you as you left it when you change to the other."
+    },
+    {
       "q": "Does the run counter add points?",
       "a": "No. The run counter is a display only. The game keeps no score beyond the cards left and the moves used."
+    },
+    {
+      "q": "Does Golf Solitaire keep score over nine holes?",
+      "a": "No. The game shows cards left and moves. With unlimited undo a nine-hole score would say little."
     },
     {
       "q": "How far back can I undo?",
@@ -59,19 +71,23 @@
   ],
   "sources": [
     {
-      "claim": "52 cards, 28 on three peaks, 23 in the stock and one pile card, bottom row starts face up, card turns when both cards on top are gone, one rank higher or lower, Ace and King neighbours with no wrap past the Ace, stock turn costs a move and ends the run, numbered deals with the same layout, no claim every number is solvable, run counter, hint search and Why",
+      "claim": "rules of both games, stock sizes, left-out deals, hints and Go back",
       "file": "games/tripeaks-table/README.md"
     },
     {
-      "claim": "card values, ranks, positions, peak layout, stock start 23, pile and run rules",
+      "claim": "TriPeaks card positions, stock and pile rules",
       "file": "games/tripeaks-table/scripts/rules.gd"
     },
     {
-      "claim": "help sheet steps: 28 cards from three peaks, one higher or lower than the pile card, stock turns a new pile card; face-down card key; run pips key",
-      "file": "games/tripeaks-table/scripts/sheets.gd"
+      "claim": "Golf columns, stock 16, no Ace-King neighbours, ranks that fit",
+      "file": "games/tripeaks-table/scripts/golf_rules.gd"
     },
     {
-      "claim": "offline, no ads, no timer, no wagers, no account, numbered deals, undo as far back as you like, hint lights a card and Why, run counter with no pressure, some deals cannot be cleared",
+      "claim": "18,224 of 40,000 Golf shuffles can be won, dealt from easy to hard",
+      "file": "games/tripeaks-table/scripts/golf_wins.gd"
+    },
+    {
+      "claim": "offline, no ads, no timer, no wagers, no account, daily deal, undo to the first card",
       "file": "games/tripeaks-table/docs/store/en-US.json"
     }
   ]

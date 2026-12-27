@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "所有文字放大四分之一。",
  "Uses the strongest text colours for easier reading.": "使用對比最強的文字顏色，方便閱讀。",
  "Share anonymous usage statistics": "分享匿名使用統計",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我們自己的伺服器傳送 App 開啟次數與遊戲時間的匿名統計。關閉後將停止傳送，並從此裝置刪除這些資料。"
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我們自己的伺服器傳送 App 開啟次數與遊戲時間的匿名統計。關閉後將停止傳送，並從此裝置刪除這些資料。",
+ "TriPeaks": "TriPeaks",
+ "Golf": "高爾夫",
+ "Golf Solitaire": "高爾夫紙牌接龍",
+ "Each game keeps its place when you change to another.": "切換到別的遊戲時，每個遊戲的進度都會保留。",
+ "Clear all seven columns.": "清空全部七列。",
+ "Clear all 35 cards from the seven columns.": "移走七列中的全部 35 張牌。",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "若某列最前面的牌比當前牌大一或小一，就點它。A 和 K 不相鄰。",
+ "Front card: tap it if it is one higher or lower than the pile card": "最前面的牌：若比當前牌大一或小一，就點它",
+ "Beside the pile: the two ranks that fit now": "當前牌旁：現在能接的兩個點數",
+ "Flag: this column is clear": "小旗：這一列已清空",
+ "The %s is next to the %s and clears its column.": "%s 挨著 %s，並清空它所在的列。",
+ "The %s is next to the %s and frees the card behind it.": "%s 挨著 %s，並放出它後面的牌。",
+ "Fits: %s or %s": "可接：%s 或 %s",
+ "Fits: %s": "可接：%s",
+ "Ace and King are not neighbours.": "A 和 K 不相鄰。"
 }

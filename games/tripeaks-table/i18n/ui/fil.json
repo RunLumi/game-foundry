@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Ginagawang mas malaki ng isang-kapat ang lahat ng teksto.",
  "Uses the strongest text colours for easier reading.": "Gumagamit ng pinakamatitibay na kulay ng teksto para mas madaling basahin.",
  "Share anonymous usage statistics": "Ibahagi ang anonymous na istatistika ng paggamit",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Nagpapadala ng anonymous na bilang ng pagbukas ng app at oras ng paglalaro sa sarili naming server. I-off ito para itigil ang pagpapadala at burahin ang mga ito sa device na ito."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Nagpapadala ng anonymous na bilang ng pagbukas ng app at oras ng paglalaro sa sarili naming server. I-off ito para itigil ang pagpapadala at burahin ang mga ito sa device na ito.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf Solitaire",
+ "Each game keeps its place when you change to another.": "Nananatili ang bawat laro kapag lumipat ka sa iba.",
+ "Clear all seven columns.": "Alisin ang pitong column.",
+ "Clear all 35 cards from the seven columns.": "Alisin ang lahat ng 35 card sa pitong column.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "I-tap ang card sa harap ng column kung isang ranggo na mas mataas o mas mababa ito sa pile card. Hindi magkatabi ang Ace at King.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Card sa harap: i-tap ito kung isang ranggo na mas mataas o mas mababa sa pile card",
+ "Beside the pile: the two ranks that fit now": "Katabi ng pile: ang dalawang ranggong babagay ngayon",
+ "Flag: this column is clear": "Bandila: ubos na ang column na ito",
+ "The %s is next to the %s and clears its column.": "Katabi ng %s ang %s at inuubos ang column nito.",
+ "The %s is next to the %s and frees the card behind it.": "Katabi ng %s ang %s at pinalalaya ang card sa likod nito.",
+ "Fits: %s or %s": "Babagay: %s o %s",
+ "Fits: %s": "Babagay: %s",
+ "Ace and King are not neighbours.": "Hindi magkatabi ang Ace at King."
 }

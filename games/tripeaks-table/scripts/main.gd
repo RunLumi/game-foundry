@@ -1,6 +1,6 @@
 extends Control
-## TriPeaks Table: flow, state and persistence. Rules live in rules.gd, the peaks, stock
-## and pile in board.gd, sheets in sheets.gd. Identity: forest felt, ivory cards, amber lamp.
+## TriPeaks Table: flow, state and persistence for its two games, TriPeaks and Golf (games.gd).
+## The table is board.gd, sheets are sheets.gd. Identity: forest felt, ivory cards, amber lamp.
 ## See ../DESIGN.md.
 
 const R = preload("res://scripts/rules.gd")
@@ -11,8 +11,11 @@ const SafeArea = preload("res://scripts/kit/safe_area.gd")
 const Look = preload("res://scripts/kit/skin.gd")
 const CardFace = preload("res://scripts/kit/card_face.gd")
 const Board = preload("res://scripts/board.gd")
+const PageKit = preload("res://scripts/page_kit.gd")
 const Sheets = preload("res://scripts/sheets.gd")
 const Advisor = preload("res://scripts/advisor.gd")
+const Games = preload("res://scripts/games.gd")
+const SaveFile = preload("res://scripts/save_file.gd")
 const Deals = preload("res://scripts/deals.gd")
 const I18n = preload("res://scripts/i18n.gd")
 const Explain = preload("res://scripts/explain.gd")
@@ -22,7 +25,7 @@ const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 
 ## Raise with every store release (the build number): the system review request is made at
 ## most once per release.
-const RELEASE := 2
+const RELEASE := 3
 const REST_S := 2.5
 
 const FELT := Color("#123B2B")
@@ -40,16 +43,16 @@ const CARD_GREEN := Color("#2E6B3A")
 const BACK := Color("#5B2A3F")
 const BACK_INK := Color("#F0DDBB")
 
-const SAVE := "user://tripeaks_v1.json"
 ## A whole deal is at most 51 moves (28 cards and 23 turns), so undo always reaches the start.
 const UNDO_DEPTH := 60
-const COACH := [
-	"Tap an open card one higher or lower.",
-	"Nothing fits? Tap the stock.",
-	"Clear all three peaks.",
-]
+const COACH_STEPS := 3
 const NO_WAY_WHY := "Every line from here ends stuck, so no card is lit."
 
+var game_id := Games.TRIPEAKS
+## The scripts of the game on the table (see games.gd).
+var rules = Games.TABLE[Games.TRIPEAKS]["rules"]
+var deals = Games.TABLE[Games.TRIPEAKS]["deals"]
+var shelf: Dictionary = {}  # the saved slot of the game that is not on the table, by id
 var deal_no := 1
 var st: Dictionary = {}
 var start_st: Dictionary = {}
@@ -95,6 +98,7 @@ var page: VBoxContainer
 var fx_layer: Control
 var sheet_layer: Control
 var faces: Dictionary = {}
+var title: Label
 var title_sub: Label
 var status: Label
 var help_btn: Button
@@ -117,13 +121,53 @@ func _ready() -> void:
 	_construct()
 	Display.watch(self)
 	get_viewport().size_changed.connect(_layout)
+	_open_table()
+	_layout()
+
+
+## Android's Back: a sheet closes first (the language list returns to the menu); with no sheet open
+## the game saves and leaves. Godot's own quit is off in project.godot.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.is_open():
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
+
+
+## Puts the saved position on the table, or deals when there is none.
+func _open_table() -> void:
 	if pending is Dictionary and _restore(pending):
 		if stuck():
 			_look_back()
 	else:
+		done = false
+		moves = 0
 		new_deal(deal_no)
 	pending = null
-	_layout()
+
+
+## Changes the game. The one on the table is put aside as it is and waits there.
+func change_game(id: String) -> void:
+	sheets.close_sheets()
+	if id == game_id or not Games.TABLE.has(id):
+		return
+	shelf[game_id] = _slot()
+	_choose(id)
+	_read_slot(shelf.get(id, {}))
+	shelf.erase(id)
+	_open_table()
+	persist()
+	render()
+	board.snap_place()
+
+
+func _choose(id: String) -> void:
+	game_id = id
+	rules = Games.TABLE[id]["rules"]
+	deals = Games.TABLE[id]["deals"]
 
 
 func _process(_delta: float) -> void:
@@ -153,38 +197,50 @@ func _fonts() -> void:
 
 
 # ── persistence ─────────────────────────────────────────────────────────────
-func _is_num(v: Variant) -> bool:
-	return (v is int or v is float) and not is_nan(float(v)) and not is_inf(float(v))
-
-
-func _int_or(v: Variant, lo: int, hi: int, fallback: int) -> int:
-	return clampi(int(v), lo, hi) if _is_num(v) else fallback
-
-
 func _load() -> void:
-	var s := read_data()
-	deal_no = _int_or(s.get("deal_no"), 1, 999999, 1)
-	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH.size())
-	coach_step = clampi(int(c), 0, COACH.size()) if _is_num(c) else COACH.size()
+	var s := SaveFile.read()
 	reduced_motion = s.get("reduced_motion", false) == true
 	four_colour = s.get("four_colour", false) == true
 	look["four_color"] = four_colour
-	games_played = _int_or(s.get("games_played"), 0, 1000000, 0)
-	games_won = _int_or(s.get("games_won"), 0, games_played, 0)
-	best_moves = _int_or(s.get("best_moves"), 0, 100000, 0)
+	var l: Variant = s.get("lang", "")
+	lang = l if l is String and I18n.is_known(l) else ""
+	var slots: Variant = s.get("games")
+	if not slots is Dictionary:
+		slots = {Games.TRIPEAKS: s}  # up to 1.1.0 there was one game, saved without a slot
+	var on: Variant = s.get("on_table")
+	_choose(on if on is String and Games.TABLE.has(on) else Games.TRIPEAKS)
+	shelf = {}
+	for id in Games.IDS:
+		if id != game_id and slots.get(id) is Dictionary:
+			shelf[id] = slots[id]
+	_read_slot(slots.get(game_id) if slots.get(game_id) is Dictionary else {})
+
+
+## Reads what one game keeps for itself: its deal, record, daily deals and coach.
+func _read_slot(s: Dictionary) -> void:
+	deal_no = SaveFile.int_or(s.get("deal_no"), 1, 999999, 1)
+	coach_step = SaveFile.int_or(s.get("coach", 0 if s.is_empty() else COACH_STEPS), 0, COACH_STEPS, COACH_STEPS)
+	games_played = SaveFile.int_or(s.get("games_played"), 0, 1000000, 0)
+	games_won = SaveFile.int_or(s.get("games_won"), 0, games_played, 0)
+	best_moves = SaveFile.int_or(s.get("best_moves"), 0, 100000, 0)
 	recorded = s.get("recorded", false) == true
 	var days: Variant = s.get("daily_cleared", [])
 	daily_cleared = []
 	if days is Array:
 		for d in days:
-			if _is_num(d):
-				daily_cleared = Deals.mark(daily_cleared, _int_or(d, 0, 1000000, 0))
-	home_deal = _int_or(s.get("home_deal"), 1, 999999, deal_no)
+			if SaveFile.is_num(d):
+				daily_cleared = Deals.mark(daily_cleared, SaveFile.int_or(d, 0, 1000000, 0))
+	home_deal = SaveFile.int_or(s.get("home_deal"), 1, 999999, deal_no)
 	var hg: Variant = s.get("home_game", {})
 	home_game = hg if hg is Dictionary else {}
-	var l: Variant = s.get("lang", "")
-	lang = l if l is String and I18n.is_known(l) else ""
+	daily_day = -1
 	pending = s.get("game")
+
+
+func _slot() -> Dictionary:
+	return {"deal_no": deal_no, "coach": coach_step, "games_played": games_played, "games_won": games_won,
+		"best_moves": best_moves, "recorded": recorded, "game": snapshot(), "daily_cleared": daily_cleared,
+		"home_deal": home_deal, "home_game": home_game}
 
 
 func snapshot() -> Dictionary:
@@ -193,27 +249,27 @@ func snapshot() -> Dictionary:
 
 
 func _restore(g: Dictionary) -> bool:
-	if not R.valid(g.get("state")) or not _is_num(g.get("deal")) or not _is_num(g.get("moves")):
+	if not rules.valid(g.get("state")) or not SaveFile.is_num(g.get("deal")) or not SaveFile.is_num(g.get("moves")):
 		return false
-	var number := _int_or(g["deal"], 1, 999999, 1)
-	var dealt := R.deal(number)
-	if not R.same_deal(dealt, R.normalised(g["state"])):
+	var number := SaveFile.int_or(g["deal"], 1, 999999, 1)
+	var dealt: Dictionary = deals.start(number)
+	if not rules.same_deal(dealt, rules.normalised(g["state"])):
 		return false
 	deal_no = number
 	start_st = dealt
-	st = R.normalised(g["state"])
-	daily_day = _int_or(g.get("daily"), -1, 1000000, -1)
-	if daily_day >= 0 and Deals.daily(daily_day) != deal_no:
+	st = rules.normalised(g["state"])
+	daily_day = SaveFile.int_or(g.get("daily"), -1, 1000000, -1)
+	if daily_day >= 0 and deals.daily(daily_day) != deal_no:
 		daily_day = -1
-	moves = _int_or(g["moves"], 0, 1000000, 0)
-	done = g.get("done", false) == true and R.won(st)
+	moves = SaveFile.int_or(g["moves"], 0, 1000000, 0)
+	done = g.get("done", false) == true and rules.won(st)
 	round_counted = g.get("counted", false) == true
 	undo_stack.clear()
 	var hist: Variant = g.get("undo", [])
 	if hist is Array:
 		for h in hist:
-			if h is Dictionary and R.valid(h.get("state")) and _is_num(h.get("moves")) and R.same_deal(start_st, R.normalised(h["state"])):
-				undo_stack.append({"state": R.normalised(h["state"]), "moves": int(h["moves"])})
+			if h is Dictionary and rules.valid(h.get("state")) and SaveFile.is_num(h.get("moves")) and rules.same_deal(start_st, rules.normalised(h["state"])):
+				undo_stack.append({"state": rules.normalised(h["state"]), "moves": int(h["moves"])})
 	_clear_advice()
 	why_text = ""
 	note = ""
@@ -221,35 +277,9 @@ func _restore(g: Dictionary) -> bool:
 
 
 func persist() -> void:
-	save_data({"deal_no": deal_no, "coach": coach_step, "reduced_motion": reduced_motion,
-		"four_colour": four_colour, "games_played": games_played,
-		"games_won": games_won, "best_moves": best_moves, "recorded": recorded, "game": snapshot(),
-		"daily_cleared": daily_cleared, "home_deal": home_deal, "home_game": home_game, "lang": lang})
-
-
-func save_data(v: Dictionary) -> bool:
-	var f := FileAccess.open(SAVE + ".tmp", FileAccess.WRITE)
-	if f == null:
-		push_warning("Save failed: %s" % FileAccess.get_open_error())
-		return false
-	f.store_string(JSON.stringify({"version": 1, "state": v}))
-	f.close()
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE + ".tmp"), ProjectSettings.globalize_path(SAVE)) == OK
-
-
-func read_data() -> Dictionary:
-	if not FileAccess.file_exists(SAVE):
-		return {}
-	var f := FileAccess.open(SAVE, FileAccess.READ)
-	if f == null or f.get_length() > 400000:
-		return {}
-	var j := JSON.new()
-	if j.parse(f.get_as_text()) != OK:
-		return {}
-	var v: Variant = j.data
-	if v is Dictionary and v.get("version") == 1 and v.get("state") is Dictionary:
-		return v["state"]
-	return {}
+	var slots := shelf.duplicate()
+	slots[game_id] = _slot()
+	SaveFile.write({"on_table": game_id, "games": slots, "reduced_motion": reduced_motion, "four_colour": four_colour, "lang": lang})
 
 
 # ── language ────────────────────────────────────────────────────────────────
@@ -267,14 +297,7 @@ func set_language(code: String) -> void:
 	for c in get_children():
 		if c.name != "FeedbackAudio":
 			gone.append(c)
-	# The kit binds viewport signals to controls it is given; drop the ones about to go.
-	var resized := get_viewport().size_changed
-	for conn in resized.get_connections():
-		var cb: Callable = conn["callable"]
-		for arg in cb.get_bound_arguments():
-			if arg is Node and gone.any(func(n: Node) -> bool: return n == arg or n.is_ancestor_of(arg)):
-				resized.disconnect(cb)
-				break
+	PageKit.unhook(get_viewport().size_changed, gone)
 	for n in gone:
 		remove_child(n)
 		n.queue_free()
@@ -288,19 +311,6 @@ func set_language(code: String) -> void:
 
 
 # ── build ───────────────────────────────────────────────────────────────────
-func _ghost(text: String, a11y: String, w: float) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 48)
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	Look.dress(b, {"normal": Look.box(Color(0, 0, 0, 0), 24, ON_FELT.darkened(0.25), 2),
-		"hover": Look.box(SLOT, 24, ON_FELT, 2), "pressed": Look.box(AMBER, 24, AMBER_EDGE, 2),
-		"disabled": Look.box(Color(0, 0, 0, 0), 24, ON_FELT.darkened(0.6), 2),
-		"focus": Look.focus_ring(AMBER, 24), "ink": ON_FELT, "ink_disabled": ON_FELT.darkened(0.45)}, f_ui_bold, 18)
-	return b
-
-
 func _build() -> void:
 	var bg := ColorRect.new()
 	bg.color = FELT
@@ -332,18 +342,18 @@ func _build() -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", -2)
 	row.add_child(titles)
-	var title := Look.label(titles, I18n.t("TriPeaks Table"), f_title, 26, ON_FELT)
-	title.accessibility_name = title.text
+	title = Look.label(titles, "", f_title, 26, ON_FELT)
 	title_sub = Look.label(titles, "", f_ui, 16, ON_FELT.darkened(0.1))
 	title_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a long language wraps, it is never cut
-	help_btn = _ghost("?", I18n.t("Help"), 48)
-	help_btn.add_theme_font_override("font", f_title)
+	help_btn = PageKit.ghost(self, "?", I18n.t("Help"), 48)
+	# Without fallbacks: a tall script (Burmese) would stretch the round button.
+	help_btn.add_theme_font_override("font", Look.font("res://fonts/Fraunces-Variable.ttf", 700))
 	help_btn.add_theme_font_size_override("font_size", 24)
 	help_btn.pressed.connect(func() -> void:
 		motion.press(help_btn)
 		sheets.open_help())
 	row.add_child(help_btn)
-	menu_btn = _ghost("", I18n.t("Open menu"), 48)
+	menu_btn = PageKit.ghost(self, "", I18n.t("Open menu"), 48)
 	menu_btn.add_child(Board.MenuLines.new())
 	menu_btn.pressed.connect(func() -> void:
 		motion.press(menu_btn)
@@ -366,12 +376,12 @@ func _build() -> void:
 	actions.add_theme_constant_override("h_separation", 8)
 	actions.add_theme_constant_override("v_separation", 8)
 	page.add_child(actions)
-	undo_btn = _ghost(I18n.t("Undo"), I18n.t("Undo"), 84)
+	undo_btn = PageKit.ghost(self, I18n.t("Undo"), I18n.t("Undo"), 84)
 	undo_btn.pressed.connect(func() -> void:
 		motion.press(undo_btn)
 		undo())
 	actions.add_child(undo_btn)
-	hint_btn = _ghost(I18n.t("Hint"), I18n.t("Hint"), 84)
+	hint_btn = PageKit.ghost(self, I18n.t("Hint"), I18n.t("Hint"), 84)
 	hint_btn.pressed.connect(func() -> void:
 		motion.press(hint_btn)
 		hint())
@@ -380,7 +390,7 @@ func _build() -> void:
 	key_btn.custom_minimum_size = Vector2(140, 56)
 	key_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	key_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # takes a second line, never a wider row
-	_dress_key(true)
+	PageKit.dress_key(self, key_btn, true)
 	key_btn.pressed.connect(func() -> void:
 		motion.press(key_btn)
 		_on_key())
@@ -413,7 +423,7 @@ func _fit_page() -> void:
 
 
 func _on_key() -> void:
-	if done or R.won(st) or stuck():
+	if done or rules.won(st) or stuck():
 		next_deal()
 
 
@@ -428,7 +438,7 @@ func new_deal(n: int, day: int = -1) -> void:
 	if day < 0:
 		home_deal = deal_no
 		home_game = {}
-	start_st = R.deal(deal_no)
+	start_st = deals.start(deal_no)
 	_reset_to(start_st)
 	recorded = false
 	round_counted = false
@@ -439,7 +449,7 @@ func new_deal(n: int, day: int = -1) -> void:
 ## The next numbered deal. After a daily deal, the numbered deal left on the table comes back.
 func next_deal() -> void:
 	if daily_day < 0:
-		new_deal(Deals.next_after(deal_no))
+		new_deal(deals.next_after(deal_no))
 		return
 	if not done and moves > 0 and not recorded:
 		games_played += 1
@@ -456,16 +466,16 @@ func next_deal() -> void:
 		persist()
 		render()
 		return
-	new_deal(Deals.next_after(home_deal))
+	new_deal(deals.next_after(home_deal))
 
 
 func previous_deal() -> void:
 	if has_previous():
-		new_deal(Deals.previous_before(deal_no))
+		new_deal(deals.previous_before(deal_no))
 
 
 func has_previous() -> bool:
-	return daily_day < 0 and Deals.previous_before(deal_no) < deal_no
+	return daily_day < 0 and deals.previous_before(deal_no) < deal_no
 
 
 func today() -> int:
@@ -490,10 +500,10 @@ func play_daily() -> void:
 		var parked := {} if done else snapshot()
 		parked["recorded"] = recorded
 		recorded = true  # set aside, not given up
-		new_deal(Deals.daily(day), day)
+		new_deal(deals.daily(day), day)
 		home_game = {} if parked.size() == 1 else parked
 	else:
-		new_deal(Deals.daily(day), day)
+		new_deal(deals.daily(day), day)
 	recorded = daily_cleared.has(day)  # playing a cleared day again does not count twice
 	persist()
 
@@ -506,7 +516,7 @@ func restart_deal() -> void:
 
 
 func _reset_to(s: Dictionary) -> void:
-	st = R.copy(s)
+	st = rules.copy(s)
 	moves = 0
 	undo_stack.clear()
 	_clear_advice()
@@ -517,7 +527,7 @@ func _reset_to(s: Dictionary) -> void:
 
 
 func stuck() -> bool:
-	return R.stuck(st)
+	return rules.stuck(st)
 
 
 ## Position of card c on the peaks, or -1 if it is not there.
@@ -531,21 +541,16 @@ func tap_card(c: int) -> void:
 	var i := locate(c)
 	if i < 0:
 		return
-	if not R.exposed(st, i):
-		note = I18n.t("Clear the cards on top first.")
-		motion.shake(face(c))
-		Feedback.play("error", self)
-		render()
+	if not rules.exposed(st, i):
+		_refuse(I18n.t("Clear the cards on top first."), c)
 		return
-	if not R.can_play(st, i):
-		note = I18n.t("It needs to be one higher or lower.")
-		motion.shake(face(c))
-		Feedback.play("error", self)
-		render()
+	if not rules.can_play(st, i):
+		var ends: bool = game_id == Games.GOLF and absi(R.rank(c) - R.rank(rules.top(st))) == 12
+		_refuse(I18n.t("Ace and King are not neighbours.") if ends else I18n.t("It needs to be one higher or lower."), c)
 		return
 	_clear_advice()  # only now: a tap that does nothing must not take Go back away
 	_push_undo()
-	st = R.apply(st, {"t": "play", "i": i})
+	st = rules.apply(st, {"t": "play", "i": i})
 	moves += 1
 	note = ""
 	if coach_step == 0 or coach_step == 2:
@@ -554,20 +559,27 @@ func tap_card(c: int) -> void:
 	_after_move()
 
 
+## A tap that does nothing: says why, and shakes the card.
+func _refuse(reason: String, c: int = -1) -> void:
+	note = reason
+	if c >= 0:
+		motion.shake(face(c))
+	Feedback.play("error", self)
+	render()
+
+
 func tap_stock() -> void:
 	if done:
 		return
-	if not R.can_draw(st):
-		note = I18n.t("The stock is empty.")
-		Feedback.play("error", self)
-		render()
+	if not rules.can_draw(st):
+		_refuse(I18n.t("The stock is empty."))
 		return
 	_clear_advice()
 	_push_undo()
-	st = R.apply(st, {"t": "draw"})
+	st = rules.apply(st, {"t": "draw"})
 	moves += 1
 	note = ""
-	fly_card = R.top(st)
+	fly_card = rules.top(st)
 	if coach_step < 2:
 		coach_step = 2
 	Feedback.play("tap", self)
@@ -575,7 +587,7 @@ func tap_stock() -> void:
 
 
 func _after_move() -> void:
-	if R.won(st):
+	if rules.won(st):
 		_finish()
 	elif stuck():
 		_look_back()
@@ -594,23 +606,30 @@ func _finish() -> void:
 			best_moves = moves
 		if daily_day >= 0:
 			daily_cleared = Deals.mark(daily_cleared, daily_day)
-	coach_step = COACH.size()
+	coach_step = COACH_STEPS
 	persist()
 	render.call_deferred()
 	sheets.show_win.call_deferred()
 	_round_over()
 
 
-## A deal that was cleared or got stuck is a finished round, whatever the result. The pause
-## after it is the one place where the system review request may appear; the bridge decides,
-## and without the native plugin it does nothing.
+## A deal cleared or stuck is a finished round, whatever the result. The pause after it is the one
+## place for the system review request; the bridge decides, and does nothing without its plugin.
 func _round_over() -> void:
 	if round_counted:
 		return
 	round_counted = true
-	review.record_completion(maxi(games_played, review.completions() + 1))
+	review.record_completion(maxi(total_played(), review.completions() + 1))
 	if not instant and is_inside_tree():
 		get_tree().create_timer(REST_S).timeout.connect(at_rest)
+
+
+## Deals finished in both games: they share one review request.
+func total_played() -> int:
+	var n := games_played
+	for id in shelf:
+		n += SaveFile.int_or(shelf[id].get("games_played"), 0, 1000000, 0)
+	return n
 
 
 func at_rest() -> void:
@@ -618,7 +637,7 @@ func at_rest() -> void:
 
 
 func _push_undo() -> void:
-	undo_stack.append({"state": R.copy(st), "moves": moves})
+	undo_stack.append({"state": rules.copy(st), "moves": moves})
 	if undo_stack.size() > UNDO_DEPTH:
 		undo_stack.pop_front()
 
@@ -659,14 +678,14 @@ func hint() -> void:
 	note = ""
 	hint_asked = true
 	Feedback.play("tap", self)
-	advisor.ask(start_st, st, undo_stack, instant)
+	advisor.ask(game_id, start_st, st, undo_stack, instant)
 	render()
 
 
 ## The table is stuck: finds the last position that could still be won.
 func _look_back() -> void:
 	_clear_advice()
-	advisor.ask(start_st, st, undo_stack, instant)
+	advisor.ask(game_id, start_st, st, undo_stack, instant)
 
 
 func _on_answer() -> void:
@@ -684,14 +703,14 @@ func _on_answer() -> void:
 
 func _light(m: Dictionary) -> void:
 	hint_move = m
-	why_text = Explain.why(st, m, hint_wins)
+	why_text = Explain.why(rules, st, m, hint_wins)
 
 
 ## Only for a game saved by 1.0.0: its deal may have no winning line, or its shorter undo
 ## history may not reach back to one.
 func _light_best_guess() -> void:
-	var i := R.best_play(st)
-	if i < 0 and not R.can_draw(st):
+	var i: int = rules.best_play(st)
+	if i < 0 and not rules.can_draw(st):
 		why_text = I18n.t("No plays left. Undo, or deal again.")
 		return
 	_light({"t": "play", "i": i} if i >= 0 else {"t": "draw"})
@@ -740,15 +759,17 @@ func status_text() -> String:
 		return I18n.t("No way to win is left from here.")
 	if not hint_move.is_empty():
 		return I18n.t("Try the stock.") if hint_move["t"] == "draw" else I18n.t("Try the lit card.")
-	if coach_step < COACH.size():
-		return I18n.t(COACH[coach_step])
+	if coach_step < COACH_STEPS:
+		return I18n.t(Games.TABLE[game_id]["coach"][coach_step])
 	return ""
 
 
 func render() -> void:
 	if not is_inside_tree() or board == null or board.root == null or status == null:
 		return
-	var left := R.TAB - R.cleared(st)
+	title.text = I18n.t(Games.TABLE[game_id]["title"])
+	title.accessibility_name = title.text
+	var left: int = rules.TAB - rules.cleared(st)
 	title_sub.text = I18n.t("Daily deal · %d left · %d moves") % [left, moves] if daily_day >= 0 \
 		else I18n.t("Deal %d · %d left · %d moves") % [deal_no, left, moves]
 	status.text = status_text()
@@ -757,16 +778,8 @@ func render() -> void:
 	key_btn.visible = done or stuck()
 	key_btn.text = I18n.t("Next deal")
 	key_btn.accessibility_name = key_btn.text
-	_dress_key(back_moves() == 0)
+	PageKit.dress_key(self, key_btn, back_moves() == 0)
 	board.place_all()
-
-
-## Next deal leads, unless Go back is on the table: then that is the button to notice.
-func _dress_key(leads: bool) -> void:
-	Look.dress(key_btn, {"normal": Look.key(AMBER, 14, AMBER_EDGE, 4), "hover": Look.key(AMBER.lightened(0.08), 14, AMBER_EDGE, 4),
-		"pressed": Look.box(AMBER, 14, AMBER_EDGE, 1), "focus": Look.focus_ring(ON_FELT, 14), "ink": INK} if leads else {
-		"normal": Look.box(SLOT, 14, SLOT_EDGE, 2), "hover": Look.box(SLOT.lightened(0.06), 14, ON_FELT, 2),
-		"pressed": Look.box(FELT_DEEP, 14, SLOT_EDGE, 2), "focus": Look.focus_ring(AMBER, 14), "ink": ON_FELT}, f_ui_bold, 18)
 
 
 func face(c: int) -> CardFace:

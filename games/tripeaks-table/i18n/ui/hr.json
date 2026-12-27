@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Povećava sav tekst za četvrtinu.",
  "Uses the strongest text colours for easier reading.": "Koristi najjače boje teksta za lakše čitanje.",
  "Share anonymous usage statistics": "Dijeli anonimnu statistiku korištenja",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Šalje anonimne brojeve otvaranja aplikacije i vremena igranja na naš vlastiti poslužitelj. Isključite za prestanak slanja i brisanje s ovog uređaja."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Šalje anonimne brojeve otvaranja aplikacije i vremena igranja na naš vlastiti poslužitelj. Isključite za prestanak slanja i brisanje s ovog uređaja.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf pasijans",
+ "Each game keeps its place when you change to another.": "Svaka igra čuva svoje stanje kad prijeđete na drugu.",
+ "Clear all seven columns.": "Očisti svih sedam stupaca.",
+ "Clear all 35 cards from the seven columns.": "Skini svih 35 karata sa sedam stupaca.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Dodirni prednju kartu stupca ako je za jedan veća ili manja od karte u hrpi. As i kralj nisu susjedi.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Prednja karta: dodirni je ako je za jedan veća ili manja od karte u hrpi",
+ "Beside the pile: the two ranks that fit now": "Uz hrpu: dvije vrijednosti koje sada pristaju",
+ "Flag: this column is clear": "Zastavica: ovaj je stupac očišćen",
+ "The %s is next to the %s and clears its column.": "%s je uz %s i čisti svoj stupac.",
+ "The %s is next to the %s and frees the card behind it.": "%s je uz %s i oslobađa kartu iza sebe.",
+ "Fits: %s or %s": "Pristaje: %s ili %s",
+ "Fits: %s": "Pristaje: %s",
+ "Ace and King are not neighbours.": "As i kralj nisu susjedi."
 }

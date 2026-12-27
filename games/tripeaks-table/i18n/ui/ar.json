@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "يكبّر كل النصوص بمقدار الربع.",
  "Uses the strongest text colours for easier reading.": "يستخدم ألوان النص الأقوى لقراءة أسهل.",
  "Share anonymous usage statistics": "مشاركة إحصاءات استخدام مجهولة الهوية",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "يرسل أعدادًا مجهولة الهوية لمرات فتح التطبيق ومدة اللعب إلى خادمنا الخاص. أوقفه لإيقاف الإرسال وحذفها من هذا الجهاز."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "يرسل أعدادًا مجهولة الهوية لمرات فتح التطبيق ومدة اللعب إلى خادمنا الخاص. أوقفه لإيقاف الإرسال وحذفها من هذا الجهاز.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "الغولف",
+ "Golf Solitaire": "سوليتير الغولف",
+ "Each game keeps its place when you change to another.": "تحتفظ كل لعبة بموضعها عندما تنتقل إلى غيرها.",
+ "Clear all seven columns.": "أزل الأعمدة السبعة كلها.",
+ "Clear all 35 cards from the seven columns.": "أزل الورقات الـ35 كلها من الأعمدة السبعة.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "اضغط الورقة الأمامية في عمود إن كانت أعلى أو أدنى من ورقة الكومة بمقدار واحد. الآس والملك غير متجاورين.",
+ "Front card: tap it if it is one higher or lower than the pile card": "الورقة الأمامية: اضغط عليها إن كانت أعلى أو أدنى من ورقة الكومة بمقدار واحد",
+ "Beside the pile: the two ranks that fit now": "بجانب الكومة: الرتبتان المناسبتان الآن",
+ "Flag: this column is clear": "علم: هذا العمود فارغ",
+ "The %s is next to the %s and clears its column.": "الـ%s بجانب الـ%s وتفرغ عمودها.",
+ "The %s is next to the %s and frees the card behind it.": "الـ%s بجانب الـ%s وتحرر الورقة التي خلفها.",
+ "Fits: %s or %s": "المناسب: %s أو %s",
+ "Fits: %s": "المناسب: %s",
+ "Ace and King are not neighbours.": "الآس والملك غير متجاورين."
 }

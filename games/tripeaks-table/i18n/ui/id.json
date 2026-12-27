@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Membuat semua teks seperempat lebih besar.",
  "Uses the strongest text colours for easier reading.": "Menggunakan warna teks terkuat agar lebih mudah dibaca.",
  "Share anonymous usage statistics": "Bagikan statistik penggunaan anonim",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Mengirim hitungan anonim pembukaan aplikasi dan waktu bermain ke server kami sendiri. Matikan untuk berhenti mengirim dan menghapusnya dari perangkat ini."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Mengirim hitungan anonim pembukaan aplikasi dan waktu bermain ke server kami sendiri. Matikan untuk berhenti mengirim dan menghapusnya dari perangkat ini.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf Solitaire",
+ "Each game keeps its place when you change to another.": "Setiap permainan tersimpan saat Anda pindah ke permainan lain.",
+ "Clear all seven columns.": "Kosongkan ketujuh kolom.",
+ "Clear all 35 cards from the seven columns.": "Singkirkan semua 35 kartu dari ketujuh kolom.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Ketuk kartu terdepan di kolom jika satu tingkat lebih tinggi atau lebih rendah dari kartu tumpukan. As dan Raja tidak bertetangga.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Kartu terdepan: ketuk jika satu tingkat lebih tinggi atau lebih rendah dari kartu tumpukan",
+ "Beside the pile: the two ranks that fit now": "Di samping tumpukan: dua peringkat yang cocok sekarang",
+ "Flag: this column is clear": "Bendera: kolom ini kosong",
+ "The %s is next to the %s and clears its column.": "%s berada di sebelah %s dan mengosongkan kolomnya.",
+ "The %s is next to the %s and frees the card behind it.": "%s berada di sebelah %s dan membebaskan kartu di belakangnya.",
+ "Fits: %s or %s": "Cocok: %s atau %s",
+ "Fits: %s": "Cocok: %s",
+ "Ace and King are not neighbours.": "As dan Raja tidak bertetangga."
 }

@@ -683,8 +683,8 @@
    "keep": true
   },
   "game.tripeaks-table.blurb": {
-   "en": "A free, offline TriPeaks solitaire game for one player.",
-   "text": "Tek oyuncu için ücretsiz, çevrimdışı bir TriPeaks solitaire oyunu."
+   "en": "A free, offline card game for one player with two solitaires: TriPeaks and Golf.",
+   "text": "Tek oyuncu için ücretsiz, çevrimdışı bir kart oyunu; iki solitaire içerir: TriPeaks ve Golf."
   },
   "game.kakuro-compass.type": {
    "en": "Kakuro",

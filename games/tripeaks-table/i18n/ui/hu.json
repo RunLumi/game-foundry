@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Minden szöveget egynegyeddel nagyobbá tesz.",
  "Uses the strongest text colours for easier reading.": "A legerősebb szövegszíneket használja a könnyebb olvasásért.",
  "Share anonymous usage statistics": "Névtelen használati statisztikák megosztása",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Névtelen számlálást küld az alkalmazás megnyitásairól és a játékidőről a saját szerverünkre. Kikapcsolva leáll a küldés, és az adatok törlődnek erről az eszközről."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Névtelen számlálást küld az alkalmazás megnyitásairól és a játékidőről a saját szerverünkre. Kikapcsolva leáll a küldés, és az adatok törlődnek erről az eszközről.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Golf pasziánsz",
+ "Each game keeps its place when you change to another.": "Minden játék megtartja az állását, amikor másikra vált.",
+ "Clear all seven columns.": "Ürítsd ki mind a hét oszlopot.",
+ "Clear all 35 cards from the seven columns.": "Vedd le mind a 35 lapot a hét oszlopról.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Koppints egy oszlop elülső lapjára, ha eggyel magasabb vagy alacsonyabb az alaplapnál. Az ász és a király nem szomszédos.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Elülső lap: koppints rá, ha eggyel magasabb vagy alacsonyabb az alaplapnál",
+ "Beside the pile: the two ranks that fit now": "Az alaplap mellett: a két most illő érték",
+ "Flag: this column is clear": "Zászló: ez az oszlop üres",
+ "The %s is next to the %s and clears its column.": "A %s a %s mellett van, és kiüríti az oszlopát.",
+ "The %s is next to the %s and frees the card behind it.": "A %s a %s mellett van, és felszabadítja a mögötte lévő lapot.",
+ "Fits: %s or %s": "Illik: %s vagy %s",
+ "Fits: %s": "Illik: %s",
+ "Ace and King are not neighbours.": "Az ász és a király nem szomszédos."
 }

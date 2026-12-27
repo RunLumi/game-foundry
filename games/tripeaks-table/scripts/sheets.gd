@@ -1,8 +1,10 @@
 extends RefCounted
-## TriPeaks Table sheets: the "?" help sheet (rules in three illustrated steps, a key to
+## The sheets of both games: the "?" help sheet (rules in three illustrated steps, a key to
 ## every mark, and "Why?" for the last hint), the menu and the deal-cleared sheet.
 
 const R = preload("res://scripts/rules.gd")
+const Games = preload("res://scripts/games.gd")
+const GolfMarks = preload("res://scripts/golf_marks.gd")
 const Look = preload("res://scripts/kit/skin.gd")
 const Feedback = preload("res://scripts/kit/feedback.gd")
 const CardFace = preload("res://scripts/kit/card_face.gd")
@@ -27,6 +29,7 @@ const PRIVACY_URL := "https://runlumi.app/games/privacy/"
 const SUPPORT_URL := "https://runlumi.app/games/tripeaks-table/"
 
 var host = null
+var page := ""  # the sheet that is open: help, menu, language or win; "" when none is
 var help_root: Control = null
 var help_return: Control = null
 ## Opens the menu's web links. Tests replace it to capture the address.
@@ -44,6 +47,19 @@ func close_sheets() -> void:
 		c.queue_free()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	help_root = null
+	page = ""
+
+
+func is_open() -> bool:
+	return page != ""
+
+
+## One step back: the language list returns to the menu, any other sheet closes.
+func back() -> void:
+	if page == "language":
+		open_menu(true)
+	else:
+		_close_and_return()
 
 
 func _sheet(scrollable: bool = true) -> VBoxContainer:
@@ -104,6 +120,17 @@ func _button(parent: Node, text: String, cb: Callable, primary: bool = false) ->
 	return b
 
 
+## The mark on the chosen button, drawn: the bundled fonts have no tick.
+class Tick extends Control:
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	func _draw() -> void:
+		var c := Vector2(size.x - 22.0, size.y / 2.0)
+		draw_polyline(PackedVector2Array([c + Vector2(-7, 0), c + Vector2(-2, 5), c + Vector2(8, -6)]), INK, 3.0, true)
+
+
 func _close_and_return() -> void:
 	var back := help_return
 	help_return = null
@@ -121,8 +148,22 @@ func open_help() -> void:
 	help_return = host.help_btn
 	var v := _sheet()
 	help_root = v
+	page = "help"
 	v.name = "HelpSheet"
 	Look.label(v, I18n.t("How to play"), host.f_title, 28, INK)
+	if host.game_id == Games.GOLF:
+		_golf_rules(v)
+	else:
+		_peak_rules(v)
+	Look.label(v, I18n.t("Why?"), host.f_title, 22, INK)
+	var why := Look.label(v, host.why_text if host.why_text != "" else I18n.t(NO_HINT), host.f_ui, 18, INK)
+	why.name = "WhyLabel"
+	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var close := _button(v, I18n.t("Close"), _close_and_return, true)
+	_focus_later(close)
+
+
+func _peak_rules(v: VBoxContainer) -> void:
 	_step(v, 1, I18n.t("Clear all 28 cards from the three peaks."), _illus_peak())
 	_step(v, 2, I18n.t("Tap an open card that is one higher or lower than the pile card. Ace and King are neighbours."), _illus_match())
 	_step(v, 3, I18n.t("Nothing fits? Tap the stock to turn a new pile card."), _illus_stock())
@@ -134,12 +175,20 @@ func open_help() -> void:
 	_key(v, _mini(5, true), I18n.t("Lit outline: the hint's card"))
 	_key(v, _back_icon(), I18n.t("Go back: returns to the last place where the deal can still be won"))
 	_key(v, _pips_icon(), I18n.t("Run pips: cards cleared in a row since the last stock turn"))
-	Look.label(v, I18n.t("Why?"), host.f_title, 22, INK)
-	var why := Look.label(v, host.why_text if host.why_text != "" else I18n.t(NO_HINT), host.f_ui, 18, INK)
-	why.name = "WhyLabel"
-	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var close := _button(v, I18n.t("Close"), _close_and_return, true)
-	_focus_later(close)
+
+
+func _golf_rules(v: VBoxContainer) -> void:
+	_step(v, 1, I18n.t("Clear all 35 cards from the seven columns."), _illus_column())
+	_step(v, 2, I18n.t("Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours."), _illus_match())
+	_step(v, 3, I18n.t("Nothing fits? Tap the stock to turn a new pile card."), _illus_stock())
+	Look.label(v, I18n.t("Key"), host.f_title, 22, INK)
+	_key(v, _mini(33), I18n.t("Front card: tap it if it is one higher or lower than the pile card"))
+	_key(v, _pile_icon(), I18n.t("Pile card: the card you match"))
+	_key(v, _fits_icon(), I18n.t("Beside the pile: the two ranks that fit now"))
+	_key(v, _stock_icon(), I18n.t("Stock: the number left. Tap to turn the next pile card"))
+	_key(v, _mini(5, true), I18n.t("Lit outline: the hint's card"))
+	_key(v, _back_icon(), I18n.t("Go back: returns to the last place where the deal can still be won"))
+	_key(v, FlagIcon.new(), I18n.t("Flag: this column is clear"))
 
 
 func _step(v: VBoxContainer, n: int, text: String, art: Control) -> void:
@@ -177,7 +226,7 @@ func _mini(c: int, lifted: bool = false, down: bool = false) -> CardFace:
 ## right side in right-to-left languages.
 class TinyPeak extends Container:
 	const CARD := Vector2(40, 56)
-	const SPOTS := [Vector2(36, 0), Vector2(0, 26), Vector2(72, 26)]
+	var spots := [Vector2(36, 0), Vector2(0, 26), Vector2(72, 26)]
 
 	func _init() -> void:
 		custom_minimum_size = Vector2(112, 84)
@@ -185,7 +234,7 @@ class TinyPeak extends Container:
 	func _notification(what: int) -> void:
 		if what == NOTIFICATION_SORT_CHILDREN:
 			for k in get_child_count():
-				fit_child_in_rect(get_child(k), Rect2(SPOTS[k], CARD))
+				fit_child_in_rect(get_child(k), Rect2(spots[k], CARD))
 
 
 func _illus_peak() -> Control:
@@ -193,6 +242,35 @@ func _illus_peak() -> Control:
 	for c in [33, 4, 20]:
 		box.add_child(_mini(c, false, true))
 	return box
+
+
+## The front of a Golf column: three open cards, one in front of the other.
+func _illus_column() -> Control:
+	var box := TinyPeak.new()
+	box.spots = [Vector2(0, 0), Vector2(0, 24), Vector2(0, 48)]
+	box.custom_minimum_size = Vector2(40, 106)
+	for c in [33, 4, 20]:
+		box.add_child(_mini(c))
+	return box
+
+
+func _fits_icon() -> Control:
+	var f := GolfMarks.FitMarks.new()
+	f.font = host.f_num
+	f.ink = INK
+	f.edge = SOFT_INK
+	f.ranks = [["6", -1], ["8", 1]]
+	f.custom_minimum_size = Vector2(76, 48)
+	return f
+
+
+class FlagIcon extends Control:
+	func _init() -> void:
+		custom_minimum_size = Vector2(48, 52)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		GolfMarks.Flag.plant(self, Vector2(18, 46), 42.0, 1.0, INK, AMBER_EDGE)
 
 
 func _illus_match() -> Control:
@@ -225,7 +303,7 @@ func _stock_icon() -> Control:
 	var p := Panel.new()
 	p.custom_minimum_size = Vector2(40, 56)
 	p.add_theme_stylebox_override("panel", Look.box(BACK, 6, BACK_INK, 1))
-	var l := Look.label(p, "23", host.f_num, 18, BACK_INK, HORIZONTAL_ALIGNMENT_CENTER)
+	var l := Look.label(p, str(host.rules.STOCK_START), host.f_num, 18, BACK_INK, HORIZONTAL_ALIGNMENT_CENTER)
 	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -269,7 +347,9 @@ func _key(v: VBoxContainer, icon: Control, text: String) -> void:
 func open_menu(focus_language: bool = false) -> void:
 	help_return = host.menu_btn
 	var v := _sheet()
+	page = "menu"
 	Look.label(v, I18n.t("TriPeaks Table"), host.f_title, 28, INK)
+	_game_picker(v)
 	_daily_block(v)
 	if host.games_played > 0:
 		var stats := I18n.t("Deals %d · won %d") % [host.games_played, host.games_won]
@@ -290,7 +370,7 @@ func open_menu(focus_language: bool = false) -> void:
 		_button(v, I18n.t("Previous deal"), func() -> void:
 			close_sheets()
 			host.previous_deal()).name = "PreviousButton"
-	if Deals.winnable(host.deal_no):  # a game saved by 1.0.0 can be on a deal that cannot
+	if host.deals.winnable(host.deal_no):  # a game saved by 1.0.0 can be on a deal that cannot
 		_text(v, I18n.t("Every deal here can be won. Deals that cannot are left out."), host.f_ui, 16, SOFT_INK).name = "WinnableLine"
 	v.add_child(_switch("ReduceMotionToggle", I18n.t("Reduce motion"), host.reduced_motion, func(on: bool) -> void:
 		host.reduced_motion = on
@@ -312,6 +392,22 @@ func open_menu(focus_language: bool = false) -> void:
 	_button(v, I18n.t("Privacy policy"), func() -> void: open_url.call(PRIVACY_URL)).name = "PrivacyButton"
 	_button(v, I18n.t("Support"), func() -> void: open_url.call(SUPPORT_URL)).name = "SupportButton"
 	_button(v, I18n.t("Close"), _close_and_return, true)
+
+
+## TriPeaks or Golf. The chosen one carries a tick, not only a colour.
+func _game_picker(v: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	v.add_child(row)
+	for id in Games.IDS:
+		var on: bool = host.game_id == id
+		var text := I18n.t(Games.TABLE[id]["name"])
+		var b := _button(row, text, func() -> void: host.change_game(id), on)
+		if on:
+			b.add_child(Tick.new())
+		b.name = "Game_" + id
+		b.accessibility_name = I18n.t("%s, chosen") % text if on else text
+	_text(v, I18n.t("Each game keeps its place when you change to another."), host.f_ui, 16, SOFT_INK)
 
 
 ## Today's deal and the last seven days: a ticked disc for each daily deal cleared, an open
@@ -370,12 +466,13 @@ func open_languages() -> void:
 	I18n.attach_fallbacks([host.f_ui, host.f_ui_bold, host.f_title, host.f_num], true)
 	var v := _sheet()
 	v.name = "LanguageSheet"
+	page = "language"
 	Look.label(v, I18n.t("Language"), host.f_title, 28, INK)
 	var chosen: Button = null
 	for pair in [["", I18n.t("Device language")]] + I18n.offered():
 		var code: String = pair[0]
 		var on: bool = host.lang == code
-		var b := _button(v, pair[1] + (" ✓" if on else ""), func() -> void:
+		var b := _button(v, pair[1], func() -> void:
 			if host.lang != code:
 				host.set_language(code)
 			host.sheets.open_menu(true), on)
@@ -383,6 +480,7 @@ func open_languages() -> void:
 		b.accessibility_name = I18n.t("%s, chosen") % pair[1] if on else str(pair[1])
 		if on:
 			chosen = b
+			b.add_child(Tick.new())
 	_button(v, I18n.t("Back"), func() -> void: open_menu(true))
 	if chosen != null:
 		_focus_later(chosen)
@@ -411,6 +509,7 @@ func show_win() -> void:
 	if not host.done:
 		return
 	var v := _sheet(false)
+	page = "win"
 	var daily: bool = host.daily_day >= 0
 	var title := _text(v, I18n.t("Daily deal cleared") if daily else I18n.t("Deal %d cleared") % host.deal_no, host.f_title, 30, INK, HORIZONTAL_ALIGNMENT_CENTER)
 	title.accessibility_name = title.text

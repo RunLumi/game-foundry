@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Μεγαλώνει όλο το κείμενο κατά ένα τέταρτο.",
  "Uses the strongest text colours for easier reading.": "Χρησιμοποιεί τα πιο έντονα χρώματα κειμένου για ευκολότερη ανάγνωση.",
  "Share anonymous usage statistics": "Κοινοποίηση ανώνυμων στατιστικών χρήσης",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Στέλνει ανώνυμες μετρήσεις ανοιγμάτων της εφαρμογής και χρόνου παιχνιδιού στον δικό μας διακομιστή. Απενεργοποιήστε το για να σταματήσει η αποστολή και να διαγραφούν από αυτή τη συσκευή."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Στέλνει ανώνυμες μετρήσεις ανοιγμάτων της εφαρμογής και χρόνου παιχνιδιού στον δικό μας διακομιστή. Απενεργοποιήστε το για να σταματήσει η αποστολή και να διαγραφούν από αυτή τη συσκευή.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Γκολφ",
+ "Golf Solitaire": "Γκολφ σολιτέρ",
+ "Each game keeps its place when you change to another.": "Κάθε παιχνίδι διατηρείται όταν αλλάζετε σε άλλο.",
+ "Clear all seven columns.": "Καθάρισε και τις επτά στήλες.",
+ "Clear all 35 cards from the seven columns.": "Αφαίρεσε και τα 35 χαρτιά από τις επτά στήλες.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Πάτα το μπροστινό χαρτί μιας στήλης αν είναι ένα νούμερο πιο ψηλά ή πιο χαμηλά από το χαρτί της στοίβας. Άσος και ρήγας δεν είναι γείτονες.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Μπροστινό χαρτί: πάτα το αν είναι ένα νούμερο πιο ψηλά ή πιο χαμηλά από το χαρτί της στοίβας",
+ "Beside the pile: the two ranks that fit now": "Δίπλα στη στοίβα: οι δύο αξίες που ταιριάζουν τώρα",
+ "Flag: this column is clear": "Σημαιάκι: αυτή η στήλη καθάρισε",
+ "The %s is next to the %s and clears its column.": "Το %s είναι δίπλα στο %s και καθαρίζει τη στήλη του.",
+ "The %s is next to the %s and frees the card behind it.": "Το %s είναι δίπλα στο %s και ελευθερώνει το χαρτί πίσω του.",
+ "Fits: %s or %s": "Ταιριάζει: %s ή %s",
+ "Fits: %s": "Ταιριάζει: %s",
+ "Ace and King are not neighbours.": "Άσος και ρήγας δεν είναι γείτονες."
 }

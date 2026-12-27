@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "تمام متن کو ایک چوتھائی بڑا کرتا ہے۔",
  "Uses the strongest text colours for easier reading.": "آسانی سے پڑھنے کے لیے گہرے ترین متنی رنگ استعمال کرتا ہے۔",
  "Share anonymous usage statistics": "گمنام استعمال کے اعداد و شمار شیئر کریں",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ایپ کھلنے اور کھیلنے کے وقت کی گمنام گنتی ہمارے اپنے سرور کو بھیجتا ہے۔ بھیجنا روکنے اور اس آلے سے حذف کرنے کے لیے اسے بند کریں۔"
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ایپ کھلنے اور کھیلنے کے وقت کی گمنام گنتی ہمارے اپنے سرور کو بھیجتا ہے۔ بھیجنا روکنے اور اس آلے سے حذف کرنے کے لیے اسے بند کریں۔",
+ "TriPeaks": "TriPeaks",
+ "Golf": "گالف",
+ "Golf Solitaire": "گالف سولیٹیئر",
+ "Each game keeps its place when you change to another.": "دوسرے کھیل پر جانے سے ہر کھیل وہیں رہتا ہے۔",
+ "Clear all seven columns.": "ساتوں کالم خالی کریں۔",
+ "Clear all 35 cards from the seven columns.": "ساتوں کالموں سے تمام 35 کارڈ ہٹائیں۔",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "کالم کا سامنے والا کارڈ ٹیپ کریں اگر وہ ڈھیر والے کارڈ سے ایک درجہ اوپر یا نیچے ہو۔ ایس اور بادشاہ پڑوسی نہیں ہیں۔",
+ "Front card: tap it if it is one higher or lower than the pile card": "سامنے والا کارڈ: اگر ڈھیر والے کارڈ سے ایک درجہ اوپر یا نیچے ہے تو ٹیپ کریں",
+ "Beside the pile: the two ranks that fit now": "ڈھیر کے ساتھ: وہ دو درجے جو اب فِٹ ہوتے ہیں",
+ "Flag: this column is clear": "جھنڈی: یہ کالم خالی ہے",
+ "The %s is next to the %s and clears its column.": "%s، %s کے ساتھ ہے اور اپنا کالم خالی کرتا ہے۔",
+ "The %s is next to the %s and frees the card behind it.": "%s، %s کے ساتھ ہے اور پیچھے والا کارڈ آزاد کرتا ہے۔",
+ "Fits: %s or %s": "فِٹ: %s یا %s",
+ "Fits: %s": "فِٹ: %s",
+ "Ace and King are not neighbours.": "ایس اور بادشاہ پڑوسی نہیں ہیں۔"
 }

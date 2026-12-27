@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Aumenta todo o texto em um quarto.",
  "Uses the strongest text colours for easier reading.": "Usa as cores de texto mais fortes para facilitar a leitura.",
  "Share anonymous usage statistics": "Compartilhar estatísticas de uso anônimas",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia contagens anônimas de aberturas do app e do tempo de jogo para o nosso próprio servidor. Desative para parar o envio e apagá-las deste dispositivo."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia contagens anônimas de aberturas do app e do tempo de jogo para o nosso próprio servidor. Desative para parar o envio e apagá-las deste dispositivo.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Paciência Golf",
+ "Each game keeps its place when you change to another.": "Cada jogo guarda sua partida quando você muda para outro.",
+ "Clear all seven columns.": "Limpe as sete colunas.",
+ "Clear all 35 cards from the seven columns.": "Remova as 35 cartas das sete colunas.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Toque na carta da frente de uma coluna se for uma a mais ou a menos que a carta da pilha. Ás e rei não são vizinhos.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Carta da frente: toque nela se for uma a mais ou a menos que a carta da pilha",
+ "Beside the pile: the two ranks that fit now": "Ao lado da pilha: os dois valores que encaixam agora",
+ "Flag: this column is clear": "Bandeira: esta coluna está limpa",
+ "The %s is next to the %s and clears its column.": "O %s está ao lado do %s e limpa a coluna.",
+ "The %s is next to the %s and frees the card behind it.": "O %s está ao lado do %s e libera a carta de trás.",
+ "Fits: %s or %s": "Encaixam: %s ou %s",
+ "Fits: %s": "Encaixa: %s",
+ "Ace and King are not neighbours.": "Ás e rei não são vizinhos."
 }

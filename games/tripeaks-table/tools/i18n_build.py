@@ -21,7 +21,7 @@ GAME = Path(__file__).resolve().parents[1]
 UI = GAME / "i18n" / "ui"
 PLACEHOLDER = re.compile(r"%0?\d*[ds]")
 # Words that may stay the same as English in a translation (names, symbols, loanwords).
-SAME_OK = {"TriPeaks Table", "Menu", "Hint", "Status", "Key", "Sound", "Language"}
+SAME_OK = {"TriPeaks Table", "TriPeaks", "Golf", "Golf Solitaire", "Menu", "Hint", "Status", "Key", "Sound", "Language"}
 # Words that really are the same in that language (card names as in Pyramid Table).
 SAME_IN = {
     "da": {"Support", "Vibration"}, "de": {"Support", "Vibration"}, "sv": {"Support", "Vibration"}, "fr": {"Vibration"},

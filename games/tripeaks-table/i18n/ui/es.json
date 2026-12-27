@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Aumenta todo el texto un cuarto.",
  "Uses the strongest text colours for easier reading.": "Usa los colores de texto más intensos para leer mejor.",
  "Share anonymous usage statistics": "Compartir estadísticas de uso anónimas",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envía recuentos anónimos de aperturas de la app y tiempo de juego a nuestro propio servidor. Desactívalo para dejar de enviarlos y borrarlos de este dispositivo."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envía recuentos anónimos de aperturas de la app y tiempo de juego a nuestro propio servidor. Desactívalo para dejar de enviarlos y borrarlos de este dispositivo.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Solitario Golf",
+ "Each game keeps its place when you change to another.": "Cada juego guarda su partida cuando cambias a otro.",
+ "Clear all seven columns.": "Despeja las siete columnas.",
+ "Clear all 35 cards from the seven columns.": "Quita las 35 cartas de las siete columnas.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Toca la carta delantera de una columna si es una más alta o más baja que la carta de la pila. El as y el rey no son vecinos.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Carta delantera: tócala si es una más alta o más baja que la carta de la pila",
+ "Beside the pile: the two ranks that fit now": "Junto a la pila: los dos valores que encajan ahora",
+ "Flag: this column is clear": "Banderín: esta columna está despejada",
+ "The %s is next to the %s and clears its column.": "El %s está junto al %s y despeja su columna.",
+ "The %s is next to the %s and frees the card behind it.": "El %s está junto al %s y libera la carta de detrás.",
+ "Fits: %s or %s": "Encajan: %s o %s",
+ "Fits: %s": "Encaja: %s",
+ "Ace and King are not neighbours.": "El as y el rey no son vecinos."
 }

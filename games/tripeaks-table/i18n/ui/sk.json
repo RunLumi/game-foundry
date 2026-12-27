@@ -92,5 +92,20 @@
  "Makes all text a quarter larger.": "Zväčší všetok text o štvrtinu.",
  "Uses the strongest text colours for easier reading.": "Používa najsilnejšie farby textu pre ľahšie čítanie.",
  "Share anonymous usage statistics": "Zdieľať anonymné štatistiky používania",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Odosiela anonymné počty spustení aplikácie a času hrania na náš vlastný server. Vypnutím odosielanie zastavíte a údaje z tohto zariadenia vymažete."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Odosiela anonymné počty spustení aplikácie a času hrania na náš vlastný server. Vypnutím odosielanie zastavíte a údaje z tohto zariadenia vymažete.",
+ "TriPeaks": "TriPeaks",
+ "Golf": "Golf",
+ "Golf Solitaire": "Pasiansa Golf",
+ "Each game keeps its place when you change to another.": "Každá hra si pamätá svoj stav, keď prejdete na inú.",
+ "Clear all seven columns.": "Vyčistite všetkých sedem stĺpcov.",
+ "Clear all 35 cards from the seven columns.": "Odoberte všetkých 35 kariet zo siedmich stĺpcov.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Klepnite na prednú kartu stĺpca, ak je o jednu vyššia alebo nižšia než karta na hromádke. Eso a kráľ nie sú susedia.",
+ "Front card: tap it if it is one higher or lower than the pile card": "Predná karta: klepnite, ak je o jednu vyššia alebo nižšia než karta na hromádke",
+ "Beside the pile: the two ranks that fit now": "Vedľa hromádky: dve hodnoty, ktoré teraz sedia",
+ "Flag: this column is clear": "Vlajka: tento stĺpec je prázdny",
+ "The %s is next to the %s and clears its column.": "%s je vedľa %s a vyčistí svoj stĺpec.",
+ "The %s is next to the %s and frees the card behind it.": "%s je vedľa %s a uvoľní kartu za sebou.",
+ "Fits: %s or %s": "Sedí: %s alebo %s",
+ "Fits: %s": "Sedí: %s",
+ "Ace and King are not neighbours.": "Eso a kráľ nie sú susedia."
 }
