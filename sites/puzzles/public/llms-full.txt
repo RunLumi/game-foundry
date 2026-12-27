@@ -160,7 +160,7 @@ Questions:
 URL: https://runlumi.app/games/hearts-table/
 Available: App Store (https://apps.apple.com/us/app/id6846689784); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.heartstable)
 
-Hearts Table is a free, offline Hearts card game for one player. You play against three computer players, each for itself, with no partners. Before each hand you pass three cards, and the lowest score wins when someone reaches 100 points, or 50 in a short game. Taking all 26 points shoots the moon. There are no ads, no timer, no wagers and no account.
+Hearts Table is a free, offline Hearts card game for one player. You play against three computer players, each for itself. Before each hand you pass three cards, and the lowest score wins when someone reaches 100 points, or 50 in a short game. After a hand you can see all four hands, the cards everyone passed and the reason for each computer card, then play the same deal again as practice. No ads, no timer, no wagers and no account.
 
 How to play:
 1. Before each hand, pass three cards to the left, then to the right, then across. Every fourth hand has no pass, so you keep your cards.
@@ -176,23 +176,27 @@ What does shooting the moon mean? Taking every heart and the queen of spades in 
 Which Hearts rules does this build use? Hearts Table plays four players, each for themselves, with 52 cards and no trumps. It uses the pass of three cards to the left, right and across, with no pass on every fourth hand. The two of clubs leads the first trick. A tie for the lowest score plays on.
 
 Features:
+- Play this deal again: the same cards, as practice. Your score stays as it is
+- The computer players notice a moon shot and try to stop it
 - The hearts and the queen you have taken show under each name, so you always know the damage
 - An arrow shows where your three cards go this hand
 - Every hand ends with a short scoring sheet, lowest score first
 - An optional hint shows the card on the table; tap ? to see why it is a good play
 - A small crescent shows when one player has every point so far and may shoot the moon
 - Undo any card you played
+- Last trick shows the cards just played and who won them
 - Play to 100, or a short game to 50
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every card
-- Menus, rules and hints in 76 languages
+- Game text in 76 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - When you pass, send away the queen of spades if you hold it, and high spades if you hold few of them.
 - When you cannot follow suit, discard a high heart or the queen of spades if you can, since those are the cards that score.
 - Keep an eye on the queen of spades. Once it has been played, that hand's biggest risk is gone, so play your high spades carefully until then.
-- If you are unsure of a card, press Hint to see the card on the table, then tap ? and Why? to read the reason.
+- If you are unsure of a card, tap the lamp to see the suggested card on the table, then tap ? and read Why? for the reason.
+- When one player has every point so far, keep your hearts back and take a trick with a point or two in it if you can. The computer players do the same to you.
 
 Questions:
 - Is Hearts Table free? Yes. Hearts Table is free to download and play. There are no ads, no in-app purchases and no subscription.
@@ -201,7 +205,9 @@ Questions:
 - Does Hearts Table collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Hearts Table has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Hearts Table? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Who do I play against in Hearts Table? Three computer players, West, North and East, each playing for itself. There are no teams, so the lowest score alone wins.
-- What do the marks on the table mean? The hearts you have taken show under your name. A Q♠ pill means that player took the queen of spades, which is 13 points. A gold border marks the lowest score, and a hollow heart means hearts are not broken yet.
+- What do the marks on the table mean? The hearts you have taken show under your name. A red pill with Q and a spade means that player took the queen of spades, which is 13 points. A gold border marks the lowest score, and a hollow heart means hearts are not broken yet.
+- Do the computer players gang up on me? Each one plays for itself and sees only its own cards, the cards already played and the points taken. They do act together in one case: when any player has every point so far, the others try to stop the moon. When the hand is over, choose See how it was played to read the reason for every computer card. The reasons wait until the end of the hand because they could give cards away.
+- Can I play the same deal again? Yes. After a hand, choose Play this deal again. You get the same thirteen cards and the same passing direction as practice, so you can pass three other cards. The score and your record do not change.
 - What happens if two players share the lowest score? The game does not end on a tie for lowest. Play goes on until one player has the lowest score alone.
 - Is the game in my language? The menus and help are offered in 76 languages. Every language other than English is a machine draft that a native speaker has not yet checked.
 

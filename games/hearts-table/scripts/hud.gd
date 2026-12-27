@@ -10,6 +10,7 @@ const Look = preload("res://scripts/kit/skin.gd")
 const Pips = preload("res://scripts/pips.gd")
 const TableLayout = preload("res://scripts/table.gd")
 const I18n = preload("res://scripts/i18n.gd")
+const Marks = preload("res://scripts/marks.gd")
 const Display = preload("res://scripts/kit/display.gd")
 
 const FELT := Color("#3A1D29")
@@ -28,6 +29,7 @@ const SHADOW := Color(0, 0, 0, 0.35)
 
 var host = null
 var built := false
+var title: Label
 var title_sub: Label
 var help_btn: Button
 var menu_btn: Button
@@ -37,7 +39,11 @@ var heart_badge: Control
 var pass_arrow: Control
 var status: Label
 var undo_btn: Button
+var undo_icon: Marks.Icon
 var hint_btn: Button
+var hint_icon: Marks.Icon
+var last_btn: Button
+var last_icon: Marks.Icon
 var key_btn: Button
 
 
@@ -45,47 +51,41 @@ func _init(h) -> void:
 	host = h
 
 
-func _ghost_button(text: String, a11y: String, w: float, max_w: float = 124.0) -> Button:
+func _ghost_button(text: String, a11y: String, w: float) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 48)
+	b.custom_minimum_size = Vector2(w, 52)  # 44 px on a 320 px wide phone
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	# The button grows to fit its word (up to max_w), so "メニュー" never breaks mid-word;
-	# anything longer wraps inside the button instead of widening the page.
-	var fs := 18
-	var text_w: float = (host.f_ui_bold as Font).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	if text_w + 26.0 > max_w:
-		fs = 16  # one step down, never below the 16 px floor
-		text_w = (host.f_ui_bold as Font).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	b.custom_minimum_size.x = clampf(ceilf(text_w) + 26.0, w, maxf(w, max_w))
-	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Look.dress(b, {"normal": Look.box(Color(0, 0, 0, 0), 24, ON_FELT.darkened(0.25), 2),
 		"hover": Look.box(CHIP, 24, ON_FELT, 2), "pressed": Look.box(GOLD, 24, GOLD_EDGE, 2),
 		"disabled": Look.box(Color(0, 0, 0, 0), 24, ON_FELT.darkened(0.6), 2),
-		"focus": Look.focus_ring(GOLD, 24), "ink": ON_FELT, "ink_disabled": ON_FELT.darkened(0.45)}, host.f_ui_bold, fs)
+		"focus": Look.focus_ring(GOLD, 24), "ink": ON_FELT, "ink_disabled": ON_FELT.darkened(0.45)}, host.f_ui_bold, 18)
 	return b
 
 
 func build_header(page: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
+	row.layout_direction = I18n.direction()
 	row.add_theme_constant_override("separation", 8)
 	page.add_child(row)
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", -2)
 	row.add_child(titles)
-	var title := Look.label(titles, I18n.t("Hearts Table"), host.f_title, 28, ON_FELT)
-	title.accessibility_name = I18n.t("Hearts Table")
+	title = Look.label(titles, "Hearts Table", host.f_title, 26, ON_FELT)
+	title.accessibility_name = "Hearts Table"
 	title_sub = Look.label(titles, "", host.f_ui, 16, ON_FELT.darkened(0.1))
-	help_btn = _ghost_button("?", I18n.t("Help"), 48)
-	help_btn.add_theme_font_override("font", host.f_title)
-	help_btn.add_theme_font_size_override("font_size", 24)
+	help_btn = _ghost_button("?", I18n.t("Help"), 52)
+	# Without fallbacks: a tall script (Burmese) would stretch the round button.
+	help_btn.add_theme_font_override("font", Look.font("res://fonts/Fraunces-Variable.ttf", 700))
+	help_btn.add_theme_font_size_override("font_size", 20)
 	help_btn.pressed.connect(func() -> void:
 		host.motion.press(help_btn)
 		host.sheets.open_help())
 	row.add_child(help_btn)
-	menu_btn = _ghost_button(I18n.t("Menu"), I18n.t("Open menu"), 84, 136)
+	menu_btn = _ghost_button("", I18n.t("Open menu"), 52)
+	menu_btn.add_child(Marks.Icon.new("menu", ON_FELT))
 	menu_btn.pressed.connect(func() -> void:
 		host.motion.press(menu_btn)
 		host.sheets.open_menu())
@@ -94,6 +94,7 @@ func build_header(page: VBoxContainer) -> void:
 
 func build_scores(page: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
+	row.layout_direction = I18n.direction()
 	row.add_theme_constant_override("separation", 6)
 	page.add_child(row)
 	for s in 4:
@@ -110,6 +111,7 @@ func build_scores(page: VBoxContainer) -> void:
 		name_l.clip_text = true
 		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		name_l.custom_minimum_size.x = 1
+		name_l.accessibility_name = name_l.text
 		# The crescent floats in the name row's right corner, so showing it never moves the name.
 		var moon := MoonMark.new()
 		moon.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
@@ -142,7 +144,7 @@ func build_table(table: Control) -> void:
 	table.add_child(felt)
 	for s in [1, 2, 3]:
 		var box := PanelContainer.new()
-		box.add_theme_stylebox_override("panel", Look.box(CHIP, 12, CHIP_EDGE, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(8, 6, 8, 6)))
+		box.add_theme_stylebox_override("panel", Look.box(CHIP, 12, CHIP_EDGE, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(4, 4, 4, 4)))
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.custom_minimum_size = Vector2(TableLayout.CHIP_W, 0)
 		table.add_child(box)
@@ -151,11 +153,11 @@ func build_table(table: Control) -> void:
 		name_l.clip_text = true
 		name_l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		name_l.custom_minimum_size.x = 1
+		name_l.accessibility_name = name_l.text
 		chips[s] = {"box": box, "name": name_l}
 	heart_badge = HeartBadge.new()
 	heart_badge.ink = ON_FELT
 	heart_badge.lit = GOLD
-	heart_badge.font = host.f_num
 	heart_badge.size = Vector2(36, 36)
 	table.add_child(heart_badge)
 	pass_arrow = PassArrow.new()
@@ -169,27 +171,44 @@ func build_table(table: Control) -> void:
 func build_status(page: VBoxContainer) -> void:
 	status = Look.label(page, "", host.f_ui_bold, 18, ON_FELT, HORIZONTAL_ALIGNMENT_CENTER)
 	status.custom_minimum_size.y = 30
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	status.accessibility_name = I18n.t("Status")
 
 
 func build_actions(page: VBoxContainer) -> void:
 	var row := HBoxContainer.new()
+	row.layout_direction = I18n.direction()
+	row.custom_minimum_size.y = 60
 	row.add_theme_constant_override("separation", 8)
 	page.add_child(row)
-	undo_btn = _ghost_button(I18n.t("Undo"), I18n.t("Undo"), 84)
+	undo_btn = _ghost_button("", I18n.t("Undo"), 52)
+	undo_icon = Marks.Icon.new("undo", ON_FELT)
+	undo_btn.add_child(undo_icon)
 	undo_btn.pressed.connect(func() -> void:
 		host.motion.press(undo_btn)
 		host.undo())
 	row.add_child(undo_btn)
-	hint_btn = _ghost_button(I18n.t("Hint"), I18n.t("Hint"), 84)
+	hint_btn = _ghost_button("", I18n.t("Hint"), 52)
+	hint_icon = Marks.Icon.new("hint", ON_FELT)
+	hint_btn.add_child(hint_icon)
 	hint_btn.pressed.connect(func() -> void:
 		host.motion.press(hint_btn)
 		host.hint())
 	row.add_child(hint_btn)
+	last_btn = _ghost_button("", I18n.t("Last trick"), 52)
+	last_icon = Marks.Icon.new("last", ON_FELT)
+	last_btn.add_child(last_icon)
+	last_btn.pressed.connect(func() -> void:
+		host.motion.press(last_btn)
+		if host.phase == "hand_end" and not host.hand_log.is_empty():
+			host.sheets.open_review(13)
+		else:
+			host.sheets.open_last_trick())
+	row.add_child(last_btn)
 	key_btn = Button.new()
-	key_btn.custom_minimum_size = Vector2(0, 52)
+	key_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a second line, never a wider row
+	key_btn.custom_minimum_size = Vector2(0, 56)
 	key_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	key_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Look.dress(key_btn, {"normal": Look.key(KEY, 14, KEY_EDGE, 4), "hover": Look.key(KEY.lightened(0.08), 14, KEY_EDGE, 4),
 		"pressed": Look.box(KEY_EDGE, 14, KEY_EDGE, 1), "disabled": Look.box(Color("#5A3443"), 14, Color("#5A3443"), 1),
 		"focus": Look.focus_ring(ON_FELT, 14), "ink": INK, "ink_disabled": ON_FELT}, host.f_ui_bold, 20)
@@ -213,7 +232,7 @@ func _on_key() -> void:
 
 func render() -> void:
 	var phase: String = host.phase
-	title_sub.text = I18n.t("Hand %d · to %d") % [host.hand_no, host.target]
+	title_sub.text = I18n.t("Practice: the score stays.") if host.practice else I18n.t("Hand %d · to %d") % [host.hand_no, host.target]
 	var lo := 999999
 	for s in 4:
 		lo = mini(lo, int(host.scores[s]))
@@ -239,7 +258,11 @@ func render() -> void:
 		pass_arrow.set_dir(host.pass_dir)
 	status.text = host.status_text()
 	undo_btn.disabled = not host.can_undo()
+	undo_icon.set_lit(not undo_btn.disabled)
 	hint_btn.disabled = not ((phase == "pass" or phase == "play") and host.turn == 0)
+	hint_icon.set_lit(not hint_btn.disabled)
+	last_btn.disabled = host.last_trick().is_empty()
+	last_icon.set_lit(not last_btn.disabled)
 	key_btn.disabled = false
 	match phase:
 		"pass":
@@ -257,8 +280,7 @@ func render() -> void:
 	_fit_key_text()
 
 
-## The key button keeps one line where it can: 20 px, then down to the 16 px floor; only
-## then does a long translation wrap (two 16 px lines still fit the 52 px button).
+## The key keeps its words whole and takes two lines at most: 20 px, then down to the 16 px floor.
 func _fit_key_text() -> void:
 	var room := key_btn.size.x - 28.0
 	if room <= 0.0:
@@ -267,18 +289,25 @@ func _fit_key_text() -> void:
 	# Larger text scales the 20 px base; the step-down works on the scaled size.
 	var scale: float = Display.LARGE_SCALE if Display.large_text else 1.0
 	var fs := int(round(20 * scale))
-	while fs > 16 and f.get_string_size(key_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+	while fs > 16 and not _key_fits(f, fs, room):
 		fs -= 1
 	key_btn.set_meta(&"_display_px", maxi(16, int(round(fs / scale))))
 	key_btn.add_theme_font_size_override("font_size", fs)
 
 
-## Round badge: a hollow heart before hearts are broken, a filled gold disc once they are.
+func _key_fits(f: Font, fs: int, room: float) -> bool:
+	for word in key_btn.text.split(" "):
+		if f.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+			return false
+	return f.get_multiline_string_size(key_btn.text, HORIZONTAL_ALIGNMENT_LEFT, room, fs).y <= f.get_height(fs) * 2.2
+
+
+## Round badge: an outlined heart before hearts are broken, a gold disc with a full heart after.
 class HeartBadge:
 	extends Control
 	var ink := Color.WHITE
 	var lit := Color.YELLOW
-	var font: Font = null
+	var hollow := Color("#4A2635")
 	var broken := false
 
 	func set_broken(on: bool) -> void:
@@ -296,9 +325,9 @@ class HeartBadge:
 		if broken:
 			draw_circle(c, r, lit)
 		draw_arc(c, r, 0, TAU, 32, lit if broken else ink, 2.0, true)
-		var f: Font = font if font != null else get_theme_default_font()
-		var gs := f.get_string_size("♥", HORIZONTAL_ALIGNMENT_LEFT, -1, 22)
-		draw_string(f, c + Vector2(-gs.x * 0.5, 8), "♥", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#2A1F24") if broken else Color(ink, 0.8))
+		Marks.heart(self, c, r * 1.15, Color("#2A1F24") if broken else ink)
+		if not broken:  # hollow: the middle shows what lies under it
+			Marks.heart(self, c, r * 0.72, hollow)
 
 
 ## The passing direction as a drawn arrow from your seat toward the receiver;

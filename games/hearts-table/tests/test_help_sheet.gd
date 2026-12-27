@@ -3,7 +3,7 @@ extends SceneTree
 ## the sheet; it shows the rules in three steps and a key that explains every
 ## mark on the table; "Why?" says no hint yet, then explains the last hint;
 ## Close hides the sheet and gives focus back to the Help button.
-const KEY_TEXTS := ["winning the trick", "can't play", "points taken", "queen of spades", "lowest score", "three cards go", "keep your cards", "not broken", "are broken", "every point so far"]
+const KEY_TEXTS := ["winning the trick", "can't play", "points taken", "queen of spades", "lowest score", "three cards go", "keep your cards", "not broken", "are broken", "every point so far", "undo your last card", "a hint", "last trick"]
 const NO_HINT := "No hint used this hand yet."
 var checks := 0
 var failures := 0
@@ -73,7 +73,7 @@ func _run() -> void:
 	for node in scene.get_tree().get_nodes_in_group("help_key"):
 		if sheet != null and sheet.is_ancestor_of(node):
 			names.append(str((node as Control).accessibility_name))
-	expect(names.size() >= 9, "the key has an entry for every mark (%d)" % names.size())
+	expect(names.size() >= 12, "the key has an entry for every mark (%d)" % names.size())
 	for wanted in KEY_TEXTS:
 		var found := false
 		for item in names:

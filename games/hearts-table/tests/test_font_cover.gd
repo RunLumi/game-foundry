@@ -43,8 +43,6 @@ func _initialize() -> void:
 				var c := text.unicode_at(i)
 				if c <= 0x20 or c == 0x2009 or c == 0x202F or c == 0x200F or c == 0x200E:
 					continue
-				if c >= 0x2660 and c <= 0x2667:
-					continue  # suit symbols (also in English): drawn as symbols, not letters
 				if not (figtree.has_char(c) or lato.has_char(c)):
 					missing[String.chr(c)] = true
 		expect(missing.is_empty(), "%s: bundled fonts draw every letter (missing: %s)" % [code, "".join(missing.keys())])

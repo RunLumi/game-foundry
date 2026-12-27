@@ -5,7 +5,7 @@
   "also_called": [],
   "seo_title": "Hearts Offline vs Computer, No Ads | Hearts Table",
   "meta_description": "Hearts Table is free, offline Hearts for one player against three computer players. Pass three cards, shoot the moon. No ads, no timer.",
-  "answer": "Hearts Table is a free, offline Hearts card game for one player. You play against three computer players, each for itself, with no partners. Before each hand you pass three cards, and the lowest score wins when someone reaches 100 points, or 50 in a short game. Taking all 26 points shoots the moon. There are no ads, no timer, no wagers and no account.",
+  "answer": "Hearts Table is a free, offline Hearts card game for one player. You play against three computer players, each for itself. Before each hand you pass three cards, and the lowest score wins when someone reaches 100 points, or 50 in a short game. After a hand you can see all four hands, the cards everyone passed and the reason for each computer card, then play the same deal again as practice. No ads, no timer, no wagers and no account.",
   "how_to_play": [
     "Before each hand, pass three cards to the left, then to the right, then across. Every fourth hand has no pass, so you keep your cards.",
     "The player holding the two of clubs leads the first trick. On the first trick you cannot play a heart or the queen of spades, unless you hold nothing else.",
@@ -31,7 +31,8 @@
     "When you pass, send away the queen of spades if you hold it, and high spades if you hold few of them.",
     "When you cannot follow suit, discard a high heart or the queen of spades if you can, since those are the cards that score.",
     "Keep an eye on the queen of spades. Once it has been played, that hand's biggest risk is gone, so play your high spades carefully until then.",
-    "If you are unsure of a card, press Hint to see the card on the table, then tap ? and Why? to read the reason."
+    "If you are unsure of a card, tap the lamp to see the suggested card on the table, then tap ? and read Why? for the reason.",
+    "When one player has every point so far, keep your hearts back and take a trick with a point or two in it if you can. The computer players do the same to you."
   ],
   "faq": [
     {
@@ -40,7 +41,15 @@
     },
     {
       "q": "What do the marks on the table mean?",
-      "a": "The hearts you have taken show under your name. A Q♠ pill means that player took the queen of spades, which is 13 points. A gold border marks the lowest score, and a hollow heart means hearts are not broken yet."
+      "a": "The hearts you have taken show under your name. A red pill with Q and a spade means that player took the queen of spades, which is 13 points. A gold border marks the lowest score, and a hollow heart means hearts are not broken yet."
+    },
+    {
+      "q": "Do the computer players gang up on me?",
+      "a": "Each one plays for itself and sees only its own cards, the cards already played and the points taken. They do act together in one case: when any player has every point so far, the others try to stop the moon. When the hand is over, choose See how it was played to read the reason for every computer card. The reasons wait until the end of the hand because they could give cards away."
+    },
+    {
+      "q": "Can I play the same deal again?",
+      "a": "Yes. After a hand, choose Play this deal again. You get the same thirteen cards and the same passing direction as practice, so you can pass three other cards. The score and your record do not change."
     },
     {
       "q": "What happens if two players share the lowest score?",
@@ -75,6 +84,14 @@
     {
       "claim": "offline, no ads, no timer, no wagers, no account, play to 100 or short game to 50, 76 languages, hint, moon crescent, scoring sheet",
       "file": "games/hearts-table/docs/store/en-US.json"
+    },
+    {
+      "claim": "hand review after the hand, passed cards, reasons for computer cards, play this deal again as practice",
+      "file": "games/hearts-table/scripts/review.gd"
+    },
+    {
+      "claim": "computer players see only their own hand, played cards and points taken, and guard against a moon shot",
+      "file": "games/hearts-table/scripts/ai.gd"
     }
   ]
 }

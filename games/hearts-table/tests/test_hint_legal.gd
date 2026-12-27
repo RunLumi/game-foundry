@@ -5,6 +5,7 @@ extends SceneTree
 ## turn is played by its own choice, which must be legal for that seat.
 const R = preload("res://scripts/rules.gd")
 const AI = preload("res://scripts/ai.gd")
+const HandLog = preload("res://scripts/hand_log.gd")
 const HANDS := 300
 const MAX_WORDS := 16
 var checks := 0
@@ -45,10 +46,7 @@ func _clean() -> void:
 func _family(words: PackedStringArray) -> String:
 	var out: Array = []
 	for w in words.slice(0, 3):
-		var is_card := false
-		for g in R.GLYPHS:
-			is_card = is_card or g in w
-		out.append("<card>" if is_card else w)
+		out.append("<card>" if w in R.RANK_WORDS or w in R.SUIT_WORDS else w)
 	return " ".join(out)
 
 
@@ -135,14 +133,17 @@ func _pass_decision(scene: Node) -> void:
 	var hand: Array = scene.hands[0].duplicate()
 	var picks: Array = scene.pass_pick.duplicate()
 	_check_pass_cards(picks, hand, "pass hint")
-	var p: Dictionary = AI.choose_pass(hand)
-	expect(_same_cards(p["cards"], picks), "the pass hint is the computer's pass choice")
-	expect(scene.why_text == p["reason"], "the pass hint shows the pass reason")
-	_check_reason(p["reason"], "pass hint")
+	var p: Array = AI.choose_pass(hand)
+	expect(_same_cards(p, picks), "the pass hint is the computer's pass choice")
+	var names := ", ".join(picks.map(func(c: int) -> String: return R.name_card(c)))
+	expect(scene.why_text.begins_with("Pass: " + names), "the pass hint names the three cards: %s" % scene.why_text)
+	var sentences := ["The queen of spades costs 13 points.", "These cards are the most likely to cost you points."]
+	var tail: String = scene.why_text.substr(("Pass: " + names + ".").length()).strip_edges()
+	expect(tail in sentences, "the pass hint ends with one short reason (%s)" % tail)
+	_check_reason(tail, "pass hint")
 	for s in [1, 2, 3]:
-		var q: Dictionary = AI.choose_pass(scene.hands[s])
-		_check_pass_cards(q["cards"], scene.hands[s], "computer seat %d pass" % s)
-		_check_reason(q["reason"], "computer seat %d pass" % s)
+		var q: Array = AI.choose_pass(scene.hands[s])
+		_check_pass_cards(q, scene.hands[s], "computer seat %d pass" % s)
 		computer_positions += 1
 	scene.confirm_pass()
 
@@ -155,12 +156,12 @@ func _human_decision(scene: Node) -> void:
 	expect(card in legal, "the play hint is a legal card (%s)" % R.name_card(card))
 	var p: Dictionary = AI.choose(scene.context(0))
 	expect(p["card"] == card, "the play hint is the computer's choice for you")
-	_check_reason(p["reason"], "play hint for you")
+	var reason := HandLog.why_text(p["code"])
+	_check_reason(reason, "play hint for you")
 	var shown: String = scene.why_text
-	expect(shown == p["reason"], "the play hint shows its reason")
-	expect(shown.contains(R.name_card(card)) or shown.contains(R.words(card)), "the play reason names the hinted card")
-	expect(shown.split(" ", false).size() <= 16, "the shown Why? is at most 16 words")
-	var shown_words: int = shown.split(" ", false).size()
+	expect(shown == "Play: %s. %s" % [R.name_card(card), reason], "the play hint shows its sentence and reason: %s" % shown)
+	expect(shown.begins_with("Play: " + R.name_card(card) + "."), "the play hint names the hinted card")
+	var shown_words: int = reason.split(" ", false).size()
 	if shown_words > longest_shown_words:
 		longest_shown_words = shown_words
 		longest_shown = shown
@@ -171,7 +172,7 @@ func _human_decision(scene: Node) -> void:
 			continue
 		var q: Dictionary = AI.choose(scene.context(s))
 		expect(q["card"] in scene.hands[s], "computer seat %d chooses a card it holds" % s)
-		_check_reason(q["reason"], "computer seat %d" % s)
+		_check_reason(HandLog.why_text(q["code"]), "computer seat %d" % s)
 		computer_positions += 1
 	scene.play_human(card)
 
@@ -181,9 +182,9 @@ func _computer_turn(scene: Node, seat: int) -> void:
 	var p: Dictionary = AI.choose(ctx)
 	var legal: Array = R.legal(scene.hands[seat], scene.trick, scene.broken, scene.first_trick())
 	expect(p["card"] in legal, "computer seat %d plays a legal card (%s)" % [seat, R.name_card(p["card"])])
-	_check_reason(p["reason"], "computer seat %d turn" % seat)
+	_check_reason(HandLog.why_text(p["code"]), "computer seat %d turn" % seat)
 	computer_positions += 1
-	scene._play(seat, p["card"])
+	scene._play(seat, p["card"], p["code"])
 
 
 func _same_cards(a: Array, b: Array) -> bool:

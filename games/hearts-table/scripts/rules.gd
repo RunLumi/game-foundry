@@ -15,7 +15,6 @@ extends RefCounted
 const I18n = preload("res://scripts/i18n.gd")
 const SUITS := ["C", "D", "H", "S"]
 const RANKS := ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
-const GLYPHS := ["♣", "♦", "♥", "♠"]
 const SUIT_WORDS := ["clubs", "diamonds", "hearts", "spades"]
 const RANK_WORDS := ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
 	"jack", "queen", "king", "ace"]
@@ -54,19 +53,20 @@ static func deck() -> Array:
 	return d
 
 
+## A card in the middle of a sentence: "queen of spades". Suits are never printed as symbols.
 static func name_card(c: int) -> String:
-	return RANKS[rank(c)] + GLYPHS[suit(c)]
+	return I18n.t("%s of %s") % [I18n.t(RANK_WORDS[rank(c)]), suit_word(suit(c))]
 
 
-static func words(c: int) -> String:
-	return I18n.t("%s of %s") % [I18n.t(RANK_WORDS[rank(c)]), I18n.t(SUIT_WORDS[suit(c)])]
+static func suit_word(s: int) -> String:
+	return I18n.t(SUIT_WORDS[s])
 
 
 ## The card as the table's accessibility names say it: "Queen of spades", "7 of hearts".
 static func card_name(c: int) -> String:
 	var named := {12: "Ace", 11: "King", 10: "Queen", 9: "Jack"}
 	var rank_text: String = I18n.t(named[rank(c)]) if named.has(rank(c)) else str(rank(c) + 2)
-	return I18n.t("%s of %s") % [rank_text, I18n.t(SUIT_WORDS[suit(c)])]
+	return I18n.t("%s of %s") % [rank_text, suit_word(suit(c))]
 
 
 static func seat_word(s: int) -> String:
@@ -186,7 +186,7 @@ static func illegal_reason(hand: Array, trick: Array, broken: bool, first: bool,
 			return I18n.t("The two of clubs leads the first trick.")
 		return I18n.t("Hearts can't lead until one has been played.")
 	if suit(c) != suit(trick[0]) and count_suit(hand, suit(trick[0])) > 0:
-		return I18n.t("Follow %s while you hold one.") % I18n.t(SUIT_WORDS[suit(trick[0])])
+		return I18n.t("Follow %s while you hold one.") % suit_word(suit(trick[0]))
 	return I18n.t("No points on the first trick.")
 
 

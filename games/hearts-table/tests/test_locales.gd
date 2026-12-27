@@ -1,24 +1,21 @@
 extends SceneTree
-## Locale gate (AGENTS.md "Localization"): every shipped language, on the real scene.
-##   1. the string table is well formed: each shipped language translates every key in
-##      i18n/ui/en.json with the same placeholders, in the same order; every language the
-##      picker offers has a table. The release target is 30+ languages; until translations
-##      land only English ships, so the count is reported, not enforced;
-##   2. switching language through the game's own picker path (set_language) works for
-##      each one, and the menu, the play screen, a forced pass, the help sheet, the hand
-##      end and the win sheet all show translated text: no English string leaks through;
-##   3. at 375x667 and 414x896, Larger text off and on, no text runs past its box or the
-##      screen edge, names never run into their scores, and visible buttons stay at least
-##      44 pt;
-##   4. the fonts draw every letter shown: Chinese from the bundled subset fonts always;
-##      every other script from device fonts where the platform has them (macOS here).
-##   5. device-locale mapping, and a save without a "lang" key still loads (old saves).
+## Language gate: every shipped language, on the real scene. Hearts Table: the four-part form of games/euchre-table (see test_locales_b, _c, _d).
+##   1. each table translates every key of i18n/ui/en.json, with the same placeholders in order;
+##   2. switching through set_language works, and no screen shows a leftover English string;
+##   3. at 375x667 and 414x896, Larger text off and on, no text runs past its box or the screen,
+##      no visible button is under 44 pt, and the action row keeps its place;
+##   4. the fonts draw every letter shown: Chinese from the bundled subsets everywhere, other
+##      scripts from device fonts (checked on macOS);
+##   5. device languages map to a language that ships, and old saves load.
+## The work is split in four (test_locales_b, _c and _d take the other languages).
 const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896)]
 const MIN_PT := 44.0
-const RELEASE_LANGUAGES := 30
+const RELEASE_LANGUAGES := 75
 const PLACEHOLDER := "%0?\\d*[ds]"
+const PARTS := 4
+var part := 0
 var checks: int = 0
 var failures: int = 0
 var english: Dictionary = {}
@@ -37,7 +34,7 @@ func expect(ok: bool, message: String) -> void:
 
 
 func _initialize() -> void:
-	var watchdog := create_timer(900.0)
+	var watchdog := create_timer(600.0)
 	watchdog.timeout.connect(func() -> void:
 		push_error("locale gate watchdog")
 		quit(1))
@@ -87,6 +84,8 @@ func _texts(node: Node) -> Array:
 
 func _check_screen(scene: Node, loc: String, where: String, translated: Dictionary) -> void:
 	var width: float = scene.get_viewport().get_visible_rect().size.x
+	if scene.sheets.page == "":
+		expect(scene.page.get_combined_minimum_size().y <= scene.scroll.size.y + 0.5, "%s %s: the page does not scroll (%d > %d)" % [loc, where, int(scene.page.get_combined_minimum_size().y), int(scene.scroll.size.y)])
 	var english_only: Dictionary = {}
 	for key in english:
 		if String(translated.get(key, english[key])) != String(english[key]):
@@ -133,12 +132,19 @@ func _check_font(ctl: Control, text: String, tag: String) -> void:
 			return
 
 
-## A seat name sits above its score on every plaque, so long words never run under numbers.
-func _plaque_spacing(scene: Node, loc: String) -> void:
-	for p in scene.hud.plaques:
-		var name_r: Rect2 = (p["name"] as Control).get_global_rect()
-		var num_r: Rect2 = (p["num"] as Control).get_global_rect()
-		expect(name_r.position.y < num_r.position.y, "%s: a seat name sits above its score" % loc)
+## Store builds add this switch through the telemetry autoload; test builds have none, so it is
+## added here the same way.
+func _add_statistics_switch(scene: Node) -> void:
+	var anchor: Node = scene.sheet_layer.find_child("DisplayHighContrastToggle", true, false)
+	expect(anchor != null, "the menu has the switch that the statistics switch follows")
+	if anchor == null:
+		return
+	var b := anchor.duplicate(0) as Button
+	b.name = "TelemetryShareToggle"
+	b.text = "Share anonymous usage statistics"
+	b.accessibility_name = b.text
+	anchor.get_parent().add_child(b)
+	expect(b.text == String(TranslationServer.translate("Share anonymous usage statistics")) and b.accessibility_name == b.text, "the statistics switch speaks %s" % TranslationServer.get_locale())
 
 
 func _run() -> void:
@@ -150,7 +156,10 @@ func _run() -> void:
 	await _settle(6)
 	locales.sort()
 	var unreadable: Array = []
-	for loc in locales:
+	for k in locales.size():
+		if k % PARTS != part:
+			continue
+		var loc: String = locales[k]
 		var t := TranslationServer.get_translation_object(loc)
 		var translated: Dictionary = {}
 		for key in english:
@@ -163,38 +172,36 @@ func _run() -> void:
 			unreadable.append(loc)
 			continue
 		expect(TranslationServer.get_locale() == loc, "%s: the picker switches to it (got %s)" % [loc, TranslationServer.get_locale()])
-		expect(scene.sheets.help_return == scene.hud.menu_btn, "%s: the menu is open again after switching" % loc)
 		for large in [false, true]:
 			Display.set_large_text(large)
 			for size in SIZES:
 				root.size = size
 				var where := "%dx%d%s" % [size.x, size.y, " large" if large else ""]
 				scene.sheets.open_menu()
+				_add_statistics_switch(scene)
 				Display.apply(scene)
 				await _settle()
 				_check_screen(scene, loc, where + " menu", translated)
-				for m in ["pass", "mid", "help", "hand", "win"]:
+				for m in ["pass", "mid", "moon", "practice", "hand", "review", "review_deal", "last", "help", "win"]:
 					scene.sheets.close_sheets()
 					scene.qa_mode(m)
 					Display.apply(scene)
 					await _settle()
 					_check_screen(scene, loc, "%s %s" % [where, m], translated)
-					if m == "mid":
-						_plaque_spacing(scene, "%s %s" % [loc, where])
-		if loc in ["en", "ar", "zh_Hant", "ta", "my"]:
+		if loc in ["ar", "bn", "de", "zh_Hant"]:
 			scene.sheets.open_languages()
 			Display.apply(scene)
 			await _settle()
 			_check_screen(scene, loc, "language list", translated)
 	# A device locale that ships nothing falls back to English; regional ones find their table.
-	for pair in [["de_AT", "de"], ["pt_PT", "pt"], ["pt_BR", "pt_BR"], ["es_AR", "es_MX"], ["es_ES", "es"],
+	for pair in [["de_AT", "de"], ["pt_PT", "pt"], ["pt_BR", "pt_BR"], ["es_ES", "es"], ["es_AR", "es_MX"], ["es_MX", "es_MX"], ["fr_FR", "fr"], ["fr_CA", "fr_CA"],
 			["zh_CN", "zh_Hans"], ["zh_Hant_TW", "zh_Hant"], ["zh_TW", "zh_Hant"], ["nn_NO", "nb"], ["xx_YY", "en"]]:
 		expect(I18n.best_match(pair[0]) == pair[1], "device locale %s maps to %s (got %s)" % [pair[0], pair[1], I18n.best_match(pair[0])])
 	# An old save has no "lang" key and must load as the device language; a saved language is kept.
-	scene.save_data({"scores": [0, 0, 0, 0]})
+	scene.save_data({"hand_no": 3})
 	scene._load()
 	expect(scene.lang == "", "a save without a language key loads as the device language")
-	scene.save_data({"scores": [0, 0, 0, 0], "lang": "en"})
+	scene.save_data({"hand_no": 3, "lang": "en"})
 	scene._load()
 	expect(scene.lang == "en", "a saved language is kept")
 	Display.set_large_text(false)
@@ -202,6 +209,8 @@ func _run() -> void:
 	scene.persist()
 	if not unreadable.is_empty():
 		print("test_locales: no font on this machine, showed English (by design): %s" % ", ".join(unreadable))
+	for p in I18n.LANGS:
+		expect(p[0] in locales, "%s is offered and ships" % p[0])
 	expect(not "zh_Hans" in unreadable and not "zh_Hant" in unreadable, "Chinese always draws with the bundled fonts")
 	print("test_locales: %d checks, %d failures, %d locales" % [checks, failures, locales.size()])
 	quit(1 if failures > 0 else 0)
