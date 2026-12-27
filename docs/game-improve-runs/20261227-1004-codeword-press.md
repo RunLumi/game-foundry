@@ -45,3 +45,22 @@ G3 and G8 (one answer, reasons for hints), G4 (undo, start over), G6, L2, L3, L5
 
 ## Not verified
 Phones, tablets, simulators, Android, VoiceOver and TalkBack, airplane mode, players of any age, whether people find Cryptograms in the menu, whether the steps in difficulty feel fair, the review prompt, native review of 75 languages (unsure by the translators' own account: Romansh most of all; the local names of the two puzzles almost everywhere). Return nudges are not built. No backup or export of progress. The sayings are ours, but were not searched against published quotations.
+
+## Merge
+[streamentry/game-foundry#633](https://github.com/streamentry/game-foundry/pull/633), merged as d92bd14b5 with 59 of 59 checks green on the final head dc3143d4b, read before the merge. After the merge one job on main failed, Euchre Table's scene test, a game this pull request did not change; it deals from a random seed and passed when run again. Offered to the owner as a separate task.
+
+## Other pull request
+[streamentry/game-foundry#632](https://github.com/streamentry/game-foundry/pull/632) (Four in a Row Table) was open with one failing test when this run began. Its own session was still at work on it, with packages built, so this run left the branch alone. That session fixed and merged it.
+
+## Store (2026-12-27)
+- **Build:** signed 1.1.0 (9), IPA and AAB, from dc3143d4b; main holds the same game folder (tree a21a3f7c7). Read back from the packages: iPhone bundle ID, version, signature, privacy manifest (Coarse Location, Device ID, Product Interaction; no tracking); Android signature, permissions INTERNET and VIBRATE, no advertising ID. Not run on a phone.
+- **Google Play: 1.1.0 (9) sent, not approved, not live.** Google's quick checks passed and Play Console says "now in review" (read at 13:22, UTC+7). 1.0.1 (8) stays live. One edit: full rollout, 87 listings, the new name, header, eight pictures, release notes in 87 languages. The console lists "Change app icon", but the file is the live icon. **Data safety changed** from "no data" (true for 1.0.1, false for this build) to approximate location, app interactions, device or other IDs: collected, not shared, optional, analytics, encrypted, no accounts, deleted within 90 days. The other declarations were not opened.
+- **App Store: ready, not submitted.** Version 1.1.0 with build 9 VALID and attached; 50 locales with "What's New"; eight pictures in the 6.9 inch set; review notes; automatic release. **Blocked by a sign-in:** App Privacy has no API, and this is the first iPhone build of the game with usage statistics. The browser pane was signed out at 10:04 and at 12:43. 1.0.1 stays live.
+- **Web page:** runlumi.app/games/codeword-press shows both games. A later push cancelled the check that starts the deployment; that check was run again and CI deployed the site, Worker version ab28de62-fa61-408e-9cb3-980acfba88f0, IndexNow 200 for 18 URLs.
+
+## For the next run
+1. **One sign-in to App Store Connect now frees twelve games.** App Privacy, then submit: Codeword Press, Four in a Row Table, TriPeaks Table, Dominoes Table, Chess Puzzles Table, Word Ladder Lane, Canasta Table, Pinochle Parlor; publish App Privacy and submit: Long Acre; create the records of Persimmon Go, Hopstitch and Millpond. Codeword Press: `STORE_VERSION=1.1.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json codeword-press`.
+2. **Thirteen iPhone games still have a newer VALID build that nobody submitted** (read by API today: Minesweeper Table 1.0.2, Cribbage Table 1.0.2, Thermometer Studio 1.1.0 and 1.0.2 of ten more). They are older than the usage statistics, so they may not need the sign-in. Not sent in this run: the commit and the tests behind each build must be checked first.
+3. **Never rebuild or reorder the puzzle lists of Codeword Press:** saves name a puzzle by its place. Add at the end.
+4. Other games whose key letters or buttons are dressed again after the start may lose Larger text the same way (`test_display_switches` shows how to check).
+5. The queue: rank 5, Shut the Box, needs a host in the stores first; rank 9, Spider, and rank 12, Chicken Foot, have hosts; rank 11, Mini Crosswords, is next among the word games.
