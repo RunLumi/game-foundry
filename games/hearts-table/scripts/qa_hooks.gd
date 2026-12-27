@@ -43,12 +43,18 @@ static func mine(host) -> bool:
 	return host.phase == "play" and host.turn == 0
 
 
+## Seeds already found, by mode. The deal and the play depend on the seed alone, so the language
+## tests can go straight back to it for each language and window size.
+static var found: Dictionary = {}
+
+
 ## The first seed from `from` whose played hand passes `ok`.
-static func find(host, from: int, ok: Callable, stop: Callable = never) -> void:
-	for s in range(from, from + 400):
+static func find(host, mode: String, from: int, ok: Callable, stop: Callable = never) -> void:
+	for s in range(found.get(mode, from), from + 400):
 		reset(host, s)
 		auto(host, stop)
 		if ok.call():
+			found[mode] = s
 			return
 
 
@@ -69,15 +75,15 @@ static func run(host, mode: String) -> void:
 		"mid":
 			# Last to play, points already taken, most of the hand still held, and a hint shown.
 			var stop := func() -> bool: return mine(host) and host.trick.size() == 3 and host.seen.size() >= 12
-			find(host, 7, func() -> bool:
+			find(host, "mid", 7, func() -> bool:
 				return stop.call() and host.hands[0].size() >= 9 and range(4).filter(func(s: int) -> bool: return host.points_now(s) > 0).size() >= 2, stop)
 			host.hint()
 		"hand":
-			find(host, 9, func() -> bool: return clean(host))
+			find(host, "hand", 9, func() -> bool: return clean(host))
 		"review", "review_deal":
 			# A trick in which the three computer seats had three different reasons.
 			var page := [0]
-			find(host, 9, func() -> bool:
+			find(host, "review", 9, func() -> bool:
 				page[0] = 0
 				for k in host.hand_log["tricks"].size():
 					var why: Array = host.hand_log["tricks"][k]["why"].filter(func(c: String) -> bool: return c != "" and c != "only")
@@ -94,7 +100,7 @@ static func run(host, mode: String) -> void:
 		"moon":
 			# One player holds every point and it is your turn.
 			var stop := func() -> bool: return mine(host) and R.moon_watch(host.won) > 0
-			find(host, 20, stop, stop)
+			find(host, "moon", 20, stop, stop)
 		"last":
 			reset(host, 7)
 			auto(host, func() -> bool: return mine(host) and host.seen.size() >= 12)
