@@ -236,6 +236,8 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertIsInstance(games, dict)
         self.assertGreaterEqual(len(games), 81)
         issues = []
+        seen_apple = {}
+        seen_play = {}
         for slug, entry in sorted(games.items()):
             if not (ROOT / "games" / slug).exists():
                 issues.append(f"{slug}: missing games/{slug} directory")
@@ -249,6 +251,22 @@ class ReleaseAuditTests(unittest.TestCase):
                 issues.append(f"{slug}: play.live must be bool")
             if pl.get("live") and not str(pl.get("package") or "").startswith("com."):
                 issues.append(f"{slug}: live play.package must start with com., got {pl.get('package')!r}")
+            aid = str(ap.get("id") or "").strip()
+            if aid:
+                if aid in seen_apple:
+                    issues.append(f"{slug}: duplicate apple.id {aid} (also used by {seen_apple[aid]})")
+                seen_apple[aid] = slug
+            pkg = str(pl.get("package") or "").strip()
+            if pkg:
+                if pkg in seen_play:
+                    issues.append(f"{slug}: duplicate play.package {pkg} (also used by {seen_play[pkg]})")
+                seen_play[pkg] = slug
+                en_path = ROOT / "games" / slug / "docs/store/en-US.json"
+                if en_path.exists():
+                    rd = json.loads(en_path.read_text(encoding="utf-8")).get("release_decisions") or {}
+                    en_pkg = str(rd.get("package_id") or "").strip()
+                    if en_pkg and en_pkg != pkg:
+                        issues.append(f"{slug}: play.package {pkg!r} != en-US.json {en_pkg!r}")
         self.assertEqual(issues, [])
 
 
