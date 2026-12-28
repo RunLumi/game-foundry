@@ -97,14 +97,31 @@ class StoreI18nLimitsTests(unittest.TestCase):
                     val = sec.get(key)
                     if isinstance(val, str) and any(ord(ch) < 32 or ord(ch) == 127 for ch in val):
                         issues.append(f"{slug}/en-US.json: control char in {sec_name}.{key}")
-            an = str(ap.get("name") or "").strip().casefold()
-            asub = str(ap.get("subtitle") or "").strip().casefold()
-            if an and asub and an == asub:
-                issues.append(f"{slug}/en-US.json: apple.subtitle duplicates apple.name")
-            gt = str(gp.get("title") or "").strip().casefold()
-            gs = str(gp.get("short_description") or "").strip().casefold()
-            if gt and gs and gt == gs:
-                issues.append(f"{slug}/en-US.json: google_play.short_description duplicates title")
+            for sec_name, sec, pairs in (
+                (
+                    "apple",
+                    ap,
+                    (
+                        ("subtitle", "name"),
+                        ("promotional_text", "subtitle"),
+                        ("description", "promotional_text"),
+                        ("description", "subtitle"),
+                    ),
+                ),
+                (
+                    "google_play",
+                    gp,
+                    (
+                        ("short_description", "title"),
+                        ("full_description", "short_description"),
+                    ),
+                ),
+            ):
+                for left, right in pairs:
+                    lv = str(sec.get(left) or "").strip().casefold()
+                    rv = str(sec.get(right) or "").strip().casefold()
+                    if lv and rv and lv == rv:
+                        issues.append(f"{slug}/en-US.json: {sec_name}.{left} duplicates {sec_name}.{right}")
             kw = ap.get("keywords") or ""
             if not kw:
                 continue
