@@ -129,6 +129,18 @@ class DiscoveryContractTests(unittest.TestCase):
                 issues.append(f"{slug}: game_slug {data.get('game_slug')!r} != directory name")
             if data.get("stage") not in {"draft", "reviewed", "live"}:
                 issues.append(f"{slug}: unexpected stage {data.get('stage')!r}")
+            url = (data.get("web") or {}).get("canonical_url")
+            expected_url = f"https://runlumi.app/games/{slug}/"
+            if url and url != expected_url:
+                issues.append(f"{slug}: canonical_url {url!r} != {expected_url!r}")
+            intents = data.get("intents")
+            if not isinstance(intents, list) or not intents:
+                issues.append(f"{slug}: intents must be a non-empty list")
+            else:
+                for idx, intent in enumerate(intents):
+                    meta_file = intent.get("metadata_file")
+                    if meta_file and not (ROOT / meta_file).exists():
+                        issues.append(f"{slug}: intents[{idx}].metadata_file missing: {meta_file}")
         self.assertEqual(issues, [])
 
 
