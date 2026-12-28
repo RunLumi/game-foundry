@@ -89,6 +89,14 @@ class StoreI18nLimitsTests(unittest.TestCase):
                     val = sec.get(key)
                     if isinstance(val, str) and any(ord(ch) < 32 or ord(ch) == 127 for ch in val):
                         issues.append(f"{slug}/en-US.json: control char in {sec_name}.{key}")
+            an = str(ap.get("name") or "").strip().casefold()
+            asub = str(ap.get("subtitle") or "").strip().casefold()
+            if an and asub and an == asub:
+                issues.append(f"{slug}/en-US.json: apple.subtitle duplicates apple.name")
+            gt = str(gp.get("title") or "").strip().casefold()
+            gs = str(gp.get("short_description") or "").strip().casefold()
+            if gt and gs and gt == gs:
+                issues.append(f"{slug}/en-US.json: google_play.short_description duplicates title")
             kw = ap.get("keywords") or ""
             if not kw:
                 continue
