@@ -135,6 +135,17 @@ class GameIdentityTests(unittest.TestCase):
             if key in seen:
                 issues.append(f"{game.name}: duplicate config/name {name!r} (also used by {seen[key]})")
             seen[key] = game.name
+            in_autoload = False
+            for line in text.splitlines():
+                stripped = line.strip()
+                if stripped.startswith("[") and stripped.endswith("]"):
+                    in_autoload = stripped == "[autoload]"
+                    continue
+                if in_autoload and "=" in stripped and not stripped.startswith(";"):
+                    auto_name, auto_val = stripped.split("=", 1)
+                    target = auto_val.strip().strip('"').lstrip("*")
+                    if target.startswith("res://") and not (game / target.removeprefix("res://")).is_file():
+                        issues.append(f"{game.name}: autoload {auto_name.strip()} missing {target}")
         self.assertEqual(issues, [])
 
 
