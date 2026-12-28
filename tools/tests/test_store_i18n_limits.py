@@ -74,6 +74,21 @@ class StoreI18nLimitsTests(unittest.TestCase):
             for key, lim in (("title", 30), ("short_description", 80), ("full_description", 4000)):
                 if len(gp.get(key) or "") > lim:
                     issues.append(f"{slug}/en-US.json: google_play.{key} > {lim} chars")
+            for sec_name, sec, req_keys in (
+                ("apple", ap, ("name", "description")),
+                ("google_play", gp, ("title", "short_description", "full_description")),
+            ):
+                for key in req_keys:
+                    if not str(sec.get(key) or "").strip():
+                        issues.append(f"{slug}/en-US.json: empty {sec_name}.{key}")
+            for sec_name, sec, sl_keys in (
+                ("apple", ap, ("name", "subtitle", "keywords")),
+                ("google_play", gp, ("title", "short_description")),
+            ):
+                for key in sl_keys:
+                    val = sec.get(key)
+                    if isinstance(val, str) and any(ord(ch) < 32 or ord(ch) == 127 for ch in val):
+                        issues.append(f"{slug}/en-US.json: control char in {sec_name}.{key}")
             kw = ap.get("keywords") or ""
             if not kw:
                 continue
