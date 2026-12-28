@@ -53,6 +53,10 @@ class StoreI18nLimitsTests(unittest.TestCase):
             norm_sub = str(data.get("subtitle") or "").strip().casefold()
             if norm_name and norm_sub and norm_name == norm_sub:
                 issues.append(f"{slug}/{path.name}: subtitle duplicates name")
+            norm_title = str(data.get("title") or "").strip().casefold()
+            norm_short = str(data.get("short_description") or "").strip().casefold()
+            if norm_title and norm_short and norm_title == norm_short:
+                issues.append(f"{slug}/{path.name}: short_description duplicates title")
             for single_line_key in ("name", "title", "subtitle", "keywords", "short_description"):
                 val = data.get(single_line_key)
                 if isinstance(val, str) and any(ord(ch) < 32 or ord(ch) == 127 for ch in val):
