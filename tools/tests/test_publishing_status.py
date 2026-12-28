@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -48,6 +49,24 @@ class PublishingStatusTests(unittest.TestCase):
                 issues.append(f"{slug}: unexpected stage {data.get('stage')!r}")
             if not isinstance(data.get("demand_validated"), bool):
                 issues.append(f"{slug}: demand_validated must be bool")
+            updated_at = data.get("updated_at")
+            if not isinstance(updated_at, str) or not re.match(r"^\d{4}-\d{2}-\d{2}", updated_at):
+                issues.append(f"{slug}: updated_at must start with YYYY-MM-DD, got {updated_at!r}")
+            version = data.get("version")
+            if not isinstance(version, str) or not version.strip():
+                issues.append(f"{slug}: version must be a non-empty string, got {version!r}")
+            build = data.get("build")
+            if not (isinstance(build, int) or (isinstance(build, str) and build.strip())):
+                issues.append(f"{slug}: build must be an int or non-empty string, got {build!r}")
+            product = data.get("product")
+            if not isinstance(product, str) or not product.strip():
+                issues.append(f"{slug}: product must be a non-empty string, got {product!r}")
+            bundle_id = data.get("bundle_id")
+            if not isinstance(bundle_id, str) or not bundle_id.startswith("com.streamentry."):
+                issues.append(f"{slug}: bundle_id must start with com.streamentry., got {bundle_id!r}")
+            commit = data.get("commit")
+            if commit is not None and (not isinstance(commit, str) or not re.match(r"^[0-9a-fA-F]{7,40}$", commit)):
+                issues.append(f"{slug}: commit must be null or 7-40 hex SHA, got {commit!r}")
             stores = data.get("stores")
             if not isinstance(stores, dict):
                 issues.append(f"{slug}: stores must be an object")
