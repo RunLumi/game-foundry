@@ -118,6 +118,14 @@ class GameIdentityTests(unittest.TestCase):
             text = (game / "project.godot").read_text(encoding="utf-8")
             if not re.search(r"^config_version=5\s*$", text, re.M):
                 issues.append(f"{game.name}: missing config_version=5")
+            scene_match = re.search(r'^run/main_scene="([^"]*)"', text, re.M)
+            scene = scene_match.group(1) if scene_match else ""
+            if not scene.startswith("res://") or not (game / scene.removeprefix("res://")).is_file():
+                issues.append(f"{game.name}: missing or invalid run/main_scene {scene!r}")
+            renderer_match = re.search(r'^renderer/rendering_method="([^"]*)"', text, re.M)
+            renderer = renderer_match.group(1) if renderer_match else ""
+            if renderer != "gl_compatibility":
+                issues.append(f"{game.name}: unexpected renderer/rendering_method {renderer!r}")
             match = re.search(r'^config/name="([^"]*)"', text, re.M)
             name = (match.group(1) if match else "").strip()
             if not name:
