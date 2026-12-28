@@ -110,6 +110,25 @@ class GameIdentityTests(unittest.TestCase):
                 self.fail(f"{slug} uses the typeface of {typefaces[font]}")
             typefaces[font] = slug
 
+    def test_every_game_has_unique_name_and_config_version_5(self) -> None:
+        self.assertGreaterEqual(len(GAMES), 102)
+        seen: dict[str, str] = {}
+        issues: list[str] = []
+        for game in GAMES:
+            text = (game / "project.godot").read_text(encoding="utf-8")
+            if not re.search(r"^config_version=5\s*$", text, re.M):
+                issues.append(f"{game.name}: missing config_version=5")
+            match = re.search(r'^config/name="([^"]*)"', text, re.M)
+            name = (match.group(1) if match else "").strip()
+            if not name:
+                issues.append(f"{game.name}: missing or empty config/name")
+                continue
+            key = name.casefold()
+            if key in seen:
+                issues.append(f"{game.name}: duplicate config/name {name!r} (also used by {seen[key]})")
+            seen[key] = game.name
+        self.assertEqual(issues, [])
+
 
 if __name__ == "__main__":
     unittest.main()
