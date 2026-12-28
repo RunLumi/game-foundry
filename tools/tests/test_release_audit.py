@@ -227,6 +227,30 @@ class ReleaseAuditTests(unittest.TestCase):
             )
             self.assertEqual(release_audit.audit(root)["stale_live_rows"], [])
 
+    def test_repository_store_live_json_is_structurally_valid(self):
+        import re
+
+        data = json.loads((ROOT / "sites/puzzles/data/store_live.json").read_text(encoding="utf-8"))
+        self.assertRegex(str(data.get("checked") or ""), r"^\d{4}-\d{2}-\d{2}")
+        games = data.get("games")
+        self.assertIsInstance(games, dict)
+        self.assertGreaterEqual(len(games), 81)
+        issues = []
+        for slug, entry in sorted(games.items()):
+            if not (ROOT / "games" / slug).exists():
+                issues.append(f"{slug}: missing games/{slug} directory")
+            ap = entry.get("apple") or {}
+            pl = entry.get("play") or {}
+            if not isinstance(ap.get("live"), bool):
+                issues.append(f"{slug}: apple.live must be bool")
+            if ap.get("live") and not re.match(r"^\d+$", str(ap.get("id") or "")):
+                issues.append(f"{slug}: live apple.id must be digits, got {ap.get('id')!r}")
+            if not isinstance(pl.get("live"), bool):
+                issues.append(f"{slug}: play.live must be bool")
+            if pl.get("live") and not str(pl.get("package") or "").startswith("com."):
+                issues.append(f"{slug}: live play.package must start with com., got {pl.get('package')!r}")
+        self.assertEqual(issues, [])
+
 
 if __name__ == "__main__":
     unittest.main()
