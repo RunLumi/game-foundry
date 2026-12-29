@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "Minggu ini: %d daripada 7 agihan harian selesai",
  "Device language": "Bahasa peranti",
  "Privacy policy": "Dasar privasi",
- "Support": "Sokongan"
+ "Support": "Sokongan",
+ "%d + %d = %d, not 13.": "%d + %d = %d, bukan 13.",
+ "This pyramid can't be cleared from here.": "Piramid ini tidak boleh dibersihkan dari sini.",
+ "This deal can't be cleared.": "Agihan ini tidak boleh dibersihkan.",
+ "Start this deal again": "Mula semula agihan ini",
+ "No sure way to win was found. This is the best-looking move.": "Tiada cara menang yang pasti ditemui. Ini langkah yang nampak paling baik.",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "Setiap jalan dari sini telah diperiksa, dan tiada satu pun dapat membersihkan piramid. Kembali membawa anda ke tempat piramid masih boleh dibersihkan.",
+ "Every way on from here was checked, and none clears the pyramid.": "Setiap jalan dari sini telah diperiksa, dan tiada satu pun dapat membersihkan piramid.",
+ "Daily deal · %d of %d": "Agihan harian · %d daripada %d"
 }

@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "本周：已完成 7 局每日一局中的 %d 局",
  "Device language": "设备语言",
  "Privacy policy": "隐私政策",
- "Support": "支持"
+ "Support": "支持",
+ "%d + %d = %d, not 13.": "%d + %d = %d，不是 13。",
+ "This pyramid can't be cleared from here.": "从这里无法清空这座金字塔。",
+ "This deal can't be cleared.": "这局无法清空。",
+ "Start this deal again": "重新开始这一局",
+ "No sure way to win was found. This is the best-looking move.": "没有找到肯定能赢的路。这是看起来最好的一步。",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "从这里往后的每一种走法都查过了，没有一种能清空金字塔。撤回会带你回到仍能清空的位置。",
+ "Every way on from here was checked, and none clears the pyramid.": "从这里往后的每一种走法都查过了，没有一种能清空金字塔。",
+ "Daily deal · %d of %d": "今日一局 · %d / %d"
 }

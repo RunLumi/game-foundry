@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "이번 주: 오늘의 판 7개 중 %d개 완료",
  "Device language": "기기 언어",
  "Privacy policy": "개인정보 처리방침",
- "Support": "지원"
+ "Support": "지원",
+ "%d + %d = %d, not 13.": "%d + %d = %d, 13이 아니에요.",
+ "This pyramid can't be cleared from here.": "여기서는 이 피라미드를 모두 치울 수 없어요.",
+ "This deal can't be cleared.": "이 판은 모두 치울 수 없어요.",
+ "Start this deal again": "이 판 다시 시작",
+ "No sure way to win was found. This is the best-looking move.": "확실히 이길 방법은 찾지 못했어요. 이 수가 가장 좋아 보여요.",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "여기서 이어지는 모든 길을 확인했지만, 피라미드를 모두 치우는 길은 없어요. 되돌리기를 누르면 아직 치울 수 있는 위치로 돌아가요.",
+ "Every way on from here was checked, and none clears the pyramid.": "여기서 이어지는 모든 길을 확인했지만, 피라미드를 모두 치우는 길은 없어요.",
+ "Daily deal · %d of %d": "오늘의 판 · %d/%d"
 }

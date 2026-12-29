@@ -108,7 +108,7 @@
  "No way to win found from here.": "Stąd nie znaleziono drogi do wygranej.",
  "Stuck, but this deal can be won.": "Utknięcie, ale to rozdanie da się wygrać.",
  "Go back 1 move": "Wróć o 1 ruch",
- "Go back %d moves": "Wróć o %d ruchów",
+ "Go back %d moves": "Wróć o ruchy: %d",
  "Start this deal again": "Zacznij to rozdanie od nowa",
  "From here it can be won.": "Stąd można wygrać.",
  "This move is part of a way to win.": "Ten ruch jest częścią drogi do wygranej.",

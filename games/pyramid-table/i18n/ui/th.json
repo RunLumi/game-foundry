@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "สัปดาห์นี้: ผ่านการแจกประจำวันแล้ว %d จาก 7 ครั้ง",
  "Device language": "ภาษาของอุปกรณ์",
  "Privacy policy": "นโยบายความเป็นส่วนตัว",
- "Support": "ฝ่ายสนับสนุน"
+ "Support": "ฝ่ายสนับสนุน",
+ "%d + %d = %d, not 13.": "%d + %d = %d ไม่ใช่ 13",
+ "This pyramid can't be cleared from here.": "จากตรงนี้เคลียร์พีระมิดนี้ไม่ได้แล้ว",
+ "This deal can't be cleared.": "การแจกนี้เคลียร์ไม่ได้",
+ "Start this deal again": "เริ่มการแจกนี้ใหม่",
+ "No sure way to win was found. This is the best-looking move.": "ไม่พบทางชนะที่แน่นอน นี่คือการเดินที่ดูดีที่สุด",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "ตรวจทุกทางที่ไปต่อจากตรงนี้แล้ว ไม่มีทางใดเคลียร์พีระมิดได้ ย้อนกลับจะพาคุณไปยังจุดที่ยังเคลียร์ได้",
+ "Every way on from here was checked, and none clears the pyramid.": "ตรวจทุกทางที่ไปต่อจากตรงนี้แล้ว ไม่มีทางใดเคลียร์พีระมิดได้",
+ "Daily deal · %d of %d": "การแจกวันนี้ · %d จาก %d"
 }

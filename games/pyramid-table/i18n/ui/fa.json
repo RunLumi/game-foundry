@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "این هفته: %d از ۷ دست روزانه تمام شد",
  "Device language": "زبان دستگاه",
  "Privacy policy": "سیاست حفظ حریم خصوصی",
- "Support": "پشتیبانی"
+ "Support": "پشتیبانی",
+ "%d + %d = %d, not 13.": "%d + %d = %d، نه 13.",
+ "This pyramid can't be cleared from here.": "این هرم را از اینجا نمی‌شود پاک کرد.",
+ "This deal can't be cleared.": "این دست را نمی‌شود پاک کرد.",
+ "Start this deal again": "این دست را از نو شروع کن",
+ "No sure way to win was found. This is the best-looking move.": "راه بردِ مطمئنی پیدا نشد. این حرکت از همه بهتر به نظر می‌رسد.",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "همهٔ راه‌های ادامه از اینجا بررسی شد و هیچ‌کدام هرم را پاک نمی‌کند. «برگرد» تو را به جایی می‌برد که هنوز می‌شود آن را پاک کرد.",
+ "Every way on from here was checked, and none clears the pyramid.": "همهٔ راه‌های ادامه از اینجا بررسی شد و هیچ‌کدام هرم را پاک نمی‌کند.",
+ "Daily deal · %d of %d": "دست امروز · %d از %d"
 }

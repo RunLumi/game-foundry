@@ -41,7 +41,7 @@ const UNDO_DEPTH := 150
 const MAX_DEAL := 999999
 ## Raise with every store release (the build number): the system review request is made at
 ## most once per release.
-const RELEASE := "3"
+const RELEASE := 3
 const REST_S := 1.5  # the pause after a finished deal before the review request may show
 ## Deals the QA captures use: both are won by the built-in solver in a few milliseconds.
 const QA_DEAL := 9
@@ -95,6 +95,7 @@ var today_override := -1  # tests and captures set the day
 var last_seal := 0  # mark won by the latest win this session (0 = none); never saved
 
 var f_title: Font
+var f_mark: Font  # the name and the "?": Latin only, so no other script can change their height
 var f_num: Font
 var f_ui: Font
 var f_ui_bold: Font
@@ -108,6 +109,7 @@ var page: VBoxContainer
 var fx_layer: Control
 var sheet_layer: Control
 var faces: Dictionary = {}
+var title: Label
 var title_sub: Label
 var status: Label
 var help_btn: Button
@@ -160,6 +162,7 @@ func _notification(what: int) -> void:
 
 func _fonts() -> void:
 	f_title = Look.font("res://fonts/Fraunces-Variable.ttf", 700, {}, {"lnum": 1})
+	f_mark = Look.font("res://fonts/Fraunces-Variable.ttf", 700, {}, {"lnum": 1})
 	f_num = Look.font("res://fonts/Fraunces-Variable.ttf", 800, {}, {"lnum": 1, "tnum": 1})
 	f_ui = Look.font("res://fonts/Nunito-Variable.ttf", 600)
 	f_ui_bold = Look.font("res://fonts/Nunito-Variable.ttf", 800)
@@ -358,12 +361,12 @@ func _build() -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", -2)
 	row.add_child(titles)
-	var title := Look.label(titles, I18n.t("Pyramid Table"), f_title, 28, ON_FELT)
+	title = Look.label(titles, I18n.t("Pyramid Table"), f_mark, 28, ON_FELT)
 	title.accessibility_name = I18n.t("Pyramid Table")
 	title_sub = Look.label(titles, "", f_ui, 16, ON_FELT.darkened(0.1))
 	title_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a long language wraps rather than widening the header
-	help_btn = _ghost(I18n.t("?"), I18n.t("Help"), 48)
-	help_btn.add_theme_font_override("font", f_title)
+	help_btn = _ghost("?", I18n.t("Help"), 48)
+	help_btn.add_theme_font_override("font", f_mark)
 	help_btn.add_theme_font_size_override("font_size", 24)
 	help_btn.pressed.connect(func() -> void:
 		motion.press(help_btn)
@@ -388,6 +391,7 @@ func _build() -> void:
 	status.accessibility_name = I18n.t("Status")
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 8)
+	actions.custom_minimum_size.y = 72  # room for a key button of two lines, so the table never moves
 	page.add_child(actions)
 	undo_btn = _ghost(I18n.t("Undo"), I18n.t("Undo"), 84)
 	undo_btn.pressed.connect(func() -> void:
@@ -401,6 +405,7 @@ func _build() -> void:
 	actions.add_child(hint_btn)
 	key_btn = Button.new()
 	key_btn.custom_minimum_size = Vector2(0, 52)
+	key_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	key_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	Look.dress(key_btn, {"normal": Look.key(SAFFRON, 14, SAFFRON_EDGE, 4), "hover": Look.key(SAFFRON.lightened(0.08), 14, SAFFRON_EDGE, 4),
 		"pressed": Look.box(SAFFRON_EDGE, 14, SAFFRON_EDGE, 1), "disabled": Look.box(SLOT, 14, SLOT, 1),
@@ -496,7 +501,7 @@ func today() -> int:
 	if today_override >= 0:
 		return today_override
 	var d := Time.get_date_dict_from_system()
-	return Daily.day_index(int(d["year"]), int(d["month"]), int(d["day"]))
+	return maxi(0, Daily.day_index(int(d["year"]), int(d["month"]), int(d["day"])))  # a wrong clock is no day
 
 
 func daily_cleared_today() -> bool:
@@ -511,6 +516,7 @@ func play_daily() -> void:
 		return
 	if daily_day < 0:
 		home_game = snapshot()
+		home_game["recorded"] = recorded  # a deal that already counts is not counted twice
 		home_deal = deal_no
 		recorded = true  # the numbered deal is put aside, not given up
 	new_deal(Daily.deal_for(t), t)
@@ -529,7 +535,7 @@ func next_deal() -> void:
 	home_game = {}
 	if not put_aside.is_empty() and _restore(put_aside) and not done:
 		daily_day = -1
-		recorded = false
+		recorded = put_aside.get("recorded", false) == true
 		last_seal = 0
 		sheets.close_sheets()
 		persist()
@@ -758,6 +764,7 @@ func hint() -> void:
 	if advice_key == R.key(st):
 		if not advisor.busy:
 			_on_answer()  # asked again: the same answer without a second search
+		render()
 		return
 	_ask(true)
 
@@ -765,6 +772,7 @@ func hint() -> void:
 ## Looks for the way back from a table with no move left.
 func _look_back() -> void:
 	_round_over()
+	why = Why.NO_MOVES
 	_ask(false)
 
 
@@ -807,6 +815,13 @@ func back_to() -> int:
 
 func can_go_back() -> bool:
 	return back_to() != Advisor.NONE
+
+
+## True when the whole deal is proved impossible, from its first position on. A lost table alone does
+## not say that: an earlier position may only be "not known".
+func deal_impossible() -> bool:
+	var from_start: bool = moves == 0 if undo_stack.is_empty() else int(undo_stack[0]["moves"]) == 0
+	return deal_lost() and advisor.first_lost and from_start
 
 
 ## True once it is proved that this table cannot be cleared and no earlier place is known to help.
@@ -885,9 +900,9 @@ func why_text() -> String:
 			return "%s %s" % [_why(why_move), I18n.t("This move is part of a way to win.")]
 		Why.GUESS:
 			return "%s %s" % [_why(why_move), I18n.t("No sure way to win was found. This is the best-looking move.")]
-		Why.NO_MOVES:
+		Why.NO_MOVES when not can_go_back():
 			return I18n.t("No moves left. Undo, or start a new deal.")
-		Why.LOST_BACK:
+		Why.NO_MOVES, Why.LOST_BACK:
 			return I18n.t("Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.")
 		Why.LOST:
 			return I18n.t("Every way on from here was checked, and none clears the pyramid.")
@@ -920,7 +935,7 @@ func status_text() -> String:
 	if stuck():
 		return I18n.t("Stuck, but this deal can be won.") if can_go_back() else I18n.t("No moves left. Undo, or start a new deal.")
 	if deal_lost():
-		return I18n.t("This deal can't be cleared.")
+		return I18n.t("This deal can't be cleared.") if deal_impossible() else I18n.t("This pyramid can't be cleared from here.")
 	if can_go_back():
 		return I18n.t("This pyramid can't be cleared from here.") if advisor.lost else I18n.t("No way to win found from here.")
 	if coach_step < COACH.size():
@@ -941,6 +956,7 @@ func render() -> void:
 	key_btn.visible = done or can_go_back() or (stuck() and not advisor.busy) or deal_lost()
 	key_btn.text = _back_text() if can_go_back() else (I18n.t("Back to your deals") if daily_day >= 0 else I18n.t("Next deal"))
 	key_btn.accessibility_name = key_btn.text
+	_fit_title()
 	_fit_actions()
 	board.place_all()
 
@@ -952,27 +968,44 @@ func _back_text() -> String:
 	return I18n.t("Go back 1 move") if n == 1 else I18n.t("Go back %d moves") % n
 
 
+## A design size in pixels with the Larger text setting counted in.
+func _px(base: int) -> int:
+	return roundi(base * Display.LARGE_SCALE) if Display.large_text else base
+
+
+## Sets a control's size to `base` less `step`, never below 16 px. The kit keeps the design size in
+## a meta value; it is written here so that a stepped size is never taken for the design's own.
+func _size_text(c: Control, base: int, step: int) -> void:
+	c.set_meta(&"_display_px", base)
+	c.add_theme_font_size_override("font_size", maxi(16, _px(base) - step))
+
+
 ## The action row (Undo, Hint, the key button) steps its text down together, never below 16 px,
 ## until the row fits the phone. Longer languages take smaller labels; the row never widens the page.
 func _fit_actions() -> void:
 	var row: Container = undo_btn.get_parent()
 	var budget := get_viewport_rect().size.x - 32.0
-	var delta := 0
-	while true:
-		undo_btn.add_theme_font_size_override("font_size", maxi(16, 18 - delta))
-		hint_btn.add_theme_font_size_override("font_size", maxi(16, 18 - delta))
-		key_btn.add_theme_font_size_override("font_size", maxi(16, 20 - delta))
-		var w := 8.0 * maxf(row.get_child_count() - 1, 0)
-		for b in row.get_children():
-			w += (b as Control).get_combined_minimum_size().x
-		if w <= budget or delta >= 4:
+	key_btn.autowrap_mode = TextServer.AUTOWRAP_OFF
+	for step in 10:
+		_size_text(undo_btn, 18, step)
+		_size_text(hint_btn, 18, step)
+		_size_text(key_btn, 20, step)
+		if _row_min_width(row) <= budget or (key_btn.visible and step >= 4):
 			break
-		delta += 1
 	# The wide key button ("Next deal") wraps onto two lines rather than push the row past
 	# the screen edge; Undo and Hint are single short words and keep their whole text.
-	key_btn.autowrap_mode = TextServer.AUTOWRAP_OFF
 	if _row_min_width(row) > budget:
 		key_btn.autowrap_mode = TextServer.AUTOWRAP_WORD
+
+
+## The game's name stays on one line: beside a wide Menu button it steps down, to 16 px at least.
+func _fit_title() -> void:
+	var room := get_viewport_rect().size.x - 16.0 - 48.0 - 16.0 - menu_btn.get_combined_minimum_size().x
+	var size := 28
+	while size > 16 and f_mark.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(size)).x > room:
+		size -= 1
+	title.set_meta(&"_display_px", size)
+	title.add_theme_font_size_override("font_size", _px(size))
 
 
 ## Width the visible buttons of a row need.

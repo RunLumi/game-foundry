@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "今週: 毎日の配札を7回中%d回クリア",
  "Device language": "端末の言語",
  "Privacy policy": "プライバシーポリシー",
- "Support": "サポート"
+ "Support": "サポート",
+ "%d + %d = %d, not 13.": "%d + %d = %d で、13ではありません。",
+ "This pyramid can't be cleared from here.": "ここからはピラミッドをクリアできません。",
+ "This deal can't be cleared.": "この配札はクリアできません。",
+ "Start this deal again": "この配札をやり直す",
+ "No sure way to win was found. This is the best-looking move.": "確実な勝ち筋は見つかりませんでした。これが一番よさそうな手です。",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "ここから先の手順をすべて調べましたが、ピラミッドをクリアできるものはありません。戻るで、まだクリアできる局面に戻れます。",
+ "Every way on from here was checked, and none clears the pyramid.": "ここから先の手順をすべて調べましたが、ピラミッドをクリアできるものはありません。",
+ "Daily deal · %d of %d": "今日の配札 · %d / %d"
 }

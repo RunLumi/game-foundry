@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "Tuần này: đã hoàn thành %d trên 7 ván hằng ngày",
  "Device language": "Ngôn ngữ thiết bị",
  "Privacy policy": "Chính sách bảo mật",
- "Support": "Hỗ trợ"
+ "Support": "Hỗ trợ",
+ "%d + %d = %d, not 13.": "%d + %d = %d, không phải 13.",
+ "This pyramid can't be cleared from here.": "Từ đây không thể dọn hết kim tự tháp này.",
+ "This deal can't be cleared.": "Ván này không thể dọn hết.",
+ "Start this deal again": "Chơi lại ván này",
+ "No sure way to win was found. This is the best-looking move.": "Không tìm được đường thắng chắc chắn. Đây là nước đi có vẻ tốt nhất.",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "Mọi hướng đi tiếp từ đây đều đã được kiểm tra, và không hướng nào dọn hết được kim tự tháp. Quay lại đưa bạn đến vị trí vẫn còn dọn hết được.",
+ "Every way on from here was checked, and none clears the pyramid.": "Mọi hướng đi tiếp từ đây đều đã được kiểm tra, và không hướng nào dọn hết được kim tự tháp.",
+ "Daily deal · %d of %d": "Ván hôm nay · %d/%d"
 }

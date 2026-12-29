@@ -3,6 +3,7 @@ extends RefCounted
 ## every mark, and "Why?" for the last hint), the menu and the deal-cleared sheet.
 
 const R = preload("res://scripts/rules.gd")
+const Daily = preload("res://scripts/daily.gd")
 const Look = preload("res://scripts/kit/skin.gd")
 const Feedback = preload("res://scripts/kit/feedback.gd")
 const CardFace = preload("res://scripts/kit/card_face.gd")
@@ -23,10 +24,16 @@ const SHADOW := Color(0, 0, 0, 0.4)
 const SLOT := Color("#2A3472")
 const SLOT_EDGE := Color("#9AA6E6")
 const NO_HINT := "No hint used yet."
+const PRIVACY_URL := "https://runlumi.app/games/privacy/"
+const SUPPORT_URL := "https://runlumi.app/games/pyramid-table/"
 
 var host = null
+var page := ""  # the sheet that is open: help, menu, language or win; "" when none is
 var help_root: Control = null
 var help_return: Control = null
+var lang_btn: Button = null
+## Opens the menu's web links. Tests replace it to capture the address.
+var open_url: Callable = OS.shell_open
 
 
 func _init(h) -> void:
@@ -40,6 +47,19 @@ func close_sheets() -> void:
 		c.queue_free()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	help_root = null
+	page = ""
+
+
+func is_open() -> bool:
+	return page != ""
+
+
+## One step back: the language list returns to the menu, any other sheet closes.
+func back() -> void:
+	if page == "language":
+		open_menu(true)
+	else:
+		_close_and_return()
 
 
 func _sheet(scrollable: bool = true) -> VBoxContainer:
@@ -82,6 +102,7 @@ func _button(parent: Node, text: String, cb: Callable, primary: bool = false) ->
 	var b := Button.new()
 	b.text = text
 	b.accessibility_name = text
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # long or larger text takes a second line
 	b.custom_minimum_size = Vector2(0, 52)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var fill := SAFFRON if primary else Color("#E4E7F6")
@@ -96,26 +117,18 @@ func _button(parent: Node, text: String, cb: Callable, primary: bool = false) ->
 	return b
 
 
-## Safety net for long or fallback-font text: no sheet text may widen the sheet past the
-## screen. A column label or a full-width button or switch whose whole text would not fit
-## wraps onto a second line instead of growing (never an ellipsis: every word stays).
-func _no_widen(root: Node) -> void:
-	var budget: float = host.get_viewport_rect().size.x - 64.0
-	for n in root.find_children("*", "Control", true, false):
-		var c := n as Control
-		if c is Label and c.get_parent() is VBoxContainer and (c as Label).autowrap_mode == TextServer.AUTOWRAP_OFF:
-			if c.get_combined_minimum_size().x > budget:
-				(c as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		elif c is Button and not (c is CardFace) and (c as Button).text != "":
-			var holder: Control = c.get_parent() as Control if c.get_parent() is HBoxContainer else c
-			if holder.get_combined_minimum_size().x > budget:
-				(c as Button).autowrap_mode = TextServer.AUTOWRAP_WORD
+## No text may widen a sheet past the screen: headings and lines wrap, whatever the language and size.
+func _wrap(v: VBoxContainer) -> void:
+	for c in v.get_children():
+		if c is Label:
+			(c as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _close_and_return() -> void:
 	var back := help_return
 	help_return = null
 	close_sheets()
+	host.render()  # Larger text may have changed: the table fits its own labels again
 	if back != null and is_instance_valid(back) and back.is_inside_tree():
 		back.grab_focus()
 
@@ -129,6 +142,7 @@ func open_help() -> void:
 	help_return = host.help_btn
 	var v := _sheet()
 	help_root = v
+	page = "help"
 	v.name = "HelpSheet"
 	Look.label(v, I18n.t("How to play"), host.f_title, 28, INK)
 	_step(v, 1, I18n.t("Clear the pyramid. Remove two free cards, with nothing on top, that add up to 13."), _illus_pair())
@@ -142,13 +156,14 @@ func open_help() -> void:
 	_key(v, _pips_icon(), I18n.t("Pips: passes left through the stock"))
 	_key(v, _mini(12, false), I18n.t("King: tap it alone"))
 	_key(v, _pair_icon(), I18n.t("Dashed outline: makes 13 with your card"))
+	_key(v, _back_icon(), I18n.t("Go back: returns to a place where the deal can still be won"))
 	Look.label(v, I18n.t("Why?"), host.f_title, 22, INK)
-	var why := Look.label(v, host.why_text if host.why_text != "" else I18n.t(NO_HINT), host.f_ui, 18, INK)
+	var why := Look.label(v, host.why_text() if host.why_text() != "" else I18n.t(NO_HINT), host.f_ui, 18, INK)
 	why.name = "WhyLabel"
 	why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var close := _button(v, I18n.t("Close"), _close_and_return, true)
 	close.accessibility_name = I18n.t("Close")
-	_no_widen(v)
+	_wrap(v)
 	_focus_later(close)
 
 
@@ -184,7 +199,7 @@ func _illus_pair() -> Control:
 	row.add_theme_constant_override("separation", 6)
 	for c in [5, 13 + 6]:  # 6 of clubs, 7 of diamonds
 		row.add_child(_mini(c))
-	var eq := Look.label(row, I18n.t("= 13"), host.f_num, 24, INDIGO)
+	var eq := Look.label(row, "= 13", host.f_num, 24, INDIGO)
 	eq.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return row
 
@@ -193,7 +208,7 @@ func _illus_king() -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	row.add_child(_mini(39 + 12))
-	var eq := Look.label(row, I18n.t("= 13"), host.f_num, 24, INDIGO)
+	var eq := Look.label(row, "= 13", host.f_num, 24, INDIGO)
 	eq.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return row
 
@@ -253,6 +268,19 @@ func _pair_icon() -> Control:
 	return holder
 
 
+## The saffron key button in small, with an arrow pointing back.
+func _back_icon() -> Control:
+	var p := Panel.new()
+	p.custom_minimum_size = Vector2(56, 34)
+	p.add_theme_stylebox_override("panel", Look.key(SAFFRON, 10, SAFFRON_EDGE, 3))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.draw.connect(func() -> void:
+		var c := Vector2(p.size.x, p.size.y - 3.0) * 0.5
+		p.draw_line(c + Vector2(-9, 0), c + Vector2(12, 0), INK, 3.0, true)
+		p.draw_polyline(PackedVector2Array([c + Vector2(-3, -7), c + Vector2(-11, 0), c + Vector2(-3, 7)]), INK, 3.0, true))
+	return p
+
+
 func _key(v: VBoxContainer, icon: Control, text: String) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -277,7 +305,9 @@ func _key(v: VBoxContainer, icon: Control, text: String) -> void:
 func open_menu(focus_language: bool = false) -> void:
 	help_return = host.menu_btn
 	var v := _sheet()
+	page = "menu"
 	Look.label(v, I18n.t("Pyramid Table"), host.f_title, 28, INK)
+	_daily_block(v)
 	if host.games_played > 0:
 		var stats := I18n.t("Deals %d · won %d") % [host.games_played, host.games_won]
 		if host.best_moves > 0:
@@ -314,72 +344,120 @@ func open_menu(focus_language: bool = false) -> void:
 		host.render()))
 	Feedback.attach_toggles(host)
 	_localize_kit(v)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	v.add_child(row)
-	_button(row, I18n.t("New deal"), func() -> void:
+	# During a daily deal this brings the numbered deal back, so the button says so.
+	_button(v, I18n.t("New deal") if host.daily_day < 0 else I18n.t("Back to your deals"), func() -> void:
 		close_sheets()
-		host.new_deal(host.next_deal_no()))
-	_button(row, I18n.t("Start over"), func() -> void:
+		host.next_deal()).name = "NewDealButton"
+	_button(v, I18n.t("Start this deal again"), func() -> void:
 		close_sheets()
-		host.restart_deal())
-	var pick := HBoxContainer.new()
-	pick.add_theme_constant_override("separation", 8)
-	v.add_child(pick)
-	var prev := _button(pick, I18n.t("Previous deal"), func() -> void:
-		close_sheets()
-		host.new_deal(host.previous_deal_no()))
-	prev.name = "PreviousDeal"
+		host.restart_deal()).name = "RestartButton"
 	# On the first deal there is nothing before it; a tap would only restart this deal.
-	prev.disabled = host.previous_deal_no() == host.deal_no
-	var lang_btn := _button(v, I18n.t("Language: %s") % I18n.name_of(host.lang), open_language)
+	if host.daily_day < 0 and host.previous_deal_no() != host.deal_no:
+		_button(v, I18n.t("Previous deal"), func() -> void:
+			close_sheets()
+			host.new_deal(host.previous_deal_no())).name = "PreviousDeal"
+	lang_btn = _button(v, I18n.t("Language: %s") % _language_name(host.lang), open_language)
 	lang_btn.name = "LanguageRow"
 	if focus_language:
 		_focus_later(lang_btn)
 	Look.label(v, I18n.t("No ads, no account. Plays offline. Sends anonymous usage statistics (you can switch this off)."), host.f_ui, 16, SOFT_INK)
+	_button(v, I18n.t("Privacy policy"), func() -> void: open_url.call(PRIVACY_URL)).name = "PrivacyButton"
+	_button(v, I18n.t("Support"), func() -> void: open_url.call(SUPPORT_URL)).name = "SupportButton"
 	_button(v, I18n.t("Close"), _close_and_return, true)
-	_no_widen(v)
+	_wrap(v)
 
 
-## The language picker: "Phone setting" first, then each language with a loaded translation in
-## its own name. Choosing one saves it, redraws the whole screen and returns to the menu.
+func _language_name(code: String) -> String:
+	return I18n.t("Device language") if code == "" else I18n.name_of(code)
+
+
+## Today's deal button and the week row: seven dots, a filled dot with a tick for each
+## daily deal cleared, an open ring for the rest, today underlined. No streak count.
+func _daily_block(v: VBoxContainer) -> void:
+	var cleared: bool = host.daily_cleared_today()
+	var label := I18n.t("Today's deal · cleared") if cleared else I18n.t("Today's deal")
+	var b := _button(v, label, func() -> void:
+		close_sheets()
+		host.play_daily(), not cleared and host.daily_day != host.today())
+	b.name = "DailyButton"
+	var marks: Array = Daily.week(host.daily_cleared, host.today())
+	var row := WeekRow.new()
+	row.name = "WeekRow"
+	row.marks = marks
+	row.custom_minimum_size = Vector2(0, 34)
+	row.accessibility_name = I18n.t("This week: %d of 7 daily deals cleared") % marks.count(true)
+	v.add_child(row)
+
+
+class WeekRow extends Control:
+	var marks: Array = []
+
+	func _draw() -> void:
+		var n := marks.size()
+		if n == 0:
+			return
+		var r := 11.0
+		var gap := 14.0
+		var w := n * r * 2.0 + (n - 1) * gap
+		var x0 := (size.x - w) * 0.5 + r
+		var cy := r + 2.0
+		for i in n:
+			var c := Vector2(x0 + i * (r * 2.0 + gap), cy)
+			if marks[i]:
+				draw_circle(c, r, INDIGO)
+				draw_polyline(PackedVector2Array([c + Vector2(-5, 0), c + Vector2(-1.5, 4), c + Vector2(5.5, -4.5)]), IVORY, 2.5, true)
+			else:
+				draw_arc(c, r - 1.0, 0.0, TAU, 32, SOFT_INK, 2.0, true)
+			if i == n - 1:
+				draw_line(c + Vector2(-r, r + 6), c + Vector2(r, r + 6), SAFFRON_EDGE, 3.0)
+
+
+## The language picker: the device's language first, then each shipped language in its own
+## name. Choosing one saves it, redraws the whole screen and returns to the menu.
 func open_language() -> void:
 	help_return = host.menu_btn
+	host._font_fallbacks(true)
 	var v := _sheet()
+	page = "language"
 	Look.label(v, I18n.t("Language"), host.f_title, 28, INK)
-	for code in [""] + I18n.available():
+	for code in [""] + I18n.offered().map(func(p: Array) -> String: return p[0]):
 		var choice: String = code
 		var chosen: bool = host.lang == choice
-		var b := _button(v, I18n.name_of(choice), func() -> void:
+		var b := _button(v, _language_name(choice), func() -> void:
 			host.set_language(choice)
 			host.relocalize()
 			host.sheets.open_menu(true), chosen)
 		if chosen:
-			b.accessibility_name = I18n.name_of(choice) + I18n.t(", chosen")
+			b.accessibility_name = _language_name(choice) + I18n.t(", chosen")
 	_button(v, I18n.t("Back"), func() -> void:
 		host.sheets.open_menu(true))
-	_no_widen(v)
+	_wrap(v)
 
 
 ## The kit adds its sound, vibration, larger text and contrast switches from English keys:
 ## let Godot translate their text and translate what a screen reader says.
+## The statistics switch joins them a moment later, and only in store builds, so it is met as it
+## enters the menu.
 func _localize_kit(v: Node) -> void:
-	var kit: Array = v.find_children("Feedback*Toggle", "BaseButton", true, false)
-	kit.append_array(v.find_children("Display*Toggle", "BaseButton", true, false))
-	for n in kit:
-		var b := n as BaseButton
-		b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
-		b.accessibility_name = I18n.t(b.accessibility_name)
-		b.accessibility_description = I18n.t(b.accessibility_description)
+	for pattern in ["Feedback*Toggle", "Display*Toggle"]:
+		for n in v.find_children(pattern, "BaseButton", true, false):
+			_translate_switch(n)
+			var home: Node = n.get_parent()
+			if not home.child_entered_tree.is_connected(_on_switch_added):
+				home.child_entered_tree.connect(_on_switch_added)
 
 
-## A switch label steps down (never below 16 px) until it fits the sheet's width.
-func _fit_switch(b: CheckButton) -> void:
-	var budget: float = host.get_viewport_rect().size.x - 64.0
-	var fs := 18
-	while fs > 16 and b.get_combined_minimum_size().x > budget:
-		fs -= 1
-		b.add_theme_font_size_override("font_size", fs)
+func _on_switch_added(n: Node) -> void:
+	if n is BaseButton and n.name == &"TelemetryShareToggle":
+		_translate_switch(n)
+		(n as Button).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+
+func _translate_switch(n: Node) -> void:
+	var b := n as BaseButton
+	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_ALWAYS
+	b.accessibility_name = I18n.t(b.accessibility_name)
+	b.accessibility_description = I18n.t(b.accessibility_description)
 
 
 func _switch(node_name: String, text: String, on: bool, cb: Callable) -> CheckButton:
@@ -390,9 +468,11 @@ func _switch(node_name: String, text: String, on: bool, cb: Callable) -> CheckBu
 	b.button_pressed = on
 	b.add_theme_font_override("font", host.f_ui_bold)
 	b.add_theme_font_size_override("font_size", 18)
-	b.add_theme_color_override("font_color", INK)
+	# Every state: a switched-on label fell back to the theme's white and vanished on the sheet.
+	for state in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(state, INK)
 	b.custom_minimum_size.y = 48
-	_fit_switch(b)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Look.dress_switch(b, INDIGO, Color("#A4ACD6"), IVORY)
 	b.toggled.connect(cb)
 	return b
@@ -403,24 +483,38 @@ func show_win() -> void:
 	if not host.done:
 		return
 	var v := _sheet(false)
-	var title := Look.label(v, I18n.t("Deal %d cleared") % host.deal_no, host.f_title, 30, INK, HORIZONTAL_ALIGNMENT_CENTER)
+	page = "win"
+	var daily: bool = host.daily_day >= 0
+	var title := Look.label(v, I18n.t("Daily deal cleared") if daily else I18n.t("Deal %d cleared") % host.deal_no, host.f_title, 30, INK, HORIZONTAL_ALIGNMENT_CENTER)
 	title.accessibility_name = title.text
 	Look.label(v, I18n.t("%d moves") % host.moves, host.f_num, 40, INDIGO, HORIZONTAL_ALIGNMENT_CENTER)
 	if host.last_seal > 0:
+		var dia := 72.0 if host.get_viewport_rect().size.y >= 760.0 else 60.0
 		var seal := Seal.new()
-		seal.setup(host.last_seal, 84.0, host.f_num, not host.motion.reduced_motion, Milestones.line(host.last_seal))
+		seal.setup(host.last_seal, dia, host.f_num, not host.motion.reduced_motion, Milestones.line(host.last_seal))
 		seal.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		v.add_child(seal)
 		var seal_line := Look.label(v, Milestones.line(host.last_seal), host.f_ui_bold, 18, INK, HORIZONTAL_ALIGNMENT_CENTER)
 		seal_line.name = "SealLine"
 	if host.games_played > 0:
-		Look.label(v, I18n.t("Deals %d · won %d") % [host.games_played, host.games_won], host.f_ui, 18, INK, HORIZONTAL_ALIGNMENT_CENTER)
-	var nx := _button(v, I18n.t("Next deal"), func() -> void:
+		var won_line := Look.label(v, I18n.t("Deals %d · won %d") % [host.games_played, host.games_won], host.f_ui, 18, INK, HORIZONTAL_ALIGNMENT_CENTER)
+		won_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if daily:
+		var row := WeekRow.new()
+		row.marks = Daily.week(host.daily_cleared, host.today())
+		row.custom_minimum_size = Vector2(0, 34)
+		row.accessibility_name = I18n.t("This week: %d of 7 daily deals cleared") % row.marks.count(true)
+		v.add_child(row)
+	var nx := _button(v, I18n.t("Back to your deals") if daily else I18n.t("Next deal"), func() -> void:
 		close_sheets()
-		host.new_deal(host.next_deal_no()), true)
+		host.next_deal(), true)
 	_focus_later(nx)
+	if not daily and not host.daily_cleared_today():
+		_button(v, I18n.t("Today's deal"), func() -> void:
+			close_sheets()
+			host.play_daily())
 	_button(v, I18n.t("View the table"), close_sheets)
-	_no_widen(v)
+	_wrap(v)
 	if not host.motion.reduced_motion:
 		host.motion.celebrate(host.fx_layer, host.board.root.get_global_rect().get_center(), [SAFFRON, SLOT_EDGE, IVORY])
 	Feedback.play("solve", host)

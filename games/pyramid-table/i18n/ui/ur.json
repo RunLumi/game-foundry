@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "اس ہفتے: 7 میں سے %d روزانہ تقسیمیں مکمل",
  "Device language": "آلہ کی زبان",
  "Privacy policy": "رازداری کی پالیسی",
- "Support": "معاونت"
+ "Support": "معاونت",
+ "%d + %d = %d, not 13.": "%d + %d = %d، 13 نہیں۔",
+ "This pyramid can't be cleared from here.": "یہاں سے یہ پرامڈ صاف نہیں ہو سکتا۔",
+ "This deal can't be cleared.": "یہ تقسیم صاف نہیں ہو سکتی۔",
+ "Start this deal again": "یہ تقسیم دوبارہ شروع کریں",
+ "No sure way to win was found. This is the best-looking move.": "جیتنے کا کوئی یقینی راستہ نہیں ملا۔ یہ سب سے اچھی لگنے والی چال ہے۔",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "یہاں سے آگے کا ہر راستہ جانچا گیا، اور کسی سے بھی پرامڈ صاف نہیں ہوتا۔ پیچھے جائیں آپ کو اس جگہ لے جاتا ہے جہاں سے اسے اب بھی صاف کیا جا سکتا ہے۔",
+ "Every way on from here was checked, and none clears the pyramid.": "یہاں سے آگے کا ہر راستہ جانچا گیا، اور کسی سے بھی پرامڈ صاف نہیں ہوتا۔",
+ "Daily deal · %d of %d": "آج کی تقسیم · %d از %d"
 }

@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "هذا الأسبوع: %d من 7 توزيعات يومية مكتملة",
  "Device language": "لغة الجهاز",
  "Privacy policy": "سياسة الخصوصية",
- "Support": "الدعم"
+ "Support": "الدعم",
+ "%d + %d = %d, not 13.": "%d + %d = %d، وليس 13.",
+ "This pyramid can't be cleared from here.": "لا يمكن تفريغ هذا الهرم من هنا.",
+ "This deal can't be cleared.": "لا يمكن تفريغ هذه التوزيعة.",
+ "Start this deal again": "أعد هذه التوزيعة من البداية",
+ "No sure way to win was found. This is the best-looking move.": "لم يُعثر على طريق مضمون للفوز. هذه أفضل حركة فيما يبدو.",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "فُحصت كل الطرق الممكنة من هنا، ولا يوجد بينها ما يفرّغ الهرم. ارجع يأخذك إلى موضع ما زال تفريغه فيه ممكنًا.",
+ "Every way on from here was checked, and none clears the pyramid.": "فُحصت كل الطرق الممكنة من هنا، ولا يوجد بينها ما يفرّغ الهرم.",
+ "Daily deal · %d of %d": "توزيعة اليوم · %d من %d"
 }

@@ -23,6 +23,7 @@ signal answered
 var busy := false
 var found := false  # `line` wins from the position asked about
 var lost := false  # proved: nothing wins from the position asked about
+var first_lost := false  # proved: nothing wins from the oldest position there is
 var line: Array = []  # winning moves from the position asked about, or from back_to
 var back_to := NONE  # index in the history, START or NONE
 
@@ -39,6 +40,7 @@ func clear() -> void:
 	busy = false
 	found = false
 	lost = false
+	first_lost = false
 	line = []
 	back_to = NONE
 
@@ -80,6 +82,8 @@ func step(budget: int) -> void:
 			return
 		if here:
 			lost = result == Solver.LOST
+		if _at == 0:
+			first_lost = result == Solver.LOST
 		if result == Solver.WON:
 			_low = _at
 			_best = _solver.line()

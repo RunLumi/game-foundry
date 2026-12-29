@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "এই সপ্তাহ: ৭টির মধ্যে %dটি দৈনিক বণ্টন সম্পন্ন",
  "Device language": "ডিভাইসের ভাষা",
  "Privacy policy": "গোপনীয়তা নীতি",
- "Support": "সহায়তা"
+ "Support": "সহায়তা",
+ "%d + %d = %d, not 13.": "%d + %d = %d, 13 নয়।",
+ "This pyramid can't be cleared from here.": "এখান থেকে এই পিরামিড পরিষ্কার করা যাবে না।",
+ "This deal can't be cleared.": "এই বণ্টন পরিষ্কার করা যাবে না।",
+ "Start this deal again": "এই বণ্টন আবার শুরু করুন",
+ "No sure way to win was found. This is the best-looking move.": "জেতার কোনো নিশ্চিত উপায় পাওয়া যায়নি। এই চালটিই সবচেয়ে ভালো মনে হচ্ছে।",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "এখান থেকে এগোনোর প্রতিটি পথ যাচাই করা হয়েছে, কোনোটিতেই পিরামিড পরিষ্কার হয় না। ফিরে যান আপনাকে এমন জায়গায় নিয়ে যায় যেখান থেকে এটি এখনো পরিষ্কার করা যায়।",
+ "Every way on from here was checked, and none clears the pyramid.": "এখান থেকে এগোনোর প্রতিটি পথ যাচাই করা হয়েছে, কোনোটিতেই পিরামিড পরিষ্কার হয় না।",
+ "Daily deal · %d of %d": "আজকের বণ্টন · %d / %d"
 }

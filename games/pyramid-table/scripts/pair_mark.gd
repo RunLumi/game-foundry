@@ -1,6 +1,6 @@
 extends Control
 ## A pair mark: a dashed rounded outline 3 px inside a free card, with a small saffron
-## notch on its top edge. It says "makes 13 with your card" by shape as well as colour, so it
+## notch on its top edge. The card's own corner (rank and suit) stays clear of dashes. It says "makes 13 with your card" by shape as well as colour, so it
 ## never relies on colour alone. The host places one over each card that pairs with the
 ## selected card; it never takes taps.
 
@@ -14,6 +14,8 @@ const LINE_COLOR := Color("#2A3472")
 const NOTCH_FILL := Color("#F5A524")
 const NOTCH_EDGE := Color("#7A4E06")
 const FADE_S := 0.12
+## The corner that holds the rank and small suit, as a share of the card: no dash is drawn there.
+const CORNER := Vector2(0.54, 0.5)
 
 
 func _ready() -> void:
@@ -40,7 +42,11 @@ func _draw() -> void:
 	sb.border_color = NOTCH_EDGE
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(3)
-	draw_style_box(sb, Rect2(size.x * 0.5 - NOTCH.x * 0.5, 0.0, NOTCH.x, NOTCH.y))
+	draw_style_box(sb, Rect2(size.x * 0.76 - NOTCH.x * 0.5, 0.0, NOTCH.x, NOTCH.y))
+
+
+func in_corner(p: Vector2) -> bool:
+	return p.x < size.x * CORNER.x and p.y < size.y * CORNER.y
 
 
 func _dashed_rounded(r: Rect2, rad: float) -> void:
@@ -56,8 +62,10 @@ func _dashed_rounded(r: Rect2, rad: float) -> void:
 		var t := 0.0
 		while t < total:
 			var step := minf(left, total - t)
-			if on:
-				draw_line(a + seg * (t / total), a + seg * ((t + step) / total), LINE_COLOR, WIDTH, true)
+			var from := a + seg * (t / total)
+			var to := a + seg * ((t + step) / total)
+			if on and not in_corner(from) and not in_corner(to):
+				draw_line(from, to, LINE_COLOR, WIDTH, true)
 			t += step
 			left -= step
 			if left <= 0.0001:

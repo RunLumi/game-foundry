@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "Minggu ini: %d dari 7 pembagian harian selesai",
  "Device language": "Bahasa perangkat",
  "Privacy policy": "Kebijakan privasi",
- "Support": "Dukungan"
+ "Support": "Dukungan",
+ "%d + %d = %d, not 13.": "%d + %d = %d, bukan 13.",
+ "This pyramid can't be cleared from here.": "Piramida ini tidak bisa dikosongkan dari sini.",
+ "This deal can't be cleared.": "Pembagian ini tidak bisa dikosongkan.",
+ "Start this deal again": "Ulangi pembagian ini",
+ "No sure way to win was found. This is the best-looking move.": "Tidak ditemukan cara menang yang pasti. Ini langkah yang tampak paling baik.",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "Semua jalan dari titik ini sudah diperiksa, dan tidak ada yang bisa mengosongkan piramida. Kembali membawa Anda ke titik yang masih bisa dikosongkan.",
+ "Every way on from here was checked, and none clears the pyramid.": "Semua jalan dari titik ini sudah diperiksa, dan tidak ada yang bisa mengosongkan piramida.",
+ "Daily deal · %d of %d": "Pembagian harian · %d dari %d"
 }

@@ -1,6 +1,6 @@
 extends RefCounted
 ## Daily deal: one deal per calendar day, the same for every player, picked from a table of
-## deals the built-in solver has won (scripts/daily_deals.gd, built by tools/gen_daily.gd).
+## deals the built-in solver has won (scripts/daily_deals.gd, built by tools/build_deals.py).
 ## Pure functions; the clock is read only by the caller. No streaks: a missed day costs nothing.
 
 const Table = preload("res://scripts/daily_deals.gd")

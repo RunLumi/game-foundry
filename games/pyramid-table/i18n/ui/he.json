@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "השבוע: %d מתוך 7 חלוקות יומיות הושלמו",
  "Device language": "שפת המכשיר",
  "Privacy policy": "מדיניות פרטיות",
- "Support": "תמיכה"
+ "Support": "תמיכה",
+ "%d + %d = %d, not 13.": "%d + %d = %d, לא 13.",
+ "This pyramid can't be cleared from here.": "מכאן אי אפשר לנקות את הפירמידה הזו.",
+ "This deal can't be cleared.": "אי אפשר לנקות את החלוקה הזו.",
+ "Start this deal again": "להתחיל את החלוקה מחדש",
+ "No sure way to win was found. This is the best-looking move.": "לא נמצאה דרך בטוחה לנצח. זה המהלך שנראה הטוב ביותר.",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "כל הדרכים להמשיך מכאן נבדקו, ואף אחת מהן לא מנקה את הפירמידה. חזרה תעביר אתכם למקום שבו אפשר עדיין לנקות אותה.",
+ "Every way on from here was checked, and none clears the pyramid.": "כל הדרכים להמשיך מכאן נבדקו, ואף אחת מהן לא מנקה את הפירמידה.",
+ "Daily deal · %d of %d": "החלוקה היומית · %d מתוך %d"
 }

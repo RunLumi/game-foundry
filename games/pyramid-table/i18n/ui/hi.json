@@ -117,5 +117,13 @@
  "This week: %d of 7 daily deals cleared": "इस सप्ताह: 7 में से %d दैनिक डील पूरे हुए",
  "Device language": "डिवाइस की भाषा",
  "Privacy policy": "गोपनीयता नीति",
- "Support": "सहायता"
+ "Support": "सहायता",
+ "%d + %d = %d, not 13.": "%d + %d = %d, 13 नहीं।",
+ "This pyramid can't be cleared from here.": "यहाँ से यह पिरामिड साफ़ नहीं हो सकता।",
+ "This deal can't be cleared.": "यह डील साफ़ नहीं हो सकती।",
+ "Start this deal again": "यह डील फिर से शुरू करें",
+ "No sure way to win was found. This is the best-looking move.": "जीतने का कोई पक्का रास्ता नहीं मिला। यह सबसे अच्छी दिखने वाली चाल है।",
+ "Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.": "यहाँ से आगे का हर रास्ता जाँचा गया, और किसी से भी पिरामिड साफ़ नहीं होता। वापस जाएँ आपको ऐसी जगह ले जाता है जहाँ से इसे अब भी साफ़ किया जा सकता है।",
+ "Every way on from here was checked, and none clears the pyramid.": "यहाँ से आगे का हर रास्ता जाँचा गया, और किसी से भी पिरामिड साफ़ नहीं होता।",
+ "Daily deal · %d of %d": "आज का डील · %d / %d"
 }
