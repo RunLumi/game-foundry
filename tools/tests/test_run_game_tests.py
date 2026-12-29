@@ -9,7 +9,7 @@ from pathlib import Path
 SCRIPT = Path(__file__).resolve().parents[1] / "run_game_tests.sh"
 GAMES = SCRIPT.parents[1] / "games"
 # A test that opens the scene or the save folder must stay in the ordered run with one HOME.
-SHARED_STATE = re.compile(r"\.tscn|user://|change_scene|clear_saved|scripts/(kit/)?(save|display|progress|feedback)\.gd")
+SHARED_STATE = re.compile(r"\.tscn|user://|change_scene|clear_saved")
 
 
 class RunGameTests(unittest.TestCase):
@@ -93,14 +93,20 @@ class RunGameTests(unittest.TestCase):
                 name = line.strip()
                 if not name or name.startswith("#"):
                     continue
-                source, script = "", listing.parent / name
-                while script is not None:
-                    text = script.read_text()
-                    source += text
-                    base = re.match(r'extends "res://tests/([^"]+)"', text)
-                    script = listing.parent / base.group(1) if base else None
                 with self.subTest(game=listing.parts[-3], test=name):
-                    self.assertIsNone(SHARED_STATE.search(source))
+                    for script in self.scripts_reached_by(listing.parents[1], f"tests/{name}"):
+                        self.assertIsNone(SHARED_STATE.search(script.read_text()), script)
+
+    @staticmethod
+    def scripts_reached_by(game: Path, start: str) -> list:
+        """The script and everything it extends, preloads or loads by path, directly or not."""
+        reached, waiting = [], [start]
+        while waiting:
+            script = game / waiting.pop()
+            if script not in reached and script.exists():
+                reached.append(script)
+                waiting += re.findall(r"res://([\w/.-]+\.gd)", script.read_text())
+        return reached
 
 
 if __name__ == "__main__":
