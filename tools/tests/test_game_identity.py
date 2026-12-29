@@ -146,6 +146,13 @@ class GameIdentityTests(unittest.TestCase):
                     target = auto_val.strip().strip('"').lstrip("*")
                     if target.startswith("res://") and not (game / target.removeprefix("res://")).is_file():
                         issues.append(f"{game.name}: autoload {auto_name.strip()} missing {target}")
+            for font_match in re.finditer(r'^theme/custom_font="(res://[^"]+)"', text, re.M):
+                rel = font_match.group(1).removeprefix("res://")
+                if not (game / rel).is_file():
+                    issues.append(f"{game.name}: missing theme/custom_font {font_match.group(1)}")
+            if re.search(r"^locale/translations=PackedStringArray\(", text, re.M):
+                if not (game / "i18n/strings.csv").is_file():
+                    issues.append(f"{game.name}: locale/translations set but missing i18n/strings.csv")
         self.assertEqual(issues, [])
 
 
