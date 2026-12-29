@@ -12,9 +12,10 @@ const Look = preload("res://scripts/kit/skin.gd")
 const CardFace = preload("res://scripts/kit/card_face.gd")
 const Board = preload("res://scripts/board.gd")
 const Sheets = preload("res://scripts/sheets.gd")
-const HintSearch = preload("res://scripts/hint_search.gd")
+const Advisor = preload("res://scripts/advisor.gd")
+const Daily = preload("res://scripts/daily.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 const QaHooks = preload("res://scripts/qa_hooks.gd")
-const FontChain = preload("res://scripts/font_chain.gd")
 const Winnable = preload("res://scripts/winnable_deals.gd")
 const Milestones = preload("res://scripts/milestones.gd")
 const I18n = preload("res://scripts/i18n.gd")
@@ -38,9 +39,10 @@ const CARD_BACK_INK := Color("#D9D2FA")
 const SAVE := "user://pyramid_v1.json"
 const UNDO_DEPTH := 150
 const MAX_DEAL := 999999
-## A hint searches for a winning line with at most this many nodes and this much time.
-const HINT_BUDGET := 30000
-const HINT_TIME_MS := 300
+## Raise with every store release (the build number): the system review request is made at
+## most once per release.
+const RELEASE := "3"
+const REST_S := 1.5  # the pause after a finished deal before the review request may show
 ## Deals the QA captures use: both are won by the built-in solver in a few milliseconds.
 const QA_DEAL := 9
 ## English source lines; every one is shown through I18n.t(). Keep each a whole sentence.
@@ -50,9 +52,9 @@ const COACH := [
 	"No pair? Tap the stock for a card.",
 ]
 const SUIT_WORD := ["clubs", "diamonds", "hearts", "spades"]
-const NO_MOVES_WHY := "No moves left. Undo, or start a new deal."
-const NO_MOVES := "No moves left."
-const NO_SURE := "%s No sure way out found from here; Undo may help."
+const RANK_WORD := ["ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "jack", "queen", "king"]
+## What the last hint said, kept as a code so that a language change can say it again.
+enum Why { NONE, SURE, GUESS, NO_MOVES, LOST_BACK, LOST, UNSURE_BACK }
 
 var deal_no := 1
 var st: Dictionary = {}
@@ -60,17 +62,15 @@ var start_st: Dictionary = {}
 var moves := 0
 var sel := -1  # location of the selected card, or -1
 var hint_move: Dictionary = {}
-var hint_sure := true  # false when the hint is a one-move guess with no known way out
-var hint_line: Array = []  # winning line from the last sure hint; its first move is the hint
+var hint_sure := true  # false when the hint is only the best-looking move
+var hint_line: Array = []  # winning moves from the last sure hint; the first one is the hint
 var hint_line_key := ""  # R.key of the position hint_line[0] is played from
-var hint_failed_key := ""  # R.key of the last position where the search found no line
-## Wall-clock cap for one hint search. Play keeps HINT_TIME_MS; tests that check what the search
-## finds lift it so only the node budget, which does not depend on machine speed, ends a search.
-var hint_time_ms := HINT_TIME_MS
-var why_text := ""  # the explanation of the last hint, in the current language
-var why_move: Dictionary = {}  # the last hinted move, explained again after a language change
-var why_none := false  # true when the last hint found no move at all
-var lang := ""  # the chosen language; "" follows the phone
+var advisor := Advisor.new()
+var advice_key := ""  # R.key of the position the advisor was asked about
+var hint_asked := false  # the player asked (a hint); false when the game looks for the way back
+var why := Why.NONE
+var why_move: Dictionary = {}  # the last hinted move
+var lang := ""  # the chosen language; "" follows the device
 var note := ""
 var coach_step := 0
 var undo_stack: Array = []
@@ -85,6 +85,13 @@ var games_won := 0
 var best_moves := 0
 var recorded := false
 var pending: Variant = null
+var round_counted := false  # this deal already counts as a finished round for the review pause
+var review := ReviewBridge.new()
+var daily_day := -1  # day index when the deal on the table is a daily deal, else -1
+var daily_cleared: Array = []  # day indices of cleared daily deals (see daily.gd)
+var home_deal := 1  # the numbered deal the player returns to after a daily deal
+var home_game: Dictionary = {}  # that deal's saved position while a daily deal is open
+var today_override := -1  # tests and captures set the day
 var last_seal := 0  # mark won by the latest win this session (0 = none); never saved
 
 var f_title: Font
@@ -112,12 +119,13 @@ var key_btn: Button
 
 func _ready() -> void:
 	motion.owner = self
-	_fonts()
 	_load()
+	review.load_state()
+	advisor.answered.connect(_on_answer)
 	# Language is applied before any control is built. Every string is translated explicitly
 	# (I18n.t), so the scene itself must not translate text a second time.
 	I18n.apply(lang)
-	_font_fallbacks()
+	_fonts()
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	motion.reduced_motion = reduced_motion
 	_construct()
@@ -129,6 +137,25 @@ func _ready() -> void:
 		new_deal(deal_no)
 	pending = null
 	_layout()
+	if stuck():
+		_look_back()
+
+
+func _process(_delta: float) -> void:
+	if advisor.busy:
+		advisor.work()
+
+
+## Android's Back: a sheet closes first (the language list returns to the menu); with no sheet
+## open the game saves and leaves. Godot's own quit is off in project.godot.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.is_open():
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
 
 
 func _fonts() -> void:
@@ -136,6 +163,7 @@ func _fonts() -> void:
 	f_num = Look.font("res://fonts/Fraunces-Variable.ttf", 800, {}, {"lnum": 1, "tnum": 1})
 	f_ui = Look.font("res://fonts/Nunito-Variable.ttf", 600)
 	f_ui_bold = Look.font("res://fonts/Nunito-Variable.ttf", 800)
+	_font_fallbacks()
 	look = {
 		"paper": IVORY, "ink": INK, "red": CARD_RED, "blue": CARD_BLUE, "green": CARD_GREEN,
 		"back": CARD_BACK, "back_ink": CARD_BACK_INK, "edge": Color(0, 0, 0, 0.3), "select": SAFFRON,
@@ -143,9 +171,18 @@ func _fonts() -> void:
 	}
 
 
-## Explicit CJK fallbacks on every game font, ordered for the current language.
-func _font_fallbacks() -> void:
-	FontChain.apply(f_title, f_num, f_ui, f_ui_bold)
+## Fallbacks for the current language (and, for the language list, every language's own name). A
+## language this device cannot draw is shown in English rather than as blanks. Titles and
+## numbers (Fraunces, Latin only) ask the bold text font first.
+func _font_fallbacks(with_names: bool = false) -> void:
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold], with_names):
+		TranslationServer.set_locale("en")
+		I18n.attach_fallbacks([f_ui, f_ui_bold], with_names)
+	var bold := Look.font("res://fonts/Nunito-Variable.ttf", 800)
+	var chain: Array[Font] = [bold]
+	chain.append_array(f_ui_bold.fallbacks)
+	f_title.fallbacks = chain
+	f_num.fallbacks = chain
 
 
 # ── persistence ─────────────────────────────────────────────────────────────
@@ -167,37 +204,36 @@ func _load() -> void:
 	coach_step = clampi(int(c), 0, COACH.size()) if _is_num(c) else COACH.size()
 	reduced_motion = s.get("reduced_motion", false) == true
 	four_colour = s.get("four_colour", false) == true
-	look["four_color"] = four_colour
 	games_played = _int_or(s.get("games_played"), 0, 1000000, 0)
 	games_won = _int_or(s.get("games_won"), 0, games_played, 0)
 	best_moves = _int_or(s.get("best_moves"), 0, 100000, 0)
 	recorded = s.get("recorded", false) == true
-	lang = _saved_lang(s.get("lang"))
+	lang = I18n.saved(s.get("lang"))
+	home_deal = _int_or(s.get("home_deal"), 1, MAX_DEAL, deal_no)
+	var parked: Variant = s.get("home_game")
+	home_game = parked if parked is Dictionary else {}
+	var days: Variant = s.get("daily_cleared")
+	if days is Array:
+		for d in days:
+			if _is_num(d):
+				daily_cleared = Daily.mark(daily_cleared, int(d))
 	pending = s.get("game")
-
-
-## Optional key: the chosen language. "" (follow the phone) is the default; anything that is not
-## a supported or loaded locale reads as "".
-func _saved_lang(raw: Variant) -> String:
-	if not (raw is String):
-		return ""
-	var code: String = raw
-	if code == "" or code in I18n.LANGS or TranslationServer.get_loaded_locales().has(code):
-		return code
-	return ""
 
 
 func snapshot() -> Dictionary:
 	var hist: Array = []
 	for h in undo_stack.slice(maxi(0, undo_stack.size() - 40)):
 		hist.append(h)
-	return {"deal": deal_no, "state": st, "moves": moves, "done": done, "undo": hist}
+	return {"deal": deal_no, "state": st, "moves": moves, "done": done, "undo": hist, "daily": daily_day}
 
 
 func _restore(g: Dictionary) -> bool:
 	if not R.valid(g.get("state")) or not _is_num(g.get("deal")) or not _is_num(g.get("moves")):
 		return false
 	deal_no = _int_or(g["deal"], 1, MAX_DEAL, 1)
+	daily_day = _int_or(g.get("daily"), -1, 1000000, -1)
+	if daily_day >= 0 and Daily.deal_for(daily_day) != deal_no:
+		daily_day = -1
 	start_st = R.deal(deal_no)
 	st = R.normalised(g["state"])
 	moves = _int_or(g["moves"], 0, 1000000, 0)
@@ -209,19 +245,17 @@ func _restore(g: Dictionary) -> bool:
 			if h is Dictionary and R.valid(h.get("state")) and _is_num(h.get("moves")):
 				undo_stack.append({"state": R.normalised(h["state"]), "moves": int(h["moves"])})
 	sel = -1
-	hint_move = {}
-	_clear_hint_line()
-	why_text = ""
-	why_move = {}
-	why_none = false
+	_forget_hint()
 	note = ""
+	round_counted = done or stuck()  # it ended before it was put away: it is not counted twice
 	return true
 
 
 func persist() -> void:
 	save_data({"deal_no": deal_no, "coach": coach_step, "reduced_motion": reduced_motion,
 		"four_colour": four_colour, "winnable_only": winnable_only, "show_pairs": show_pairs, "games_played": games_played,
-		"games_won": games_won, "best_moves": best_moves, "recorded": recorded, "game": snapshot(), "lang": lang})
+		"games_won": games_won, "best_moves": best_moves, "recorded": recorded, "game": snapshot(), "lang": lang,
+		"home_deal": home_deal, "home_game": home_game, "daily_cleared": daily_cleared})
 
 
 func save_data(v: Dictionary) -> bool:
@@ -257,23 +291,27 @@ func _construct() -> void:
 func set_language(code: String) -> void:
 	lang = code
 	I18n.apply(code)
-	_font_fallbacks()
+	_fonts()
 	persist()
 
 
 ## Rebuilds the screen in the current language: every control is made again from the table.
-## The game itself (board, cards, undo, hint) is untouched; the last hint is explained again.
+## The game itself (board, cards, undo, hint) is untouched.
 func relocalize() -> void:
+	# The kit binds viewport signals to controls; drop those bound to what is freed here.
+	var resized: Signal = get_viewport().size_changed
+	for conn in resized.get_connections():
+		var cb: Callable = conn["callable"]
+		if cb.get_bound_arguments().any(func(a: Variant) -> bool: return a is Node and is_instance_valid(a) and is_ancestor_of(a)):
+			resized.disconnect(cb)
 	for c in get_children():
-		remove_child(c)
-		c.queue_free()
+		if c.name != "FeedbackAudio":
+			remove_child(c)
+			c.queue_free()
 	faces.clear()
-	if why_text != "":
-		if why_none:
-			why_text = I18n.t(NO_MOVES_WHY)
-		elif not why_move.is_empty() and why_move in R.legal_moves(st):
-			why_text = _hint_why(why_move, hint_sure)
+	note = ""
 	_construct()
+	Display.apply(self)
 	_layout()
 
 
@@ -344,7 +382,9 @@ func _build() -> void:
 	board.build_slots()
 	board.root.resized.connect(board.snap_place)
 	status = Look.label(page, "", f_ui_bold, 18, ON_FELT, HORIZONTAL_ALIGNMENT_CENTER)
-	status.custom_minimum_size.y = 30
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	status.custom_minimum_size.y = 50  # room for two lines, so the table never jumps
 	status.accessibility_name = I18n.t("Status")
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 8)
@@ -396,59 +436,114 @@ func _fit_page() -> void:
 
 
 func _on_key() -> void:
-	if done or R.won(st) or stuck():
-		new_deal(next_deal_no())
+	if can_go_back():
+		go_back()
+	elif done or stuck() or deal_lost():
+		next_deal()
 
 
 ## The deal after this one: the next winnable deal when that switch is on, else the next number.
 func next_deal_no() -> int:
 	if winnable_only:
-		return mini(Winnable.next_after(deal_no), MAX_DEAL)
-	return mini(deal_no + 1, MAX_DEAL)
+		return Winnable.next_after(_numbered())
+	return mini(_numbered() + 1, MAX_DEAL)
 
 
 ## The deal before this one, on the same rule as next_deal_no().
 func previous_deal_no() -> int:
 	if winnable_only:
-		return Winnable.previous_before(deal_no)
-	return maxi(1, deal_no - 1)
+		return Winnable.previous_before(_numbered())
+	return maxi(1, _numbered() - 1)
 
 
 # ── flow ────────────────────────────────────────────────────────────────────
-func new_deal(n: int) -> void:
+## Starts deal n fresh. daily is the day index for a daily deal, or -1 for a numbered deal.
+func new_deal(n: int, daily: int = -1) -> void:
 	sheets.close_sheets()
 	if not done and moves > 0 and not recorded:
 		games_played += 1
 	deal_no = clampi(n, 1, MAX_DEAL)
+	daily_day = daily
+	if daily < 0:
+		home_deal = deal_no
+		home_game = {}
+	recorded = false
+	round_counted = false
+	_deal_out()
+
+
+func restart_deal() -> void:
+	sheets.close_sheets()
+	_deal_out()
+
+
+func _deal_out() -> void:
 	start_st = R.deal(deal_no)
 	st = R.copy(start_st)
 	moves = 0
 	undo_stack.clear()
 	sel = -1
-	hint_move = {}
-	_clear_hint_line()
-	why_text = ""
-	note = ""
-	done = false
-	recorded = false
-	last_seal = 0
-	persist()
-	render()
-
-
-func restart_deal() -> void:
-	sheets.close_sheets()
-	st = R.copy(start_st)
-	moves = 0
-	undo_stack.clear()
-	sel = -1
-	hint_move = {}
-	_clear_hint_line()
+	_forget_hint()
 	note = ""
 	done = false
 	last_seal = 0
 	persist()
 	render()
+
+
+## Today's day index from the device's own calendar date.
+func today() -> int:
+	if today_override >= 0:
+		return today_override
+	var d := Time.get_date_dict_from_system()
+	return Daily.day_index(int(d["year"]), int(d["month"]), int(d["day"]))
+
+
+func daily_cleared_today() -> bool:
+	return daily_cleared.has(today())
+
+
+## Opens today's deal. The numbered deal in progress is kept and comes back after it.
+func play_daily() -> void:
+	var t := today()
+	if daily_day == t:
+		sheets.close_sheets()
+		return
+	if daily_day < 0:
+		home_game = snapshot()
+		home_deal = deal_no
+		recorded = true  # the numbered deal is put aside, not given up
+	new_deal(Daily.deal_for(t), t)
+
+
+## After a numbered deal the next one; after a daily deal the numbered deal that was put aside,
+## or the one after it when that was finished.
+func next_deal() -> void:
+	if daily_day < 0:
+		new_deal(next_deal_no())
+		return
+	if not done and moves > 0 and not recorded:
+		games_played += 1
+	recorded = true
+	var put_aside := home_game
+	home_game = {}
+	if not put_aside.is_empty() and _restore(put_aside) and not done:
+		daily_day = -1
+		recorded = false
+		last_seal = 0
+		sheets.close_sheets()
+		persist()
+		render()
+		if stuck():
+			_look_back()
+		return
+	daily_day = 0
+	new_deal(next_deal_no())
+
+
+## The number of the player's own deal, also while a daily deal is on the table.
+func _numbered() -> int:
+	return home_deal if daily_day >= 0 else deal_no
 
 
 func stuck() -> bool:
@@ -521,7 +616,7 @@ func tap_card(c: int) -> void:
 	if R.can_move(st, m):
 		_try(m, c)
 		return
-	note = I18n.t("%s and %s make %d, not 13.") % [R.RANKS[R.rank(other)], R.RANKS[R.rank(c)], R.value(other) + R.value(c)]
+	note = I18n.t("%d + %d = %d, not 13.") % [R.value(other), R.value(c), R.value(other) + R.value(c)]
 	sel = loc
 	motion.shake(face(c))
 	Feedback.play("error", self)
@@ -552,14 +647,17 @@ func _try(m: Dictionary, shake_card: int) -> void:
 			motion.shake(face(shake_card))
 		render()
 		return
-	var on_line := _is_hinted(m)
+	var line_after := hint_line.slice(1) if _is_hinted(m) else []
 	_push_undo()
+	if m["kind"] in ["pair", "king"]:
+		board.send_off(m)
 	st = R.apply(st, m)
 	moves += 1
 	sel = -1
 	note = ""
-	if on_line:
-		hint_line = hint_line.slice(1)
+	_forget_hint()
+	if not line_after.is_empty():
+		hint_line = line_after
 		hint_line_key = R.key(st)
 	match m["kind"]:
 		"pair", "king":
@@ -574,6 +672,8 @@ func _try(m: Dictionary, shake_card: int) -> void:
 		_finish()
 	persist()
 	render()
+	if not done and stuck():
+		_look_back()
 
 
 func _finish() -> void:
@@ -586,10 +686,28 @@ func _finish() -> void:
 		last_seal = Milestones.reached(won_before, games_won)
 		if best_moves == 0 or moves < best_moves:
 			best_moves = moves
+		if daily_day >= 0:
+			daily_cleared = Daily.mark(daily_cleared, daily_day)
 	coach_step = COACH.size()
 	persist()
 	render.call_deferred()
 	sheets.show_win.call_deferred()
+	_round_over()
+
+
+## A deal cleared or stuck is a finished round, whatever the result. The pause after it is the
+## one place for the system review request; the bridge decides, and is silent without its plugin.
+func _round_over() -> void:
+	if round_counted:
+		return
+	round_counted = true
+	review.record_completion(maxi(games_played, review.completions() + 1))
+	if not instant and is_inside_tree():
+		get_tree().create_timer(REST_S).timeout.connect(at_rest)
+
+
+func at_rest() -> void:
+	review.maybe_request_review(RELEASE, (done or stuck()) and not advisor.busy)
 
 
 func _push_undo() -> void:
@@ -609,64 +727,130 @@ func undo() -> void:
 	st = h["state"]
 	moves = int(h["moves"])
 	sel = -1
-	hint_move = {}
-	_clear_hint_line()
+	_forget_hint()
 	note = ""
 	last_seal = 0
 	Feedback.play("tap", self)
 	persist()
 	render()
+	if stuck():
+		_look_back()
 
 
 # ── hint ────────────────────────────────────────────────────────────────────
+## Lights the next move of a way to win. When there is none, no move is lit: the text says so and
+## the key button leads back to the last place that can still be won.
 func hint() -> void:
 	if done:
 		return
 	sel = -1
-	var best := _sure_move()
-	hint_sure = not best.is_empty()
-	if best.is_empty():
-		best = R.best_move(st)
-	if best.is_empty():
-		hint_move = {}
-		why_text = I18n.t(NO_MOVES_WHY)
-		why_move = {}
-		why_none = true
-		note = I18n.t(NO_MOVES)
+	note = ""
+	if stuck():
+		why = Why.NO_MOVES
+		if not can_go_back() and not advisor.busy:
+			_look_back()
 		render()
 		return
-	hint_move = best
-	why_move = best
-	why_none = false
-	why_text = _hint_why(best, hint_sure)
-	note = ""
-	Feedback.play("tap", self)
+	if not hint_line.is_empty() and hint_line_key == R.key(st):
+		_light(hint_line[0], true)
+		render()
+		return
+	if advice_key == R.key(st):
+		if not advisor.busy:
+			_on_answer()  # asked again: the same answer without a second search
+		return
+	_ask(true)
+
+
+## Looks for the way back from a table with no move left.
+func _look_back() -> void:
+	_round_over()
+	_ask(false)
+
+
+func _ask(by_player: bool) -> void:
+	hint_asked = by_player
+	advice_key = R.key(st)
+	advisor.ask(st, undo_stack, daily_day >= 0 or Winnable.has(deal_no), instant)
 	render()
 
 
-## The next move of a winning line from here: the cached line's first move when this position
-## is on it, else one search (never repeated for a position it failed on). {} if none is known.
-func _sure_move() -> Dictionary:
-	var key := R.key(st)
-	if not hint_line.is_empty() and hint_line_key == key:
-		return hint_line[0]
-	if key == hint_failed_key:
-		return {}
-	hint_line = HintSearch.line(st, HINT_BUDGET, hint_time_ms)
-	hint_line_key = key
-	if hint_line.is_empty():
-		hint_failed_key = key
-		return {}
-	return hint_line[0]
+func _on_answer() -> void:
+	if hint_asked:
+		if advisor.found:
+			hint_line = advisor.line
+			hint_line_key = R.key(st)
+			_light(hint_line[0], true)
+		elif advisor.lost:
+			why = Why.LOST_BACK if can_go_back() else Why.LOST
+		elif can_go_back():
+			why = Why.UNSURE_BACK
+		else:
+			_light(R.best_move(st), false)
+	render()
 
 
-## True if `m` is the next move of the cached line from the current position.
+func _light(m: Dictionary, sure: bool) -> void:
+	hint_sure = sure
+	hint_move = m
+	why = Why.SURE if sure else Why.GUESS
+	why_move = m
+	Feedback.play("tap", self)
+
+
+## Where Go back leads: an index in the undo history, Advisor.START, or Advisor.NONE.
+func back_to() -> int:
+	if done or advisor.busy or advice_key != R.key(st) or (advisor.back_to == Advisor.START and moves == 0):
+		return Advisor.NONE
+	return advisor.back_to
+
+
+func can_go_back() -> bool:
+	return back_to() != Advisor.NONE
+
+
+## True once it is proved that this table cannot be cleared and no earlier place is known to help.
+func deal_lost() -> bool:
+	return not done and not advisor.busy and advisor.lost and advice_key == R.key(st) and not can_go_back()
+
+
+## How many moves Go back takes back (all of them for the start of the deal).
+func back_moves() -> int:
+	var to := back_to()
+	if to == Advisor.NONE:
+		return 0
+	return moves if to == Advisor.START else moves - int(undo_stack[to]["moves"])
+
+
+func go_back() -> void:
+	var to := back_to()
+	if to == Advisor.NONE:
+		return
+	if to == Advisor.START:
+		restart_deal()
+	else:
+		var place: Dictionary = undo_stack[to]
+		var line := advisor.line
+		undo_stack = undo_stack.slice(0, to)
+		st = place["state"]
+		moves = int(place["moves"])
+		sel = -1
+		_forget_hint()
+		hint_line = line
+		hint_line_key = R.key(st)
+		_light(line[0], true)
+		last_seal = 0
+	note = I18n.t("From here it can be won.")
+	Feedback.play("place", self)
+	persist()
+	render()
+
+
+## True if `m` is the next move of the winning line in hand.
 func _is_hinted(m: Dictionary) -> bool:
-	if hint_line.is_empty() or hint_line_key != R.key(st):
+	if hint_line.is_empty() or hint_line_key != R.key(st) or m["kind"] != hint_line[0]["kind"]:
 		return false
 	var h: Dictionary = hint_line[0]
-	if m["kind"] != h["kind"]:
-		return false
 	match m["kind"]:
 		"pair":
 			return (m["a"] == h["a"] and m["b"] == h["b"]) or (m["a"] == h["b"] and m["b"] == h["a"])
@@ -675,25 +859,41 @@ func _is_hinted(m: Dictionary) -> bool:
 	return true
 
 
-func _clear_hint_line() -> void:
+## A hint, its reason and a running search belong to the cards on the table: once they move, all
+## of it is gone.
+func _forget_hint() -> void:
+	hint_move = {}
 	hint_line = []
 	hint_line_key = ""
-	hint_failed_key = ""
+	advisor.clear()
+	hint_asked = false
+	advice_key = ""
+	why = Why.NONE
+	why_move = {}
 
 
-## A card's name in the current language, e.g. "Seven of spades" or "Ace of clubs".
+## A card's name in the current language, in that language's own order: "seven of spades".
 func card_name(c: int) -> String:
-	var rn: String = I18n.t(R.RANK_WORD[R.rank(c)]) if R.RANK_WORD.has(R.rank(c)) else str(R.rank(c) + 1)
-	return I18n.t("%s of %s") % [rn, I18n.t(SUIT_WORD[R.suit(c)])]
+	var text := I18n.t("{rank} of {suit}").format({"rank": I18n.t(RANK_WORD[R.rank(c)]), "suit": I18n.t(SUIT_WORD[R.suit(c)])})
+	return text.left(1).to_upper() + text.substr(1)
 
 
-func _short(c: int) -> String:
-	return I18n.t(R.RANK_WORD[R.rank(c)]) if R.RANK_WORD.has(R.rank(c)) else str(R.value(c))
-
-
-## The hint's explanation; an unsure hint says there is no known way out.
-func _hint_why(m: Dictionary, sure: bool) -> String:
-	return _why(m) if sure else I18n.t(NO_SURE) % _why(m)
+## The last hint explained, for the "?" sheet; "" when there is none.
+func why_text() -> String:
+	match why:
+		Why.SURE:
+			return "%s %s" % [_why(why_move), I18n.t("This move is part of a way to win.")]
+		Why.GUESS:
+			return "%s %s" % [_why(why_move), I18n.t("No sure way to win was found. This is the best-looking move.")]
+		Why.NO_MOVES:
+			return I18n.t("No moves left. Undo, or start a new deal.")
+		Why.LOST_BACK:
+			return I18n.t("Every way on from here was checked, and none clears the pyramid. Go back takes you to a place where it can still be cleared.")
+		Why.LOST:
+			return I18n.t("Every way on from here was checked, and none clears the pyramid.")
+		Why.UNSURE_BACK:
+			return I18n.t("No way to win found from here. Go back takes you to a place where this deal can still be won.")
+	return ""
 
 
 func _why(m: Dictionary) -> String:
@@ -701,11 +901,11 @@ func _why(m: Dictionary) -> String:
 		"pair":
 			var a: int = R.card_at(st, m["a"])
 			var b: int = R.card_at(st, m["b"])
-			return I18n.t("The %s (%d) and the %s (%d) add up to 13.") % [_short(a), R.value(a), _short(b), R.value(b)]
+			return "%s: %d + %d = 13." % [I18n.t("%s and %s") % [card_name(a), card_name(b)], R.value(a), R.value(b)]
 		"king":
 			return I18n.t("The king is worth 13, so it leaves on its own.")
 		"draw":
-			return I18n.t("No pair is free, so turn a card from the stock.")
+			return I18n.t("No pair is free, so turn a card from the stock.") if R.removal_moves(st).is_empty() else I18n.t("Tap the stock to turn a card. You may go through the stock three times.")
 	return I18n.t("The stock is empty. Turn the waste over for another pass.")
 
 
@@ -715,8 +915,14 @@ func status_text() -> String:
 		return I18n.t("Pyramid cleared.")
 	if note != "":
 		return note
+	if advisor.busy:
+		return I18n.t("Looking for a way to win.") if hint_asked else I18n.t("No moves left.")
 	if stuck():
-		return I18n.t("No moves left. Undo, or try a new deal.")
+		return I18n.t("Stuck, but this deal can be won.") if can_go_back() else I18n.t("No moves left. Undo, or start a new deal.")
+	if deal_lost():
+		return I18n.t("This deal can't be cleared.")
+	if can_go_back():
+		return I18n.t("This pyramid can't be cleared from here.") if advisor.lost else I18n.t("No way to win found from here.")
 	if coach_step < COACH.size():
 		return I18n.t(COACH[coach_step])
 	if not hint_move.is_empty():
@@ -727,15 +933,23 @@ func status_text() -> String:
 func render() -> void:
 	if not is_inside_tree() or board == null or board.root == null or status == null:
 		return
-	title_sub.text = I18n.t("Deal %d · %d of %d") % [deal_no, R.PYR - R.pyramid_left(st), R.PYR]
+	var gone := R.PYR - R.pyramid_left(st)
+	title_sub.text = I18n.t("Daily deal · %d of %d") % [gone, R.PYR] if daily_day >= 0 else I18n.t("Deal %d · %d of %d") % [deal_no, gone, R.PYR]
 	status.text = status_text()
 	undo_btn.disabled = not can_undo()
 	hint_btn.disabled = done
-	key_btn.visible = done or stuck()
-	key_btn.text = I18n.t("Next deal")
+	key_btn.visible = done or can_go_back() or (stuck() and not advisor.busy) or deal_lost()
+	key_btn.text = _back_text() if can_go_back() else (I18n.t("Back to your deals") if daily_day >= 0 else I18n.t("Next deal"))
 	key_btn.accessibility_name = key_btn.text
 	_fit_actions()
 	board.place_all()
+
+
+func _back_text() -> String:
+	if back_to() == Advisor.START:
+		return I18n.t("Start this deal again")
+	var n := back_moves()
+	return I18n.t("Go back 1 move") if n == 1 else I18n.t("Go back %d moves") % n
 
 
 ## The action row (Undo, Hint, the key button) steps its text down together, never below 16 px,
