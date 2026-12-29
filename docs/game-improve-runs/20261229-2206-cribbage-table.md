@@ -48,3 +48,20 @@ Real phones and tablets, the iOS simulator, Android, VoiceOver and TalkBack, air
 
 ## Web page
 Not changed: runlumi.app/games describes the versions that are live.
+
+## Merge
+[RunLumi/game-foundry#675](https://github.com/RunLumi/game-foundry/pull/675), merged as e4e044518 with 38 of 38 checks green on the final head 85a0c8397, read before the merge. The first two CI runs failed one language test each (see "CI found what the Mac could not").
+
+## Store (2026-12-29)
+- **Build:** signed 1.1.0 (10), IPA and AAB, from 85a0c8397; main holds the same game folder (tree a746a7f75). Read back from both packages: iPhone bundle ID, version, signature, privacy manifest (Coarse Location, Device ID, Product Interaction; no tracking); Android permissions INTERNET and VIBRATE, no advertising ID. Not run on a phone or a simulator.
+- **App Store: ready, not submitted.** Version 1.1.0 with build 10 VALID and attached; 50 locales with "What's New"; eight pictures in the 6.9 inch set; review notes; automatic release; name "Cribbage Table: Offline", privacy link corrected to runlumi.app. **Blocked by a sign-in:** App Privacy has no API, and this is the first iPhone build of the game with usage statistics. The browser pane was signed out at 22:04 and 23:45 (UTC+7). 1.0.1 (8) stays live, with the wrong winner and without suits.
+- **Google Play: ready, not sent.** Nothing was uploaded or changed. Play Console is signed out as well (22:58 and 23:45, UTC+7), and the Data safety form still describes a game that sends nothing, which would be false for this build. 1.0.1 (8) stays live.
+- The owner was notified at 22:10 and 23:05 that the sign-ins are needed.
+
+## For the next run
+1. **After a sign-in to App Store Connect:** App Privacy (coarse location, device ID, product interaction; analytics, not linked, no tracking), then `STORE_VERSION=1.1.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json cribbage-table`. The same frees 13 more finished iPhone versions.
+2. **After a sign-in to Play Console:** Data safety as for Spades Table (approximate location, app interactions, device or other IDs; collected, not shared, optional, analytics, encrypted in transit, deleted within 90 days), privacy policy https://runlumi.app/games/privacy/, terms https://runlumi.app/games/terms/; then, from the repository root with the runbook's variables, `python3 /Volumes/SSD/game-foundry-builds/cribbage-2206/play_all.py` (one edit: bundle, 87 listings, header, eight pictures, notes, full rollout).
+3. Live iPhone card games with missing suits and no update ready: Gin Rummy and Pyramid.
+4. Sister games: card names with their own order ("Herz Fünf"), the corrected card words listed above, and the once-a-frame layout. Look first whether a wide font can widen their page.
+5. Cribbage: counting your own hand and muggins, asked for by experienced players in reviews of rivals.
+6. By alternation the next run is NEW, unless a forcing rule holds; Google's limit for new apps ends about 2027-01-02. IR-025 (Shogi) is the next idea.

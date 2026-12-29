@@ -4,32 +4,32 @@
   "bundle_id": "com.streamentry.cribbagetable",
   "version": "1.1.0",
   "build": "10",
-  "commit": null,
+  "commit": "85a0c8397",
   "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-29T23:10:00+07:00",
+  "updated_at": "2026-12-29T23:45:00+07:00",
   "stores": {
     "app_store": {
       "status": "live",
       "published": true,
       "store_id": "6841287356",
-      "reason_code": null,
-      "reason": "1.0.1 (8) is live. 1.1.0 (10) is not uploaded yet.",
-      "next_action": "Upload 1.1.0, then App Privacy after the owner's sign-in.",
-      "owner_action_required": false,
+      "reason_code": "needs_owner",
+      "reason": "1.0.1 (8) is live. 1.1.0 (10) is uploaded, valid, attached and has its texts, pictures and review notes; it is not submitted. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
+      "next_action": "Owner: sign in to App Store Connect. Then publish App Privacy (coarse location, device ID, product interaction) and submit with STORE_VERSION=1.1.0.",
+      "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-29T22:06:00+07:00"
+      "checked_at": "2026-12-29T23:45:00+07:00"
     },
     "google_play": {
       "status": "live",
       "published": true,
       "store_id": "com.streamentry.cribbagetable",
-      "reason_code": null,
-      "reason": "Live per store/release-status.csv and the public snapshot. 1.1.0 (10) is not uploaded yet.",
-      "next_action": "Upload 1.1.0 and correct Data safety with it.",
-      "owner_action_required": false,
+      "reason_code": "needs_owner",
+      "reason": "1.0.1 (8) is live (read by API). 1.1.0 (10) is built and signed, not uploaded: Data safety still says that no data is collected, and Play Console is signed out. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
+      "next_action": "Owner: sign in to Play Console. Then correct Data safety and the privacy link, and send 1.1.0 (see the run log).",
+      "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-29T22:06:00+07:00"
+      "checked_at": "2026-12-29T23:45:00+07:00"
     }
   }
 }
