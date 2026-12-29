@@ -1,9 +1,12 @@
 extends SceneTree
 ## The real scene plays whole hands through its own methods: calling trump (both
 ## rounds, going alone, the dealer's discard), legal play by hint, collecting
-## tricks, scoring, saving and resuming a hand in progress.
+## tricks, scoring, saving and resuming a hand in progress, and counting finished games.
+## Every deal is seeded, so a run repeats exactly. Other deals: add `-- --seed=N` to the command.
 const R = preload("res://scripts/rules.gd")
 const AI = preload("res://scripts/ai.gd")
+const MAX_HANDS := 60
+var base_seed := 0
 var checks := 0
 var failures := 0
 
@@ -62,18 +65,65 @@ func _play_hand(scene: Node) -> void:
 	expect(guard < 300, "a hand finishes")
 
 
+func _seed_arg() -> int:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--seed="):
+			return maxi(int(a.trim_prefix("--seed=")), 0) * 1000
+	return 0
+
+
+## Deals and plays one whole hand from a fixed seed.
+func _next_hand(scene: Node, seed_no: int) -> void:
+	scene.next_seed = base_seed + seed_no
+	scene.next_hand()
+	scene._pump()
+	_play_hand(scene)
+
+
+## Plays on until the game ends. Returns the number of hands it took.
+func _play_game(scene: Node, first_seed: int) -> int:
+	var hands_played := 0
+	while scene.phase != "finished" and hands_played < MAX_HANDS:
+		_next_hand(scene, first_seed + hands_played)
+		hands_played += 1
+	return hands_played
+
+
+## A game of 10 in which a side has passed 5 is ended by a target of 5, as 1.0.1's length switch
+## did. No last hand records it, so the end itself must: 1.0.1 left it uncounted.
+func _check_passed_target(scene: Node) -> void:
+	var played: int = scene.games_played
+	scene.new_game()
+	scene.target = 10
+	_play_hand(scene)
+	var hands_played := 1
+	while R.winner(scene.scores, 5) < 0 and hands_played < MAX_HANDS:
+		_next_hand(scene, 500 + hands_played)
+		hands_played += 1
+	expect(R.winner(scene.scores, 5) >= 0 and R.winner(scene.scores, 10) < 0, "a side is past 5 in a game of 10 (%s)" % [scene.scores])
+	expect(scene.games_played == played, "a game in progress is not counted")
+	scene.target = 5
+	scene.next_hand()
+	expect(scene.phase == "finished", "a target already passed ends the game")
+	expect(scene.games_played == played + 1, "the game that ended without a last hand is recorded")
+	scene.next_hand()
+	expect(scene.games_played == played + 1, "the same game is not recorded twice")
+
+
 func _run() -> void:
+	base_seed = _seed_arg()
 	_clean()
 	root.size = Vector2i(414, 896)
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	scene.instant = true
+	scene.next_seed = base_seed + 99
 	root.add_child(scene)
 	for i in 4:
 		await process_frame
 	# A deal where you call first, so the first-launch coach is the status line.
 	var seed_try := 100
 	while not (scene.phase == "call1" and scene.turn == 0) and seed_try < 160:
-		scene.next_seed = seed_try
+		scene.next_seed = base_seed + seed_try
 		scene.deal()
 		seed_try += 1
 	expect(scene.hands[0].size() == 5, "five cards dealt to you")
@@ -86,11 +136,17 @@ func _run() -> void:
 	for n in scene.result["tricks"]:
 		total += n
 	expect(total == 5 or (scene.alone_seat >= 0 and total == 5), "5 tricks were won")
-	expect(scene.coach_step == 3, "the coach finished during the first hand (%d)" % scene.coach_step)
+	# When your partner goes alone you sit out, so the coach waits for the first hand you play.
+	var sat_out := 0
+	while scene.alone_seat == 2 and sat_out < 10:
+		expect(scene.coach_step == 1, "the coach waits while you sit out (%d)" % scene.coach_step)
+		_next_hand(scene, 180 + sat_out)
+		sat_out += 1
+	expect(scene.coach_step == 3, "the coach finished during the first hand you played (%d)" % scene.coach_step)
 	# Illegal tap explains itself and plays nothing. The deals are fixed: in a rare one your partner goes
 	# alone, you sit out, and the hand is over before it can be saved half way.
 	for seed_no in range(200, 260):
-		scene.next_seed = seed_no
+		scene.next_seed = base_seed + seed_no
 		scene.next_hand()
 		scene._pump()
 		if scene.turn == 0 and scene.phase in ["call1", "call2"]:
@@ -128,17 +184,14 @@ func _run() -> void:
 	expect(again.phase == "hand_end" or again.phase == "finished", "the resumed hand finishes")
 	# Play on to the end of a short game.
 	again.target = 5
-	var hands_played := 0
-	while again.phase != "finished" and hands_played < 60:
-		again.next_hand()
-		again._pump()
-		_play_hand(again)
-		hands_played += 1
+	var hands_played := _play_game(again, 300)
 	again.next_hand()
 	expect(again.phase == "finished", "a short game reaches a winner (%d hands)" % hands_played)
-	expect(again.games_played >= 1, "the game is recorded")
+	expect(again.games_played == 1, "the game is recorded once (%d)" % again.games_played)
+	again.next_seed = base_seed + 499
+	_check_passed_target(again)
 	again.queue_free()
 	await process_frame
 	_clean()
-	print("scene checks=%d failures=%d" % [checks, failures])
+	print("scene seed=%d checks=%d failures=%d" % [base_seed, checks, failures])
 	quit(1 if failures > 0 else 0)
