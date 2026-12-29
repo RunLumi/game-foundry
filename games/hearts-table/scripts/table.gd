@@ -206,8 +206,10 @@ func _place_hand(place: Dictionary) -> void:
 		if dim:
 			y += 8.0
 		var lifted: bool = c == host.selected or c in host.pass_pick
+		# Each card lies above its left neighbour, so its corner rank shows. Trick cards use z 1 to 4,
+		# the effects layer 90 and the sheets 100.
 		place[c] = {"pos": Vector2(x0 + k * step, y), "size": hsz, "lifted": lifted,
-			"dimmed": dim, "live": live, "z": 2 + row, "rot": deg_to_rad((k - (cols - 1) * 0.5) * 1.2)}
+			"dimmed": dim, "live": live, "z": 20 + row * 10 + k, "rot": deg_to_rad((k - (cols - 1) * 0.5) * 1.2)}
 
 
 func _place_trick(place: Dictionary) -> void:
@@ -249,6 +251,7 @@ func _place_fixtures() -> void:
 func _apply(c: int, pl: Dictionary) -> void:
 	var f: CardFace = host.face(c)
 	var sz: Vector2 = pl["size"]
+	f.move_to_front()  # taps ignore z: they go to the last card placed, the one seen on top
 	f.custom_minimum_size = sz
 	f.size = sz
 	f.pivot_offset = sz * 0.5
