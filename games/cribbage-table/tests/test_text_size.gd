@@ -1,8 +1,9 @@
 extends SceneTree
-## Readability floor (QA checklist U2): every label, button and text field the
-## real main scene builds renders at 16 px or larger, and the game still fits a
-## 390-pt-wide phone without horizontal scrolling.
+## Readability floor (QA checklist U2): every label, button and text field the real main scene builds,
+## on the deal, mid-hand and counted screens and on the menu, help, last hand and win sheets, renders at
+## 16 px or larger, and the game still fits a 390-pt-wide phone without horizontal scrolling.
 const MIN_PX := 16
+const MODES := ["deal", "mid", "counted", "menu", "help", "last", "win"]
 var checks: int = 0
 var failures: int = 0
 
@@ -15,7 +16,7 @@ func expect(ok: bool, message: String) -> void:
 
 
 func _initialize() -> void:
-	var watchdog := create_timer(15.0)
+	var watchdog := create_timer(60.0)
 	watchdog.timeout.connect(func() -> void:
 		push_error("text size test watchdog")
 		quit(1))
@@ -41,23 +42,32 @@ func _describe(control: Control) -> String:
 func _run() -> void:
 	root.size = Vector2i(390, 844)
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
+	scene.reduced_motion = true
+	scene.motion.reduced_motion = true
+	scene.instant = true
 	root.add_child(scene)
 	for i in range(6):
 		await process_frame
 	var seen := 0
-	var small: Array[String] = []
-	for node in scene.find_children("*", "Control", true, false):
-		if not _texty(node):
-			continue
-		seen += 1
-		var px := _px(node)
-		if px < MIN_PX:
-			small.append("%s at %d px" % [_describe(node), px])
-	expect(seen > 0, "scene has text controls")
-	expect(small.is_empty(), "all text is at least %d px; too small: %s" % [MIN_PX, ", ".join(small)])
-	for node in scene.find_children("*", "ScrollContainer", true, false):
-		var bar := (node as ScrollContainer).get_h_scroll_bar()
-		expect(not bar.visible, "no horizontal scrolling at 390 pt (%s)" % node.name)
+	for mode in MODES:
+		scene.qa_mode(mode)
+		for i in range(3):
+			await process_frame
+		var small: Array[String] = []
+		var here := 0
+		for node in scene.find_children("*", "Control", true, false):
+			if not _texty(node):
+				continue
+			here += 1
+			var px := _px(node)
+			if px < MIN_PX:
+				small.append("%s at %d px" % [_describe(node), px])
+		seen += here
+		expect(here > 0, "%s: the screen has text controls" % mode)
+		expect(small.is_empty(), "%s: all text is at least %d px; too small: %s" % [mode, MIN_PX, ", ".join(small)])
+		for node in scene.find_children("*", "ScrollContainer", true, false):
+			var bar := (node as ScrollContainer).get_h_scroll_bar()
+			expect(not bar.visible, "%s: no horizontal scrolling at 390 pt (%s)" % [mode, node.name])
 	scene.queue_free()
 	await process_frame
 	print("text size checks=%d failures=%d controls=%d" % [checks, failures, seen])

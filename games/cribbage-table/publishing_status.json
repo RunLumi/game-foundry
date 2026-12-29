@@ -1,0 +1,35 @@
+{
+  "product": "Cribbage Table",
+  "type": "game",
+  "bundle_id": "com.streamentry.cribbagetable",
+  "version": "1.1.0",
+  "build": "10",
+  "commit": null,
+  "stage": "live",
+  "demand_validated": false,
+  "updated_at": "2026-12-29T23:10:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "live",
+      "published": true,
+      "store_id": "6841287356",
+      "reason_code": null,
+      "reason": "1.0.1 (8) is live. 1.1.0 (10) is not uploaded yet.",
+      "next_action": "Upload 1.1.0, then App Privacy after the owner's sign-in.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2026-12-29T22:06:00+07:00"
+    },
+    "google_play": {
+      "status": "live",
+      "published": true,
+      "store_id": "com.streamentry.cribbagetable",
+      "reason_code": null,
+      "reason": "Live per store/release-status.csv and the public snapshot. 1.1.0 (10) is not uploaded yet.",
+      "next_action": "Upload 1.1.0 and correct Data safety with it.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2026-12-29T22:06:00+07:00"
+    }
+  }
+}

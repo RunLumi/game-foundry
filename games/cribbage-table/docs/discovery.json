@@ -18,13 +18,13 @@
       ],
       "evidence": {
         "status": "observed",
-        "source": "Appfigures Keyword Inspector (apple:ios, US) and iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
-        "metric": "Appfigures popularity/difficulty for 'cribbage'; top-10 rating counts for 'cribbage offline'",
-        "value": "cribbage popularity 56, difficulty 59",
+        "source": "iTunes Search API (US, limit 200) and customer review feeds, 2026-12-29; popularity from Appfigures Keyword Inspector, 2026-12-13",
+        "observed_on": "2026-12-29",
+        "metric": "place of com.streamentry.cribbagetable; rating counts of the leaders",
+        "value": "not among 164 results for 'cribbage offline', 149 for 'cribbage', 147 for 'cribbage no ads', 139 for 'cribbage vs computer'; cribbage popularity 56, difficulty 59 (2026-12-13)",
         "coverage": "US App Store only; popularity was read for 'cribbage', not for 'cribbage offline'; no install or MAU data",
-        "competitor_audit": "'cribbage offline' top 10 on 2026-12-13: 'Cribbage Offline' with 5 ratings at #2 and 'Cribbage - Offline Card Game' with 486 at #3; 4 of 10 apps have under 1,000 ratings",
-        "gap": "Apps titled with 'offline' rank high even with very few ratings; whether ours can do the same is the thing being tested"
+        "competitor_audit": "Cribbage Pro 60,648 ratings, Cribbage Classic 31,798, Ultimate Cribbage 30,883, Cribbage JD 19,369; of 650 recent reviews of seven rivals 275 have 1-3 stars, 135 of them name ads (word match)",
+        "gap": "'Cribbage Offline' ranks second with 5 ratings while ours is not found; 1.0.1 is English only and was hard to use on small phones. Whether 1.1.0 changes that is the test"
       },
       "metadata_file": "games/cribbage-table/docs/store/en-US.json",
       "native_review": {
@@ -71,6 +71,26 @@
       "claim": "Play against a computer opponent",
       "build_evidence": "games/cribbage-table/scripts",
       "test_evidence": "games/cribbage-table/tests"
+    },
+    {
+      "claim": "Your throw is placed among the 15 possible ones, with averages",
+      "build_evidence": "games/cribbage-table/scripts/last_hand.gd, thinking.gd",
+      "test_evidence": "tests/test_last_hand.gd, tests/test_players.gd"
+    },
+    {
+      "claim": "The computer never looks at your cards",
+      "build_evidence": "games/cribbage-table/scripts/main.gd computer_choice, seen_by",
+      "test_evidence": "tests/test_matches.gd (hidden cards swapped, same choice)"
+    },
+    {
+      "claim": "The first to reach 121 wins at once, also in the count",
+      "build_evidence": "games/cribbage-table/scripts/main.gd count_round",
+      "test_evidence": "tests/test_count_out.gd"
+    },
+    {
+      "claim": "Game text in 76 languages (machine translations)",
+      "build_evidence": "games/cribbage-table/i18n",
+      "test_evidence": "tests/test_locales*.gd"
     }
   ],
   "web": {

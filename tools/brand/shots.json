@@ -82,27 +82,39 @@
   ]
  ],
  "cribbage-table": [
-  [
-   "launch",
-   "Cribbage, counted aloud"
+    [
+      "throw",
+      "Which two cards for the crib?"
+    ],
+    [
+      "last",
+      "Was that the right throw?"
+    ],
+    [
+      "show",
+      "Every point lights its cards"
+    ],
+    [
+      "mid",
+      "A big running count to 31"
+    ],
+    [
+      "deal",
+      "Everything on one screen"
+    ],
+    [
+      "help",
+      "Rules in pictures, one tap away"
+    ],
+    [
+      "language",
+      "Play it in your language"
+    ],
+    [
+      "win",
+      "No ads, no timer, no account"
+    ]
   ],
-  [
-   "mid",
-   "A big running count to 31"
-  ],
-  [
-   "show",
-   "Every point lights its cards"
-  ],
-  [
-   "win",
-   "Race your peg to 121"
-  ],
-  [
-   "menu",
-   "Four-colour suits. Larger text."
-  ]
- ],
  "acrostic-notes": [
   [
    "launch",
