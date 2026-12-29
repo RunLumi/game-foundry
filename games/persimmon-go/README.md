@@ -18,7 +18,9 @@ Go (Baduk, Weiqi) on a 9x9 board of persimmon lacquer, for adults who are curiou
 
 ## Test
 ```bash
-bash tools/run_game_tests.sh games/persimmon-go      # one after another, as CI does
+bash tools/run_game_tests.sh games/persimmon-go      # one after another
+bash tools/run_game_tests.sh games/persimmon-go shared       # CI runner 1: scene, UI and save tests, in order
+bash tools/run_game_tests.sh games/persimmon-go independent  # CI runner 2: tests/independent.txt
 games/persimmon-go/tests/run_parallel.sh             # the same tests at once
 python3 games/persimmon-go/tools/verify_problems.py  # the 60 positions
 ```
