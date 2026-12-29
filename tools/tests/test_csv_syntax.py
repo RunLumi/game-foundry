@@ -45,6 +45,32 @@ class CsvSyntaxTests(unittest.TestCase):
                     break
         self.assertEqual(issues, [], f"Malformed CSV files: {issues[:10]}")
 
+    def test_utf16_keyword_exports_are_valid_tsv(self) -> None:
+        issues: list[str] = []
+        for rel in sorted(EXTERNAL_UTF16_EXPORTS):
+            path = ROOT / rel
+            if not path.is_file():
+                issues.append(f"{rel}: missing file")
+                continue
+            try:
+                text = path.read_text(encoding="utf-16")
+            except UnicodeError as exc:
+                issues.append(f"{rel}: invalid UTF-16: {exc}")
+                continue
+            rows = [r for r in csv.reader(text.splitlines(), delimiter="\t") if r]
+            if len(rows) < 4:
+                issues.append(f"{rel}: expected header + data rows, got {len(rows)}")
+                continue
+            header_cols = len(rows[2])
+            if header_cols < 2:
+                issues.append(f"{rel}: expected tab-delimited header on row 3, got {header_cols} col(s)")
+                continue
+            for idx, row in enumerate(rows[3:], start=4):
+                if len(row) != header_cols:
+                    issues.append(f"{rel}:{idx}: {len(row)} columns != header {header_cols}")
+                    break
+        self.assertEqual(issues, [], f"Malformed UTF-16 TSV exports: {issues}")
+
 
 if __name__ == "__main__":
     unittest.main()
