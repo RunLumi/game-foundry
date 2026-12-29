@@ -5,7 +5,7 @@
 Skills loaded for this build: `gamedev:card-game`, `gamedev:game-ui-ux`, `gamedev:godot-ui-control`, `gamedev:game-feel`, `gamedev:game-ai`, `gamedev:godot-gdscript-headless-testing`.
 
 ## Why this game exists
-A calm, offline, ad-free, no-timer Gin Rummy against a simple computer opponent for adults 40+, who already know the game. This is a hypothesis to test with players, not proven demand. The player job: a relaxed hand of gin on the sofa, with undo inside your own turn and hints that explain themselves.
+A calm, offline, ad-free, no-timer Gin Rummy for adults 40+ who already know the game. In reviews of rival apps the loudest complaint after ads is that the cards are rigged (`docs/research/aso-daily/20261230.md`), so this game lets the player check: **play the same deal again with the computer's cards.** Three levels, all free, never touch the shuffle. This is a hypothesis to test with players, not proven demand. The player job: a relaxed hand of gin on the sofa, with undo inside your own turn and hints that explain themselves.
 
 ## Fantasy & context
 A card room in the evening: deep burgundy baize under a brass lamp, cream cards, a brass bar under every group you have built.
@@ -45,7 +45,7 @@ Contrast is checked live by `tests/test_contrast.gd`, also with High contrast on
 Marks, never colour alone: a **run** is a brass bar with three rising steps, a **set** is a sage bar with three equal dots, deadwood has no bar; the selected card is raised with a brass outline, a hinted card or pile has the outline without the raise; the deadwood chip is a drawn slashed card plus a number. When some discard leaves 10 or fewer deadwood, a static brass rounded frame surrounds the slashed card (a ring would read as a "not allowed" sign), the chip is named "Deadwood 6, you can knock" ("you can go gin" at 0) and, with no card picked, the status line reads "You can knock: pick a card." or "You can go gin: pick a card.". It says that a knock exists, never which card; the hint still does that. The "?" key lists the frame. Every card, pile and chip carries an accessibility name ("7 of hearts, in a run", "Stock, 31 cards. Tap to draw", "Deadwood 6").
 
 ## Layout
-Computer's face-down hand on top, a table panel with the stock (count beside it) and the discard pile, your row (name, score, deadwood), then your hand in two rows of up to six, groups kept together and never split across rows. Wide windows use one row of eleven. Cards are 55 to 70 px wide on a phone, so the whole card is the tap target and no two hand cards overlap.
+Computer's name, score and face-down hand on top, a table panel with the stock (count beside it) and the discard pile, your row (name, score, deadwood), then your hand in two rows of up to six, groups kept together and never split across rows. Wide windows use one row of eleven. Cards take the width and the height there is (at least 40 px wide on a 360x592 screen with Larger text), so the whole card is the tap target and no two hand cards overlap. The page never scrolls. Arranged by suits or ranks the hand shows no group bars: the player looks for the groups. Undo, hint and menu are drawn icons, explained behind "?".
 
 ## Motion language
 | Event | Motion | Reduce motion |
@@ -82,7 +82,9 @@ These are local code paths, not the telemetry events; the game sends only first-
 `test_undo_stress` (1,006 actions, 277 undos, exact restore), `test_meld_oracle` (independent brute-force deadwood oracle, 2,000 + 500 hands), `test_hint_legal` (300 hands, 4,080 hints legal, why ≤ 15 words), `test_knock_cue`, `test_ledger`.
 
 ## Known limits
-- The computer plays from its own hand and the visible pile; it is simple and beatable, not a strong player. It does not track your discards.
+- Sharp is stronger than Steady by about 2 points a hand; it is not an expert.
+- Knocking and layoffs are not animated: the end sheet shows both hands at once.
+- Return nudges are not built. Printed-style court cards wait for the shared deck.
 - Layoffs are automatic for the defender; there is no manual layoff screen.
 - No first-turn pass rule: the player to move may take the upcard or draw.
 - Not tested on a real device or with players. Age fit is not validated.

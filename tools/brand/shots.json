@@ -546,26 +546,14 @@
   ]
  ],
  "gin-rummy-table": [
-  [
-   "launch",
-   "No timer, no ads"
-  ],
-  [
-   "ready",
-   "See when you can knock"
-  ],
-  [
-   "mid",
-   "Hints show the move"
-  ],
-  [
-   "knock",
-   "Knock or go gin"
-  ],
-  [
-   "help",
-   "Rules one tap away"
-  ]
+  ["mid", "Your groups at a glance"],
+  ["knock", "See both hands, counted"],
+  ["swapped", "Was it the cards? Swap and see"],
+  ["menu", "Gentle, Steady or Sharp"],
+  ["ready", "Know when you can knock"],
+  ["help", "Rules in pictures, one tap away"],
+  ["language", "Play it in your language"],
+  ["launch", "No ads, no timer, no account"]
  ],
  "four-in-a-row-table": [
   [
