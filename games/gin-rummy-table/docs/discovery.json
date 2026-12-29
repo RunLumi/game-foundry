@@ -2,28 +2,28 @@
   "schema_version": 1,
   "game_slug": "gin-rummy-table",
   "stage": "draft",
-  "player_job": "Play Gin Rummy offline with numbered deals, unlimited undo and hints that explain themselves, with no ads, account or timer.",
-  "distinctness": "Gin Rummy Table is a single-player solitaire with its own rules engine, board, palette and layout, distinct from the other card games in this catalog.",
-  "stop_test": "If the app is not in the US App Store top 10 for 'gin rummy offline' within 30 days of going live, or brings fewer than 300 installs in 60 days, stop investing.",
+  "player_job": "Play Gin Rummy offline against a computer at three free levels, and check that the cards were fair by playing the same deal with the computer's cards. No ads, account or timer.",
+  "distinctness": "Gin Rummy Table lets the player replay a finished deal from the other chair and compare both results. It has its own rules engine, computer, board and palette, distinct from the other card games in this catalog.",
+  "stop_test": "If the app is not in the US App Store top 20 for 'gin rummy no ads' within 30 days of 1.1.0 going live, or brings fewer than 300 installs in 60 days, stop investing.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "gin rummy offline",
+      "primary_query": "gin rummy no ads",
       "secondary_queries": [
         "gin rummy",
-        "gin rummy no ads"
+        "gin rummy offline"
       ],
       "evidence": {
         "status": "observed",
-        "source": "iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
-        "metric": "top-10 rating counts for the query",
-        "value": "see scan CSV",
-        "coverage": "US App Store only; no popularity, install or MAU data",
-        "competitor_audit": "see scan CSV row",
-        "gap": "whether a calm ad-free offline app can rank is the thing being tested"
+        "source": "iTunes Search API, limit 200, and Apple search hints; docs/research/aso-daily/20261230.md",
+        "observed_on": "2026-12-30",
+        "metric": "top-10 rating counts, suggestions and our place",
+        "value": "233,396; 3,592; 155,632; 117,119; 132; 80,850; 42,251; 14,669; 43,368; 0. Suggested by Apple. Ours not in 168 results",
+        "coverage": "US only; no popularity, install or MAU data",
+        "competitor_audit": "706 recent reviews of 17 rivals, 364 with 1 to 3 stars",
+        "gap": "rigged cards, paid levels and early knocks are the complaints this version answers; whether players notice is unknown"
       },
       "metadata_file": "games/gin-rummy-table/docs/store/en-US.json",
       "native_review": {
@@ -42,14 +42,14 @@
         "gin rummy no ads"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "not yet read",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": "unknown"
+        "status": "observed",
+        "source": "Google Play search page, US English; docs/research/aso-daily/20261230.md",
+        "observed_on": "2026-12-30",
+        "metric": "our place in about 30 results",
+        "value": "not in results",
+        "coverage": "US only; no popularity, install or MAU data",
+        "competitor_audit": "not done",
+        "gap": "rigged cards, paid levels and early knocks are the complaints this version answers; whether players notice is unknown"
       },
       "metadata_file": "games/gin-rummy-table/docs/store/en-US.json",
       "native_review": {
@@ -66,14 +66,19 @@
       "test_evidence": "tools/run_game_tests.sh games/gin-rummy-table"
     },
     {
-      "claim": "Numbered deals with a solver-checked sample",
-      "build_evidence": "games/gin-rummy-table/scripts/rules.gd",
-      "test_evidence": "games/gin-rummy-table/tests/test_rules.gd"
+      "claim": "Fair deals: the shuffle ignores the level and the computer never uses hidden cards; any deal can be replayed with the hands changed over",
+      "build_evidence": "games/gin-rummy-table/scripts/rules.gd, ai.gd",
+      "test_evidence": "games/gin-rummy-table/tests/test_fair.gd, test_swap.gd"
     },
     {
       "claim": "Undo, hints and a reason for each hint",
       "build_evidence": "games/gin-rummy-table/scripts/main.gd, sheets.gd",
       "test_evidence": "games/gin-rummy-table/tests/test_scene.gd, test_help_sheet.gd"
+    },
+    {
+      "claim": "Three levels, all free, of different strength",
+      "build_evidence": "games/gin-rummy-table/scripts/ai.gd",
+      "test_evidence": "games/gin-rummy-table/tests/test_levels.gd, test_levels_sharp.gd"
     }
   ],
   "web": {

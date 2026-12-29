@@ -4,12 +4,15 @@ extends RefCounted
 ## Aces are low; runs never wrap. A state is a Dictionary of plain ints and arrays
 ## (JSON friendly): hands (two arrays), stock, discard (top = last), turn (0 you,
 ## 1 computer), phase ("draw", "discard", "over"), taken (card just taken from
-## the discard pile, -1 otherwise), result (empty until the hand ends), number.
+## the discard pile, -1 otherwise), result (empty until the hand ends), number, took (for
+## each side the cards it took from the pile and still holds: both sides saw them).
 ## Functions return NEW states; nothing is mutated in place.
+
+const I18n = preload("res://scripts/i18n.gd")
 
 const RANKS := ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
 const SUITS := ["C", "D", "H", "S"]
-const RANK_WORD := {0: "ace", 10: "jack", 11: "queen", 12: "king"}
+const RANK_WORD := ["ace", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "jack", "queen", "king"]
 const SUIT_WORD := ["clubs", "diamonds", "hearts", "spades"]
 const HAND := 10
 const KNOCK_MAX := 10
@@ -30,13 +33,15 @@ static func points(c: int) -> int:
 	return mini(rank(c) + 1, 10)
 
 
+## "seven of hearts" in the player's language. A suit is never shown to the player as a letter
+## or a symbol: the bundled fonts have none, and an iPhone would show nothing.
 static func name_of(c: int) -> String:
-	var rn: String = RANK_WORD[rank(c)] if RANK_WORD.has(rank(c)) else str(rank(c) + 1)
-	return "%s of %s" % [rn, SUIT_WORD[suit(c)]]
+	return I18n.t("{rank} of {suit}").format({"rank": I18n.t(RANK_WORD[rank(c)]), "suit": I18n.t(SUIT_WORD[suit(c)])})
 
 
+## "7H", for logs and tests only.
 static func short_of(c: int) -> String:
-	return "%s%s" % [RANKS[rank(c)], ["♣", "♦", "♥", "♠"][suit(c)]]
+	return RANKS[rank(c)] + SUITS[suit(c)]
 
 
 # ── deal ────────────────────────────────────────────────────────────────────
@@ -58,8 +63,17 @@ static func deal(number: int) -> Dictionary:
 		"discard": [deck[HAND * 2]],
 		"stock": deck.slice(HAND * 2 + 1),
 		"turn": 0 if number % 2 == 1 else 1,
-		"phase": "draw", "taken": -1, "result": {}, "number": number,
+		"phase": "draw", "taken": -1, "result": {}, "number": number, "took": [[], []],
 	}
+
+
+## The same deal from the other chair: you hold what the computer was dealt, the computer what
+## you were dealt, and whoever moved second now moves first. The stock is in the same order.
+static func swapped(number: int) -> Dictionary:
+	var st := deal(number)
+	st["hands"] = [st["hands"][1], st["hands"][0]]
+	st["turn"] = 1 - int(st["turn"])
+	return st
 
 
 static func copy(st: Dictionary) -> Dictionary:
@@ -68,7 +82,14 @@ static func copy(st: Dictionary) -> Dictionary:
 		"stock": (st["stock"] as Array).duplicate(), "discard": (st["discard"] as Array).duplicate(),
 		"turn": st["turn"], "phase": st["phase"], "taken": st["taken"],
 		"result": (st["result"] as Dictionary).duplicate(true), "number": st["number"],
+		"took": [took_by(st, 0).duplicate(), took_by(st, 1).duplicate()],
 	}
+
+
+## The cards `who` took from the discard pile and still holds. Saves of 1.0 have no record.
+static func took_by(st: Dictionary, who: int) -> Array:
+	var all: Variant = st.get("took")
+	return all[who] if all is Array and (all as Array).size() == 2 and all[who] is Array else []
 
 
 static func key(st: Dictionary) -> String:
@@ -214,6 +235,7 @@ static func draw(st: Dictionary, who: int, from: String) -> Dictionary:
 	else:
 		card = (n["discard"] as Array).pop_back()
 		n["taken"] = card
+		(n["took"][who] as Array).append(card)
 	(n["hands"][who] as Array).append(card)
 	n["phase"] = "discard"
 	return n
@@ -229,6 +251,7 @@ static func discard(st: Dictionary, who: int, card: int) -> Dictionary:
 		return st
 	var n := copy(st)
 	(n["hands"][who] as Array).erase(card)
+	(n["took"][who] as Array).erase(card)
 	(n["discard"] as Array).append(card)
 	n["taken"] = -1
 	if (n["stock"] as Array).size() <= WASH_AT:
@@ -300,6 +323,7 @@ static func knock(st: Dictionary, who: int, card: int) -> Dictionary:
 		return st
 	var n := copy(st)
 	(n["hands"][who] as Array).erase(card)
+	(n["took"][who] as Array).erase(card)
 	(n["discard"] as Array).append(card)
 	n["taken"] = -1
 	n["phase"] = "over"
@@ -358,8 +382,22 @@ static func normalised(st: Dictionary) -> Dictionary:
 		"hands": [_ints(st["hands"][0], 0, 51), _ints(st["hands"][1], 0, 51)],
 		"stock": _ints(st["stock"], 0, 51), "discard": _ints(st["discard"], 0, 51),
 		"turn": int(st["turn"]), "phase": str(st["phase"]), "taken": int(st["taken"]),
-		"result": _norm_result(res), "number": int(st["number"]),
+		"result": _norm_result(res), "number": int(st["number"]), "took": _norm_took(st),
 	}
+
+
+## Only cards that are really in that hand count as taken: a save is untrusted.
+static func _norm_took(st: Dictionary) -> Array:
+	var out: Array = [[], []]
+	for who in 2:
+		var cards: Variant = _ints(took_by(st, who), 0, 51)
+		if cards == null:
+			continue
+		var held: Array = _ints(st["hands"][who], 0, 51)
+		for c in cards:
+			if c in held and not c in out[who]:
+				out[who].append(c)
+	return out
 
 
 static func _norm_result(res: Dictionary) -> Dictionary:

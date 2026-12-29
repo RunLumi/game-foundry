@@ -6,24 +6,24 @@
  "status": "draft \u2014 owner review pending",
  "source_locale": "en-US",
  "apple": {
-  "name": "Gin Rummy Table: Offline",
-  "subtitle": "Gin Rummy, no ads, no timer",
-  "promotional_text": "Draw, group your melds, knock or go gin. Play to 100 at your own pace. No ads, no account.",
-  "description": "Offline Gin Rummy for one player against the computer, at your own pace.\n\nBuild sets and runs, discard down to your last card, and knock when your leftover cards count 10 or less. Go gin for the bonus, or catch the computer with an undercut. First to 100 wins the match.\n\n\u2022 Your hand groups itself into melds, marked by shape as well as colour\n\u2022 Undo as far back as you like within your turn\n\u2022 An optional hint lights the best discard; tap ? to see why\n\u2022 A brass frame around your deadwood count shows when a discard lets you knock\n\u2022 Larger text, High contrast, Reduce motion, four-colour suits, and Sound and Vibration switches\n\u2022 The match saves after every move\n\nThere is no timer, no money and no wagers. The computer plays a simple, fair game.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-  "keywords": "gin rummy,gin,rummy,cards,card game,classic,offline,single player,no wifi,melds,knock",
-  "release_notes": "When a discard lets you knock or go gin, the status line says so and a brass frame lights up your deadwood count. The menu now keeps a quiet record of hands won and gins, and hints are shorter.",
+  "name": "Gin Rummy Table: No Ads",
+  "subtitle": "Offline Card Game, Fair Deals",
+  "promotional_text": "New: was it the cards? Play the same deal again with the computer's cards. Three levels, all free. No ads, no account.",
+  "description": "Offline Gin Rummy against the computer, with fair cards and three levels that are all free.\n\nBuild sets and runs, and knock when your leftover cards count 10 or less. Go gin for the bonus, or catch the computer with an undercut. The first to 100 wins.\n\n\u2022 Was it the cards? After any hand, play the same deal again with the computer's cards and see how you do from the other side\n\u2022 The deck is shuffled the same way at every level, and the computer never sees your cards or the stock\n\u2022 Three levels: Gentle never knocks early, Steady keeps promising cards, Sharp remembers the cards you took\n\u2022 Arrange your cards by groups, suits or ranks\n\u2022 After each hand you see both hands, grouped and counted\n\u2022 Undo as far back as you like within your turn\n\u2022 A hint lights the best move; tap ? to see why\n\u2022 A brass frame around your deadwood count shows when a discard lets you knock\n\u2022 Larger text, High contrast, Reduce motion, four-colour suits, and Sound and Vibration switches\n\u2022 The game saves after every move\n\u2022 Game text in 76 languages (machine translations, native review pending); English is the reference\n\nThere is no timer, no money and no wagers.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "keywords": "classic,single player,no wifi,knock,undercut,meld,vs computer,solo,cards,easy,hard,large text",
+  "release_notes": "Fixed: card suits missing on some phones. New: three levels, all free. After a hand you can play the same deal with the computer's cards. Arrange your cards by groups, suits or ranks. Bigger text on small phones, and 76 languages.",
   "support_url": "https://runlumi.app/games/gin-rummy-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "review_items": {
-   "purpose": "Gin Rummy Table: Offline is an original, offline single-player card game with large on-screen controls and no ads, purchases or sign-in.",
+   "purpose": "Gin Rummy Table: No Ads is an original, offline single-player card game with large on-screen controls and no ads, purchases or sign-in.",
    "setup": "no account, login, sample file or configuration. Launch the app and a deal starts with a short guide.",
    "material": "not applicable. Traditional public-domain card game. No real money, wagering, prizes or purchases. All art and text are original to this app."
   }
  },
  "google_play": {
   "title": "Gin Rummy Table: Offline",
-  "short_description": "Offline Gin Rummy vs the computer. No ads, no timer, no account, unlimited undo.",
-  "full_description": "Offline Gin Rummy for one player against the computer, at your own pace.\n\nBuild sets and runs, discard down to your last card, and knock when your leftover cards count 10 or less. Go gin for the bonus, or catch the computer with an undercut. First to 100 wins the match.\n\n\u2022 Your hand groups itself into melds, marked by shape as well as colour\n\u2022 Undo as far back as you like within your turn\n\u2022 An optional hint lights the best discard; tap ? to see why\n\u2022 A brass frame around your deadwood count shows when a discard lets you knock\n\u2022 Larger text, High contrast, Reduce motion, four-colour suits, and Sound and Vibration switches\n\u2022 The match saves after every move\n\nThere is no timer, no money and no wagers. The computer plays a simple, fair game.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "short_description": "Offline Gin Rummy vs the computer. Fair deals, three free levels. No ads.",
+  "full_description": "Offline Gin Rummy against the computer, with fair cards and three levels that are all free.\n\nBuild sets and runs, and knock when your leftover cards count 10 or less. Go gin for the bonus, or catch the computer with an undercut. The first to 100 wins.\n\n\u2022 Was it the cards? After any hand, play the same deal again with the computer's cards and see how you do from the other side\n\u2022 The deck is shuffled the same way at every level, and the computer never sees your cards or the stock\n\u2022 Three levels: Gentle never knocks early, Steady keeps promising cards, Sharp remembers the cards you took\n\u2022 Arrange your cards by groups, suits or ranks\n\u2022 After each hand you see both hands, grouped and counted\n\u2022 Undo as far back as you like within your turn\n\u2022 A hint lights the best move; tap ? to see why\n\u2022 A brass frame around your deadwood count shows when a discard lets you knock\n\u2022 Larger text, High contrast, Reduce motion, four-colour suits, and Sound and Vibration switches\n\u2022 The game saves after every move\n\u2022 Game text in 76 languages (machine translations, native review pending); English is the reference\n\nThere is no timer, no money and no wagers.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
   "support_url": "https://runlumi.app/games/gin-rummy-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "support_email": "hi@mosselora.com"
@@ -31,8 +31,8 @@
  "release_decisions": {
   "bundle_id": "com.streamentry.ginrummytable",
   "package_id": "com.streamentry.ginrummytable",
-  "version_name": "1.0.1",
-  "version_code": 2,
+  "version_name": "1.1.0",
+  "version_code": 3,
   "price": "free",
   "territories": "all available",
   "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling)",
@@ -42,6 +42,6 @@
   "audience_fit_40_plus": "unknown",
   "apple_id": "6846735723"
  },
- "keyword_status": "targets 'gin rummy offline' (see docs/research/top-20-offline-aso-games-2026-12-13.md); Apple top-10 scan 2026-12-13; no popularity score (unknown)",
+ "keyword_status": "targets 'gin rummy no ads' (docs/research/aso-daily/20261230.md, US App Store read 2026-12-30); no popularity score (unknown)",
  "english_review": "not yet reviewed by the account owner"
 }

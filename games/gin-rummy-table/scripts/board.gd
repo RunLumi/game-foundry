@@ -6,13 +6,17 @@ extends RefCounted
 
 const R = preload("res://scripts/rules.gd")
 const Look = preload("res://scripts/kit/skin.gd")
-const CardFace = preload("res://scripts/kit/card_face.gd")
+const CardFace = preload("res://scripts/card.gd")
+const I18n = preload("res://scripts/i18n.gd")
+const Fit = preload("res://scripts/fit.gd")
 const MeldMark = preload("res://scripts/meld_mark.gd")
 
 const GAP := 5.0
 const GLIDE_S := 0.2
-const MARK_H := 18.0
-const ROW_PAD := 30.0
+const MARK_H := 16.0
+const ROW_PAD := 24.0
+const OPP_H := 46.0
+const YOU_H := 38.0
 
 var host = null
 var root: Control = null
@@ -48,18 +52,18 @@ func build() -> void:
 	table_panel.add_theme_stylebox_override("panel", tp)
 	table_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(table_panel)
-	opp_name = _name_label("Computer")
-	opp_score = _num_label("Computer score")
-	you_name = _name_label("You")
-	you_score = _num_label("Your score")
+	opp_name = _name_label(I18n.t("Computer"))
+	opp_score = _num_label(I18n.t("Computer score"))
+	you_name = _name_label(I18n.t("You"))
+	you_score = _num_label(I18n.t("Your score"))
 	stock_card = CardFace.new()
 	stock_card.setup("A", "S", host.look)
 	stock_card.face_down = true
 	stock_card.pressed.connect(host.tap_stock)
 	root.add_child(stock_card)
-	stock_count = _num_label("Cards in the stock")
+	stock_count = _num_label(I18n.t("Cards in the stock"))
 	discard_slot = Button.new()
-	discard_slot.accessibility_name = "Discard pile, empty"
+	discard_slot.accessibility_name = I18n.t("Discard pile, empty")
 	discard_slot.focus_mode = Control.FOCUS_ALL
 	discard_slot.pressed.connect(host.tap_discard)
 	root.add_child(discard_slot)
@@ -70,7 +74,7 @@ func build() -> void:
 		b.face_down = true
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.accessibility_name = "Computer card"
+		b.accessibility_name = I18n.t("Computer card")
 		root.add_child(b)
 		backs.append(b)
 	dw_chip = Control.new()
@@ -111,8 +115,9 @@ func _dress_slot(lit: bool) -> void:
 # ── hand layout (pure: used by place_all and by tests) ──────────────────────
 ## Rows of {card, group} for your hand: groups first, never split across rows if
 ## two rows are enough, then the deadwood from low to high. group is an index into
-## `groups` (each {kind, cards}) or -1 for deadwood.
-static func hand_rows(hand: Array, per: int) -> Dictionary:
+## `groups` (each {kind, cards}) or -1 for deadwood. Arranged by "suits" or "ranks" the cards lie
+## in that order and no group is marked: the player looks for the groups.
+static func hand_rows(hand: Array, per: int, by: String = "groups") -> Dictionary:
 	var best := R.best(hand)
 	var groups: Array = []
 	for m in best["melds"]:
@@ -127,6 +132,8 @@ static func hand_rows(hand: Array, per: int) -> Dictionary:
 	var dead: Array = (best["dead"] as Array).duplicate()
 	dead.sort_custom(func(a: int, b: int) -> bool:
 		return R.rank(a) < R.rank(b) or (R.rank(a) == R.rank(b) and a < b))
+	if by != "groups":
+		return {"rows": _plain_rows(hand, per, by), "groups": [], "dead": dead, "points": best["points"]}
 	var rows: Array = [[]]
 	for gi in groups.size():
 		var g: Array = groups[gi]["cards"]
@@ -153,11 +160,34 @@ static func hand_rows(hand: Array, per: int) -> Dictionary:
 	return {"rows": rows, "groups": groups, "dead": dead, "points": best["points"]}
 
 
+static func _plain_rows(hand: Array, per: int, by: String) -> Array:
+	var cards := hand.duplicate()
+	cards.sort_custom(func(a: int, b: int) -> bool:
+		if by == "ranks" and R.rank(a) != R.rank(b):
+			return R.rank(a) < R.rank(b)
+		return a < b)
+	# Clubs, diamonds, spades, hearts: neighbours differ in colour.
+	if by == "suits":
+		var order := [0, 1, 3, 2]
+		cards.sort_custom(func(a: int, b: int) -> bool:
+			return a < b if R.suit(a) == R.suit(b) else order.find(R.suit(a)) < order.find(R.suit(b)))
+	var rows: Array = []
+	for i in range(0, cards.size(), per):
+		rows.append(cards.slice(i, i + per).map(func(c: int) -> Dictionary: return {"card": c, "group": -1}))
+	return rows
+
+
 # ── geometry ────────────────────────────────────────────────────────────────
 func dims() -> void:
 	var w: float = maxf(root.size.x, 300.0)
 	per_row = 11 if w >= 760.0 else 6
-	cw = minf(floorf((w - GAP * (per_row - 1)) / per_row), 70.0 if per_row == 6 else 64.0)
+	cw = minf(floorf((w - GAP * (per_row - 1)) / per_row), 78.0 if per_row == 6 else 72.0)
+	# The piles and every row of the hand have to fit the height as well.
+	var hand_rows_n := 2 if per_row == 6 else 1
+	var fixed: float = OPP_H + YOU_H + 26.0 + hand_rows_n * ROW_PAD
+	var high: float = (host.table_room() - fixed) / (hand_rows_n + 1)
+	if high > 0.0:
+		cw = minf(cw, maxf(floorf(high / 1.4), 40.0))
 	ch = floorf(cw * 1.4)
 
 
@@ -174,21 +204,20 @@ func place_all() -> void:
 	var st: Dictionary = host.st
 	var w: float = maxf(root.size.x, 300.0)
 	var hand: Array = st["hands"][0]
-	var lay := hand_rows(hand, per_row)
+	var lay := hand_rows(hand, per_row, host.sort_by)
 	var rows: Array = lay["rows"]
-	var small: bool = root.size.y < 560.0 and w < 420.0
-	var oh := 46.0 if small else 54.0
-	var obw := 30.0 if small else 36.0
-	var obh := 42.0 if small else 50.0
-	var you_h := 40.0
+	var oh := OPP_H
+	var obw := 32.0
+	var obh := 44.0
+	var you_h := YOU_H
 	var hand_h: float = rows.size() * (ch + ROW_PAD)
-	var need: float = oh + ch + you_h + hand_h + 3.0 * 10.0
+	var need: float = oh + ch + you_h + hand_h + 26.0
 	var extra: float = clampf(root.size.y - need, 0.0, 320.0)
 	var y_opp := 0.0
 	var y_pile: float = oh + 10.0 + extra * 0.3
 	var y_you: float = y_pile + ch + 10.0 + extra * 0.7
 	var y_hand: float = y_you + you_h + 2.0
-	root.custom_minimum_size.y = y_hand + hand_h + 4.0
+	root.custom_minimum_size.y = need  # without the spare room, or the table could never shrink again
 	_place_opponent(w, y_opp, oh, obw, obh, st)
 	table_panel.position = Vector2(0, y_pile - 12.0)
 	table_panel.size = Vector2(w, ch + 24.0)
@@ -199,11 +228,15 @@ func place_all() -> void:
 
 
 func _place_opponent(w: float, y: float, oh: float, obw: float, obh: float, st: Dictionary) -> void:
-	_label_at(opp_name, Vector2(4, y + 2), "Computer")
-	_label_at(opp_score, Vector2(4, y + 22), str(host.scores[1]))
+	# The name and beside it the score, as on your side.
+	_label_at(opp_name, Vector2(4, y + 6), I18n.t("Computer"))
+	Fit.text(opp_name, opp_name.text, 18, w * 0.3)
+	var opp_w := Fit.width(opp_name, opp_name.text)
+	opp_name.size.x = opp_w + 4.0
+	_label_at(opp_score, Vector2(opp_w + 18.0, y + 1), str(host.scores[1]))
 	opp_score.add_theme_color_override("font_color", host.BRASS)
 	var n: int = (st["hands"][1] as Array).size()
-	var name_w := 118.0
+	var name_w := opp_w + 18.0 + Fit.width(opp_score, "100") + 8.0
 	var avail: float = w - name_w - 4.0
 	var step: float = minf(obw * 0.72, (avail - obw) / maxf(float(n - 1), 1.0))
 	var x0: float = w - (obw + step * (n - 1)) - 2.0
@@ -227,7 +260,7 @@ func _place_piles(w: float, y: float, st: Dictionary) -> void:
 	_geo(stock_card, Vector2(x_stock, y), Vector2(cw, ch))
 	stock_card.pivot_offset = Vector2(cw, ch) / 2.0
 	stock_card.lifted = host.hint_pile == "stock"
-	stock_card.accessibility_name = "Stock, %d cards. Tap to draw" % stock_n
+	stock_card.accessibility_name = I18n.t("Stock, %d cards. Tap to draw") % stock_n
 	_label_at(stock_count, Vector2(x_stock - 42.0, y + ch / 2.0 - 18.0), str(stock_n))
 	stock_count.size = Vector2(40, 36)
 	stock_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -236,7 +269,7 @@ func _place_piles(w: float, y: float, st: Dictionary) -> void:
 	discard_slot.visible = true
 	var pile: Array = st["discard"]
 	if pile.is_empty():
-		discard_slot.accessibility_name = "Discard pile, empty"
+		discard_slot.accessibility_name = I18n.t("Discard pile, empty")
 	var top: int = pile.back() if not pile.is_empty() else -1
 	for c in 52:
 		var f: CardFace = host.face(c)
@@ -246,7 +279,7 @@ func _place_piles(w: float, y: float, st: Dictionary) -> void:
 				f.remove_meta("placed")
 	if top >= 0:
 		var f: CardFace = host.face(top)
-		f.accessibility_name = "Discard pile, top card %s. Tap to take" % R.name_of(top)
+		f.accessibility_name = I18n.t("Discard pile, top card: %s. Tap to take") % R.name_of(top)
 		_card(top, Vector2(x_disc, y), 40, false, host.hint_pile == "discard")
 
 
@@ -255,9 +288,11 @@ func _in_hand(st: Dictionary, c: int) -> bool:
 
 
 func _place_you(w: float, y: float, lay: Dictionary) -> void:
-	_label_at(you_name, Vector2(4, y + 6), "You")
-	you_name.size = Vector2(70, 30)
-	_label_at(you_score, Vector2(58, y + 1), str(host.scores[0]))
+	_label_at(you_name, Vector2(4, y + 6), I18n.t("You"))
+	Fit.text(you_name, you_name.text, 18, w * 0.36)
+	var you_w := Fit.width(you_name, you_name.text)
+	you_name.size = Vector2(you_w + 4.0, 30)
+	_label_at(you_score, Vector2(you_w + 18.0, y + 1), str(host.scores[0]))
 	you_score.size = Vector2(70, 36)
 	var dw: int = host.shown_deadwood()
 	dw_label.text = str(dw)
@@ -266,9 +301,9 @@ func _place_you(w: float, y: float, lay: Dictionary) -> void:
 	if dw_icon.knock_cue != cue:
 		dw_icon.knock_cue = cue
 		dw_icon.queue_redraw()
-	dw_chip.accessibility_name = "Deadwood %d" % dw
+	dw_chip.accessibility_name = I18n.t("Deadwood %d") % dw
 	if cue:
-		dw_chip.accessibility_name += ", you can go gin" if dw == 0 else ", you can knock"
+		dw_chip.accessibility_name += ", " + (I18n.t("you can go gin") if dw == 0 else I18n.t("you can knock"))
 	dw_chip.size = Vector2(110, 36)
 	dw_chip.position = Vector2(w - 112.0, y + 1)
 	dw_icon.position = Vector2(0, 4)
@@ -307,10 +342,10 @@ func _place_hand(w: float, y0: float, lay: Dictionary) -> void:
 func _card_name(c: int, gi: int, lay: Dictionary, lifted: bool) -> String:
 	var base := R.name_of(c)
 	if gi >= 0:
-		base += ", in a %s" % lay["groups"][gi]["kind"]
-	else:
-		base += ", deadwood"
-	return base + (", selected" if lifted else "")
+		base += ", " + (I18n.t("in a run") if lay["groups"][gi]["kind"] == "run" else I18n.t("in a set"))
+	elif host.sort_by == "groups":
+		base += ", " + I18n.t("deadwood")
+	return I18n.t("%s, selected") % base if lifted else base
 
 
 func _row_marks(row: Array, x0: float, y: float, lay: Dictionary) -> void:
@@ -328,13 +363,14 @@ func _row_marks(row: Array, x0: float, y: float, lay: Dictionary) -> void:
 		var is_run: bool = g["kind"] == "run"
 		var names: Array = []
 		for c in g["cards"]:
-			names.append(R.short_of(c))
+			names.append(R.name_of(c))
 		mark.setup(g["kind"], host.BRASS if is_run else host.SAGE, host.INK,
-			"%s: %s" % ["Run" if is_run else "Set", " ".join(names)])
-		mark.position = Vector2(x0 + i * (cw + GAP) + 4.0, y + ch + 6.0)
+			"%s: %s" % [I18n.t("Run") if is_run else I18n.t("Set"), ", ".join(names)])
+		# In the tree first: a control placed before it knows its direction is mirrored in Arabic.
+		root.add_child(mark)
+		mark.position = Vector2(x0 + i * (cw + GAP) + 4.0, y + ch + 4.0)
 		mark.size = Vector2((j - i) * (cw + GAP) + cw - 8.0, MARK_H)
 		mark.z_index = 5
-		root.add_child(mark)
 		marks.append(mark)
 		i = j + 1
 
