@@ -51,6 +51,23 @@ class GodotFileEncodingTests(unittest.TestCase):
                 issues.append(f"{rel}: missing [gd_scene header")
         self.assertEqual(issues, [], f"Invalid .tscn files: {issues[:10]}")
 
+    def test_tracked_tres_files_are_utf8_with_gd_resource_header(self) -> None:
+        files = _tracked("*.tres")
+        self.assertGreaterEqual(len(files), 47)
+        issues: list[str] = []
+        for rel in files:
+            path = ROOT / rel
+            if not path.is_file():
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError as exc:
+                issues.append(f"{rel}: {exc}")
+                continue
+            if "[gd_resource" not in text:
+                issues.append(f"{rel}: missing [gd_resource header")
+        self.assertEqual(issues, [], f"Invalid .tres files: {issues[:10]}")
+
     def test_tracked_gd_files_are_valid_utf8(self) -> None:
         files = _tracked("*.gd")
         self.assertGreaterEqual(len(files), 4300)
