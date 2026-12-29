@@ -1,11 +1,15 @@
-"""tools/run_game_tests.sh must give Godot a clean HOME path."""
+"""tools/run_game_tests.sh must give Godot a clean HOME path and split a slow game without losing a test."""
 import os
+import re
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "run_game_tests.sh"
+GAMES = SCRIPT.parents[1] / "games"
+# A test that opens the scene or the save folder must stay in the ordered run with one HOME.
+SHARED_STATE = re.compile(r"\.tscn|user://|change_scene|clear_saved|scripts/(kit/)?(save|display|progress|feedback)\.gd")
 
 
 class RunGameTests(unittest.TestCase):
@@ -27,6 +31,76 @@ class RunGameTests(unittest.TestCase):
             for home in homes:
                 self.assertTrue(home.startswith(f"{root}/gametests."), home)
                 self.assertNotIn("//", home)
+
+    def run_part(self, *part: str, tests: str = "abcd", independent: str = "") -> tuple:
+        """Runs the script with a fake Godot. Returns the finished process and [(test, HOME)] in order."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            tests_dir = root / "game" / "tests"
+            tests_dir.mkdir(parents=True)
+            for name in tests:
+                (tests_dir / f"test_{name}.gd").write_text("")
+            if independent:
+                (tests_dir / "independent.txt").write_text(independent)
+            seen = root / "seen.txt"
+            seen.write_text("")
+            godot = root / "godot"
+            godot.write_text(
+                "#!/bin/sh\n[ -d \"$HOME\" ] || exit 1\n"
+                f'for a; do case "$a" in res://*) printf "%s %s\\n" "${{a##*/}}" "$HOME" >> "{seen}";; esac; done\n'
+            )
+            godot.chmod(0o755)
+            env = {**os.environ, "GODOT": str(godot), "TMPDIR": str(root)}
+            run = subprocess.run(
+                ["bash", str(SCRIPT), str(root / "game"), *part], env=env, capture_output=True, text=True
+            )
+            return run, [tuple(line.split(" ", 1)) for line in seen.read_text().splitlines()]
+
+    def test_without_a_part_every_test_runs_in_order_in_one_home(self) -> None:
+        run, seen = self.run_part(independent="test_b.gd\n")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual([name for name, _ in seen], [f"test_{n}.gd" for n in "abcd"])
+        self.assertEqual(len({home for _, home in seen}), 1)
+
+    def test_shared_part_keeps_order_and_one_home_for_everything_not_listed(self) -> None:
+        run, seen = self.run_part("shared", independent="# pure rules\n\ntest_b.gd\n")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual([name for name, _ in seen], ["test_a.gd", "test_c.gd", "test_d.gd"])
+        self.assertEqual(len({home for _, home in seen}), 1)
+
+    def test_independent_part_gives_each_listed_test_its_own_home(self) -> None:
+        run, seen = self.run_part("independent", independent="test_d.gd\ntest_b.gd")
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertEqual([name for name, _ in seen], ["test_b.gd", "test_d.gd"])
+        self.assertEqual(len({home for _, home in seen}), 2)
+
+    def test_bad_lists_and_parts_fail_instead_of_skipping_tests(self) -> None:
+        cases = {
+            "a listed test that does not exist": (["shared"], "test_gone.gd\n"),
+            "no list": (["independent"], ""),
+            "a list with no test in it": (["independent"], "# nothing\n"),
+            "an unknown part": (["shraed"], "test_b.gd\n"),
+        }
+        for label, (part, independent) in cases.items():
+            with self.subTest(label):
+                run, seen = self.run_part(*part, independent=independent)
+                self.assertNotEqual(run.returncode, 0, run.stdout)
+                self.assertEqual(seen, [])
+
+    def test_listed_tests_never_open_the_scene_or_the_save_folder(self) -> None:
+        for listing in sorted(GAMES.glob("*/tests/independent.txt")):
+            for line in listing.read_text().splitlines():
+                name = line.strip()
+                if not name or name.startswith("#"):
+                    continue
+                source, script = "", listing.parent / name
+                while script is not None:
+                    text = script.read_text()
+                    source += text
+                    base = re.match(r'extends "res://tests/([^"]+)"', text)
+                    script = listing.parent / base.group(1) if base else None
+                with self.subTest(game=listing.parts[-3], test=name):
+                    self.assertIsNone(SHARED_STATE.search(source))
 
 
 if __name__ == "__main__":
