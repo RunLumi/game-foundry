@@ -1,0 +1,9 @@
+# Tests that never open the scene or the save folder, so CI may run them on a second runner,
+# each with its own HOME. Every test not listed here stays in the one ordered, shared-HOME run.
+# See tools/run_game_tests.sh. Keep them one at a time on a runner: test_problems.gd stops at a
+# time budget and test_ai*.gd checks response times, so a busy machine would check less or fail.
+test_ai.gd
+test_ai_b.gd
+test_ai_c.gd
+test_problems.gd
+test_rules.gd
