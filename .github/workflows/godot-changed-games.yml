@@ -15,7 +15,7 @@ jobs:
   detect:
     runs-on: ubuntu-24.04
     outputs:
-      slugs: ${{ steps.changed.outputs.slugs }}
+      jobs: ${{ steps.changed.outputs.jobs }}
       has_games: ${{ steps.changed.outputs.has_games }}
     steps:
       - uses: actions/checkout@v7
@@ -37,13 +37,19 @@ jobs:
               if len(parts) >= 2 and parts[0] == "games" and parts[1] != "evergrove"
               and (pathlib.Path("games") / parts[1] / "project.godot").exists()
           })
+          # A slow game lists its pure-logic tests in tests/independent.txt; they get a second runner.
+          def parts_of(slug):
+              split = (pathlib.Path("games") / slug / "tests" / "independent.txt").exists()
+              return ["shared", "independent"] if split else ["all"]
+          jobs = [{"slug": slug, "part": part} for slug in slugs for part in parts_of(slug)]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-              fh.write(f"slugs={json.dumps(slugs)}\n")
+              fh.write(f"jobs={json.dumps(jobs)}\n")
               fh.write(f"has_games={'true' if slugs else 'false'}\n")
-          print("Changed Godot games:", slugs)
+          print("Changed Godot games:", jobs)
           PY
 
   test-game:
+    name: test-game (${{ matrix.slug }}${{ matrix.part != 'all' && format(', {0}', matrix.part) || '' }})
     needs: detect
     if: needs.detect.outputs.has_games == 'true'
     runs-on: ubuntu-24.04
@@ -51,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        slug: ${{ fromJson(needs.detect.outputs.slugs) }}
+        include: ${{ fromJson(needs.detect.outputs.jobs) }}
     env:
       GODOT_VERSION: "4.7.2"
     steps:
@@ -64,8 +70,8 @@ jobs:
           unzip -q /tmp/godot.zip -d /tmp
           sudo install -m 0755 "/tmp/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
           godot --version
-      - name: Run full headless test suite for ${{ matrix.slug }}
+      - name: Run headless tests for ${{ matrix.slug }} (${{ matrix.part }})
         run: |
           set -euo pipefail
           bash tools/godot_import.sh "games/${{ matrix.slug }}" 90s
-          GODOT=godot bash tools/run_game_tests.sh "games/${{ matrix.slug }}"
+          GODOT=godot bash tools/run_game_tests.sh "games/${{ matrix.slug }}" "${{ matrix.part }}"
