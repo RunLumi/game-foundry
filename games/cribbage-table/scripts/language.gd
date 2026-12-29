@@ -63,9 +63,15 @@ static func _count_again(host) -> void:
 			at += 1
 
 
-## The new containers sort on the next frame; place the cards again then, or they keep the sizes
-## measured before the page had a width.
+## Containers sort on the next frame; the page is laid out again then, once, however often this
+## is asked for in between. (After a language switch the cards would otherwise keep the sizes
+## measured before the page had a width.)
 static func relayout_soon(host) -> void:
+	if host.layout_due or not host.is_inside_tree():
+		return
+	host.layout_due = true
 	await host.get_tree().process_frame
-	if is_instance_valid(host) and host.is_inside_tree():
-		host._layout()
+	if is_instance_valid(host):
+		host.layout_due = false
+		if host.is_inside_tree():
+			host._layout()

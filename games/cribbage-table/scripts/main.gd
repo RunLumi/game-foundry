@@ -123,6 +123,7 @@ var crib_spot: Panel
 var tally: VBoxContainer
 var hud
 var layout
+var layout_due := false
 var sheets
 
 
@@ -249,8 +250,8 @@ func read_data() -> Dictionary:
 func _build() -> void:
 	hud.build_page()
 	SafeArea.attach(scroll)
-	scroll.resized.connect(func() -> void: _layout.call_deferred())
-	page.minimum_size_changed.connect(_on_page_grew)
+	scroll.resized.connect(func() -> void: Language.relayout_soon(self))
+	page.minimum_size_changed.connect(func() -> void: Language.relayout_soon(self))
 	table.resized.connect(layout.snap_place)
 	fx_layer = _layer()
 	sheet_layer = _layer()
@@ -270,22 +271,22 @@ func _layer() -> Control:
 	return c
 
 
-## Larger text was switched: every size that depends on it is chosen again.
-func _on_page_grew() -> void:
-	(layout.fit if layout.fitted_large == Display.large_text else _layout).call_deferred()
-
-
 ## The page fills the visible height, so the table grows into spare room. On a wide window the
-## page keeps the width of a table that hands can reach.
+## page keeps the width of a table that hands can reach. Runs at most once a frame (relayout_soon).
 func _layout() -> void:
 	if scroll == null or scroll.size.x <= 1.0:
 		return
-	var side := int(maxf(14.0, (scroll.size.x - 560.0) * 0.5))
+	var side := int(maxf(14.0, (page_width() - 560.0) * 0.5))
 	margin.add_theme_constant_override("margin_left", side)
 	margin.add_theme_constant_override("margin_right", side)
 	margin.custom_minimum_size.y = scroll.size.y
 	layout.fit()
 	render()
+
+
+## The width there is. The scroll area itself grows when something in it is too wide.
+func page_width() -> float:
+	return minf(scroll.size.x, get_viewport_rect().size.x)
 
 
 # ── flow: deal, throw, peg, count ───────────────────────────────────────────

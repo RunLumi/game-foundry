@@ -23,7 +23,6 @@ const GAP_TIGHT := 4
 
 var host = null
 var snap := false
-var fitted_large := false  # the text size the page was laid out for
 
 
 func _init(h) -> void:
@@ -32,7 +31,6 @@ func _init(h) -> void:
 
 ## Gives the board and the gaps the size that leaves the table enough room.
 func fit() -> void:
-	fitted_large = host.Display.large_text
 	var h: float = host.scroll.size.y
 	var page: VBoxContainer = host.page
 	if h <= 1.0 or page.size.x <= 1.0:

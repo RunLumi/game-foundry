@@ -249,11 +249,11 @@ func render() -> void:
 ## The two plaques share the width by what their names need, for a score of three digits. With
 ## Larger text the names step down toward the 16 px floor before anything is cut.
 func _fit_names() -> void:
-	var row: Control = plaques[0]["box"].get_parent()
-	if row.size.x <= 1.0:
+	if host.scroll.size.x <= 1.0:
 		return
 	var f := host.f_ui_bold as Font
-	var room := row.size.x - 10.0
+	# From the window, not from the row: a row that long names have widened would allow itself more.
+	var room: float = host.page_width() - 2.0 * host.margin.get_theme_constant("margin_left") - 10.0
 	for q in plaques:
 		var num := q["num"] as Label
 		num.custom_minimum_size.x = ceilf((host.f_num as Font).get_string_size("121", HORIZONTAL_ALIGNMENT_LEFT, -1, num.get_theme_font_size("font_size")).x)
@@ -264,9 +264,11 @@ func _fit_names() -> void:
 	var total := func(px: int) -> float: return f.get_string_size(a.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 4.0
 	while _px(base - 1) >= 16 and total.call(_px(base)) > room:
 		base -= 1
+	# Still too long at the smallest size: both give way in proportion and end in "…".
+	var share := minf(1.0, room / total.call(_px(base)))
 	for l in [a, b]:
 		_set_px(l, base)
-		l.custom_minimum_size.x = minf(ceilf(f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(base)).x) + 1.0, room * 0.88)
+		l.custom_minimum_size.x = floorf((ceilf(f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(base)).x) + 1.0) * share)
 
 
 ## The line has room for two lines of the script in use. It only grows, so the table keeps still.
