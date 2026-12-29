@@ -13,7 +13,13 @@ SKIP_PREFIXES = ("http://", "https://", "mailto:", "#", "file://", "res://")
 
 def find_broken_local_links(root: Path) -> list[tuple[str, str]]:
     broken: list[tuple[str, str]] = []
-    md_files = sorted(root.glob("*.md")) + sorted((root / "docs").rglob("*.md"))
+    md_files = (
+        sorted(root.glob("*.md"))
+        + sorted((root / "docs").rglob("*.md"))
+        + sorted(root.glob("games/*/README.md"))
+        + sorted(root.glob("games/*/DESIGN.md"))
+        + sorted((root / "tools").rglob("*.md"))
+    )
     for md in md_files:
         text = md.read_text(encoding="utf-8", errors="ignore")
         for match in LINK_RE.finditer(text):
