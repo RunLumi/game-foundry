@@ -35,6 +35,9 @@ class PortfolioTop250Tests(unittest.TestCase):
         for r in rows:
             for field in ("game", "family", "proposed_format", "source"):
                 self.assertTrue(r[field].strip(), f"rank {r['rank']} missing {field}")
+        game_counts = Counter(r["game"].strip().casefold() for r in rows)
+        dups = {name: n for name, n in game_counts.items() if n > 1}
+        self.assertEqual(dups, {}, f"duplicate game names in top-250.csv: {dups}")
         # Ensure markdown summary matches CSV format counts
         md = TOP_250_MD.read_text(encoding="utf-8")
         self.assertIn("203 new concepts", md)
