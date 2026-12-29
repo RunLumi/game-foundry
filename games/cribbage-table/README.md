@@ -5,28 +5,22 @@ Independent offline Godot 4.7.2 / GDScript engineering playtest. Original UI, no
 ## Play
 Two-player six-card cribbage against a local computer. Race to 121. Choose two cards for the crib, then reveal the starter. Peg by playing cards without exceeding 31; scores include fifteens, 31, pairs, triples, quads, runs, Go/last card. The non-dealer leads. When pegging ends, count non-dealer hand, dealer hand, then crib. Show scoring includes fifteens, runs, pairs, flush and nobs; a jack starter gives dealer two. The dealer alternates. Points and explanations are visible, no timer.
 
-## Presentation
-- `scripts/main.gd` owns state, the coach line (in the narration row), and the counting show; `scripts/table.gd` lays out cards and the count disc; `scripts/sheets.gd` draws the menu and match-won sheets; `scripts/rules.gd` is the unchanged rules engine.
-- `scripts/board.gd` draws the maple peg board (two tracks, 121 holes in serpentine bands); pegs glide and hop, visual only.
-- `scripts/count_lines.gd` splits each hand's total into named lines (fifteens, pairs, runs, flush, nobs) for the one-line-at-a-time show. Lines always sum to `rules.gd`.
-- `scripts/kit/` is vendored (card faces, motion, feedback, display, safe area, skin). Fonts: Lora and Nunito (OFL, see `fonts/`).
-- `scripts/advice.gd` suggests a pegging card for the Practice hints switch (pure, tested).
-- Menu: table record line, Reduce motion, Four-colour suits, Practice hints, Sound, Vibration, Larger text, High contrast, How to play, New game, Replay tips.
-- QA states: `tools/qa_shot.gd` modes `launch`, `mid`, `show`, `win`, `menu`.
-
-Known deviations from DESIGN.md: the computer's play is applied to state immediately, but its card stays face down for 0.6 s (instant with Reduce motion) and input is never blocked on that delay; the show uses the same 1.2 s per line timing but reveals all lines at once with Reduce motion on.
+## Code
+- `scripts/main.gd` state and flow · `rules.gd` pegging and counting · `thinking.gd` how the computer throws and plays, also the hint · `count_lines.gd` a hand's points as lines · `last_hand.gd` and `last_hand_sheet.gd` your throw among the 15 possible ones · `saves.gd` the save file and its checks · `talk.gd` the status line and the reasons.
+- `table.gd` places of the cards · `board.gd` the peg board · `hud.gd` everything around them · `sheets.gd` "?", menu, languages, end of a match · `marks.gd` icons drawn as shapes.
+- `i18n.gd`, `language.gd`, `i18n/ui/*.json`: 76 languages. After a text change: `python3 tools/i18n_build.py`, then `tools/make_cjk_fonts.py`.
+- `tools/crib_table.py` works out what two cards are worth in the crib. `tools/make_header.py` makes the store header.
+- `scripts/kit/`, `scripts/foundry/`, `scripts/telemetry/`, `addons/`: vendored; edit in `shared/`.
+- QA states: see `scripts/qa_hooks.gd`.
 
 ## Run
 ```bash
 godot --headless --path games/cribbage-table --editor --import --quit
-godot --headless --path games/cribbage-table --script res://tests/test_rules.gd
-godot --headless --path games/cribbage-table --script res://tests/test_scene.gd
-godot --headless --path games/cribbage-table --script res://tests/test_journey.gd
-godot --headless --path games/cribbage-table --script res://tests/test_matches.gd
+GODOT=godot bash tools/run_game_tests.sh games/cribbage-table
 godot --path games/cribbage-table
 ```
 
 ## Variant and validation limits
-The computer chooses discards by scoring its remaining four cards over all possible starters outside its own initial hand, and pegging by immediate points; it does not use your hidden hand. The session saves scores, dealer, the table record and the hand in progress (discard or pegging), so relaunching resumes the same hand; a damaged or inconsistent saved hand is discarded and a fresh hand is dealt. No multiplayer, muggins, skunk stats or tournament claims. Rule checks are provided but native/runtime verification is pending.
+The computer knows only its own cards, the starter and what has been played. A match that reaches 121 during the count ends there. The save holds scores, pegs, dealer, the table record, the hand in progress, the last hand and the language; a damaged hand is refused and a fresh one dealt. No multiplayer, muggins, counting by the player or tournament claims.
 
 See [10K MAU research](../../docs/research/ten-niche-games-10k-mau-2026-12-01.md). Real-device QA, accessibility, age-40+ preference, distribution, retention and economics remain unverified.

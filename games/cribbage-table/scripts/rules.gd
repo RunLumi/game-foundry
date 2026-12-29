@@ -1,4 +1,9 @@
 extends RefCounted
+## The rules of two-player, six-card cribbage: pegging and counting. Pure. A card is 0 to 51:
+## rank ace to king within clubs, diamonds, hearts, spades. How the computer plays: thinking.gd.
+const I18n = preload("res://scripts/i18n.gd")
+const RANK_WORDS=["ace","two","three","four","five","six","seven","eight","nine","ten","jack","queen","king"]
+const SUIT_WORDS=["clubs","diamonds","hearts","spades"]
 const SUITS=["C","D","H","S"]
 const RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"]
 static func rank(c: int) -> int:
@@ -7,12 +12,26 @@ static func suit(c: int) -> int:
     return c/13
 static func value(c: int) -> int:
     return mini(10,rank(c))
+## "five of hearts" in the player's language. A suit is never printed as a letter or a symbol.
 static func name_card(c: int) -> String:
-    return RANKS[rank(c)-1]+" "+SUITS[suit(c)]
+    return I18n.t("{rank} of {suit}").format({"rank":I18n.t(RANK_WORDS[rank(c)-1]),"suit":I18n.t(SUIT_WORDS[suit(c)])})
 static func deck() -> Array:
     var d: Array=[]
     for c in range(52):
         d.append(c)
+    return d
+## A full shuffled pack (Fisher-Yates). Tests and captures fix the seed; -1 is a real shuffle.
+static func shuffled(rng: RandomNumberGenerator,seed_value: int) -> Array:
+    if seed_value>=0:
+        rng.seed=seed_value
+    else:
+        rng.randomize()
+    var d=deck()
+    for i in range(d.size()-1,0,-1):
+        var j=rng.randi_range(0,i)
+        var t: int=d[i]
+        d[i]=d[j]
+        d[j]=t
     return d
 static func legal(cards: Array,total: int) -> Array:
     var a: Array=[]
@@ -92,28 +111,3 @@ static func hand_points(hand: Array,starter: int,crib: bool=false) -> Dictionary
         if rank(c)==11 and suit(c)==suit(starter):
             nobs=1
     return {"fifteen":fifteen,"pairs":pairs,"runs":runs,"flush":flush,"nobs":nobs,"total":fifteen+pairs+runs+flush+nobs}
-static func cpu_discards(hand: Array) -> Array:
-    var best: Array=[]
-    var best_score=-1
-    for i in range(hand.size()):
-        for j in range(i+1,hand.size()):
-            var kept=hand.duplicate()
-            kept.remove_at(j)
-            kept.remove_at(i)
-            var pts=0
-            for c in range(52):
-                if not c in hand:
-                    pts+=hand_points(kept,c)["total"]
-            if pts>best_score:
-                best_score=pts
-                best=[hand[i],hand[j]]
-    return best
-static func cpu_play(hand: Array,seq: Array,total: int) -> int:
-    var best=-1
-    var score=-1
-    for c in legal(hand,total):
-        var p=peg_points(seq,c,total)
-        if p>score:
-            best=c
-            score=p
-    return best
