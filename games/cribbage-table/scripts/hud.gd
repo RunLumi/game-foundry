@@ -23,6 +23,7 @@ const RAISED := Color("#4F392C")
 const SHADOW := Color(0, 0, 0, 0.4)
 const BUTTON := 52.0  # the round icon buttons: 44 px even on a 320 px wide phone
 const TALLY_ROWS := 5
+const DIGITS := 28  # the scores
 const STATUS_H := 50.0  # two lines, so that the table does not jump
 const KEY_REST_MS := 450  # a second tap on the key must not hit what the key has just become
 
@@ -141,7 +142,7 @@ func build_scores(page: VBoxContainer) -> void:
 		var name_l := Look.label(line, host.who(p), host.f_ui_bold, 16, col, HORIZONTAL_ALIGNMENT_LEFT, false)
 		_clip(name_l)
 		# Digits only, so no fallback fonts: a tall script would double the height.
-		var num := Look.label(line, "0", host.f_num, 28, col, HORIZONTAL_ALIGNMENT_RIGHT, false)
+		var num := Look.label(line, "0", host.f_num, DIGITS, col, HORIZONTAL_ALIGNMENT_RIGHT, false)
 		num.size_flags_horizontal = Control.SIZE_SHRINK_END
 		plaques.append({"box": box, "name": name_l, "num": num})
 
@@ -247,28 +248,43 @@ func render() -> void:
 
 
 ## The two plaques share the width by what their names need, for a score of three digits. With
-## Larger text the names step down toward the 16 px floor before anything is cut.
+## Larger text the names step down toward the 16 px floor, then the digits go back to their normal
+## size, before a name is cut.
 func _fit_names() -> void:
 	if host.scroll.size.x <= 1.0:
 		return
 	var f := host.f_ui_bold as Font
-	# From the window, not from the row: a row that long names have widened would allow itself more.
-	var room: float = host.page_width() - 2.0 * host.margin.get_theme_constant("margin_left") - 10.0
-	for q in plaques:
-		var num := q["num"] as Label
-		num.custom_minimum_size.x = ceilf((host.f_num as Font).get_string_size("121", HORIZONTAL_ALIGNMENT_LEFT, -1, num.get_theme_font_size("font_size")).x)
-		room -= 18.0 + 20.0 + 10.0 + num.custom_minimum_size.x
+	var names := plaques.map(func(q: Dictionary) -> Label: return q["name"])
+	var needs := func(px: int) -> Array: return names.map(func(l: Label) -> float: return ceilf(f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x) + 2.0)
 	var base := 16
-	var a := plaques[0]["name"] as Label
-	var b := plaques[1]["name"] as Label
-	var total := func(px: int) -> float: return f.get_string_size(a.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + f.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 4.0
-	while _px(base - 1) >= 16 and total.call(_px(base)) > room:
+	var digits := _px(DIGITS)
+	while _px(base - 1) >= 16 and _sum(needs.call(_px(base))) > _name_room(digits):
 		base -= 1
-	# Still too long at the smallest size: both give way in proportion and end in "…".
-	var share := minf(1.0, room / total.call(_px(base)))
-	for l in [a, b]:
-		_set_px(l, base)
-		l.custom_minimum_size.x = floorf((ceilf(f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _px(base)).x) + 1.0) * share)
+	if _sum(needs.call(_px(base))) > _name_room(digits):
+		digits = DIGITS
+	var wide: Array = needs.call(_px(base))
+	# Still too long: both give way in proportion and end in "…".
+	var share := minf(1.0, _name_room(digits) / _sum(wide))
+	for p in 2:
+		_set_px(names[p], base)
+		(names[p] as Label).custom_minimum_size.x = floorf(wide[p] * share)
+		var num := plaques[p]["num"] as Label
+		set_screen_px(num, digits)
+		num.custom_minimum_size.x = _digits_wide(digits)
+
+
+func _sum(a: Array) -> float:
+	return a[0] + a[1]
+
+
+func _digits_wide(px: int) -> float:
+	return ceilf((host.f_num as Font).get_string_size("121", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+
+
+## The width both names have together: from the window, not from the row, because a row that long
+## names have widened would allow itself more. Taken off: gaps, padding and the peg of each plaque.
+func _name_room(digits: int) -> float:
+	return host.page_width() - 2.0 * host.margin.get_theme_constant("margin_left") - 10.0 - 2.0 * (18.0 + 20.0 + 10.0 + _digits_wide(digits))
 
 
 ## The line has room for two lines of the script in use. It only grows, so the table keeps still.
@@ -374,7 +390,7 @@ static func _px(base: int) -> int:
 
 ## A size wanted on the screen itself, whatever the text setting.
 static func set_screen_px(c: Control, px: float) -> void:
-	_set_px(c, int(px / Display.LARGE_SCALE) if Display.large_text else int(px))
+	_set_px(c, int(round(px / Display.LARGE_SCALE)) if Display.large_text else int(px))
 
 
 static func _set_px(c: Control, base: int) -> void:

@@ -57,6 +57,24 @@ func _run() -> void:
 				expect(l.get_theme_font_size("font_size") >= 16, "%s: name %d is at least 16 px" % [tag, p])
 				if step[1][0] == "You":
 					expect(l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x <= l.size.x + 1.0, "%s: name %d shows in full" % [tag, p])
+	# A wide Armenian font on the CI machine: names of about 116 and 45 px at 16 px still show in full
+	# with Larger text, because the digits give way first.
+	root.size = Vector2i(375, 667)
+	Display.set_large_text(true)
+	await _settle()
+	var f: Font = s.hud.plaques[1]["name"].get_theme_font("font")
+	var second := "n"
+	while f.get_string_size(second, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x < 112.0:
+		second += "n"
+	_name(s, ["nnnn", second])
+	await _settle()
+	Display.apply(s)
+	await _settle()
+	for p in 2:
+		var l: Label = s.hud.plaques[p]["name"]
+		var need: float = f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+		expect(need <= l.size.x + 1.0, "a name of %d px shows in full (%d)" % [int(need), int(l.size.x)])
+	_name(s, ["You", "Computer"])
 	# An idle table does not lay itself out again and again.
 	await _settle(10)
 	var busy := 0
