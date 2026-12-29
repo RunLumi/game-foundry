@@ -36,7 +36,13 @@ class DocsLinksTests(unittest.TestCase):
 
     def test_active_docs_do_not_use_moved_streamentry_repo_url(self):
         stale = []
-        md_files = sorted(ROOT.glob("*.md")) + sorted((ROOT / "docs").rglob("*.md"))
+        md_files = (
+            sorted(ROOT.glob("*.md"))
+            + sorted((ROOT / "docs").rglob("*.md"))
+            + sorted(ROOT.glob("games/*/README.md"))
+            + sorted(ROOT.glob("games/*/DESIGN.md"))
+            + sorted((ROOT / "tools").rglob("*.md"))
+        )
         for md in md_files:
             rel = md.relative_to(ROOT).as_posix()
             if rel.startswith(("docs/game-improve-runs/", "docs/research/")):
