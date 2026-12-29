@@ -110,6 +110,51 @@ class GameIdentityTests(unittest.TestCase):
                 self.fail(f"{slug} uses the typeface of {typefaces[font]}")
             typefaces[font] = slug
 
+    def test_every_game_has_unique_name_and_config_version_5(self) -> None:
+        self.assertGreaterEqual(len(GAMES), 102)
+        seen: dict[str, str] = {}
+        issues: list[str] = []
+        for game in GAMES:
+            text = (game / "project.godot").read_text(encoding="utf-8")
+            if not re.search(r"^config_version=5\s*$", text, re.M):
+                issues.append(f"{game.name}: missing config_version=5")
+            scene_match = re.search(r'^run/main_scene="([^"]*)"', text, re.M)
+            scene = scene_match.group(1) if scene_match else ""
+            if not scene.startswith("res://") or not (game / scene.removeprefix("res://")).is_file():
+                issues.append(f"{game.name}: missing or invalid run/main_scene {scene!r}")
+            renderer_match = re.search(r'^renderer/rendering_method="([^"]*)"', text, re.M)
+            renderer = renderer_match.group(1) if renderer_match else ""
+            if renderer != "gl_compatibility":
+                issues.append(f"{game.name}: unexpected renderer/rendering_method {renderer!r}")
+            match = re.search(r'^config/name="([^"]*)"', text, re.M)
+            name = (match.group(1) if match else "").strip()
+            if not name:
+                issues.append(f"{game.name}: missing or empty config/name")
+                continue
+            key = name.casefold()
+            if key in seen:
+                issues.append(f"{game.name}: duplicate config/name {name!r} (also used by {seen[key]})")
+            seen[key] = game.name
+            in_autoload = False
+            for line in text.splitlines():
+                stripped = line.strip()
+                if stripped.startswith("[") and stripped.endswith("]"):
+                    in_autoload = stripped == "[autoload]"
+                    continue
+                if in_autoload and "=" in stripped and not stripped.startswith(";"):
+                    auto_name, auto_val = stripped.split("=", 1)
+                    target = auto_val.strip().strip('"').lstrip("*")
+                    if target.startswith("res://") and not (game / target.removeprefix("res://")).is_file():
+                        issues.append(f"{game.name}: autoload {auto_name.strip()} missing {target}")
+            for font_match in re.finditer(r'^theme/custom_font="(res://[^"]+)"', text, re.M):
+                rel = font_match.group(1).removeprefix("res://")
+                if not (game / rel).is_file():
+                    issues.append(f"{game.name}: missing theme/custom_font {font_match.group(1)}")
+            if re.search(r"^locale/translations=PackedStringArray\(", text, re.M):
+                if not (game / "i18n/strings.csv").is_file():
+                    issues.append(f"{game.name}: locale/translations set but missing i18n/strings.csv")
+        self.assertEqual(issues, [])
+
 
 if __name__ == "__main__":
     unittest.main()

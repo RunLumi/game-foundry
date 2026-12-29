@@ -13,7 +13,13 @@ SKIP_PREFIXES = ("http://", "https://", "mailto:", "#", "file://", "res://")
 
 def find_broken_local_links(root: Path) -> list[tuple[str, str]]:
     broken: list[tuple[str, str]] = []
-    md_files = sorted(root.glob("*.md")) + sorted((root / "docs").rglob("*.md"))
+    md_files = (
+        sorted(root.glob("*.md"))
+        + sorted((root / "docs").rglob("*.md"))
+        + sorted(root.glob("games/*/README.md"))
+        + sorted(root.glob("games/*/DESIGN.md"))
+        + sorted((root / "tools").rglob("*.md"))
+    )
     for md in md_files:
         text = md.read_text(encoding="utf-8", errors="ignore")
         for match in LINK_RE.finditer(text):
@@ -36,7 +42,13 @@ class DocsLinksTests(unittest.TestCase):
 
     def test_active_docs_do_not_use_moved_streamentry_repo_url(self):
         stale = []
-        md_files = sorted(ROOT.glob("*.md")) + sorted((ROOT / "docs").rglob("*.md"))
+        md_files = (
+            sorted(ROOT.glob("*.md"))
+            + sorted((ROOT / "docs").rglob("*.md"))
+            + sorted(ROOT.glob("games/*/README.md"))
+            + sorted(ROOT.glob("games/*/DESIGN.md"))
+            + sorted((ROOT / "tools").rglob("*.md"))
+        )
         for md in md_files:
             rel = md.relative_to(ROOT).as_posix()
             if rel.startswith(("docs/game-improve-runs/", "docs/research/")):

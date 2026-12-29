@@ -49,10 +49,18 @@ class StoreI18nLimitsTests(unittest.TestCase):
             ):
                 if required_key in data and not str(data[required_key] or "").strip():
                     issues.append(f"{slug}/{path.name}: empty {required_key}")
-            norm_name = str(data.get("name") or "").strip().casefold()
-            norm_sub = str(data.get("subtitle") or "").strip().casefold()
-            if norm_name and norm_sub and norm_name == norm_sub:
-                issues.append(f"{slug}/{path.name}: subtitle duplicates name")
+            for left, right in (
+                ("subtitle", "name"),
+                ("short_description", "title"),
+                ("promotional_text", "subtitle"),
+                ("description", "short_description"),
+                ("description", "promotional_text"),
+                ("release_notes", "description"),
+            ):
+                norm_left = str(data.get(left) or "").strip().casefold()
+                norm_right = str(data.get(right) or "").strip().casefold()
+                if norm_left and norm_right and norm_left == norm_right:
+                    issues.append(f"{slug}/{path.name}: {left} duplicates {right}")
             for single_line_key in ("name", "title", "subtitle", "keywords", "short_description"):
                 val = data.get(single_line_key)
                 if isinstance(val, str) and any(ord(ch) < 32 or ord(ch) == 127 for ch in val):
@@ -66,7 +74,55 @@ class StoreI18nLimitsTests(unittest.TestCase):
         for path in files:
             slug = path.parents[2].name
             data = json.loads(path.read_text(encoding="utf-8"))
-            kw = (data.get("apple") or {}).get("keywords") or ""
+            ap = data.get("apple") or {}
+            gp = data.get("google_play") or {}
+            for key, lim in (("name", 30), ("subtitle", 30), ("promotional_text", 170), ("description", 4000)):
+                if len(ap.get(key) or "") > lim:
+                    issues.append(f"{slug}/en-US.json: apple.{key} > {lim} chars")
+            for key, lim in (("title", 30), ("short_description", 80), ("full_description", 4000)):
+                if len(gp.get(key) or "") > lim:
+                    issues.append(f"{slug}/en-US.json: google_play.{key} > {lim} chars")
+            for sec_name, sec, req_keys in (
+                ("apple", ap, ("name", "description")),
+                ("google_play", gp, ("title", "short_description", "full_description")),
+            ):
+                for key in req_keys:
+                    if not str(sec.get(key) or "").strip():
+                        issues.append(f"{slug}/en-US.json: empty {sec_name}.{key}")
+            for sec_name, sec, sl_keys in (
+                ("apple", ap, ("name", "subtitle", "keywords")),
+                ("google_play", gp, ("title", "short_description")),
+            ):
+                for key in sl_keys:
+                    val = sec.get(key)
+                    if isinstance(val, str) and any(ord(ch) < 32 or ord(ch) == 127 for ch in val):
+                        issues.append(f"{slug}/en-US.json: control char in {sec_name}.{key}")
+            for sec_name, sec, pairs in (
+                (
+                    "apple",
+                    ap,
+                    (
+                        ("subtitle", "name"),
+                        ("promotional_text", "subtitle"),
+                        ("description", "promotional_text"),
+                        ("description", "subtitle"),
+                    ),
+                ),
+                (
+                    "google_play",
+                    gp,
+                    (
+                        ("short_description", "title"),
+                        ("full_description", "short_description"),
+                    ),
+                ),
+            ):
+                for left, right in pairs:
+                    lv = str(sec.get(left) or "").strip().casefold()
+                    rv = str(sec.get(right) or "").strip().casefold()
+                    if lv and rv and lv == rv:
+                        issues.append(f"{slug}/en-US.json: {sec_name}.{left} duplicates {sec_name}.{right}")
+            kw = ap.get("keywords") or ""
             if not kw:
                 continue
             if len(kw.encode("utf-8")) > 100:
