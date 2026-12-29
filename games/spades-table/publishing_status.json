@@ -7,7 +7,7 @@
   "commit": "13fffb5b2",
   "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-28T00:29:00+07:00",
+  "updated_at": "2026-12-29T22:06:00+07:00",
   "stores": {
     "app_store": {
       "status": "rejected",
@@ -21,15 +21,15 @@
       "checked_at": "2026-12-28T00:29:00+07:00"
     },
     "google_play": {
-      "status": "in_review",
+      "status": "live",
       "published": true,
       "store_id": "com.streamentry.spadestable",
       "reason_code": null,
-      "reason": "Code 4 built from 13fffb5b2 (same game folder on main 35eecd5c9) on production at full rollout; 87 listings, new header, 8 pictures and release notes in 87 languages. Data safety changed from no data to approximate location, app interactions and device IDs; privacy policy and terms addresses corrected to runlumi.app. Google's quick checks passed; Play Console says 'now in review' (read 2026-12-28 00:29 UTC+7). Not approved, not live; 1.0.1 (2) stays live.",
-      "next_action": "Wait for Google's answer.",
+      "reason": "1.1.0 (4) is live: the public store page shows version 1.1.0, updated 2026-12-28 (read 2026-12-29 22:06 UTC+7). Built from 13fffb5b2; 87 listings, new header, 8 pictures and release notes in 87 languages. Not checked: any Android device, players, native review of translations.",
+      "next_action": "None.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-28T00:29:00+07:00"
+      "checked_at": "2026-12-29T22:06:00+07:00"
     }
   }
 }

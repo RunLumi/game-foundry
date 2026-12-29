@@ -27,8 +27,16 @@ static func reset(host, seed_value: int) -> void:
 
 
 ## Plays the human's turns by the computer's choice until `stop` says so or the hand ends.
-## A bid is the hint's bid.
+## A bid is the hint's bid. The table is drawn once, at the end: redrawing it for every card made
+## up most of the time of the language tests.
 static func auto(host, stop: Callable) -> void:
+	host.hud.built = false  # render() waits for a built table
+	_play_on(host, stop)
+	host.hud.built = true
+	host.render()
+
+
+static func _play_on(host, stop: Callable) -> void:
 	var guard := 0
 	while not stop.call() and guard < 300:
 		guard += 1
