@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "دست‌هایی را که انتظار دارید ببرید اعلام کنید. آس‌ها، شاه‌ها و پیک‌های بالا دست می‌برند. Nil یعنی هیچ‌کدام، برای 100.",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "از خال شروع‌شده پیروی کنید. اگر آن را ندارید، هر کارتی بازی کنید: پیک همهٔ خال‌های دیگر را می‌بُرد. فقط پس از بازی شدن یک پیک می‌توان با پیک شروع کرد.",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "هدف، اعلام شما به‌علاوهٔ اعلام یار است: هر دست 10. دست‌های اضافه کیسه‌اند؛ 10 کیسه 100 امتیاز کم می‌کند. اولین تیمی که به %d برسد برنده است.",
- "Key": "کلید",
+ "Key": "راهنمای نشانه‌ها",
  "Gold edge: the card winning the trick so far": "لبه‌ی طلایی: کارتی که تا اینجا دست را می‌برد",
  "Faded and lower: you can't play it now": "کم‌رنگ و پایین‌تر: الان نمی‌توانید آن را بازی کنید",
  "Rings: tricks bid. Filled: tricks won": "حلقه‌ها: دست‌های اعلام‌شده. پُر: دست‌های برده‌شده",

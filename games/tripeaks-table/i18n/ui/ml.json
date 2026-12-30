@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "ഒരു റാങ്ക് കൂടുതലോ കുറവോ ആകണം.",
  "The stock is empty.": "സ്റ്റോക്ക് തീർന്നു.",
  "From here it can be won.": "ഇവിടെ നിന്ന് വിജയിക്കാം.",
- "%s of %s": "%s-ന്റെ %s",
+ "%s of %s": "%s (%s)",
  "This move is part of a way to win.": "ഈ നീക്കം വിജയവഴിയുടെ ഭാഗമാണ്.",
  "No play from here clears the table, so turn the stock first.": "ഇവിടെ നിന്ന് കളിച്ചാൽ മേശ ഒഴിയില്ല, അതിനാൽ ആദ്യം സ്റ്റോക്ക് മറിക്കുക.",
  "Nothing open fits the pile card, so turn the next card from the stock.": "തുറന്ന ഒന്നും കൂമ്പാര കാർഡിന് ചേരുന്നില്ല, സ്റ്റോക്കിൽ നിന്ന് അടുത്തത് മറിക്കുക.",

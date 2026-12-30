@@ -52,7 +52,7 @@
  "Bid %d, took %d": "הכרזה %d, לקח %d",
  "Spades can't lead until one has been played on another suit.": "אי אפשר לפתוח בעלה לפני שעלה שוחק על סדרה אחרת.",
  "Follow %s while you hold one.": "שחקו %s כל עוד יש לכם.",
- "%s of %s": "%s של %s",
+ "%s of %s": "%s %s",
  "two": "שניים",
  "three": "שלושה",
  "four": "ארבעה",

@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "वे ट्रिक बिड करें जो आपको जीतने की उम्मीद है। एक्के, किंग और ऊँचे हुकुम ट्रिक जीतते हैं। Nil का मतलब है कोई ट्रिक नहीं, 100 के लिए।",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "चली गई सूट का पालन करें। सूट न हो तो कोई भी पत्ता खेलें: हुकुम हर दूसरे सूट को हराता है। हुकुम से लीड तभी करें जब कोई हुकुम खेला जा चुका हो।",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "आपकी और पार्टनर की बिड मिलाकर लक्ष्य है: हर ट्रिक के लिए 10। अतिरिक्त ट्रिक बैग हैं; 10 बैग 100 का नुकसान करते हैं। %d तक पहले पहुँचने वाला जीतता है।",
- "Key": "कुंजी",
+ "Key": "चिह्न",
  "Gold edge: the card winning the trick so far": "सुनहरा किनारा: अब तक की ट्रिक जीतने वाला पत्ता",
  "Faded and lower: you can't play it now": "फीका और नीचे: आप इसे अभी नहीं खेल सकते",
  "Rings: tricks bid. Filled: tricks won": "छल्ले: बिड की गई ट्रिक। भरे हुए: जीती गई ट्रिक",

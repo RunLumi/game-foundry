@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "Deklaro marrjet që pret të fitosh. Asët, mbretërit dhe maçat e larta fitojnë marrje. Nil do të thotë asnjë, për 100.",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "Ndiq ngjyrën e nisur. Pa të, luaj çfarëdo letre: një maça mposht çdo ngjyrë tjetër. Me maça nis vetëm pasi të jetë luajtur një.",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "Objektivi është deklarata jote plus e partnerit: 10 për marrje. Marrjet shtesë janë tepricë; 10 tepricë kushtojnë 100. Fiton i pari që arrin %d.",
- "Key": "Çelësi",
+ "Key": "Legjenda",
  "Gold edge: the card winning the trick so far": "Kufi i artë: letra që po fiton marrjen",
  "Faded and lower: you can't play it now": "E zbehtë dhe më e ulët: nuk mund ta luash tani",
  "Rings: tricks bid. Filled: tricks won": "Unaza: marrje të deklaruara. Të mbushura: marrje të fituara",

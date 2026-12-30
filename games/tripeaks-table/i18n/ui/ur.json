@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "یہ ایک درجہ اوپر یا نیچے ہونا چاہیے۔",
  "The stock is empty.": "ڈھیر خالی ہے۔",
  "From here it can be won.": "یہاں سے جیتا جا سکتا ہے۔",
- "%s of %s": "%s %s",
+ "%s of %s": "%s (%s)",
  "This move is part of a way to win.": "یہ چال جیتنے کے راستے کا حصہ ہے۔",
  "No play from here clears the table, so turn the stock first.": "یہاں سے کوئی چال میز صاف نہیں کرتی، اس لیے پہلے ڈھیر پلٹیں۔",
  "Nothing open fits the pile card, so turn the next card from the stock.": "کوئی کھلا کارڈ ڈھیر والے کارڈ سے نہیں ملتا، اس لیے ڈھیر سے اگلا کارڈ پلٹیں۔",

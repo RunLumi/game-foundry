@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "এটি এক ধাপ উপরে বা নিচে হতে হবে।",
  "The stock is empty.": "স্টক খালি।",
  "From here it can be won.": "এখান থেকে জেতা সম্ভব।",
- "%s of %s": "%s-এর %s",
+ "%s of %s": "%s (%s)",
  "This move is part of a way to win.": "এই চালটি জেতার একটি উপায়ের অংশ।",
  "No play from here clears the table, so turn the stock first.": "এখান থেকে কোনো চালে টেবিল খালি হবে না, তাই আগে স্টক উল্টান।",
  "Nothing open fits the pile card, so turn the next card from the stock.": "খোলা কোনো তাস পাইল তাসের সঙ্গে মিলছে না, তাই স্টক থেকে পরের তাসটি উল্টান।",
@@ -34,7 +34,7 @@
  "Go back %d moves": "%d চাল ফিরে যান",
  "How to play": "কীভাবে খেলবেন",
  "Clear all 28 cards from the three peaks.": "তিনটি চূড়া থেকে সব 28টি তাস সরান।",
- "Tap an open card that is one higher or lower than the pile card. Ace and King are neighbours.": "পাইল তাসের চেয়ে এক ধাপ উপরে বা নিচে একটি খোলা তাসে ট্যাপ করুন। এক্কা ও কিং পাশাপাশি।",
+ "Tap an open card that is one higher or lower than the pile card. Ace and King are neighbours.": "পাইল তাসের চেয়ে এক ধাপ উপরে বা নিচে একটি খোলা তাসে ট্যাপ করুন। টেক্কা ও কিং পাশাপাশি।",
  "Nothing fits? Tap the stock to turn a new pile card.": "কিছুই মিলছে না? নতুন পাইল তাস উল্টাতে স্টকে ট্যাপ করুন।",
  "Key": "চিহ্নের ব্যাখ্যা",
  "Face-down card: it turns over when both cards on top of it are gone": "উপুড় তাস: এর উপরের দুটি তাস সরে গেলে এটি উল্টে যায়",
@@ -79,7 +79,7 @@
  "spades": "ইস্কাবন",
  "Every line from here ends stuck, so no card is lit.": "এখান থেকে সব লাইন আটকে যায়, তাই কোনো তাস আলোকিত নয়।",
  "No hint used yet.": "এখনও কোনো ইঙ্গিত ব্যবহার করা হয়নি।",
- "ace": "এস",
+ "ace": "টেক্কা",
  "jack": "জ্যাক",
  "queen": "কুইন",
  "king": "কিং",
@@ -99,7 +99,7 @@
  "Each game keeps its place when you change to another.": "অন্য খেলায় গেলে প্রতিটি খেলা যেখানে ছিল সেখানেই থাকে।",
  "Clear all seven columns.": "সাতটি কলামই খালি করুন।",
  "Clear all 35 cards from the seven columns.": "সাতটি কলাম থেকে সব 35টি তাস সরান।",
- "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "কোনো কলামের সামনের তাসটি পাইল তাসের চেয়ে এক ধাপ উপরে বা নিচে হলে ট্যাপ করুন। এক্কা ও কিং পাশাপাশি নয়।",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "কোনো কলামের সামনের তাসটি পাইল তাসের চেয়ে এক ধাপ উপরে বা নিচে হলে ট্যাপ করুন। টেক্কা ও কিং পাশাপাশি নয়।",
  "Front card: tap it if it is one higher or lower than the pile card": "সামনের তাস: পাইল তাসের চেয়ে এক ধাপ উপরে বা নিচে হলে ট্যাপ করুন",
  "Beside the pile: the two ranks that fit now": "পাইলের পাশে: এখন যে দুটি মান মিলবে",
  "Flag: this column is clear": "পতাকা: এই কলাম খালি",
@@ -107,5 +107,5 @@
  "The %s is next to the %s and frees the card behind it.": "%s, %s-এর পাশে আছে এবং পিছনের তাসটি মুক্ত করে।",
  "Fits: %s or %s": "মিলবে: %s বা %s",
  "Fits: %s": "মিলবে: %s",
- "Ace and King are not neighbours.": "এক্কা ও কিং পাশাপাশি নয়।"
+ "Ace and King are not neighbours.": "টেক্কা ও কিং পাশাপাশি নয়।"
 }

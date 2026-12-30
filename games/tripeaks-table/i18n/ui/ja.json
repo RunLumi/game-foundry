@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "1つ上か下のランクである必要があります。",
  "The stock is empty.": "山札がなくなりました。",
  "From here it can be won.": "ここからでも勝てます。",
- "%s of %s": "%sの%s",
+ "%s of %s": "%s（%s）",
  "This move is part of a way to win.": "この手は勝ち方の一部です。",
  "No play from here clears the table, so turn the stock first.": "ここからはどの手でも台札が空になりません。先に山札をめくってください。",
  "Nothing open fits the pile card, so turn the next card from the stock.": "開いているカードは台札に合いません。山札から次のカードをめくってください。",

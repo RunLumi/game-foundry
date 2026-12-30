@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "اطلب عدد اللمّات التي تتوقع الفوز بها. الآصات والشاهات والبستوني العالي تربح اللمّات. Nil يعني لا لمّات، ويساوي 100.",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "اتبع النوع المطروح. وإن لم يكن لديك، العب أي ورقة: البستوني يغلب كل نوع آخر. لا يُبدأ بالبستوني إلا بعد لعبه مرة.",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "الهدف هو طلبك مع طلب شريكك: 10 لكل لمّة. اللمّات الزائدة أكياس؛ و10 أكياس تكلف 100. أول من يصل إلى %d يفوز.",
- "Key": "المفتاح",
+ "Key": "دليل الرموز",
  "Gold edge: the card winning the trick so far": "حافة ذهبية: الورقة التي تربح اللمّة حتى الآن",
  "Faded and lower: you can't play it now": "باهتة وأدنى: لا يمكنك لعبها الآن",
  "Rings: tricks bid. Filled: tricks won": "حلقات: لمّات مطلوبة. ممتلئة: لمّات مكسوبة",

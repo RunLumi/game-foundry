@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "Det måste vara ett steg högre eller lägre.",
  "The stock is empty.": "Talongen är tom.",
  "From here it can be won.": "Härifrån kan den vinnas.",
- "%s of %s": "%s av %s",
+ "%s of %s": "%s i %s",
  "This move is part of a way to win.": "Det här draget är en del av en vinnande väg.",
  "No play from here clears the table, so turn the stock first.": "Inget drag härifrån tömmer bordet, så vänd talongen först.",
  "Nothing open fits the pile card, so turn the next card from the stock.": "Inget öppet kort passar till kortet på högen, så vänd nästa kort från talongen.",

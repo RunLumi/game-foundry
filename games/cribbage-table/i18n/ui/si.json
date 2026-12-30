@@ -53,7 +53,7 @@
  "Play cards in turn. The count never passes 31. Fifteen, 31, pairs and runs score at once.": "වාරයෙන් වාරය කොළ දමන්න. ගණන 31 ඉක්මවන්නේ නැත. පහළොව, 31, ජෝඩු සහ අනුපිළිවෙළට වහාම ලකුණු ලැබේ.",
  "Then every hand is counted with the starter. The first to reach 121 wins at once.": "ඉන්පසු ස්ටාටර් සමඟ සෑම අතක්ම ගණන් කෙරේ. මුලින්ම 121ට ළඟා වන්නා එවේලේම දිනයි.",
  "What scores": "ලකුණු ලැබෙන දේ",
- "Key": "යතුර",
+ "Key": "සංකේත",
  "Round pegs: you. Square: the computer. Hollow: the score before.": "රවුම් ඇණ: ඔබ. හතරැස්: පරිගණකය. හිස්: කලින් ලකුණු.",
  "A peg beside the crib: whose crib it is": "ක්‍රිබ් එක අසල ඇණය: ක්‍රිබ් එක කාගේද",
  "Gold edge: chosen, or scoring now": "රන්වන් දාරය: තෝරාගත්, හෝ දැන් ලකුණු දෙන",

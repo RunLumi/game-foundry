@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "Потрібна карта на одиницю вищого або нижчого номіналу.",
  "The stock is empty.": "Колода порожня.",
  "From here it can be won.": "Звідси партію можна виграти.",
- "%s of %s": "%s %s",
+ "%s of %s": "%s (%s)",
  "This move is part of a way to win.": "Цей хід є частиною шляху до перемоги.",
  "No play from here clears the table, so turn the stock first.": "Звідси жоден хід не очистить стіл, тож спершу переверніть колоду.",
  "Nothing open fits the pile card, so turn the next card from the stock.": "Жодна відкрита карта не пасує до карти в купці, тож переверніть наступну карту з колоди.",

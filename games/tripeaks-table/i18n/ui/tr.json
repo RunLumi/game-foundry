@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "Bir üst ya da bir alt değerde olmalı.",
  "The stock is empty.": "Stok boş.",
  "From here it can be won.": "Buradan sonra kazanılabilir.",
- "%s of %s": "%s %s",
+ "%s of %s": "%s (%s)",
  "This move is part of a way to win.": "Bu hamle bir kazanma yolunun parçası.",
  "No play from here clears the table, so turn the stock first.": "Buradan hiçbir hamle masayı temizlemez, önce stoku çevir.",
  "Nothing open fits the pile card, so turn the next card from the stock.": "Açık hiçbir kart yığın kartına uymuyor, stoktan sıradaki kartı çevir.",
