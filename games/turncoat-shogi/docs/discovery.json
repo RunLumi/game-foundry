@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "game_slug": "turncoat-shogi",
+  "stage": "draft",
+  "player_job": "Learn shogi and play whole games alone or with someone on the same phone, offline, with pieces a chess player can read and a first opponent a beginner can beat, with no ads, timer or account.",
+  "distinctness": "Our only game with these rules: captured pieces change sides and are put back, pieces promote, on 9x9 or 5x5. Closest sibling is Chess Puzzles Table (western chess, puzzles only, no drops, no whole games). Moves are stitched on each piece, check and checkmate are explained on the board. Original wool-and-chalk art. Risk: Apple may still see many board games from one account as similar (4.3(a) rejections on 2026-12-16).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it; fold it into a future board-game suite.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "shogi offline",
+      "secondary_queries": [
+        "japanese chess",
+        "shogi for beginners"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB, JP): ids 525195399, 6737407490, 1167353018, 496801169, 1104881942, 816832007, 6444690337, 1030985569, 884971827, 1387477303",
+        "observed_on": "2026-12-30",
+        "metric": "'shogi offline' order: Offline Shogi 0 ratings; Shogi (TM) 86 at 4.5; Shogi 539 at 4.62; Chess Premium 5,585; Chess Clash 3,430; Shogi Quest Online 67; Shogiful 5; Shogi Wars 137; Shogi - Play & Learn 9; Learn Shogi 0. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "230 reviews of 1 to 3 stars among 545 read (first page per country). Recurring in English: no English and pieces cannot be read (Shogi, Shogi Wars, PiyoShogi, A guide to Shogi, Shogi for beginners); full-screen ads and a forced update without internet (Classic Shogi Game); too small to read (Shogi TM); opponents far too strong (Shogi Wars, Shogi Quest).",
+        "gap": "Hypothesis, untested: pictures and stitched moves on the pieces, a sentence for each piece, check and checkmate explained on the board, a 5x5 table with large squares, a beatable first opponent. Behind: strength of the computer, online play, game records, ratings, any player evidence. At least five new shogi apps appeared in autumn 2026."
+      },
+      "metadata_file": "games/turncoat-shogi/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Each piece shows a picture and its moves",
+      "build_evidence": "scripts/piece_art.gd",
+      "test_evidence": "tests/test_looks.gd; captures"
+    },
+    {
+      "claim": "A taken piece joins the side that took it",
+      "build_evidence": "scripts/rules.gd play",
+      "test_evidence": "tests/test_rules.gd"
+    },
+    {
+      "claim": "60 small knots, in each one first move works",
+      "build_evidence": "scripts/problems.gd",
+      "test_evidence": "tools/verify_problems.py; tests/test_problems.gd"
+    },
+    {
+      "claim": "A first move that does not work is answered on the board",
+      "build_evidence": "scripts/position_play.gd",
+      "test_evidence": "tests/test_position_play.gd"
+    },
+    {
+      "claim": "Checkmate shows what covers every escape square",
+      "build_evidence": "scripts/rules.gd mate_reasons; scripts/board_art.gd",
+      "test_evidence": "tests/test_rules.gd"
+    },
+    {
+      "claim": "Mabel makes a beginner's mistakes, Hugo knows the moves, Arlo looks two moves ahead, Freya looks further",
+      "build_evidence": "scripts/ai.gd",
+      "test_evidence": "tests/test_ai.gd"
+    },
+    {
+      "claim": "Close the app and your game is still there",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_scene.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-03-31",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

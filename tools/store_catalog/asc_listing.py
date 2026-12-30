@@ -69,7 +69,8 @@ def set_version(app_id: str, meta: dict, contact: dict) -> str:
     a = meta["apple"]
     asc.patch("appStoreVersionLocalizations", f"/v1/appStoreVersionLocalizations/{loc['id']}", loc["id"],
               {"description": a["description"], "keywords": a["keywords"], "supportUrl": a["support_url"],
-               "marketingUrl": SITE})
+               "marketingUrl": SITE,
+               **({"promotionalText": a["promotional_text"]} if a.get("promotional_text") else {})})
     detail = asc.request("GET", f"/v1/appStoreVersions/{vid}/appStoreReviewDetail", ok=(200, 404)).get("data")
     attrs = {**contact, "demoAccountRequired": False, "notes": a.get("review_notes", REVIEW_NOTES)}
     if detail:

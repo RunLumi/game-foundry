@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "category": "board-and-dice-games",
+  "game_type": "Shogi",
+  "also_called": [
+    "Japanese chess",
+    "Shōgi",
+    "Minishogi"
+  ],
+  "seo_title": "Shogi Offline in English, No Ads | Turncoat Shogi",
+  "meta_description": "Turncoat Shogi is free, offline Japanese chess with pieces you can read. Play on 5x5 or 9x9 against four opponents, or solve 60 small knots. No ads, no timer.",
+  "answer": "Turncoat Shogi is a free, offline game of shogi, or Japanese chess, for people who do not read Japanese. Every piece shows a picture and has its moves stitched round the edge. You play four computer opponents or a person beside you, on a 5x5 or a 9x9 board, or solve 60 small checkmate knots in which one first move works. There are no ads, no timer and no account.",
+  "how_to_play": [
+    "Move one piece a turn. The stitches round its edge show where it can go.",
+    "Land on a piece of the other side to take it. It goes to your pocket and is yours now.",
+    "On a later turn you may put a pocket piece on an empty square instead of moving.",
+    "A piece that starts or ends its move in the far rows may be turned over. It then has new moves.",
+    "Give checkmate to win: the king is attacked and has no way out."
+  ],
+  "rules_notes": [
+    {
+      "heading": "How is shogi different from chess?",
+      "text": "Pieces you take change sides and can be put back on the board. Most pieces have short moves, and all except the king and the gold can be turned over for stronger ones."
+    },
+    {
+      "heading": "What may I not do with a pawn?",
+      "text": "You may not put a pawn on a file where you already have one that is not turned over, and you may not put a pawn down to give checkmate at once. Moving a pawn to give checkmate is allowed."
+    },
+    {
+      "heading": "Can a game be a draw?",
+      "text": "Yes. The same position for the fourth time is a draw, unless one side gave check with every move; then that side loses. A game that reaches 500 moves is also a draw. There is no entering-king rule."
+    }
+  ],
+  "tips": [
+    "Keep a gold or a silver beside your king.",
+    "A piece in your pocket can appear almost anywhere, so count both pockets before you attack.",
+    "Start on the small table. A game there is short and every kind of idea turns up.",
+    "Press Hint to see a move, then tap ? to read the reason."
+  ],
+  "faq": [
+    {
+      "q": "Do I need to read Japanese?",
+      "a": "No. The pieces show pictures. You can change them to letters or to Japanese characters in the menu."
+    },
+    {
+      "q": "Is it for beginners?",
+      "a": "Yes. The first opponent, Mabel, overlooks things on purpose, and you can ask the other side to start without a rook, a bishop or both."
+    },
+    {
+      "q": "How strong are the opponents?",
+      "a": "Mabel plays like a beginner, Hugo knows the moves, Arlo looks two moves ahead and Freya looks further. None of them is a match for a strong club player."
+    },
+    {
+      "q": "What is the 5x5 table?",
+      "a": "It is a small form of shogi called minishogi. Each side has a king, a gold, a silver, a bishop, a rook and a pawn."
+    },
+    {
+      "q": "Can two people play?",
+      "a": "Yes, on one phone, taking turns. There is no online play."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules, both boards, pawn rules, repeats, 500 moves, no entering-king rule",
+      "file": "games/turncoat-shogi/scripts/rules.gd"
+    },
+    {
+      "claim": "four opponents and what they overlook",
+      "file": "games/turncoat-shogi/scripts/ai.gd"
+    },
+    {
+      "claim": "60 knots, six chapters, one first move",
+      "file": "games/turncoat-shogi/scripts/problems.gd"
+    },
+    {
+      "claim": "pictures, letters, Japanese characters, stitched moves, two players, undo, offline, no ads, no timer, no account, 37 languages as machine drafts",
+      "file": "games/turncoat-shogi/README.md"
+    }
+  ]
+}

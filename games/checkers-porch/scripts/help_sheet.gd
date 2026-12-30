@@ -6,6 +6,7 @@ extends RefCounted
 
 const P = preload("res://scripts/palette.gd")
 const Look = preload("res://scripts/kit/skin.gd")
+const I18n = preload("res://scripts/i18n.gd")
 const PieceView = preload("res://scripts/piece.gd")
 const MarksView = preload("res://scripts/marks.gd")
 
@@ -16,37 +17,38 @@ const SQUARE := 20.0
 const SQUARE_Y := 10.0
 const SQUARE_X := [0.0, 26.0, 52.0]
 const STEPS := ["Tap a ringed piece.", "Tap a dotted square to move.", "If you can jump, you must."]
-## Key rows: icon kind, accessible icon name, and the line beside it.
+## Key rows: icon kind, and the line beside it.
 const KEYS := [
-	["ring", "Ring icon", "Can move"],
-	["dot", "Dot icon", "Move here"],
-	["selected", "Selected piece icon", "Selected piece"],
-	["last", "Last move icon", "Last move"],
-	["hint", "Hint arrow icon", "Hint"],
-	["risk", "Notch icon", "Could be jumped"],
-	["taken", "Cross icon", "Just taken"],
-	["king", "Crown icon", "King: moves any diagonal"],
+	["ring", "Can move"],
+	["dot", "Move here"],
+	["selected", "Selected piece"],
+	["last", "Last move"],
+	["hint", "Hint"],
+	["risk", "Could be jumped"],
+	["taken", "Just taken"],
+	["king", "King: moves any diagonal"],
 ]
 
 
 ## Fills `inner` (the scrolling body of the sheet) with the whole help content. `why` is the
 ## last hint's sentence; an empty string shows the no-hint line.
 static func fill(inner: VBoxContainer, g: Control, why: String) -> void:
-	Look.label(inner, "How to play", g.f_display, 30, P.IVORY)
+	Look.label(inner, I18n.t("How to play"), g.f_display, 30, P.IVORY)
 	for k in STEPS.size():
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
 		inner.add_child(row)
-		var art := _art(STEP_ART, "Step %d illustration" % (k + 1))
+		var art := _art(STEP_ART, I18n.t("Picture %d") % (k + 1))
 		row.add_child(art)
 		_add_step_pieces(art, k)
 		art.draw.connect(_draw_step.bind(art, k))
-		Look.label(row, STEPS[k], g.f_ui, 17, P.IVORY)
-	_caps(inner, g, "On the board")
+		Look.label(row, I18n.t(STEPS[k]), g.f_ui, 17, P.IVORY)
+	Look.label(inner, I18n.t("Rather choose? The Menu makes jumps optional."), g.f_ui, 17, P.MIST)
+	_caps(inner, g, I18n.t("On the board"))
 	for key in KEYS:
 		inner.add_child(_key_row(g, key))
-	_caps(inner, g, "Why?")
-	var line := Look.label(inner, why if why != "" else NO_HINT, g.f_ui, 17, P.IVORY)
+	_caps(inner, g, I18n.t("Why?"))
+	var line := Look.label(inner, why if why != "" else I18n.t(NO_HINT), g.f_ui, 17, P.IVORY)
 	line.name = "WhyLabel"
 
 
@@ -62,6 +64,7 @@ static func _art(box: Vector2, art_name: String) -> Control:
 	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.accessibility_name = art_name
+	c.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	return c
 
 
@@ -69,11 +72,11 @@ static func _art(box: Vector2, art_name: String) -> Control:
 static func _key_row(g: Control, key: Array) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
-	row.accessibility_name = String(key[2])
-	var icon := _art(KEY_ART, String(key[1]))
+	row.accessibility_name = I18n.t(String(key[1]))
+	var icon := _art(KEY_ART, I18n.t(String(key[1])))
 	row.add_child(icon)
 	_add_key_art(icon, String(key[0]))
-	Look.label(row, String(key[2]), g.f_ui, 17, P.IVORY)
+	Look.label(row, I18n.t(String(key[1])), g.f_ui, 17, P.IVORY)
 	return row
 
 

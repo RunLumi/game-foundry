@@ -6,7 +6,7 @@ battleship-harbor,logic,battleship solitaire puzzles,US,en-US,hypothesis,backlog
 box-forecast,experimental,,,,unassigned,separate-experiment
 bridge-isles,logic,hashi bridges puzzles,US,en-US,hypothesis,backlog
 cage-hearth,number,arithmetic cage puzzles,US,en-US,hypothesis,backlog
-checkers-porch,board,checkers 2 players,US,en-US,hypothesis,aso-daily-20261213
+checkers-porch,board,checkers offline,US,en-US,researched,aso-daily-20261230b
 codeword-press,word,codeword puzzle,US,en-US,hypothesis,backlog
 cribbage-table,card,cribbage offline,US,en-US,researched,active
 cutting-room,experimental,,,,unassigned,separate-experiment
@@ -101,4 +101,5 @@ rain-garden,physics,draw water puzzle,US,en-US,hypothesis,backlog
 stone-passage,spatial,rolling block puzzle,US,en-US,hypothesis,backlog
 porcelain-studio,logic,pottery pattern puzzle,US,en-US,hypothesis,backlog
 persimmon-go,board,go board game,US,en-US,researched,active
+turncoat-shogi,board,shogi offline,US,en-US,researched,active
 pocket-atlas,arcade,offline mini games,US,en-US,hypothesis,backlog

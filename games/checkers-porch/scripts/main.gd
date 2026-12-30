@@ -17,14 +17,21 @@ const Save = preload("res://scripts/save.gd")
 const PlaqueView = preload("res://scripts/plaque.gd")
 const HintReason = preload("res://scripts/hint_reason.gd")
 const Ledger = preload("res://scripts/ledger.gd")
+const I18n = preload("res://scripts/i18n.gd")
+const Language = preload("res://scripts/language.gd")
+const Fit = preload("res://scripts/fit.gd")
+const LookBack = preload("res://scripts/look_back.gd")
+const Thinker = preload("res://scripts/thinker.gd")
+const Page = preload("res://scripts/page.gd")
+const Talk = preload("res://scripts/talk.gd")
+const QA = preload("res://scripts/qa_hooks.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 
+## Raise with every store release (the build number): the system review request is made at
+## most once per release.
+const RELEASE := 11
+const REST_S := 1.5
 const AI_DELAY := 0.5
-const COMPACT_HEIGHT := 740.0
-const BOARD_MAX := 560.0
-const SIDE_MARGIN := 8.0
-## Header width that is not title: 14 px pads each side, "?" 52, Menu 96, two 8 px gaps, slack 4.
-const HEADER_RESERVED := 14.0 * 2.0 + 52.0 + 96.0 + 8.0 * 2.0 + 4.0
-const WORDS := ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 
 # ── state (persisted; the game itself lives in `history`'s last entry) ──────
 var board: Array = R.start()
@@ -46,6 +53,11 @@ var wins: Array = [0, 0, 0]
 var losses: Array = [0, 0, 0]
 var draws: Array = [0, 0, 0]
 var fewest: Array = [0, 0, 0]
+var finished := 0
+var lost_run := 0
+## Played on from an earlier turn after a loss: no records.
+var practice := false
+var lang := ""
 var best_kings := 0
 var coach_step := 0
 var reduced_motion := false
@@ -63,6 +75,12 @@ var last_hint_why := ""
 var taken_marks: Array = []
 var note := ""
 var qa_hold := false
+var result_waits := false
+var waiting_result: Array = []
+var found: Dictionary = {}  # the look back's answer for the finished game
+var thinker := Thinker.new()
+var review := ReviewBridge.new()
+var layout_due := false
 var motion := Motion.new()
 var f_display: Font
 var f_ui: Font
@@ -80,33 +98,60 @@ var coach_box: PanelContainer
 var spacer_a: Control
 var spacer_b: Control
 var compact := false
+var tight := false
+var laid_out_for: Array = []
 var coach_label: Label
 var status_label: Label
 var title_label: Label
 var title_room := 0.0
+var page_wide := 359.0
 var undo_btn: Button
 var hint_btn: Button
+var new_btn: Button
 
 
 func _ready() -> void:
 	motion.owner = self
+	# Every string is translated explicitly (I18n.t), so the scene must not translate it again.
+	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	thinker.threaded = DisplayServer.get_name() != "headless"
+	add_child(thinker)
+	R.neighbours()  # filled before a thread reads it
 	rng.randomize()
-	_fonts()
 	_load()
+	review.load_state()
+	I18n.apply(lang)
+	_fonts()
 	motion.reduced_motion = reduced_motion
-	_build()
+	build_page()
 	render()
 	Display.watch(self)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
-	if to_move == R.LIGHT and not over and not two_player:
+	Language.relayout_soon(self)
+	if over:
+		_show_result.call_deferred()
+	elif to_move == R.LIGHT and not two_player:
 		_schedule_ai()
+
+
+## Android's Back: a sheet closes first; with none open the game saves and leaves.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.page != "":
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
 
 
 func _fonts() -> void:
 	f_display = Look.font(P.FONT_DISPLAY, 700, {}, {"lnum": 1})
 	f_ui = Look.font(P.FONT_UI, 500)
 	f_ui_bold = Look.font(P.FONT_UI, 600)
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_display]):
+		TranslationServer.set_locale("en")  # no font draws this language here: English, not blanks
 
 
 # ── persistence ─────────────────────────────────────────────────────────────
@@ -117,8 +162,8 @@ func _load() -> void:
 	if s.is_empty():
 		history = Save.fresh_history(board, to_move)
 		return
-	opponent = Save.int_in(s.get("opponent"), 0, 2, 0)
-	next_opponent = Save.int_in(s.get("next_opponent"), 0, 2, 0)
+	opponent = Save.int_in(s.get("opponent"), 0, P.NEIGHBOURS.size() - 1, 0)
+	next_opponent = Save.int_in(s.get("next_opponent"), 0, P.NEIGHBOURS.size() - 1, 0)
 	if s.get("two") is bool:
 		two_player = s["two"]
 	if s.get("next_two") is bool:
@@ -129,11 +174,15 @@ func _load() -> void:
 		show_risk = s["show_risk"]
 	coach_step = Save.int_in(s.get("coach"), 0, P.COACH.size(), 0)
 	reduced_motion = s.get("reduced_motion") == true
-	wins = Save.triple(s.get("wins"))
-	losses = Save.triple(s.get("losses"))
-	draws = Save.triple(s.get("draws"))
-	fewest = Save.triple(s.get("fewest"))
+	wins = Save.counts(s.get("wins"), P.NEIGHBOURS.size())
+	losses = Save.counts(s.get("losses"), P.NEIGHBOURS.size())
+	draws = Save.counts(s.get("draws"), P.NEIGHBOURS.size())
+	fewest = Save.counts(s.get("fewest"), P.NEIGHBOURS.size())
 	best_kings = Save.int_in(s.get("best_kings"), 0, 12, 0)
+	finished = Save.int_in(s.get("finished"), 0, 1000000, 0)
+	lost_run = Save.int_in(s.get("lost_run"), 0, 1000, 0)
+	practice = s.get("practice") == true
+	lang = s["lang"] if s.get("lang") is String and I18n.is_known(s["lang"]) else ""
 	last_path = Save.valid_path(s.get("last_path"))
 	history = Save.valid_history(s.get("history"))
 	if history.is_empty():
@@ -164,10 +213,13 @@ func _refresh_over() -> void:
 
 func persist() -> void:
 	var trimmed: Array = history.slice(maxi(0, history.size() - Save.SAVE_HISTORY))
+	if trimmed.size() < history.size() and trimmed.size() > 1 and int(trimmed[0]["side"]) == R.LIGHT:
+		trimmed = trimmed.slice(1)  # undo ends on your turn
 	Save.write({"history": trimmed, "opponent": opponent, "next_opponent": next_opponent,
 		"two": two_player, "next_two": next_two_player, "jumps": jumps_required, "show_risk": show_risk, "last_path": last_path, "coach": coach_step,
 		"reduced_motion": reduced_motion, "wins": wins, "losses": losses, "draws": draws,
-		"fewest": fewest, "best_kings": best_kings})
+		"fewest": fewest, "best_kings": best_kings, "finished": finished, "lost_run": lost_run,
+		"practice": practice, "lang": lang})
 
 
 ## The saved state (validated by _load when a game starts).
@@ -176,171 +228,14 @@ func read_data() -> Dictionary:
 
 
 # ── layout ──────────────────────────────────────────────────────────────────
-func _build() -> void:
-	var bg := ColorRect.new()
-	bg.color = P.HAINT
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	Look.texture_layer(self, Look.grain(Color.BLACK, 0.06, 128, 5))
-	scroll = ScrollContainer.new()
-	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	margin_box = MarginContainer.new()
-	margin_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin_box.add_theme_constant_override("margin_top", 10)
-	margin_box.add_theme_constant_override("margin_bottom", 16)
-	scroll.add_child(margin_box)
-	page = VBoxContainer.new()
-	page.add_theme_constant_override("separation", 12)
-	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin_box.add_child(page)
+func build_page() -> void:
+	Page.build(self)
 	SafeArea.attach(scroll)
-	_build_header()
-	opp_plaque = _plaque()
-	coach_box = _build_coach()
-	spacer_a = _spacer()
-	board_view = BoardView.new()
-	board_view.build()
-	board_view.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	board_view.square_pressed.connect(tap_square)
-	page.add_child(board_view)
-	you_plaque = _plaque()
-	spacer_b = _spacer()
-	_build_status()
-	_build_actions()
-	fx_layer = _layer()
-	sheet_layer = _layer()
-	sheets = SheetsView.new(self)
-	sheets.sheet_layer = sheet_layer
 
 
-## Flexible space: two equal spacers share the spare height on tall phones, so the board
-## floats mid-screen and the status line and keys sit lower, near the thumbs.
-func _spacer() -> Control:
-	var c := Control.new()
-	c.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	page.add_child(c)
-	return c
-
-
-func _layer() -> Control:
-	var c := Control.new()
-	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(c)
-	return c
-
-
-## Board sits 8 px from each edge (cells must stay >= 44 px at 375 wide); the board is
-## capped at BOARD_MAX and centred on wide screens.
 func _layout() -> void:
-	var vw := get_viewport_rect().size.x
-	var m := maxf(SIDE_MARGIN, (vw - BOARD_MAX) / 2.0)
-	margin_box.add_theme_constant_override("margin_left", int(m))
-	margin_box.add_theme_constant_override("margin_right", int(m))
-	# The scroll container reserves the vertical scrollbar's width inside its minimum size,
-	# so the board gives that width back or the page overflows the right edge by it.
-	var bar := scroll.get_v_scroll_bar().get_combined_minimum_size().x
-	var side := floorf(vw - 2.0 * m - bar)
-	board_view.fit(side)
-	# Short screens (canvas height under 740) collapse each plaque to one line and tighten
-	# the spacing, so the keys stay on screen without scrolling.
-	compact = get_viewport_rect().size.y < COMPACT_HEIGHT
-	# Narrow phones shrink the title until it fits on one line beside the "?" and Menu buttons.
-	_fit_title(vw - 2.0 * m - bar - HEADER_RESERVED)
-	page.add_theme_constant_override("separation", 8 if compact else 10)
-	margin_box.add_theme_constant_override("margin_top", 6 if compact else 10)
-	render()
-
-
-## Fits the title on one line in `room`: the largest base size from 30 down to 18 whose
-## displayed size (x1.25 with Larger text) fits. The base is stored where display.gd reads
-## it, so toggling Larger text scales from the fitted size; render() refits after a toggle.
-func _fit_title(room: float) -> void:
-	title_room = room
-	var k: float = Display.LARGE_SCALE if Display.large_text else 1.0
-	var base := 30
-	while base > 18 and f_display.get_string_size(title_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(round(base * k))).x > room:
-		base -= 1
-	title_label.set_meta(&"_display_px", base)
-	title_label.add_theme_font_size_override("font_size", int(round(base * k)))
-
-
-func _pad(node: Control, px: int = 14) -> MarginContainer:
-	var m := MarginContainer.new()
-	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	m.add_theme_constant_override("margin_left", px)
-	m.add_theme_constant_override("margin_right", px)
-	m.add_child(node)
-	page.add_child(m)
-	return m
-
-
-func _build_header() -> void:
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	_pad(head)
-	title_label = Look.label(head, "Checkers Porch", f_display, 30, P.IVORY, HORIZONTAL_ALIGNMENT_LEFT, false)
-	title_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_build_help_button(head)
-	var menu_b := SheetsView.make_button(head, "Menu", open_menu.bind(true), false, Vector2(96, 52), f_ui_bold)
-	menu_b.size_flags_horizontal = Control.SIZE_SHRINK_END
-
-
-## The round "?" button between the title and Menu. Same place on every screen.
-func _build_help_button(parent: Node) -> void:
-	var b := Button.new()
-	b.name = "HelpButton"
-	b.text = "?"
-	b.accessibility_name = "Help"
-	b.custom_minimum_size = Vector2(52, 52)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var states := {"normal": Look.key(P.HAINT_DEEP, 26, P.EDGE, 2),
-		"hover": Look.key(Color("#2F4C5F"), 26, P.EDGE, 2),
-		"pressed": Look.key(Color("#1B2C39"), 26, P.EDGE, 1),
-		"disabled": Look.box(P.HAINT, 26, P.EDGE, 1),
-		"focus": Look.focus_ring(P.LANTERN, 26), "ink": P.IVORY, "ink_disabled": Color("#9FB0BA")}
-	Look.dress(b, states, f_ui_bold, 22)
-	b.pressed.connect(open_help)
-	parent.add_child(b)
-
-
-func _plaque() -> PlaqueView:
-	var p := PlaqueView.new()
-	p.build(page, f_display, f_ui, f_ui_bold)
-	return p
-
-
-func _build_coach() -> PanelContainer:
-	var box := PanelContainer.new()
-	box.add_theme_stylebox_override("panel", Look.box(P.HAINT_DEEP, 16, P.LANTERN, 2, P.SHADOW, 8, Vector2(0, 3), Vector4(14, 10, 14, 10)))
-	page.add_child(box)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	box.add_child(v)
-	coach_label = Look.label(v, "", f_ui, 17, P.IVORY)
-	SheetsView.make_button(v, "Got it", _got_it, true, Vector2(0, 48), f_ui_bold)
-	return box
-
-
-func _build_status() -> void:
-	status_label = Look.label(null, "", f_ui_bold, 18, P.IVORY, HORIZONTAL_ALIGNMENT_CENTER)
-	_pad(status_label, 14)
-
-
-func _build_actions() -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	page.add_child(row)
-	undo_btn = SheetsView.make_button(row, "Undo", undo, false, Vector2(0, 52), f_ui_bold)
-	hint_btn = SheetsView.make_button(row, "Hint", hint, false, Vector2(0, 52), f_ui_bold)
-	SheetsView.make_button(row, "New game", _on_new_game, false, Vector2(0, 52), f_ui_bold)
+	if is_inside_tree() and board_view != null:
+		Page.layout(self)
 
 
 # ── rules state helpers ─────────────────────────────────────────────────────
@@ -359,7 +254,7 @@ func _refresh_legal() -> void:
 
 
 func side_name(side: int) -> String:
-	return "Dark" if side == R.DARK else "Light"
+	return I18n.t("Dark") if side == R.DARK else I18n.t("Light")
 
 
 ## The result key for side `w` winning: "dark"/"light" in two-player mode, else "win"/"loss".
@@ -414,7 +309,7 @@ func tap_square(i: int) -> void:
 		render()
 		return
 	if not _can_play():
-		note = P.THINKING % P.name_of(opponent) if ai_wait else P.YOUR_MOVE
+		note = I18n.t(P.THINKING) % P.name_of(opponent) if ai_wait else I18n.t(P.YOUR_MOVE)
 		render()
 		return
 	motion.press(board_view.button(i))
@@ -436,18 +331,18 @@ func tap_square(i: int) -> void:
 		return
 	if v * to_move < 0:
 		if two_player:
-			_refuse("It is %s's turn." % side_name(to_move), i)
+			_refuse(I18n.t("It is Dark's turn.") if to_move == R.DARK else I18n.t("It is Light's turn."), i)
 		else:
-			_refuse("That is %s's piece." % P.name_of(opponent), i)
+			_refuse(I18n.t("That piece belongs to %s.") % P.name_of(opponent), i)
 	elif two_player:
-		_refuse("Tap one of %s's pieces." % side_name(to_move), i)
+		_refuse(I18n.t("Tap a dark piece.") if to_move == R.DARK else I18n.t("Tap a light piece."), i)
 	else:
-		_refuse("Tap one of your dark pieces.", i)
+		_refuse(I18n.t("Tap one of your dark pieces."), i)
 
 
 func _select(i: int) -> void:
 	if not R.from_squares(legal).has(i):
-		_refuse(P.JUMP_REQUIRED if _jumps_available() else P.NO_MOVE, i)
+		_refuse(I18n.t(P.JUMP_REQUIRED) if _jumps_available() else I18n.t(P.NO_MOVE), i)
 		return
 	selected = i
 	prefix = [i]
@@ -480,7 +375,7 @@ func _step(d: int) -> void:
 func _refuse(text: String, i: int) -> void:
 	note = text
 	motion.shake(board_view.button(i))
-	if text == P.JUMP_REQUIRED:
+	if text == I18n.t(P.JUMP_REQUIRED):
 		for j in R.jumper_squares(legal):
 			motion.pulse(board_view.button(j))
 		if coach_step == 2 and to_move == R.DARK:
@@ -517,7 +412,7 @@ func _play(mv: Dictionary, by_player: bool) -> void:
 	else:
 		taken_by_them += caps.size()
 	history[history.size() - 1]["stats"] = [moves_made, kings_made, taken_by_you, taken_by_them]
-	note = _move_note(mover, by_player, caps.size(), mv["crowns"])
+	note = Talk.move_note(self, mover, by_player, caps.size(), mv["crowns"])
 	if _check_end():
 		return
 	render()
@@ -529,20 +424,6 @@ func _play(mv: Dictionary, by_player: bool) -> void:
 		motion.pop(board_view.button(path[path.size() - 1]))
 	persist()
 	_schedule_ai()
-
-
-func _move_note(mover: int, by_player: bool, taken: int, crowns: bool) -> String:
-	if two_player:
-		if crowns:
-			return "%s crowned a king." % side_name(mover)
-		return "%s took %s." % [side_name(mover), WORDS[mini(taken, 12)]] if taken > 0 else ""
-	if by_player:
-		if crowns:
-			return "Crowned. Your king is free."
-		return "You took %s." % WORDS[mini(taken, 12)] if taken > 0 else ""
-	if crowns:
-		return "%s crowned a king." % P.name_of(opponent)
-	return "%s took %s." % [P.name_of(opponent), WORDS[mini(taken, 12)]] if taken > 0 else ""
 
 
 ## Ends the game if the side to move has no legal move or the position is drawn.
@@ -562,32 +443,100 @@ func _finish(res: String) -> void:
 	result = res
 	ai_wait = false
 	ai_token += 1
+	finished += 1
 	_clear_selection()
-	if two_player:
-		# Two players on one phone: no records, no ledger, no computer opponent.
-		persist()
-		render()
-		if res != "draw":
-			_ceremony()
-		sheets.show_two_result(res, history.size() - 1)
-		return
 	var i := opponent
 	var before: Array = Ledger.earned(wins, best_kings)
-	if res == "win":
-		wins[i] += 1
-		if fewest[i] == 0 or moves_made < fewest[i]:
-			fewest[i] = moves_made
-		best_kings = maxi(best_kings, kings_made)
-	elif res == "loss":
-		losses[i] += 1
-	else:
-		draws[i] += 1
-	var fresh: Array = Ledger.newly(before, Ledger.earned(wins, best_kings))
+	# Two players on one phone, and games played on from an earlier turn, keep no records.
+	if not two_player and not practice:
+		lost_run = lost_run + 1 if res == "loss" else 0
+		if res == "win":
+			wins = Save.with(wins, i, Save.at(wins, i) + 1)
+			if Save.at(fewest, i) == 0 or moves_made < Save.at(fewest, i):
+				fewest = Save.with(fewest, i, moves_made)
+			best_kings = maxi(best_kings, kings_made)
+		elif res == "loss":
+			losses = Save.with(losses, i, Save.at(losses, i) + 1)
+		else:
+			draws = Save.with(draws, i, Save.at(draws, i) + 1)
 	persist()
 	render()
-	if res == "win":
+	review.record_completion(maxi(finished, review.completions() + 1))
+	get_tree().create_timer(REST_S).timeout.connect(_at_rest)
+	if res in ["win", "dark", "light"]:
 		_ceremony()
-	sheets.show_result(res, moves_made, kings_made, P.name_of(opponent), fresh, Ledger.next_neighbour(res, i))
+	var fresh := Ledger.newly(before, Ledger.earned(wins, best_kings))
+	if sheets.page in ["", "result"]:
+		_show_result(fresh)
+	else:
+		waiting_result = fresh  # never under a finger that is aiming at another sheet
+		result_waits = true
+
+
+## The one place for the system review request: a finished game, saved, nothing moving.
+func _at_rest() -> void:
+	review.maybe_request_review(RELEASE, over)
+
+
+func _show_result(fresh: Array = []) -> void:
+	if two_player:
+		sheets.show_two_result(result, history.size() - 1, R.draw_reason(history))
+		return
+	sheets.show_result({"res": result, "moves": moves_made, "kings": kings_made, "level": opponent, "fresh": fresh,
+		"next": Ledger.next_neighbour(result, opponent, lost_run), "why": R.draw_reason(history), "practice": practice})
+	if result == "loss" and not found.is_empty():
+		sheets.show_look_back(found)
+	elif result == "loss":
+		thinker.run(LookBack.find.bind(history.duplicate(), R.DARK, jumps_required), _on_looked_back)
+
+
+## Called when the last sheet has closed.
+func on_sheets_closed() -> void:
+	if result_waits and over:
+		result_waits = false
+		_show_result(waiting_result)
+
+
+func _on_looked_back(answer: Dictionary) -> void:
+	if over and result == "loss":
+		found = answer
+		sheets.show_look_back(answer)
+
+
+## Back to the last turn that was still level, with the better move shown. What follows is
+## practice: the lost game stays in the records and this one is not counted.
+func go_back() -> void:
+	if found.is_empty() or not over:
+		return
+	var better: Dictionary = found["move"]
+	history = history.slice(0, int(found["at"]) + 1)
+	found = {}
+	practice = true
+	_take_position()
+	over = false
+	result = ""
+	sheets.close_all()
+	hint_path = better["path"]
+	last_hint_why = HintReason.reason(board, better, R.DARK, jumps_required)
+	note = I18n.t("You were level here. This move keeps it so.")
+	persist()
+	render()
+
+
+## The board, the turn and the counts of the last entry in `history`.
+func _take_position() -> void:
+	var e: Dictionary = history[history.size() - 1]
+	board = e["board"]
+	to_move = e["side"]
+	var st: Array = e.get("stats", [0, 0, 0, 0])
+	moves_made = st[0]
+	kings_made = st[1]
+	taken_by_you = st[2]
+	taken_by_them = st[3]
+	last_path = []
+	hint_path = []
+	taken_marks = []
+	_clear_selection()
 
 
 func _schedule_ai() -> void:
@@ -608,15 +557,20 @@ func _on_ai_timer(tok: int) -> void:
 	_ai_reply()
 
 
-## The computer's move is chosen now (ai.gd, within budget) and applied at once; the board
-## then slides the piece so the state never waits on motion.
+## The computer thinks away from the board (thinker.gd); in tests it answers at once.
 func _ai_reply() -> void:
-	ai_wait = false
 	if over or to_move != R.LIGHT:
+		ai_wait = false
 		render()
 		return
-	var pick: Dictionary = AI.choose(board, R.LIGHT, jumps_required, opponent, rng)
-	var mv: Dictionary = pick["move"]
+	var tok := ai_token
+	thinker.run(AI.choose.bind(board, R.LIGHT, jumps_required, opponent, rng, history.duplicate()), func(pick: Dictionary) -> void:
+		if tok == ai_token and not over and to_move == R.LIGHT:
+			_ai_play(pick["move"]))
+
+
+func _ai_play(mv: Dictionary) -> void:
+	ai_wait = false
 	if mv.is_empty():
 		_finish("win")
 		return
@@ -644,39 +598,40 @@ func undo() -> void:
 	# Two players: one move goes back, so the turn returns to whoever made it.
 	while not two_player and history.size() > 1 and history[history.size() - 1]["side"] != R.DARK:
 		history.pop_back()
-	var e: Dictionary = history[history.size() - 1]
-	board = e["board"]
-	to_move = e["side"]
-	var st: Array = e["stats"]
-	moves_made = st[0]
-	kings_made = st[1]
-	taken_by_you = st[2]
-	taken_by_them = st[3]
-	last_path = []
-	hint_path = []
-	_clear_selection()
+	_take_position()
 	persist()
-	render()
+	_schedule_ai()  # the oldest entry kept may be the computer's turn; otherwise this only draws
 
 
+## Shows a move; once the game is over the same key opens the result again ("Why?").
 func hint() -> void:
+	if over:
+		_show_result()
+		return
 	note = ""
 	hint_path = []
 	if not _can_play():
 		render()
 		return
-	var pick: Dictionary = AI.choose(board, to_move, jumps_required, 2, rng)
-	var mv: Dictionary = pick["move"]
-	if not mv.is_empty():
-		# The arrow on the board is the hint; the reason waits behind "?" > Why?.
-		hint_path = mv["path"]
-		if two_player:
-			note = "Hint for %s is shown." % side_name(to_move)
-			last_hint_why = HintReason.reason(board, mv, to_move, jumps_required, "the search")
-		else:
-			note = "Hint: %s's move is shown." % P.name_of(2)
-			last_hint_why = HintReason.reason(board, mv, R.DARK, jumps_required)
 	_clear_selection()
+	var asked := board
+	thinker.run(AI.choose.bind(board, to_move, jumps_required, 2, null, history.duplicate()), func(pick: Dictionary) -> void:
+		if asked == board and _can_play():
+			_show_hint(pick["move"]))
+	render()
+
+
+## The arrow on the board is the hint; the reason waits behind "?" > Why?.
+func _show_hint(mv: Dictionary) -> void:
+	if mv.is_empty():
+		return
+	hint_path = mv["path"]
+	if two_player:
+		note = I18n.t("Hint for Dark is shown.") if to_move == R.DARK else I18n.t("Hint for Light is shown.")
+		last_hint_why = HintReason.reason(board, mv, to_move, jumps_required, "the search")
+	else:
+		note = I18n.t("Hint: %s's move is shown.") % P.name_of(2)
+		last_hint_why = HintReason.reason(board, mv, R.DARK, jumps_required)
 	render()
 
 
@@ -717,6 +672,10 @@ func new_game() -> void:
 	history = Save.fresh_history(board, to_move)
 	over = false
 	result = ""
+	practice = false
+	result_waits = false
+	found = {}
+	thinker.drop()
 	moves_made = 0
 	kings_made = 0
 	taken_by_you = 0
@@ -736,18 +695,30 @@ func open_menu(animate: bool = true) -> void:
 	sheets.open_menu(animate)
 
 
+func set_language(code: String) -> void:
+	Language.switch(self, code)
+
+
 func set_reduced_motion(on: bool) -> void:
 	reduced_motion = on
 	motion.reduced_motion = on
 	persist()
 
 
+## A changed rule makes a search under way, and a hint, worthless: both start again.
 func set_jumps_required(on: bool) -> void:
 	jumps_required = on
 	note = ""
+	hint_path = []
 	_clear_selection()
 	persist()
-	render()
+	if over:
+		render()
+		return
+	thinker.drop()
+	ai_wait = false
+	if not _check_end():
+		_schedule_ai()
 
 
 func set_show_risk(on: bool) -> void:
@@ -788,187 +759,68 @@ func replay_tips() -> void:
 func render() -> void:
 	_refresh_legal()
 	if title_room > 0.0:
-		_fit_title(title_room)
+		Page.fit_title(self, title_room)
 	var opp := P.name_of(opponent)
 	var ringed := R.from_squares(legal)
 	var dests := _dests()
 	var risk_side := to_move if two_player else R.DARK
 	var risk: Array = R.at_risk(board, risk_side) if (show_risk and not over) else []
 	if two_player:
-		opp = "Light"
+		opp = I18n.t("Light")
 	board_view.show_view({"board": board, "selected": selected, "ringed": ringed, "dests": dests,
 		"last": last_path, "hint": hint_path, "opponent": opp, "risk": risk, "taken": taken_marks,
 		"two": two_player, "mover": to_move})
+	var wide := page_wide - 30.0
 	if two_player:
-		opp_plaque.show_text("Light", "Top · Player 2", R.count(board, R.LIGHT), taken_by_them, compact)
-		you_plaque.show_text("Dark", "Bottom · Player 1", R.count(board, R.DARK), taken_by_you, compact)
+		opp_plaque.show_text(I18n.t("Light"), I18n.t("Player 2"), R.count(board, R.LIGHT), taken_by_them, compact, wide)
+		you_plaque.show_text(I18n.t("Dark"), I18n.t("Player 1"), R.count(board, R.DARK), taken_by_you, compact, wide)
 	else:
-		opp_plaque.show_text(opp, P.TEMPERAMENTS[opponent], R.count(board, R.LIGHT), taken_by_them, compact)
-		you_plaque.show_text("You", "Dark", R.count(board, R.DARK), taken_by_you, compact)
-	status_label.text = _status()
+		opp_plaque.show_text(opp, P.temperament(opponent), R.count(board, R.LIGHT), taken_by_them, compact, wide)
+		you_plaque.show_text(I18n.t("You"), I18n.t("Practice") if practice else I18n.t("Dark"), R.count(board, R.DARK), taken_by_you, compact, wide)
+	status_label.text = Talk.status(self)
+	Fit.text(status_label, status_label.text, 18, page_wide - 30.0)
+	if Fit.width(status_label, status_label.text) > page_wide - 30.0:
+		# Two lines: with Larger text at the normal size, or the keys would leave the screen.
+		Fit.text(status_label, status_label.text, 13 if Display.large_text else 18, page_wide - 30.0, 2)
+	hint_btn.text = I18n.t("Why?") if over else I18n.t("Hint")
+	for b in [undo_btn, hint_btn, new_btn]:
+		var room := (page_wide - 16.0) / 3.0 - 26.0
+		Fit.text(b, b.text, 18, room)  # one line if it can be, two if not
+		if Fit.width(b, b.text) > room:
+			Fit.text(b, b.text, 18, room, 2, 48.0)
 	undo_btn.disabled = not _can_undo()
-	hint_btn.disabled = not _can_play()
+	hint_btn.disabled = not _can_play() and not over
 	coach_box.visible = coach_step < P.COACH.size() and not two_player
-	coach_label.text = P.COACH[mini(coach_step, P.COACH.size() - 1)]
+	# The coach talks instead of the opponent's plaque (short screens) and of "Your move".
+	opp_plaque.panel.visible = not (compact and coach_box.visible) and not tight
+	status_label.get_parent().visible = not (coach_box.visible and note == "" and not ai_wait and not over)
+	coach_label.text = I18n.t(P.COACH[mini(coach_step, P.COACH.size() - 1)])
+	var form := [coach_box.visible, Display.large_text]
+	if form != laid_out_for:  # both change how much room the board has
+		laid_out_for = form
+		Language.relayout_soon(self)
 
 
-func _status() -> String:
-	if over:
-		return _result_line()
-	if ai_wait:
-		return P.THINKING % P.name_of(opponent)
-	if note != "":
-		return note
-	if two_player:
-		if _can_play() and selected < 0 and _jumps_available():
-			return "%s: jump required." % side_name(to_move)
-		return "%s to move." % side_name(to_move)
-	if _can_play() and selected < 0 and _jumps_available():
-		return P.JUMP_STATUS
-	return P.YOUR_MOVE
-
-
-func _result_line() -> String:
-	if two_player:
-		if result == "draw":
-			return "A draw."
-		return "%s won this game." % ("Dark" if result == "dark" else "Light")
-	if result == "win":
-		return "You won this game."
-	if result == "loss":
-		return "%s won this game." % P.name_of(opponent)
-	return "A draw."
-
-
-# ── QA hooks (tools/qa_shot.gd, store capture, tests) ───────────────────────
+# ── QA hooks (tools/qa_shot.gd, store capture, tests): qa_hooks.gd ───────────
 func qa_reset(seed_value: int) -> void:
-	rng.seed = seed_value
-	next_opponent = 0
-	next_two_player = false
-	opponent = 0
-	qa_hold = false
-	new_game()
-	coach_step = P.COACH.size()
-	persist()
-	render()
+	QA.reset(self, seed_value)
 
 
-## Plays n plies through the game's own tap methods: the player's moves are chosen by
-## the Walt-level computer, the neighbour's moves are played as it would play them.
 func qa_play_moves(n: int) -> void:
-	var held := qa_hold
-	qa_hold = true
-	for k in n:
-		if over:
-			break
-		if to_move == R.LIGHT:
-			_ai_reply()
-		else:
-			var pick: Dictionary = AI.choose(board, R.DARK, jumps_required, 1, rng)
-			_select_move(pick["move"])
-	qa_hold = held
-	render()
+	QA.play_moves(self, n)
 
 
-## Two-player plies through the taps: whoever is to move gets the Walt-level choice.
 func qa_play_two(n: int) -> void:
-	var held := qa_hold
-	qa_hold = true
-	for k in n:
-		if over:
-			break
-		var pick: Dictionary = AI.choose(board, to_move, jumps_required, 1, rng)
-		_select_move(pick["move"])
-	qa_hold = held
-	render()
-
-
-func _select_move(mv: Dictionary) -> void:
-	var path: Array = mv["path"]
-	tap_square(path[0])
-	for k in range(1, path.size()):
-		if selected < 0:
-			break
-		tap_square(path[k])
+	QA.play_two(self, n)
 
 
 func _stage(pieces: Dictionary, side: int) -> void:
-	taken_marks = []
-	var vals: Array = []
-	vals.resize(32)
-	vals.fill(0)
-	for k in pieces:
-		vals[k] = pieces[k]
-	board = vals
-	to_move = side
-	history = Save.fresh_history(board, side)
-	over = false
-	result = ""
-	ai_wait = false
-	ai_token += 1
-	last_path = []
-	hint_path = []
-	note = ""
-	_clear_selection()
-	render()
+	QA.stage(self, pieces, side)
 
 
-## Screenshot and test states. Modes: mid, menu, win, crown, jump, risk, two, two_win, help.
+func _select_move(mv: Dictionary) -> void:
+	QA._select_move(self, mv)
+
+
 func qa_mode(mode: String) -> void:
-	match mode:
-		"help":
-			qa_reset(3)
-			qa_play_moves(4)
-			hint()
-			open_help()
-		"two":
-			qa_reset(21)
-			next_two_player = true
-			new_game()
-			coach_step = P.COACH.size()
-			persist()
-			qa_play_two(5)
-		"two_win":
-			qa_reset(23)
-			next_two_player = true
-			new_game()
-			coach_step = P.COACH.size()
-			# Light's man on 18 jumps Dark's last piece on 22 and lands on 25.
-			_stage({18: -1, 22: 1}, R.LIGHT)
-			tap_square(18)
-			tap_square(25)
-		"mid":
-			qa_reset(3)
-			qa_play_moves(6)
-		"menu":
-			qa_reset(9)
-			qa_play_moves(4)
-			sheets.open_menu(false)
-		"win":
-			qa_reset(7)
-			_stage({21: 1, 25: 1, 31: 2, 17: -1}, R.DARK)
-			moves_made = 30
-			kings_made = 2
-			taken_by_you = 10
-			taken_by_them = 9
-			tap_square(21)
-			tap_square(14)
-		"crown":
-			qa_reset(5)
-			qa_hold = true
-			_stage({4: 1, 22: -1, 27: 1}, R.DARK)
-			tap_square(4)
-			tap_square(0)
-		"risk":
-			qa_reset(13)
-			qa_hold = true
-			show_risk = true
-			_stage({17: -1, 21: -1, 22: 1, 29: 1, 31: 1, 5: -1, 1: -1, 25: 1, 20: 1, 14: -1}, R.LIGHT)
-			for m in R.legal_moves(board, R.LIGHT, jumps_required):
-				if m["path"] == [17, 26]:
-					_play(m, false)
-		"jump":
-			qa_reset(11)
-			qa_hold = true
-			_stage({21: 1, 17: -1, 31: 1, 26: 0}, R.DARK)
-			tap_square(31)
+	QA.mode(self, mode)

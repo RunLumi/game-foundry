@@ -175,21 +175,33 @@ static func winner(board: Array, side_to_move: int, jumps_required: bool) -> int
 ## Draw: QUIET_LIMIT plies in a row with no capture and no man move, or the last
 ## position (with the same side to move) occurring REPEAT_LIMIT times.
 static func is_draw(history: Array) -> bool:
+	return draw_reason(history) != ""
+
+
+## "quiet", "repeat" or "" when the game goes on.
+static func draw_reason(history: Array) -> String:
 	if history.is_empty():
-		return false
-	var last: Dictionary = history[history.size() - 1]
+		return ""
 	var quiet := 0
 	for k in range(history.size() - 1, 0, -1):
 		if history[k]["progress"]:
 			break
 		quiet += 1
 	if quiet >= QUIET_LIMIT:
-		return true
-	var repeats := 0
+		return "quiet"
+	return "repeat" if repeats(history) >= REPEAT_LIMIT else ""
+
+
+## How often the last position has been on the board with the same side to move.
+static func repeats(history: Array) -> int:
+	if history.is_empty():
+		return 0
+	var last: Dictionary = history[history.size() - 1]
+	var n := 0
 	for e in history:
 		if e["side"] == last["side"] and e["board"] == last["board"]:
-			repeats += 1
-	return repeats >= REPEAT_LIMIT
+			n += 1
+	return n
 
 
 ## History after `move` is played from `board`.

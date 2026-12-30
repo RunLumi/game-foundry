@@ -1,0 +1,7 @@
+# Turncoat Shogi concept art: prompts (Codex built-in image generation, 2026-12-30)
+
+## icon-v1
+One small five-sided "coat" seen from straight above, filling most of the square: a shogi-piece wedge (blunt point at the top, straight sides, wider base) cut from thick camel-coloured wool felt with visible fibres. A neat row of pale chalk-white hand stitches runs round its edge. Its lower right corner is folded back and shows a glossy crimson silk lining. One dark horn button with four holes sits in the middle. It lies on blue-grey flannel with a faint diagonal weave and two crossing tailor's chalk lines. Soft window light from the upper left, soft shadow, rich macro textile photography. The camel shape must read clearly at 60 pixels.
+
+## header-v1
+Wide photographic banner, 1792x1024 or similar landscape. A tailor's table from directly above, covered in blue-grey flannel ruled with thin chalk lines into large squares. On the RIGHT half: seven small five-sided wool pieces (shogi-piece wedges), four camel ones pointing up and three charcoal ones pointing down, each with pale stitches round its edge and a plain horn button; one camel piece is turned inside out and shows a crimson silk face with a camel border. The LEFT 40 percent is almost empty flannel with only a piece of tailor's chalk and a curl of cream thread near the lower left corner. Soft window light from the upper left. Calm, premium textile photography.

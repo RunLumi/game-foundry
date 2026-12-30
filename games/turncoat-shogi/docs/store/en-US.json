@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "game_slug": "turncoat-shogi",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Turncoat Shogi: Japanese Chess",
+  "subtitle": "Learn offline, no ads",
+  "promotional_text": "Pieces with their moves stitched on, a first opponent a beginner can beat, and 60 small knots that show you why when a move does not work.",
+  "description": "Shogi is Japanese chess with one twist: a piece you take joins your side. This version is for people who like chess, are curious about shogi and do not read Japanese.\n\nPieces you can read. Each one is a small wool coat with a picture on it and its moves stitched round the edge: a dot for one step, an arrow for a run. Tap a piece, and one sentence says how it moves while its squares light up. Letters or Japanese characters are one tap away in the menu.\n\nTake a piece and it turns its coat. It spins round, changes colour and drops in your pocket, ready to be put back on the board as yours. Reach the far rows and a piece can be turned over to show its crimson lining and its new moves.\n\nStart with a checkmate. The first of 60 small knots takes two taps. Six chapters follow, on a small board with large squares. In each knot, one first move works. If yours does not, the other side shows you why on the board; tap Undo and look again.\n\nPlay whole games on the small 5x5 table or the full 9x9 table. Mabel is a beginner and makes a beginner's mistakes. Hugo knows the moves. Arlo looks two moves ahead. Freya looks further. Ask them to start without a rook, a bishop or both, or pass one phone between two people.\n\nNever wonder what happened. A chalk line shows which piece gives check. At checkmate, every square round the king shows what covers it. A move that is not allowed says why.\n\nHint shows a move and says why. Undo takes back your last move and the reply. Close the app and your game is still there.\n\nPlays offline, with no ads, no timer, no purchases and no account. Larger text, high contrast and a dusk look are built in. Menus and help are in 37 languages; the translations are machine drafts.\n\nYour game stays on your device. Anonymous usage statistics can be switched off in the menu.",
+  "keywords": "beginner,learn,tsume,strategy,5x5,mini,puzzle,two player,no wifi,no ads,checkmate,classic,solo",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/turncoat-shogi/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_BOARD",
+  "review_items": {
+   "purpose": "Turncoat Shogi is an original offline shogi (Japanese chess) game for one player against the computer or two people on one phone, on a 9x9 or a 5x5 board, with 60 original small checkmate puzzles, each checked to have exactly one first move that works, and no ads, purchases or sign-in.",
+   "setup": "no account, login, sample file or configuration. The first launch opens on a small puzzle: tap the gold in your pocket, then the square in front of the king, and it is checkmate. Menu starts a whole game.",
+   "material": "not applicable. Traditional public-domain board game. No real money, wagering, prizes or purchases. All art, puzzles and text are original to this app; sounds are CC0 and fonts are SIL OFL."
+  }
+ },
+ "google_play": {
+  "title": "Turncoat Shogi: Japanese Chess",
+  "short_description": "Learn shogi offline with pieces you can read. 60 puzzles. No ads, no timer.",
+  "full_description": "Shogi is Japanese chess with one twist: a piece you take joins your side. This version is for people who like chess, are curious about shogi and do not read Japanese.\n\nPieces you can read. Each one is a small wool coat with a picture on it and its moves stitched round the edge: a dot for one step, an arrow for a run. Tap a piece, and one sentence says how it moves while its squares light up. Letters or Japanese characters are one tap away in the menu.\n\nTake a piece and it turns its coat. It spins round, changes colour and drops in your pocket, ready to be put back on the board as yours. Reach the far rows and a piece can be turned over to show its crimson lining and its new moves.\n\nStart with a checkmate. The first of 60 small knots takes two taps. Six chapters follow, on a small board with large squares. In each knot, one first move works. If yours does not, the other side shows you why on the board; tap Undo and look again.\n\nPlay whole games on the small 5x5 table or the full 9x9 table. Mabel is a beginner and makes a beginner's mistakes. Hugo knows the moves. Arlo looks two moves ahead. Freya looks further. Ask them to start without a rook, a bishop or both, or pass one phone between two people.\n\nNever wonder what happened. A chalk line shows which piece gives check. At checkmate, every square round the king shows what covers it. A move that is not allowed says why.\n\nHint shows a move and says why. Undo takes back your last move and the reply. Close the app and your game is still there.\n\nPlays offline, with no ads, no timer, no purchases and no account. Larger text, high contrast and a dusk look are built in. Menus and help are in 37 languages; the translations are machine drafts.\n\nYour game stays on your device. Anonymous usage statistics can be switched off in the menu.",
+  "support_url": "https://runlumi.app/games/turncoat-shogi/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.turncoatshogi",
+  "package_id": "com.streamentry.turncoatshogi",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Board (primary), Games › Strategy (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'shogi offline'; rival listings and reviews read 2026-12-30; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

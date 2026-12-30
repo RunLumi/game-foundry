@@ -7,18 +7,18 @@
   "commit": "85a0c8397",
   "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-29T23:45:00+07:00",
+  "updated_at": "2026-12-30T10:20:00+07:00",
   "stores": {
     "app_store": {
-      "status": "live",
+      "status": "in_review",
       "published": true,
       "store_id": "6841287356",
-      "reason_code": "needs_owner",
-      "reason": "1.0.1 (8) is live. 1.1.0 (10) is uploaded, valid, attached and has its texts, pictures and review notes; it is not submitted. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
-      "next_action": "Owner: sign in to App Store Connect. Then publish App Privacy (coarse location, device ID, product interaction) and submit with STORE_VERSION=1.1.0.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.1.0 (10) was submitted by another run; read by API on 2026-12-30 as WAITING_FOR_REVIEW. 1.0.1 (8) is live. Not checked: a real device, players, native review of translations.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-29T23:45:00+07:00"
+      "checked_at": "2026-12-30T10:20:00+07:00"
     },
     "google_play": {
       "status": "live",
