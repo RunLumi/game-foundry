@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "category": "shape-and-picture-puzzles",
+  "game_type": "Sliding block puzzle",
+  "also_called": [
+    "Klotski",
+    "Sliding block puzzle",
+    "Huarong Road"
+  ],
+  "seo_title": "Klotski Sliding Block Puzzle, No Ads | Mind the Piano",
+  "meta_description": "Mind the Piano is a free, offline Klotski-style puzzle: slide the furniture until the grand piano can leave. 60 rooms, exact hints, no ads, no timer.",
+  "answer": "Mind the Piano is a free, offline sliding block puzzle of the Klotski kind. Each of its 60 rooms is a floor plan full of furniture; you slide the pieces until a grand piano can leave by the door. A hint tells you the fewest moves from where you are. Each cleared room prints and plays a phrase of a well-known piece, arranged for piano. There are no ads, no timer and no account.",
+  "how_to_play": [
+    "Slide one piece at a time along free floor. Pieces never turn and are never lifted.",
+    "Tap a piece to send it where it can go, or drag it.",
+    "One piece slid any distance is one move, round corners too.",
+    "Get the piano to the door to clear the room."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What is Klotski?",
+      "text": "Klotski is a common name for puzzles in which blocks of different sizes slide in a tight frame until the largest one can leave. Here the blocks are furniture and the largest one is a piano."
+    },
+    {
+      "heading": "Can a room become impossible?",
+      "text": "No. Every move can be taken back by sliding the piece the other way, so each position you can reach can still be solved."
+    },
+    {
+      "heading": "What counts as a move?",
+      "text": "One piece slid any distance without lifting it, round corners included. The fewest moves shown after a room are counted this way."
+    }
+  ],
+  "tips": [
+    "Look at the door first, then at what stands on it.",
+    "Two small free squares side by side are worth more than two apart.",
+    "Move the long pieces early, while there is still room.",
+    "Press Hint once for the distance and again for the next move."
+  ],
+  "faq": [
+    {
+      "q": "How many rooms are there?",
+      "a": "60, in six chapters. The shortest needs three moves and the longest ninety. You can play them in any order."
+    },
+    {
+      "q": "Is the hint always right?",
+      "a": "Yes. The fewest moves from every position that can be reached were worked out beforehand and are stored in the game."
+    },
+    {
+      "q": "What music is it?",
+      "a": "Short arrangements of Ode to Joy, the Minuet in G, Brahms's Cradle Song, Für Elise, the first Gymnopédie and the Turkish March. The compositions are in the public domain; the recordings were made for the game."
+    },
+    {
+      "q": "Can I play without sound?",
+      "a": "Yes. The notes are printed on the page either way."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules, no dead ends, moves",
+      "file": "games/mind-the-piano/scripts/rules.gd"
+    },
+    {
+      "claim": "60 rooms, 3 to 90 moves",
+      "file": "games/mind-the-piano/data/rooms.json"
+    },
+    {
+      "claim": "exact hints",
+      "file": "games/mind-the-piano/scripts/guide.gd"
+    },
+    {
+      "claim": "music and its rights",
+      "file": "games/mind-the-piano/tools/score_source.py"
+    },
+    {
+      "claim": "tap, drag, undo, offline, no ads, no timer, no account, 37 languages as machine drafts",
+      "file": "games/mind-the-piano/README.md"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "game_slug": "mind-the-piano",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Mind the Piano: Slide Puzzle",
+  "subtitle": "Klotski rooms, offline, no ads",
+  "promotional_text": "Slide the furniture, free the grand piano, and hear a phrase of Beethoven or Satie. 60 rooms, and a hint that counts the moves to the door.",
+  "description": "A black grand piano is stuck in a crowded flat, and it has to leave by the door. Slide the sofas, beds, tables and bookcases out of its way, one at a time, until it can roll out.\n\nIt is a sliding block puzzle of the Klotski kind, drawn as a floor plan. Every piece is real furniture seen from above, so you can tell a corner sofa from a sideboard at a glance.\n\nClear a room and it plays. The piano goes through the door, and a phrase of a well-known piece, arranged for piano, is printed on the sheet music while you hear it. Ten rooms make one piece: Beethoven, Petzold, Brahms, Satie and Mozart. The list of rooms is the score, and it fills with notes.\n\n60 rooms in six chapters. The first takes three moves, the last ninety. Pillars, corner sofas and long tables arrive one by one. Play in any order; nothing is locked.\n\nA hint that counts. Press Hint and it tells you the fewest moves to the door from where you are now, not from the start. Press again and it shows the next one. It never moves anything for you. The fewest moves from every position were worked out beforehand, so the hint is never a guess.\n\nNo dead ends. Every room can be solved from any position you can reach, and Undo goes back as far as you like.\n\nTap or drag. If a piece has one place to go, a tap sends it there. If it has several, dots show you where. Round a corner still counts as one move.\n\nNo move limits, no timer, no stars to lose. When the piano is out, you see your moves and the fewest possible. Come back and try again, or leave it.\n\nPlays offline, with no ads, no purchases and no account. Larger text, high contrast, reduced motion and a dusk look are built in. Menus and help are in 37 languages; the translations are machine drafts.\n\nYour rooms stay on your device. Anonymous usage statistics can be switched off in the menu.",
+  "keywords": "sliding,block,brain,logic,teaser,wooden,furniture,move,escape,relaxing,no wifi,classic,music",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/mind-the-piano/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_PUZZLE",
+  "review_items": {
+   "purpose": "Mind the Piano is an original offline sliding block puzzle for one player: slide furniture in 60 original rooms so that a grand piano can leave by the door. Each cleared room prints and plays one phrase of a public-domain piano piece. No ads, purchases or sign-in.",
+   "setup": "no account, login, sample file or configuration. The first launch opens on the first room with the next piece marked by an arrow: tap it, follow the arrow twice more, and the piano leaves and plays. Menu, then Rooms, opens any other room.",
+   "material": "the six compositions (Beethoven, Petzold, Brahms, Satie, Mozart) are in the public domain. The arrangements, the synthesised piano sound and all recordings were made for this app; no recording or printed edition was used. All rooms, art and text are original; interface sounds are CC0 and fonts are SIL OFL. No real money, wagering or prizes."
+  }
+ },
+ "google_play": {
+  "title": "Mind the Piano: Slide Puzzle",
+  "short_description": "Slide the furniture, free the piano. 60 Klotski rooms, offline, no ads.",
+  "full_description": "A black grand piano is stuck in a crowded flat, and it has to leave by the door. Slide the sofas, beds, tables and bookcases out of its way, one at a time, until it can roll out.\n\nIt is a sliding block puzzle of the Klotski kind, drawn as a floor plan. Every piece is real furniture seen from above, so you can tell a corner sofa from a sideboard at a glance.\n\nClear a room and it plays. The piano goes through the door, and a phrase of a well-known piece, arranged for piano, is printed on the sheet music while you hear it. Ten rooms make one piece: Beethoven, Petzold, Brahms, Satie and Mozart. The list of rooms is the score, and it fills with notes.\n\n60 rooms in six chapters. The first takes three moves, the last ninety. Pillars, corner sofas and long tables arrive one by one. Play in any order; nothing is locked.\n\nA hint that counts. Press Hint and it tells you the fewest moves to the door from where you are now, not from the start. Press again and it shows the next one. It never moves anything for you. The fewest moves from every position were worked out beforehand, so the hint is never a guess.\n\nNo dead ends. Every room can be solved from any position you can reach, and Undo goes back as far as you like.\n\nTap or drag. If a piece has one place to go, a tap sends it there. If it has several, dots show you where. Round a corner still counts as one move.\n\nNo move limits, no timer, no stars to lose. When the piano is out, you see your moves and the fewest possible. Come back and try again, or leave it.\n\nPlays offline, with no ads, no purchases and no account. Larger text, high contrast, reduced motion and a dusk look are built in. Menus and help are in 37 languages; the translations are machine drafts.\n\nYour rooms stay on your device. Anonymous usage statistics can be switched off in the menu.",
+  "support_url": "https://runlumi.app/games/mind-the-piano/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.mindthepiano",
+  "package_id": "com.streamentry.mindthepiano",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Puzzle (primary), Games › Board (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'klotski' and 'sliding block puzzle'; rival listings read 2026-12-31, few reviews readable; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

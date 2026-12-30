@@ -1249,6 +1249,14 @@
   "game.lacquer-river.blurb": {
    "en": "A free, offline game of xiangqi, or Chinese chess, for people who do not read Chinese and for people who want a clear board.",
    "text": "لعبة شيانغتشي (الشطرنج الصيني) مجانية تعمل دون اتصال، لمن لا يقرأ الصينية ولمن يريد رقعة واضحة."
+  },
+  "game.mind-the-piano.type": {
+   "en": "Sliding block puzzle",
+   "text": "أحجية كتل منزلقة"
+  },
+  "game.mind-the-piano.blurb": {
+   "en": "A free, offline sliding block puzzle of the Klotski kind.",
+   "text": "أحجية مجانية لتحريك الكتل من نوع كلوتسكي، تعمل دون اتصال."
   }
  }
 }
