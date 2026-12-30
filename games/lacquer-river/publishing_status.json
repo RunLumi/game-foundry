@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "build": "1",
   "commit": "eacc03c372f1724d88ad8c2b079b5eadbd680b18",
-  "stage": "built",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-30T19:30:00+07:00",
+  "updated_at": "2026-12-30T22:38:00+07:00",
   "stores": {
     "app_store": {
-      "status": "not_started",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "sign_in_required",
-      "reason": "No record. Signed 1.0.0 (1) from eacc03c37 (same game folder on main 15b7481e1, PR 708, 9 of 9 checks green) is ready; bundle ID and profile are registered. A new record can only be made in App Store Connect in a browser, and the built-in browser was signed out on 2026-12-30 at 18:05 and 19:14 (UTC+7). Not checked: any device or simulator, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
-      "next_action": "Owner signs in to App Store Connect in the app's built-in browser. Then: create the record, upload, listing, pictures, review notes, App Privacy (Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking), submit.",
-      "owner_action_required": true,
+      "store_id": "6854219131",
+      "reason_code": null,
+      "reason": "Record created 2026-12-30. 1.0.0 (1) from eacc03c37 (same game folder on main 15b7481e1, PR 708, 9 of 9 checks green) submitted the same day, submission 8733ec85-c645-49bd-9450-1bae9ef5cea7, WAITING_FOR_REVIEW, automatic release. 50 locales, eight pictures, truthful review notes, free, age rating 4+, all territories except mainland China. App Privacy published: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as the build's privacy manifest says. Not approved. Not checked: any device or simulator, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-30T19:30:00+07:00"
+      "checked_at": "2026-12-30T22:38:00+07:00"
     },
     "google_play": {
       "status": "not_started",

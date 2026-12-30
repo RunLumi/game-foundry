@@ -1241,6 +1241,14 @@
   "game.turncoat-shogi.blurb": {
    "en": "A free, offline game of shogi, or Japanese chess, for people who do not read Japanese.",
    "text": "لعبة شوغي (الشطرنج الياباني) مجانية تعمل دون اتصال، لمن لا يقرأ اليابانية."
+  },
+  "game.lacquer-river.type": {
+   "en": "Xiangqi",
+   "text": "شيانغتشي"
+  },
+  "game.lacquer-river.blurb": {
+   "en": "A free, offline game of xiangqi, or Chinese chess, for people who do not read Chinese and for people who want a clear board.",
+   "text": "لعبة شيانغتشي (الشطرنج الصيني) مجانية تعمل دون اتصال، لمن لا يقرأ الصينية ولمن يريد رقعة واضحة."
   }
  }
 }

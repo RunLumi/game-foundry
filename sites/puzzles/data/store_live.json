@@ -1051,6 +1051,17 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.kuromasuwindows"
    }
   },
+  "lacquer-river": {
+   "apple": {
+    "id": "6854219131",
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.lacquerriver",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.lacquerriver"
+   }
+  },
   "ledger-math": {
    "apple": {
     "content_rating": "4+",

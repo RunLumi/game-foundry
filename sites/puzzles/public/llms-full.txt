@@ -1067,6 +1067,19 @@ How do Add rows and the spare add work? Add rows copies every remaining tile, in
 
 What does Hint show? Hint shows a pair and says why it works. The question mark button opens the rules in three steps, a key to every mark on the board, and a Why? sentence for the last hint you used.
 
+Features:
+- Every board can be cleared: each one was solved before it was dealt
+- A refused pair shows you the tile in the way
+- Undo as far back as you like, even after the board is cleared
+- The pair wall: every pair you make becomes one brick
+- A board of the day, the same for everyone, with a calm row for the week. Miss a day and nothing is lost
+- Your own board waits while you play the board of the day
+- Large tiles with a digit and dots, so nothing depends on colour alone
+- Larger text, High contrast, Reduce motion, and Sound and Vibration switches
+- Rules in four short steps behind ?
+- The game saves after every move
+- Game text in 76 languages (machine translations, native review pending); English is the reference
+
 Tips:
 - The pairs that add to ten are 1 with 9, 2 with 8, 3 with 7, 4 with 6, and 5 with 5. Look for those before matching equal digits.
 - Cleared tiles are see-through, so clearing one tile can open a new pair between the tiles on either side of it. Clear the tiles that block a view first.
@@ -1255,7 +1268,8 @@ Features:
 - Hold a square to flag it, tap to dig. Prefer one tap per action? Switch to Flag mode instead
 - Tap a number whose flags are all set to open the squares around it
 - Your first tap is always safe and opens an area
-- Three board sizes made for a phone, plus a daily board for each size
+- Five board sizes: three that fit a phone, plus Classic 16 × 16 with 40 mines and Expert 16 × 30 with 99. A daily board for each size
+- On the large boards the squares stay large: drag to move, pinch to resize, and one key shows the whole board
 - Badges at 10, 25, 50, 100, 150 and 200 boards; a missed day never costs you anything
 - Hints open a square the numbers prove safe, and "Why?" explains the reasoning in one sentence
 - Dug a mine? The board shows the number that proved it, in one calm sentence
@@ -2305,13 +2319,21 @@ What is the extra-Yatzy bonus? On the Classic card, five alike after a 50 is alr
 Which Yatzy rules does this build use? Yatzy Veranda is a disclosed house variant. The Classic and Nordic cards each have their own boxes and scores, as listed above. Undo lasts until the next roll.
 
 Features:
-- Two players on one phone: names you set, turns that say whose move it is
+- Every die of a game is fixed when the game starts. Your score never changes it
+- Against Maren you both get the same dice, so only your choices differ. You can switch this off
+- A count of every die rolled on your device shows how close it is to one in six
+- Play a finished game again with the same dice
+- The light bulb marks the dice worth keeping, or the box worth taking
+- Tap ? to read why, with the chance of the likeliest box
 - Classic card with 13 boxes, or a Nordic card with 15
-- Solo, against Maren, or pass and play
-- Upper-section bonus shown as you go
-- Undo your last choice until the next roll
+- Dice of the day: the same for everyone, and missed days cost nothing
+- After a solo game, see what Maren scored with your dice
+- The upper bonus shows how far ahead or behind you are
+- Every finished game adds a leaf to your vine
+- Every box shows its points before you choose
+- Larger text, High contrast, Reduce motion, and switches for Sound and Vibration
+- Undo your last score until the next roll
 - Leave in the middle of a turn and come back to the same dice
-- Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 
 Tips:
 - Three of each face makes exactly 63, so the upper bonus is reached with an average of three dice per face. Watch the upper total as you fill it.
@@ -2366,6 +2388,44 @@ Questions:
 - Can I look back at a finished game? Yes. Look back goes through your own turns. Your move is drawn as a pearl thread, and where another hop would have come at least three rows closer, that hop is drawn in gold. Play from here goes on from any turn as a practice game that is not counted.
 - Can I undo a move? Yes, as far back as your first move, until the game ends.
 - Are the players told apart only by colour? No. Every player has a button with its own outline and its own marking: round, hexagon, scalloped, square, five petals and triangle.
+- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
+### Lacquer River (Xiangqi)
+
+URL: https://runlumi.app/games/lacquer-river/
+Available: not available to download yet
+
+Lacquer River is a free, offline game of xiangqi, or Chinese chess, for people who do not read Chinese and for people who want a clear board. Every piece shows a picture, and the board marks what blocks a horse and what a cannon can jump. You play four computer opponents or a person beside you, or solve 60 small endings in which one first move works. There are no ads, no timer and no account.
+
+How to play:
+1. Pieces stand where the lines cross. Move one piece a turn.
+2. Land on a piece of the other side to take it. It falls into the river.
+3. A horse steps one point straight and then one diagonally. A piece next to it on the straight step blocks that way.
+4. A cannon moves straight, but takes only by jumping over exactly one piece.
+5. Give checkmate to win: the general is attacked and has no way out. A side with no legal move also loses.
+
+How is Chinese chess different from chess? Pieces stand on crossings, a river divides the board, and the general and his advisors never leave the palace. There is no queen. The cannon, which takes by jumping, has no match in chess.
+
+What are facing generals? The two generals may never stand on the same line with nothing between them. A move that would leave them so is not allowed, and that makes your own general useful in an attack.
+
+Can a game be a draw? Yes. The same position for the third time is a draw, unless only one side gave check with every move; then that side loses. So is a game with 60 moves by each side without a capture, or 400 moves in all. Chasing a piece for ever, which some tournaments forbid, is not judged.
+
+Tips:
+- Bring your rooks out early. They are the strongest pieces.
+- Before you move a horse, look at the four points next to it.
+- A cannon is strongest while there are many pieces to jump over, a horse when there are few.
+- Press Hint to see a move, then tap ? to read the reason.
+
+Questions:
+- Is Lacquer River free? Lacquer River will be free. There are no ads, no in-app purchases and no subscription.
+- Does Lacquer River work offline? Yes. Lacquer River plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Lacquer River on? Lacquer River is not available to download yet.
+- Does Lacquer River collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Lacquer River has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Lacquer River? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I need to read Chinese? No. The pieces show pictures. You can change them to letters or to Chinese characters in the menu.
+- Is it for beginners? Yes. The first opponent, Pearl, overlooks things on purpose, and you can ask the other side to start without a horse, a rook or both.
+- How strong are the opponents? Pearl plays like a beginner, Walter knows the moves, Nora looks two moves ahead and Viktor looks further. None of them is a match for a strong club player.
+- Can two people play? Yes, on one phone, taking turns. There is no online play.
 - Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Long Acre (Dots and Boxes)

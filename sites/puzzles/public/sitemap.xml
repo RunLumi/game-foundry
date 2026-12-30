@@ -669,6 +669,15 @@
     <image:image><image:loc>https://runlumi.app/games/hopstitch/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/lacquer-river/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/lacquer-river/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/lacquer-river/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/lacquer-river/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/lacquer-river/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/lacquer-river/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/long-acre/</loc>
     <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://runlumi.app/games/long-acre/icon.png</image:loc></image:image>
