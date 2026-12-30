@@ -17,10 +17,10 @@
       ],
       "evidence": {
         "status": "observed",
-        "source": "iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
-        "metric": "top-10 rating counts for the query",
-        "value": "see scan CSV",
+        "source": "iTunes Search API, US, 2026-12-30: \"pyramid solitaire offline\" 184 results, \"pyramid solitaire\" 189, \"pyramid solitaire no ads\" 184, \"solitaire 13\" 192; recent customer reviews of seven rivals",
+        "observed_on": "2026-12-30",
+        "metric": "own position and low-star review themes",
+        "value": "own game in none of the four result lists; 164 of 401 reviews have 1 to 3 stars (word match: ads 51, crash or freeze 33, unwinnable or rigged 28, payments 12)",
         "coverage": "US App Store only; no popularity, install or MAU data",
         "competitor_audit": "see scan CSV row",
         "gap": "whether a calm ad-free offline app can rank is the thing being tested"
@@ -66,14 +66,24 @@
       "test_evidence": "tools/run_game_tests.sh games/pyramid-table"
     },
     {
-      "claim": "Numbered deals with a solver-checked sample",
-      "build_evidence": "games/pyramid-table/scripts/rules.gd",
-      "test_evidence": "games/pyramid-table/tests/test_rules.gd"
+      "claim": "By default every deal has a way to win that was checked in advance",
+      "build_evidence": "games/pyramid-table/scripts/winnable_deals.gd, daily_deals.gd, solver.gd",
+      "test_evidence": "games/pyramid-table/tests/test_winnable.gd, test_daily.gd"
     },
     {
       "claim": "Undo, hints and a reason for each hint",
       "build_evidence": "games/pyramid-table/scripts/main.gd, sheets.gd",
       "test_evidence": "games/pyramid-table/tests/test_scene.gd, test_help_sheet.gd"
+    },
+    {
+      "claim": "When a deal is lost, one tap leads back to where it can still be won",
+      "build_evidence": "games/pyramid-table/scripts/advisor.gd, main.gd",
+      "test_evidence": "games/pyramid-table/tests/test_go_back.gd"
+    },
+    {
+      "claim": "Game text in 76 languages, machine translations, native review pending",
+      "build_evidence": "games/pyramid-table/i18n/ui",
+      "test_evidence": "games/pyramid-table/tests/test_locales.gd"
     }
   ],
   "web": {

@@ -11,6 +11,8 @@ const I18n = preload("res://scripts/i18n.gd")
 
 const GAP := 4.0
 const GLIDE_S := 0.2
+const MEET_S := 0.16  # a pair slides together ...
+const LEAVE_S := 0.18  # ... and leaves the table as one
 const PIP := 18.0
 const MIN_CW := 36.0
 const MAX_CW := 56.0
@@ -69,6 +71,7 @@ func build_slots() -> void:
 		pips.append(p)
 	count_label = Look.label(root, "", host.f_num, 20, host.ON_FELT)
 	count_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	count_label.layout_direction = Control.LAYOUT_DIRECTION_LTR  # it stands beside the pips
 	_plain(count_label)
 	count_label.accessibility_name = I18n.t("Cards in stock")
 	for _i in 2:
@@ -238,6 +241,36 @@ func _pair_marks() -> void:
 		mk.z_index = 40
 	for c in 52:
 		host.face(c).pairs = marked.has(c)
+
+
+## The cards of a removal leave together: a pair slides to its midpoint, then lifts away as one; a
+## king lifts away alone. Copies do the moving, so the table underneath is ready at once and a fast
+## player never waits. Nothing is drawn with Reduce motion.
+func send_off(m: Dictionary) -> void:
+	if root == null or snap or host.reduced_motion or host.instant or not host.is_inside_tree():
+		return
+	var locs: Array = [m["a"], m["b"]] if m["kind"] == "pair" else [m["a"]]
+	var middle := Vector2.ZERO
+	for loc in locs:
+		middle += loc_pos(loc) / locs.size()
+	for i in locs.size():
+		var c: int = R.card_at(host.st, locs[i])
+		var ghost := CardFace.new()
+		ghost.setup(R.RANKS[R.rank(c)], R.SUITS[R.suit(c)], host.look)
+		ghost.focus_mode = Control.FOCUS_NONE
+		_plain(ghost)
+		root.add_child(ghost)
+		ghost.add_to_group("leaving_card")
+		_geo(ghost, loc_pos(locs[i]), Vector2(cw, ch))
+		ghost.pivot_offset = Vector2(cw, ch) / 2.0
+		ghost.z_index = 60 + i
+		var side := 0.0 if locs.size() == 1 else (i - 0.5) * cw * 0.7
+		var tw := ghost.create_tween()
+		if locs.size() > 1:
+			tw.tween_property(ghost, "position", middle + Vector2(side, 0), MEET_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(ghost, "position", middle + Vector2(side, -ch * 0.35), LEAVE_S).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(ghost, "modulate:a", 0.0, LEAVE_S)
+		tw.tween_callback(ghost.queue_free)
 
 
 func _geo(ctl: Control, pos: Vector2, size: Vector2) -> void:

@@ -1,11 +1,16 @@
 extends SceneTree
-## Winnable deals: the list is sorted and every listed deal re-solves; the boundary helpers
-## behave; a fresh install starts on the first winnable deal; the "Only winnable deals"
-## switch decides the next and previous deal numbers and persists across a reload; an old save
-## keeps its deal and loads with the switch on.
+## Winnable deals: the list is sorted, distinct and has its 1,734 entries; every sampled listed deal
+## is won by solver.gd within 12,000 positions and its line replays to a win; the boundary helpers
+## wrap as documented; a fresh install starts on the first winnable deal; the "Only winnable deals"
+## switch decides the next and previous deal numbers and persists across a reload; an old save keeps
+## its deal and loads with the switch on.
 const R = preload("res://scripts/rules.gd")
+const Solver = preload("res://scripts/solver.gd")
 const Winnable = preload("res://scripts/winnable_deals.gd")
 const SAVE := "user://pyramid_v1.json"
+const LIST_SIZE := 1734
+const SOLVE_LIMIT := 12000
+const WATCHDOG_S := 55.0
 var checks := 0
 var failures := 0
 
@@ -18,9 +23,9 @@ func expect(ok: bool, message: String) -> void:
 
 
 func _initialize() -> void:
-	var watchdog := create_timer(240.0)
-	watchdog.timeout.connect(func() -> void:
-		push_error("winnable watchdog")
+	create_timer(WATCHDOG_S).timeout.connect(func() -> void:
+		push_error("FAIL: winnable watchdog")
+		_clean()
 		quit(1))
 	call_deferred("_run")
 
@@ -49,12 +54,27 @@ func _scene() -> Node:
 	return s
 
 
+## True when solver.gd finds a win within SOLVE_LIMIT and the line it gives replays to a win.
+func _resolves(n: int) -> bool:
+	var s := Solver.new()
+	s.begin(R.deal(n))
+	if s.search(SOLVE_LIMIT) != Solver.WON:
+		return false
+	var cur := R.deal(n)
+	for m in s.line():
+		if not R.can_move(cur, m):
+			return false
+		cur = R.apply(cur, m)
+	return R.won(cur)
+
+
 func _run() -> void:
 	_clean()
 	root.size = Vector2i(414, 896)
 	var deals: Array = Winnable.DEALS
 	var last: int = deals[deals.size() - 1]
 	# The list itself.
+	expect(deals.size() == LIST_SIZE, "the winnable list has %d deals (%d)" % [LIST_SIZE, deals.size()])
 	var sorted := true
 	var distinct := true
 	var positive := true
@@ -64,25 +84,30 @@ func _run() -> void:
 			sorted = sorted and deals[i] > deals[i - 1]
 			distinct = distinct and deals[i] != deals[i - 1]
 	expect(sorted and distinct and positive, "the winnable list is sorted, distinct and starts at 1 or more")
-	# Every checked deal re-solves: the first 40 and 20 picked by a seeded RNG.
+	expect(deals[0] == 2, "the first winnable deal is 2 (%d)" % deals[0])
+	# Every sampled deal re-solves and replays: the first 60 listed, then 60 picked by a seeded RNG.
 	var picks: Array = []
-	for i in mini(40, deals.size()):
+	for i in mini(60, deals.size()):
 		picks.append(deals[i])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
-	for i in 20:
+	for i in 60:
 		picks.append(deals[rng.randi() % deals.size()])
 	var solved := 0
+	var unsolved: Array = []
 	for n in picks:
-		if not R.solve(R.deal(n), 30000).is_empty():
+		if _resolves(int(n)):
 			solved += 1
-	expect(solved == picks.size(), "every sampled winnable deal re-solves (%d of %d)" % [solved, picks.size()])
+		else:
+			unsolved.append(n)
+	expect(solved == picks.size(), "every sampled winnable deal is won within %d positions and replays (%d of %d, failed %s)" % [SOLVE_LIMIT, solved, picks.size(), str(unsolved)])
 	# Boundary helpers.
 	expect(Winnable.next_after(1) == deals[0], "next_after before the first deal is the first deal")
 	expect(Winnable.next_after(2) == 3, "next_after skips to the next listed deal")
 	expect(Winnable.next_after(6) == 8, "next_after skips the unlisted 7")
-	expect(Winnable.next_after(last) == last + 1, "next_after past the last deal is n + 1")
-	expect(Winnable.previous_before(1) == 1, "previous_before the first deal stays at 1")
+	expect(Winnable.next_after(last) == deals[0], "next_after the last deal starts again at the first")
+	expect(Winnable.previous_before(deals[0]) == deals[0], "previous_before the first deal stays where it is")
+	expect(Winnable.previous_before(1) == 1, "previous_before 1 stays at 1")
 	expect(Winnable.previous_before(3) == 2, "previous_before steps back to a listed deal")
 	expect(Winnable.previous_before(8) == 6, "previous_before skips the unlisted 7")
 	expect(Winnable.previous_before(last + 100) == last, "previous_before past the last deal is the last deal")
