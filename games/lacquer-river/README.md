@@ -2,7 +2,7 @@
 
 Xiangqi (Chinese chess) for people who like chess and may not read Chinese. Store name **Lacquer River: Chinese Chess**, `com.streamentry.lacquerriver`. Idea IR-026. Design, rules and code contracts: [DESIGN.md](DESIGN.md).
 
-1.0.0 (1). Engineering build until the store state in `store/release-status.csv` says otherwise. Age fit not validated; demand not validated.
+1.0.0 (1) is built and signed; no store record yet. Store state: `publishing_status.json`. Age fit not validated; demand not validated.
 
 ## What it is
 - Lacquer discs with pictures: helmet, fan, elephant, horse, wheel, cannon, spear and shield. Letters and Chinese characters are in the menu. Yours have eight petals, theirs two rings.
