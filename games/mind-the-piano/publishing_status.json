@@ -4,32 +4,32 @@
   "bundle_id": "com.streamentry.mindthepiano",
   "version": "1.0.0",
   "build": "1",
-  "commit": null,
-  "stage": "draft",
+  "commit": "48f07ad73333f0fc63326a23feaed5e1d2707999",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-31T01:00:00+07:00",
+  "updated_at": "2026-12-31T01:46:00+07:00",
   "stores": {
     "app_store": {
-      "status": "not_started",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "not_ready",
-      "reason": "New game, not built for the stores yet.",
-      "next_action": "Merge, build from main, create the record, submit.",
-      "owner_action_required": false,
+      "store_id": "6854301839",
+      "reason_code": null,
+      "reason": "Record created 2026-12-31. 1.0.0 (1) built from 48f07ad73 (PR 730, 8 of 8 checks green, merged as ffabac721), submission 3d5625a1-73c0-4ab5-af11-03ea4e6cc40c, WAITING_FOR_REVIEW, automatic release. 50 locales, eight pictures, header and search banners in the same review, review notes that name the usage statistics, free, 4+, iPhone only, all territories except mainland China. App Privacy published and read back: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as in the build's privacy manifest. The listing's support address is https://runlumi.app/games/about/ because the game's own page is merged but not deployed; the Support button in the game still opens that missing page. Not checked: any device or simulator, the sound by ear, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
+      "next_action": "Owner: approve the site deploy (npm run deploy in sites/puzzles). Then read Apple's answer, and set the support address to the game's own page with the next version.",
+      "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-31T01:00:00+07:00"
+      "checked_at": "2026-12-31T01:44:00+07:00"
     },
     "google_play": {
       "status": "not_started",
       "published": false,
       "store_id": null,
-      "reason_code": "not_ready",
-      "reason": "New game, not built for the stores yet.",
-      "next_action": "Merge, build from main, create the record, submit.",
+      "reason_code": "weekly_app_limit",
+      "reason": "Signed 1.0.0 (1) from 48f07ad73 is ready. Not tried: Play Console refused a new app for the weekly limit on 2026-12-30, and Persimmon Go, Turncoat Shogi, Ten Pair and Lacquer River are ahead. Not checked: any device or simulator, the sound by ear, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
+      "next_action": "After those four: create the app, then play_listing.py, play_bundle.py (STORE_VERSION=1.0.0), the declarations and Send for review.",
       "owner_action_required": false,
-      "retry_after": null,
-      "checked_at": "2026-12-31T01:00:00+07:00"
+      "retry_after": "2027-01-02",
+      "checked_at": "2026-12-31T01:44:00+07:00"
     }
   }
 }
