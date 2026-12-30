@@ -3,6 +3,8 @@ extends SceneTree
 ## screen and switched on, so a missing button would show as a game that cannot go on.
 const A = preload("res://scripts/partners/auction.gd")
 const SAVES := ["user://partners_v1.json", "user://partners_v1.json.tmp", "user://playtest_v1.json", "user://playtest_v1.json.tmp", "user://foundry_review_gate.json"]
+const BID_DEAL := 3
+const NO_BID_DEAL := 403
 var checks := 0
 var failures := 0
 
@@ -38,6 +40,12 @@ func _open() -> Node:
 	return scene
 
 
+## A new game from a known deal, so that a run does not depend on the clock.
+func _deal(room, seed_value: int) -> void:
+	room.rng.seed = seed_value
+	room.new_game()
+
+
 func _shown(scene: Node, text: String) -> Button:
 	for node in scene.find_children("*", "Button", true, false):
 		var b := node as Button
@@ -60,6 +68,11 @@ func _run() -> void:
 	var scene: Node = await _open()
 	var room = scene.room
 	expect(scene.mode == "partners" and room.visible and not scene.scroll.visible, "a new player starts with partners")
+	# About one deal in a hundred gives you no bid: you dealt, the other three pass and you must take it.
+	_deal(room, NO_BID_DEAL)
+	expect(room.st["phase"] == "trump" and room.status.text.begins_with("All passed. You dealt"), "a dealer left with the bid is told why: " + room.status.text)
+	expect(_shown(scene, "Spades") != null, "and can name trump")
+	_deal(room, BID_DEAL)
 	expect(room.status.text.begins_with("Bid what"), "the first tip shows at the first bid: " + room.status.text)
 
 	# Two whole games through visible controls.
