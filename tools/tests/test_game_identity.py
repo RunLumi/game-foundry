@@ -111,7 +111,7 @@ class GameIdentityTests(unittest.TestCase):
             typefaces[font] = slug
 
     def test_every_game_has_unique_name_and_config_version_5(self) -> None:
-        self.assertGreaterEqual(len(GAMES), 103)
+        self.assertGreaterEqual(len(GAMES), 104)
         seen: dict[str, str] = {}
         issues: list[str] = []
         for game in GAMES:

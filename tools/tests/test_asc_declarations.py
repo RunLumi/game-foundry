@@ -89,7 +89,7 @@ class ReleaseTypeTests(unittest.TestCase):
     def test_ios_export_presets_declare_non_exempt_encryption(self):
         missing = []
         presets = sorted((ROOT / "games").glob("*/export_presets.cfg"))
-        self.assertGreaterEqual(len(presets), 94)
+        self.assertGreaterEqual(len(presets), 95)
         for ep in presets:
             txt = ep.read_text(encoding="utf-8", errors="replace")
             if 'platform="iOS"' not in txt:
@@ -101,7 +101,7 @@ class ReleaseTypeTests(unittest.TestCase):
     def test_mobile_export_presets_core_invariants(self):
         import re
         presets = sorted((ROOT / "games").glob("*/export_presets.cfg"))
-        self.assertGreaterEqual(len(presets), 94)
+        self.assertGreaterEqual(len(presets), 95)
         issues = []
         for ep in presets:
             slug = ep.parent.name
