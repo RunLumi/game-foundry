@@ -12,7 +12,7 @@
     "keywords": "islands,sea,land,connected,logic,number,grid,puzzle,water",
     "support_url": "https://runlumi.app/games/nurikabe-bay/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "Hints now explain why the sea must stay joined, so every bay can be solved with a reason, not a reveal. Squares that break a rule are marked with \"!\". Restart can be undone. A tally shows how many islands are finished, and three short tips guide your first bay."
+    "release_notes": "Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "google_play": {
     "title": "Nurikabe Bay",
@@ -20,13 +20,14 @@
     "full_description": "Mark every square of a 4×4–6×6 bay as sea or land. Each numbered island has exactly that many squares and contains one clue, the sea forms a single connected body, and no 2×2 block may be all sea.\n\nTap a blank square to cycle sea, land and empty. Clue squares are fixed.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/nurikabe-bay/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.nurikabebay",
     "package_id": "com.streamentry.nurikabebay",
-    "version_name": "1.0.2",
-    "version_code": 9,
+    "version_name": "1.0.3",
+    "version_code": 10,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",

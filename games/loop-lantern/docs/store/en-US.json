@@ -11,7 +11,8 @@
     "description": "Draw one closed loop along the grid lines that never branches or crosses itself. Each numbered square tells you how many of its four sides the loop uses.\n\nTap a square, then press one of four large Top, Right, Bottom or Left buttons to add or remove that edge.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "keywords": "slitherlink,fences,edges,line,logic,number,grid,puzzle",
     "support_url": "https://runlumi.app/games/loop-lantern/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/"
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "release_notes": "Each number shows when it has exactly enough sides, or too many. Restart can be undone, a closed loop fills with lantern light, and new players get a short guide on the first board. New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "google_play": {
     "title": "Loop Lantern",
@@ -19,13 +20,14 @@
     "full_description": "Draw one closed loop along the grid lines that never branches or crosses itself. Each numbered square tells you how many of its four sides the loop uses.\n\nTap a square, then press one of four large Top, Right, Bottom or Left buttons to add or remove that edge.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/loop-lantern/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "Each number shows when it has exactly enough sides, or too many. Restart can be undone, a closed loop fills with lantern light, and new players get a short guide on the first board. New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.looplantern",
     "package_id": "com.streamentry.looplantern",
-    "version_name": "1.0.1",
-    "version_code": 8,
+    "version_name": "1.0.2",
+    "version_code": 9,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",

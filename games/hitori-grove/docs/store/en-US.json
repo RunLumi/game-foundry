@@ -11,7 +11,8 @@
     "description": "Shade squares so that no number appears more than once in any row or column among the unshaded squares. Shaded squares may never touch along an edge, and all unshaded squares must stay connected as one group.\n\nTap a numbered cell to cycle shade, keep note and unmarked.\n\n84 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "keywords": "shade,duplicates,repeated numbers,connected,logic,number,grid,puzzle",
     "support_url": "https://runlumi.app/games/hitori-grove/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/"
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "release_notes": "New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "google_play": {
     "title": "Hitori Grove",
@@ -19,13 +20,14 @@
     "full_description": "Shade squares so that no number appears more than once in any row or column among the unshaded squares. Shaded squares may never touch along an edge, and all unshaded squares must stay connected as one group.\n\nTap a numbered cell to cycle shade, keep note and unmarked.\n\n84 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/hitori-grove/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.hitorigrove",
     "package_id": "com.streamentry.hitorigrove",
-    "version_name": "1.0.0",
-    "version_code": 1,
+    "version_name": "1.0.3",
+    "version_code": 10,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",
