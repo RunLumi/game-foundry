@@ -412,25 +412,23 @@ func _play(levels: Array, number: int, max_turns: int = 800) -> Dictionary:
 
 
 func _computer() -> void:
-	AI.budget_ms = 80
-	for pair in [[0, 0], [1, 1], [2, 2], [0, 1], [1, 2], [2, 0]]:
+	for pair in [[0, 0], [1, 1], [2, 2], [0, 1], [1, 2], [2, 0], [3, 3], [3, 0]]:
 		var r := _play(pair, 100 + pair[0] * 10 + pair[1])
 		expect(r["st"]["phase"] == "over", "levels %s finish a game (%d turns)" % [pair, r["turns"]])
 		expect(r["bad"] == 0, "levels %s play only legal steps and use every die they can (%d problems)" % [pair, r["bad"]])
 		expect(R.valid(r["st"]), "levels %s end in a valid state" % [pair])
 	# Medium should beat random play most of the time.
 	var med_wins := 0
-	var games := 16
+	var games := 48
 	for i in games:
-		var levels := [1, 0] if i % 2 == 0 else [0, 1]
+		var levels := [2, 1] if i % 2 == 0 else [1, 2]
 		var r := _play(levels, 500 + i)
 		var w: int = int(r["st"]["winner"])
-		if levels[w] == 1:
+		if levels[w] == 2:
 			med_wins += 1
 	print("medium beat easy %d of %d" % [med_wins, games])
 	expect(med_wins >= int(games * 0.75), "medium beats easy in at least 75%% of games (%d of %d)" % [med_wins, games])
-	# Hard answers within a phone-friendly time at its full budget.
-	AI.budget_ms = 450
+	# Hard answers within a phone-friendly time.
 	var slow := 0
 	for number in [3, 8, 14, 21]:
 		var st := R.new_game(number)
@@ -438,7 +436,7 @@ func _computer() -> void:
 		for roll in [[3, 3], [6, 5], [4, 4], [2, 1], [6, 6]]:
 			var probe := R.with_roll(st, roll[0], roll[1])
 			var t0 := Time.get_ticks_msec()
-			var steps := AI.choose(probe, 2)
+			var steps := AI.choose(probe, 3)
 			slow = maxi(slow, Time.get_ticks_msec() - t0)
 			expect(not steps.is_empty(), "hard plays roll %s" % [roll])
 	print("hard slowest opening reply %d ms" % slow)

@@ -1,227 +1,136 @@
 extends RefCounted
-## The computer. Three levels, all playing legal full turns from rules.gd.
-##   easy   - plays a random legal step for each die.
-##   medium - looks at every full way to play the roll and keeps the best by a
-##            hand-made position score (hits, made points, lone checkers, progress).
-##   hard   - takes the best few of those and looks one reply further: for each of the
-##            21 rolls the player can throw, the player's best reply by the same score.
-##            It stops at a time budget so a phone answers well under a second.
+## The computer. Every level looks at every full way to play its roll and asks the judge
+## (judge.gd) how good each one leaves it. The levels differ only in how clearly they see:
+## each estimate is blurred by a fixed amount, from a lot (Beginner) to nothing (Hard).
 ## It plays from the visible position only and never reads the dice before they are thrown.
 
 const R = preload("res://scripts/rules.gd")
+const I18n = preload("res://scripts/i18n.gd")
+const Judge = preload("res://scripts/judge.gd")
 
-const LEVELS := ["Easy", "Medium", "Hard"]
-const TOP_FOR_REPLY := 4
-## Milliseconds the hard level may spend looking ahead. The scene lowers it in headless tests.
-static var budget_ms := 450
-
-
-# ── position score ──────────────────────────────────────────────────────────
-## Chance the other side hits a lone checker on my point p (about, from the dice odds).
-static func _hit_chance(opp: Array, p: int) -> float:
-	var q: int = 25 - p
-	var direct := {}
-	var indirect := false
-	for o in range(q + 1, 26):
-		if int(opp[o]) > 0:
-			var d: int = o - q
-			if d <= 6:
-				direct[d] = true
-			elif d <= 12:
-				indirect = true
-	var n := direct.size()
-	var pd := 0.0
-	if n == 1:
-		pd = 0.31
-	elif n == 2:
-		pd = 0.56
-	elif n == 3:
-		pd = 0.75
-	elif n >= 4:
-		pd = 0.86
-	var pi := 0.12 if indirect else 0.0
-	return 1.0 - (1.0 - pd) * (1.0 - pi)
+const LEVELS := ["Beginner", "Easy", "Medium", "Hard"]
+## Spread of the blur, in chances of winning. Measured in tests/test_levels.gd.
+const BLUR := [0.32, 0.13, 0.05, 0.0]
 
 
-static func _contact(me: Array, opp: Array) -> bool:
-	var top := 0
-	for p in range(25, 0, -1):
-		if int(me[p]) > 0:
-			top = p
-			break
-	if top == 0:
-		return false
-	for o in range(25, 0, -1):
-		if int(opp[o]) > 0:
-			return top > 25 - o
-	return false
-
-
-## How good the position is for the side whose row is `me`. Higher is better.
-static func evaluate(me: Array, opp: Array) -> float:
-	var s := float(R.pips(opp) - R.pips(me))
-	s += 0.8 * (int(me[0]) - int(opp[0]))
-	if not _contact(me, opp):
-		return s
-	var run := 0
-	var best_run := 0
-	for p in range(1, 25):
-		var c: int = me[p]
-		if c == 1:
-			s -= _hit_chance(opp, p) * (float(25 - p) + 10.0)
-		elif c >= 2:
-			s += 1.0
-			if p <= 6:
-				s += 3.0
-			elif p <= 12:
-				s += 2.0
-			elif p >= 19:
-				s += 2.0
-			if c > 4:
-				s -= 1.5 * (c - 4)
-		if c >= 2:
-			run += 1
-			best_run = maxi(best_run, run)
-		else:
-			run = 0
-	if best_run >= 3:
-		s += 3.0 * (best_run - 2)
-	s -= 12.0 * int(me[25])
-	s += 14.0 * int(opp[25])
-	return s
-
-
-static func _score_play(play: Dictionary, side: int) -> float:
-	var b: Array = play["st"]["b"]
-	return evaluate(b[side], b[1 - side])
-
-
-# ── choosing a turn ─────────────────────────────────────────────────────────
-## The steps to play for the side to move, in order.
-static func choose(st: Dictionary, level: int) -> Array:
-	if level <= 0:
-		return _random_turn(st)
-	var plays := R.plays(st)
-	if plays.is_empty():
-		return []
+## Every distinct way to play the roll, best first for the side to move:
+## [{steps, st, v}], where v is that side's chance to win afterwards.
+static func ranked(st: Dictionary) -> Array:
 	var side: int = st["turn"]
-	var scored: Array = []
-	for p in plays:
-		scored.append({"play": p, "score": _score_play(p, side)})
-	scored.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["score"] > b["score"])
-	if level == 1 or scored.size() == 1:
-		return scored[0]["play"]["steps"]
-	return _look_ahead(st, scored)["play"]["steps"]
-
-
-static func _random_turn(st: Dictionary) -> Array:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = hash([int(st["seed"]), int(st["rolls"]), 77])
 	var out: Array = []
-	var cur := st
-	while true:
-		var steps: Array = R.legal(cur)
-		if steps.is_empty():
-			break
-		var pick: Dictionary = steps[rng.randi_range(0, steps.size() - 1)]
-		out.append(pick)
-		cur = R.apply_step(cur, pick)
+	for p in R.plays(st):
+		var b: Array = p["st"]["b"]
+		out.append({"steps": p["steps"], "st": p["st"], "v": Judge.value(b[side], b[1 - side])})
+	out.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return x["v"] > y["v"])
 	return out
 
 
-## Re-ranks the best candidates by the average of the other side's best reply over all 21 rolls.
-static func _look_ahead(st: Dictionary, scored: Array) -> Dictionary:
-	var side: int = st["turn"]
-	var cands: Array = scored.slice(0, mini(TOP_FOR_REPLY, scored.size()))
-	var rolls: Array = []
-	for a in range(1, 7):
-		for b in range(a, 7):
-			rolls.append([a, b, 1.0 if a == b else 2.0])
-	rolls.sort_custom(func(x: Array, y: Array) -> bool: return x[2] > y[2])
-	var deadline := Time.get_ticks_msec() + budget_ms
-	var totals: Array = []
-	for c in cands:
-		totals.append(0.0)
-	var weight := 0.0
-	for r in rolls:
-		if Time.get_ticks_msec() > deadline and weight > 0.0:
-			break
-		var round_scores: Array = []
-		for c in cands:
-			round_scores.append(_reply_value(c["play"]["st"], side, int(r[0]), int(r[1])))
-		for i in cands.size():
-			totals[i] += round_scores[i] * float(r[2])
-		weight += float(r[2])
-	var best := 0
-	var best_val := -INF
-	for i in cands.size():
-		var v: float = totals[i] / weight + 0.15 * float(cands[i]["score"])
-		if v > best_val:
-			best_val = v
-			best = i
-	return cands[best]
-
-
-## My score after the other side throws a and b and plays its best reply.
-static func _reply_value(after_me: Dictionary, side: int, a: int, b: int) -> float:
-	if after_me["phase"] == "over":
-		return 1000.0
-	var their := R.with_roll(R.end_turn(after_me), a, b)
-	var replies := R.plays(their)
-	if replies.is_empty():
-		var bb: Array = after_me["b"]
-		return evaluate(bb[side], bb[1 - side])
-	var best_play: Dictionary = replies[0]
-	var best := -INF
-	for p in replies:
-		var pb: Array = p["st"]["b"]
-		var v := evaluate(pb[1 - side], pb[side])
-		if v > best:
-			best = v
-			best_play = p
-	var fb: Array = best_play["st"]["b"]
-	if best_play["st"]["phase"] == "over":
-		return -1000.0
-	return evaluate(fb[side], fb[1 - side])
+## The steps to play for the side to move, in order. `list` is ranked(st) when already known.
+static func choose(st: Dictionary, level: int, list: Array = []) -> Array:
+	var plays := list if not list.is_empty() else ranked(st)
+	if plays.is_empty():
+		return []
+	var blur: float = BLUR[clampi(level, 0, BLUR.size() - 1)]
+	if blur == 0.0 or plays.size() == 1:
+		return plays[0]["steps"]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([int(st["seed"]), int(st["rolls"]), int(st["turn"]), 77])
+	var best: Dictionary = plays[0]
+	var best_v := -INF
+	for p in plays:
+		var v: float = float(p["v"]) + rng.randfn(0.0, blur)
+		if v > best_v:
+			best_v = v
+			best = p
+	return best["steps"]
 
 
 # ── hint ────────────────────────────────────────────────────────────────────
-## The first step of the best medium-level play, with a one-sentence reason.
+## The first step of the strongest play the judge finds, with a one-sentence reason.
 static func hint(st: Dictionary) -> Dictionary:
-	var steps := choose(st, 1)
+	var steps := choose(st, LEVELS.size() - 1)
 	if steps.is_empty():
 		return {}
-	var s: Dictionary = steps[0]
+	return named(st, steps[0])
+
+
+static func named(st: Dictionary, s: Dictionary) -> Dictionary:
 	return {"from": s["from"], "to": s["to"], "die": s["die"], "why": explain(st, s)}
 
 
+## How many of the 36 throws let the other side hit my lone checker on point p. Checked against
+## a walk through the real rules in tests/test_hint_audit.gd.
+static func shots(me: Array, opp: Array, p: int) -> int:
+	var n := 0
+	for a in range(1, 7):
+		for b in range(1, 7):
+			var orders: Array = [[a, b], [b, a]] if a != b else [[a, a, a, a]]
+			if orders.any(func(o: Array) -> bool: return _order_hits(me, opp, 25 - p, o)):
+				n += 1
+	return n
+
+
+## Can the other side hit on its point `target` playing its dice in this order? Every checker on
+## the bar enters first; then one checker walks on, and none of its stops may be blocked.
+static func _order_hits(me: Array, opp: Array, target: int, order: Array) -> bool:
+	var o := opp.duplicate()
+	var used := 0
+	while int(o[25]) > 0:
+		if used == order.size():
+			return false
+		var enter: int = 25 - int(order[used])
+		if int(me[25 - enter]) >= 2:
+			return false
+		if enter == target:
+			return true
+		o[25] -= 1
+		o[enter] += 1
+		used += 1
+	var reach := 0
+	for k in range(used, order.size()):
+		reach += int(order[k])
+		var at := target + reach
+		if at > 24 or int(o[at]) == 0:
+			continue
+		var open := true
+		for j in range(used, k):
+			at -= int(order[j])
+			open = open and int(me[25 - at]) < 2
+		if open:
+			return true
+	return false
+
+
+## One true sentence about this step.
 static func explain(st: Dictionary, s: Dictionary) -> String:
 	var side: int = st["turn"]
 	var me: Array = st["b"][side]
 	var opp: Array = st["b"][1 - side]
 	var to: int = s["to"]
+	var from: int = s["from"]
 	if s["hit"]:
-		return "It hits the computer's lone checker and sends it to the bar."
+		return I18n.t("It hits the computer's lone checker and sends it to the bar.")
 	if to == 0:
-		return "It bears a checker off, which is progress that cannot be undone."
-	if s["from"] == R.BAR:
-		return "It brings your checker back in from the bar."
+		return I18n.t("It bears a checker off. That one is safe for good.")
+	if from == R.BAR:
+		return I18n.t("It brings your checker back in from the bar.")
 	if int(me[to]) == 1:
-		return "It makes a point: two checkers together cannot be hit."
+		return I18n.t("It makes a point: two checkers together cannot be hit.")
 	if int(me[to]) >= 2:
-		return "It adds to a point you already hold, which stays safe."
-	if int(me[s["from"]]) == 1 and to >= 1:
-		var left_alone := false
-		for p in range(1, 25):
-			if p != s["from"] and p != to and int(me[p]) == 1:
-				left_alone = true
-		if not left_alone:
-			return "It moves a lone checker with the least risk of a hit."
-	if to <= 6:
-		return "It brings a checker into your home board."
-	if int(s["from"]) >= 19:
-		return "It starts your furthest checker on its way home."
-	var blot_risk := _hit_chance(opp, to)
-	if blot_risk < 0.15:
-		return "It moves forward where the computer is unlikely to hit."
-	return "It makes progress and keeps your checkers close together."
+		return I18n.t("It joins a point you already hold, where it is safe.")
+	if int(me[from]) == 1 and shots(me, opp, from) > _shots_after(me, opp, from, to):
+		return I18n.t("It moves a lone checker to where fewer throws can hit it.")
+	if to <= 6 and from > 6:
+		return I18n.t("It brings a checker into your home board.")
+	if from >= 19 and from == Judge.rear(me):
+		return I18n.t("It starts your last checker on its way home.")
+	if _shots_after(me, opp, from, to) == 0:
+		return I18n.t("It moves forward to where no throw can hit it.")
+	return I18n.t("It takes a risk now for a better place later.")
+
+
+static func _shots_after(me: Array, opp: Array, from: int, to: int) -> int:
+	var after := me.duplicate()
+	after[from] -= 1
+	after[to] += 1
+	return shots(after, opp, to)
