@@ -789,5 +789,24 @@
       "path": "games/lacquer-river/fonts/Commissioner-Variable.ttf",
       "weight": 600
     }
+  },
+  "mind-the-piano": {
+    "name": "Mind the Piano",
+    "tagline": "Slide the furniture, free the piano",
+    "icon": "icon-v1.png",
+    "bg": "#1B3238",
+    "bg2": "#22383E",
+    "ink": "#FBF8F0",
+    "muted": "#C8D8D2",
+    "accent": "#E3C79A",
+    "photo": "store/assets/mind-the-piano/concepts/header-v1.png",
+    "display": {
+      "path": "games/mind-the-piano/fonts/PlayfairDisplay-Variable.ttf",
+      "weight": 700
+    },
+    "text": {
+      "path": "games/mind-the-piano/fonts/Jost-Variable.ttf",
+      "weight": 600
+    }
   }
 }

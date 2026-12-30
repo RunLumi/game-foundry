@@ -13,6 +13,7 @@ config/icon="res://icon.png"
 [autoload]
 
 FoundryTelemetry="*res://scripts/telemetry/telemetry.gd"
+FoundryAppleNet="*res://addons/foundry_apple_net/apple_net.gd"
 
 [display]
 

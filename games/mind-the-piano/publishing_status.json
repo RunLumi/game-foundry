@@ -1,0 +1,35 @@
+{
+  "product": "Mind the Piano: Slide Puzzle",
+  "type": "game",
+  "bundle_id": "com.streamentry.mindthepiano",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "draft",
+  "demand_validated": false,
+  "updated_at": "2026-12-31T01:00:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "not_ready",
+      "reason": "New game, not built for the stores yet.",
+      "next_action": "Merge, build from main, create the record, submit.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2026-12-31T01:00:00+07:00"
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "not_ready",
+      "reason": "New game, not built for the stores yet.",
+      "next_action": "Merge, build from main, create the record, submit.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2026-12-31T01:00:00+07:00"
+    }
+  }
+}

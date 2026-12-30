@@ -1281,6 +1281,14 @@
   "game.lacquer-river.blurb": {
    "en": "A free, offline game of xiangqi, or Chinese chess, for people who do not read Chinese and for people who want a clear board.",
    "text": "Trò chơi cờ tướng miễn phí và ngoại tuyến cho người không đọc được chữ Hán và người muốn bàn cờ rõ ràng."
+  },
+  "game.mind-the-piano.type": {
+   "en": "Sliding block puzzle",
+   "text": "Trò xếp trượt khối"
+  },
+  "game.mind-the-piano.blurb": {
+   "en": "A free, offline sliding block puzzle of the Klotski kind.",
+   "text": "Trò xếp trượt khối miễn phí kiểu Klotski, chơi được khi không có mạng."
   }
  }
 }

@@ -7,7 +7,7 @@
   "commit": "85a0c8397",
   "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-30T10:20:00+07:00",
+  "updated_at": "2026-12-30T23:57:00+07:00",
   "stores": {
     "app_store": {
       "status": "in_review",
@@ -24,12 +24,12 @@
       "status": "live",
       "published": true,
       "store_id": "com.streamentry.cribbagetable",
-      "reason_code": "needs_owner",
-      "reason": "1.0.1 (8) is live (read by API). 1.1.0 (10) is built and signed, not uploaded: Data safety still says that no data is collected, and Play Console is signed out. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
-      "next_action": "Owner: sign in to Play Console. Then correct Data safety and the privacy link, and send 1.1.0 (see the run log).",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.1.0 (10) is live: public store page read 2026-12-30. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
+      "next_action": "Read the first reviews and ratings.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-29T23:45:00+07:00"
+      "checked_at": "2026-12-30T23:57:00+07:00"
     }
   }
 }

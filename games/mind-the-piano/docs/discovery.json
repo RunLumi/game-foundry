@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "game_slug": "mind-the-piano",
+  "stage": "draft",
+  "player_job": "Clear one sliding-block room at a time, offline, with pieces that are easy to tell apart, a hint that says how far the door is, and no advertisement, timer or account.",
+  "distinctness": "Our only game with unequal blocks and an escape goal. Closest sibling: Sliding Tiles (put numbers in order with one empty square). Furniture on a floor plan instead of planks, corner-shaped pieces, pillars, doors in all four walls, an exact distance-to-the-door hint, and rooms that build up six real piano pieces. Risk: many Klotski apps came out in autumn 2026, and Apple rejected some of our games under 4.3(a) on 2026-12-16.",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "klotski",
+      "secondary_queries": [
+        "sliding block puzzle",
+        "klotski offline"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB), first two pages per app",
+        "observed_on": "2026-12-31",
+        "metric": "'klotski' order: Math Klotski 0 ratings; Klotski (A. Berson) 13 at 4.08; Unblock Me 42,328 at 4.84; Klotski puzzle game 59 at 4.64; Number Klotski 1; 'klotski offline' returns general apps from the second result on. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "The feed returned 26 reviews for seven direct rivals, two of them with 1 to 3 stars, both for Klotski Sliding Puzzle in March 2020 and both about an ad after every level. This is thin evidence. Reviews of Unblock Me were not read.",
+        "gap": "Hypothesis, untested: furniture that can be told apart, an exact hint that first gives only the distance, music as progress, no ads. Behind: number of levels, ratings, level editor, daily content, any player evidence. At least nine Klotski apps with 0 to 5 ratings appeared in the US results."
+      },
+      "metadata_file": "games/mind-the-piano/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "60 rooms in six chapters, the first three moves, the last ninety",
+      "build_evidence": "data/rooms.json",
+      "test_evidence": "tools/verify_rooms.py; tests/test_rules.gd"
+    },
+    {
+      "claim": "The hint knows the fewest moves from where you are and never moves anything",
+      "build_evidence": "scripts/guide.gd; data/rooms.bin",
+      "test_evidence": "tests/test_guide.gd; tests/test_scene.gd"
+    },
+    {
+      "claim": "Every room can be solved from any position you can reach",
+      "build_evidence": "scripts/rules.gd (moves can be reversed)",
+      "test_evidence": "tests/test_rules.gd; tests/test_guide.gd"
+    },
+    {
+      "claim": "A cleared room prints and plays the next bar",
+      "build_evidence": "scripts/main.gd; scripts/stave.gd; scripts/music.gd",
+      "test_evidence": "tests/test_music.gd; tests/test_score.gd; captures"
+    },
+    {
+      "claim": "Tap or drag; round a corner is one move",
+      "build_evidence": "scripts/board.gd; scripts/rules.gd",
+      "test_evidence": "tests/test_drag.gd; tests/test_scene.gd"
+    },
+    {
+      "claim": "Nothing is locked; no timer, move limit or stars",
+      "build_evidence": "scripts/rooms_sheet.gd",
+      "test_evidence": "tests/test_scene.gd"
+    },
+    {
+      "claim": "Undo goes back as far as you like",
+      "build_evidence": "scripts/main.gd on_undo",
+      "test_evidence": "tests/test_scene.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-03-31",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

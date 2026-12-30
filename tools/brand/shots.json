@@ -1218,5 +1218,39 @@
    "late+chinese+day",
    "Or the characters you grew up with"
   ]
- ]
+ ],
+ "mind-the-piano": [
+  [
+    "pick+day",
+    "Slide the furniture, free the piano"
+  ],
+  [
+    "solved+day",
+    "Every room you clear plays a bar"
+  ],
+  [
+    "hint2+day",
+    "A hint that knows the way out"
+  ],
+  [
+    "rooms+day",
+    "60 rooms that become sheet music"
+  ],
+  [
+    "mid+day",
+    "Corner sofas and tight corners"
+  ],
+  [
+    "hard+day",
+    "The last room takes ninety moves"
+  ],
+  [
+    "late+dusk+large",
+    "Dusk, larger text, no timer"
+  ],
+  [
+    "room30+ja+day",
+    "Menus and help in 37 languages"
+  ]
+  ]
 }
