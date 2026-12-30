@@ -89,7 +89,7 @@ static func control_font(item: Control, base_px: int = BUTTON_PX) -> void:
 
 
 static func ink_text(item: Control, ink: Color = INK) -> void:
-	for mode in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+	for mode in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		item.add_theme_color_override(mode, ink)
 	item.add_theme_color_override("font_disabled_color", INK_MUTED)
 

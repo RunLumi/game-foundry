@@ -7,6 +7,7 @@ const Display = preload("res://scripts/kit/display.gd")
 const NORMAL := 4.5
 const LARGE := 3.0
 const HIGH := 7.0
+const SWITCH_INKS: Array[StringName] = [&"font_color", &"font_pressed_color", &"font_hover_color", &"font_hover_pressed_color", &"font_focus_color"]
 var checks: int = 0
 var failures: int = 0
 
@@ -24,6 +25,23 @@ func _initialize() -> void:
 		push_error("contrast test watchdog")
 		quit(1))
 	call_deferred("_run")
+
+
+## A switch draws its label in another colour when it is on, hovered or focused. Every one of
+## them must read on the menu sheet, not only the resting colour.
+func _check_switch_labels(scene: Node) -> void:
+	scene.sheets.open_menu()
+	for i in range(6):
+		await process_frame
+	var switches := scene.find_children("*", "CheckButton", true, false)
+	expect(switches.size() >= 5, "the menu shows its switches (%d)" % switches.size())
+	for node in switches:
+		var button := node as CheckButton
+		button.set_pressed_no_signal(true)
+		var sheet := Display.background(button)
+		for state in SWITCH_INKS:
+			var r := Display.ratio(button.get_theme_color(state), sheet)
+			expect(r >= NORMAL, "switch \"%s\" %s reads on the sheet (%.2f:1)" % [button.text, state, r])
 
 
 func _run() -> void:
@@ -45,6 +63,7 @@ func _run() -> void:
 	await process_frame
 	var restored := Display.contrast_failures(scene, NORMAL, LARGE)
 	expect(restored.size() == low.size(), "turning High contrast off restores the design colours")
+	await _check_switch_labels(scene)
 	scene.queue_free()
 	await process_frame
 	Display.clear_saved()
