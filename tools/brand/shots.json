@@ -229,24 +229,36 @@
  ],
  "checkers-porch": [
   [
+   "mid",
+   "Six levels, beginner to expert"
+  ],
+  [
+   "loss",
+   "Lost? See where you were still level"
+  ],
+  [
+   "back",
+   "Play on with the better move"
+  ],
+  [
+   "menu",
+   "Pick a neighbour who fits"
+  ],
+  [
    "two",
    "Two players on one phone"
   ],
   [
-   "mid",
-   "Or play June, Walt or Rosa"
-  ],
-  [
    "jump",
-   "When a jump is open, you are told"
+   "Required jumps, or your choice"
   ],
   [
    "help",
    "Rules and a key, one tap away"
   ],
   [
-   "menu",
-   "Larger text. High contrast. No ads."
+   "win",
+   "No ads, no timer, plays offline"
   ]
  ],
  "ledger-math": [

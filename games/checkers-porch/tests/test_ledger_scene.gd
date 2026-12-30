@@ -68,14 +68,14 @@ func _run() -> void:
 	var text := _sheet_text(scene)
 	expect(text.contains("New on the ledger: First win, Beat June."), "the result card names the new milestones")
 	var buttons := _sheet_buttons(scene)
-	expect(buttons.has("Play Walt next"), "the result card offers Play Walt next")
+	expect(buttons.has("Play Hank next"), "the result card offers Play Hank next")
 	expect(buttons.has("Play again") and buttons.has("Choose a neighbour"), "Play again and Choose a neighbour stay on the card")
 
 	var saved: Dictionary = scene.read_data()
 	expect(int(saved.get("best_kings", -1)) == 2, "best_kings is persisted")
-	scene.play_next(1)
+	scene.play_next(5)
 	await _settle(2)
-	expect(scene.opponent == 1 and scene.next_opponent == 1 and not scene.over, "Play Walt next starts a game against Walt")
+	expect(scene.opponent == 5 and scene.next_opponent == 5 and not scene.over, "Play Hank next starts a game against Hank")
 	expect(scene.sheet_layer.get_child_count() == 0, "starting the next game closes the result card")
 	await _free(scene)
 
