@@ -11,7 +11,8 @@
     "description": "Place lamps on boards from 4×4 to 7×7 so that every open cell is lit, no two lamps shine on each other, and each numbered wall touches exactly that many lamps.\n\nTap an open cell to cycle through lamp, cross note and empty; lit cells are highlighted as you go.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "keywords": "light up,lamp,bulb,illuminate,logic,grid,puzzle,wall numbers",
     "support_url": "https://runlumi.app/games/akari-evening/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/"
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "release_notes": "Placed lamps are now drawn shapes, so they show on every phone. New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "google_play": {
     "title": "Akari Evening",
@@ -19,7 +20,8 @@
     "full_description": "Place lamps on boards from 4×4 to 7×7 so that every open cell is lit, no two lamps shine on each other, and each numbered wall touches exactly that many lamps.\n\nTap an open cell to cycle through lamp, cross note and empty; lit cells are highlighted as you go.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/akari-evening/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "Placed lamps are now drawn shapes, so they show on every phone. New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.akarievening",

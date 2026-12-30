@@ -11,7 +11,7 @@
     "promotional_text": "A reservation book is missing a line. Read the clues, rule out squares in red pencil, confirm the match, and close the case.",
     "description": "Small, gentle mysteries solved by careful reasoning: a tea room's missing reservation, a forgotten parcel, the morning ferry. There's no crime and no clock.\n\nEach case is a logic grid. Tap a square once to rule it out with a red-pencil cross, and again to confirm a match with a violet tick. Auto-cross marks the rest of the row and column for you, and you can switch it off if you prefer to do it by hand. Tap a clue to strike it off when you've used it. When every row is confirmed, the case closes with a stamp and a one-line summary of what happened.\n\n• 24 original case files: 12 introductory three-person cases and 12 four-person cases\n• Every case has exactly one solution\n• Check tells you how many confirmed squares disagree with the clues, without saying which\n• Hint points to one clue or square and explains why; it never fills in an answer\n• Every case saves on its own in your Casebook\n• Large squares and readable clue text, with Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nThe cases and clues are in English.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "keywords": "logic grid,deduction,puzzle,zebra puzzle,riddle,brain teaser,clues,detective,offline",
-    "release_notes": "First release: 24 original case files, a large deduction grid, strikeable clues and hints that explain rather than solve.",
+    "release_notes": "Hints now name the clues that force a square. Check also counts your pencil crosses, and the casebook names today's file. New sounds. Labels on switches are easier to read. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default.",
     "support_url": "https://runlumi.app/games/daily-logic-mystery/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "review_items": {
@@ -26,13 +26,14 @@
     "full_description": "Small, gentle mysteries solved by careful reasoning: a tea room's missing reservation, a forgotten parcel, the morning ferry. There's no crime and no clock.\n\nEach case is a logic grid. Tap a square once to rule it out with a red-pencil cross, and again to confirm a match with a violet tick. Auto-cross marks the rest of the row and column for you, and you can switch it off if you prefer to do it by hand. Tap a clue to strike it off when you've used it. When every row is confirmed, the case closes with a stamp and a one-line summary of what happened.\n\n• 24 original case files: 12 introductory three-person cases and 12 four-person cases\n• Every case has exactly one solution\n• Check tells you how many confirmed squares disagree with the clues, without saying which\n• Hint points to one clue or square and explains why; it never fills in an answer\n• Every case saves on its own in your Casebook\n• Large squares and readable clue text, with Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nThe cases and clues are in English.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/daily-logic-mystery/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "Hints now name the clues that force a square. Check also counts your pencil crosses, and the casebook names today's file. New sounds. Labels on switches are easier to read. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.dailylogicmystery",
     "package_id": "com.streamentry.dailylogicmystery",
-    "version_name": "1.0.1",
-    "version_code": 8,
+    "version_name": "1.0.2",
+    "version_code": 9,
     "price": "free",
     "territories": "all available — English-language clues",
     "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling) — owner to confirm",

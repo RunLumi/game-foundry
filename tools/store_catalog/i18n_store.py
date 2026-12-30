@@ -30,6 +30,12 @@ def translations(game: Game) -> dict[str, dict]:
     return out
 
 
+def whats_new(t: dict, meta: dict, is_update: bool) -> dict:
+    """The "What's New" field: translated when there is one, else the English notes."""
+    notes = t.get("release_notes") or meta["apple"].get("release_notes")
+    return {"whatsNew": notes} if is_update and notes else {}
+
+
 def apple(game: Game, app_id: str) -> str:
     import asc_client as asc
     meta = game.metadata()
@@ -63,7 +69,7 @@ def apple(game: Game, app_id: str) -> str:
                                 asc.get(f"/v1/appStoreVersions/{ver}/appStoreVersionLocalizations?limit=200")["data"]}
                 va = {"description": t["description"], "keywords": t["keywords"],
                       **({"promotionalText": t["promotional_text"]} if t.get("promotional_text") else {}),
-                      **({"whatsNew": t["release_notes"]} if is_update and t.get("release_notes") else {}),
+                      **whats_new(t, meta, is_update),
                       "supportUrl": meta["apple"]["support_url"],
                       "marketingUrl": "https://runlumi.app/games/"}
                 if loc in have_ver:

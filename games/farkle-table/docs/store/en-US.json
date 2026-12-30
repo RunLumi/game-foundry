@@ -11,7 +11,7 @@
     "promotional_text": "Roll six ivory dice, set aside the scorers, then push your luck or bank. Every score is explained, and the computer plays fair.",
     "description": "Farkle the way it's played at a friend's kitchen table: six ivory dice on green felt, clear scores and an honest opponent.\n\nRoll the dice and set aside the ones that score. Then decide whether to push your luck and roll the rest, or bank this turn's points. Roll no scoring dice and you Farkle, losing the turn's points. Score with all six and you get hot dice: roll all six again.\n\n• Play the computer or pass the phone to a second player\n• Three computer temperaments, Careful, Steady and Bold, described in plain words. The computer uses its own rolls and the public score, and never gets better dice.\n• A quick match to 3,000 or a classic match to 10,000\n• Every selection shows its points, with a score guide always available\n• Optional exact odds of a no-score roll, off by default\n• Leave in the middle of a turn and come back to the same dice\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nHouse rules are listed in the score guide. There's no money, no chips, no wagers and no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "keywords": "dice,10000,zilch,greed,hot dice,family,offline,board game,score",
-    "release_notes": "First release: solo or two-player Farkle with three computer temperaments, quick and classic matches, and clear scoring help.",
+    "release_notes": "New: ask the table for advice. It names the best dice to keep, whether to bank or roll, and the exact risk. A roll with no score now tells you how likely it was. The menu counts your wins against each opponent. New sounds. Labels on switches are easier to read. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default.",
     "support_url": "https://runlumi.app/games/farkle-table/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "review_items": {
@@ -26,13 +26,14 @@
     "full_description": "Farkle the way it's played at a friend's kitchen table: six ivory dice on green felt, clear scores and an honest opponent.\n\nRoll the dice and set aside the ones that score. Then decide whether to push your luck and roll the rest, or bank this turn's points. Roll no scoring dice and you Farkle, losing the turn's points. Score with all six and you get hot dice: roll all six again.\n\n• Play the computer or pass the phone to a second player\n• Three computer temperaments, Careful, Steady and Bold, described in plain words. The computer uses its own rolls and the public score, and never gets better dice.\n• A quick match to 3,000 or a classic match to 10,000\n• Every selection shows its points, with a score guide always available\n• Optional exact odds of a no-score roll, off by default\n• Leave in the middle of a turn and come back to the same dice\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nHouse rules are listed in the score guide. There's no money, no chips, no wagers and no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/farkle-table/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "New: ask the table for advice. It names the best dice to keep, whether to bank or roll, and the exact risk. A roll with no score now tells you how likely it was. The menu counts your wins against each opponent. New sounds. Labels on switches are easier to read. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.farkletable",
     "package_id": "com.streamentry.farkletable",
-    "version_name": "1.0.1",
-    "version_code": 8,
+    "version_name": "1.0.2",
+    "version_code": 9,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling) — owner to confirm",

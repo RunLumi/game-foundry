@@ -11,7 +11,7 @@
     "promotional_text": "Each answer sends its letters up into a hidden note. Guess the note's words to crack the remaining clues, then keep it in your Notebook.",
     "description": "A gentle word puzzle with a secret to uncover. Each answer you type sends its letters up into a hidden note, and once a few words show, you can start guessing the note itself to help with the clues you haven't solved.\n\nPick a clue, type with the large keyboard, and watch the linked letters appear in the note. Move between clues with the clue bar above the keyboard, or tap any clue in the list. When the note is complete, it's revealed in full and kept in your Notebook to reread whenever you like.\n\n• 12 original mini acrostics with short, warm notes\n• Letters link both ways: tap a letter in the note to jump to its clue\n• Check marks the letters that need another look, without giving the answer\n• Undo and clear, with no timer and no penalties\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nThe puzzles are in English.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "keywords": "word puzzle,crossword,hidden quote,clues,anagram,letters,vocabulary,offline,large print",
-    "release_notes": "First release: 12 original mini acrostics, a clue bar with a large keyboard, and a Notebook of revealed notes.",
+    "release_notes": "A gentle Hint adds the next letter of the open clue. Finishing a clue moves you to the next one, and the Notebook shows all 12 notes with your progress. New sounds. Labels on switches are easier to read. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default.",
     "support_url": "https://runlumi.app/games/acrostic-notes/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "review_items": {
@@ -26,13 +26,14 @@
     "full_description": "A gentle word puzzle with a secret to uncover. Each answer you type sends its letters up into a hidden note, and once a few words show, you can start guessing the note itself to help with the clues you haven't solved.\n\nPick a clue, type with the large keyboard, and watch the linked letters appear in the note. Move between clues with the clue bar above the keyboard, or tap any clue in the list. When the note is complete, it's revealed in full and kept in your Notebook to reread whenever you like.\n\n• 12 original mini acrostics with short, warm notes\n• Letters link both ways: tap a letter in the note to jump to its clue\n• Check marks the letters that need another look, without giving the answer\n• Undo and clear, with no timer and no penalties\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nThe puzzles are in English.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/acrostic-notes/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "A gentle Hint adds the next letter of the open clue. Finishing a clue moves you to the next one, and the Notebook shows all 12 notes with your progress. New sounds. Labels on switches are easier to read. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.acrosticnotes",
     "package_id": "com.streamentry.acrosticnotes",
-    "version_name": "1.0.1",
-    "version_code": 8,
+    "version_name": "1.0.2",
+    "version_code": 9,
     "price": "free",
     "territories": "all available — English-language puzzles",
     "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling) — owner to confirm",

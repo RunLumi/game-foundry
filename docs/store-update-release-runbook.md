@@ -65,7 +65,9 @@ python3 tools/store_catalog/play_publish.py --status completed --version-code 9 
   --notes "<same truthful release notes>" <slug>
 ```
 
-This opens one edit, refreshes the en-US listing and graphics from `$STORE_OUT/<slug>/play` and `$STORE_OUT/<slug>/shots/play`, uploads the AAB, sets the production track and commits. `--status completed` sends it to review. If the service account gets HTTP 403, the owner must grant it release permission for that app in Play Console.
+For an update of a live game prefer `python3 tools/store_catalog/play_update.py <slug>`: it sends every language of the listing text and the build in one edit, so a page never says "no data collection" next to a build that sends statistics. It leaves pictures alone and refuses a bundle without telemetry config. Send `play_data_safety.py --send <slug>` first.
+
+`play_publish.py` opens one edit, refreshes the en-US listing and graphics from `$STORE_OUT/<slug>/play` and `$STORE_OUT/<slug>/shots/play`, uploads the AAB, sets the production track and commits. `--status completed` sends it to review. If the service account gets HTTP 403, the owner must grant it release permission for that app in Play Console.
 
 ## 6. Record
 
