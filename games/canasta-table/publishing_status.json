@@ -7,18 +7,18 @@
   "commit": "1d81db429",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-27T07:05:00+07:00",
+  "updated_at": "2026-12-30T10:20:00+07:00",
   "stores": {
     "app_store": {
-      "status": "not_submitted",
+      "status": "in_review",
       "published": false,
       "store_id": "6846770148",
-      "reason_code": "owner_action",
-      "reason": "Build 2 is uploaded and VALID; version 1.1.0 is open with 50 locales and new pictures, not submitted. 1.0.0 (1) is live and was declared Data Not Collected. 1.1.0 is the first Canasta build with usage statistics, so App Privacy must change before it is submitted, and only a signed-in owner can do that. Not checked: a real device, players, native review of translations.",
-      "next_action": "Owner: sign in to App Store Connect and publish App Privacy (Product Interaction, Device ID, Coarse Location; analytics; not linked; no tracking). Then run asc_submit.py with STORE_VERSION=1.1.0.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.1.0 (2) was submitted on 2026-12-30 after App Privacy was published (coarse location, device ID, product interaction; analytics, not linked, no tracking); read back WAITING_FOR_REVIEW. 1.0.0 (1) is live. Not checked: a real device, players, native review of translations.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-26T02:05:00+07:00"
+      "checked_at": "2026-12-30T10:20:00+07:00"
     },
     "google_play": {
       "status": "in_review",

@@ -7,18 +7,18 @@
   "commit": "e75b5f511",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-27T02:30:00+07:00",
+  "updated_at": "2026-12-30T10:20:00+07:00",
   "stores": {
     "app_store": {
-      "status": "uploaded",
+      "status": "in_review",
       "published": false,
       "store_id": "6841287404",
-      "reason_code": "owner_sign_in",
-      "reason": "1.1.0 (10) is uploaded, attached and complete except App Privacy, which still describes 1.0.1. 1.0.1 (8) is live. Not checked: a simulator, a real device, players, native review of translations.",
-      "next_action": "Owner signs in to App Store Connect; then change App Privacy and run asc_submit.py.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.1.0 (10) was submitted on 2026-12-30 after App Privacy was published (coarse location, device ID, product interaction; analytics, not linked, no tracking); read back WAITING_FOR_REVIEW. 1.0.1 (8) is live. Not checked: a real device, players, native review of translations.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-27T02:30:00+07:00"
+      "checked_at": "2026-12-30T10:20:00+07:00"
     },
     "google_play": {
       "status": "in_review",
