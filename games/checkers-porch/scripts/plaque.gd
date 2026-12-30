@@ -30,6 +30,8 @@ func build(page: Control, f_display: Font, f_ui: Font, f_ui_bold: Font) -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		# "June · …" starts with Latin letters; the line still runs the way the language does.
 		l.text_direction = Control.TEXT_DIRECTION_INHERITED
+	title.clip_text = true  # a name never pushes the page off the screen
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 
 ## head is the name, detail the temperament or colour; on_board and taken_count feed the copy.
@@ -45,6 +47,9 @@ func show_text(head: String, detail: String, on_board: int, taken_count: int, co
 	if compact:
 		title.text += " · " + took
 		Fit.text(title, title.text, 20, wide)
+		if Fit.width(title, title.text) > wide:  # a wide script at 16 px: the count goes, the board shows it
+			title.text = "%s · %s" % [head, detail]
+			Fit.text(title, title.text, 20, wide)
 		return
 	sub.text = I18n.t("On the board: %d") % on_board
 	taken.text = took
