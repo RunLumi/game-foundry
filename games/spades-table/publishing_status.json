@@ -7,18 +7,18 @@
   "commit": "13fffb5b2",
   "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-29T22:06:00+07:00",
+  "updated_at": "2026-12-30T23:59:00+07:00",
   "stores": {
     "app_store": {
-      "status": "rejected",
+      "status": "in_review",
       "published": true,
       "store_id": "6846689756",
-      "reason_code": "needs_owner",
-      "reason": "1.0.0 is live. 1.0.1 was rejected on 2026-12-22 under guideline 2.3.6 (read as simulated gambling). 1.1.0 (4) is uploaded, valid, attached and has its texts, pictures and review notes; it is not submitted. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
-      "next_action": "Owner: decide whether to keep 'no simulated gambling' and explain it to App Review, or change the age rating; sign in to App Store Connect. Then publish App Privacy (coarse location, device ID, product interaction) and submit with STORE_VERSION=1.1.0.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.0.0 is live. 1.1.0 (4) was submitted on 2026-12-30 (submission 679fa8a1) and is waiting for review. 1.0.1 was rejected on 2026-12-22 under guideline 2.3.6 (read as simulated gambling); the owner chose to keep the 'no simulated gambling' answer, and the review notes explain that a bid is not a bet. App Privacy is published. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
+      "next_action": "Wait for App Review. If it is rejected again under 2.3.6, the owner decides the age rating.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-28T00:29:00+07:00"
+      "checked_at": "2026-12-30T23:59:00+07:00"
     },
     "google_play": {
       "status": "live",
