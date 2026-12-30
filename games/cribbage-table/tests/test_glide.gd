@@ -4,6 +4,8 @@ extends SceneTree
 const Display = preload("res://scripts/kit/display.gd")
 const SCREENS := ["deal", "throw", "mid", "show", "counted", "last"]
 const ROUNDS := 12
+## The crib is a fanned pile: its fourth card lies 3 x 1.2 px beside the first, 2 px from the edge.
+const PILE_FAN := 3.0 * 1.2 - 2.0
 var checks := 0
 var failures := 0
 
@@ -33,6 +35,11 @@ func _run() -> void:
 			scene.qa_mode(m)
 			await process_frame
 			_check(scene, "%dx%d %s" % [size.x, size.y, m])
+			if m == "mid":  # the deal is random: look at the crib on both sides
+				for owner in [0, 1]:
+					scene.dealer = owner
+					scene.layout.place_all()
+					_check(scene, "%dx%d %s, crib of %d" % [size.x, size.y, m, owner])
 		for i in ROUNDS:
 			_grow_at_the_edge(scene, "%dx%d round %d" % [size.x, size.y, i], i)
 	print("test_glide: %d checks, %d failures" % [checks, failures])
@@ -60,5 +67,5 @@ func _check(scene: Node, where: String) -> void:
 
 func _check_card(scene: Node, c: int, where: String) -> void:
 	var f: Control = scene.faces[c]
-	expect(f.position.x >= -1.0 and f.position.x + f.size.x <= scene.table.size.x + 1.0,
+	expect(f.position.x >= -0.1 and f.position.x + f.size.x <= scene.table.size.x + PILE_FAN + 0.1,
 		"%s: card %d lies on the table (x %.0f..%.0f of %.0f)" % [where, c, f.position.x, f.position.x + f.size.x, scene.table.size.x])
