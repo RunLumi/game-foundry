@@ -1,6 +1,6 @@
 extends SceneTree
 ## Jump feel ("A jump you can follow"):
-##   - legal landing and selected marble have non-colour glyphs (◌ / ◉);
+##   - legal landing and selected marble have non-colour glyphs (+ / ◉);
 ##   - the selected cell keeps its brass look under hover and pressed states;
 ##   - a jump updates state synchronously, then every cell ends exactly at rest;
 ##   - reduced motion creates no jump tweens and leaves cells at rest at once;
@@ -73,7 +73,7 @@ func run() -> void:
 	scene.tap(m.x)
 	var sel: Button = scene.cells[m.x]
 	var land: Button = scene.cells[m.y]
-	expect(land.text.contains("◌"), "legal landing cell shows ◌ (text: %s)" % land.text)
+	expect(land.text.contains("+"), "legal landing cell shows + (text: %s)" % land.text)
 	expect(sel.text.contains("◉"), "selected marble shows ◉ (text: %s)" % sel.text)
 	expect(land.accessibility_name.contains("you can land here"), "landing cell has an accessible name saying so")
 	expect(sel.accessibility_name.contains("selected"), "selected cell has an accessible name saying so")

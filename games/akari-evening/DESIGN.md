@@ -21,7 +21,7 @@ Palette is a dusk room lit by one lamp: the frame is night ink, unlit squares ar
 | `surface` | `#2F3347` | Unlit open squares (dim slate) |
 | `tonal` | `#D8CDB4` | Undo, the one tonal button: soft warm fill, `ink` label |
 | `lit` | `#696763` | Squares lit by a lamp, no lamp on them (slate with candle gold mixed in) |
-| `lamp` | `#F1DFA6` | Lamp square (candle gold), drawn with a ☀ and a gold halo |
+| `lamp` | `#F1DFA6` | Lamp square (candle gold), drawn with a sun shape and a gold halo |
 | `wall` | `#F6F1E3` | Wall block (paper), number in `ink` |
 | `ink` | `#1C1A2B` | Text on light fills (lamp, wall, accent, disabled wall number) |
 | `paper` | `#F6F1E3` | Text on dark (rules, title, status, numbers on slate) |
@@ -29,7 +29,7 @@ Palette is a dusk room lit by one lamp: the frame is night ink, unlit squares ar
 | `accent` | `#AD7B3C` | Primary button fill, hint status text, active border |
 | `accent_ink` | `#1C1A2B` | Text on accent |
 | `success` | `#9BE3B9` | Solved status text (always with a check mark ✓) |
-| `error` | `#F5A8A2` | Violation status text (always with a warning sign ⚠ and text) |
+| `error` | `#F5A8A2` | Violation status text (always starts with "!" and has text) |
 | `focus` | `#F6F1E3` | 3 px keyboard focus ring |
 | `disabled_bg` | `#3A3E52` | Disabled buttons (label `ink_muted`) |
 
@@ -41,7 +41,7 @@ Palette is a dusk room lit by one lamp: the frame is night ink, unlit squares ar
 - `ink` on `tonal`: about 10.8:1 (Undo label)
 - `focus` on `bg`: about 15.8:1 (the ring is non-text, still at 3:1 or more)
 
-**State is never color-only.** Lamp = ☀ glyph on a gold square with a halo; cross note = × glyph; wall = solid paper block with its number; lit with no lamp = warm square with a • dot and a faint halo (dark = slate, no mark), and the progress text counts lit squares; solved = ✓ text; violation = ⚠ text; focus = thick ring. In grayscale the lamp and wall are the two light shapes, told apart by their glyph and number.
+**State is never color-only.** Lamp = drawn sun on a gold square with a halo; cross note = × glyph; wall = solid paper block with its number; lit with no lamp = warm square with a • dot and a faint halo (dark = slate, no mark), and the progress text counts lit squares; solved = ✓ text; violation = text that starts with "!"; focus = thick ring. In grayscale the lamp and wall are the two light shapes, told apart by their glyph and number.
 
 ## 3. Typography scale
 
@@ -54,7 +54,7 @@ Palette is a dusk room lit by one lamp: the frame is night ink, unlit squares ar
 | Button label | 17 px | Bold | min 54 px tall |
 | Caption / hint | 16 px | Regular | `ink_muted` |
 | Cell digit (wall) | 19 px | Bold | fixed numbers |
-| Cell glyph (lamp / note) | 19 px | Regular | ☀ and × |
+| Cell glyph (lamp / note) | 19 px | Regular | × (the lamp's sun is a drawn shape, because iPhones leave ☀ blank) |
 
 Fallback Godot font; no custom font shipped.
 
@@ -71,7 +71,7 @@ Fallback Godot font; no custom font shipped.
 
 - **Board cell (open):** `surface` fill, 11 px corner, 1 px border (`paper` at 25 % alpha). The board sits on a `well` inset with 14 px corners. Normal → hover: fill lightens 8 % toward white; pressed: fill darkens 8 % toward `ink` (no raised shadow) plus the press dip; focus: 3 px `focus` ring; disabled: the cell keeps its own fill (walls never change colour).
 - **Lit cell (no lamp):** `lit` fill, same border, a `paper` • dot and a faint `lamp` halo (`lamp` at 35 % alpha); the progress text counts lit squares.
-- **Lamp cell:** `lamp` fill, ☀ glyph in `ink`, a `lamp` halo at 70 % alpha.
+- **Lamp cell:** `lamp` fill, drawn sun in `ink`, a `lamp` halo at 70 % alpha.
 - **Cross note cell:** `surface` fill, × glyph in `ink_muted`.
 - **Wall cell (fixed):** `wall` fill, `ink` number, disabled (not tappable), no focus ring.
 - **Primary button (Next, after a solve only):** `accent` fill, `accent_ink` label; normal, hover +6 % lighter, pressed −8 % darker with 1 px lower offset, focus 3 px `focus` ring, disabled `disabled_bg` with `ink_muted` label. Raised: `shadow_size` 3, `shadow_color` `ink` at 18 %. Akari has no input pad, so the only filled control is Next once the board is solved; before that Next is navigation and nothing on the screen is filled.
@@ -80,7 +80,7 @@ Fallback Godot font; no custom font shipped.
 - **Navigation (Previous, Next before a solve, Today's board in one flow row, 16 px apart; the row wraps rather than clipping at +30 % text; Copy challenge on its own):** quiet text style: no fill, no border, `ink_muted` label, 54 px tall hit area; hover and pressed add a faint veil; focus 3 px `focus` ring.
 - **Reduce-motion check row:** `CheckButton` labelled "Reduce motion", 48 px tall, `paper` label, placed after the daily line and above the Sound and Vibration switches. Its order is fixed: the switches follow it.
 - **Panels:** the status block is a `surface` panel with 12 px corners and `shadow_size` 2.
-- **Status banner:** a text line in the panel; `success` with ✓ when solved, `error` with ⚠ when a rule is violated, `ink` otherwise.
+- **Status banner:** a text line in the panel; `success` with ✓ when solved, `error` with "!" when a rule is violated, `ink` otherwise.
 
 ## 6. States
 
@@ -165,7 +165,7 @@ read the board (walls with their numbers, lit squares, lamps already placed)
 decide: pick an open square that must hold a lamp, or one that must stay dark
         |
         v
-act: tap an open square  ->  lamp (☀)  ->  cross note (×)  ->  blank
+act: tap an open square  ->  lamp (sun)  ->  cross note (×)  ->  blank
      (Undo, Hint, Restart available at any time)
         |
         v

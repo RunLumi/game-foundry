@@ -328,6 +328,10 @@ jobs:
         run: timeout 45s godot --headless --path games/akari-evening --script res://tests/test_progress.gd
       - name: Smoke test Akari Evening UI playthrough
         run: timeout 30s godot --headless --path games/akari-evening --script res://tests/test_scene.gd
+      - name: Verify Akari Evening draws its lamps
+        run: timeout 45s godot --headless --path games/akari-evening --script res://tests/test_symbols.gd
+      - name: Verify Akari Evening store build settings
+        run: timeout 45s godot --headless --path games/akari-evening --script res://tests/test_release_config.gd
       - name: Import Pipe Garden independent project
         run: bash tools/godot_import.sh games/pipe-garden 90s
       - name: Verify Pipe Garden exact rules or authored content

@@ -8,7 +8,7 @@ First session: two visible targets, a short instruction, three card combinations
 
 ## Loop (G1)
 
-Read the two targets → pick one (ring and button marked ▶) → tap card, operator, card → expression line and cards update → one value left: solved (ring fills, ✓) or "Not quite" → reset for the other target → both solved: rings joined by an ink bridge → Next hand.
+Read the two targets → pick one (ring and button marked ›) → tap card, operator, card → expression line and cards update → one value left: solved (ring fills, ✓) or "Not quite" → reset for the other target → both solved: rings joined by an ink bridge → Next hand.
 
 ## Help ladder (G8, 2026-12-12)
 

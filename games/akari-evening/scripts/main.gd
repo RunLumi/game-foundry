@@ -346,11 +346,22 @@ func _load_level()->void:
         item.add_theme_font_size_override("font_size",19)
         item.focus_mode=Control.FOCUS_ALL
         item.pressed.connect(_tap.bind(id))
+        item.draw.connect(_draw_lamp.bind(item))
         grid.add_child(item)
         cells.append(item)
     _fit_board()
     _refresh()
     motion.stagger_in(cells)
+
+## The lamp's sun is drawn, not typed: an iPhone leaves the sun character blank.
+func _draw_lamp(item:Button)->void:
+    if not bool(item.get_meta("lamp",false)):return
+    var centre:Vector2=item.size*0.5
+    var unit:float=minf(item.size.x,item.size.y)
+    item.draw_circle(centre,unit*0.13,INK,true,-1.0,true)
+    for ray in range(8):
+        var way:Vector2=Vector2.from_angle(TAU*ray/8.0)
+        item.draw_line(centre+way*unit*0.19,centre+way*unit*0.28,INK,maxf(2.0,unit*0.045),true)
 
 func _lit_cells()->Array:
     var out:Array=[]
@@ -599,10 +610,10 @@ func _refresh()->void:
             foreground=INK
         else:
             # Each state has its own glyph and shape as well as its fill (DESIGN.md section 2, X1):
-            # lamp = sun on a glowing square, cross note = ×, lit with no lamp = dot on a warm
+            # lamp = drawn sun on a glowing square, cross note = ×, lit with no lamp = dot on a warm
             # square with a faint halo, dark = no mark on the slate.
             var lit:bool=Rules.illuminated(level,state["entries"],i)
-            tile="☀" if value==1 else ("×" if value==2 else ("•" if lit else ""))
+            tile="×" if value==2 else ("•" if lit and value!=1 else "")
             spoken=TranslationServer.translate("lamp in conflict") if ring else (TranslationServer.translate("lamp") if value==1 else (TranslationServer.translate("cross note") if value==2 else (TranslationServer.translate("lit, no lamp") if lit else TranslationServer.translate("open, not lit"))))
             if value==1:
                 background=LAMP
@@ -615,6 +626,8 @@ func _refresh()->void:
                 glow=Color(LAMP,0.35)
         if i==hint_cell:spoken+=", "+TranslationServer.translate("hint")
         item.text=tile
+        item.set_meta("lamp",value==1)
+        item.queue_redraw()
         item.disabled=fixed
         item.accessibility_name=TranslationServer.translate("Row %d, column %d, %s")%[
             int(i/int(level["size"]))+1,i%int(level["size"])+1,spoken if spoken!="" else tile.replace("\n"," ")]
@@ -636,7 +649,7 @@ func _refresh()->void:
         status+=" "+TranslationServer.translate("Tap Next for the next board.")
     elif hint_text!="" and not done:
         status=hint_text
-    status_label.text=("✓ " if done else ("⚠ " if broken else ""))+status
+    status_label.text=("✓ " if done else ("! " if broken else ""))+status
     status_label.add_theme_color_override("font_color",SUCCESS if done else (ERROR if broken else (ACCENT if hint_text!="" else PAPER)))
     status_label.add_theme_color_override("font_focus_color", SUCCESS if done else (ERROR if broken else (ACCENT if hint_text!="" else PAPER)))
     status_label.add_theme_color_override("font_hover_pressed_color", SUCCESS if done else (ERROR if broken else (ACCENT if hint_text!="" else PAPER)))
