@@ -30,7 +30,9 @@ func build(page: Control, f_display: Font, f_ui: Font, f_ui_bold: Font) -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		# "June · …" starts with Latin letters; the line still runs the way the language does.
 		l.text_direction = Control.TEXT_DIRECTION_INHERITED
-	title.clip_text = true  # a name never pushes the page off the screen
+	# No line of a plaque pushes the page off the screen, however wide the device's letters are.
+	title.clip_text = true
+	sub.clip_text = true
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 
@@ -54,4 +56,6 @@ func show_text(head: String, detail: String, on_board: int, taken_count: int, co
 	sub.text = I18n.t("On the board: %d") % on_board
 	taken.text = took
 	Fit.text(taken, took, 16, wide * 0.45)
-	Fit.text(title, title.text, 22, wide - Fit.width(taken, took) - 14.0)
+	var left := wide - Fit.width(taken, took) - 14.0
+	Fit.text(sub, sub.text, 16, left)
+	Fit.text(title, title.text, 22, left)

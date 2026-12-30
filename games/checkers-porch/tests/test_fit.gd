@@ -3,6 +3,7 @@ extends SceneTree
 ## text off and on, in the coach's first steps too; squares are at least 44 px and the board is
 ## as wide as it can be. Undo, Hint and New game were below the edge of a 375x667 phone.
 const Display = preload("res://scripts/kit/display.gd")
+const Page = preload("res://scripts/page.gd")
 const Save = preload("res://scripts/save.gd")
 const SIZES := [Vector2i(375, 640), Vector2i(375, 667), Vector2i(389, 640), Vector2i(375, 812), Vector2i(414, 896), Vector2i(430, 932), Vector2i(768, 1024)]
 var checks := 0
@@ -68,7 +69,21 @@ func _run() -> void:
 		scene._layout()
 		await _settle(2)
 		expect(scene.tight or TranslationServer.get_locale() != "my" or OS.get_name() != "macOS", "pass %d keeps the short page" % k)
+	# In the roomy form the piece count made the page 3 px too wide with the Armenian font of CI's
+	# Linux. Very long words stand in for a wide font here, in both forms.
 	scene.set_language("en")
+	scene.sheets.close_all()
+	root.size = SIZES[4]
+	await _settle(8)
+	for short in [false, true]:
+		Page._measure(scene, short)
+		expect(scene.opp_plaque.sub.visible == not short, "the %s form is on the screen" % ("short" if short else "roomy"))
+		scene.opp_plaque.title.text = "Hank · Mmmmmmmmmmmmmmmmmmmmmmmmmm"
+		scene.opp_plaque.sub.text = "Mmmmmmmmmmmmmmmmmmmmmmmm: 12"
+		var wide: float = scene.page.get_combined_minimum_size().x
+		expect(wide <= scene.page_wide + 0.5, "long words never widen the page, short form %s (%d of %d)" % [short, int(wide), int(scene.page_wide)])
+	scene.opp_plaque.show_text("Hank", "Mmmmmmmm", 12, 12, true, 130.0)
+	expect(scene.opp_plaque.title.text == "Hank · Mmmmmmmm", "the count goes before the level does")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Save.PATH))
 	print("test_fit checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures > 0 else 0)
