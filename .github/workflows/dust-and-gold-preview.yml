@@ -49,7 +49,8 @@ jobs:
             godot --headless --path games/dust-and-gold --script "res://tests/$name" 2>&1 | tee "$log"
             status=${PIPESTATUS[0]}
             echo "::endgroup::"
-            if [ "$status" -ne 0 ] || grep -qE 'SCRIPT ERROR|Parse Error|^ERROR:' "$log"; then
+            # The iPhone-only add-on has no Linux library, so Godot reports it missing here.
+            if [ "$status" -ne 0 ] || grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$log" | grep -vF "foundry_apple_net.gdextension"; then
               echo "::error::$name failed (exit $status)"
               exit 1
             fi

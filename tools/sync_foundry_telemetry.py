@@ -5,7 +5,6 @@ strings into the game's string table.
 
 Usage: python3 tools/sync_foundry_telemetry.py <slug> [<slug> ...]
        python3 tools/sync_foundry_telemetry.py --all
-       python3 tools/sync_foundry_telemetry.py --apple <slug> ...   (also use only Apple's encryption on iPhone)
        python3 tools/sync_foundry_telemetry.py --check <slug> ... | --check --all   (exit 1 on drift)
 
 Every game includes telemetry (AGENTS.md, owner decision 2026-12-19): on by default in builds that
@@ -16,6 +15,10 @@ the kit is silent and stores nothing. The switch appears by itself after the par
 Telemetry.switch_in() (see shared/foundry-telemetry/README.md). tools/tests/test_telemetry_wiring.py
 fails when any game lacks the wiring, the switch or the in-app privacy policy link, which the kit
 puts under the switch in every build (see privacy_link_problems).
+
+A game with an iPhone preset also gets, without any flag, the add-on that uses only Apple's encryption
+there, the usage statistics in its privacy manifest, and the minimum iOS the add-on needs. The check
+fails without them.
 """
 from __future__ import annotations
 
@@ -265,10 +268,73 @@ def string_problems(game: Path) -> list[str]:
 
 # ---- per game ---------------------------------------------------------------------------------
 
-# ---- Apple's own encryption on iPhone (opt in per game with --apple) ------------------------------
+# ---- Apple's own encryption on iPhone (every game with an iPhone preset) --------------------------
 
 APPLE_ADDON = "addons/foundry_apple_net"
 APPLE_AUTOLOAD = 'FoundryAppleNet="*res://addons/foundry_apple_net/apple_net.gd"'
+APPLE_SOURCE = KIT / "apple" / "addon"
+APPLE_TEST_SOURCE = KIT / "apple" / "test" / "test_apple_net.gd"
+APPLE_TEST = "tests/test_apple_net.gd"
+MIN_IOS_KEY = "application/min_ios_version"
+MIN_IOS = "15.0"
+## What the privacy manifest must say about the usage statistics (purpose 1 is analytics).
+PRIVACY_MANIFEST = {f"privacy/collected_data/{kind}/{answer}": value
+                    for kind in ("product_interaction", "device_id", "coarse_location")
+                    for answer, value in (("collected", "true"), ("linked_to_user", "false"),
+                                          ("used_for_tracking", "false"), ("collection_purposes", "1"))}
+
+
+def has_iphone_preset(game: Path) -> bool:
+    presets = game / "export_presets.cfg"
+    return presets.exists() and any(plat == "iOS" for _s, _e, plat in preset_sections(presets.read_text()))
+
+
+def _option(block: str, key: str) -> str | None:
+    m = re.search(rf"^{re.escape(key)}=(.*)$", block, re.M)
+    return m.group(1).strip().strip('"') if m else None
+
+
+def _ios_too_old(version: str | None) -> bool:
+    try:
+        return float(version or 0) < float(MIN_IOS)
+    except ValueError:
+        return True
+
+
+def _with_option(block: str, key: str, line: str) -> str:
+    if _option(block, key) is not None:
+        return re.sub(rf"^{re.escape(key)}=.*$", lambda _m: line, block, flags=re.M)
+    body = block.rstrip("\n")
+    return f"{body}\n{line}{block[len(body):] or chr(10)}"
+
+
+def with_apple_settings(text: str) -> str:
+    """The iPhone presets with the privacy manifest answers and the minimum iOS the add-on needs."""
+    parts, last = [], 0
+    for start, end, plat in preset_sections(text):
+        block = text[start:end]
+        if plat == "iOS":
+            if _ios_too_old(_option(block, MIN_IOS_KEY)):
+                block = _with_option(block, MIN_IOS_KEY, f'{MIN_IOS_KEY}="{MIN_IOS}"')
+            for key, value in PRIVACY_MANIFEST.items():
+                if _option(block, key) != value:
+                    block = _with_option(block, key, f"{key}={value}")
+        parts += [text[last:start], block]
+        last = end
+    return "".join(parts) + text[last:]
+
+
+def apple_preset_problems(text: str) -> list[str]:
+    out = []
+    for start, end, plat in preset_sections(text):
+        if plat != "iOS":
+            continue
+        block = text[start:end]
+        if _ios_too_old(_option(block, MIN_IOS_KEY)):
+            out.append(f"iOS preset needs {MIN_IOS_KEY} {MIN_IOS} or newer for the Apple add-on")
+        out += [f"iOS privacy manifest must say {key}={value}" for key, value in PRIVACY_MANIFEST.items()
+                if _option(block, key) != value]
+    return out
 
 
 def _files(folder: Path) -> dict[str, bytes]:
@@ -276,29 +342,58 @@ def _files(folder: Path) -> dict[str, bytes]:
             if p.is_file() and p.suffix not in (".uid", ".import") and p.name != ".DS_Store"}
 
 
-def wire_apple(slug: str, root: Path = ROOT) -> None:
-    """Copy the add-on and register its autoload directly after FoundryTelemetry, which it takes over from."""
+def wire_apple(slug: str, root: Path = ROOT) -> list[str]:
+    """Copy the add-on and its test, register the autoload directly after FoundryTelemetry, which it takes
+    over from, and set the iPhone preset. Returns what changed."""
+    game = root / "games" / slug
+    done = []
+    if apple_addon_problems(slug, root):
+        dest = game / APPLE_ADDON
+        uids = {p.name: p.read_bytes() for p in dest.glob("*.uid")} if dest.exists() else {}
+        shutil.rmtree(dest, ignore_errors=True)
+        shutil.copytree(APPLE_SOURCE, dest, ignore=shutil.ignore_patterns("*.uid", "*.import", ".DS_Store"))
+        for name, data in uids.items():
+            (dest / name).write_bytes(data)
+        project = game / "project.godot"
+        text = "".join(line for line in project.read_text().splitlines(keepends=True) if not line.startswith("FoundryAppleNet="))
+        project.write_text(text.replace(AUTOLOAD_LINE + "\n", f"{AUTOLOAD_LINE}\n{APPLE_AUTOLOAD}\n", 1))
+        done.append("Apple add-on")
+    if not (game / APPLE_TEST).exists():
+        (game / APPLE_TEST).parent.mkdir(exist_ok=True)
+        shutil.copyfile(APPLE_TEST_SOURCE, game / APPLE_TEST)
+        done.append("Apple add-on test")
+    presets = game / "export_presets.cfg"
+    if presets.exists():
+        text = presets.read_text()
+        new = with_apple_settings(text)
+        if new != text:
+            presets.write_text(new)
+            done.append("iPhone preset")
+    return done
+
+
+def apple_addon_problems(slug: str, root: Path = ROOT) -> list[str]:
     game = root / "games" / slug
     dest = game / APPLE_ADDON
-    uids = {p.name: p.read_bytes() for p in dest.glob("*.uid")} if dest.exists() else {}
-    shutil.rmtree(dest, ignore_errors=True)
-    shutil.copytree(root / "shared/foundry-telemetry/apple/addon", dest, ignore=shutil.ignore_patterns("*.uid", "*.import", ".DS_Store"))
-    for name, data in uids.items():
-        (dest / name).write_bytes(data)
-    project = game / "project.godot"
-    text = "".join(line for line in project.read_text().splitlines(keepends=True) if not line.startswith("FoundryAppleNet="))
-    project.write_text(text.replace(AUTOLOAD_LINE + "\n", f"{AUTOLOAD_LINE}\n{APPLE_AUTOLOAD}\n", 1))
+    if not dest.exists():
+        return [f"no Apple add-on ({APPLE_ADDON}): statistics on iPhone must use Apple's encryption"]
+    want, have = _files(APPLE_SOURCE), _files(dest)
+    out = [f"{APPLE_ADDON}/{k} differs from shared/foundry-telemetry/apple/addon" for k in sorted(want.keys() | have.keys()) if want.get(k) != have.get(k)]
+    if f"{AUTOLOAD_LINE}\n{APPLE_AUTOLOAD}\n" not in (game / "project.godot").read_text():
+        out.append("FoundryAppleNet must be the autoload directly after FoundryTelemetry")
+    return out
 
 
 def apple_problems(slug: str, root: Path = ROOT) -> list[str]:
     game = root / "games" / slug
-    text = (game / "project.godot").read_text()
-    if not (game / APPLE_ADDON).exists() and "FoundryAppleNet=" not in text:
+    iphone = has_iphone_preset(game)
+    if not iphone and not (game / APPLE_ADDON).exists() and "FoundryAppleNet=" not in (game / "project.godot").read_text():
         return []
-    want, have = _files(root / "shared/foundry-telemetry/apple/addon"), _files(game / APPLE_ADDON) if (game / APPLE_ADDON).exists() else {}
-    out = [f"{APPLE_ADDON}/{k} differs from shared/foundry-telemetry/apple/addon" for k in sorted(want.keys() | have.keys()) if want.get(k) != have.get(k)]
-    if f"{AUTOLOAD_LINE}\n{APPLE_AUTOLOAD}\n" not in text:
-        out.append("FoundryAppleNet must be the autoload directly after FoundryTelemetry")
+    out = apple_addon_problems(slug, root)
+    if iphone:
+        out += apple_preset_problems((game / "export_presets.cfg").read_text())
+        if not (game / APPLE_TEST).exists():
+            out.append(f"{APPLE_TEST} missing")
     return out
 
 
@@ -338,6 +433,8 @@ def wire(slug: str, root: Path = ROOT, table: dict | None = None) -> list[str]:
             done.append("export presets")
     if merge_strings(game, table or translations()):
         done.append("strings")
+    if has_iphone_preset(game) or (game / APPLE_ADDON).exists():
+        done += wire_apple(slug, root)
     return done
 
 
@@ -430,8 +527,6 @@ def main(argv: list[str]) -> int:
             bad += bool(found)
         else:
             changed = wire(slug, table=table)
-            if "--apple" in argv or (ROOT / "games" / slug / APPLE_ADDON).exists():
-                wire_apple(slug)
             print(f"wired {slug}: {', '.join(changed) if changed else 'already current'}")
     return 1 if bad else 0
 
