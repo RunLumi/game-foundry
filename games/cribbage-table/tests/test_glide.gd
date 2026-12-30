@@ -4,6 +4,8 @@ extends SceneTree
 const Display = preload("res://scripts/kit/display.gd")
 const SCREENS := ["deal", "throw", "mid", "show", "counted", "last"]
 const ROUNDS := 12
+## Taller screens make larger cards, so the rows are at their widest there.
+const SIZES := [Vector2i(375, 667), Vector2i(375, 740), Vector2i(414, 896), Vector2i(375, 860), Vector2i(375, 940), Vector2i(375, 1020)]
 ## The crib is a fanned pile: its fourth card lies 3 x 1.2 px beside the first, 2 px from the edge.
 const PILE_FAN := 3.0 * 1.2 - 2.0
 var checks := 0
@@ -26,7 +28,7 @@ func _run() -> void:
 	Display.clear_saved()
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(scene)
-	for size: Vector2i in [Vector2i(375, 667), Vector2i(414, 896)]:
+	for size: Vector2i in SIZES:
 		root.size = size
 		for i in 6:
 			await process_frame

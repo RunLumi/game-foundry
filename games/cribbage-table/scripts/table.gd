@@ -150,7 +150,7 @@ func _place_count(place: Dictionary, d: Dictionary) -> void:
 	cards.sort_custom(func(a: int, b: int) -> bool: return a % 13 < b % 13 if a % 13 != b % 13 else a < b)
 	var lit: Array = step["cards"]
 	var sz: Vector2 = d["play"]
-	var gap := minf(sz.x + 6.0, (tw() - sz.x - 4.0) / 4.0)
+	var gap := minf(sz.x + 6.0, (tw() - sz.x - 8.0 - 4.0) / 4.0)  # 8: the space before the starter
 	var x0: float = (tw() - (sz.x + gap * 4.0 + 8.0)) * 0.5
 	for i in 5:
 		var c: int = cards[i] if i < 4 else host.starter
