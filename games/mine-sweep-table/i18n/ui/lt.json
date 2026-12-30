@@ -151,5 +151,6 @@
   "High contrast": "Didelis kontrastas",
   "Uses the strongest text colours for easier reading.": "Naudoja ryškiausias teksto spalvas, kad būtų lengviau skaityti.",
   "Share anonymous usage statistics": "Bendrinti anoniminę naudojimo statistiką",
-  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Siunčia anoniminius programos atidarymų ir žaidimo laiko skaičius į mūsų pačių serverį. Išjunkite, kad siuntimas sustotų ir duomenys būtų ištrinti iš šio įrenginio."
+  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Siunčia anoniminius programos atidarymų ir žaidimo laiko skaičius į mūsų pačių serverį. Išjunkite, kad siuntimas sustotų ir duomenys būtų ištrinti iš šio įrenginio.",
+  "Privacy policy": "Privatumo politika"
 }

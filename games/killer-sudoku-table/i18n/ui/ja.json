@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "点線の枠：グループとその数と記号",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "光っているマスの周りの点と点のない境目を見ましょう。%d が入る光るマスは1つだけです。",
   "No dot: neither rule is true.": "点なし：どちらのルールも当てはまりません。",
-  "1 and 2 can have either dot, because both rules are true.": "1と2の間はどちらの点も使えます。両方のルールが当てはまるからです。"
+  "1 and 2 can have either dot, because both rules are true.": "1と2の間はどちらの点も使えます。両方のルールが当てはまるからです。",
+  "Privacy policy": "プライバシーポリシー"
 }

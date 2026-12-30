@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d সংখ্যাটির (সারি %d) আয়তক্ষেত্র যেভাবেই বসান, তা চিহ্নিত ঘর ঢাকে। তাই গোল করা %d এর জন্য একটিই আয়তক্ষেত্র থাকে।",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "এখানে একটি মাত্র ধাপে কোনো সংখ্যা ঠিক হয় না। একে একে ঘর বাদ দিলে এই সংখ্যাটি মেলে: %d, সারি %d।",
  "Language": "ভাষা",
- "Device language": "ডিভাইসের ভাষা"
+ "Device language": "ডিভাইসের ভাষা",
+ "Privacy policy": "গোপনীয়তা নীতি"
 }

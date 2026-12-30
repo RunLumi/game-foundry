@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d എന്ന അക്കത്തിന്റെ (വരി %d) ചതുരം എങ്ങനെ വെച്ചാലും അത് അടയാളമിട്ട കള്ളികൾ മൂടും. അതോടെ വട്ടമിട്ട %d എന്ന അക്കത്തിന് ഒരൊറ്റ ചതുരം ബാക്കി.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "ഇവിടെ ഒറ്റ ചുവടിൽ ഒരു അക്കവും തീരുമാനമാകില്ല. കള്ളികൾ ഓരോന്നായി ഒഴിവാക്കിയാൽ ഈ അക്കം തെളിയും: %d, വരി %d.",
  "Language": "ഭാഷ",
- "Device language": "ഉപകരണത്തിന്റെ ഭാഷ"
+ "Device language": "ഉപകരണത്തിന്റെ ഭാഷ",
+ "Privacy policy": "സ്വകാര്യതാ നയം"
 }

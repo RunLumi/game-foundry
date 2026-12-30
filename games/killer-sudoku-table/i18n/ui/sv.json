@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Streckad kontur: en grupp, dess tal och tecken",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Titta på prickarna och gränserna utan prick runt de lysande rutorna. Bara en lysande ruta kan ha %d.",
   "No dot: neither rule is true.": "Ingen prick: ingen av reglerna gäller.",
-  "1 and 2 can have either dot, because both rules are true.": "1 och 2 kan ha vilken prick som helst, eftersom båda reglerna gäller."
+  "1 and 2 can have either dot, because both rules are true.": "1 och 2 kan ha vilken prick som helst, eftersom båda reglerna gäller.",
+  "Privacy policy": "Integritetspolicy"
 }

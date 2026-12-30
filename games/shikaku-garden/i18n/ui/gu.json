@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d અંકનો (હાર %d) લંબચોરસ ગમે તેમ મૂકો, તે નિશાનવાળાં ખાનાં ઢાંકે છે. તેથી ગોળ કરેલા %d માટે એક જ લંબચોરસ બચે છે.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "અહીં એક પગલાથી કોઈ અંક નક્કી થતો નથી. ખાનાં એક પછી એક બાદ કરતાં આ અંક નક્કી થાય છે: %d, હાર %d.",
  "Language": "ભાષા",
- "Device language": "ઉપકરણની ભાષા"
+ "Device language": "ઉપકરણની ભાષા",
+ "Privacy policy": "ગોપનીયતા નીતિ"
 }

@@ -7,6 +7,7 @@ extends Control
 signal closed
 
 # Tokens copied from main.gd so the sheet matches the board.
+const Telemetry := preload("res://scripts/telemetry/telemetry.gd")
 const SURFACE := Color("#EFEADF")
 const SURFACE_ALT := Color("#E2DACA")
 const SURFACE_PRESSED := Color("#CFC4AE")
@@ -160,6 +161,12 @@ func _build() -> void:
 		_close_button.add_theme_color_override(mode, INK)
 	_close_button.add_theme_color_override("font_hover_color", INK_MUTED)
 	_close_button.pressed.connect(close)
+	# Here and not under the settings, which are on the play screen and would add words to it.
+	var policy := Telemetry.privacy_link_in(body)
+	if policy != null:
+		for item in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			policy.add_theme_color_override(item, INK)
+		policy.add_theme_font_size_override("font_size", 16)
 	body.add_child(_close_button)
 
 

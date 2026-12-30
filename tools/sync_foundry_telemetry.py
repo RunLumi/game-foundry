@@ -14,7 +14,8 @@ carry config, with a "Share anonymous usage statistics" switch in its settings. 
 the kit is silent and stores nothing. The switch appears by itself after the parlor-kit
 "High contrast" toggle; a game without those toggles calls Telemetry.switch_after() or
 Telemetry.switch_in() (see shared/foundry-telemetry/README.md). tools/tests/test_telemetry_wiring.py
-fails when any game lacks the wiring or the switch.
+fails when any game lacks the wiring, the switch or the in-app privacy policy link, which the kit
+puts under the switch in every build (see privacy_link_problems).
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "shared" / "foundry-telemetry"
 STRINGS = KIT / "i18n" / "strings.json"
-VERSION = "foundry-telemetry v2 (2026-12-19)"
+VERSION = "foundry-telemetry v3 (2026-12-30)"
 HEADER = f"## Vendored from shared/foundry-telemetry, {VERSION}. Edit there, then run tools/sync_foundry_telemetry.py.\n"
 AUTOLOAD_NAME = "FoundryTelemetry"
 AUTOLOAD_LINE = f'{AUTOLOAD_NAME}="*res://scripts/telemetry/telemetry.gd"'
@@ -48,7 +49,9 @@ LEGACY_LINES = {
     "No ads, no account, no tracking. Plays offline.": FOOTER,
     "No timer, no account, no ads or tracking. Your progress stays on this device.": FOOTER_PROGRESS,
 }
-REQUIRED_KEYS = (SWITCH_LABEL, SWITCH_DESCRIPTION)
+PRIVACY_LABEL = "Privacy policy"
+PRIVACY_URL = "https://runlumi.app/games/privacy/"
+REQUIRED_KEYS = (SWITCH_LABEL, SWITCH_DESCRIPTION, PRIVACY_LABEL)
 
 
 def kit_files() -> list[Path]:
@@ -68,8 +71,11 @@ def translations() -> dict[str, dict[str, str]]:
 
 
 def text_for(locale: str, key: str, table: dict[str, dict[str, str]]) -> str:
-    """The translation of `key` for a Godot locale code, falling back to the base language, then English."""
-    for code in (locale, locale.split("_")[0]):
+    """The translation of `key` for a locale code (zh_Hans or zh-Hans, no for nb), falling back to the
+    base language, then English."""
+    locale = locale.replace("-", "_")
+    base = locale.split("_")[0]
+    for code in (locale, base, {"no": "nb"}.get(base, base)):
         if key in table.get(code, {}):
             return table[code][key]
     return table["en"].get(key, key)
@@ -179,6 +185,7 @@ def merge_strings(game: Path, table: dict) -> bool:
     """Adds the switch strings and replaces retired lines in the game's string table. True if changed."""
     changed = False
     sources = json_sources(game)
+    tool = build_tool(game)
     if sources:
         for path in sources:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -189,11 +196,13 @@ def merge_strings(game: Path, table: dict) -> bool:
                 body = json.dumps(new, ensure_ascii=False, indent=_indent(raw))
                 path.write_text(body + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
                 changed = True
-        tool = build_tool(game)
-        stale = (game / "i18n" / "strings.csv").exists() and SWITCH_LABEL not in (game / "i18n" / "strings.csv").read_text(encoding="utf-8")
+        built = game / "i18n" / "strings.csv"
+        stale = built.exists() and not set(REQUIRED_KEYS) <= csv_keys(built.read_text(encoding="utf-8"))
         if (changed or stale) and tool:
             subprocess.run(tool, cwd=game, check=True, stdout=subprocess.DEVNULL)
-        return changed
+        if tool:
+            return changed
+        # no build tool: the CSV is kept by hand next to the JSON files, so merge it below as well
     csv_path = game / "i18n" / "strings.csv"
     if not csv_path.exists():
         return False
@@ -220,6 +229,10 @@ def merge_strings(game: Path, table: dict) -> bool:
     return changed
 
 
+def csv_keys(text: str) -> set[str]:
+    return {row[0] for row in csv.reader(io.StringIO(text)) if row}
+
+
 def _indent(raw: str) -> int:
     m = re.search(r"\n( +)\"", raw)
     return len(m.group(1)) if m else 2
@@ -240,8 +253,9 @@ def string_problems(game: Path) -> list[str]:
     csv_path = game / "i18n" / "strings.csv"
     if csv_path.exists():
         text = csv_path.read_text(encoding="utf-8")
+        keys = csv_keys(text)
         for key in REQUIRED_KEYS:
-            if key not in text:
+            if key not in keys:
                 out.append(f"i18n/strings.csv lacks {key[:40]!r}")
         for old in LEGACY_LINES:
             if old in text:
@@ -333,16 +347,44 @@ def _game_scripts(game: Path) -> str:
                      if not skip & set(p.relative_to(game).parts))
 
 
+def uses_display_toggles(code: str) -> bool:
+    """The game calls the parlor-kit toggles. The vendored kit defines and calls attach_toggles itself,
+    so only a call through Feedback, from the game's own code, counts."""
+    return "DisplayHighContrastToggle" in code and re.search(r"\bFeedback\.attach_toggles\(", code) is not None
+
+
 def switch_problems(game: Path) -> list[str]:
     """The Settings switch: either placed automatically after the parlor-kit High contrast toggle, or
     placed by the game with Telemetry.switch_after()/switch_in()."""
     code = _game_scripts(game)
-    auto = "DisplayHighContrastToggle" in code and re.search(r"\battach_toggles\(", code)
+    auto = uses_display_toggles(code)
     explicit = "res://scripts/telemetry/telemetry.gd" in code and re.search(r"\.switch_(after|in)\(", code)
     if auto or explicit:
         return []
     return ["no Settings switch: call Telemetry.switch_after(toggle) or Telemetry.switch_in(container) "
             "in the settings UI, or use the parlor-kit display toggles"]
+
+
+def privacy_link_problems(game: Path) -> list[str]:
+    """The in-app privacy policy link (Google Play policy, Apple 5.1.1(i)): the game's own button named
+    PrivacyButton, or the kit's, which comes with the switch wherever that sits in a container. A screen
+    drawn by hand (switch_in(self) outside a container) must add it with Telemetry.privacy_link_in()."""
+    code = _game_scripts(game)
+    if PRIVACY_URL in code and "PrivacyButton" in code and "OS.shell_open" in code:
+        return []
+    if re.search(r"\.privacy_link_in\(", code):
+        return []
+    if PRIVACY_URL in code and "OS.shell_open" in code:
+        return ["name the game's own privacy policy button PrivacyButton, or the kit adds a second one"]
+    if uses_display_toggles(code):
+        return []
+    if re.search(r"\.switch_after\(", code) or re.search(r"\.switch_in\((?!self\))", code):
+        return []
+    for path in game.rglob("*.gd"):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if ".switch_in(self)" in text and re.match(r"(class_name \w+\s+)?extends VBoxContainer\b", text):
+            return []
+    return ["no in-app privacy policy link: call Telemetry.privacy_link_in(self) next to the Settings switch"]
 
 
 def problems(slug: str, root: Path = ROOT) -> list[str]:
@@ -360,6 +402,7 @@ def problems(slug: str, root: Path = ROOT) -> list[str]:
         out += preset_problems(presets.read_text())
     out += string_problems(game)
     out += switch_problems(game)
+    out += privacy_link_problems(game)
     return out
 
 

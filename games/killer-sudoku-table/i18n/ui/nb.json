@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Stiplet ramme: en gruppe, tallet og regnetegnet",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Se på prikkene og grensene uten prikk rundt de opplyste rutene. Bare én opplyst rute kan ha %d.",
   "No dot: neither rule is true.": "Ingen prikk: ingen av reglene stemmer.",
-  "1 and 2 can have either dot, because both rules are true.": "1 og 2 kan ha begge slags prikk, fordi begge reglene stemmer."
+  "1 and 2 can have either dot, because both rules are true.": "1 og 2 kan ha begge slags prikk, fordi begge reglene stemmer.",
+  "Privacy policy": "Personvernerklæring"
 }

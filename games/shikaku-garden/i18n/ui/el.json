@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Όπως κι αν βάλετε το %d της γραμμής %d, καλύπτει τα σημειωμένα τετράγωνα. Έτσι μένει ένα ορθογώνιο για το κυκλωμένο %d.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Εδώ κανένα μεμονωμένο βήμα δεν κρίνει έναν αριθμό. Αποκλείοντας τετράγωνα ένα ένα, φτάνουμε στο %d της γραμμής %d.",
  "Language": "Γλώσσα",
- "Device language": "Γλώσσα συσκευής"
+ "Device language": "Γλώσσα συσκευής",
+ "Privacy policy": "Πολιτική απορρήτου"
 }

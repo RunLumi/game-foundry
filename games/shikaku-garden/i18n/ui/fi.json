@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Asetitpa luvun %d (rivi %d) miten tahansa, se peittää merkityt ruudut. Silloin ympyröidylle luvulle %d jää yksi suorakulmio.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Mikään yksittäinen askel ei ratkaise tässä lukua. Sulkemalla ruutuja pois yksi kerrallaan päästään lukuun %d rivillä %d.",
  "Language": "Kieli",
- "Device language": "Laitteen kieli"
+ "Device language": "Laitteen kieli",
+ "Privacy policy": "Tietosuojakäytäntö"
 }

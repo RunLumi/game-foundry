@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "איך שלא תניחו את המספר %d בשורה %d, הוא יכסה את המשבצות המסומנות. כך נשאר מלבן אחד למספר %d המוקף.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "אין כאן צעד יחיד שקובע מספר. שלילת משבצות בזו אחר זו מובילה למספר %d בשורה %d.",
  "Language": "שפה",
- "Device language": "שפת המכשיר"
+ "Device language": "שפת המכשיר",
+ "Privacy policy": "מדיניות פרטיות"
 }

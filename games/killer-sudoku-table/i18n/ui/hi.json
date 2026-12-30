@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "बिंदुदार रेखा: एक समूह, उसकी संख्या और चिह्न",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "रोशन खानों के आसपास के बिंदु और बिना बिंदु वाली सीमाएँ देखें। सिर्फ एक रोशन खाने में %d आ सकता है।",
   "No dot: neither rule is true.": "बिंदु नहीं: कोई भी नियम सच नहीं।",
-  "1 and 2 can have either dot, because both rules are true.": "1 और 2 के बीच कोई भी बिंदु हो सकता है, क्योंकि दोनों नियम सच हैं।"
+  "1 and 2 can have either dot, because both rules are true.": "1 और 2 के बीच कोई भी बिंदु हो सकता है, क्योंकि दोनों नियम सच हैं।",
+  "Privacy policy": "गोपनीयता नीति"
 }

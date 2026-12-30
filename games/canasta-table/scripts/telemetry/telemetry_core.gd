@@ -1,5 +1,5 @@
 extends RefCounted
-## Vendored from shared/foundry-telemetry, foundry-telemetry v2 (2026-12-19). Edit there, then run tools/sync_foundry_telemetry.py.
+## Vendored from shared/foundry-telemetry, foundry-telemetry v3 (2026-12-30). Edit there, then run tools/sync_foundry_telemetry.py.
 ## Usage telemetry core for the factory service. No nodes, no network, no engine singletons
 ## beyond Time/Crypto defaults, so every rule is testable headless with injected hooks.
 ##

@@ -151,5 +151,6 @@
   "High contrast": "Өндөр контраст",
   "Uses the strongest text colours for easier reading.": "Уншихад амар болгох хамгийн тод бичвэрийн өнгө ашиглана.",
   "Share anonymous usage statistics": "Нэргүй ашиглалтын статистик хуваалцах",
-  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Аппыг нээсэн тоо, тоглосон хугацааны нэргүй тооллогыг манай өөрийн сервер рүү илгээнэ. Илгээхийг зогсоож, энэ төхөөрөмжөөс устгахын тулд унтраана уу."
+  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Аппыг нээсэн тоо, тоглосон хугацааны нэргүй тооллогыг манай өөрийн сервер рүү илгээнэ. Илгээхийг зогсоож, энэ төхөөрөмжөөс устгахын тулд унтраана уу.",
+  "Privacy policy": "Нууцлалын бодлого"
 }

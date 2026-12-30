@@ -34,5 +34,6 @@
  "Resume or end your walk.\nYour time is yours.": "განაგრძეთ ან დაასრულეთ გასეირნება.\nდრო თქვენია.",
  "Across all your walks: %d": "ყველა თქვენს გასეირნებაში: %d",
  "Share anonymous usage statistics": "ანონიმური გამოყენების სტატისტიკის გაზიარება",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "აგზავნის აპის გახსნებისა და თამაშის დროის ანონიმურ რაოდენობებს ჩვენს საკუთარ სერვერზე. გამორთეთ, რომ შეწყდეს გაგზავნა და წაიშალოს ამ მოწყობილობიდან."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "აგზავნის აპის გახსნებისა და თამაშის დროის ანონიმურ რაოდენობებს ჩვენს საკუთარ სერვერზე. გამორთეთ, რომ შეწყდეს გაგზავნა და წაიშალოს ამ მოწყობილობიდან.",
+ "Privacy policy": "კონფიდენციალურობის პოლიტიკა"
 }

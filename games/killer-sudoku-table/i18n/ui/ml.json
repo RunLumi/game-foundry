@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "വരയിട്ട രൂപരേഖ: ഒരു ഗ്രൂപ്പ്, അതിന്റെ നമ്പറും ചിഹ്നവും",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "പ്രകാശിച്ച കള്ളികൾക്ക് ചുറ്റുമുള്ള പുള്ളികളും പുള്ളിയില്ലാത്ത അതിരുകളും നോക്കുക. പ്രകാശിച്ച ഒരു കള്ളിയിൽ മാത്രമേ %d വരൂ.",
   "No dot: neither rule is true.": "പുള്ളിയില്ല: രണ്ട് നിയമവും ശരിയല്ല.",
-  "1 and 2 can have either dot, because both rules are true.": "രണ്ട് നിയമവും ശരിയായതിനാൽ 1-നും 2-നും ഇടയിൽ ഏത് പുള്ളിയും ആകാം."
+  "1 and 2 can have either dot, because both rules are true.": "രണ്ട് നിയമവും ശരിയായതിനാൽ 1-നും 2-നും ഇടയിൽ ഏത് പുള്ളിയും ആകാം.",
+  "Privacy policy": "സ്വകാര്യതാ നയം"
 }

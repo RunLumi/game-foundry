@@ -34,5 +34,6 @@
  "Resume or end your walk.\nYour time is yours.": "Наставите или завршите шетњу.\nВаше време је ваше.",
  "Across all your walks: %d": "У свим вашим шетњама: %d",
  "Share anonymous usage statistics": "Дели анонимну статистику коришћења",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Шаље на наш сопствени сервер анонимне бројеве отварања апликације и времена играња. Искључите да бисте зауставили слање и избрисали их са овог уређаја."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Шаље на наш сопствени сервер анонимне бројеве отварања апликације и времена играња. Искључите да бисте зауставили слање и избрисали их са овог уређаја.",
+ "Privacy policy": "Политика приватности"
 }

@@ -1,7 +1,7 @@
 """Guard: every game ships factory telemetry with an off switch (AGENTS.md, owner decision 2026-12-19).
 
 Fails when a Godot game lacks the vendored kit, the FoundryTelemetry autoload, the native export settings,
-the switch strings or the Settings switch itself, and when Mosselora loses its client or switch. Fix a
+the switch strings, the Settings switch itself or the in-app privacy policy link, and when Mosselora loses its client or switch. Fix a
 failing Godot game with `python3 tools/sync_foundry_telemetry.py <slug>` plus a switch_after()/switch_in()
 call in its settings UI.
 """

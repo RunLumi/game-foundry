@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Nech číslo %d v riadku %d položíte akokoľvek, zakryje označené políčka. Pre zakrúžkované číslo %d potom zostáva jeden obdĺžnik.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Žiadny jediný krok tu číslo neurčí. Postupným vylučovaním políčok dospejeme k číslu %d v riadku %d.",
  "Language": "Jazyk",
- "Device language": "Jazyk zariadenia"
+ "Device language": "Jazyk zariadenia",
+ "Privacy policy": "Zásady ochrany osobných údajov"
 }

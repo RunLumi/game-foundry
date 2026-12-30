@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Gestrichelter Rand: Gruppe, Zahl und Zeichen",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Sieh dir die Punkte und Lücken um die markierten Felder an. Nur in eines davon passt die %d.",
   "No dot: neither rule is true.": "Kein Punkt: Keine der Regeln trifft zu.",
-  "1 and 2 can have either dot, because both rules are true.": "Zwischen 1 und 2 kann jeder der beiden Punkte stehen, weil beide Regeln zutreffen."
+  "1 and 2 can have either dot, because both rules are true.": "Zwischen 1 und 2 kann jeder der beiden Punkte stehen, weil beide Regeln zutreffen.",
+  "Privacy policy": "Datenschutz"
 }

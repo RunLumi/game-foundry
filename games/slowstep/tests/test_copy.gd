@@ -97,4 +97,4 @@ func _check_store() -> void:
     var decisions: Dictionary = store["release_decisions"]
     expect(str(decisions["bundle_id"]) == "com.streamentry.slowstep", "bundle id follows the package pattern")
     expect(str(decisions["audience_fit_45_plus"]) == "unknown", "audience fit is recorded as unknown")
-    expect(str(decisions["automatic_release"]) == "not requested", "automatic release is not requested")
+    expect(str(decisions["automatic_release"]) == "AFTER_APPROVAL", "the release goes live by itself after approval (owner rule, 2026-12-23)")

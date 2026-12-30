@@ -1,5 +1,5 @@
 extends RefCounted
-## Vendored from shared/foundry-telemetry, foundry-telemetry v2 (2026-12-19). Edit there, then run tools/sync_foundry_telemetry.py.
+## Vendored from shared/foundry-telemetry, foundry-telemetry v3 (2026-12-30). Edit there, then run tools/sync_foundry_telemetry.py.
 ## AES-256-GCM (NIST SP 800-38D) for Godot, 96-bit nonce, 128-bit tag.
 ##
 ## Godot's AESContext only offers ECB and CBC, so GCM is built here from the ECB block cipher:

@@ -1,5 +1,5 @@
 extends RefCounted
-## Vendored from shared/foundry-telemetry, foundry-telemetry v2 (2026-12-19). Edit there, then run tools/sync_foundry_telemetry.py.
+## Vendored from shared/foundry-telemetry, foundry-telemetry v3 (2026-12-30). Edit there, then run tools/sync_foundry_telemetry.py.
 ## Local state for telemetry: the player's choice, random install id and the unsent queue, as one
 ## small JSON file in user://. After an opt-out the file holds only the choice (no id, no events).
 ## Writes go to a temp file first so an app kill never leaves half a file. Nothing here is sent

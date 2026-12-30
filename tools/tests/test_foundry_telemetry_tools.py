@@ -133,7 +133,7 @@ class SyncTests(unittest.TestCase):
         (self.game / "export_presets.cfg").write_text(GAME_PRESETS)
         (self.game / "scripts" / "main.gd").write_text(
             'extends Control\nconst Telemetry := preload("res://scripts/telemetry/telemetry.gd")\n'
-            "func _ready() -> void:\n\tTelemetry.switch_in(self)\n")
+            "func _ready() -> void:\n\tTelemetry.switch_in(self)\n\tTelemetry.privacy_link_in(self)\n")
 
     def test_render_keeps_extends_first_and_adds_provenance(self):
         for src in sync.kit_files():
@@ -171,6 +171,53 @@ class SyncTests(unittest.TestCase):
         found = " ".join(sync.problems("demo", self.root))
         for needle in ("telemetry_core.gd", "autoload", "Settings switch"):
             self.assertIn(needle, found)
+
+    def privacy_problems(self, code: str) -> list[str]:
+        (self.game / "scripts" / "main.gd").write_text(code)
+        return sync.privacy_link_problems(self.game)
+
+    def test_a_game_without_a_privacy_link_is_reported(self):
+        sync.wire("demo", self.root, {})
+        for code in ("extends Control\n",
+                     "extends Control\nfunc f():\n\tTelemetry.switch_in(self)\n",  # drawn by hand: nothing is placed
+                     'extends Control\nconst U := "https://runlumi.app/games/privacy/"\n'):  # a URL is not a button
+            self.assertIn("privacy policy link", " ".join(self.privacy_problems(code)), code)
+            self.assertIn("privacy policy link", " ".join(sync.problems("demo", self.root)), code)
+
+    def test_each_way_to_show_the_privacy_link_is_accepted(self):
+        for code in ("extends Control\nfunc f():\n\tTelemetry.privacy_link_in(self)\n",
+                     "extends Control\nfunc f():\n\tTelemetry.switch_after(motion)\n",
+                     "extends Control\nfunc f():\n\tTelemetry.switch_in(column)\n",
+                     "extends VBoxContainer\nfunc f():\n\tTelemetry.switch_in(self)\n",
+                     'extends Control\nvar open_url := OS.shell_open\nconst U := "https://runlumi.app/games/privacy/"\n'
+                     'func f():\n\tb.name = "PrivacyButton"\n'):
+            self.assertEqual(self.privacy_problems(code), [], code)
+
+    def test_the_vendored_toggle_code_alone_is_not_a_switch_or_a_link(self):
+        kit = 'extends RefCounted\nconst N := "DisplayHighContrastToggle"\nstatic func attach_toggles(root):\n\tDisplay.attach_toggles(root)\n'
+        (self.game / "scripts" / "feedback.gd").write_text(kit)
+        self.assertNotEqual(self.privacy_problems("extends Control\n"), [])
+        self.assertNotEqual(sync.switch_problems(self.game), [])
+        used = "extends Control\nfunc f():\n\tFeedback.attach_toggles(self)\n"
+        self.assertEqual(self.privacy_problems(used), [])
+        self.assertEqual(sync.switch_problems(self.game), [])
+
+    def test_a_games_own_link_must_carry_the_name_the_kit_looks_for(self):
+        code = ('extends Control\nvar open_url := OS.shell_open\nconst U := "https://runlumi.app/games/privacy/"\n'
+                "func f():\n\tFeedback.attach_toggles(self)\n")
+        self.assertIn("second one", " ".join(self.privacy_problems(code)))
+
+    def test_kit_and_tool_agree_on_the_link(self):
+        kit = (sync.KIT / "telemetry.gd").read_text()
+        self.assertIn(f'PRIVACY_URL := "{sync.PRIVACY_URL}"', kit)
+        self.assertIn(f'PRIVACY_LABEL := "{sync.PRIVACY_LABEL}"', kit)
+        missing = [loc for loc, table in sync.translations().items() if not table.get(sync.PRIVACY_LABEL)]
+        self.assertEqual(missing, [])
+
+    def test_hyphenated_locale_codes_are_translated(self):
+        table = sync.translations()
+        self.assertEqual(sync.text_for("zh-Hans", sync.PRIVACY_LABEL, table), table["zh_Hans"][sync.PRIVACY_LABEL])
+        self.assertEqual(sync.text_for("no", sync.PRIVACY_LABEL, table), table["nb"][sync.PRIVACY_LABEL])
 
     def test_english_string_table_gets_the_switch_and_loses_the_old_footer(self):
         (self.game / "i18n").mkdir()

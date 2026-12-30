@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d என்ற எண்ணின் (வரிசை %d) செவ்வகத்தை எப்படி வைத்தாலும், அது குறியிட்ட கட்டங்களை மூடும். அதனால் வட்டமிட்ட %d-க்கு ஒரே ஒரு செவ்வகமே மீதம்.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "இங்கு ஒரே படியில் எந்த எண்ணும் முடிவாகாது. கட்டங்களை ஒவ்வொன்றாக விலக்கினால் இந்த எண் முடிவாகும்: %d, வரிசை %d.",
  "Language": "மொழி",
- "Device language": "சாதன மொழி"
+ "Device language": "சாதன மொழி",
+ "Privacy policy": "தனியுரிமைக் கொள்கை"
 }

@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "عدد %d کو، جو قطار %d میں ہے، جیسے بھی رکھیں، وہ نشان زدہ خانے ڈھکتا ہے۔ یوں دائرے والے عدد %d کے لیے ایک ہی مستطیل بچتا ہے۔",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "یہاں کوئی ایک قدم کسی عدد کا فیصلہ نہیں کرتا۔ ایک ایک کر کے خانے خارج کرنے سے بات عدد %d تک پہنچتی ہے، جو قطار %d میں ہے۔",
  "Language": "زبان",
- "Device language": "آلہ کی زبان"
+ "Device language": "آلہ کی زبان",
+ "Privacy policy": "رازداری کی پالیسی"
 }

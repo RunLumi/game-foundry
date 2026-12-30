@@ -1,5 +1,5 @@
 extends RefCounted
-## Vendored from shared/foundry-telemetry, foundry-telemetry v2 (2026-12-19). Edit there, then run tools/sync_foundry_telemetry.py.
+## Vendored from shared/foundry-telemetry, foundry-telemetry v3 (2026-12-30). Edit there, then run tools/sync_foundry_telemetry.py.
 ## Wire format helpers for the factory telemetry service (docs/FACTORY.md "Wire format" in the
 ## telemetry repo): base64url, the AAD string and the encrypted JSON envelope. Pure and static, so
 ## it is safe to call from a worker thread.

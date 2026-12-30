@@ -150,7 +150,7 @@ func _place_count(place: Dictionary, d: Dictionary) -> void:
 	cards.sort_custom(func(a: int, b: int) -> bool: return a % 13 < b % 13 if a % 13 != b % 13 else a < b)
 	var lit: Array = step["cards"]
 	var sz: Vector2 = d["play"]
-	var gap := minf(sz.x + 6.0, (tw() - sz.x - 4.0) / 4.0)
+	var gap := minf(sz.x + 6.0, (tw() - sz.x - 8.0 - 4.0) / 4.0)  # 8: the space before the starter
 	var x0: float = (tw() - (sz.x + gap * 4.0 + 8.0)) * 0.5
 	for i in 5:
 		var c: int = cards[i] if i < 4 else host.starter
@@ -233,6 +233,8 @@ func _move(f: CardFace, to: Vector2) -> void:
 		f.set_meta("placed", true)
 		f.position = to
 		return
+	# The card has its new size already: start the glide where all of it lies on the table.
+	f.position.x = clampf(f.position.x, 0.0, maxf(0.0, tw() - f.size.x))
 	var tween: Tween = host.create_tween()
 	f.set_meta("mv", tween)
 	tween.tween_property(f, "position", to, GLIDE_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

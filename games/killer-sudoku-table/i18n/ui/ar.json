@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "إطار متقطع: مجموعة ورقمها وعلامتها",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "انظر إلى النقاط والفواصل حول الخانات المضيئة. خانة مضيئة واحدة فقط تتسع للرقم %d.",
   "No dot: neither rule is true.": "لا نقطة: لا تصح أي من القاعدتين.",
-  "1 and 2 can have either dot, because both rules are true.": "يمكن أن يكون بين 1 و2 أي من النقطتين، لأن القاعدتين صحيحتان."
+  "1 and 2 can have either dot, because both rules are true.": "يمكن أن يكون بين 1 و2 أي من النقطتين، لأن القاعدتين صحيحتان.",
+  "Privacy policy": "سياسة الخصوصية"
 }

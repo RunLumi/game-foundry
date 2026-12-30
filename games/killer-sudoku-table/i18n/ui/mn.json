@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Зураасан хүрээ: бүлэг, түүний тоо ба тэмдэг",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Гэрэлтсэн талбаруудын эргэн тойрны цэг болон цэггүй хилийг хараарай. Зөвхөн нэг гэрэлтсэн талбарт %d орж болно.",
   "No dot: neither rule is true.": "Цэггүй: аль ч дүрэм биелэхгүй.",
-  "1 and 2 can have either dot, because both rules are true.": "Хоёр дүрэм хоёулаа биелдэг тул 1 ба 2-ын хооронд аль ч цэг байж болно."
+  "1 and 2 can have either dot, because both rules are true.": "Хоёр дүрэм хоёулаа биелдэг тул 1 ба 2-ын хооронд аль ч цэг байж болно.",
+  "Privacy policy": "Нууцлалын бодлого"
 }

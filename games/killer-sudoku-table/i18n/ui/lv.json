@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Punktēts kontūrs: grupa, tās skaitlis un zīme",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Aplūkojiet punktus un robežas bez punkta ap iezīmētajiem kvadrātiem. Tikai vienā iezīmētajā kvadrātā var būt %d.",
   "No dot: neither rule is true.": "Punkta nav: neizpildās neviens noteikums.",
-  "1 and 2 can have either dot, because both rules are true.": "Starp 1 un 2 var būt jebkurš punkts, jo izpildās abi noteikumi."
+  "1 and 2 can have either dot, because both rules are true.": "Starp 1 un 2 var būt jebkurš punkts, jo izpildās abi noteikumi.",
+  "Privacy policy": "Privātuma politika"
 }

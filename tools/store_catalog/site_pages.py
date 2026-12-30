@@ -88,7 +88,9 @@ device;</li>
 your Apple or Google account, your device's hardware or any other app.</li>
 </ul>
 <h2>What the games never send</h2><p>Your game content or progress, names or anything you type, puzzle
-answers, hardware or advertising identifiers, contacts or your location. The games contain no
+answers, hardware or advertising identifiers, contacts, or your precise location. The games never ask
+for permission to use your location. Our server does work out which country a request comes from, as
+described below; the app stores call this approximate or coarse location. The games contain no
 advertising, no third-party analytics, crash-reporting or advertising software, and no account or
 sign-in. The statistics are not linked to your identity and are not used to identify you across other
 companies' apps or websites. We do not sell or share them.</p>

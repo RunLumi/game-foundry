@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "ಚುಕ್ಕೆ ರೇಖೆ: ಒಂದು ಗುಂಪು, ಅದರ ಸಂಖ್ಯೆ ಮತ್ತು ಚಿಹ್ನೆ",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "ಬೆಳಗಿದ ಚೌಕಗಳ ಸುತ್ತಲಿನ ಬಿಂದುಗಳು ಮತ್ತು ಬಿಂದುರಹಿತ ಗಡಿಗಳನ್ನು ನೋಡಿ. ಒಂದು ಬೆಳಗಿದ ಚೌಕದಲ್ಲಿ ಮಾತ್ರ %d ಇರಬಹುದು.",
   "No dot: neither rule is true.": "ಬಿಂದು ಇಲ್ಲ: ಯಾವ ನಿಯಮವೂ ನಿಜವಲ್ಲ.",
-  "1 and 2 can have either dot, because both rules are true.": "1 ಮತ್ತು 2 ನಡುವೆ ಯಾವ ಬಿಂದುವಾದರೂ ಇರಬಹುದು, ಏಕೆಂದರೆ ಎರಡೂ ನಿಯಮಗಳು ನಿಜ."
+  "1 and 2 can have either dot, because both rules are true.": "1 ಮತ್ತು 2 ನಡುವೆ ಯಾವ ಬಿಂದುವಾದರೂ ಇರಬಹುದು, ಏಕೆಂದರೆ ಎರಡೂ ನಿಯಮಗಳು ನಿಜ.",
+  "Privacy policy": "ಗೌಪ್ಯತಾ ನೀತಿ"
 }

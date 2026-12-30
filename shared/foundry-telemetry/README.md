@@ -1,4 +1,4 @@
-# Foundry telemetry kit (Godot, v2 - 2026-12-19)
+# Foundry telemetry kit (Godot, v3 - 2026-12-30)
 
 First-party usage telemetry for every Godot game, talking to the factory service (`https://telemetry.runlumi.app`, wire format in the telemetry repo's `docs/FACTORY.md` and `sdk/NATIVE.md`). Owner decision 2026-12-19 (`docs/decisions/2026-12-19-factory-telemetry-default-on.md`): **on by default, with a Settings switch, in every game**. `AGENTS.md` makes it mandatory for new games.
 
@@ -20,8 +20,8 @@ Four events, nothing else by default: `first_open`, `session_start`, `active_day
 | `telemetry_wire.gd` | base64url, AAD and the encrypted JSON envelope. |
 | `telemetry_core.gd` | All rules (policy, consent, allowlists, queue, retry). No nodes or network; testable headless. |
 | `telemetry_store.gd` | One JSON file in `user://`, atomic replace. |
-| `telemetry.gd` | The autoload `FoundryTelemetry`: config loading, `HTTPRequest`, timers, app lifecycle, the Settings switch. |
-| `i18n/strings.json` | The switch label, its description and the privacy footer lines in 79 locales (machine drafts, native review pending). Not vendored; the sync tool merges them into each game's string tables. |
+| `telemetry.gd` | The autoload `FoundryTelemetry`: config loading, `HTTPRequest`, timers, app lifecycle, the Settings switch, the privacy policy link. |
+| `i18n/strings.json` | The switch label, its description, "Privacy policy" and the privacy footer lines in 79 locales (machine drafts, native review pending). Not vendored; the sync tool merges them into each game's string tables. |
 | `tests/`, `test-vectors/` | Not vendored. `gcm.json` is OpenSSL output; `wire.json` is the cross-SDK vector from the telemetry repo. |
 
 ## Wiring a game
@@ -41,7 +41,16 @@ Telemetry.switch_in(settings_container)   # or append a CheckButton
 FoundryTelemetry.track("level_complete", {"level": 12})   # optional coarse events
 ```
 
-Both return null and add nothing in a build without config. `tools/tests/test_telemetry_wiring.py` fails when a game lacks the kit, the autoload, the preset settings, the strings or a switch.
+Both return null and add no switch in a build without config. `tools/tests/test_telemetry_wiring.py` fails when a game lacks the kit, the autoload, the preset settings, the strings, a switch or a privacy policy link.
+
+## The privacy policy link
+
+Google Play's privacy policy form ("within your app") and Apple guideline 5.1.1(i) ask for a link inside the app. The kit adds a "Privacy policy" button (node name `PrivacyButton`, at least 48 px high, with an accessibility name) that opens `https://runlumi.app/games/privacy/` with `OS.shell_open`. **It is in every build, with or without telemetry config.**
+
+- It goes on its own line under the switch, or where the switch would be. If the setting sits in a row, the link goes under the row. It takes the font, size and ink of the setting above it. No game code is needed for the display toggles, `switch_after()` or `switch_in(container)`.
+- A game with its own button named `PrivacyButton` anywhere in the scene keeps that one, and the kit adds nothing.
+- A screen drawn by hand (`switch_in(self)` where `self` is not a container) calls `Telemetry.privacy_link_in(self)` and places the returned button. A game whose settings are on the play screen can use the same call to put the link on its help sheet instead (Takuzu Lab does).
+- Tests can replace `open_url` on the `FoundryTelemetry` autoload. In a headless run the button opens nothing.
 
 ## Apple's own encryption on iPhone
 

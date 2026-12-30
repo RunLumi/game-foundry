@@ -3,7 +3,7 @@
   R1  player-facing strings carry no developer wording (prototype, TODO, debug, ...)
   Z2  en-US store copy states the shipped level count and no stale count
   T4  network only through the vendored factory telemetry kit (scripts/telemetry/, identical to
-      shared/foundry-telemetry); kit wired with its Settings switch; Android INTERNET on for its sends
+      shared/foundry-telemetry); kit wired with its Settings switch and in-app privacy policy link; Android INTERNET on for its sends
   R4  privacy answers disclose that telemetry: Usage Data and Device ID, not linked, not tracking
   T7  built IPA / AAB under 150 MB (reads $STORE_OUT when present)
   A3  writes docs/qa/asset-register.md: every shipped asset and its origin

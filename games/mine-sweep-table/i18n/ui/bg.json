@@ -151,5 +151,6 @@
   "High contrast": "Висок контраст",
   "Uses the strongest text colours for easier reading.": "Използва най-силните цветове на текста за по-лесно четене.",
   "Share anonymous usage statistics": "Споделяне на анонимна статистика за използването",
-  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Изпраща анонимен брой отваряния на приложението и време за игра до нашия собствен сървър. Изключете, за да спрете изпращането и да ги изтриете от това устройство."
+  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Изпраща анонимен брой отваряния на приложението и време за игра до нашия собствен сървър. Изключете, за да спрете изпращането и да ги изтриете от това устройство.",
+  "Privacy policy": "Политика за поверителност"
 }

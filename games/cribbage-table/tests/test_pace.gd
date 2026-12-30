@@ -66,17 +66,24 @@ func _count_by_hand(s: Node) -> void:
 	expect(s.status_text().contains("next."), "the line says who deals next: %s" % s.status_text())
 
 
+## Waits by the clock the key uses. A scene timer runs on frame time, which one slow frame can put
+## ahead of it, and then the tap comes too early.
+func _until_key_rested(s: Node) -> void:
+	while Time.get_ticks_msec() - s.hud.key_since < s.hud.KEY_REST_MS:
+		await process_frame
+
+
 func _key_rests(s: Node) -> void:
 	s.qa_reset(40, 1)
 	s.QA.auto(s)
 	while s.count_index < s.count_steps.size() - 1:
 		s.act()
-	await create_timer(0.5).timeout
+	await _until_key_rested(s)
 	s.hud.key_btn.pressed.emit()
 	expect(s.count_index == s.count_steps.size() and s.hud.key_btn.text == "Next deal", "the last line shows and the key changes")
 	s.hud.key_btn.pressed.emit()
 	expect(s.phase == "counted", "a second tap at once does not deal")
-	await create_timer(0.5).timeout
+	await _until_key_rested(s)
 	s.hud.key_btn.pressed.emit()
 	expect(s.phase == "discard", "a tap after that deals")
 

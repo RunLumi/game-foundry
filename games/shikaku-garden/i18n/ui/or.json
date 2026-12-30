@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d ସଂଖ୍ୟାର (ଧାଡ଼ି %d) ଆୟତ ଯେପରି ରଖିଲେ ମଧ୍ୟ ତାହା ଚିହ୍ନିତ ବର୍ଗ ଢାଙ୍କେ। ତେଣୁ ଗୋଲ ଘେରା %d ପାଇଁ ଗୋଟିଏ ଆୟତ ରହେ।",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "ଏଠାରେ ଗୋଟିଏ ପଦକ୍ଷେପରେ କୌଣସି ସଂଖ୍ୟା ସ୍ଥିର ହୁଏ ନାହିଁ। ବର୍ଗଗୁଡ଼ିକୁ ଏକ ପରେ ଏକ ବାଦ ଦେଲେ ଏହି ସଂଖ୍ୟା ସ୍ଥିର ହୁଏ: %d, ଧାଡ଼ି %d।",
  "Language": "ଭାଷା",
- "Device language": "ଡିଭାଇସ୍ ଭାଷା"
+ "Device language": "ଡିଭାଇସ୍ ଭାଷା",
+ "Privacy policy": "ଗୋପନୀୟତା ନୀତି"
 }

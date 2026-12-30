@@ -69,7 +69,9 @@ func fill(game: Control) -> void:
     copy_button = Look.button("Copy challenge", game._share, "quiet")
     copy_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     column.add_child(copy_button)
-    column.add_child(Look.button("Privacy policy", _visit.bind(PRIVACY_URL), "quiet"))
+    var privacy := Look.button("Privacy policy", _visit.bind(PRIVACY_URL), "quiet")
+    privacy.name = "PrivacyButton" # the telemetry kit adds its own link unless it finds this name
+    column.add_child(privacy)
     column.add_child(Look.button("Help and contact", _visit.bind(SUPPORT_URL), "quiet"))
     _attach_switches.call_deferred(game)
 

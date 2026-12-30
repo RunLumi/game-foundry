@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "ড্যাশ-রেখা: একটি দল, তার সংখ্যা ও চিহ্ন",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "আলোকিত ঘরগুলোর চারপাশের বিন্দু ও ফাঁক দেখুন। শুধু একটি আলোকিত ঘরেই %d বসতে পারে।",
   "No dot: neither rule is true.": "বিন্দু নেই: কোনো নিয়মই সত্য নয়।",
-  "1 and 2 can have either dot, because both rules are true.": "1 ও 2-এর মধ্যে যেকোনো বিন্দু থাকতে পারে, কারণ দুটি নিয়মই সত্য।"
+  "1 and 2 can have either dot, because both rules are true.": "1 ও 2-এর মধ্যে যেকোনো বিন্দু থাকতে পারে, কারণ দুটি নিয়মই সত্য।",
+  "Privacy policy": "গোপনীয়তা নীতি"
 }

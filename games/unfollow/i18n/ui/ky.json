@@ -34,5 +34,6 @@
  "Resume or end your walk.\nYour time is yours.": "Улантыңыз же сейилди бүтүрүңүз.\nУбакыт — сиздики.",
  "Across all your walks: %d": "Бардык сейилдериңизде: %d",
  "Share anonymous usage statistics": "Анонимдүү колдонуу статистикасын бөлүшүү",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Колдонмонун ачылыш санын жана оюн убактысын анонимдүү түрдө өз серверибизге жөнөтөт. Жөнөтүүнү токтотуп, бул түзмөктөн өчүрүү үчүн аны өчүрүңүз."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Колдонмонун ачылыш санын жана оюн убактысын анонимдүү түрдө өз серверибизге жөнөтөт. Жөнөтүүнү токтотуп, бул түзмөктөн өчүрүү үчүн аны өчүрүңүз.",
+ "Privacy policy": "Купуялык саясаты"
 }

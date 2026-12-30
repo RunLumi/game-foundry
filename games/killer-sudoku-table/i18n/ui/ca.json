@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Contorn discontinu: un grup, el número i el signe",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Mira els punts i els buits al voltant de les caselles il·luminades. Només en una d'elles hi pot anar el %d.",
   "No dot: neither rule is true.": "Sense punt: cap de les dues regles és certa.",
-  "1 and 2 can have either dot, because both rules are true.": "L'1 i el 2 poden tenir qualsevol dels dos punts, perquè totes dues regles són certes."
+  "1 and 2 can have either dot, because both rules are true.": "L'1 i el 2 poden tenir qualsevol dels dos punts, perquè totes dues regles són certes.",
+  "Privacy policy": "Política de privadesa"
 }

@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Hur du än lägger %d:an på rad %d täcker den de markerade rutorna. Då finns bara en rektangel kvar för den inringade %d:an.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Inget enskilt steg avgör ett tal här. Utesluter man rutor en i taget kommer man till %d:an på rad %d.",
  "Language": "Språk",
- "Device language": "Enhetens språk"
+ "Device language": "Enhetens språk",
+ "Privacy policy": "Integritetspolicy"
 }

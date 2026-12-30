@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "చుక్కల రేఖ: ఒక సమూహం, దాని సంఖ్య, గుర్తు",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "వెలిగిన గడుల చుట్టూ ఉన్న చుక్కలు, చుక్కలేని హద్దులు చూడండి. వెలిగిన ఒక్క గడిలో మాత్రమే %d ఉండగలదు.",
   "No dot: neither rule is true.": "చుక్క లేదు: ఏ నియమమూ నిజం కాదు.",
-  "1 and 2 can have either dot, because both rules are true.": "రెండు నియమాలూ నిజం కాబట్టి 1, 2 మధ్య ఏ చుక్కైనా ఉండవచ్చు."
+  "1 and 2 can have either dot, because both rules are true.": "రెండు నియమాలూ నిజం కాబట్టి 1, 2 మధ్య ఏ చుక్కైనా ఉండవచ్చు.",
+  "Privacy policy": "గోప్యతా విధానం"
 }

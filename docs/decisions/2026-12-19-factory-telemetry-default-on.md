@@ -34,6 +34,7 @@ Release builds read the GitHub Actions secrets `TELEMETRY_ENDPOINT` (base URL, `
 - In game: the footers that said "no tracking" or "no network" now say the game sends anonymous usage statistics that can be switched off; the switch explains itself.
 - Apple App Privacy: Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID). Data Used to Track You: none.
 - Google Play Data safety: App activity (App interactions) and Device or other IDs: collected, not shared, encrypted in transit.
+- Privacy policy inside the app (added 2026-12-30): a "Privacy policy" button under the switch in every build, because Google Play asks for a link "within your app" and Apple 5.1.1(i) asks the same. `sync_foundry_telemetry.py --check --all` fails when a game lacks it.
 - Privacy pages: `https://runlumi.app/games/privacy/` (built by `tools/store_catalog/site.py`) and Mosselora's site.
 - Claims that stay true: no ads, no account, plays offline, no user content uploaded, not used for tracking.
 

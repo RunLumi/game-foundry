@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Kesikli çerçeve: bir grup, sayısı ve işareti",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Işıklanan karelerin çevresindeki noktalara ve noktasız sınırlara bakın. Işıklanan karelerden yalnızca birine %d yazılabilir.",
   "No dot: neither rule is true.": "Nokta yok: iki kural da geçerli değil.",
-  "1 and 2 can have either dot, because both rules are true.": "1 ile 2 arasında iki noktadan biri olabilir, çünkü iki kural da geçerli."
+  "1 and 2 can have either dot, because both rules are true.": "1 ile 2 arasında iki noktadan biri olabilir, çünkü iki kural da geçerli.",
+  "Privacy policy": "Gizlilik politikası"
 }

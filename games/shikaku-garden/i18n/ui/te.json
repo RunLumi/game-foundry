@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d అంకె (అడ్డు వరుస %d) దీర్ఘచతురస్రాన్ని ఎలా పెట్టినా, అది గుర్తు పెట్టిన గడులను కప్పుతుంది. కాబట్టి సున్నా చుట్టిన %d కి ఒకే దీర్ఘచతురస్రం మిగులుతుంది.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "ఇక్కడ ఒక్క అడుగుతో ఏ అంకె తేలదు. గడులను ఒక్కొక్కటిగా తోసిపుచ్చితే ఈ అంకె తేలుతుంది: %d, అడ్డు వరుస %d.",
  "Language": "భాష",
- "Device language": "పరికర భాష"
+ "Device language": "పరికర భాష",
+ "Privacy policy": "గోప్యతా విధానం"
 }

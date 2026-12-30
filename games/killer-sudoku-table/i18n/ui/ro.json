@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Contur punctat: un grup, numărul și semnul lui",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Uită-te la punctele și marginile fără punct din jurul celulelor luminate. Doar o celulă luminată poate conține %d.",
   "No dot: neither rule is true.": "Fără punct: niciuna dintre reguli nu e adevărată.",
-  "1 and 2 can have either dot, because both rules are true.": "Între 1 și 2 poate fi oricare punct, pentru că ambele reguli sunt adevărate."
+  "1 and 2 can have either dot, because both rules are true.": "Între 1 și 2 poate fi oricare punct, pentru că ambele reguli sunt adevărate.",
+  "Privacy policy": "Politica de confidențialitate"
 }

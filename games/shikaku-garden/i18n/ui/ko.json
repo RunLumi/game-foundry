@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "숫자 %d (%d행)의 직사각형은 어떻게 놓아도 표시된 칸을 덮습니다. 그러면 동그라미 친 숫자 %d에는 직사각형 하나만 남습니다.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "여기서는 한 번에 정해지는 숫자가 없습니다. 칸을 하나씩 지워 가면 이 숫자에 이릅니다: %d (%d행).",
  "Language": "언어",
- "Device language": "기기 언어"
+ "Device language": "기기 언어",
+ "Privacy policy": "개인정보 처리방침"
 }

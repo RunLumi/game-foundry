@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "धर्के रेखा: एउटा समूह, यसको अंक र चिन्ह",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "बत्ती बलेका घर वरपरका थोप्ला र थोप्लारहित सिमाना हेर्नुहोस्। बत्ती बलेको एउटा घरमा मात्र %d मिल्छ।",
   "No dot: neither rule is true.": "थोप्लो छैन: दुवै नियम सही होइनन्।",
-  "1 and 2 can have either dot, because both rules are true.": "दुवै नियम सही भएकाले 1 र 2 बीच जुनसुकै थोप्लो हुन सक्छ।"
+  "1 and 2 can have either dot, because both rules are true.": "दुवै नियम सही भएकाले 1 र 2 बीच जुनसुकै थोप्लो हुन सक्छ।",
+  "Privacy policy": "गोपनीयता नीति"
 }

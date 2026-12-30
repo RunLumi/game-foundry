@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Walau bagaimanapun anda letak nombor %d di baris %d, ia meliputi petak bertanda. Maka tinggal satu segi empat untuk nombor %d yang dibulatkan.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Tiada satu langkah terus menentukan nombor di sini. Menyingkirkan petak satu demi satu membawa kepada nombor %d di baris %d.",
  "Language": "Bahasa",
- "Device language": "Bahasa peranti"
+ "Device language": "Bahasa peranti",
+ "Privacy policy": "Dasar privasi"
 }

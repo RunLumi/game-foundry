@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Şu sayıyı nasıl yerleştirirseniz yerleştirin: %d (satır %d), işaretli kareleri kaplar. Daire içindeki %d için tek dikdörtgen kalır.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Burada hiçbir tek adım bir sayıyı belirlemiyor. Kareleri tek tek elemek şu sayıya götürür: %d (satır %d).",
  "Language": "Dil",
- "Device language": "Cihaz dili"
+ "Device language": "Cihaz dili",
+ "Privacy policy": "Gizlilik politikası"
 }
