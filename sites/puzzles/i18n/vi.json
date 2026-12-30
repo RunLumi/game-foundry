@@ -1264,6 +1264,15 @@
   "game.unfollow.blurb": {
    "en": "A free, offline 60-second walking game set on a fictional night-market street, with no ads, no purchases and no account.",
    "text": "Trò đi bộ 60 giây miễn phí, ngoại tuyến trên một con phố chợ đêm hư cấu, không quảng cáo, không mua hàng và không tài khoản."
+  },
+  "game.turncoat-shogi.type": {
+   "en": "Shogi",
+   "text": "Shogi",
+   "keep": true
+  },
+  "game.turncoat-shogi.blurb": {
+   "en": "A free, offline game of shogi, or Japanese chess, for people who do not read Japanese.",
+   "text": "Trò chơi shogi, tức cờ tướng Nhật Bản, miễn phí và ngoại tuyến cho người không đọc được tiếng Nhật."
   }
  }
 }
