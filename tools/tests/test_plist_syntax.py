@@ -17,7 +17,7 @@ class PlistAndXmlSyntaxTests(unittest.TestCase):
             text=True,
         )
         files = [line for line in out.splitlines() if line.strip()]
-        self.assertGreaterEqual(len(files), 159)
+        self.assertGreaterEqual(len(files), 171)
         invalid: list[str] = []
         for rel in files:
             path = ROOT / rel
