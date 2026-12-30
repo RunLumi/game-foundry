@@ -220,13 +220,13 @@ func refresh() -> void:
 	mode_button.text = "Practice" if daily else "Daily"
 	next_button.text = "Back to practice" if daily else "Next hand"
 	for i in range(2):
-		target_buttons[i].text = ("%s %s%d" % ["✓" if completed.has(key(i)) else "○", "▶ " if i == target else "", int(hands[index]["targets"][i])])
+		target_buttons[i].text = ("%s %s%d" % ["✓" if completed.has(key(i)) else "○", "› " if i == target else "", int(hands[index]["targets"][i])])
 	goal_label.text = "Make %d" % goal()
 	for i in range(4):
 		var b := card_buttons[i]
 		b.visible = i < values.size()
 		if b.visible:
-			b.text = ("▶ " if i == selected else "") + str(int(values[i]))
+			b.text = ("› " if i == selected else "") + str(int(values[i]))
 			b.disabled = solved
 	for i in range(4):
 		var b := operator_buttons[i]

@@ -448,7 +448,7 @@ func refresh() -> void:
 		if i == selected:
 			token = "◉"
 		elif not R.has_peg(board,i):
-			token = "◌" if R.legal(board,selected,i) else "○"
+			token = "+" if R.legal(board,selected,i) else "○"
 		cells[i].text = token+marker
 		var col := i % 5 + 1
 		var row := floori(float(i)/5.0) + 1
