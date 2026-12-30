@@ -109,6 +109,7 @@ static func _stage(h, mode: String) -> void:
 		"position", "position_answered", "position_solved":
 			_position(h, mode)
 		"shelf":
+			h.data["solved"] = [0, 1, 2, 3, 4, 5, 6, 10, 11, 12, 20]  # some way in: solved tiles and open ones
 			h.sheets.open_shelf()
 		"menu":
 			h.sheets.open_menu()

@@ -2,6 +2,7 @@ extends SceneTree
 ## Every shipped language on the real scene: complete tables with the same placeholders, no
 ## English left over, no text past its box or the screen, no word broken inside a button,
 ## targets of 44 pt, no scrolling to play, and a font for every letter.
+const Save = preload("res://scripts/save.gd")
 const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896)]
@@ -96,7 +97,7 @@ func _check_text(c: Control, loc: String, tag: String) -> void:
 	if c is Button and not c is CheckButton:
 		var px := c.get_theme_font_size("font_size")
 		var box := c.get_theme_stylebox("normal")
-		var room := c.size.x - box.get_margin(SIDE_LEFT) - box.get_margin(SIDE_RIGHT) - (28.0 if (c as Button).icon != null else 0.0)
+		var room := c.size.x - box.get_margin(SIDE_LEFT) - box.get_margin(SIDE_RIGHT) - (28.0 if (c as Button).icon != null and (c as Button).icon_alignment == HORIZONTAL_ALIGNMENT_LEFT else 0.0)
 		for word in text.split(" ", false):
 			# Scripts written without spaces may break anywhere.
 			if not loc in ["ja", "ko", "th", "zh_Hans", "zh_Hant"]:
@@ -112,6 +113,7 @@ func _check_text(c: Control, loc: String, tag: String) -> void:
 
 func _run() -> void:
 	Display.clear_saved()
+	Save.write(Save.defaults())  # not the save of the test before
 	_tables()
 	root.size = SIZES[0]
 	var scene: Node = load("res://scenes/main.tscn").instantiate()

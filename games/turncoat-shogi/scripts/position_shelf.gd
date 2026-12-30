@@ -4,6 +4,7 @@ extends RefCounted
 
 const Problems = preload("res://scripts/problems.gd")
 const Tick = preload("res://scripts/tick.gd")
+const Screen = preload("res://scripts/screen.gd")
 const Look = preload("res://scripts/kit/skin.gd")
 const I18n = preload("res://scripts/i18n.gd")
 
@@ -42,12 +43,16 @@ func open() -> void:
 func _tile(grid: Control, host, i: int, number: int) -> void:
 	var solved: bool = i in host.data["solved"]
 	var b: Button = sheets.button(grid, str(number), func() -> void: host.open_position(i), false, false)
-	b.custom_minimum_size = Vector2(50, 50)
+	b.custom_minimum_size = Vector2(50, 56)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.accessibility_name = I18n.t("Knot %d, solved") % number if solved else I18n.t("Knot %d") % number
 	b.name = "Position%d" % i
 	if solved:
 		b.icon = Tick.texture(sheets.pal["on_leaf"])
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER  # above the number, so both fit a small tile
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.add_theme_constant_override("h_separation", 0)
+		Screen.stitch(b, true, sheets.pal)
 		b.add_theme_stylebox_override("normal", _solid_box(sheets.pal["leaf"]))
 		b.add_theme_stylebox_override("hover", _solid_box(sheets.pal["leaf"]))
 		b.add_theme_color_override("font_color", sheets.pal["on_leaf"])
@@ -70,4 +75,4 @@ func _of_chapter(ch: int) -> Array:
 
 
 func _solid_box(fill: Color) -> StyleBoxFlat:
-	return Look.box(fill, 26, sheets.pal["ink"], 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(12, 6, 12, 6))
+	return Look.box(fill, Screen.RADIUS, sheets.pal["ink"], 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(4, 4, 4, 4))

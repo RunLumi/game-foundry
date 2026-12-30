@@ -33,10 +33,11 @@ Shogi as a tailor's table: camel and charcoal wool coats on blue flannel, moves 
 - **A head start does not hand over the win:** without rook and bishop Arlo won 7 of 24 games against Hugo instead of 21; most others were undecided after 200 moves.
 - **The first knot generator (Python) was too slow;** the C one gives thousands of candidates in seconds.
 - **Independent review: 1 critical, 3 high, 2 medium, 3 low,** all fixed; `tests/test_regressions.gd`. The worst: with two players the second could not put a taken piece back; choosing Mabel in the menu on first launch did nothing; a drag let go outside the board still moved. The fixes were not reviewed again.
+- **CI found what the local runs hid:** its tests share one save, so the shelf appeared with solved knots, and there the tick pushed the number out of its tile. Fixed; the language gate now always shows solved knots.
 - In this shell (zsh) `$s` is not split into words; a probe hung for ten minutes because of it.
 
 ## Tests (Godot 4.7.2, headless, own HOME per file)
-- 25 of 25 files pass. Rules 107,386 checks with the published move counts (9x9: 30, 900, 25,470; once by hand 719,731; 5x5: 14, 181, 2,512, 35,401; a test position: 207, 28,684). Languages 451,933 checks. Knots 3,027. UI sweep 3,000 taps.
+- 25 of 25 files pass. Rules 107,386 checks with the published move counts (9x9: 30, 900, 25,470; once by hand 719,731; 5x5: 14, 181, 2,512, 35,401; a test position: 207, 28,684). Languages 454,655 checks. Knots 3,027. UI sweep 3,000 taps.
 - `tools/verify_problems.py`: 60 of 60 knots, separate code.
 - Python tools: 351 tests; two need a local port and passed outside the sandbox. Store text: 0 problems in 5,051 files. `check_discovery.py` structure PASS; `--release` **fails**: demand not measured, no native review, public page review missing, the same gaps as the earlier new games.
 - Captures looked at: 40 or so, at 375x600, 375x667, 414x896 and 768x1024, day and dusk, larger text, English, German, Russian, Japanese, Chinese, Arabic, Hebrew, Hindi, Finnish, French, Thai, and the store pictures.

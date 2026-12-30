@@ -27,6 +27,7 @@ func _initialize() -> void:
 
 
 func run() -> void:
+	Save.write(Save.defaults())  # a first launch, not the save of the test before
 	await _boot()
 	await test_builds()
 	await test_move_by_taps()
