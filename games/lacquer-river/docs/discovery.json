@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "game_slug": "lacquer-river",
+  "stage": "draft",
+  "player_job": "Learn xiangqi and play whole games alone or with someone on the same phone, offline, with pieces a chess player can read and a first opponent a beginner can beat, with no ads, timer or account.",
+  "distinctness": "Our only game with these rules: 9 by 10 points, a river, palaces, a horse that can be blocked, a cannon that jumps. Closest siblings: Turncoat Shogi (Japanese chess, captured pieces return, squares) and Chess Puzzles Table (western chess, puzzles only). What blocks a horse, an elephant or a cannon is drawn on the board; taken pieces drift in the river. Original lacquer art. Risk: Apple may still see many board games from one account as similar (4.3(a) rejections on 2026-12-16).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it; fold it into a future board-game suite.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "chinese chess offline",
+      "secondary_queries": [
+        "xiangqi",
+        "chinese chess for beginners"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB): ids 1229070856, 1144533571, 1090706558, 951332379, 1557911460, 806988703, 1383241611, 453182296, 596633321",
+        "observed_on": "2026-12-30",
+        "metric": "'chinese chess offline' order: Chinese Chess Offline: Xiangqi 23 ratings at 4.35; Best XiangQi 1,103 at 4.62; TM Chinese Chess 174 at 4.37; Chess & Chinese Chess: Offline 0; Chinese Chess Lite 65 at 4.62; Xiangqi Chinese Chess Online 477 at 4.67. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "The feed returned 15 reviews for three of nine rivals and none for six (unknown). Three had 1 to 3 stars: international pieces promised but locked behind coins (TM Chinese Chess, 2025-01-03), a stuck level button and no ranking (Xiangqi - Play and Learn, 2023). This is thin evidence.",
+        "gap": "Hypothesis, untested: picture pieces free from the start, blocked moves drawn on the board, check and checkmate explained, a beatable first opponent, no ads. Behind: strength of the computer, online play, game records, ratings, any player evidence. At least ten new or renewed xiangqi apps with 0 or 1 rating appeared in the US results in November and December 2026."
+      },
+      "metadata_file": "games/lacquer-river/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Each piece shows a picture; letters and Chinese characters are free in the menu",
+      "build_evidence": "scripts/piece_art.gd",
+      "test_evidence": "tests/test_piece_art.gd; tests/test_menu_links.gd; captures"
+    },
+    {
+      "claim": "What blocks a horse or an elephant and what a cannon jumps is marked",
+      "build_evidence": "scripts/rules.gd blocks; scripts/board_art.gd",
+      "test_evidence": "tests/test_rules.gd; captures"
+    },
+    {
+      "claim": "Taken pieces drift in the river",
+      "build_evidence": "scripts/board_art.gd afloat",
+      "test_evidence": "tests/test_scene.gd"
+    },
+    {
+      "claim": "60 crossings, in each one first move works",
+      "build_evidence": "scripts/problems.gd",
+      "test_evidence": "tools/verify_problems.py; tests/test_problems.gd"
+    },
+    {
+      "claim": "A first move that does not work is answered on the board",
+      "build_evidence": "scripts/position_play.gd",
+      "test_evidence": "tests/test_position_play.gd"
+    },
+    {
+      "claim": "Checkmate shows what covers every escape point",
+      "build_evidence": "scripts/rules.gd mate_reasons; scripts/board_art.gd",
+      "test_evidence": "tests/test_rules.gd"
+    },
+    {
+      "claim": "Pearl makes a beginner's mistakes, Walter knows the moves, Nora looks two moves ahead, Viktor looks further",
+      "build_evidence": "scripts/ai.gd",
+      "test_evidence": "tests/test_ai.gd"
+    },
+    {
+      "claim": "Close the app and your game is still there",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_scene.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-03-31",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}
