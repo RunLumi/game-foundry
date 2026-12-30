@@ -128,7 +128,7 @@ func _run() -> void:
 	await _settle(2)
 	scene.hint()
 	expect(not scene.hint_move.is_empty() and R.can_move(scene.st, scene.hint_move), "the hint is a legal move")
-	expect(scene.why_text != "", "the hint has a reason")
+	expect(scene.why_text() != "", "the hint has a reason")
 	var hm: Dictionary = scene.hint_move
 	var before: int = scene.moves
 	match hm["kind"]:
@@ -172,9 +172,9 @@ func _run() -> void:
 	third.qa_mode("stuck")
 	await _settle(3)
 	expect(third.stuck() and not R.won(third.st), "the stuck deal has no move left")
-	expect(third.key_btn.visible and third.key_btn.text == "Next deal", "a stuck deal offers Next deal")
+	expect(third.key_btn.visible and third.can_go_back() and (third.key_btn.text.begins_with("Go back") or third.key_btn.text == "Start this deal again"), "a stuck winnable deal offers the way back (got '%s')" % third.key_btn.text)
 	expect(not third.undo_btn.disabled, "a stuck deal offers Undo")
-	expect(third.status.text.contains("No moves"), "the status says there are no moves")
+	expect(third.status.text == "Stuck, but this deal can be won.", "the status says the stuck deal can be won (got '%s')" % third.status.text)
 	third.undo()
 	expect(not third.stuck(), "Undo leaves the stuck deal")
 	# Cleared pyramid.

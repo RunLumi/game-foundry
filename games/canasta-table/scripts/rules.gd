@@ -103,10 +103,11 @@ static func name_of(c: int) -> String:
 	return "%s of %s" % [RANK_WORD[rank(c)], SUIT_WORD[suit(c)]]
 
 
+## A letter code such as "QS", for tests and logs. Players see drawn suits and hear name_of().
 static func short_of(c: int) -> String:
 	if is_joker(c):
 		return "Joker"
-	return "%s%s" % [RANKS[rank(c)], ["♣", "♦", "♥", "♠"][suit(c)]]
+	return "%s%s" % [RANKS[rank(c)], SUITS[suit(c)]]
 
 
 static func opening_min(score: int) -> int:
