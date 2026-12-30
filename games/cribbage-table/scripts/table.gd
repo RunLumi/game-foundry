@@ -233,6 +233,8 @@ func _move(f: CardFace, to: Vector2) -> void:
 		f.set_meta("placed", true)
 		f.position = to
 		return
+	# The card has its new size already: start the glide where all of it lies on the table.
+	f.position.x = clampf(f.position.x, 0.0, maxf(0.0, tw() - f.size.x))
 	var tween: Tween = host.create_tween()
 	f.set_meta("mv", tween)
 	tween.tween_property(f, "position", to, GLIDE_S).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
