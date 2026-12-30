@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 class StoreI18nLimitsTests(unittest.TestCase):
     def test_all_localized_store_files_pass_platform_limits(self):
         files = sorted((ROOT / "games").glob("*/docs/store/i18n/*.json"))
-        self.assertGreaterEqual(len(files), 4974)
+        self.assertGreaterEqual(len(files), 4975)
         issues = []
         for path in files:
             slug = path.parents[3].name
@@ -135,6 +135,12 @@ class StoreI18nLimitsTests(unittest.TestCase):
             if len(parts) != len(set(parts)):
                 issues.append(f"{slug}/en-US.json: duplicate keyword phrase")
         self.assertEqual(issues, [])
+
+    def test_every_translated_game_has_the_other_english_storefronts(self):
+        # en.json feeds en-AU, en-CA and en-GB; without it those listings are silently skipped.
+        missing = [d.parents[2].name for d in sorted((ROOT / "games").glob("*/docs/store/i18n"))
+                   if any(d.glob("*.json")) and not (d / "en.json").exists()]
+        self.assertEqual(missing, [])
 
 
 if __name__ == "__main__":
