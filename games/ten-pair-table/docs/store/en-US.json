@@ -3,27 +3,27 @@
  "game_slug": "ten-pair-table",
  "source_commit": "pending",
  "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
- "status": "draft \u2014 owner review pending",
+ "status": "draft — owner review pending",
  "source_locale": "en-US",
  "apple": {
   "name": "Ten Pair: Offline",
   "subtitle": "Number match, no ads or timer",
-  "promotional_text": "Match equal numbers or pairs that make ten and clear the board, at your own pace.",
-  "description": "Clear the board by matching equal numbers or pairs that add up to ten. Play offline with no ads, no timer and no account.\n\nSolver-checked boards, a limited number of extra rows, hints that show the pair and say why, and unlimited undo. Every tile has a number and a dot pattern, with large tiles, high contrast and larger text built in.\n\nNo accounts, purchases or tracking. Your board saves on your device. Sends anonymous usage statistics, which you can turn off in Settings.",
-  "keywords": "number match,ten pair,match ten,numbers,puzzle,pairs,sum to ten,logic,offline,brain,relaxing",
-  "release_notes": "First release: match equal numbers or pairs that make ten, with hints that explain themselves and unlimited undo.",
+  "promotional_text": "New: hints that lead to a win, and one tap back to where the board can still be cleared. A board of the day, and 76 languages. No ads, no timer, no account.",
+  "description": "Clear a board of number tiles by pairing them: two tiles go when they are equal or add up to ten. Offline, at your own pace, with hints that lead to a win.\n\nThe two tiles must see each other along a row, a column or a diagonal. The end of a row runs on to the start of the next. When no pair is left, add rows: every tile still on the board is copied onto the end. Clear them all and the board is done.\n\nNot sure where to go? Ask for a hint. It shows the next move of a way to clear the board and draws the line between the two tiles. If the game finds no way on from where you are, one tap takes you back to the last place that has one.\n\n• Every board can be cleared: each one was solved before it was dealt\n• A refused pair shows you the tile in the way\n• Undo as far back as you like, even after the board is cleared\n• The pair wall: every pair you make becomes one brick\n• A board of the day, the same for everyone, with a calm row for the week. Miss a day and nothing is lost\n• Your own board waits while you play the board of the day\n• Large tiles with a digit and dots, so nothing depends on colour alone\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n• Rules in four short steps behind ?\n• The game saves after every move\n• Game text in 76 languages (machine translations, native review pending); English is the reference\n\nYou can add rows four times a board, and once more when you are stuck. A board can go wrong if you play it carelessly: that is what undo and the way back are for.\n\nPlays offline. No ads, no timer, no account. Sends anonymous usage statistics, which you can turn off in the menu.",
+  "keywords": "puzzle,make ten,10,pairs,digits,logic,tiles,relaxing,no wifi,undo,hint,daily,sums,calm,solo,add",
+  "release_notes": "New: hints now follow a way to clear the board and draw the line between the two tiles. If you are stuck, one tap takes you back to where the board can still be cleared. A refused pair shows the tile in the way. Every pair you make becomes a brick in your wall. A board of the day, and 76 languages.",
   "support_url": "https://runlumi.app/games/ten-pair-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "review_items": {
    "purpose": "Ten Pair: Offline is an original, offline single-player number puzzle with large on-screen controls and no ads, purchases or sign-in.",
    "setup": "no account, login, sample file or configuration. Launch the app and a board starts with a short guide.",
-   "material": "not applicable. Traditional public-domain game. No real money, wagering, prizes or purchases. All art and text are original to this app."
+   "material": "not applicable. The pairing rule is a traditional pencil-and-paper game. No real money, wagering, prizes or purchases. All art and text are original to this app."
   }
  },
  "google_play": {
   "title": "Ten Pair: Offline",
-  "short_description": "Offline number-matching puzzle. No ads, no timer, no account, unlimited undo.",
-  "full_description": "Clear the board by matching equal numbers or pairs that add up to ten. Play offline with no ads, no timer and no account.\n\nSolver-checked boards, a limited number of extra rows, hints that show the pair and say why, and unlimited undo. Every tile has a number and a dot pattern, with large tiles, high contrast and larger text built in.\n\nNo accounts, purchases or tracking. Your board saves on your device. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "short_description": "Offline number match with hints that lead to a win. No ads, no timer or account.",
+  "full_description": "Clear a board of number tiles by pairing them: two tiles go when they are equal or add up to ten. Offline, at your own pace, with hints that lead to a win.\n\nThe two tiles must see each other along a row, a column or a diagonal. The end of a row runs on to the start of the next. When no pair is left, add rows: every tile still on the board is copied onto the end. Clear them all and the board is done.\n\nNot sure where to go? Ask for a hint. It shows the next move of a way to clear the board and draws the line between the two tiles. If the game finds no way on from where you are, one tap takes you back to the last place that has one.\n\n• Every board can be cleared: each one was solved before it was dealt\n• A refused pair shows you the tile in the way\n• Undo as far back as you like, even after the board is cleared\n• The pair wall: every pair you make becomes one brick\n• A board of the day, the same for everyone, with a calm row for the week. Miss a day and nothing is lost\n• Your own board waits while you play the board of the day\n• Large tiles with a digit and dots, so nothing depends on colour alone\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n• Rules in four short steps behind ?\n• The game saves after every move\n• Game text in 76 languages (machine translations, native review pending); English is the reference\n\nYou can add rows four times a board, and once more when you are stuck. A board can go wrong if you play it carelessly: that is what undo and the way back are for.\n\nPlays offline. No ads, no timer, no account. Sends anonymous usage statistics, which you can turn off in the menu.",
   "support_url": "https://runlumi.app/games/ten-pair-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "support_email": "hi@mosselora.com"
@@ -31,13 +31,13 @@
  "release_decisions": {
   "bundle_id": "com.streamentry.tenpairtable",
   "package_id": "com.streamentry.tenpairtable",
-  "version_name": "1.0.0",
-  "version_code": 1,
+  "version_name": "1.1.0",
+  "version_code": 2,
   "price": "free",
   "territories": "all available",
   "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling)",
   "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
-  "category": "Games \u203a Puzzle (primary), Games \u203a Board (secondary)",
+  "category": "Games › Puzzle (primary), Games › Board (secondary)",
   "automatic_release": "AFTER_APPROVAL",
   "audience_fit_40_plus": "unknown",
   "apple_id": "6846759209"

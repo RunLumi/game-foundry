@@ -3,7 +3,7 @@
 Store display name: **Ten Pair**. Skills loaded for this build: `gamedev:puzzle`, `gamedev:game-ui-ux`, `gamedev:godot-ui-control`, `gamedev:game-feel`, `gamedev:godot-gdscript-headless-testing`.
 
 ## Why this game exists
-A calm, offline, ad-free, no-timer number-matching puzzle for adults 40+: clear a board of digit tiles by pairing tiles that are equal or add up to 10, then add rows when you run out of pairs. This is a hypothesis to test with players, not proven demand; no discovery entry or store listing exists yet (see AGENTS.md before registering one). The player job: a relaxed ten-minute puzzle on the sofa, with unlimited undo and a hint that says why.
+A calm, offline, ad-free, no-timer number-matching puzzle for adults 40+: clear a board of digit tiles by pairing tiles that are equal or add up to 10, then add rows when you run out of pairs. This is a hypothesis to test with players, not proven demand; the query and its evidence are in `docs/discovery.json`. The player job: a relaxed ten-minute puzzle on the sofa, with unlimited undo and hints that lead to a win.
 
 Original work: the name, tiles, art, sounds and boards are our own. The pairing rule is a traditional pencil-and-paper idea; no existing app's levels, art or branding are used.
 
@@ -26,13 +26,24 @@ Rules as built (`scripts/rules.gd`):
 - Two tiles clear when equal, or when they sum to 10, and they see each other: next tile in reading order (a row, wrapping from the end of one row to the start of the next), down a column, or along either diagonal, with only cleared tiles between them.
 - Rows that are completely cleared drop out, so what you see is the line of sight the rules use.
 - Add rows copies every tile still on the board, in order, onto the end. Four adds per board (shown as four circles), plus one spare add (a diamond) that is free once, only when no pair is left.
-- If you are stuck with adds left the status says so; with none left, the spare; then "Undo a step". There is no losing screen; undo and "Start this board again" are always available.
-- Generator: boards are dealt from seeded attempts and kept only if a greedy solver clears them with at most 3 adds, so every board has a known clearing line; the hint is simply the legal pair nearest the top.
+- If you are stuck with adds left the status says so; with none left, the spare; then the way back (below). There is no losing screen; undo and "Start this board again" are always available.
+- Generator: boards are dealt from seeded attempts and kept only if a greedy solver clears them with at most 3 adds, so every board has a known clearing line. All 12,000 were checked (`tools/check_boards.gd`).
+
+### Hints and the way back (`scripts/advisor.gd`, 1.1.0)
+- A hint is the first move of a **proven line**: the advisor plays up to 60 quick trial games from the position, in 5 ms slices, and keeps the first that clears the board. Following hints keeps the rest of that line. The move may be to add rows.
+- When no trial clears the board, it walks back through the moves played to the latest position that has a line, and the key button becomes **Go back (N)**. At a dead end this happens without being asked. Asking for a hint again puts Add rows back.
+- A failed search proves nothing. The text says "No way to win found from here", never "impossible".
+
+### Lines you can see (`scripts/sight.gd`)
+A hint and a match draw the real line of sight. Round the end of a row it is two stretches, never a diagonal. A refused pair that matches shows a line to the tile in the way and a thick ring on it.
+
+### Board of the day (`scripts/daily.gd`)
+One board per calendar date, the same for everybody, from boards 9001 to 11999. The numbered board waits and comes back exactly. A win counts once, however often it is undone. Seven small tiles show the week. No streak, no reminder, no word about a missed day.
 
 Deviation from the brief, on purpose: **8 columns, not 9.** At 375 pt wide, nine tiles are 41 pt across; eight are 46 pt, which keeps every tile at or above the 44 pt touch-target floor.
 
 ## Retention (ethical)
-"Boards cleared" count in the menu and board numbers. No streaks, daily pressure, currency, energy, notifications or ads.
+"Boards cleared" and quiet seals at 1, 10, 25, 50, 100, 250 and 500; the board of the day; the pair wall. No streaks, daily pressure, currency, energy, notifications or ads. The system review request is made at most once per release, after a finished board, through the shared review kit.
 
 ## Visual system
 | Token | Hex | Use |
@@ -55,11 +66,14 @@ Type: **Lora Bold** (title, headings, step numbers; variable file pinned to weig
 Marks, never colour alone:
 - every tile carries its digit and a dice-style dot cluster of the same count (1 to 9);
 - **picked tile**: raised, saffron fill, ringed, with a corner notch;
-- **hinted tiles**: a dashed ring around both;
+- **hinted tiles**: a dashed ring around both and a dashed line between them;
+- **tile in the way**: a thick solid ring;
 - **cleared tile**: an empty outlined slot; faint empty places below the last row show room to grow;
 - **adds left**: a filled circle each, a hollow ring when used, and a diamond for the spare (filled while unused).
 
-Every tile and the pip strip carry accessibility names ("7, 7 dots, picked", "Adds left: 3 of 4. Spare add unused.").
+Every tile and the pip strip carry accessibility names ("7, picked", "Adds left: 3 of 4. The free add is unused.").
+
+**Pair wall** (`scripts/pair_wall.gd`): what a cleared board leaves. Each pair is one brick with its dots, in the order played; equal pairs are sage, pairs that make ten are saffron with a seam.
 
 ## Layout
 Header (title, "Board N", the round "?" Help button, Menu), then a full-width grid well that scrolls vertically inside a fixed area as rows grow, then one status line with the add pips, then Undo, Hint and Add rows, always visible. The whole cell is the touch target (46 pt wide at 375 pt, the face is inset 2 pt); tiles never overlap. Wide windows cap tiles at 60 pt and centre the grid.
@@ -71,21 +85,26 @@ Header (title, "Board N", the round "?" Help button, Menu), then a full-width gr
 | Pair clears | tiles lift, grow and fade with a saffron line | instant |
 | Rows collapse / new rows | tiles glide to their place in 0.18 s; view scrolls to the new rows | snap |
 | Illegal pair | short shake and a reason | reason only |
-| Board cleared | restrained burst | none |
+| Board cleared | restrained burst; the pair wall is laid brick by brick in 0.7 s | the finished wall |
 
 ## Audio direction
 Kit sounds: soft tap, a placed "tock" on a clear, a low error tone, a page turn for Add rows, a flourish for a cleared board. Sound and Vibration switches are in the menu.
 
 ## Copy voice
-Short, plain, adult. The status line holds at most 10 words ("18 tiles left.", "No pairs. Add rows.", "Not equal, and not 10."). No exclamation marks, no praise for routine moves, no brain or health claims.
+Short, plain, adult. The status line holds at most 10 words ("Tiles left: 18", "No pairs. Add rows.", "The 3 is in the way."). No exclamation marks, no praise for routine moves, no brain or health claims.
 
 ## Accessibility
 16 px text floor, Larger text (digits grow too), High contrast (white tiles, black digits), Reduce motion, 44 pt touch targets on all buttons and tiles, safe-area insets, unlimited undo, and a "?" sheet with the rules in three illustrated steps, a key to every mark and "Why?" for the last hint ("5 and 5 are equal", "3 + 7 make 10").
 
 ## Known limits
 - Not tested on a real device or with players. Age fit is not validated.
-- The "every board is clearable" guarantee is for the starting board with at most 3 adds if you play the known line; a different line can strand you. That is what undo, the spare add and "Start this board again" are for.
-- The hint points at the legal pair nearest the top; it is not a solver-optimal move.
+- The "every board is clearable" guarantee is for the starting board; careless play can strand you. That is what undo, the spare add and the way back are for.
+- A hint leads to a win, not to the shortest one.
+- Boards have no difficulty ramp: changing which board a number means would break saved games.
+- Return reminders are not built.
 - Tiles are 46 pt wide at 375 pt wide and 44.7 pt at 360 pt; below about 352 pt wide they fall under 44 pt.
-- The scrollbar is a thin always-visible strip at the right edge of the grid, even when the grid does not scroll.
-- Icon is a placeholder drawn for the engineering build.
+- The scroll bar shows only when the grid scrolls; its strip is always kept free.
+- The live icon is unchanged: a live icon is replaced only by the owner. Seen at 1024 px it has thin white outlines at the foot of both tiles, which is worth a decision.
+
+## Languages
+Game text in 76 languages (`scripts/i18n.gd`, `i18n/ui/*.json`, built by `tools/i18n_build.py`). All 75 translations are machine drafts, **native review pending**. Lora and Atkinson Hyperlegible draw Latin; the bundled Lato Bold subset adds the rest of Latin, Greek and Cyrillic; Noto Sans SC/TC subsets draw Chinese; other scripts use the device's own fonts. Arabic, Hebrew, Persian and Urdu mirror the page; the grid and sums stay left to right.

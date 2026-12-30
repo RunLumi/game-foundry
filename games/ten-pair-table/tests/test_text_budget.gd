@@ -78,6 +78,12 @@ func _run() -> void:
 		await process_frame
 	scene.sheets.close_sheets()
 	_audit(scene, "board cleared")
+	for mode in ["blocked", "wrap", "back", "daily"]:
+		scene.qa_mode(mode)
+		for i in 3:
+			await process_frame
+		scene.sheets.close_sheets()
+		_audit(scene, "mode %s" % mode)
 	scene.queue_free()
 	await process_frame
 	_clean()

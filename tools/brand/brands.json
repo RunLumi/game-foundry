@@ -494,7 +494,7 @@
   },
   "ten-pair-table": {
     "name": "Ten Pair",
-    "tagline": "Number match, no ads or timer",
+    "tagline": "Hints that lead to a win",
     "icon": "icon-v1.png",
     "bg": "#2B2623",
     "bg2": "#1B1613",

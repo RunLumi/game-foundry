@@ -2,9 +2,10 @@ extends Button
 ## One digit tile: a real Button (focus, keyboard, accessibility, hit-testing) that draws
 ## itself. The digit is always paired with a dice-style cluster of dots, so colour is never
 ## the only cue. A picked tile is raised, filled saffron, ringed and notched; a hinted tile
-## carries a dashed ring. The whole cell is the touch target; the face is inset a little.
+## carries a dashed ring; a tile in the way of a refused pair a thick solid one. The whole cell is the touch target; the face is inset a little.
 
 const Display = preload("res://scripts/kit/display.gd")
+const I18n = preload("res://scripts/i18n.gd")
 const DOTS := {
 	1: [[1, 1]],
 	2: [[0, 0], [2, 2]],
@@ -30,6 +31,11 @@ var hinted := false:
 	set(v):
 		hinted = v
 		queue_redraw()
+## The tile that stands between the two tiles of a refused pair.
+var in_way := false:
+	set(v):
+		in_way = v
+		queue_redraw()
 var look: Dictionary = {}
 
 
@@ -46,17 +52,17 @@ func setup(v: int, l: Dictionary) -> void:
 
 
 func state_name() -> String:
-	var s := "%d, %d dots" % [value, value]
 	if lifted:
-		s += ", picked"
-	elif hinted:
-		s += ", hint"
-	return s
+		return I18n.t("%d, picked") % value
+	if in_way:
+		return I18n.t("%d, in the way") % value
+	if hinted:
+		return I18n.t("%d, hint") % value
+	return str(value)
 
 
 func _draw() -> void:
 	accessibility_name = state_name()
-	tooltip_text = accessibility_name
 	var hc := Display.high_contrast
 	var face: Color = Color.WHITE if hc else look.get("face", Color("#8DB39A"))
 	var ink: Color = Color.BLACK if hc else look.get("ink", Color("#1B261F"))
@@ -94,6 +100,14 @@ func _draw() -> void:
 		var tri := PackedVector2Array([r.position + Vector2(r.size.x - 13, 3), r.position + Vector2(r.size.x - 3, 3),
 			r.position + Vector2(r.size.x - 3, 13)])
 		draw_colored_polygon(tri, ink)
+	if in_way and not lifted:
+		var thick := StyleBoxFlat.new()
+		thick.bg_color = Color(0, 0, 0, 0)
+		thick.border_color = pick
+		thick.set_border_width_all(5)
+		thick.set_corner_radius_all(12)
+		thick.anti_aliasing = true
+		draw_style_box(thick, r.grow(2.0))
 	if hinted and not lifted:
 		var g := r.grow(3.0)
 		var w := 3.0

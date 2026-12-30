@@ -3,6 +3,7 @@ extends Control
 ## a diamond for the spare add that is free once when no pair is left (filled while unused).
 ## Shape and fill carry the meaning, never colour alone. Mouse-transparent.
 
+const I18n = preload("res://scripts/i18n.gd")
 const STEP := 21.0
 
 var total := 4
@@ -27,7 +28,8 @@ func setup(t: int, fill_c: Color, line_c: Color, edge_c: Color) -> void:
 func set_state(adds_left: int, spare_free: bool) -> void:
 	left = adds_left
 	spare_unused = spare_free
-	accessibility_name = "Adds left: %d of %d. Spare add %s." % [left, total, "unused" if spare_unused else "used"]
+	accessibility_name = (I18n.t("Adds left: %d of %d. The free add is unused.") if spare_unused \
+		else I18n.t("Adds left: %d of %d. The free add is used.")) % [left, total]
 	queue_redraw()
 
 

@@ -1,93 +1,108 @@
 {
-  "schema_version": 1,
-  "game_slug": "ten-pair-table",
-  "stage": "draft",
-  "player_job": "Play Ten Pair offline with unlimited undo and hints that explain themselves, with no ads, account or timer.",
-  "distinctness": "Ten Pair is a single-player number puzzle with its own rules engine, board, palette and layout, distinct from the other games in this catalog.",
-  "stop_test": "If the app is not in the US App Store top 10 for 'number match offline' within 30 days of going live, or brings fewer than 300 installs in 60 days, stop investing.",
-  "intents": [
-    {
-      "platform": "apple",
-      "market": "US",
-      "locale": "en-US",
-      "primary_query": "number match offline",
-      "secondary_queries": [
-        "number match",
-        "number match no ads"
-      ],
-      "evidence": {
-        "status": "observed",
-        "source": "iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
-        "metric": "top-10 rating counts for the query",
-        "value": "see scan CSV",
-        "coverage": "US App Store only; no popularity, install or MAU data",
-        "competitor_audit": "see scan CSV row",
-        "gap": "whether a calm ad-free offline app can rank is the thing being tested"
-      },
-      "metadata_file": "games/ten-pair-table/docs/store/en-US.json",
-      "native_review": {
-        "reviewer": "",
-        "date": "",
-        "evidence": ""
-      }
-    },
-    {
-      "platform": "google_play",
-      "market": "US",
-      "locale": "en-US",
-      "primary_query": "number match offline",
-      "secondary_queries": [
-        "number match",
-        "number match no ads"
-      ],
-      "evidence": {
-        "status": "unknown",
-        "source": "not yet read",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": "unknown"
-      },
-      "metadata_file": "games/ten-pair-table/docs/store/en-US.json",
-      "native_review": {
-        "reviewer": "",
-        "date": "",
-        "evidence": ""
-      }
-    }
-  ],
-  "claim_trace": [
-    {
-      "claim": "Plays offline, no ads, no account, anonymous usage statistics that can be turned off",
-      "build_evidence": "Godot build with no ads or third-party analytics SDKs; first-party usage telemetry only (games/ten-pair-table/project.godot, export_presets.cfg)",
-      "test_evidence": "tools/run_game_tests.sh games/ten-pair-table"
-    },
-    {
-      "claim": "Solver-checked boards with unlimited undo",
-      "build_evidence": "games/ten-pair-table/scripts/rules.gd",
-      "test_evidence": "games/ten-pair-table/tests/test_rules.gd"
-    },
-    {
-      "claim": "Undo, hints and a reason for each hint",
-      "build_evidence": "games/ten-pair-table/scripts/main.gd, sheets.gd",
-      "test_evidence": "games/ten-pair-table/tests/test_scene.gd, test_help_sheet.gd"
-    }
-  ],
-  "web": {
-    "canonical_url": "https://runlumi.app/games/ten-pair-table/",
-    "status": "draft",
+ "schema_version": 1,
+ "game_slug": "ten-pair-table",
+ "stage": "draft",
+ "player_job": "Clear a board of number tiles offline, with hints that lead to a win and a way back when stuck, with no ads, account or timer.",
+ "distinctness": "Ten Pair is a single-player number puzzle with its own rules engine, board, palette and layout, distinct from the other games in this catalog.",
+ "stop_test": "If the app is not in the US App Store top 10 for 'number match offline' within 30 days of going live, or brings fewer than 300 installs in 60 days, stop investing.",
+ "intents": [
+  {
+   "platform": "apple",
+   "market": "US",
+   "locale": "en-US",
+   "primary_query": "number match offline",
+   "secondary_queries": [
+    "number match",
+    "number match no ads"
+   ],
+   "evidence": {
+    "status": "observed",
+    "source": "iTunes Search API, US, top 10 for six queries",
+    "observed_on": "2026-12-30",
+    "metric": "top-10 apps and rating counts",
+    "value": "'number match offline': 7 of 10 results have over 10,000 ratings; ours is not in the top 10. Also not in the top 10 for 'number match', 'number match no ads', 'match ten', 'ten pair', 'number match for seniors'.",
+    "coverage": "US App Store only; no popularity, install or MAU data",
+    "competitor_audit": "Recent low reviews could be read for two direct rivals (24 and 10 reviews, 18 and 7 of them with 1 to 3 stars); advertisements named in 13 and 5. The review feed gave nothing for six others: unknown.",
+    "gap": "Hints proven to lead to a win and a way back were not checked against rivals by playing them"
+   },
+   "metadata_file": "games/ten-pair-table/docs/store/en-US.json",
+   "native_review": {
     "reviewer": "",
-    "reviewed_on": "",
+    "date": "",
     "evidence": ""
+   }
   },
-  "measurement": {
-    "d7_min_percent": null,
-    "min_cohort": null,
-    "organic_installs_60d": 300,
-    "review_date": "2027-02-28",
-    "attribution_limitations": "Store consoles report search vs browse only per platform; in-app first-party telemetry counts opens and sessions only, not search source; small numbers"
+  {
+   "platform": "google_play",
+   "market": "US",
+   "locale": "en-US",
+   "primary_query": "number match offline",
+   "secondary_queries": [
+    "number match",
+    "number match no ads"
+   ],
+   "evidence": {
+    "status": "unknown",
+    "source": "not yet read",
+    "observed_on": "",
+    "metric": "",
+    "value": null,
+    "coverage": "",
+    "competitor_audit": "",
+    "gap": "unknown"
+   },
+   "metadata_file": "games/ten-pair-table/docs/store/en-US.json",
+   "native_review": {
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+   }
   }
+ ],
+ "claim_trace": [
+  {
+   "claim": "Plays offline, no ads, no account, anonymous usage statistics that can be turned off",
+   "build_evidence": "Godot build with no ads or third-party analytics SDKs; first-party usage telemetry only (games/ten-pair-table/project.godot, export_presets.cfg)",
+   "test_evidence": "tools/run_game_tests.sh games/ten-pair-table"
+  },
+  {
+   "claim": "Solver-checked boards with unlimited undo",
+   "build_evidence": "games/ten-pair-table/scripts/rules.gd",
+   "test_evidence": "games/ten-pair-table/tests/test_rules.gd"
+  },
+  {
+   "claim": "Undo, hints and a reason for each hint",
+   "build_evidence": "games/ten-pair-table/scripts/main.gd, sheets.gd",
+   "test_evidence": "games/ten-pair-table/tests/test_scene.gd, test_help_sheet.gd"
+  },
+  {
+   "claim": "Every board can be cleared; hints lead to a win; one tap back when stuck",
+   "build_evidence": "games/ten-pair-table/scripts/advisor.gd, rules.gd; tools/check_boards.gd over boards 1 to 12000",
+   "test_evidence": "games/ten-pair-table/tests/test_hint_path.gd"
+  },
+  {
+   "claim": "A board of the day, nothing lost by missing one",
+   "build_evidence": "games/ten-pair-table/scripts/daily.gd",
+   "test_evidence": "games/ten-pair-table/tests/test_daily.gd, test_daily_flow.gd"
+  },
+  {
+   "claim": "76 languages, machine drafts",
+   "build_evidence": "games/ten-pair-table/i18n/ui",
+   "test_evidence": "games/ten-pair-table/tests/test_locales.gd and parts b to d"
+  }
+ ],
+ "web": {
+  "canonical_url": "https://runlumi.app/games/ten-pair-table/",
+  "status": "draft",
+  "reviewer": "",
+  "reviewed_on": "",
+  "evidence": ""
+ },
+ "measurement": {
+  "d7_min_percent": null,
+  "min_cohort": null,
+  "organic_installs_60d": 300,
+  "review_date": "2027-02-28",
+  "attribution_limitations": "Store consoles report search vs browse only per platform; in-app first-party telemetry counts opens and sessions only, not search source; small numbers"
+ }
 }
