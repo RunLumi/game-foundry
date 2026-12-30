@@ -751,5 +751,24 @@
       "path": "games/persimmon-go/fonts/Commissioner-Variable.ttf",
       "weight": 600
     }
+  },
+  "turncoat-shogi": {
+    "name": "Turncoat Shogi",
+    "tagline": "Japanese chess you can read",
+    "icon": "icon-v1.png",
+    "bg": "#25364B",
+    "bg2": "#3B5470",
+    "ink": "#FFF6E6",
+    "muted": "#D6E1EA",
+    "accent": "#D9A866",
+    "photo": "store/assets/turncoat-shogi/concepts/header-v1.png",
+    "display": {
+      "path": "games/turncoat-shogi/fonts/Vollkorn-Variable.ttf",
+      "weight": 700
+    },
+    "text": {
+      "path": "games/turncoat-shogi/fonts/Commissioner-Variable.ttf",
+      "weight": 600
+    }
   }
 }
