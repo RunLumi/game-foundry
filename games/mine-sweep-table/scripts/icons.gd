@@ -2,7 +2,8 @@ extends RefCounted
 ## Original vector icons for Mine Sweep Table, drawn with canvas primitives so they stay crisp
 ## at every size and carry no copied artwork. Call `Icons.draw(self, kind, rect, ink, accent)` from
 ## a CanvasItem's _draw. Kinds: burr (a mine), pennant (a flag), trowel (reveal mode), undo,
-## bulb (hint), clock, stamp, cross, flower (a mine cleared on a won board).
+## bulb (hint), clock, stamp, cross, flower (a mine cleared on a won board), map (the whole
+## board), closer (back to large squares).
 
 
 static func draw(ci: CanvasItem, kind: String, rect: Rect2, ink: Color, accent: Color) -> void:
@@ -25,6 +26,12 @@ static func draw(ci: CanvasItem, kind: String, rect: Rect2, ink: Color, accent: 
 			_stamp(ci, rect, accent)
 		"cross":
 			_cross(ci, rect, accent)
+		"map":
+			_map(ci, rect, ink, accent)
+		"more":
+			_more(ci, rect, ink)
+		"closer":
+			_closer(ci, rect, ink, accent)
 
 
 static func _p(rect: Rect2, x: float, y: float) -> Vector2:
@@ -128,6 +135,26 @@ static func _stamp(ci: CanvasItem, rect: Rect2, accent: Color) -> void:
 	ci.draw_arc(c, u * 0.38, 0, TAU, 48, accent, maxf(2.0, u * 0.02), true)
 	ci.draw_polyline(PackedVector2Array([c + Vector2(-u * 0.20, u * 0.02), c + Vector2(-u * 0.05, u * 0.17), c + Vector2(u * 0.23, -u * 0.15)]),
 		accent, maxf(6.0, u * 0.08), true)
+
+
+## The whole board: nine small squares, one of them in the accent colour.
+static func _map(ci: CanvasItem, rect: Rect2, ink: Color, accent: Color) -> void:
+	for k in 9:
+		var at := _p(rect, 0.08 + (k % 3) * 0.30, 0.08 + (k / 3) * 0.30)
+		ci.draw_rect(Rect2(at, rect.size * 0.24), accent if k == 4 else ink)
+
+
+## The board goes on: an arrow on a dark dot.
+static func _more(ci: CanvasItem, rect: Rect2, ink: Color) -> void:
+	ci.draw_circle(rect.get_center(), _unit(rect) * 0.48, ink)
+	ci.draw_colored_polygon(PackedVector2Array([_p(rect, 0.80, 0.50), _p(rect, 0.36, 0.76), _p(rect, 0.36, 0.24)]), Color("#FBF5E6"))
+
+
+## Back to large squares: one big square in a frame.
+static func _closer(ci: CanvasItem, rect: Rect2, ink: Color, accent: Color) -> void:
+	var w := maxf(2.0, _unit(rect) * 0.09)
+	ci.draw_rect(Rect2(_p(rect, 0.10, 0.10), rect.size * 0.80), ink, false, w)
+	ci.draw_rect(Rect2(_p(rect, 0.28, 0.28), rect.size * 0.44), accent)
 
 
 static func _cross(ci: CanvasItem, rect: Rect2, col: Color) -> void:

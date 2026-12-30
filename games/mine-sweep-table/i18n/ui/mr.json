@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "वाचणे सोपे व्हावे म्हणून सर्वात गडद मजकूर रंग वापरते.",
   "Share anonymous usage statistics": "अनामिक वापर आकडेवारी शेअर करा",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ॲप उघडण्याची संख्या आणि खेळण्याच्या वेळेची अनामिक मोजणी आमच्या स्वतःच्या सर्व्हरवर पाठवते. पाठवणे थांबवण्यासाठी आणि या डिव्हाइसवरून हटवण्यासाठी हे बंद करा.",
-  "Privacy policy": "गोपनीयता धोरण"
+  "Privacy policy": "गोपनीयता धोरण",
+  "Classic": "क्लासिक",
+  "Expert": "तज्ज्ञ",
+  "Show the whole board": "संपूर्ण कोडे पहा",
+  "Back to large squares": "मोठ्या चौकोनांवर परत",
+  "Laying out the board.": "कोडे मांडले जात आहे.",
+  "Tap a spot to go there.": "जाण्यासाठी एका जागेवर टॅप करा.",
+  "Drag to move the board.": "कोडे हलवण्यासाठी ओढा.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "मोठ्या कोड्यांवरील नकाशा बटण: संपूर्ण कोडे दाखवते; जागेवर टॅप करून तिथे जा",
+  "Large boards: drag to move, pinch to change the size of the squares": "मोठी कोडी: हलवण्यासाठी ओढा, चौकोनांचा आकार बदलण्यासाठी पिंच करा"
 }

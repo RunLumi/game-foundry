@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "برای خواندن راحت‌تر، پررنگ‌ترین رنگ‌های متن را به کار می‌برد.",
   "Share anonymous usage statistics": "اشتراک‌گذاری آمار استفادهٔ ناشناس",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "تعداد ناشناس دفعات باز شدن برنامه و مدت بازی را به سرور خودمان می‌فرستد. برای توقف ارسال و حذف آن‌ها از این دستگاه، آن را خاموش کنید.",
-  "Privacy policy": "سیاست حفظ حریم خصوصی"
+  "Privacy policy": "سیاست حفظ حریم خصوصی",
+  "Classic": "کلاسیک",
+  "Expert": "خبره",
+  "Show the whole board": "نمایش کل جدول",
+  "Back to large squares": "بازگشت به خانه‌های بزرگ",
+  "Laying out the board.": "در حال چیدن جدول.",
+  "Tap a spot to go there.": "برای رفتن به جایی، روی آن بزنید.",
+  "Drag to move the board.": "برای جابه‌جایی جدول بکشید.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "دکمه‌ی نقشه، در جدول‌های بزرگ: کل جدول را نشان می‌دهد؛ برای رفتن به جایی، روی آن بزنید",
+  "Large boards: drag to move, pinch to change the size of the squares": "جدول‌های بزرگ: بکشید تا جابه‌جا شود، با دو انگشت تغییر اندازه دهید"
 }

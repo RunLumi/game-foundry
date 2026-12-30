@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "읽기 쉽도록 가장 진한 글자 색을 사용합니다.",
   "Share anonymous usage statistics": "익명 사용 통계 공유",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "앱 실행 횟수와 플레이 시간의 익명 집계를 자체 서버로 보냅니다. 끄면 전송이 멈추고 이 기기에서 삭제됩니다.",
-  "Privacy policy": "개인정보 처리방침"
+  "Privacy policy": "개인정보 처리방침",
+  "Classic": "클래식",
+  "Expert": "전문가",
+  "Show the whole board": "전체 퍼즐 보기",
+  "Back to large squares": "큰 칸으로 돌아가기",
+  "Laying out the board.": "퍼즐을 준비하는 중입니다.",
+  "Tap a spot to go there.": "지점을 탭하면 그곳으로 이동합니다.",
+  "Drag to move the board.": "끌어서 퍼즐을 옮기세요.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "지도 버튼(큰 퍼즐용): 전체 퍼즐을 보여 줍니다. 지점을 탭하면 그곳으로 이동합니다",
+  "Large boards: drag to move, pinch to change the size of the squares": "큰 퍼즐: 끌어서 이동하고, 두 손가락으로 벌리거나 모아 칸 크기를 바꿉니다"
 }

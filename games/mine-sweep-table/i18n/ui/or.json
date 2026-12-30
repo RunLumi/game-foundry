@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "ସହଜ ପଢ଼ିବା ପାଇଁ ସବୁଠାରୁ ଗାଢ଼ ଲେଖା ରଙ୍ଗ ବ୍ୟବହାର କରେ।",
   "Share anonymous usage statistics": "ଅଜ୍ଞାତ ବ୍ୟବହାର ପରିସଂଖ୍ୟାନ ସେୟାର କରନ୍ତୁ",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ଆପ୍ ଖୋଲିବା ସଂଖ୍ୟା ଓ ଖେଳ ସମୟର ଅଜ୍ଞାତ ଗଣନା ଆମର ନିଜ ସର୍ଭରକୁ ପଠାଏ। ପଠାଇବା ବନ୍ଦ କରିବା ଓ ଏହି ଡିଭାଇସରୁ ଲିଭାଇବା ପାଇଁ ଏହାକୁ ବନ୍ଦ କରନ୍ତୁ।",
-  "Privacy policy": "ଗୋପନୀୟତା ନୀତି"
+  "Privacy policy": "ଗୋପନୀୟତା ନୀତି",
+  "Classic": "କ୍ଲାସିକ୍",
+  "Expert": "ବିଶେଷଜ୍ଞ",
+  "Show the whole board": "ସମ୍ପୂର୍ଣ୍ଣ ବୋର୍ଡ ଦେଖନ୍ତୁ",
+  "Back to large squares": "ବଡ଼ ବର୍ଗକୁ ଫେରନ୍ତୁ",
+  "Laying out the board.": "ବୋର୍ଡ ସଜାଯାଉଛି।",
+  "Tap a spot to go there.": "ଯିବାକୁ ଜାଗାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।",
+  "Drag to move the board.": "ବୋର୍ଡ ଘୁଞ୍ଚାଇବାକୁ ଟାଣନ୍ତୁ।",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "ବଡ଼ ବୋର୍ଡରେ ମାନଚିତ୍ର ବଟନ୍: ସମ୍ପୂର୍ଣ୍ଣ ବୋର୍ଡ ଦେଖାଏ; ଜାଗାରେ ଟ୍ୟାପ୍ କରି ସେଠାକୁ ଯାଆନ୍ତୁ",
+  "Large boards: drag to move, pinch to change the size of the squares": "ବଡ଼ ବୋର୍ଡ: ଘୁଞ୍ଚାଇବାକୁ ଟାଣନ୍ତୁ, ବର୍ଗର ଆକାର ବଦଳାଇବାକୁ ପିଞ୍ଚ କରନ୍ତୁ"
 }

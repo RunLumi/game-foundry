@@ -24,7 +24,11 @@ const RELEASE_LANGUAGES := 30
 const PLACEHOLDER := "%0?\\d*[ds]"
 const SAVE := "user://mine_sweep_v1.json"
 ## Screens checked for every language, in order. "milestone" is a won board that earns a badge line.
-const MODES := ["mid", "help", "lose", "win", "milestone", "flagmode"]
+const MODES := ["mid", "help", "lose", "win", "milestone", "flagmode", "expert_drag", "expert_map"]
+## The languages are shared out over four files, so that the parts can run side by side:
+## test_locales_b, _c and _d.gd run the others. Every part checks all string tables.
+const PARTS := 4
+var part := 0
 var checks: int = 0
 var failures: int = 0
 var english: Dictionary = {}
@@ -113,10 +117,17 @@ func _check_screen(scene: Node, loc: String, where: String, translated: Dictiona
 			expect(ctl.size.y + 0.5 >= MIN_PT and ctl.size.x + 0.5 >= MIN_PT, "%s is at least 44 pt (%dx%d)" % [tag, int(ctl.size.x), int(ctl.size.y)])
 		if not loc.begins_with("en"):
 			expect(not english_only.has(text), "%s is translated, not English" % tag)
+		if c is Button and "fit" in c and c.fit:
+			var px := ctl.get_theme_font_size("font_size")
+			var wide := ctl.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			expect(wide <= ctl.size.x - 2.0, "%s is not cut off (%d of %d)" % [tag, int(wide), int(ctl.size.x) - 2])
 		_check_font(ctl, text, tag)
 	# Every visible button, switch, sheet and scroll area, text or not, stays on screen.
 	for c in scene.find_children("*", "Control", true, false):
 		var ctl := c as Control
+		# Squares of a large board may lie outside its window; the window itself must not.
+		if scene.board.large and scene.board.root.field.is_ancestor_of(ctl):
+			continue
 		if not (c is BaseButton or c is PanelContainer or c is ScrollContainer) or not ctl.is_visible_in_tree() or ctl.size.x <= 0.0:
 			continue
 		var r := ctl.get_global_rect()
@@ -170,7 +181,12 @@ func _run() -> void:
 	await _settle(6)
 	locales.sort()
 	var unreadable: Array = []
-	for loc in locales:
+	var ran := 0
+	for k in locales.size():
+		if k % PARTS != part:
+			continue
+		ran += 1
+		var loc: String = locales[k]
 		var t := TranslationServer.get_translation_object(loc)
 		var translated: Dictionary = {}
 		for key in english:
@@ -228,5 +244,5 @@ func _run() -> void:
 	if not unreadable.is_empty():
 		print("test_locales: no font on this machine, showed English (by design): %s" % ", ".join(unreadable))
 	expect(not "zh_Hans" in unreadable and not "zh_Hant" in unreadable, "Chinese always draws with the bundled fonts")
-	print("test_locales: %d checks, %d failures, %d locales" % [checks, failures, locales.size()])
+	print("test_locales: %d checks, %d failures, %d of %d locales in this part" % [checks, failures, ran, locales.size()])
 	quit(1 if failures > 0 else 0)

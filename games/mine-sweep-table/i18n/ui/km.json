@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "ប្រើពណ៌អក្សរដែលខ្លាំងបំផុតសម្រាប់ការអានឱ្យងាយស្រួល។",
   "Share anonymous usage statistics": "ចែករំលែកស្ថិតិប្រើប្រាស់អនាមិក",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ផ្ញើចំនួនអនាមិកនៃការបើកកម្មវិធី និងរយៈពេលលេង ទៅម៉ាស៊ីនមេរបស់យើងផ្ទាល់។ បិទវា ដើម្បីឈប់ផ្ញើ និងលុបវាចេញពីឧបករណ៍នេះ។",
-  "Privacy policy": "គោលការណ៍ឯកជនភាព"
+  "Privacy policy": "គោលការណ៍ឯកជនភាព",
+  "Classic": "បុរាណ",
+  "Expert": "ឯកទេស",
+  "Show the whole board": "បង្ហាញក្ដារទាំងមូល",
+  "Back to large squares": "ត្រឡប់ទៅប្រអប់ធំ",
+  "Laying out the board.": "កំពុងរៀបចំក្ដារ។",
+  "Tap a spot to go there.": "ចុចកន្លែងណាមួយដើម្បីទៅ។",
+  "Drag to move the board.": "អូសដើម្បីផ្លាស់ទីក្ដារ។",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "ប៊ូតុងផែនទី (ក្ដារធំ)៖ បង្ហាញក្ដារទាំងមូល; ចុចកន្លែងណាមួយដើម្បីទៅកន្លែងនោះ",
+  "Large boards: drag to move, pinch to change the size of the squares": "ក្ដារធំ៖ អូសដើម្បីផ្លាស់ទី ច្បិចដើម្បីប្ដូរទំហំប្រអប់"
 }

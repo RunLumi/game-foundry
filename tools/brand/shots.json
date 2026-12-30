@@ -611,24 +611,32 @@
  ],
  "mine-sweep-table": [
   [
+   "expert",
+   "Expert: 99 mines, no forced guess"
+  ],
+  [
+   "expert_map",
+   "One key shows the whole board"
+  ],
+  [
    "mid",
-   "No ads, no forced guess"
+   "No ads, no timer, plays offline"
   ],
   [
    "lose",
    "See which number proved it"
   ],
   [
-   "swept",
-   "A swept field blooms"
-  ],
-  [
    "hold",
    "Hold a square to flag"
   ],
   [
+   "swept",
+   "A swept field blooms"
+  ],
+  [
    "menu",
-   "Badges and a daily board"
+   "Five sizes and a daily board"
   ],
   [
    "mid@ja",

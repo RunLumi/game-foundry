@@ -9,7 +9,7 @@ extends Button
 const Icons = preload("res://scripts/icons.gd")
 const Display = preload("res://scripts/kit/display.gd")
 const FLOOR_PX := 16
-const SIDE_PAD := 4.0
+const SIDE_PAD := 1.0
 
 var icon_kind := "":
 	set(v):

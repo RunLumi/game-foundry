@@ -6,12 +6,12 @@
  "status": "draft — owner review pending",
  "source_locale": "en-US",
  "apple": {
-  "name": "Minesweeper Table: Offline",
-  "subtitle": "Logic Puzzle, No Guess, No Ads",
-  "promotional_text": "Every board can be cleared by logic, with no 50/50 guess. Now in 76 languages, with badges and a calm reason after a mine. No ads.",
-  "description": "Classic Minesweeper you can finish by logic. Every board is checked by a solver so it can be cleared without a lucky guess: no 50/50 at the end. Play offline with no ads, no timer and no account.\n\n• Hold a square to flag it, tap to dig. Prefer one tap per action? Switch to Flag mode instead\n• Tap a number whose flags are all set to open the squares around it\n• Your first tap is always safe and opens an area\n• Three board sizes made for a phone, plus a daily board for each size\n• Badges at 10, 25, 50, 100, 150 and 200 boards; a missed day never costs you anything\n• Hints open a square the numbers prove safe, and \"Why?\" explains the reasoning in one sentence\n• Dug a mine? The board shows the number that proved it, in one calm sentence\n• Unlimited undo while you play, and one undo after a mine\n• Numbers carry dots as well as colour; large squares, high contrast and larger text are built in\n• An optional timer, off unless you turn it on\n• Menus, rules and hints in 76 languages\n\nNo accounts, purchases or tracking. Your game saves on your device. Sends anonymous usage statistics, which you can turn off in Settings.",
-  "keywords": "mine,sweeper,mines,sweep,bomb,flag,classic,retro,brain,daily,grid,large print,big,undo,hint,wifi",
-  "release_notes": "After a mine, the board shows the number that proved it, in one calm sentence. A swept field now blooms into flowers. Badges at 10, 25, 50, 100, 150 and 200 boards, and a gentle daily line. Menus, rules and hints in 76 languages.",
+  "name": "Minesweeper Table: No Ads",
+  "subtitle": "No Guessing, Offline, 5 Sizes",
+  "promotional_text": "Now with Classic 16 × 16 and Expert 16 × 30. Every board can be cleared by logic, never by a forced guess. Large squares, no ads, plays offline.",
+  "description": "Classic Minesweeper you can finish by logic. Every board is checked by a solver so it can be cleared without a lucky guess: no 50/50 at the end. Play offline with no ads, no timer and no account.\n\n• Hold a square to flag it, tap to dig. Prefer one tap per action? Switch to Flag mode instead\n• Tap a number whose flags are all set to open the squares around it\n• Your first tap is always safe and opens an area\n• Five board sizes: three that fit a phone, plus Classic 16 × 16 with 40 mines and Expert 16 × 30 with 99. A daily board for each size\n• On the large boards the squares stay large: drag to move, pinch to resize, and one key shows the whole board\n• Badges at 10, 25, 50, 100, 150 and 200 boards; a missed day never costs you anything\n• Hints open a square the numbers prove safe, and \"Why?\" explains the reasoning in one sentence\n• Dug a mine? The board shows the number that proved it, in one calm sentence\n• Unlimited undo while you play, and one undo after a mine\n• Numbers carry dots as well as colour; large squares, high contrast and larger text are built in\n• An optional timer, off unless you turn it on\n• Menus, rules and hints in 76 languages\n\nNo accounts, purchases or tracking. Your game saves on your device. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "keywords": "mines,sweeper,bomb,flag,classic,retro,logic,puzzle,expert,daily,brain,large print,undo,hint",
+  "release_notes": "• Two classic boards: Classic, 16 × 16 with 40 mines, and Expert, 16 × 30 with 99. Every one can be cleared without a guess.\n• The squares stay large: drag to move, pinch to resize, and one key shows the whole board.",
   "support_url": "https://runlumi.app/games/mine-sweep-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "review_items": {
@@ -23,7 +23,7 @@
  "google_play": {
   "title": "Minesweeper Table: Offline",
   "short_description": "Offline Minesweeper with no-guess boards. Hold to flag. No ads, no timer.",
-  "full_description": "Classic Minesweeper you can finish by logic. Every board is checked by a solver so it can be cleared without a lucky guess: no 50/50 at the end. Play offline with no ads, no timer and no account.\n\n• Hold a square to flag it, tap to dig. Prefer one tap per action? Switch to Flag mode instead\n• Tap a number whose flags are all set to open the squares around it\n• Your first tap is always safe and opens an area\n• Three board sizes made for a phone, plus a daily board for each size\n• Badges at 10, 25, 50, 100, 150 and 200 boards; a missed day never costs you anything\n• Hints open a square the numbers prove safe, and \"Why?\" explains the reasoning in one sentence\n• Dug a mine? The board shows the number that proved it, in one calm sentence\n• Unlimited undo while you play, and one undo after a mine\n• Numbers carry dots as well as colour; large squares, high contrast and larger text are built in\n• An optional timer, off unless you turn it on\n• Menus, rules and hints in 76 languages\n\nNo accounts, purchases or tracking. Your game saves on your device. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "full_description": "Classic Minesweeper you can finish by logic. Every board is checked by a solver so it can be cleared without a lucky guess: no 50/50 at the end. Play offline with no ads, no timer and no account.\n\n• Hold a square to flag it, tap to dig. Prefer one tap per action? Switch to Flag mode instead\n• Tap a number whose flags are all set to open the squares around it\n• Your first tap is always safe and opens an area\n• Five board sizes: three that fit a phone, plus Classic 16 × 16 with 40 mines and Expert 16 × 30 with 99. A daily board for each size\n• On the large boards the squares stay large: drag to move, pinch to resize, and one key shows the whole board\n• Badges at 10, 25, 50, 100, 150 and 200 boards; a missed day never costs you anything\n• Hints open a square the numbers prove safe, and \"Why?\" explains the reasoning in one sentence\n• Dug a mine? The board shows the number that proved it, in one calm sentence\n• Unlimited undo while you play, and one undo after a mine\n• Numbers carry dots as well as colour; large squares, high contrast and larger text are built in\n• An optional timer, off unless you turn it on\n• Menus, rules and hints in 76 languages\n\nNo accounts, purchases or tracking. Your game saves on your device. Sends anonymous usage statistics, which you can turn off in Settings.",
   "support_url": "https://runlumi.app/games/mine-sweep-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "support_email": "hi@mosselora.com"
@@ -31,8 +31,8 @@
  "release_decisions": {
   "bundle_id": "com.streamentry.minesweeptable",
   "package_id": "com.streamentry.minesweeptable",
-  "version_name": "1.0.2",
-  "version_code": 3,
+  "version_name": "1.1.0",
+  "version_code": 4,
   "price": "free",
   "territories": "all available",
   "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling)",
@@ -42,6 +42,6 @@
   "audience_fit_40_plus": "unknown",
   "apple_id": "6846751544"
  },
- "keyword_status": "1.0.1 (2026-12-18): retitled for 'minesweeper' (every U.S. top-10 title for it contains the word; ours did not and ranked nowhere in 182 iTunes Search API results); subtitle adds 'logic puzzle', 'no guess', 'no ads'. See docs/research/aso-daily/20261218.md. Search volume unknown.",
+ "keyword_status": "1.1.0 (2026-12-30, docs/research/aso-daily/20261230c.md): App Store name takes 'no ads' (Apple's second suggestion for 'minesweeper'; seven of its top ten have under 2,000 ratings, two have 1 or 2), subtitle takes 'no guessing' and 'offline'. We were in none of six U.S. result lists under the old name. The Google Play title stays: #13 for 'minesweeper offline'. No volumes measured. Before: 1.0.1 (2026-12-18): retitled for 'minesweeper' (every U.S. top-10 title for it contains the word; ours did not and ranked nowhere in 182 iTunes Search API results); subtitle adds 'logic puzzle', 'no guess', 'no ads'. See docs/research/aso-daily/20261218.md. Search volume unknown.",
  "english_review": "not yet reviewed by the account owner"
 }

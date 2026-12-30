@@ -18,6 +18,11 @@ const ProgressStrip = preload("res://scripts/progress_strip.gd")
 const Daily = preload("res://scripts/daily.gd")
 const Milestones = preload("res://scripts/milestones.gd")
 const I18n = preload("res://scripts/i18n.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
+
+## Raise with every store release (the build number): one review request per release at most.
+const RELEASE := 4
+const REST_S := 1.6            # after a finished board: saved, and nothing moving
 
 const SAVE := "user://mine_sweep_v1.json"
 const COACH := [
@@ -27,13 +32,17 @@ const COACH := [
 ]
 const MAX_UNDO := 150
 const SAVED_UNDO := 60
+const SAVED_UNDO_LARGE := 20   # a large board writes ten times as much for every step
+const DRAG_TIPS := 4           # how many times the drag tip shows before it is taken as read
+const SWEEP_MAX := 24
 const END_DELAY := 1.0
+const MAP_KEY_H := 46.0
 const MONTHS := ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 ## The player's language ("" follows the device). Saved as an optional key: older saves lack it.
 var lang := ""
 var level := 0
-var board_no: Array = [1, 1, 1]
+var board_no: Array = _filled(1)
 var daily := false
 var st: Dictionary = {}
 var undo_stack: Array = []
@@ -47,7 +56,15 @@ var coach_digs := 0
 var hints_used := 0
 var elapsed := 0.0
 var timer_on := false
-var cleared: Array = [0, 0, 0]
+var cleared: Array = _filled(0)
+var finished := 0              # boards played to an end, won or lost, once each
+var counted := false           # this board is already among them (an undo does not count it again)
+var drag_tips := DRAG_TIPS
+var saved_zoom := 0.0
+var review := ReviewBridge.new()
+var dealing := false           # a large board is being laid out for the first dig
+var _deal_at := -1
+var _deal_thread: Thread = null
 var reduced_motion := false
 var instant := false
 var pending: Variant = null
@@ -75,6 +92,8 @@ var status: Label
 var counter: Label
 var timer_label: Label
 var timer_box: HBoxContainer
+var info_row: HBoxContainer
+var map_btn: IconButton
 var progress: ProgressStrip
 var mine_icon: IconView
 var help_btn: Button
@@ -90,15 +109,20 @@ func _ready() -> void:
 	motion.owner = self
 	instant = DisplayServer.get_name() == "headless"
 	_load()
+	review.load_state()
 	I18n.apply(lang)
 	_fonts()
 	motion.reduced_motion = reduced_motion
 	board = Board.new(self)
+	board.zoom = saved_zoom
 	sheets = Sheets.new(self)
 	_build()
 	Display.watch(self)
 	get_viewport().size_changed.connect(_layout)
 	if pending is Dictionary and _restore(pending):
+		if last_open >= R.size(st) or st["phase"] == "ready":
+			last_open = -1
+		board.start_at = last_open
 		board.rebuild(int(st["w"]), int(st["h"]))
 	else:
 		start_board(level, daily, false)
@@ -107,6 +131,25 @@ func _ready() -> void:
 	_layout()
 	if R.over(st):
 		sheets.show_end.call_deferred()
+
+
+## Android's Back: a sheet closes first, then the map; with neither open the game saves and leaves.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null or st.is_empty():
+		return
+	if sheets.is_open():
+		sheets.back()
+	elif board.map_on:
+		toggle_map()
+	else:
+		persist()
+		get_tree().quit()
+
+
+func _exit_tree() -> void:
+	if _deal_thread != null:
+		_deal_thread.wait_to_finish()
+		_deal_thread = null
 
 
 func _fonts() -> void:
@@ -129,10 +172,19 @@ func _int_or(v: Variant, lo: int, hi: int, fallback: int) -> int:
 
 
 func _int_list(v: Variant, lo: int, hi: int, fallback: int) -> Array:
-	var out: Array = [fallback, fallback, fallback]
-	if v is Array and (v as Array).size() == 3:
-		for i in 3:
+	var out := _filled(fallback)
+	# Saves from before the large boards hold three numbers.
+	if v is Array:
+		for i in mini((v as Array).size(), out.size()):
 			out[i] = _int_or(v[i], lo, hi, fallback)
+	return out
+
+
+## One number for every board size.
+static func _filled(value: int) -> Array:
+	var out: Array = []
+	out.resize(R.LEVELS.size())
+	out.fill(value)
 	return out
 
 
@@ -150,6 +202,11 @@ func _load() -> void:
 	timer_on = s.get("timer_on", false) == true
 	hints_used = _int_or(s.get("hints_used"), 0, 100000, 0)
 	elapsed = float(_int_or(s.get("elapsed"), 0, 360000, 0))
+	finished = _int_or(s.get("finished"), 0, 1000000, 0)
+	counted = s.get("counted", false) == true
+	drag_tips = _int_or(s.get("drag_tips"), 0, DRAG_TIPS, DRAG_TIPS)
+	saved_zoom = clampf(float(s["zoom"]), 0.0, Board.ZOOM_MAX) if _is_num(s.get("zoom")) else 0.0
+	last_open = _int_or(s.get("last_open"), -1, 100000, -1)
 	pending = s.get("game")
 	var dd: Variant = s.get("daily_date")
 	daily_date = dd if dd is String else ""
@@ -178,11 +235,13 @@ func _restore(g: Dictionary) -> bool:
 
 
 func persist() -> void:
-	var keep := undo_stack.slice(maxi(0, undo_stack.size() - SAVED_UNDO))
+	var most := SAVED_UNDO_LARGE if R.is_large(level) else SAVED_UNDO
+	var keep := undo_stack.slice(maxi(0, undo_stack.size() - most))
 	save_data({"level": level, "board_no": board_no, "cleared": cleared, "daily": daily, "flag_mode": flag_mode,
 		"coach": coach_step, "coach_digs": coach_digs, "reduced_motion": reduced_motion, "timer_on": timer_on,
 		"hints_used": hints_used, "elapsed": int(elapsed), "daily_date": daily_date,
-		"milestones_migrated": milestones_migrated, "lang": lang, "game": {"state": st, "undo": keep}})
+		"milestones_migrated": milestones_migrated, "lang": lang, "finished": finished, "counted": counted, "drag_tips": drag_tips,
+		"last_open": last_open, "zoom": board.zoom if board != null else saved_zoom, "game": {"state": st, "undo": keep}})
 
 
 func save_data(v: Dictionary) -> bool:
@@ -244,6 +303,7 @@ func set_language(code: String) -> void:
 	sheets = Sheets.new(self)
 	_build()
 	if not st.is_empty():
+		board.start_at = last_open if last_open < R.size(st) and st["phase"] != "ready" else -1
 		board.rebuild(int(st["w"]), int(st["h"]))
 	Display.apply(self)
 	_layout()
@@ -285,7 +345,7 @@ func _tool(kind: String, text: String, a11y: String) -> IconButton:
 
 ## Raised paper key, or (when `on`) a pressed-in ink key. State is shape as well as colour.
 func _style_tool(b: IconButton, on: bool) -> void:
-	var pad := Vector4(4, 28, 4, 4)
+	var pad := Vector4(1, 28, 1, 4)
 	var fill := Pal.INK if on else Pal.PAPER
 	var edge := Pal.INK if on else Pal.TILE_EDGE
 	var normal: StyleBoxFlat = Look.box(fill, 14, edge, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad) if on else Look.key(fill, 14, edge, 4)
@@ -371,6 +431,7 @@ func _build_info_row() -> void:
 	row.add_theme_constant_override("separation", 8)
 	row.custom_minimum_size.y = 32
 	page.add_child(row)
+	info_row = row
 	mine_icon = IconView.new()
 	mine_icon.kind = "burr"
 	mine_icon.custom_minimum_size = Vector2(28, 28)
@@ -397,6 +458,14 @@ func _build_info_row() -> void:
 	timer_label.size_flags_horizontal = Control.SIZE_SHRINK_END
 	timer_label.accessibility_name = I18n.t("Time")
 	row.add_child(timer_box)
+	map_btn = _tool("map", "", I18n.t("Show the whole board"))
+	map_btn.custom_minimum_size = Vector2(56, MAP_KEY_H)
+	map_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
+	map_btn.visible = false
+	map_btn.pressed.connect(func() -> void:
+		motion.press(map_btn)
+		toggle_map())
+	row.add_child(map_btn)
 
 
 func _build_toolbar() -> void:
@@ -439,6 +508,69 @@ func _layout() -> void:
 	render()
 
 
+# ── the large boards ────────────────────────────────────────────────────────
+## Called by the board whenever its size changes.
+func on_board_laid_out() -> void:
+	if map_btn != null and map_btn.visible != board.needs_map():
+		map_btn.visible = board.needs_map()
+		render.call_deferred()   # the tip for moving the board depends on it too
+
+
+## The player moved the board by hand: the tip has done its work.
+func on_board_moved() -> void:
+	drag_tips = 0
+	render.call_deferred()
+
+
+func toggle_map() -> void:
+	board.show_map(not board.map_on)
+	drag_tips = 0
+	persist()
+	render()
+
+
+## A large board is laid out on a thread at the first dig, so that the screen never stops.
+func _deal(i: int) -> void:
+	if _deal_thread != null:
+		_deal_thread.wait_to_finish()   # a board that was left while it was being laid out
+	dealing = true
+	_deal_at = i
+	_deal_thread = Thread.new()
+	if _deal_thread.start(R.generate.bind(level, int(st["seed"]), i)) != OK:
+		_deal_thread = null
+		dealing = false
+		_move(R.reveal(st, i), i)
+		return
+	motion.press(board.cell(i))
+	render()
+
+
+func _collect_deal() -> void:
+	if _deal_thread == null or _deal_thread.is_alive():
+		return
+	var layout: Dictionary = _deal_thread.wait_to_finish()
+	_deal_thread = null
+	if not dealing:
+		return
+	dealing = false
+	_move(R.reveal(st, _deal_at, layout), _deal_at)
+
+
+## Shows a square the game itself points at (a hint, or the safe square after a mine).
+func point_at(i: int) -> void:
+	if board.map_on:
+		board.go_to(i)
+	else:
+		board.bring_into_view(i)
+	render()
+
+
+func look_at_board() -> void:
+	render()
+	if hint_cell >= 0:
+		point_at(hint_cell)
+
+
 func _clear_marks() -> void:
 	hint_cell = -1
 	hint_anchors = []
@@ -471,6 +603,7 @@ func _loss_cell(prev: Dictionary, next: Dictionary) -> int:
 
 
 func _process(delta: float) -> void:
+	_collect_deal()
 	if st.is_empty() or st["phase"] != "play":
 		return
 	elapsed += delta
@@ -488,7 +621,7 @@ func time_text() -> String:
 
 # ── flow ────────────────────────────────────────────────────────────────────
 func cleared_total() -> int:
-	return int(cleared[0]) + int(cleared[1]) + int(cleared[2])
+	return cleared.reduce(func(sum: int, n: int) -> int: return sum + n, 0)
 
 
 func board_label() -> String:
@@ -527,6 +660,8 @@ func start_board(lv: int, is_daily: bool, advance: bool) -> void:
 		seed_no = R.daily_seed(int(d["year"]), int(d["month"]), int(d["day"]), level)
 	else:
 		seed_no = _seed_for(level, int(board_no[level]))
+	dealing = false
+	counted = false
 	st = R.new_game(level, seed_no)
 	undo_stack.clear()
 	_clear_marks()
@@ -542,7 +677,16 @@ func start_board(lv: int, is_daily: bool, advance: bool) -> void:
 func _new_grid() -> void:
 	if board.cols != int(st["w"]) or board.rows != int(st["h"]):
 		board.rebuild(int(st["w"]), int(st["h"]))
-	motion.stagger_in(board.cells)
+	board.home()
+	_rise_in()
+
+
+func _rise_in() -> void:
+	motion.stagger_in(_nodes(board.in_view(range(board.cells.size()))))
+
+
+func _nodes(list: Array) -> Array:
+	return list.map(func(i: int) -> Control: return board.cell(i))
 
 
 func retry() -> void:
@@ -550,6 +694,7 @@ func retry() -> void:
 	_drop_stamp()
 	if int(st["first"]) < 0:
 		return
+	counted = false
 	st = R.restart(st)
 	milestone_line = ""
 	undo_stack.clear()
@@ -558,9 +703,11 @@ func retry() -> void:
 	note = ""
 	hints_used = 0
 	elapsed = 0.0
+	board.home(int(st["first"]))
+	last_open = int(st["first"])
 	persist()
 	render()
-	motion.stagger_in(board.cells)
+	_rise_in()
 
 
 func replay_tips() -> void:
@@ -578,7 +725,11 @@ func set_flag_mode(on: bool) -> void:
 
 
 func tap_cell(i: int) -> void:
-	if st.is_empty() or i < 0 or i >= R.size(st):
+	if st.is_empty() or i < 0 or i >= R.size(st) or dealing:
+		return
+	if board.map_on:
+		board.go_to(i)
+		render()
 		return
 	if R.over(st):
 		if not sheets.is_open():
@@ -596,7 +747,10 @@ func tap_cell(i: int) -> void:
 ## Holding a square does what a tap would do in the other mode: flag in Reveal mode, dig in Flag
 ## mode. A held number chords, as a tap does. The mode buttons stay for anyone who cannot hold.
 func hold_cell(i: int) -> void:
-	if st.is_empty() or i < 0 or i >= R.size(st) or R.over(st) or sheets.is_open():
+	if st.is_empty() or i < 0 or i >= R.size(st) or R.over(st) or sheets.is_open() or dealing:
+		return
+	if board.map_on:
+		tap_cell(i)
 		return
 	if int(st["cells"][i]) == R.OPEN:
 		_chord(i)
@@ -650,6 +804,9 @@ func _refuse(message: String, i: int = -1) -> void:
 func _dig(i: int) -> void:
 	if int(st["cells"][i]) == R.FLAG:
 		_refuse(I18n.t("Lift the flag first."), i)
+		return
+	if st["phase"] == "ready" and R.is_large(level) and not instant:
+		_deal(i)
 		return
 	_move(R.reveal(st, i), i)
 
@@ -713,6 +870,7 @@ func _move(next: Dictionary, origin: int) -> void:
 	if was_ready:
 		coach_step = maxi(coach_step, 1) if coach_step == 0 else coach_step
 	coach_digs += 1
+	drag_tips = maxi(0, drag_tips - 1) if board.needs_map() else drag_tips
 	if coach_step in [1, 2] and coach_digs > 8:
 		coach_step += 1
 		coach_digs = 0
@@ -724,10 +882,7 @@ func _move(next: Dictionary, origin: int) -> void:
 
 
 func _animate_open(opened_now: Array, origin: int) -> void:
-	var ordered := board.by_distance(opened_now, origin)
-	var nodes: Array = []
-	for k in ordered:
-		nodes.append(board.cell(k))
+	var nodes := _nodes(board.by_distance(board.in_view(opened_now), origin))
 	if nodes.size() == 1:
 		motion.pop(nodes[0], 0.8)
 	elif nodes.size() > 1:
@@ -739,17 +894,30 @@ func _end_board() -> void:
 	coach_step = COACH.size()
 	var won: bool = st["phase"] == "won"
 	milestone_line = ""
+	var fresh := not counted
+	if fresh:
+		counted = true
+		finished += 1
 	if won:
 		cleared[level] = int(cleared[level]) + 1
 		milestone_line = _record_win()
 		persist()
 		_win_moment()
 	else:
+		persist()
 		motion.shake(board.root, 8.0)
+	if fresh and is_inside_tree():
+		review.record_completion(maxi(finished, review.completions() + 1))
+		get_tree().create_timer(REST_S).timeout.connect(_at_rest)
 	if instant or reduced_motion or not is_inside_tree():
 		sheets.show_end.call_deferred()
 	else:
 		get_tree().create_timer(END_DELAY).timeout.connect(_show_end_if_still_over)
+
+
+## The one place for the system's review request: a finished board, saved, and nothing moving.
+func _at_rest() -> void:
+	review.maybe_request_review(RELEASE, R.over(st))
 
 
 ## Journey record for a won board. A daily board counts for its date (streak) and its own
@@ -782,6 +950,9 @@ func _show_end_if_still_over() -> void:
 ## The signature moment: a ring stamp lands on the board and the flags ripple.
 func _win_moment() -> void:
 	_drop_stamp()
+	if board.needs_map():
+		board.show_map(true)   # the whole field, swept
+		render()
 	stamp = IconView.new()
 	stamp.kind = "stamp"
 	stamp.accent = Pal.PERSIMMON_DEEP
@@ -806,7 +977,9 @@ func _win_moment() -> void:
 	for k in R.size(st):
 		if int(st["cells"][k]) == R.FLAG:
 			flags.append(board.cell(k))
-	motion.sweep(flags, Pal.PERSIMMON)
+	# On a large board the ripple would run for seconds: a few flags spread over the field do.
+	var every := maxi(1, ceili(flags.size() / float(SWEEP_MAX)))
+	motion.sweep(range(0, flags.size(), every).map(func(k: int) -> Control: return flags[k]), Pal.PERSIMMON)
 	motion.celebrate(fx_layer, board.root.get_global_rect().get_center(), [Pal.PERSIMMON, Pal.INK, Pal.PAPER_LIGHT])
 	_bloom_mines()
 
@@ -881,6 +1054,7 @@ func hint() -> void:
 	Feedback.play("tap", self)
 	persist()
 	render()
+	point_at(cell_i)
 	_animate_open(opened_now, cell_i)
 	if R.over(st) and before["phase"] == "play":
 		_end_board()
@@ -909,10 +1083,16 @@ func status_text() -> String:
 			return I18n.t("Field swept.")
 		"lost":
 			return I18n.t("You dug a mine.")
+	if dealing:
+		return I18n.t("Laying out the board.")
+	if board.map_on:
+		return I18n.t("Tap a spot to go there.")
 	if note != "":
 		return note
 	if hint_cell >= 0:
 		return I18n.t("The lit square is safe.")
+	if drag_tips > 0 and board.needs_map():
+		return I18n.t("Drag to move the board.")
 	if coach_step < COACH.size():
 		return I18n.t(COACH[coach_step])
 	if st["phase"] == "ready":
@@ -953,6 +1133,12 @@ func render() -> void:
 		_style_tool(flag_btn, flag_mode)
 	reveal_btn.accessibility_name = I18n.t("Reveal mode, selected. Taps dig squares.") if not flag_mode else I18n.t("Reveal mode. Taps dig squares.")
 	flag_btn.accessibility_name = I18n.t("Flag mode, selected. Taps mark mines.") if flag_mode else I18n.t("Flag mode. Taps mark mines.")
+	info_row.custom_minimum_size.y = MAP_KEY_H if board.large else 32.0
+	map_btn.visible = board.needs_map()
+	map_btn.icon_kind = "closer" if board.map_on else "map"
+	map_btn.accessibility_name = I18n.t("Back to large squares") if board.map_on else I18n.t("Show the whole board")
+	board.root.still = instant or reduced_motion
+	board.follow_text_size()
 	board.update(st, hint_cell, hint_anchors)
 
 
@@ -1023,6 +1209,22 @@ func qa_mode(mode: String) -> void:
 				hint()
 			if mode == "help":
 				sheets.open_help()
+		"classic", "expert", "expert_map", "expert_win", "expert_lose", "expert_drag":
+			qa_reset(4, 3 if mode == "classic" else 4)
+			drag_tips = DRAG_TIPS if mode == "expert_drag" else 0
+			qa_play_moves(24)
+			qa_flag_proven(200)
+			if mode in ["classic", "expert", "expert_map"]:
+				hint()
+			if mode == "expert_map":
+				board.show_map(true)
+			elif mode == "expert_win":
+				qa_play_moves(500)
+			elif mode == "expert_lose":
+				for m in st["mines"]:
+					if int(st["cells"][m]) == R.HIDDEN:
+						tap_cell(int(m))
+						break
 		"adv_launch":
 			qa_reset(3, 2)
 			render()

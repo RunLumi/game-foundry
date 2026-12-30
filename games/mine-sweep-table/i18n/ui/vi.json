@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Dùng màu chữ đậm nhất để dễ đọc hơn.",
   "Share anonymous usage statistics": "Chia sẻ thống kê sử dụng ẩn danh",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Gửi số lần mở ứng dụng và thời gian chơi ẩn danh về máy chủ riêng của chúng tôi. Tắt đi để ngừng gửi và xóa chúng khỏi thiết bị này.",
-  "Privacy policy": "Chính sách quyền riêng tư"
+  "Privacy policy": "Chính sách quyền riêng tư",
+  "Classic": "Cổ điển",
+  "Expert": "Chuyên gia",
+  "Show the whole board": "Xem toàn bộ câu đố",
+  "Back to large squares": "Quay lại ô lớn",
+  "Laying out the board.": "Đang xếp câu đố.",
+  "Tap a spot to go there.": "Chạm vào một điểm để đến đó.",
+  "Drag to move the board.": "Kéo để di chuyển câu đố.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Nút bản đồ, ở câu đố lớn: xem toàn bộ câu đố; chạm vào một điểm để đến đó",
+  "Large boards: drag to move, pinch to change the size of the squares": "Câu đố lớn: kéo để di chuyển, chụm hai ngón để đổi cỡ ô"
 }

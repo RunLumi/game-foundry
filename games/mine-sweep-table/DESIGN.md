@@ -22,7 +22,9 @@ Dig squares, read the numbers, flag mines, chord (tap a number whose flags match
 Rules as built:
 - First dig is always safe: that square and its eight neighbours hold no mine, so it opens an area. Boards are generated at the first dig from (seed, first square), so the same seed and first tap give the same board.
 - Every generated board is checked by the deduction solver in `scripts/solver.gd` (single-number, subset and mine-count rules) and retried up to 500 times until it can be cleared with no guess; the solver and the in-game hint share that code, so "no guess needed" is enforced, not asserted. If 500 tries all fail the board is used anyway and `guess_free` is false (not observed in tests).
-- Levels (columns are limited to 8 so squares stay 44 px or larger at 375 pt wide): Beginner 6 × 8, 6 mines; Intermediate 7 × 9, 10 mines; Advanced 8 × 10, 16 mines.
+- Levels that fit a phone (at most 8 columns, so squares stay 44 px or larger at 375 pt wide): Beginner 6 × 8, 6 mines; Intermediate 7 × 9, 10 mines; Advanced 8 × 10, 16 mines.
+- Levels of the traditional sizes (1.1.0): Classic 16 × 16, 40 mines; Expert 16 × 30, 99 mines. They do not fit a phone. **Squares never shrink to fit:** they stay 44 px (54 with Larger text) and the board moves under the finger. A press becomes a move only after 12 points, and then the square under it takes neither the tap nor the hold. Pinching sets the player's own size (34 to 76 px), which is kept. One key shows the whole field as a map, where a tap goes to that place and never digs. Arrows mark the sides where the board goes on. A hint, the safe square after a mine and the keyboard focus bring the board with them.
+- Large boards never need a guess either. Retrying random deals would take too long at 99 mines, so `scripts/forge.gd` moves mines where the three rules get stuck and then checks the finished board from the first dig.
 - Daily board: one seed per calendar day and level (device date).
 - Flags are free (more flags than mines is allowed and shown by the counter going negative). A flagged square cannot be dug; lift the flag first.
 - A lost board says why, calmly: the numbers that proved the mine get the dashed outline, and one sentence in the end sheet and "Why?" names them. Where the numbers had not decided it, the square they did decide as safe is lit instead (none is named if they decided nothing). Undo or retry clears it.
@@ -66,7 +68,7 @@ Header (title, board label, round "?" Help, Menu), an info row (mine counter wit
 | Flag | pop | static |
 | Refusal | short shake on the square, plus a plain reason | reason only |
 | Lost board | the board shakes, mines show | none |
-| Won board | stamp lands, flags ripple, confetti, then every mine blooms into a paper flower in a ripple from the last square opened (30 ms a step, done by 0.6 s) | stamp static, no confetti, flowers already in place |
+| Won board | stamp lands, flags ripple, confetti, then every mine blooms into a paper flower (a large board is shown whole for it) in a ripple from the last square opened (30 ms a step, done by 0.6 s) | stamp static, no confetti, flowers already in place |
 Game state never waits for a tween.
 
 ## Audio direction
@@ -83,7 +85,7 @@ Short, plain, adult. The status line holds at most 10 words and usually fewer ("
 - Competitor comparison (taps to first move, words on screen, mistake handling) has not been done against a named competitor and no claim is made.
 
 ## In-game languages
-- Roster: the 76 Godot locales in `scripts/i18n.gd` (`LANGS`, the same roster as Killer Sudoku Table). All 76 ship a table in `i18n/ui/<locale>.json` (151 strings each) and are offered in the picker.
+- Roster: the 76 Godot locales in `scripts/i18n.gd` (`LANGS`, the same roster as Killer Sudoku Table). All 76 ship a table in `i18n/ui/<locale>.json` and are offered in the picker.
 - Picker: Menu, then the "Language" row. It lists "Device language" and every shipped language, each in its own script. The choice is saved as an optional `lang` key; older saves follow the device language. Choosing one rebuilds the screen in place and keeps the board in progress.
 - Every player-visible string is an `I18n.t("English text")` key. Count-dependent text is whole sentences per count, never glued grammar. The product name stays in Latin script.
 - Fonts: Figtree and Literata cover Latin; `fonts/Lato-Mine-Bold.ttf` covers Cyrillic, Greek and Vietnamese; Chinese uses `fonts/NotoSansSC-Mine.ttf` and `fonts/NotoSansTC-Mine.ttf` (subsets built by `tools/make_cjk_fonts.py`); other scripts use the platform fonts that `I18n.attach_fallbacks` finds.
@@ -96,7 +98,6 @@ Short, plain, adult. The status line holds at most 10 words and usually fewer ("
 
 ## Known limits
 - Armenian, Khmer, Malayalam, Burmese, Punjabi and Tamil: on the 8 × 10 board at 375 × 667 their system fonts are taller and some status lines wrap, so the squares come out at 43 px and the page scrolls a little (measured with macOS fonts; not checked on a device). Every other language and every smaller board keeps 44 px.
-- No long-press to flag; Flag mode is the only way (fewer accidental flags, slower for experts).
 - At widths under 372 pt (some 360 dp Android phones) the 8-column boards shrink to about 40 to 43 px squares; the UI scale does not enlarge them.
 - The daily board uses the device date, so players in different time zones may get different days.
 - The solver is rule-based (three rules), so "no guess needed" means "solvable by those rules"; a human may find even shorter routes.

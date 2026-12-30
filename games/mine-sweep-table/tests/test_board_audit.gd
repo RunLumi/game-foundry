@@ -6,6 +6,7 @@ const I18n = preload("res://scripts/i18n.gd")
 ## easy, simply, obviously, just or wrong, and no board is ever lost.
 const R = preload("res://scripts/rules.gd")
 const SEEDS := 300
+const LEVELS := 3   # the large boards have their own audit: test_large_boards.gd
 const BANNED := ["easy", "simply", "obviously", "just", "wrong"]
 var checks := 0
 var failures := 0
@@ -32,10 +33,10 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for level in R.LEVELS.size():
+	for level in LEVELS:
 		for seed_no in range(1, SEEDS + 1):
 			_audit(level, seed_no)
-	print("board_audit seeds=%d levels=%d boards=%d hints=%d" % [SEEDS, R.LEVELS.size(), boards, hints_total])
+	print("board_audit seeds=%d levels=%d boards=%d hints=%d" % [SEEDS, LEVELS, boards, hints_total])
 	print("board_audit checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 

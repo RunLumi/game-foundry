@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Používá nejsilnější barvy textu pro lepší čitelnost.",
   "Share anonymous usage statistics": "Sdílet anonymní statistiky používání",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Odesílá anonymní počty spuštění aplikace a dobu hraní na náš vlastní server. Vypnutím odesílání zastavíte a data z tohoto zařízení smažete.",
-  "Privacy policy": "Zásady ochrany osobních údajů"
+  "Privacy policy": "Zásady ochrany osobních údajů",
+  "Classic": "Klasika",
+  "Expert": "Expert",
+  "Show the whole board": "Zobrazit celou desku",
+  "Back to large squares": "Zpět na velká políčka",
+  "Laying out the board.": "Rozkládáme desku.",
+  "Tap a spot to go there.": "Klepnutím vyberte místo.",
+  "Drag to move the board.": "Tažením posunete desku.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Tlačítko mapy u velkých desek: zobrazí celou desku; klepnutím na místo tam přejdete",
+  "Large boards: drag to move, pinch to change the size of the squares": "Velké desky: tažením posouvejte, roztažením nebo stažením prstů měňte velikost políček"
 }

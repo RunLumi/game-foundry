@@ -32,6 +32,14 @@ func close_sheets() -> void:
 	help_root = null
 
 
+## Android's Back: the language list returns to the menu, every other sheet closes.
+func back() -> void:
+	if host.sheet_layer.find_child("LanguageSheet", true, false) != null:
+		_leave_languages()
+	else:
+		_close_and_return()
+
+
 func is_open() -> bool:
 	return host.sheet_layer.get_child_count() > 0
 
@@ -145,6 +153,11 @@ func _icon(kind: String, px: float = 30.0) -> IconView:
 	return v
 
 
+## The arrow that the board shows on a side where it goes on.
+func _drag_icon() -> Control:
+	return _icon("more", 28)
+
+
 func _arrow() -> Label:
 	var l := Look.label(null, "→", host.f_title, 26, Pal.SOFT_INK, HORIZONTAL_ALIGNMENT_CENTER)
 	l.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -179,6 +192,8 @@ func open_help() -> void:
 	_key(v, modes, I18n.t("Reveal and Flag: choose what a tap does; a hold does the other"))
 	_key(v, _icon("bulb"), I18n.t("Hint button: opens one square that is certainly safe"))
 	_key(v, _icon("undo"), I18n.t("Undo button: takes back your last move"))
+	_key(v, _icon("map"), I18n.t("Map button, on large boards: shows the whole board; tap a spot to go there"))
+	_key(v, _drag_icon(), I18n.t("Large boards: drag to move, pinch to change the size of the squares"))
 	var lit := _mini("num", 1)
 	lit.lit = true
 	_key(v, lit, I18n.t("Lit square: the one the hint opened"))
@@ -376,11 +391,14 @@ func open_languages() -> void:
 		b.name = "Lang_" + p[0]
 		if host.lang == p[0]:
 			chosen = b
-	_button(v, I18n.t("Close"), func() -> void:
-		# Back to the current language's own fallbacks: the full list is taller (see i18n.gd).
-		I18n.attach_fallbacks([host.f_ui, host.f_ui_bold, host.f_title])
-		open_menu("language"), true)
+	_button(v, I18n.t("Close"), _leave_languages, true)
 	_focus_later(chosen)
+
+
+## Back to the current language's own fallbacks: the full list is taller (see i18n.gd).
+func _leave_languages() -> void:
+	I18n.attach_fallbacks([host.f_ui, host.f_ui_bold, host.f_title])
+	open_menu("language")
 
 
 func _choice(v: Control, text: String, on: bool, code: String) -> Button:
@@ -451,7 +469,7 @@ func show_end() -> void:
 			host.start_board(host.level, false, true))
 	_button(v, I18n.t("Look at the board"), func() -> void:
 		close_sheets()
-		host.render())
+		host.look_at_board())
 	_focus_later(first)
 
 
