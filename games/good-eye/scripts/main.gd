@@ -64,6 +64,7 @@ var next_button: Button
 
 var _rng := RandomNumberGenerator.new()
 var _undo: Array[Vector2] = []
+var _margin: MarginContainer
 var _hint_why := ""
 var _line_touched := false  # the example stroke on board 1 has done its work
 var _review := ReviewBridge.new()
@@ -136,8 +137,9 @@ func set_language(code: String) -> void:
 func relocalize() -> void:
 	var line := Vector2(board.angle_degrees, board.offset)
 	var steps := _undo.duplicate()
-	for child in get_children():
-		remove_child(child)
+	sheets.close_all()
+	for child in page_scroll.get_children():
+		page_scroll.remove_child(child)
 		child.queue_free()
 	_build_view()
 	_load_round()
@@ -167,51 +169,61 @@ func _build_view() -> void:
 	theme.default_font = f_ui_bold
 	theme.default_font_size = 17
 	layout_direction = I18n.direction()
+	if page_scroll == null:
+		_build_frame()
+	var column := _build_column()
+	_build_header(column)
+	_build_board(column)
+	_build_keys(column)
+	Display.watch(self)
+
+
+## What stays for the life of the scene: the page colour, the scrolling frame and the sheet
+## layer. A change of language rebuilds only what is inside them.
+func _build_frame() -> void:
 	var page := ColorRect.new()
 	page.color = P.PAGE
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(page)
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var column := _build_column()
-	_build_header(column)
-	_build_board(column)
-	_build_keys(column)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	scroll.resized.connect(_fit_column)
+	page_scroll = scroll
 	sheets = Sheets.new(self)
 	sheets.sheet_layer = Control.new()
 	sheets.sheet_layer.name = "SheetLayer"
 	sheets.sheet_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(sheets.sheet_layer)
-	sheets.sheet_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for layer in [scroll, sheets.sheet_layer]:
+		add_child(layer)
+		layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	SafeArea.attach(scroll)
 	SafeArea.attach(sheets.sheet_layer)
-	Display.watch(self)
 
 
 ## A column that fills the safe area, at most MAX_WIDTH wide, and scrolls only when a small
 ## window with larger text leaves no room.
 func _build_column() -> VBoxContainer:
-	var scroll := ScrollContainer.new()
-	add_child(scroll)
-	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	SafeArea.attach(scroll)
-	page_scroll = scroll
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	var margin := MarginContainer.new()
-	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(margin)
+	_margin = MarginContainer.new()
+	_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_margin.add_theme_constant_override("margin_top", 8)
+	_margin.add_theme_constant_override("margin_bottom", 12)
+	page_scroll.add_child(_margin)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 6)
-	margin.add_child(column)
-	margin.add_theme_constant_override("margin_top", 8)
-	margin.add_theme_constant_override("margin_bottom", 12)
-	var fit := func() -> void:
-		var side := int(maxf(14.0, (scroll.size.x - MAX_WIDTH) * 0.5))
-		margin.add_theme_constant_override("margin_left", side)
-		margin.add_theme_constant_override("margin_right", side)
-	scroll.resized.connect(fit)
-	fit.call()
+	_margin.add_child(column)
+	_fit_column()
 	return column
+
+
+func _fit_column() -> void:
+	if not is_instance_valid(_margin):
+		return
+	var side := int(maxf(14.0, (page_scroll.size.x - MAX_WIDTH) * 0.5))
+	_margin.add_theme_constant_override("margin_left", side)
+	_margin.add_theme_constant_override("margin_right", side)
 
 
 func _build_header(column: VBoxContainer) -> void:
@@ -244,7 +256,7 @@ func _build_header(column: VBoxContainer) -> void:
 
 func _build_board(column: VBoxContainer) -> void:
 	board = ShapeBoard.new()
-	board.custom_minimum_size = Vector2(0, 250)
+	board.custom_minimum_size = Vector2(0, 190)
 	board.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	board.layout_direction = Control.LAYOUT_DIRECTION_LTR
 	board.mouse_filter = Control.MOUSE_FILTER_STOP
