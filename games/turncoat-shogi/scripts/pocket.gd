@@ -3,6 +3,7 @@ extends Control
 ## type a side holds as a coat with its count, and each is a real button of at least 44 px. Empty,
 ## it shows only the seam and the owner's name. Drawing reads the host; nothing here changes state.
 
+const Words = preload("res://scripts/words.gd")
 const R = preload("res://scripts/rules.gd")
 const PieceArt = preload("res://scripts/piece_art.gd")
 
@@ -13,23 +14,20 @@ const SLOT := 48.0  # seven types fit in 347 px
 const RADIUS := 14.0  # the panel corners
 const LEFT := 6.0
 const COAT_W := 34.0
-const KIND := ["", "pawn", "lance", "knight", "silver", "gold", "bishop", "rook", "king"]
-const BADGE_R := 11.0
+const BADGE_R := 10.0
 const SLOTS := 7
 
 var host = null
 var side := 0
-var who_name := ""
 var _types: Array = []
 var _buttons: Array = []
 var _name: Label = null
 
 
-## `owner_name` is the name shown when the pocket is empty; defaults to "You" or "Them".
-func setup(h, s: int, owner_name := "") -> void:
+## `s` is the side whose pocket this is; an empty pocket shows that side's name.
+func setup(h, s: int) -> void:
 	host = h
 	side = s
-	who_name = owner_name
 	custom_minimum_size = Vector2(0, ROW_H)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mouse_filter = Control.MOUSE_FILTER_PASS
@@ -69,15 +67,11 @@ func refresh() -> void:
 		b.visible = i < _types.size()
 		if b.visible:
 			var t: int = _types[i]
-			b.accessibility_name = tr("%d %s in %s pocket") % [int(hands[t]), tr(KIND[t]), _who()]
+			b.accessibility_name = tr("In the pocket, %s: %s, %d") % [host.side_name(side), Words.kind(t), int(hands[t])]
 	_name.visible = _types.is_empty()
-	_name.text = who_name if who_name != "" else (tr("You") if side == int(host.my_side()) else tr("Them"))
+	_name.text = host.side_name(side)
 	_layout()
 	queue_redraw()
-
-
-func _who() -> String:
-	return tr("your") if side == int(host.my_side()) else tr("their")
 
 
 func _on_slot(i: int) -> void:
@@ -103,12 +97,12 @@ func _draw() -> void:
 	draw_style_box(panel, Rect2(Vector2.ZERO, size))
 	_seam()
 	var hands: Array = host.st["hands"][side]
-	var mine: bool = side == int(host.my_side())
+	var moving: bool = side == int(host.st["turn"])  # with two players either pocket can be lifted from
 	for i in _types.size():
 		var t: int = _types[i]
-		var c := Vector2(LEFT + i * SLOT + SLOT / 2.0, ROW_H / 2.0 + 1.0)
-		var lift := 1.0 if (mine and int(host.sel) == 81 + t) else 0.0
-		PieceArt.paint(self, host.pal, t | (side << 4), c, COAT_W, host.face, host.stitches, {"lift": lift, "font": host.f_num})
+		var c := Vector2(LEFT + i * SLOT + SLOT / 2.0 - (5.0 if int(hands[t]) > 1 else 0.0), ROW_H / 2.0 + 1.0)
+		var lift := 1.0 if (moving and int(host.sel) == 81 + t) else 0.0
+		PieceArt.paint(self, host.pal, t | (side << 4), c, COAT_W, host.face, host.stitches, {"lift": lift, "font": host.f_face()})
 		var count := int(hands[t])
 		if count > 1:
 			# Inside its own slot: right edge of the slot, below the seam.

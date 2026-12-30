@@ -4,6 +4,7 @@ extends Control
 ## lifts it under the pointer. Drawing is in board_art.gd. Reads the host's state; changes nothing
 ## in the game. Squares are real buttons (cell.gd) for keyboard and screen readers.
 
+const Words = preload("res://scripts/words.gd")
 const R = preload("res://scripts/rules.gd")
 const Art = preload("res://scripts/board_art.gd")
 const Cell = preload("res://scripts/cell.gd")
@@ -18,7 +19,6 @@ const SLIDE_S := 0.16
 const FLIP_S := 0.25
 const FLY_S := 0.45
 const POCKET_GAP := 0.7  # how far beyond the board a pocket lies, in squares
-const KIND := ["", "pawn", "lance", "knight", "silver", "gold", "bishop", "rook", "king"]
 
 var host = null
 var pal: Dictionary = {}
@@ -137,21 +137,17 @@ func spoken(p: int) -> String:
 	var where: String = tr("column %d, row %d") % [d.x + 1, d.y + 1]
 	var v: int = board[p]
 	if v == 0:
-		return where + ", " + tr("empty")
+		return where + ", " + tr("Empty")
 	return where + ", " + piece_name(v)
 
 
-## "your silver", "their turned rook": whose coat it is and what it can do now.
+## "You: Silver", "Arlo: Rook, turned over": whose coat it is and what it can do now.
 func piece_name(v: int) -> String:
 	var raw := v & 15
-	var side := (v >> 4) & 1
-	var owner: String = tr("your") if side == int(host.my_side()) else tr("their")
-	var turned := raw >= 9
-	var base := raw - 8 if turned else raw
-	var kind: String = tr(KIND[base])
-	if turned:
-		return "%s %s, %s" % [owner, kind, tr("turned over")]
-	return "%s %s" % [owner, kind]
+	var who: String = host.side_name((v >> 4) & 1)
+	if raw >= 9:
+		return tr("%s: %s, turned over") % [who, Words.kind(raw - 8)]
+	return tr("%s: %s") % [who, Words.kind(raw)]
 
 
 func _gui_input(e: InputEvent) -> void:
@@ -165,15 +161,16 @@ func _gui_input(e: InputEvent) -> void:
 			if dragging:
 				dragging = false
 				skip_sq = -1
-				dropped.emit(nearest(e.position))
-			else:
-				tapped.emit(nearest(e.position))
+				# Let go outside the board: the coat goes back to its square.
+				dropped.emit(nearest(e.position) if Rect2(Vector2.ZERO, size).has_point(e.position) else -1)
+			elif e.position.distance_to(_press) <= DRAG_PX or nearest(e.position) == _press_sq:
+				tapped.emit(_press_sq)  # a swipe over the board is not a tap
 			queue_redraw()
 			accept_event()
 	elif e is InputEventMouseMotion and _pressing:
 		if not dragging and e.position.distance_to(_press) > DRAG_PX:
 			var v: int = host.st["board"][_press_sq]
-			if v != 0:
+			if host.can_lift(_press_sq):
 				dragging = true
 				drag_v = v
 				skip_sq = _press_sq

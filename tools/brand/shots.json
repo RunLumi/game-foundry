@@ -1089,16 +1089,16 @@
  ],
  "turncoat-shogi": [
   [
+   "take+day",
+   "Shogi with pieces you can read"
+  ],
+  [
    "mate+day",
    "Checkmate, explained on the board"
   ],
   [
-   "lift+day",
-   "Tap a piece and see its moves"
-  ],
-  [
-   "take+day",
-   "Take a piece and it joins you"
+   "turning+day",
+   "Turn a piece over for new moves"
   ],
   [
    "mid+day",
@@ -1118,7 +1118,7 @@
   ],
   [
    "small+day",
-   "A small table with large squares"
+   "Take a piece and it joins you"
   ]
  ]
 }

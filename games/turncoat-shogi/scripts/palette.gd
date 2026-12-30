@@ -26,7 +26,7 @@ const PRIVACY_URL := "https://runlumi.app/games/privacy/"
 const SUPPORT_URL := "https://runlumi.app/games/turncoat-shogi/"
 
 ## The three computer players. Names are not translated.
-const NAMES := {"gentle": "Mabel", "steady": "Arlo", "sharp": "Freya"}
+const NAMES := {"gentle": "Mabel", "fair": "Hugo", "steady": "Arlo", "sharp": "Freya"}
 const HEADS := [0, 1, 2, 3]
 ## First fittings are solved this many times before the game is offered.
 const FIRST_STEPS_FOR_PLAY := 3

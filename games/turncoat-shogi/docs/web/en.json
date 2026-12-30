@@ -8,8 +8,8 @@
     "Minishogi"
   ],
   "seo_title": "Shogi Offline in English, No Ads | Turncoat Shogi",
-  "meta_description": "Turncoat Shogi is free, offline Japanese chess with pieces you can read. Play on 5x5 or 9x9 against three opponents, or solve 60 small knots. No ads, no timer.",
-  "answer": "Turncoat Shogi is a free, offline game of shogi, or Japanese chess, for people who do not read Japanese. Every piece shows a picture and has its moves stitched round the edge. You play three computer opponents or a person beside you, on a 5x5 or a 9x9 board, or solve 60 small checkmate knots in which one first move works. There are no ads, no timer and no account.",
+  "meta_description": "Turncoat Shogi is free, offline Japanese chess with pieces you can read. Play on 5x5 or 9x9 against four opponents, or solve 60 small knots. No ads, no timer.",
+  "answer": "Turncoat Shogi is a free, offline game of shogi, or Japanese chess, for people who do not read Japanese. Every piece shows a picture and has its moves stitched round the edge. You play four computer opponents or a person beside you, on a 5x5 or a 9x9 board, or solve 60 small checkmate knots in which one first move works. There are no ads, no timer and no account.",
   "how_to_play": [
     "Move one piece a turn. The stitches round its edge show where it can go.",
     "Land on a piece of the other side to take it. It goes to your pocket and is yours now.",
@@ -48,7 +48,7 @@
     },
     {
       "q": "How strong are the opponents?",
-      "a": "Mabel plays like a beginner, Arlo is steadier and Freya looks further ahead. None of them is a match for a strong club player."
+      "a": "Mabel plays like a beginner, Hugo knows the moves, Arlo looks two moves ahead and Freya looks further. None of them is a match for a strong club player."
     },
     {
       "q": "What is the 5x5 table?",
@@ -69,7 +69,7 @@
       "file": "games/turncoat-shogi/scripts/rules.gd"
     },
     {
-      "claim": "three opponents and what they overlook",
+      "claim": "four opponents and what they overlook",
       "file": "games/turncoat-shogi/scripts/ai.gd"
     },
     {

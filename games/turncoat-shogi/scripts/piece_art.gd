@@ -4,6 +4,7 @@ extends RefCounted
 ## side 0 points up (you), side 1 points down. Turned over = type + 8: the lining is the face and
 ## the owner's cloth is a wide border with a light hairline between. See DESIGN.md › Visual system.
 
+const SLICES := 20  # of the crescent
 const R = preload("res://scripts/rules.gd")
 ## Emblems and letters are a quarter larger than the first drawing, so they lead at 38 px.
 const EMB := 1.25
@@ -16,6 +17,10 @@ const COAT := [Vector2(0.0, -0.62), Vector2(0.47, -0.30), Vector2(0.52, 0.60), V
 const SHADOW_OFF := Vector2(0.03, 0.06)
 
 ## The stitched moves of a piece from the rules: all of them, or only the new ones once turned.
+static var fills := 0  # emblem outlines drawn, and those that could not be
+static var misses := 0
+
+
 static func stitch_moves(raw: int) -> Array:
 	var now: Array = R.steps(raw)
 	if raw < 9:
@@ -298,27 +303,42 @@ static func _poly(ci: CanvasItem, units: Array, wk: float, off: Vector2, col: Co
 	var pts := PackedVector2Array()
 	for u in units:
 		pts.append(u * wk + off)
+	fill(ci, pts, col)
+
+
+## Fills an emblem's outline. An outline that cannot be cut into triangles would draw nothing and
+## leave a blank coat, so it is counted for tests/test_piece_art.gd.
+static func fill(ci: CanvasItem, pts: PackedVector2Array, col: Color) -> void:
+	fills += 1
+	if Geometry2D.triangulate_polygon(pts).is_empty():
+		misses += 1
 	ci.draw_colored_polygon(pts, col)
 
 
-## A crescent: the outer circle less an inner one, with its tips drawn as one closed outline.
+## A crescent: the band between an outer and a smaller, higher circle, filled slice by slice, so it
+## can be drawn at every size (one outline with two sharp tips could not).
 static func _crescent(ci: CanvasItem, wk: float, off: Vector2, col: Color) -> void:
 	var big := 0.26
 	var small := 0.2
 	var d := 0.12
 	var y := (small * small - big * big - d * d) / (2.0 * d)
 	var x := sqrt(big * big - y * y)
-	var pts := PackedVector2Array()
 	var a0 := atan2(y, x)
-	var a1 := atan2(y, -x)
-	if a1 < a0:
-		a1 += TAU
-	for i in 16:
-		pts.append(Vector2.from_angle(lerpf(a0, a1, i / 15.0)) * big * wk + off)
-	var s0 := atan2(y + d, -x)
-	if s0 < 0.0:
-		s0 += TAU
-	var s1 := atan2(y + d, x)
-	for i in 16:
-		pts.append((Vector2(0, -d) + Vector2.from_angle(lerpf(s0, s1, i / 15.0)) * small) * wk + off)
-	ci.draw_colored_polygon(pts, col)
+	var a1 := atan2(y, -x) + TAU
+	var s0 := atan2(y + d, x)
+	var s1 := atan2(y + d, -x)
+	if s1 < s0:
+		s1 += TAU
+	var outer := PackedVector2Array()
+	var inner := PackedVector2Array()
+	for i in SLICES + 1:
+		var f := float(i) / SLICES
+		outer.append(Vector2.from_angle(lerpf(a0, a1, f)) * big * wk + off)
+		inner.append((Vector2(0, -d) + Vector2.from_angle(lerpf(s0, s1, f)) * small) * wk + off)
+	for i in SLICES:
+		if i == 0:
+			fill(ci, PackedVector2Array([outer[0], outer[1], inner[1]]), col)
+		elif i == SLICES - 1:
+			fill(ci, PackedVector2Array([outer[i], outer[i + 1], inner[i]]), col)
+		else:
+			fill(ci, PackedVector2Array([outer[i], outer[i + 1], inner[i + 1], inner[i]]), col)

@@ -69,30 +69,33 @@ unturned(type) -> int
 
 ## The computer (`scripts/ai.gd`)
 ```
-const LEVELS=["gentle","steady","sharp"]
+const LEVELS=["gentle","fair","steady","sharp"]
 class Search: var cancel:=false ; var nodes:=0
 choose(st, level, rng, search, budget:=0) -> int     # a legal move, or -1 when none. budget 0 = the level's own
 hint(st, search, budget:=0) -> {"m":int,"kind":"mate"|"take"|"safe"|"check"|"turn"|"look"}
 ```
-- **Mabel (gentle)** a real beginner. Likes to move forward and take things. Takes a hanging piece about 6 times in 10, notices a threat to her own piece about half the time, gives a mate in one about half the time. Never makes an illegal move.
-- **Arlo (steady)** two plies plus an exchange check on the target square; always takes a mate in one and avoids one.
+- One ladder, measured in 40 games on the small table from each of two seed sets against "casual", a fixed test player who takes a mate in one, takes what is unprotected and saves what is attacked: casual wins 35 and 35 against Mabel, 22 and 16 against Hugo, 4 and 5 against Arlo. Against people: not measured.
+- **Mabel (gentle)** a beginner. On half her moves she plays like Hugo; on the others she likes to go forward and take things, overlooks threats to her own pieces and forgets her pocket. She gives a mate in one about half the time.
+- **Hugo (fair)** knows the moves: one ply and an exchange check. One move in ten is Arlo's.
+- **Arlo (steady)** two plies plus an exchange check; one move in five is Hugo's. Always takes a mate in one. Beat Hugo in 17 of 20.
+- **A head start** makes the computer lose its grip rather than hand over the win: without rook and bishop Arlo won 7 of 24 games against Hugo, with them 21; most of the others were not decided within 200 moves.
 - **Freya (sharp)** alpha-beta, iterative deepening, move ordering, quiescence on captures, a **fixed node budget** so the answer is the same on every phone; on a thread. Aim: at most 2 s a move on the build machine (Apple M4). A clock of 6 s is only a safety net.
 - Same game number and same log give the same answer.
 - Hint kinds are facts checked on the board. We never call Freya strong; she is a beginner's sparring partner.
 
 ## Small knots: 60 (`scripts/problems.gd`)
-5x5 board, large squares. You move first and **every one of your moves must give check**; the other side tries everything, including pieces from its pocket. Six chapters of ten, any order, nothing locked. **Exactly one first move works** (a piece moved with and without turning over counts as two moves), proven by solver and again by an independent one.
+5x5 board, large squares. You move first and **every one of your moves must give check**; the other side tries everything, including pieces from its pocket. Six chapters of ten, any order, nothing locked. **Exactly one first move works** (a piece moved with and without turning over counts as two moves), proven by `tools/knots.c`, again by `tools/verify_problems.py` (separate code) and again in the game's tests. You have no king in a knot; the other side has one.
 
 | # | Chapter | Promise |
 |---|---|---|
 | 0 | First fittings | Checkmate in one move |
 | 1 | From the pocket | Checkmate in one: only a pocket piece does it |
-| 2 | Turned over | Checkmate in one: the same move without turning over fails, or the other way round |
+| 2 | Turned over | Checkmate in one: a check that fails without turning over; or a silver that must stay as it is, because turned over it loses the check or the mate |
 | 3 | Two moves | Checkmate by your second move |
 | 4 | Give one up | By your second move; the first puts a piece where it can be taken, and taking it is one of the answers |
 | 5 | Three moves | Checkmate by your third move |
 
-A wrong check is answered on the board by the reply that defeats it, and one sentence says how: the king steps out, the piece is taken, or something is put in between. Undo takes both back. A move that is not a check is refused with the reason. Nothing is counted against you. Own seeded generator (`tools/make_problems.py`), none from a book, site or app; no two alike, mirrored ones included. No spare pieces that do nothing.
+A wrong check is answered on the board by the reply that defeats it, and one sentence says how: the king steps out, the piece is taken, or something is put in between. Undo takes both back. A move that is not a check is refused with the reason. Nothing is counted against you. Own seeded generator (`tools/make_problems.py` with `tools/knots.c`: thousands of candidates, the least cluttered and most varied sixty kept), none from a book, site or app; no two alike, mirrored ones included. No spare pieces that do nothing.
 ```
 const LIST := [{"chapter":int,"board":[25 ints],"hand":[8 ints],"their":[8 ints],"n":moves}, …]
 count() ; chapter_of(i) ; start(i)->state ; replay(i, log)->state or {}
@@ -110,7 +113,7 @@ First launch opens on First fittings 1: their king on the top edge, your gold in
 Tap a piece: it lifts, its squares get chalk dots, the sentence says how it moves. Tap a square to go there. Tap another of your pieces to change. Tap it again to put it down. A pocket piece works the same way. Dragging works too. When turning over is optional, two large faces appear over the sentence: "Turn over" and "Keep". A refused tap says why. Undo against the computer takes back your move and its reply, any time before the game is over.
 
 ## Layout
-Header (name or knot number, "?", Menu). Their pocket. Board, full width. Your pocket. Sentence (two lines reserved). Actions: Undo, Hint, Next (New game in a game). Pockets are one row with a stitched seam; each held type is one 44 px target with a count. Nothing scrolls at 375x600, 375x667 and 414x896; squares are never under 36 px on the full table, 60 px on the small one. A tap picks the nearest square.
+Header (name or knot number, "?", Menu). Their pocket. Board, full width. Your pocket. Sentence (two lines reserved). Actions: Undo, Hint, Next (New game in a game). Pockets are one row with a stitched seam; each held type is one 44 px target with a count. Nothing scrolls at 375x600, 375x667 and 414x896; squares are never under 36 px on the full table (30 with Larger text in the languages with the longest words) or 56 px on the small one. A tap picks the nearest square.
 
 ## Visual system
 - **Type.** Vollkorn 700 for name, headings, numbers and letter faces; Commissioner 500/700 for the rest. SIL OFL. No other game here pairs them. 16 px floor, 18 px running text.
@@ -159,7 +162,7 @@ Rules and 40 lines in `scripts/nudges.gd`; no native bridge, so nothing is asked
 One camel wool coat-piece, five-sided, seen from above on blue flannel, its lower corner folded back to show a crimson silk lining; chalk stitches round the edge; a horn button in the middle. No text, no characters.
 
 ## Screenshot story
-1 a checkmate explained ("Shogi you can read") 2 a piece lifted with its squares 3 a coat being turned ("Take a piece and it joins you") 4 the full table 5 the small table 6 sixty knots 7 three faces: pictures, letters, Japanese 8 dusk with larger text.
+1 pieces you can read (a rook lifted on the small table) 2 checkmate explained 3 turning a piece over 4 the full table 5 a wrong move answered 6 sixty knots 7 letters, dusk, larger text 8 taken pieces in the pocket.
 
 ## Data
 No account, ads, purchases or online play. The game is saved on the device. Builds with configuration send the shared anonymous usage statistics (switch in the Menu).

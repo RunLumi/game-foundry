@@ -60,7 +60,7 @@
       "test_evidence": "tests/test_rules.gd"
     },
     {
-      "claim": "Mabel makes a beginner's mistakes, Arlo is steadier, Freya looks further ahead",
+      "claim": "Mabel makes a beginner's mistakes, Hugo knows the moves, Arlo looks two moves ahead, Freya looks further",
       "build_evidence": "scripts/ai.gd",
       "test_evidence": "tests/test_ai.gd"
     },

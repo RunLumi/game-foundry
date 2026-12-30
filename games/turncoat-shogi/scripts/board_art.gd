@@ -138,7 +138,7 @@ static func _pieces(b) -> void:
 
 
 static func _coat(b, v: int, c: Vector2, w: float, opts: Dictionary) -> void:
-	opts["font"] = b.host.f_num
+	opts["font"] = b.host.f_face()
 	PieceArt.paint(b, b.pal, v, c, w, b.host.face, b.host.stitches, opts)
 
 
@@ -185,14 +185,15 @@ static func _reasons(b) -> void:
 		if frac <= 0.0:
 			continue
 		var r: Dictionary = reasons[k]
+		if r["kind"] != "covered":
+			continue  # off the board, or taken up by a piece of his own
 		var p := int(r["p"])
 		var target: Vector2 = b.at(p)
 		var by: Array = r.get("by", [])
-		if r["kind"] == "covered":
-			for q in by:
-				var a: Vector2 = b.at(int(q))
-				var start: Vector2 = a + (target - a).normalized() * coat_r
-				b.draw_line(start, start.lerp(target, frac), col, 1.2, true)
+		for q in by:
+			var a: Vector2 = b.at(int(q))
+			var start: Vector2 = a + (target - a).normalized() * coat_r
+			b.draw_line(start, start.lerp(target, frac), col, 1.2, true)
 		if frac > 0.6:
 			_cross_at(b, p, by, col, (frac - 0.6) / 0.4)
 
