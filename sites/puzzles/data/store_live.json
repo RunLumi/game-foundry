@@ -2004,6 +2004,17 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.tripeakstable"
    }
   },
+  "turncoat-shogi": {
+   "apple": {
+    "id": "6854015651",
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.turncoatshogi",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.turncoatshogi"
+   }
+  },
   "unfollow": {
    "apple": {
     "content_rating": "4+",

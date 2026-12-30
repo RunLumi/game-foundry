@@ -2,7 +2,7 @@
 
 Shogi (Japanese chess) for people who like chess and do not read Japanese. Store name **Turncoat Shogi: Japanese Chess**, `com.streamentry.turncoatshogi`. Idea IR-025. Design, rules and code contracts: [DESIGN.md](DESIGN.md).
 
-Engineering build. Not submitted to any store; age fit not validated; demand not validated.
+1.0.0 (1) is in review at Apple; no Google Play record yet. Store state: `publishing_status.json`. Age fit not validated; demand not validated.
 
 ## What it is
 - Pieces are small wool coats with a picture and their moves stitched round the edge. Letters and Japanese characters are in the menu.

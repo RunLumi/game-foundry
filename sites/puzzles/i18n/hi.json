@@ -1233,6 +1233,14 @@
   "game.unfollow.blurb": {
    "en": "A free, offline 60-second walking game set on a fictional night-market street, with no ads, no purchases and no account.",
    "text": "एक काल्पनिक नाइट-मार्केट गली में रचा गया 60 सेकंड का मुफ़्त, ऑफ़लाइन चलने का गेम, न विज्ञापन, न खरीदारी, न अकाउंट।"
+  },
+  "game.turncoat-shogi.type": {
+   "en": "Shogi",
+   "text": "शोगी"
+  },
+  "game.turncoat-shogi.blurb": {
+   "en": "A free, offline game of shogi, or Japanese chess, for people who do not read Japanese.",
+   "text": "शोगी यानी जापानी शतरंज का मुफ़्त ऑफ़लाइन खेल, उनके लिए जो जापानी नहीं पढ़ते।"
   }
  }
 }

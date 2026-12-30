@@ -5,20 +5,20 @@
   "version": "1.0.1",
   "build": "2",
   "commit": "489572be1deee1103a7dab96ac7698b55a17504a",
-  "stage": "submitted",
+  "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-26T09:02:00+07:00",
+  "updated_at": "2026-12-30T14:40:00+07:00",
   "stores": {
     "app_store": {
       "status": "in_review",
-      "published": false,
+      "published": true,
       "store_id": "6851992769",
       "reason_code": null,
-      "reason": "1.0.0 (1), built from a1ba4e9d4, submitted 2026-12-26 08:17 (+07:00), submission 5aed5861-9c42-4af6-a400-1236842c3aaa, WAITING_FOR_REVIEW, release AFTER_APPROVAL. App Privacy published the same morning: Product Interaction, Device ID, Coarse Location; analytics; not linked; no tracking. Not checked: any phone, tablet or simulator, Android, VoiceOver and TalkBack, airplane mode on a device, players, the rivals, native review of the 36 translations, a trademark search for the name. Not in the build: local notifications.",
-      "next_action": "Wait for App Review of 1.0.0 (1). 1.0.1 (2) from 489572be1 is uploaded and not submitted; send it as the next version after approval.",
+      "reason": "1.0.0 (1) is live (read by API 2026-12-30: READY_FOR_SALE). 1.0.1 (2) from 489572be1 submitted 2026-12-30, submission 755f71b4-a037-4018-a6ef-96ffe90dfe54, WAITING_FOR_REVIEW, automatic release; update notes in 39 languages. Not checked: any device or simulator, VoiceOver, airplane mode, players, native review of translations.",
+      "next_action": "Read Apple's answer to 1.0.1.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-26T08:17:00+07:00"
+      "checked_at": "2026-12-30T14:40:00+07:00"
     },
     "google_play": {
       "status": "in_review",

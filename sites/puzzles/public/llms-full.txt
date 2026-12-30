@@ -27,12 +27,17 @@ How does pegging score? Making the count exactly 15 or 31 scores 2. A pair with 
 What does skunk mean? If you win while your opponent is still under 91 points, the win screen notes a skunk.
 
 Features:
-- Every point is explained, so learning to count gets easier with each deal
-- A large running count during pegging, so there's no mental arithmetic under pressure
-- Clear cards that show rank and suit as both text and symbol, with optional four-colour suits
-- An optional discard hint while you learn
-- The game saves after every deal
+- A computer that thinks about whose crib it is and what its card gives away. It never looks at your cards
+- A hint when you want one. Tap ? to see why it is a good choice
+- Take back a card in the play
+- A large running count, so there is no mental arithmetic under pressure
+- Two pegs for each side, as on a real board: the score, and the score before it
+- The first to reach 121 wins at once, also in the middle of the count
+- Everything on one screen, with large cards and optional four-colour suits
+- Rules in three short steps behind ?, with a list of everything that scores
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
+- The game saves after every card
+- Game text in 76 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Keep cards that work together for fifteens: fives with tens and face cards, and sevens with eights.
@@ -126,17 +131,20 @@ How is a spades hand scored? A made contract scores 10 points a trick, plus 1 fo
 Which spades rules does this build use? Spades Table plays one house version: four players in two partnerships, 52 cards, bids of 1 to 13 or Nil, no blind Nil, and spades always trump. Spades cannot be led until broken, unless the leader holds only spades.
 
 Features:
+- Your partner bids what the hand is worth, covers your Nil, and avoids bags once your bid is made
+- The other team plays to set you when your bid can still fail
+- Play this deal again: the same cards, as practice. Your score stays as it is
 - A Nil bid for the bold: win no tricks for 100 points
 - Bags count up in plain sight, so the 100-point penalty never surprises you
 - Every hand ends with a short scoring sheet: bid, tricks, bags and points
 - An optional hint shows the card on the table; tap ? to see why it is a good play
-- Missed a trick? Tap the last-trick button to see the four cards and who won
 - Undo your last bid or card
+- Last trick shows the cards just played and who won them
 - Play to 500, or a short game to 300
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every card
-- Menus, rules and hints in 76 languages
+- Game text in 76 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Before you bid, count your sure tricks: the top spades and any ace in a side suit. Bid what the hand can take, not what you hope to take.
@@ -176,17 +184,20 @@ What does shooting the moon mean? Taking every heart and the queen of spades in 
 Which Hearts rules does this build use? Hearts Table plays four players, each for themselves, with 52 cards and no trumps. It uses the pass of three cards to the left, right and across, with no pass on every fourth hand. The two of clubs leads the first trick. A tie for the lowest score plays on.
 
 Features:
+- Play this deal again: the same cards, as practice. Your score stays as it is
+- The computer players notice a moon shot and try to stop it
 - The hearts and the queen you have taken show under each name, so you always know the damage
 - An arrow shows where your three cards go this hand
 - Every hand ends with a short scoring sheet, lowest score first
 - An optional hint shows the card on the table; tap ? to see why it is a good play
 - A small crescent shows when one player has every point so far and may shoot the moon
 - Undo any card you played
+- Last trick shows the cards just played and who won them
 - Play to 100, or a short game to 50
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every card
-- Menus, rules and hints in 76 languages
+- Game text in 76 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - When you pass, send away the queen of spades if you hold it, and high spades if you hold few of them.
@@ -226,12 +237,17 @@ What is an undercut? If the computer's deadwood, after it lays off cards onto yo
 Which gin rummy rules does this build use? Gin Rummy Table uses these house simplifications: there is no pass round for the first upcard, so on your turn you draw from the stock or the discard pile. It has no big gin and no box or line bonuses, and layoffs are applied automatically.
 
 Features:
-- Your hand groups itself into melds, marked by shape as well as colour
+- Was it the cards? After any hand, play the same deal again with the computer's cards and see how you do from the other side
+- The deck is shuffled the same way at every level, and the computer never sees your cards or the stock
+- Three levels: Gentle never knocks early, Steady keeps promising cards, Sharp remembers the cards you took
+- Arrange your cards by groups, suits or ranks
+- After each hand you see both hands, grouped and counted
 - Undo as far back as you like within your turn
-- An optional hint lights the best discard; tap ? to see why
+- A hint lights the best move; tap ? to see why
 - A brass frame around your deadwood count shows when a discard lets you knock
 - Larger text, High contrast, Reduce motion, four-colour suits, and Sound and Vibration switches
-- The match saves after every move
+- The game saves after every move
+- Game text in 76 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Keep pairs of one rank, and two cards one apart in the same suit. A pair can become a set, and a sequence can become a run with one more card.
@@ -460,9 +476,11 @@ What does the hint do when it finds no winning line? The hint lights the next mo
 
 Features:
 - A daily deal from the menu, the same for every player and checked winnable by the built-in solver. A row of seven dots shows the days you cleared this week; missing a day costs nothing
-- Numbered deals: finish one, and the next is a tap away. A daily deal never loses your place in them
+- Every deal can be won: 9,999 numbered deals, each one checked by a solver before it was let in. Finish one, and the next is a tap away. A daily deal never loses your place in them
+- Stuck, or no way to win found? Go back takes you to an earlier place in the same deal that can still be won
+- When a run is too long to move, the game tells you how many cards fit now, and ? explains why
 - Undo as far back as you like
-- An optional hint lights the next move of a winning line the built-in solver found, and says plainly when it finds none; tap ? to see why it works
+- An optional hint lights the next move of a way to win and says plainly when it finds none; tap ? to see what the move does
 - Soft outlines show every place the card you picked up can go (you can turn this off)
 - Quiet seals mark your first, 10th, 25th, 50th and 100th deals won
 - Safe cards go home on their own (you can turn this off)
@@ -509,16 +527,17 @@ How do the stock passes count? The stock can be turned through three times in al
 Which pyramid rules does this build use? Pyramid Table uses a 52-card deck: 28 cards in a pyramid of seven rows, and 24 in the stock. Values are Ace 1, 2 to 10 at face value, Jack 11, Queen 12 and King 13. Only pairs that add to 13 and single Kings can be removed.
 
 Features:
-- Winnable deals: with "Only winnable deals" on (the default), every deal you get has a winning line found by the built-in solver. Switch it off to play every numbered deal
-- Numbered deals: finish one, the next is a tap away
+- Winnable deals: with "Only winnable deals" on (the default), every deal you get has a way to win that was checked in advance. Switch it off to play every numbered deal
+- A deal of the day, the same for everyone, with a calm row for the week. Miss a day and nothing is lost
 - Undo as far back as you like
-- An optional hint shows the next move of a winning line when the solver finds one, and says plainly when it does not; tap ? to see why it works
-- After you pick a card, soft outlines show the free cards that make 13 with it (you can switch this off)
-- Calm seals mark your first, 10th, 25th, 50th and 100th deal won
-- Clear cards with optional four-colour suits
+- Every hint has a reason: tap ? to read it
+- After you pick a card, outlines show the free cards that make 13 with it (you can switch this off)
+- Quiet seals mark your first, 10th, 25th, 50th and 100th deal won
+- The whole table on one screen, with optional four-colour suits
+- Rules in three short steps behind ?
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every move
-- Game text in 39 languages (machine translations, native review pending); English is the reference
+- Game text in 76 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Work up from the bottom of the pyramid. A card is free only after the two cards below it are gone, so clearing low cards opens the rest.
@@ -2018,14 +2037,12 @@ How is a checkers game drawn? The game is a draw after 80 plies in a row with no
 Can I play without required jumps? Yes. Switch off Jumps are required in the Menu for casual play, where a jump is optional. Required jumps are the default.
 
 Features:
-- Two players on one phone: Dark plays from the bottom, Light from the top, and you take turns tapping
-- Or play one of three neighbours: June (gentle), Walt (steady) and Rosa (sharp)
-- Undo takes back your move and the reply; in a two-player game it takes back one move
-- Hint shows a good move as a soft arrow and says why in one sentence
-- Turn Jumps are required off for casual play, where a jump is optional
-- Records per neighbour: wins, losses, draws and your quickest win
-- Reduce motion, Sound, Vibration, Larger text and High contrast switches
-- A short guide that teaches the first moves, then gets out of the way
+- Undo as often as you like
+- Hints that show a move and say why
+- Marks for your pieces that could be jumped next
+- A warning before a position comes up a third time and the game is drawn
+- Larger text, high contrast and reduced motion
+- 76 languages
 
 Tips:
 - Keep your back-row pieces where they are for as long as you can. A man still on the back row stops the other side from crowning there.
@@ -2516,6 +2533,45 @@ Questions:
 - Does it need the internet? No. The whole game plays offline. Anonymous usage statistics are sent when a connection is available, and you can switch them off in the Menu.
 - Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 - Can I make it easier to read? Yes. The Menu has Larger text, High contrast and Reduce motion. The two kinds of disc differ by shape as well as colour.
+
+### Turncoat Shogi (Shogi)
+
+URL: https://runlumi.app/games/turncoat-shogi/
+Available: not available to download yet
+
+Turncoat Shogi is a free, offline game of shogi, or Japanese chess, for people who do not read Japanese. Every piece shows a picture and has its moves stitched round the edge. You play four computer opponents or a person beside you, on a 5x5 or a 9x9 board, or solve 60 small checkmate knots in which one first move works. There are no ads, no timer and no account.
+
+How to play:
+1. Move one piece a turn. The stitches round its edge show where it can go.
+2. Land on a piece of the other side to take it. It goes to your pocket and is yours now.
+3. On a later turn you may put a pocket piece on an empty square instead of moving.
+4. A piece that starts or ends its move in the far rows may be turned over. It then has new moves.
+5. Give checkmate to win: the king is attacked and has no way out.
+
+How is shogi different from chess? Pieces you take change sides and can be put back on the board. Most pieces have short moves, and all except the king and the gold can be turned over for stronger ones.
+
+What may I not do with a pawn? You may not put a pawn on a file where you already have one that is not turned over, and you may not put a pawn down to give checkmate at once. Moving a pawn to give checkmate is allowed.
+
+Can a game be a draw? Yes. The same position for the fourth time is a draw, unless one side gave check with every move; then that side loses. A game that reaches 500 moves is also a draw. There is no entering-king rule.
+
+Tips:
+- Keep a gold or a silver beside your king.
+- A piece in your pocket can appear almost anywhere, so count both pockets before you attack.
+- Start on the small table. A game there is short and every kind of idea turns up.
+- Press Hint to see a move, then tap ? to read the reason.
+
+Questions:
+- Is Turncoat Shogi free? Turncoat Shogi will be free. There are no ads, no in-app purchases and no subscription.
+- Does Turncoat Shogi work offline? Yes. Turncoat Shogi plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Turncoat Shogi on? Turncoat Shogi is not available to download yet.
+- Does Turncoat Shogi collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Turncoat Shogi has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Turncoat Shogi? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I need to read Japanese? No. The pieces show pictures. You can change them to letters or to Japanese characters in the menu.
+- Is it for beginners? Yes. The first opponent, Mabel, overlooks things on purpose, and you can ask the other side to start without a rook, a bishop or both.
+- How strong are the opponents? Mabel plays like a beginner, Hugo knows the moves, Arlo looks two moves ahead and Freya looks further. None of them is a match for a strong club player.
+- What is the 5x5 table? It is a small form of shogi called minishogi. Each side has a king, a gold, a silver, a bishop, a rook and a pawn.
+- Can two people play? Yes, on one phone, taking turns. There is no online play.
+- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ## Shape and picture puzzles
 

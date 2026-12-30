@@ -44,3 +44,21 @@ Shogi as a tailor's table: camel and charcoal wool coats on blue flannel, moves 
 
 ## Not verified
 Any phone, tablet or simulator; Android; VoiceOver and TalkBack; airplane mode on a device; how long Freya thinks on a phone (up to 1.55 s on an Apple M4); whether people beat Mabel; players of any age; the review prompt; native review of 36 game and 76 store languages (weakest by the translators' own account: Romansh, Zulu, Swahili, Amharic, Mongolian, Kyrgyz, Georgian, Armenian, Basque, Burmese, Odia, Lao). Store languages without game text say that the game appears in English. Reminder lines have not been read by a person and nothing is sent.
+
+## Merge
+[RunLumi/game-foundry#698](https://github.com/RunLumi/game-foundry/pull/698), merged as 6301c91f1 with 10 of 10 checks green. Two CI failures came first: the shared list of sister games had changed on main, and the solved tiles above.
+
+## Stores (2026-12-30, read back by API at about 15:00 UTC+7)
+- **Turncoat Shogi, App Store:** record 6854015651 created; 1.0.0 (1) from 5db423843 (same game folder on main) uploaded, VALID, submitted, **WAITING_FOR_REVIEW**. 50 locales, eight pictures, review notes, free, 4+, automatic release. Read back from the package: bundle ID, version, signature, profile, privacy manifest.
+- **App Privacy** published for Turncoat Shogi, Persimmon Go, Hopstitch and Millpond: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking. Each answer set was read on the page and compared with the game's export settings first. The permission check allowed the click this time.
+- **Persimmon Go, Hopstitch, Millpond, App Store:** submitted, WAITING_FOR_REVIEW.
+- **Reversi Table, App Store:** 1.0.0 is approved and live. 1.0.1 (2) submitted, WAITING_FOR_REVIEW. Its update notes said "First version."; corrected in 39 languages before submission.
+- **Long Acre, App Store: not submitted.** Its App Privacy click was refused explicitly in earlier runs, so it was left to the owner although the others went through.
+- **Google Play:** no new record. Google refused one at 10:21 the same day for the weekly limit, and that was not tried again. The signed bundle of Turncoat Shogi is ready.
+
+## Next
+1. **Owner:** App Store Connect, Long Acre, App Privacy, Publish. Then `STORE_VERSION=1.0.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json long-acre`.
+2. From about 2027-01-02: create Persimmon Go, then Turncoat Shogi, in Play Console and send them for review.
+3. Read Apple's answers. After a 4.3(a) rejection of one of these board games stop and tell the owner before sending another.
+4. **Web site:** Reversi Table is live on the App Store, but its page still says "soon". Refreshing that snapshot changes the shared list of sister games in about 100 games and would collide with RunLumi/game-foundry#691; do it after 691 is merged (`site_store_live.py`, `sync_foundry_kit.py --refresh-catalog`, `site.py`).
+5. The next run is IMPROVE by alternation. IR-026 (Xiangqi) is the next open idea; it is close to this game, so check the overlap first.

@@ -1,6 +1,6 @@
 # Streamentry Puzzles
 
-> 81 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
+> 82 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
 
 Facts that apply to every game on this site:
 - Price: free. No ads, no in-app purchases, no subscriptions.
@@ -108,6 +108,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Millpond](https://runlumi.app/games/millpond/): Nine Men's Morris. Millpond is a free, offline Nine Men's Morris game, also called Mill or Mühle, on a slab of slate. Available: not available to download yet.
 - [Persimmon Go](https://runlumi.app/games/persimmon-go/): Go. Persimmon Go is a free, offline game of Go on a 9x9 board. Available: not available to download yet.
 - [Reversi Table](https://runlumi.app/games/reversi-table/): Reversi. Reversi Table is a free, offline Reversi game for one or two players. Available: not available to download yet.
+- [Turncoat Shogi](https://runlumi.app/games/turncoat-shogi/): Shogi. Turncoat Shogi is a free, offline game of shogi, or Japanese chess, for people who do not read Japanese. Available: not available to download yet.
 
 ## Shape and picture puzzles (https://runlumi.app/games/shape-and-picture-puzzles/)
 

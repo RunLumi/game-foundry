@@ -1,0 +1,35 @@
+{
+  "product": "Turncoat Shogi: Japanese Chess",
+  "type": "game",
+  "bundle_id": "com.streamentry.turncoatshogi",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "5db423843b0ade69fc77ce923491a43fd67d6c09",
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2026-12-30T15:00:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "6854015651",
+      "reason_code": null,
+      "reason": "Record created 2026-12-30. 1.0.0 (1) from 5db423843 (same game folder on main 6301c91f1, PR 698, 10 of 10 checks green) submitted the same day, submission 3ed3203a-d861-452d-8a5f-b62cdb33c4b7, WAITING_FOR_REVIEW, automatic release. 50 locales, eight pictures, truthful review notes, free, age rating 4+. App Privacy published: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as the build's privacy manifest says. Not approved. Not checked: any device or simulator, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2026-12-30T15:00:00+07:00"
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "weekly_app_limit",
+      "reason": "Signed 1.0.0 (1) from 5db423843 is ready. Not tried: Play Console refused a new app for the weekly limit on 2026-12-30 at 10:21 (UTC+7), and Persimmon Go is first in line. Not checked: any device or simulator, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
+      "next_action": "After Persimmon Go: create the app, then play_listing.py, play_bundle.py (STORE_VERSION=1.0.0), the declarations and Send for review.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": "2026-12-30T15:00:00+07:00"
+    }
+  }
+}

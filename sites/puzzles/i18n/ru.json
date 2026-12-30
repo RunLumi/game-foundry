@@ -1234,6 +1234,14 @@
   "game.unfollow.blurb": {
    "en": "A free, offline 60-second walking game set on a fictional night-market street, with no ads, no purchases and no account.",
    "text": "Бесплатная офлайн-игра: прогулка длиной 60 секунд по вымышленной улице ночного рынка, без рекламы, покупок и аккаунта."
+  },
+  "game.turncoat-shogi.type": {
+   "en": "Shogi",
+   "text": "Сёги"
+  },
+  "game.turncoat-shogi.blurb": {
+   "en": "A free, offline game of shogi, or Japanese chess, for people who do not read Japanese.",
+   "text": "Бесплатные сёги, японские шахматы, без интернета для тех, кто не читает по-японски."
   }
  }
 }
