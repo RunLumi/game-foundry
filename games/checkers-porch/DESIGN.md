@@ -17,14 +17,18 @@ An evening game on a painted porch: haint-blue ceiling, a well-used board on a s
 - Capture by jumping an adjacent enemy piece diagonally onto the empty square beyond. Men capture forward only; kings capture in all four directions.
 - **Jumps are required** when any is available (setting "Jumps are required", on by default; off = casual: jumps are optional). When several captures exist the player may choose any of them (no majority rule).
 - A multi-jump continues with the same piece while it can capture, and must be completed. A man reaching the far row is crowned and **the move ends** there, even if a king could jump on.
-- Win: the opponent has no pieces or no legal move. Draw: 80 plies in a row with no capture and no man move, or the same position with the same side to move occurs a third time.
+- Win: the opponent has no pieces or no legal move. Draw: 80 plies in a row with no capture and no man move, or the same position with the same side to move occurs a third time. The status line warns when a position comes up for the second time, and the result card says which rule ended the game.
 - `rules.gd` API (minimum): `start() -> Array`, `legal_moves(board, side, jumps_required) -> Array` (each move = `{"path": [from, to, to2…], "captures": [idx…], "crowns": bool}`), `apply(board, move) -> Array` (new array, never mutate), `winner(board, side_to_move, jumps_required) -> int` (1 dark, -1 light, 0 none), `is_draw(history) -> bool`.
 
 ## Two players on one phone
 The Menu's "Two players · one phone" button sets the mode for the next game. Dark (bottom, Player 1, moves first) and Light (top, Player 2) take turns on the same board, and whoever is to move taps; the computer never moves. Plaques read "Dark · Bottom · Player 1" and "Light · Top · Player 2", the status line says whose move it is, and the hint names the side it is for. The result card says "Dark wins." or "Light wins." with the plies played. The mode keeps no records, ledger entries or neighbour streaks, so the neighbour records stay as they were; choosing a neighbour turns it off for the next game.
 
-## Opponents (`ai.gd`)
-Alpha-beta negamax with iterative deepening. Evaluation: man 100, king 160, +3 per row advanced for men, +6 for back-row guard men, +4 for centre squares, small mobility term. Three neighbours: **June** (gentle: depth 2, then picks randomly among moves within 40 points of the best), **Walt** (steady: depth 5), **Rosa** (sharp: depth 8). Hard budget: stop deepening at 25,000 nodes or 250 ms; return the best move from the last completed depth. Seeded RNG for June so tests are deterministic.
+## Opponents (`ai.gd`, `swift.gd`)
+Six neighbours, weakest to strongest: **Pearl** (Beginner), **June** (Easy, the first opponent), **Hank** (Medium), **Walt** (Hard), **Rosa** (Very hard), **Otis** (Expert). The search is alpha-beta on bitboards with a table of positions and a budget in positions, never in time, so a neighbour plays the same on every phone; it runs on a thread (`thinker.gd`). The gentle ones slip the way people do: they misjudge a little (`noise`), sometimes do not look at the answer to their move (`blind`) and now and then just move something (`slip`). Nobody returns to an earlier position while ahead. Level numbers in saves: 0 June, 1 Walt, 2 Rosa (from 1.0), 3 Pearl, 4 Otis, 5 Hank.
+Why: in 1.0.3 a simulated casual player won 1 of 3,677 games against "gentle" June, the complaint that reviews of other checkers games repeat. Measured shares are in `docs/research/aso-daily/20261230b.md`.
+
+## The look back (`look_back.gd`)
+After a loss the search walks back from the end to the last of your turns at which you were still level (no more than about half a man down) and another move was clearly better. The result card names the turn; "Play on from there" goes back, draws the better move as the hint arrow and marks the game as Practice, which no record counts. "Level" is what the search sees, not a proof. This is the game's unconventional choice: a loss ends with a way in, not with a score.
 
 ## First 30 seconds
 Opens on the board, Dark to move, coach: (1) "Tap one of your dark pieces — the ones that can move are ringed." (2) "Tap a dotted square to move there." (3) "If you can jump, you must. The board shows which pieces can." Advances on those real actions. First game vs June.
@@ -50,7 +54,7 @@ Pieces: drawn discs with a 2 px inner ring and soft drop shadow; kings carry a d
 
 **Type:** Alegreya (display: title, results, 700) + Nunito (UI: buttons, labels, 600/500). Pin weights with `Look.font`.
 
-**Layout (portrait):** title row "Checkers Porch" + Menu; opponent plaque (name, temperament, captured count); the board, as wide as the screen allows minus 8 px each side (cells must be ≥44 px at 390 wide — use 8 px board margins, not 18); your plaque; action row: Undo · Hint · New game (New game confirms). Status line in words: "Your move", "Walt is thinking…", "Jump required".
+**Layout (portrait):** title row "Checkers Porch" + "?" + Menu (three lines); opponent plaque (name, temperament, captured count); the board, as wide as the screen allows minus 8 px each side (cells must be ≥44 px at 390 wide — use 8 px board margins, not 18); your plaque; action row: Undo · Hint · New game (New game confirms). Status line in words: "Your move", "Walt is thinking…", "Jump required".
 
 ## Motion language
 Piece slides along its path (`tween` per hop, 140 ms), captured piece `pop`s out and fades; crowning: crown drops in with `celebrate` + chime — the **signature moment** ("Crowned"); illegal tap: `shake` + reason; win: board `sweep`, lantern glow, summary card "You won in 34 moves · 3 kings crowned" with **Play again** primary and "Choose a neighbour". Reduced motion: instant.
@@ -66,13 +70,13 @@ Each square is a Button with `accessibility_name` like "Row 3, column 4, your ki
 Neighbourly and brief: "Walt took two." "Your king is free." Never "YOU LOSE".
 
 ## Porch ledger
-Seven quiet milestones, worked out from the saved records (`scripts/ledger.gd`, nothing extra saved except the most kings crowned in one won game, `best_kings`): First win, Beat June, Beat Walt, Beat Rosa, Three kings in one game, Ten wins, Twenty-five wins. A milestone earned during a game is named once on the result card ("New on the ledger: …"). The Menu lists all seven as "Done:" or "Not yet:" (the bundled fonts lack ✓ and ○, so words carry the state, not symbols or colour alone). Nothing expires and no streaks are kept. Next-neighbour key: after a win against June or Walt, the result card's primary button is "Play Walt next" or "Play Rosa next" and starts that neighbour's game at once; "Play again" becomes secondary. Any other result keeps the original card.
+Eight quiet milestones, worked out from the saved records (`scripts/ledger.gd`, nothing extra saved except the most kings crowned in one won game, `best_kings`): First win, Beat June, Beat Walt, Beat Rosa, Beat Otis, Three kings in one game, Ten wins, Twenty-five wins. A milestone earned during a game is named once on the result card ("New on the ledger: …"). The Menu lists all eight as "Done:" or "Not yet:" (the bundled fonts lack ✓ and ○, so words carry the state, not symbols or colour alone). Nothing expires and no streaks are kept. Next-neighbour key: after a win the result card's primary button offers the next neighbour up ("Play Hank next") and starts that game at once; after two losses in a row it offers the one below; "Play again" becomes secondary. Any other result keeps the original card.
 
 ## Records
 Per neighbour: wins, losses, draws; fewest moves to win. Saved.
 
 ## QA modes
-`mid` (after 6 plies of a seeded game), `win` (staged won position with summary card), `menu`, `crown` (a man just crowned), `jump` (a position where a jump is required, after a refused tap), `risk` (the neighbour has just taken a piece, with Show pieces at risk on).
+`mid` (after 6 plies of a seeded game), `win` (staged won position with summary card), `menu`, `crown` (a man just crowned), `jump` (a position where a jump is required, after a refused tap), `risk` (the neighbour has just taken a piece, with Show pieces at risk on), `loss` (a lost game with the look back), `back` (after Play on from there), `draw`, `two`, `two_win`, `help`, `languages`.
 
 ## Icon
 Haint-blue field, a quarter of the board at an angle (barn red / cream squares), one ivory king with a brass crown resting on it.
@@ -94,3 +98,6 @@ No online play, ads, coins, timers, streaks, leaderboards. Never use the names o
 
 ## Open validation
 Age fit not validated; demand unproven (desk screen only).
+
+## Languages
+76 in the game (`i18n/ui/*.json`, built by `tools/i18n_build.py`), machine drafts, `native review pending`. Alegreya and Nunito draw Latin, Cyrillic and Vietnamese; a Lato subset adds Greek; Chinese is bundled (`tools/make_cjk_fonts.py`); other scripts use the device's fonts. The board is never mirrored.

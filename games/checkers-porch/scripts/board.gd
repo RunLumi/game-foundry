@@ -9,6 +9,7 @@ const R = preload("res://scripts/rules.gd")
 const PieceView = preload("res://scripts/piece.gd")
 const MarksView = preload("res://scripts/marks.gd")
 const Look = preload("res://scripts/kit/skin.gd")
+const I18n = preload("res://scripts/i18n.gd")
 
 var buttons: Array = []
 var pieces: Array = []
@@ -18,6 +19,7 @@ var cell: float = 40.0
 
 func build() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layout_direction = Control.LAYOUT_DIRECTION_LTR  # a board is not mirrored
 	var clear := Look.box(Color(0, 0, 0, 0), 0)
 	var tint := Look.box(Color(P.BRASS, 0.14), 0)
 	var pressed := Look.box(Color(P.BRASS, 0.32), 0)
@@ -104,23 +106,29 @@ func show_view(view: Dictionary) -> void:
 
 
 func _describe(i: int, v: int, sel: bool, ring: bool, target: bool, opp: String, risk: bool = false, taken: bool = false, two: bool = false) -> String:
-	var where := "Row %d, column %d" % [R.row_of(i) + 1, R.col_of(i) + 1]
+	var parts: Array = [I18n.t("Row %d, column %d") % [R.row_of(i) + 1, R.col_of(i) + 1]]
 	if v == 0:
-		return where + ", empty" + (", you can move here" if target else "") + (", your piece was taken here" if taken else "")
-	var kind := "king" if absi(v) == 2 else "man"
-	var what: String
+		parts.append(I18n.t("empty"))
+		if target:
+			parts.append(I18n.t("you can move here"))
+		if taken:
+			parts.append(I18n.t("your piece was taken here"))
+		return ", ".join(PackedStringArray(parts))
+	var king := absi(v) == 2
 	if two:
 		# Two players: both sides are named by colour, never as "your" or a neighbour.
-		what = "%s piece, %s" % ["Dark" if v > 0 else "Light", kind]
+		parts.append((I18n.t("Dark king") if king else I18n.t("Dark man")) if v > 0 else (I18n.t("Light king") if king else I18n.t("Light man")))
+	elif v > 0:
+		parts.append(I18n.t("your king") if king else I18n.t("your man"))
 	else:
-		what = "%s %s" % ["your" if v > 0 else opp + "'s", kind]
+		parts.append(I18n.t("king, %s") % opp if king else I18n.t("man, %s") % opp)
 	if ring:
-		what += ", can move"
+		parts.append(I18n.t("can move"))
 	if risk:
-		what += ", at risk"
+		parts.append(I18n.t("at risk"))
 	if sel:
-		what += ", selected"
-	return where + ", " + what
+		parts.append(I18n.t("selected"))
+	return ", ".join(PackedStringArray(parts))
 
 
 ## Slides the moving disc along its path (visual only; state is already applied) and

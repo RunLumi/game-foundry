@@ -23,7 +23,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	expect(Ledger.IDS.size() == 7, "seven milestones")
+	expect(Ledger.IDS.size() == 8, "eight milestones")
 	for id in Ledger.IDS:
 		expect(Ledger.TITLES.has(id), "every milestone has a title: %s" % id)
 
@@ -43,9 +43,17 @@ func _run() -> void:
 	expect(Ledger.newly(["first_win"], ["first_win"]) == [], "newly: nothing new")
 	expect(Ledger.newly(["first_win"], []) == [], "newly: nothing after")
 
-	expect(Ledger.next_neighbour("win", 0) == 1, "a win against June suggests Walt")
+	# Six neighbours since 1.1.0, from weakest to strongest: Pearl 3, June 0, Hank 5, Walt 1, Rosa 2, Otis 4.
+	expect(Ledger.next_neighbour("win", 3) == 0, "a win against Pearl suggests June")
+	expect(Ledger.next_neighbour("win", 0) == 5, "a win against June suggests Hank")
+	expect(Ledger.next_neighbour("win", 5) == 1, "a win against Hank suggests Walt")
 	expect(Ledger.next_neighbour("win", 1) == 2, "a win against Walt suggests Rosa")
-	expect(Ledger.next_neighbour("win", 2) == -1, "a win against Rosa suggests nobody")
+	expect(Ledger.next_neighbour("win", 2) == 4, "a win against Rosa suggests Otis")
+	expect(Ledger.next_neighbour("win", 4) == -1, "a win against Otis suggests nobody")
+	expect(Ledger.next_neighbour("loss", 0, 1) == -1, "one loss suggests nobody")
+	expect(Ledger.next_neighbour("loss", 0, 2) == 3, "two losses in a row against June suggest Pearl")
+	expect(Ledger.next_neighbour("loss", 3, 5) == -1, "nobody is easier than Pearl")
+	expect(Ledger.earned([0, 0, 0, 0, 1], 0) == ["first_win", "beat_otis"], "an Otis win earns beat_otis")
 	expect(Ledger.next_neighbour("loss", 0) == -1, "a loss suggests nobody")
 	expect(Ledger.next_neighbour("draw", 1) == -1, "a draw suggests nobody")
 

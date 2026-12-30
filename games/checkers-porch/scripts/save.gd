@@ -39,10 +39,24 @@ static func int_in(v: Variant, lo: int, hi: int, fallback: int) -> int:
 	return fallback
 
 
-static func triple(v: Variant) -> Array:
-	if v is Array and (v as Array).size() == 3:
-		return [int_in(v[0], 0, 100000, 0), int_in(v[1], 0, 100000, 0), int_in(v[2], 0, 100000, 0)]
+## Counts per neighbour. 1.0 saved three; the list grows when a newer neighbour is played.
+static func counts(v: Variant, most: int) -> Array:
+	if v is Array and (v as Array).size() >= 3 and (v as Array).size() <= most:
+		return (v as Array).map(func(x: Variant) -> int: return int_in(x, 0, 100000, 0))
 	return [0, 0, 0]
+
+
+## `list` with place `i` set to `value`, filled up with zeros.
+static func with(list: Array, i: int, value: int) -> Array:
+	var out := list.duplicate()
+	while out.size() <= i:
+		out.append(0)
+	out[i] = value
+	return out
+
+
+static func at(list: Array, i: int) -> int:
+	return int(list[i]) if i < list.size() else 0
 
 
 static func int_board(v: Variant) -> Array:
