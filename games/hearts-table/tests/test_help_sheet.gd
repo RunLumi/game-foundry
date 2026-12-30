@@ -5,6 +5,8 @@ extends SceneTree
 ## Close hides the sheet and gives focus back to the Help button.
 const KEY_TEXTS := ["winning the trick", "can't play", "points taken", "queen of spades", "lowest score", "three cards go", "keep your cards", "not broken", "are broken", "every point so far", "undo your last card", "a hint", "last trick"]
 const NO_HINT := "No hint used this hand yet."
+## A fixed deal in which the player is to act, so hint() always has a move to explain.
+const DEAL_SEED := 1
 var checks := 0
 var failures := 0
 
@@ -55,6 +57,7 @@ func _run() -> void:
 	root.size = Vector2i(414, 896)
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	scene.instant = true
+	scene.next_seed = DEAL_SEED
 	root.add_child(scene)
 	await _settle(5)
 	var help := _help_button(scene)
@@ -89,6 +92,7 @@ func _run() -> void:
 	expect(scene.sheet_layer.mouse_filter == Control.MOUSE_FILTER_IGNORE, "a closed sheet lets taps through")
 	expect(root.gui_get_focus_owner() == help, "Close returns focus to Help")
 	# After a hint, Why? explains it.
+	expect(scene.turn == 0 and scene.phase == "pass", "it is the player's turn to pass")
 	scene.hint()
 	help.pressed.emit()
 	await _settle(2)
