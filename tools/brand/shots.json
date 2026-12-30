@@ -1086,5 +1086,39 @@
    "count_done+day",
    "The board counts itself"
   ]
+ ],
+ "turncoat-shogi": [
+  [
+   "mate+day",
+   "Checkmate, explained on the board"
+  ],
+  [
+   "lift+day",
+   "Tap a piece and see its moves"
+  ],
+  [
+   "take+day",
+   "Take a piece and it joins you"
+  ],
+  [
+   "mid+day",
+   "The full 9x9 table"
+  ],
+  [
+   "position_answered+day",
+   "A move that fails gets an answer"
+  ],
+  [
+   "shelf+day",
+   "60 small knots, one first move each"
+  ],
+  [
+   "mid+dusk+large+letters",
+   "Letters, dusk and larger text"
+  ],
+  [
+   "small+day",
+   "A small table with large squares"
+  ]
  ]
 }
