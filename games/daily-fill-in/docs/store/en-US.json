@@ -11,7 +11,7 @@
     "promotional_text": "Today's paper is on the table: fit six words so every crossing agrees. Large type, gentle hints, no timer.",
     "description": "A calm newspaper-style fill-in crossword. There are no clues to decode: every word is given, and your task is to fit each one into the grid exactly once so that every crossing square agrees.\n\nTap a square to choose its row or column, then tap a word. Letters ink in, the next empty row is chosen for you, and a placed word is crossed off your list like a pencil mark. If a word won't fit, the game shows you which crossing letter disagrees.\n\n• Today's paper: a new six-word edition every day, with past papers kept as back issues\n• 24 four-word warm-ups and 46 classic editions, always available, each saved separately\n• Hints that explain which words still fit and never fill them in for you\n• Undo, clear and restart are always there, and there's no timer\n• Large letters and buttons, Larger text and High contrast settings, Reduce motion, and Sound and Vibration switches\n\nThe puzzles are in English.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings. Your progress stays on this device.",
     "keywords": "crossword,fillit,word fit,crisscross,newspaper,word puzzle,large print,offline,pencil",
-    "release_notes": "First release: a new paper every day, 70 always-available puzzles, gentle hints and large-type settings.",
+    "release_notes": "Fixed: a half-finished paper could be filed as complete after reopening the game. Hints now come in two steps, and the archive marks each paper as open or finished. New sounds. Labels on switches are easier to read. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default.",
     "support_url": "https://runlumi.app/games/daily-fill-in/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "review_items": {
@@ -26,13 +26,14 @@
     "full_description": "A calm newspaper-style fill-in crossword. There are no clues to decode: every word is given, and your task is to fit each one into the grid exactly once so that every crossing square agrees.\n\nTap a square to choose its row or column, then tap a word. Letters ink in, the next empty row is chosen for you, and a placed word is crossed off your list like a pencil mark. If a word won't fit, the game shows you which crossing letter disagrees.\n\n• Today's paper: a new six-word edition every day, with past papers kept as back issues\n• 24 four-word warm-ups and 46 classic editions, always available, each saved separately\n• Hints that explain which words still fit and never fill them in for you\n• Undo, clear and restart are always there, and there's no timer\n• Large letters and buttons, Larger text and High contrast settings, Reduce motion, and Sound and Vibration switches\n\nThe puzzles are in English.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings. Your progress stays on this device.",
     "support_url": "https://runlumi.app/games/daily-fill-in/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "Fixed: a half-finished paper could be filed as complete after reopening the game. Hints now come in two steps, and the archive marks each paper as open or finished. New sounds. Labels on switches are easier to read. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.dailyfillin",
     "package_id": "com.streamentry.dailyfillin",
-    "version_name": "1.0.1",
-    "version_code": 8,
+    "version_name": "1.0.2",
+    "version_code": 9,
     "price": "free",
     "territories": "all available — English-language puzzles",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",
