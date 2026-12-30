@@ -7,18 +7,18 @@
   "commit": "e763787de",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-27T01:35:00+07:00",
+  "updated_at": "2026-12-30T22:36:20+07:00",
   "stores": {
     "app_store": {
-      "status": "rejected",
+      "status": "in_review",
       "published": false,
       "store_id": "6840301964",
-      "reason_code": "owner_action",
-      "reason": "1.0.0 (4) was rejected under guideline 4.3(a) on 2026-12-16: similar to other apps we already submitted. 1.1.0 (11), in which the player makes the word with a letter wheel, is uploaded, VALID and attached, with 50 locales, eight pictures in two sizes and review notes that say what changed. Not submitted: the App Privacy label could not be read without a sign-in and probably still says that no data is collected, which is false for this build. Not checked: phones, players, native review of translations.",
-      "next_action": "Owner: sign in to App Store Connect and set App Privacy (Product Interaction, Device ID, Coarse Location; analytics; not linked; no tracking). Then withdraw the old submission (asc_submit.py --cancel) and submit with STORE_VERSION=1.1.0.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "Submitted 2026-12-30, submission ec9e321f, built from e763787de. App Privacy published and read back: Product Interaction, Coarse Location, Device ID (analytics, not linked, no tracking). 1.0.0 (4) was rejected under 4.3(a) on 2026-12-16; that submission was withdrawn first; no version is live.",
+      "next_action": "Wait for App Review.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-27T01:32:00+07:00"
+      "checked_at": "2026-12-30T22:36:20+07:00"
     },
     "google_play": {
       "status": "in_review",
