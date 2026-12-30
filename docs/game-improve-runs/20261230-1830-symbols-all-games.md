@@ -28,6 +28,9 @@ Akari was built before and after the fix and run on the iOS 18.5 simulator: lamp
 
 No other game prints such a character in scripts, scenes or string tables. 26 games were also opened headless in their test states: apart from the arrow in Battleship Harbor's help line, which iOS draws, and the Arabic, Hebrew, Persian, Urdu and Bengali names in Tangram Atelier's language list, every character was in a bundled font. Those language names were not looked at on a phone.
 
+## Found on the way: statistics missing from the iPhone privacy manifest
+The first Akari 1.0.2 package sent usage statistics but did not list them in `PrivacyInfo.xcprivacy`, and still used Godot's own encryption while answering that none is used. Akari now has the three data types, Apple's encryption add-on, iOS 15 as the minimum and `test_release_config`. By a search of `export_presets.cfg`, 59 other games with telemetry have the same missing entries. Most of their live builds are older; fix it in each game before its next iPhone build.
+
 ## Tests
 - New: `test_symbols` for Hanafuda Garden and Akari Evening (Akari's also runs in CI); `tools/tests/test_bundled_symbols.py` fails if any Godot game prints an emoji-type character its fonts lack, also when written as an escape.
 - All twelve card games now have `test_symbols`.
@@ -42,3 +45,7 @@ No other game prints such a character in scripts, scenes or string tables. 26 ga
 
 ## Not checked
 Real iPhones and Android phones (none was attached), iOS versions other than 18.5, and native review of any language.
+
+## Releases
+- **Pyramid Table 1.1.0 (3)**, built from code identical to main 719770c11 (CI green). Google Play: Data safety sent, bundle, English listing, 86 translations and 8 pictures committed to production on 2026-12-30, for Google to review. App Store: build uploaded, version 1.1.0 opened with automatic release, 50 languages and 8 pictures in place. **Not submitted:** App Privacy must first say what the build sends, and App Store Connect was signed out in the browser pane.
+- **Akari Evening 1.0.2 (9):** nothing sent. The waiting 1.0.0 would have to be withdrawn first, which is the owner's decision, and App Privacy must be changed as well.
