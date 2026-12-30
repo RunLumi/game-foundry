@@ -7,29 +7,29 @@
   "commit": "048bfc794bb4242aa0a0d14716faa43a2494a917",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-26T15:50:00+07:00",
+  "updated_at": "2026-12-30T10:30:00+07:00",
   "stores": {
     "app_store": {
       "status": "uploaded",
       "published": false,
       "store_id": "6852078164",
       "reason_code": "needs_owner",
-      "reason": "1.0.0 (2) from 048bfc794 (CI green) is uploaded, processed and attached to version 1.0.0; 50 locales, eight new pictures in two sizes, review notes, release type AFTER_APPROVAL. Not submitted: App Privacy is answered but not published. The answers were corrected on 2026-12-26 (Coarse Location was missing) and match the build's privacy manifest: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking. The session's permission check refused the last Publish click, as on 2026-12-25. Not checked: phones, simulator (this Mac refused to start any simulator build, also a game that passed before), players, native review of translations.",
-      "next_action": "Owner: App Store Connect > Long Acre > App Privacy > Publish. Then submit: STORE_VERSION=1.0.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json long-acre.",
+      "reason": "1.0.0 (2) from 048bfc794 is uploaded, VALID and attached; 50 locales, eight pictures, review notes, free, all allowed territories, age rating 4+, automatic release. App Privacy is filled in and saved, not published: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as the build's privacy manifest says. The session's permission check refused the Publish click on 2026-12-30, as on 2026-12-25 and 2026-12-26. Not checked: any device or simulator, VoiceOver, airplane mode, players, native review of translations.",
+      "next_action": "Owner: App Store Connect > Long Acre > App Privacy > Publish. Then: STORE_VERSION=1.0.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json long-acre.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-26T15:50:00+07:00"
+      "checked_at": "2026-12-30T10:30:00+07:00"
     },
     "google_play": {
       "status": "in_review",
       "published": false,
       "store_id": "com.streamentry.longacre",
       "reason_code": null,
-      "reason": "Record created 2026-12-26 (app 4974156316425847063). 1.0.0 (2) from 048bfc794 sent for review at 15:46 as one change set of 99: full rollout, 177 countries and regions, 87 listings, eight pictures, header, all 11 declarations. Rated Everyone / PEGI 3. Managed publishing off, so it goes live on approval. Not approved, not live.",
+      "reason": "Record created 2026-12-26 (app 4974156316425847063). 1.0.0 (2) from 048bfc794 sent for review at 15:46 as one change set of 99: full rollout, 177 countries and regions, 87 listings, eight pictures, header, all 11 declarations. Rated Everyone / PEGI 3. Managed publishing off, so it goes live on approval. Not approved, not live (read again 2026-12-30: no public page).",
       "next_action": "Wait for Google (up to 7 days or more).",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-26T15:50:00+07:00"
+      "checked_at": "2026-12-30T10:30:00+07:00"
     }
   }
 }
