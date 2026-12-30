@@ -2,30 +2,29 @@
   "schema_version": 1,
   "game_slug": "checkers-porch",
   "stage": "draft",
-  "player_job": "Play classic American checkers offline, against a fair computer or face to face with another person on one phone, without ads, timers or an account.",
-  "distinctness": "Our only draughts game; differs from Mancala Shore (sowing) and Yatzy Veranda (dice). Original painted-porch art and named neighbours; no competitor names, art or levels used.",
-  "stop_test": "If 28 days after 1.0.3 (renamed 'Checkers Porch: Offline') is live on iOS the app is not in the top 50 for 'checkers 2 players' or the top 20 for 'checkers offline' in the iTunes Search API, or App Store Search impressions stay under 100 (owner-read analytics), stop investing in this intent and revisit.",
+  "player_job": "Play American checkers offline against a computer that fits, from beginner to expert, learn where a lost game turned, or play face to face on one phone. No ads, timers or account.",
+  "distinctness": "Our only draughts game. After a loss it finds the last turn that was still level, shows a better move and lets the player go on from there. Original painted-porch art and named neighbours; no competitor names, art or levels used.",
+  "stop_test": "If 30 days after 1.1.0 is live on iOS the app is not in the US top 20 for 'checkers offline', or brings fewer than 300 installs in 60 days, stop investing in this intent.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "checkers 2 players",
+      "primary_query": "checkers offline",
       "secondary_queries": [
-        "checkers offline",
-        "checkers 2 players offline",
-        "checkers",
-        "draughts"
+        "checkers no ads",
+        "checkers 2 players",
+        "checkers"
       ],
       "evidence": {
         "status": "observed",
-        "source": "Apple search hints https://search.itunes.apple.com/WebObjects/MZSearchHints.woa/wa/hints?clientApplication=Software&term=checkers%202 (US storefront 143441); iTunes Search API https://itunes.apple.com/search?term=checkers%202%20players&entity=software&country=us",
-        "observed_on": "2026-12-18",
-        "metric": "autocomplete: 'checkers 2 players' is the 6th hint for 'checkers' and 'checkers 2' returns 7 two-player variants; no volume figure available",
-        "value": null,
-        "coverage": "US App Store, English, iPhone; one observation",
-        "competitor_audit": "docs/research/aso-daily/20261213.md: top 10 for 'checkers 2 players' includes apps with 4, 24 and 224 ratings next to 60K-88K leaders; #1 (4,392 ratings) last updated 2018-03-30; 41 of 128 recent 1-3 star reviews mention ads. Re-read 2026-12-18 (docs/research/aso-daily/20261218b.md): 'checkers offline' top 10 = 88171, 15117, 60366, 2, 0, 475, 833, 227, 4393, 0 ratings (6 under 2K); Checkers Porch not in 160 results; 32 of 105 recent 1-3 star reviews mention ads, 14 say the computer cheats or is too hard.",
-        "gap": "Ad-free, offline pass-and-play on one phone with readable board and forced jumps explained; most two-player listings lead with online play and ads."
+        "source": "iTunes Search API, limit 200, and Apple search hints; docs/research/aso-daily/20261230b.md",
+        "observed_on": "2026-12-30",
+        "metric": "top-10 rating counts, suggestions and our place",
+        "value": "88,412; 15,180; 2; 60,496; 2; 839; 479; 0; 0; 238. Suggested by Apple. Ours #34 of 167",
+        "coverage": "US only; no popularity, install or MAU data",
+        "competitor_audit": "482 recent reviews of 13 rivals, 188 with 1 to 3 stars",
+        "gap": "a computer that is too hard on easy or loops until a draw, and forced jumps; whether players notice our answer is unknown"
       },
       "metadata_file": "games/checkers-porch/docs/store/en-US.json",
       "native_review": {
@@ -51,7 +50,7 @@
         "value": null,
         "coverage": "US Google Play web search, one observation",
         "competitor_audit": "",
-        "gap": "Play app not created yet (weekly new-app limit)."
+        "gap": "Play app live since December 2026 (1.0.3); place in search not read in this run unless the review says so"
       },
       "metadata_file": "games/checkers-porch/docs/store/en-US.json",
       "native_review": {
@@ -71,6 +70,21 @@
       "claim": "Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
       "build_evidence": "No ads or third-party analytics code; first-party usage telemetry since 2026-12-19 (App Privacy to update from Data Not Collected to Data Not Linked to You: Usage Data, Device ID)",
       "test_evidence": "not separately tested"
+    },
+    {
+      "claim": "Six computer levels, all free, of different strength; June gentler than before",
+      "build_evidence": "games/checkers-porch/scripts/ai.gd, swift.gd",
+      "test_evidence": "games/checkers-porch/tests/test_levels.gd, test_swift.gd, test_manners.gd"
+    },
+    {
+      "claim": "After a loss: the last turn that was still level, a better move, and play on without changing the record",
+      "build_evidence": "games/checkers-porch/scripts/look_back.gd, main.gd",
+      "test_evidence": "games/checkers-porch/tests/test_look_back.gd, test_go_back.gd"
+    },
+    {
+      "claim": "76 languages",
+      "build_evidence": "games/checkers-porch/i18n/strings.csv",
+      "test_evidence": "games/checkers-porch/tests/test_locales.gd and parts b to d; native review pending"
     }
   ],
   "web": {
