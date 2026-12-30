@@ -65,7 +65,12 @@ func play_loosely(max_turns: int = 600) -> void:
 			g.tap_point(int(s["to"]))
 
 
+## "mid@ja" shows the mode "mid" in Japanese.
 func mode(name: String) -> void:
+	if name.contains("@"):
+		g.set_language(name.get_slice("@", 1))
+		g.relocalize()
+		name = name.get_slice("@", 0)
 	g.instant = true
 	g.coach_step = g.COACH.size()
 	match name:

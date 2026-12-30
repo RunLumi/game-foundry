@@ -9,7 +9,6 @@ const Motion = preload("res://scripts/kit/motion.gd")
 const Feedback = preload("res://scripts/kit/feedback.gd")
 const Display = preload("res://scripts/kit/display.gd")
 const Look = preload("res://scripts/kit/skin.gd")
-const DieFace = preload("res://scripts/kit/die_face.gd")
 const Board = preload("res://scripts/board.gd")
 const Sheets = preload("res://scripts/sheets.gd")
 const I18n = preload("res://scripts/i18n.gd")
@@ -77,6 +76,7 @@ var pending: Variant = null
 var lang := ""                   # "" follows the device
 var rec: Dictionary = {}         # what decided this game (record.gd); {} when unknown
 var practice := ""               # "" counts; "swap" = the computer's dice; "back" = from an earlier turn
+var exchanged := false           # each side has the other's dice in this game
 var first_won := false           # how the game ended whose dice are played again
 var rolled: Array = Record.no_dice()  # every counted throw: [yours, the computer's]
 var review := ReviewBridge.new()
@@ -129,7 +129,7 @@ func _ready() -> void:
 	# Every string is translated explicitly (I18n.t), so the scene must not do it again.
 	I18n.apply(lang)
 	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_fonts()
+	Screen.fonts(self)
 	motion.reduced_motion = reduced_motion
 	board = Board.new(self)
 	sheets = Sheets.new(self)
@@ -164,55 +164,23 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 
 
-func _fonts() -> void:
-	f_title = Look.font("res://fonts/Alegreya-Variable.ttf", 700)
-	f_num = Look.font("res://fonts/Alegreya-Variable.ttf", 700, {}, {"lnum": 1, "tnum": 1})
-	f_ui = Look.font("res://fonts/AtkinsonHyperlegible-Regular.ttf", 400)
-	f_ui_bold = Look.font("res://fonts/AtkinsonHyperlegible-Bold.ttf", 700)
-	font_fallbacks()
-	look = {
-		"bone": BONE, "bone_edge": BONE_EDGE, "ebony": EBONY, "ring": RING, "teal": TEAL, "rust": RUST,
-		"gold": GOLD, "ink": INK, "bar": BAR_WOOD, "deep": WALNUT_DEEP, "tray": TRAY_WOOD, "tray_edge": Color(GOLD, 0.5), "on_deep": ON_WALNUT,
-		"focus": Color("#FFF3C9"), "font": f_num, "help_ink": INK,
-	}
-	look_you = {"face": BONE, "pip": EBONY, "edge": BONE_EDGE, "held_ring": GOLD, "radius": 9}
-	look_cpu = {"face": EBONY, "pip": BONE, "edge": RING, "held_ring": GOLD, "radius": 9}
-
-
-## Fallbacks for the current language (and, for the language list, every language's own name).
-## A language this device cannot draw is shown in English rather than as blanks.
 func font_fallbacks(with_names: bool = false) -> void:
-	if not I18n.attach_fallbacks([f_ui, f_ui_bold], with_names):
-		TranslationServer.set_locale("en")
-		I18n.attach_fallbacks([f_ui, f_ui_bold], with_names)
-	var chain: Array[Font] = [Look.font("res://fonts/AtkinsonHyperlegible-Bold.ttf", 700)]
-	chain.append_array(f_ui_bold.fallbacks)
-	f_title.fallbacks = chain
+	Screen.fallbacks(self, with_names)
 
 
 ## Saves and applies a language ("" follows the device). Call relocalize() to redraw.
 func set_language(code: String) -> void:
 	lang = code
 	I18n.apply(code)
-	_fonts()
+	Screen.fonts(self)
 	persist()
 
 
 ## Rebuilds the screen in the current language. The game itself is untouched.
 func relocalize() -> void:
-	# The kit binds viewport signals to controls; drop those bound to what is freed here.
-	var resized: Signal = get_viewport().size_changed
-	for conn in resized.get_connections():
-		var cb: Callable = conn["callable"]
-		if cb.get_bound_arguments().any(func(a: Variant) -> bool: return a is Node and is_instance_valid(a) and is_ancestor_of(a)):
-			resized.disconnect(cb)
-	for c in get_children():
-		if c.name != "FeedbackAudio":
-			remove_child(c)
-			c.queue_free()
+	Screen.clear(self)
 	note = ""
 	why_text = ""
-	dice = []
 	last_rolls = int(st["rolls"])
 	board = Board.new(self)
 	sheets = Sheets.new(self)
@@ -233,8 +201,12 @@ func _load() -> void:
 	pending = s.get("game")
 
 
+## A game left during the computer's turn is saved as it was right after its throw: the turn is
+## then played again, the same way, instead of going on from the middle.
 func snapshot() -> Dictionary:
-	return {"state": st, "undo": undo_stack, "rec": rec, "practice": practice, "first_won": first_won}
+	var mid: bool = st["turn"] == 1 and st["phase"] == "move" and not cpu_base.is_empty()
+	return {"state": cpu_base if mid else st, "undo": undo_stack, "rec": rec, "practice": practice,
+		"exchanged": exchanged, "first_won": first_won}
 
 
 func _restore(g: Dictionary) -> bool:
@@ -253,6 +225,8 @@ func _restore(g: Dictionary) -> bool:
 	rec = Record.parse(g.get("rec"))
 	practice = str(g.get("practice", "")) if str(g.get("practice", "")) in ["swap", "back"] else ""
 	first_won = g.get("first_won") == true
+	exchanged = g.get("exchanged") == true
+	cpu_base = {}
 	_clear_marks()
 	note = ""
 	why_text = ""
@@ -320,8 +294,10 @@ func start_game(n: int, swapped: bool = false) -> void:
 	note = ""
 	busy = false
 	auto_block = false
+	cpu_base = {}
 	rec = Record.fresh()
 	practice = "swap" if swapped else ""
+	exchanged = swapped
 	persist()
 	render()
 	if swapped:
@@ -338,11 +314,8 @@ func new_game() -> void:
 ## The finished game once more with the sides of the dice exchanged: every throw the computer
 ## had is yours now, in the same order, and yours are the computer's. It does not count.
 func swap_sides() -> void:
-	if st["phase"] != "over":
-		return
-	if practice == "":
-		first_won = int(st["winner"]) == 0
-	start_game(game_no, true)
+	if st["phase"] == "over" and not exchanged:
+		start_game(game_no, true)
 
 
 ## Back to the turn that cost you most, with the stronger move starred and the same dice to
@@ -361,6 +334,7 @@ func go_back() -> void:
 	auto_block = true
 	practice = "back"
 	rec = {}
+	cpu_base = {}
 	var h := AI.named(st, w["steps"][0])
 	hint_from = int(h["from"])
 	hint_dest = int(h["to"])
@@ -395,6 +369,7 @@ func can_undo() -> bool:
 
 
 func _begin_turn() -> void:
+	cpu_base = {}
 	st = R.roll(st)
 	if practice == "":
 		rolled = Record.count_throw(rolled, int(st["turn"]), st["dice"])
@@ -572,7 +547,8 @@ func _do_step(s: Dictionary, manual: bool) -> void:
 		note = ""
 	coach_step = maxi(coach_step, 2)
 	Feedback.play("chime" if s["hit"] else "place", self)
-	persist()
+	if st["phase"] != "over":
+		persist()  # a finished game is saved once it is counted
 	_legal_key = ""
 	render()
 	_fly(start, s, 0)
@@ -597,6 +573,7 @@ func _end_game() -> void:
 	var w: int = int(res["winner"])
 	_record_turn(w, turn_base() if w == 0 else cpu_base)
 	if practice == "":
+		first_won = w == 0
 		scores[w] = int(scores[w]) + R.points(str(res["kind"]), gammon_double)
 		games_played += 1
 		if w == 0:
@@ -620,6 +597,7 @@ func at_rest() -> void:
 # ── the computer ────────────────────────────────────────────────────────────
 func _ai_turn() -> void:
 	busy = true
+	cpu_base = R.copy(st)
 	ai_plan = []
 	ai_hits = 0
 	last_cpu_steps = []
@@ -642,7 +620,6 @@ func _ai_begin() -> void:
 			if wait == token:
 				_ai_begin())
 		return
-	cpu_base = R.copy(st)
 	ai_plan = AI.choose(st, level, thinker.ranked(st)).duplicate()
 	if ai_plan.is_empty():
 		note = I18n.t("Computer cannot move.")
@@ -790,37 +767,8 @@ func render() -> void:
 	hint_btn.disabled = not (my_turn() and not legal_cache.is_empty())
 	for b in [undo_btn, hint_btn]:
 		(b.get_child(0) as Control).queue_redraw()
-	_render_dice()
+	screen.render_dice()
 	board.place_all()
-
-
-func _render_dice() -> void:
-	var left: Array = st["left"] if st["phase"] == "move" else []
-	var mine: bool = st["turn"] == 0
-	var fresh: bool = int(st["rolls"]) != last_rolls
-	for i in 4:
-		var d: DieFace = dice[i]
-		if i < left.size():
-			d.visible = true
-			d.look = look_you if mine else look_cpu
-			d.reduced_motion = reduced_motion or instant
-			var old: Variant = d.get_meta("tumble") if d.has_meta("tumble") else null
-			if old is Tween and (old as Tween).is_valid():
-				(old as Tween).kill()
-				d.offset_transform_scale = Vector2.ONE
-				d._spin = 0.0
-			d.set_value(int(left[i]))
-			d.held = mine and die_sel == int(left[i])
-			d.disabled = not my_turn()
-			var said: String = I18n.t("Your die: %d") if mine else I18n.t("Computer's die: %d")
-			d.accessibility_name = said % int(left[i]) + (", " + I18n.t("chosen") if d.held else "")
-			d.tooltip_text = d.accessibility_name
-			if fresh and not reduced_motion and not instant:
-				d.set_meta("tumble", d.tumble(int(left[i]), 0.5, i * 0.06))
-		else:
-			d.visible = false
-	if fresh:
-		last_rolls = int(st["rolls"])
 
 
 # ── QA hooks (scripts/qa.gd; used by tests, tools/qa_shot.gd and the store capture) ──

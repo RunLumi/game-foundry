@@ -17,6 +17,48 @@ func _init(host) -> void:
 	g = host
 
 
+## The game's fonts and the colours its drawn pieces use.
+static func fonts(g) -> void:
+	g.f_title = Look.font("res://fonts/Alegreya-Variable.ttf", 700)
+	g.f_num = Look.font("res://fonts/Alegreya-Variable.ttf", 700, {}, {"lnum": 1, "tnum": 1})
+	g.f_ui = Look.font("res://fonts/AtkinsonHyperlegible-Regular.ttf", 400)
+	g.f_ui_bold = Look.font("res://fonts/AtkinsonHyperlegible-Bold.ttf", 700)
+	fallbacks(g)
+	g.look = {
+		"bone": g.BONE, "bone_edge": g.BONE_EDGE, "ebony": g.EBONY, "ring": g.RING, "teal": g.TEAL, "rust": g.RUST,
+		"gold": g.GOLD, "ink": g.INK, "bar": g.BAR_WOOD, "deep": g.WALNUT_DEEP, "tray": g.TRAY_WOOD, "tray_edge": Color(g.GOLD, 0.5), "on_deep": g.ON_WALNUT,
+		"focus": Color("#FFF3C9"), "font": g.f_num, "help_ink": g.INK,
+	}
+	g.look_you = {"face": g.BONE, "pip": g.EBONY, "edge": g.BONE_EDGE, "held_ring": g.GOLD, "radius": 9}
+	g.look_cpu = {"face": g.EBONY, "pip": g.BONE, "edge": g.RING, "held_ring": g.GOLD, "radius": 9}
+
+
+## Fallbacks for the current language (and, for the language list, every language's own name).
+## A language this device cannot draw is shown in English rather than as blanks.
+static func fallbacks(g, with_names: bool = false) -> void:
+	if not I18n.attach_fallbacks([g.f_ui, g.f_ui_bold], with_names):
+		TranslationServer.set_locale("en")
+		I18n.attach_fallbacks([g.f_ui, g.f_ui_bold], with_names)
+	var chain: Array[Font] = [Look.font("res://fonts/AtkinsonHyperlegible-Bold.ttf", 700)]
+	chain.append_array(g.f_ui_bold.fallbacks)
+	g.f_title.fallbacks = chain
+
+
+## Removes everything the last build made, ready for the next.
+static func clear(g) -> void:
+	# The kit binds viewport signals to controls; drop those bound to what is freed here.
+	var resized: Signal = g.get_viewport().size_changed
+	for conn in resized.get_connections():
+		var cb: Callable = conn["callable"]
+		if cb.get_bound_arguments().any(func(a: Variant) -> bool: return a is Node and is_instance_valid(a) and g.is_ancestor_of(a)):
+			resized.disconnect(cb)
+	for c in g.get_children():
+		if c.name != "FeedbackAudio":
+			g.remove_child(c)
+			c.queue_free()
+	g.dice = []
+
+
 func _ghost(text: String, a11y: String, w: float) -> Button:
 	var b := Button.new()
 	b.text = text
@@ -144,3 +186,32 @@ func fit() -> void:
 		(d as Control).size = (d as Control).custom_minimum_size
 		(d as Control).position = Vector2(g.dice.find(d) * (54 if big else 46), 0 if big else 2)
 	g.dice_box.custom_minimum_size = Vector2(4 * 52 + 3 * 2, 52) if big else Vector2(4 * 44 + 3 * 2, 48)
+
+
+func render_dice() -> void:
+	var left: Array = g.st["left"] if g.st["phase"] == "move" else []
+	var mine: bool = g.st["turn"] == 0
+	var fresh: bool = int(g.st["rolls"]) != g.last_rolls
+	for i in 4:
+		var d: DieFace = g.dice[i]
+		if i < left.size():
+			d.visible = true
+			d.look = g.look_you if mine else g.look_cpu
+			d.reduced_motion = g.reduced_motion or g.instant
+			var old: Variant = d.get_meta("tumble") if d.has_meta("tumble") else null
+			if old is Tween and (old as Tween).is_valid():
+				(old as Tween).kill()
+				d.offset_transform_scale = Vector2.ONE
+				d._spin = 0.0
+			d.set_value(int(left[i]))
+			d.held = mine and g.die_sel == int(left[i])
+			d.disabled = not g.my_turn()
+			var said: String = I18n.t("Your die: %d") if mine else I18n.t("Computer's die: %d")
+			d.accessibility_name = said % int(left[i]) + (", " + I18n.t("chosen") if d.held else "")
+			d.tooltip_text = d.accessibility_name
+			if fresh and not g.reduced_motion and not g.instant:
+				d.set_meta("tumble", d.tumble(int(left[i]), 0.5, i * 0.06))
+		else:
+			d.visible = false
+	if fresh:
+		g.last_rolls = int(g.st["rolls"])

@@ -126,7 +126,7 @@ static func explain(st: Dictionary, s: Dictionary) -> String:
 		return I18n.t("It starts your last checker on its way home.")
 	if _shots_after(me, opp, from, to) == 0:
 		return I18n.t("It moves forward to where no throw can hit it.")
-	return I18n.t("It takes a small risk now for a better place later.")
+	return I18n.t("It takes a risk now for a better place later.")
 
 
 static func _shots_after(me: Array, opp: Array, from: int, to: int) -> int:

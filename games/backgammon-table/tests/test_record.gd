@@ -45,6 +45,8 @@ func _run() -> void:
 	_even_dice()
 	_damaged()
 	await _on_the_table()
+	await _left_mid_turn()
+	await _true_sentence()
 	_clean()
 	print("test_record: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures > 0 else 0)
@@ -189,12 +191,73 @@ func _on_the_table() -> void:
 	await _settle(2)
 	expect([g.games_played, g.games_won, g.scores, g.rolled] == counted, "it counts nowhere either")
 	expect(g.sheet_layer.find_child("WhatDecided", true, false) != null, "it has its own breakdown")
+	expect(g.sheet_layer.find_child("SwapSides", true, false) == null, "and is not offered a second time")
+	g.sheets.back()
+	g.sheets.open_menu()
+	(g.sheet_layer.find_child("ResultAgain", true, false) as Button).pressed.emit()
+	await _settle(2)
+	expect(g.sheets.page == "result" and g.sheet_layer.find_child("WhatDecided", true, false) != null, "the menu brings a closed result back")
 	g.instant = true
 	g.rolled = Record.no_dice()
 	g.new_game()
 	expect(g.practice == "" and g.game_no == number + 1, "a new game counts again")
 	g.qa_play_game()
 	expect(int(g.rolled[0][6]) + int(g.rolled[1][6]) == int(g.st["rolls"]) - _opening(g.game_no), "every throw after the opening is counted once")
+	g.queue_free()
+	await _settle(2)
+
+
+## Leaving in the middle of the computer's turn: the turn is played again from its throw, the same
+## way, and the record comes out as if nobody had left.
+func _left_mid_turn() -> void:
+	_clean()
+	var g: Node = load("res://scenes/main.tscn").instantiate()
+	root.add_child(g)
+	await _settle(4)
+	for number in range(40, 60):
+		g.qa_reset(number)
+		g.instant = false
+		g.level = 2
+		g.st = R.new_game(number)
+		while g.st["turn"] != 1 or R.legal(g.st).size() < 3:
+			g.st = R.roll(R.end_turn(g.st))
+		g.rec = Record.fresh()
+		var after_throw: String = R.key(g.st)
+		var rolls := int(g.st["rolls"])
+		g._ai_turn()
+		g.token += 1  # the test plays the steps itself instead of the timers
+		g.thinker.ranked(g.st)
+		g.ai_plan = AI.choose(g.st, g.level)
+		var plan: Array = g.ai_plan.duplicate(true)
+		g._ai_step()
+		g.token += 1
+		expect(R.key(g.st) != after_throw, "the computer has moved a checker")
+		var kept: Dictionary = JSON.parse_string(JSON.stringify(g.snapshot()))
+		expect(R.key(R.normalised(kept["state"])) == after_throw and int(kept["state"]["rolls"]) == rolls, "the save holds the turn as it was after the throw")
+		expect(str(AI.choose(R.normalised(kept["state"]), g.level)) == str(plan), "and it will be played the same way")
+	g.queue_free()
+	await _settle(2)
+
+
+## "With both sides of the dice" speaks of the counted game, also after a detour.
+func _true_sentence() -> void:
+	_clean()
+	var g: Node = load("res://scenes/main.tscn").instantiate()
+	root.add_child(g)
+	await _settle(4)
+	g.qa_mode("lost")
+	g.instant = true
+	expect(not g.first_won, "the counted game was lost")
+	g.go_back()
+	g.level = 0
+	g.qa_play_game()
+	expect(g.practice == "back" and not g.first_won, "what happens in practice does not change that")
+	g.swap_sides()
+	expect(g.exchanged and g.practice == "swap" and not g.first_won, "nor does the exchange")
+	var opener: int = g.game_no
+	g.qa_play_game()
+	g.swap_sides()
+	expect(g.st["phase"] == "over" and g.game_no == opener, "an exchanged game is not exchanged again")
 	g.queue_free()
 	await _settle(2)
 

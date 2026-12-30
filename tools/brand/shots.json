@@ -751,20 +751,36 @@
  ],
  "backgammon-table": [
   [
-   "launch",
-   "No timer, no ads"
+   "lost",
+   "Luck or moves? See what decided it"
   ],
   [
    "mid",
-   "Hints show the move"
+   "A large board, two taps to move"
   ],
   [
-   "help",
-   "Rules one tap away"
+   "dice",
+   "See how evenly the dice fall"
   ],
   [
-   "win",
-   "Bear off to win"
+   "back",
+   "Go back to your costliest move"
+  ],
+  [
+   "swapped",
+   "Play again with the computer's dice"
+  ],
+  [
+   "hint",
+   "Hints that say why"
+  ],
+  [
+   "menu",
+   "Four levels, no ads, no timer"
+  ],
+  [
+   "mid@ja",
+   "Menus and hints in 76 languages"
   ]
  ],
  "canasta-table": [

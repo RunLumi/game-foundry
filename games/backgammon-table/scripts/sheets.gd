@@ -147,8 +147,8 @@ func help_sheet() -> Control:
 func open_help() -> void:
 	help_return = host.help_btn
 	var v := _sheet("help")
-	help_root = v
-	v.name = "HelpSheet"
+	help_root = foot.get_parent()
+	help_root.name = "HelpSheet"
 	_heading(v, I18n.t("How to play"), 28)
 	_step(v, 1, I18n.t("Roll two dice. Each die moves one checker that many points. Run up the left side, cross the top, come home bottom right."), _illus_dice())
 	_step(v, 2, I18n.t("Land on an open point, one of yours, or a lone computer checker to hit it. Two or more computer checkers block the way."), _illus_hit())
@@ -276,6 +276,8 @@ func open_menu() -> void:
 	if host.games_played > 0:
 		_text(v, I18n.t("Games won: %d of %d") % [host.games_won, host.games_played])
 	_text(v, _pips_text())
+	if host.st["phase"] == "over":
+		_button(v, I18n.t("What decided it"), show_game_end.bind(true)).name = "ResultAgain"
 	_heading(v, I18n.t("Computer level"), 20)
 	var seg := GridContainer.new()
 	seg.columns = 2
@@ -353,9 +355,7 @@ func open_dice() -> void:
 		_text(v, I18n.t("The dashed line is one in six. Doubles should also be about one throw in six."))
 		if int(you[6]) + int(cpu[6]) < 600:
 			_text(v, I18n.t("With few throws the bars are uneven. They level out over many games."))
-		_text(v, I18n.t("Counted: every throw after the opening one, in games that count, since version 1.1."), 16, SOFT_INK)
-	else:
-		_text(v, I18n.t("Every throw from now on is counted here."))
+	_text(v, I18n.t("Counted: every throw after the opening one, in games that count, since version 1.1."), 16, SOFT_INK)
 	_text(v, I18n.t("After a game you can play it again with the computer's dice and see for yourself."))
 	_focus_later(_button(foot, I18n.t("Back"), open_menu, true))
 
@@ -412,7 +412,8 @@ func _switch(node_name: String, text: String, on: bool, cb: Callable) -> CheckBu
 
 
 # ── end of game ─────────────────────────────────────────────────────────────
-func show_game_end() -> void:
+## `again`: opened from the menu, without the sound and the celebration.
+func show_game_end(again: bool = false) -> void:
 	if host.st["phase"] != "over":
 		return
 	var won: bool = int(host.st["result"]["winner"]) == 0
@@ -429,11 +430,14 @@ func show_game_end() -> void:
 	if not worst.is_empty():
 		_text(v, I18n.t("Your costliest move gave away %d chances in 100.") % roundi(float(worst["loss"]) * 100.0))
 		_button(v, I18n.t("Play on from that move"), host.go_back).name = "GoBack"
-	_button(v, I18n.t("Play it with the computer's dice") if host.practice != "swap" else I18n.t("Swap the dice again"), host.swap_sides).name = "SwapSides"
+	if not host.exchanged:
+		_button(v, I18n.t("Play it with the computer's dice"), host.swap_sides).name = "SwapSides"
 	_button(v, I18n.t("View the board"), _close_and_return)
 	_focus_later(_button(foot, I18n.t("New game"), func() -> void:
 		close_sheets()
 		host.new_game(), true))
+	if again:
+		return
 	if won and not host.motion.reduced_motion:
 		host.motion.celebrate(host.fx_layer, host.board.root.get_global_rect().get_center(), [host.TEAL, host.RUST, host.GOLD, host.BONE])
 	Feedback.play("solve" if won else "chime", host)
