@@ -2720,6 +2720,43 @@ Questions:
 - How many boards are there? 180 original boards, arranged in eighteen themed chapters of ten. Shortest solutions run from 6 to 26 moves, and each board unlocks the next once it is solved.
 - Is there a timer? No. There is no timer and no countdown. The game keeps your move count and the fewest moves you have made on each board, and you can always undo or restart.
 
+### Mind the Piano (Sliding block puzzle)
+
+URL: https://runlumi.app/games/mind-the-piano/
+Available: not available to download yet
+
+Mind the Piano is a free, offline sliding block puzzle of the Klotski kind. Each of its 60 rooms is a floor plan full of furniture; you slide the pieces until a grand piano can leave by the door. A hint tells you the fewest moves from where you are. Each cleared room prints and plays a phrase of a well-known piece, arranged for piano. There are no ads, no timer and no account.
+
+How to play:
+1. Slide one piece at a time along free floor. Pieces never turn and are never lifted.
+2. Tap a piece to send it where it can go, or drag it.
+3. One piece slid any distance is one move, round corners too.
+4. Get the piano to the door to clear the room.
+
+What is Klotski? Klotski is a common name for puzzles in which blocks of different sizes slide in a tight frame until the largest one can leave. Here the blocks are furniture and the largest one is a piano.
+
+Can a room become impossible? No. Every move can be taken back by sliding the piece the other way, so each position you can reach can still be solved.
+
+What counts as a move? One piece slid any distance without lifting it, round corners included. The fewest moves shown after a room are counted this way.
+
+Tips:
+- Look at the door first, then at what stands on it.
+- Two small free squares side by side are worth more than two apart.
+- Move the long pieces early, while there is still room.
+- Press Hint once for the distance and again for the next move.
+
+Questions:
+- Is Mind the Piano free? Mind the Piano will be free. There are no ads, no in-app purchases and no subscription.
+- Does Mind the Piano work offline? Yes. Mind the Piano plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Mind the Piano on? Mind the Piano is not available to download yet.
+- Does Mind the Piano collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Mind the Piano has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Mind the Piano? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- How many rooms are there? 60, in six chapters. The shortest needs three moves and the longest ninety. You can play them in any order.
+- Is the hint always right? Yes. The fewest moves from every position that can be reached were worked out beforehand and are stored in the game.
+- What music is it? Short arrangements of Ode to Joy, the Minuet in G, Brahms's Cradle Song, Für Elise, the first Gymnopédie and the Turkish March. The compositions are in the public domain; the recordings were made for the game.
+- Can I play without sound? Yes. The notes are printed on the page either way.
+- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Pipe Garden (Pipe Puzzle)
 
 URL: https://runlumi.app/games/pipe-garden/
