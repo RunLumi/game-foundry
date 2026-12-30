@@ -150,8 +150,10 @@ static func _lum(c: Color) -> float:
 
 ## Anti-aliased pill switch textures so CheckButtons read on any palette (the engine
 ## default track is white-on-white on light themes). Apply BEFORE Feedback.attach_toggles,
-## which duplicates the anchor switch (overrides included).
+## which duplicates the anchor switch (overrides included), and AFTER setting font_color:
+## the label then keeps that ink in every state.
 static func dress_switch(cb: CheckButton, on: Color, off: Color, knob: Color = Color.WHITE) -> void:
+	_ink_every_state(cb)
 	var t_on := _switch_tex(on, knob, true)
 	var t_off := _switch_tex(off, knob, false)
 	for k in ["checked", "checked_mirrored"]:
@@ -162,6 +164,17 @@ static func dress_switch(cb: CheckButton, on: Color, off: Color, knob: Color = C
 		cb.add_theme_icon_override(k, _switch_tex(on.lerp(off, 0.6), knob, true))
 	for k in ["unchecked_disabled", "unchecked_disabled_mirrored"]:
 		cb.add_theme_icon_override(k, _switch_tex(off.lightened(0.3), knob, false))
+
+
+## A switch that is on, hovered or focused draws its label in another theme colour. Those fall
+## back to the engine's near-white, which vanishes on a light sheet. States a game set stay.
+static func _ink_every_state(cb: CheckButton) -> void:
+	if not cb.has_theme_color_override("font_color"):
+		return
+	var ink := cb.get_theme_color("font_color")
+	for state in ["font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color"]:
+		if not cb.has_theme_color_override(state):
+			cb.add_theme_color_override(state, ink)
 
 
 static func _switch_tex(track: Color, knob: Color, is_on: bool) -> ImageTexture:

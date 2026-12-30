@@ -131,6 +131,9 @@ func _run() -> void:
 	if toggle != null:
 		expect(toggle.is_visible_in_tree(), "the High contrast toggle is visible")
 		expect(toggle.size.y >= 48.0, "the High contrast toggle is at least 48 px tall (%.0f)" % toggle.size.y)
+		for state in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color", "font_focus_color"]:
+			var label_ratio: float = Ui.contrast_ratio(toggle.get_theme_color(state), Ui.PAPER)
+			expect(label_ratio >= 4.5, "the toggle label reads on paper in %s (%.2f : 1)" % [state, label_ratio])
 	expect(_all_cells_outlined(app, false), "cells start with the old outline widths")
 
 	app.set_high_contrast(true)
