@@ -109,6 +109,67 @@ func _audit(st: Dictionary) -> void:
 	var why: String = str(h["why"])
 	_check_why(why, audited)
 	whys[why] = int(whys.get(why, 0)) + 1
+	_check_true(st, h, why)
+	if audited % 40 == 0:
+		_check_shots(st)
+
+
+## The sentences that claim something about safety, checked against a walk through the rules.
+func _check_true(st: Dictionary, h: Dictionary, why: String) -> void:
+	if not (why.contains("fewer throws") or why.contains("no throw")):
+		return
+	var me: Array = st["b"][0]
+	var after := me.duplicate()
+	after[h["from"]] -= 1
+	after[h["to"]] += 1
+	var now := _walked_shots(after, st["b"][1], h["to"])
+	if why.contains("no throw"):
+		expect(now == 0, "no throw hits there (%d do, position %d)" % [now, audited])
+	else:
+		expect(now < _walked_shots(me, st["b"][1], h["from"]), "fewer throws hit there (position %d)" % audited)
+
+
+func _check_shots(st: Dictionary) -> void:
+	for side in 2:
+		var me: Array = st["b"][side]
+		var opp: Array = st["b"][1 - side]
+		for p in range(1, 25):
+			if int(me[p]) == 1:
+				var want := _walked_shots(me, opp, p)
+				expect(AI.shots(me, opp, p) == want, "throws that hit point %d: %d, counted %d (position %d)" % [p, want, AI.shots(me, opp, p), audited])
+
+
+## Throws (of 36) with some way to play them that hits my point p, by trying every step.
+func _walked_shots(me: Array, opp: Array, p: int) -> int:
+	var n := 0
+	for a in range(1, 7):
+		for b in range(a, 7):
+			var left: Array = [a, a, a, a] if a == b else [a, b]
+			if _can_hit(opp, me, 25 - p, left, {}):
+				n += 1 if a == b else 2
+	return n
+
+
+func _can_hit(mover: Array, other: Array, target: int, left: Array, seen: Dictionary) -> bool:
+	if left.is_empty():
+		return false
+	var k := R._k(mover, other, left)
+	if seen.has(k):
+		return false
+	seen[k] = true
+	for s in R.raw_steps(mover, other, R.uniq(left)):
+		if s["hit"] and s["to"] == target:
+			return true
+		if s["to"] < target and s["from"] != R.BAR:
+			continue  # already past it
+		var m := mover.duplicate()
+		var o := other.duplicate()
+		R.do_step(m, o, s)
+		var l := left.duplicate()
+		l.erase(s["die"])
+		if _can_hit(m, o, target, l, seen):
+			return true
+	return false
 
 
 func _check_why(why: String, n: int) -> void:

@@ -35,7 +35,9 @@ static func roll_at(seed_no: int, n: int) -> Array:
 	return [rng.randi_range(1, 6), rng.randi_range(1, 6)]
 
 
-static func new_game(number: int) -> Dictionary:
+## The dice of a whole game follow from its number. Turns alternate without exception, so one side
+## has every second throw. `swapped` gives each side the other's: the other one opens.
+static func new_game(number: int, swapped: bool = false) -> Dictionary:
 	var st := {"b": [initial_side(), initial_side()], "turn": 0, "phase": "roll", "dice": [], "left": [],
 		"seed": number, "rolls": 0, "winner": -1, "result": {}, "number": number}
 	# Opening roll: each side throws one die; the higher plays both. Ties throw again.
@@ -45,7 +47,7 @@ static func new_game(number: int) -> Dictionary:
 		d = roll_at(number, n)
 		n += 1
 	st["rolls"] = n
-	st["turn"] = 0 if d[0] > d[1] else 1
+	st["turn"] = 0 if (d[0] > d[1]) != swapped else 1
 	st["dice"] = d
 	st["left"] = d.duplicate()
 	st["phase"] = "move"

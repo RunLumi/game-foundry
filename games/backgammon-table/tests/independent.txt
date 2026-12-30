@@ -1,0 +1,4 @@
+# Tests that touch neither the scene nor the save folder; CI runs them on their own runner.
+test_judge.gd
+test_levels.gd
+test_hint_audit.gd
