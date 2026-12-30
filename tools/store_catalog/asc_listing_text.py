@@ -67,7 +67,8 @@ def set_version(app_id: str, meta: dict) -> None:
            if l["attributes"]["locale"] == "en-US"][0]["id"]
     a = meta["apple"]
     asc.patch("appStoreVersionLocalizations", f"/v1/appStoreVersionLocalizations/{loc}", loc,
-              {"description": a["description"], "keywords": a["keywords"], "promotionalText": a["promotional_text"],
+              {"description": a["description"], "keywords": a["keywords"],
+               **({"promotionalText": a["promotional_text"]} if a.get("promotional_text") else {}),
                "supportUrl": a["support_url"], "marketingUrl": SITE})
 
 
