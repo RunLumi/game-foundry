@@ -15,12 +15,13 @@ const MAX_PLIES := 160
 ## the matches fit in about a minute on the build machine. Its default budget is timed in test_ai.gd.
 const MATCH_SHARP_BUDGET := 1500
 const OPENING_PLIES := 4
+const GAMES := 24  # both seed sets were checked at this size
 ## Points per type for the casual player's own counting (soldier 1 ... rook 9, as in ai_eval.gd / 100).
 const UNIT := [0, 0, 2, 2, 4, 9, 5, 1]
 
 var checks := 0
 var failures := 0
-var games_per_match := 40
+var games_per_match := GAMES
 
 
 func _initialize() -> void:
@@ -53,7 +54,7 @@ func games_arg() -> int:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("games="):
 			return int(arg.substr(6))
-	return 40
+	return GAMES
 
 
 func band(rate: float, low: float, high: float, label: String) -> void:

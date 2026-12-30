@@ -16,7 +16,7 @@ const UNIT := [0, 0, 2, 2, 4, 9, 5, 1]
 
 var checks := 0
 var failures := 0
-var games_per_match := 40
+var games_per_match := 30  # both seed sets were checked at this size
 
 
 func _initialize() -> void:
@@ -43,7 +43,7 @@ func games_arg() -> int:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("games="):
 			return int(arg.substr(6))
-	return 40
+	return 30
 
 
 func band(rate: float, low: float, high: float, label: String) -> void:

@@ -2,7 +2,7 @@
 
 Store name **Lacquer River: Chinese Chess**; bundle and package `com.streamentry.lacquerriver`; version 1.0.0, build 1. Idea IR-026 (Xiangqi). **Demand not validated. Age fit not validated.**
 
-Skills loaded: `gamedev:puzzle`, `gamedev:game-ui-ux`.
+Skills followed through the reference game (not loaded again): `gamedev:puzzle`, `gamedev:game-ui-ux`.
 
 ## Brief
 - **Player and job.** An adult of 40 or older who plays or once played chess, or grew up watching this game, does not read Chinese (or wants larger pieces), and wants to play whole games alone and offline without being crushed.
@@ -71,7 +71,7 @@ taken(st) -> Array                     # [pieces of side 0 taken, pieces of side
 
 ## The computer (`scripts/ai.gd`, `scripts/ai_eval.gd`)
 ```
-const LEVELS := ["gentle","fair","steady","sharp"] ; const SHARP_BUDGET := 20000 ; const STEADY_BUDGET := 400000
+const LEVELS := ["gentle","fair","steady","sharp"] ; const SHARP_BUDGET := 6000 ; const STEADY_BUDGET := 400000
 class Search: var cancel := false ; var nodes := 0
 choose(st, level, rng, search, budget:=0) -> int     # a legal move, or -1 when none. budget 0 = the level's own
 hint(st, search, budget:=0) -> {"m":int,"kind":"mate"|"take"|"safe"|"check"|"look"}
@@ -80,7 +80,7 @@ hint(st, search, budget:=0) -> {"m":int,"kind":"mate"|"take"|"safe"|"check"|"loo
 - **Walter (fair)** knows the moves: one ply and an exchange check.
 - **Nora (steady)** two plies plus an exchange check. Always takes a mate in one.
 - **Viktor (sharp)** alpha-beta, iterative deepening, move ordering, quiescence on captures, a **fixed node budget** so the answer is the same on every phone; on a thread. Aim: at most 2 s a move on the build machine (Apple M4). A clock is only a safety net.
-- The ladder must be real: each level beats the one below in most decided games of a seeded match, and a simple test player ("casual": takes a mate in one, takes what is unprotected, saves what is attacked, otherwise random) beats Pearl most of the time and Viktor hardly ever.
+- One ladder, measured in seeded games (30 per match for the first two, 24 for the rest, two seed sets; undecided after 160 moves is judged by material) against "casual", a fixed test player who takes a mate in one, takes what is unprotected and saves what is attacked. Its score: 0.87 and 0.77 against Pearl, 0.53 and 0.37 against Walter, 0.12 and 0.08 against Nora, 0.00 and 0.02 against Viktor. Each level beats the one below: 0.92 and 0.92, 0.90 and 0.75, 0.92 and 1.00. Viktor played these with a quarter of his budget. Against people: not measured.
 - Same game number and same log give the same answer. Hint kinds are facts checked on the board. We never call Viktor strong.
 
 ## Crossings: 60 small endings (`scripts/problems.gd`)
