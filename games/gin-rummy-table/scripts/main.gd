@@ -1,6 +1,6 @@
 extends Control
-## Gin Rummy Table: flow, state and persistence. Rules live in rules.gd, the computer
-## in ai.gd, the cards in board.gd, sheets in sheets.gd. Identity: burgundy felt, brass
+## Gin Rummy Table: flow, state and persistence. Rules live in rules.gd, the computer in ai.gd,
+## the cards in board.gd, sheets in sheets.gd, the status line in talk.gd. Identity: burgundy felt, brass
 ## accent, cream cards. See ../DESIGN.md.
 
 const R = preload("res://scripts/rules.gd")
@@ -10,9 +10,20 @@ const Feedback = preload("res://scripts/kit/feedback.gd")
 const Display = preload("res://scripts/kit/display.gd")
 const SafeArea = preload("res://scripts/kit/safe_area.gd")
 const Look = preload("res://scripts/kit/skin.gd")
-const CardFace = preload("res://scripts/kit/card_face.gd")
+const CardFace = preload("res://scripts/card.gd")
 const Board = preload("res://scripts/board.gd")
 const Sheets = preload("res://scripts/sheets.gd")
+const Talk = preload("res://scripts/talk.gd")
+const Fit = preload("res://scripts/fit.gd")
+const Marks = preload("res://scripts/marks.gd")
+const Language = preload("res://scripts/language.gd")
+const I18n = preload("res://scripts/i18n.gd")
+const QA = preload("res://scripts/qa_hooks.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
+
+## Raise with every store release (the build number): the system review request is made at
+## most once per release.
+const RELEASE := 3
 
 const FELT := Color("#4A1426")
 const FELT_DEEP := Color("#2B0A16")
@@ -30,12 +41,12 @@ const CARD_GREEN := Color("#2E6B3A")
 const CARD_BACK := Color("#1F3A4D")
 
 const SAVE := "user://gin_rummy_v1.json"
-const COACH := [
-	"Draw a card: tap the stock or the pile.",
-	"Tap a card to pick it, then Discard.",
-	"Make runs and sets. Knock at 10 or less.",
-]
+const COACH_STEPS := Talk.COACH_STEPS
 const AI_DELAY := 0.8
+const REST_S := 2.0
+const ROUND := 52.0  # the round icon buttons: 44 px even on a 320 px wide phone
+const KEY_H := 56.0
+const SORTS := ["groups", "suits", "ranks"]
 
 var hand_no := 1
 var scores: Array = [0, 0]
@@ -56,6 +67,18 @@ var games_won := 0
 var hands_played := 0
 var hands_won := 0
 var gins := 0
+var level := AI.GENTLE
+var sort_by := "groups"
+var lang := ""
+## The deal played again from the other chair: {winner, points} of the first time, or empty.
+## Such a hand does not count for the game or the record.
+var swap: Dictionary = {}
+var level_played := AI.GENTLE  # the level that ended the last hand
+## Deadwood in the starting hands of every deal so far: [yours, the computer's, deals].
+var dealt: Array = [0, 0, 0]
+var review := ReviewBridge.new()
+var layout_due := false
+var turn_no := 0  # a computer timer from an earlier turn or hand no longer counts
 var opp_anchor := Vector2.ZERO
 var pending: Variant = null
 
@@ -73,6 +96,7 @@ var page: VBoxContainer
 var fx_layer: Control
 var sheet_layer: Control
 var faces: Dictionary = {}
+var title: Label
 var title_sub: Label
 var status: Label
 var help_btn: Button
@@ -81,13 +105,18 @@ var undo_btn: Button
 var hint_btn: Button
 var knock_btn: Button
 var key_btn: Button
+var icons: Dictionary = {}
 
 
 func _ready() -> void:
 	motion.owner = self
-	instant = DisplayServer.get_name() == "headless"
-	_fonts()
+	# Every string is translated explicitly (I18n.t), so the scene must not translate it again.
+	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	instant = instant or DisplayServer.get_name() == "headless"
 	_load()
+	review.load_state()
+	I18n.apply(lang)
+	_fonts()
 	motion.reduced_motion = reduced_motion
 	board = Board.new(self)
 	sheets = Sheets.new(self)
@@ -97,13 +126,27 @@ func _ready() -> void:
 	if pending is Dictionary and _restore(pending):
 		pass
 	else:
-		start_hand(hand_no)
+		start_hand(hand_no)  # starts the computer's turn itself
+		turn_no += 1
 	pending = null
 	_layout()
+	Language.relayout_soon(self)  # the page has its real width from the next frame on
 	if st["phase"] == "over":
 		sheets.show_hand_end.call_deferred()
 	elif st["turn"] == 1:
 		_ai_turn()
+
+
+## Android's Back: a sheet closes first (the language list returns to the menu); with no sheet
+## open the game saves and leaves. Godot's own quit is off in project.godot.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.is_open():
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
 
 
 func _fonts() -> void:
@@ -111,6 +154,8 @@ func _fonts() -> void:
 	f_num = Look.font("res://fonts/IBMPlexSerif-Bold.ttf", 700)
 	f_ui = Look.font("res://fonts/AtkinsonHyperlegible-Regular.ttf", 400)
 	f_ui_bold = Look.font("res://fonts/AtkinsonHyperlegible-Bold.ttf", 700)
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_title]):
+		TranslationServer.set_locale("en")
 	look = {
 		"paper": CREAM, "ink": INK, "red": CARD_RED, "blue": CARD_BLUE, "green": CARD_GREEN,
 		"back": CARD_BACK, "back_ink": Color("#E8D2A0"), "edge": Color(0, 0, 0, 0.3), "select": BRASS,
@@ -134,17 +179,32 @@ func _load() -> void:
 	scores = [0, 0]
 	if sc is Array and sc.size() == 2:
 		scores = [_int_or(sc[0], 0, 999, 0), _int_or(sc[1], 0, 999, 0)]
-	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH.size())
-	coach_step = clampi(int(c), 0, COACH.size()) if _is_num(c) else COACH.size()
+	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH_STEPS)
+	coach_step = clampi(int(c), 0, COACH_STEPS) if _is_num(c) else COACH_STEPS
 	reduced_motion = s.get("reduced_motion", false) == true
 	four_colour = s.get("four_colour", false) == true
 	look["four_color"] = four_colour
+	level = _int_or(s.get("level"), 0, AI.LEVELS - 1, AI.GENTLE if s.is_empty() else AI.STEADY)
+	sort_by = str(s.get("sort_by", "")) if str(s.get("sort_by", "")) in SORTS else SORTS[0]
+	lang = str(s.get("lang", ""))
+	var d: Variant = s.get("dealt")
+	dealt = [0, 0, 0]
+	if d is Array and d.size() == 3 and d.all(_is_num):
+		dealt = [_int_or(d[0], 0, 100000000, 0), _int_or(d[1], 0, 100000000, 0), _int_or(d[2], 0, 1000000, 0)]
+	level_played = _int_or(s.get("level_played"), 0, AI.LEVELS - 1, level)
+	swap = _valid_swap(s.get("swap"))
 	games_played = _int_or(s.get("games_played"), 0, 1000000, 0)
 	games_won = _int_or(s.get("games_won"), 0, games_played, 0)
 	hands_played = _int_or(s.get("hands_played"), 0, 1000000, 0)
 	hands_won = _int_or(s.get("hands_won"), 0, hands_played, 0)
 	gins = _int_or(s.get("gins"), 0, hands_won, 0)
 	pending = s.get("game")
+
+
+func _valid_swap(v: Variant) -> Dictionary:
+	if not v is Dictionary or not _is_num(v.get("winner")) or not _is_num(v.get("points")):
+		return {}
+	return {"winner": clampi(int(v["winner"]), -1, 1), "points": clampi(int(v["points"]), 0, 200), "level": _int_or(v.get("level"), 0, AI.LEVELS - 1, level)}
 
 
 func snapshot() -> Dictionary:
@@ -173,7 +233,8 @@ func _restore(g: Dictionary) -> bool:
 func persist() -> void:
 	save_data({"hand_no": hand_no, "scores": scores, "coach": coach_step, "reduced_motion": reduced_motion,
 		"four_colour": four_colour, "games_played": games_played, "games_won": games_won,
-		"hands_played": hands_played, "hands_won": hands_won, "gins": gins, "game": snapshot()})
+		"hands_played": hands_played, "hands_won": hands_won, "gins": gins, "level": level, "sort_by": sort_by, "lang": lang,
+		"swap": swap, "level_played": level_played, "dealt": dealt, "game": snapshot()})
 
 
 func save_data(v: Dictionary) -> bool:
@@ -199,35 +260,45 @@ func read_data() -> Dictionary:
 
 
 # ── build ───────────────────────────────────────────────────────────────────
-func _ghost(text: String, a11y: String, w: float) -> Button:
+func _round_button(kind: String, a11y: String, cb: Callable) -> Button:
 	var b := Button.new()
-	b.text = text
 	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 48)
+	b.tooltip_text = a11y
+	b.custom_minimum_size = Vector2(ROUND, ROUND)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var pad := Vector4(8, 6, 8, 6)
-	Look.dress(b, {"normal": Look.box(Color(0, 0, 0, 0), 24, ON_FELT.darkened(0.25), 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"hover": Look.box(SLOT, 24, ON_FELT, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"pressed": Look.box(BRASS, 24, BRASS_EDGE, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"disabled": Look.box(Color(0, 0, 0, 0), 24, ON_FELT.darkened(0.6), 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"focus": Look.focus_ring(BRASS, 24), "ink": ON_FELT, "ink_disabled": ON_FELT.darkened(0.45)}, f_ui_bold, 18)
+	Look.dress(b, {"normal": Look.box(Color(0, 0, 0, 0), 26, ON_FELT.darkened(0.25), 2), "hover": Look.box(SLOT, 26, ON_FELT, 2),
+		"pressed": Look.box(BRASS, 26, BRASS_EDGE, 2), "disabled": Look.box(Color(0, 0, 0, 0), 26, ON_FELT.darkened(0.6), 2),
+		"focus": Look.focus_ring(BRASS, 26), "ink": ON_FELT, "ink_disabled": ON_FELT.darkened(0.45)}, f_num, 24)
+	if kind == "":
+		b.text = "?"
+	else:
+		icons[kind] = Marks.Icon.new(kind, ON_FELT)
+		b.add_child(icons[kind])
+	b.pressed.connect(func() -> void:
+		motion.press(b)
+		cb.call())
 	return b
 
 
-func _key_button(text: String, a11y: String, w: float) -> Button:
+func _key_button(cb: Callable) -> Button:
 	var b := Button.new()
-	b.text = text
-	b.accessibility_name = a11y
-	b.custom_minimum_size = Vector2(w, 52)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a second line, never a wider row
+	b.custom_minimum_size = Vector2(0, KEY_H)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var pad := Vector4(8, 6, 8, 6)
 	var normal := Look.key(BRASS, 14, BRASS_EDGE, 4)
 	var hover := Look.key(BRASS.lightened(0.08), 14, BRASS_EDGE, 4)
 	for sb in [normal, hover]:
 		(sb as StyleBoxFlat).content_margin_left = pad.x
 		(sb as StyleBoxFlat).content_margin_right = pad.z
+		(sb as StyleBoxFlat).content_margin_top = 2
+		(sb as StyleBoxFlat).content_margin_bottom = 4
 	Look.dress(b, {"normal": normal, "hover": hover, "pressed": Look.box(BRASS_EDGE, 14, BRASS_EDGE, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
 		"disabled": Look.box(SLOT, 14, SLOT, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad),
-		"focus": Look.focus_ring(ON_FELT, 14), "ink": INK, "ink_disabled": SLOT_EDGE}, f_ui_bold, 18)
+		"focus": Look.focus_ring(ON_FELT, 14), "ink": INK, "ink_disabled": SLOT_EDGE}, f_ui_bold, 20)
+	b.pressed.connect(func() -> void:
+		motion.press(b)
+		cb.call())
 	return b
 
 
@@ -241,13 +312,15 @@ func _build() -> void:
 	scroll = ScrollContainer.new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# A bar that comes and goes would change the width, then the cards, then the need for a bar.
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	add_child(scroll)
 	margin = MarginContainer.new()
 	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for side in ["left", "right"]:
 		margin.add_theme_constant_override("margin_" + side, 8)
-	margin.add_theme_constant_override("margin_top", 8)
-	margin.add_theme_constant_override("margin_bottom", 12)
+	margin.add_theme_constant_override("margin_top", 6)
+	margin.add_theme_constant_override("margin_bottom", 8)
 	scroll.add_child(margin)
 	page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 8)
@@ -255,66 +328,50 @@ func _build() -> void:
 	margin.add_child(page)
 	SafeArea.attach(scroll)
 	var row := HBoxContainer.new()
+	row.layout_direction = I18n.direction()
 	row.add_theme_constant_override("separation", 8)
 	page.add_child(row)
 	var titles := VBoxContainer.new()
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	titles.add_theme_constant_override("separation", -2)
 	row.add_child(titles)
-	var title := Look.label(titles, "Gin Rummy Table", f_title, 24, ON_FELT, HORIZONTAL_ALIGNMENT_LEFT, true)
-	title.accessibility_name = "Gin Rummy Table"
-	title_sub = Look.label(titles, "", f_ui, 16, ON_FELT.darkened(0.08), HORIZONTAL_ALIGNMENT_LEFT, true)
-	help_btn = _ghost("?", "Help", 48)
-	help_btn.add_theme_font_override("font", f_title)
-	help_btn.add_theme_font_size_override("font_size", 24)
-	help_btn.pressed.connect(func() -> void:
-		motion.press(help_btn)
-		sheets.open_help())
+	title = Look.label(titles, "Gin Rummy Table", f_num, 24, ON_FELT, HORIZONTAL_ALIGNMENT_LEFT, false)
+	title_sub = Look.label(titles, "", f_ui, 16, ON_FELT.darkened(0.08), HORIZONTAL_ALIGNMENT_LEFT, false)
+	for l in [title, title_sub]:
+		(l as Label).clip_text = true
+		(l as Label).text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title.accessibility_name = title.text
+	help_btn = _round_button("", I18n.t("Help"), func() -> void: sheets.open_help())
 	row.add_child(help_btn)
-	menu_btn = _ghost("Menu", "Open menu", 76)
-	menu_btn.pressed.connect(func() -> void:
-		motion.press(menu_btn)
-		sheets.open_menu())
+	menu_btn = _round_button("menu", I18n.t("Open menu"), func() -> void: sheets.open_menu())
 	row.add_child(menu_btn)
 	board.root = Control.new()
 	board.root.custom_minimum_size = Vector2(0, 400)
+	board.root.layout_direction = Control.LAYOUT_DIRECTION_LTR  # the table keeps its sides
 	board.root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	board.root.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(board.root)
 	board.build()
 	board.root.resized.connect(board.snap_place)
 	status = Look.label(page, "", f_ui_bold, 18, ON_FELT, HORIZONTAL_ALIGNMENT_CENTER, true)
-	status.custom_minimum_size.y = 30
-	status.accessibility_name = "Status"
-	var actions := HFlowContainer.new()
-	actions.add_theme_constant_override("h_separation", 8)
-	actions.add_theme_constant_override("v_separation", 8)
-	actions.alignment = FlowContainer.ALIGNMENT_CENTER
+	status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var actions := HBoxContainer.new()
+	actions.layout_direction = I18n.direction()
+	actions.add_theme_constant_override("separation", 8)
+	actions.custom_minimum_size.y = KEY_H
 	page.add_child(actions)
-	undo_btn = _ghost("Undo", "Undo", 68)
-	undo_btn.pressed.connect(func() -> void:
-		motion.press(undo_btn)
-		undo())
-	actions.add_child(undo_btn)
-	hint_btn = _ghost("Hint", "Hint", 68)
-	hint_btn.pressed.connect(func() -> void:
-		motion.press(hint_btn)
-		hint())
-	actions.add_child(hint_btn)
-	key_btn = _key_button("Discard", "Discard", 100)
-	key_btn.pressed.connect(func() -> void:
-		motion.press(key_btn)
-		_on_key())
-	actions.add_child(key_btn)
-	knock_btn = _key_button("Knock", "Knock", 100)
-	knock_btn.pressed.connect(func() -> void:
-		motion.press(knock_btn)
-		knock())
-	actions.add_child(knock_btn)
-	scroll.resized.connect(_fit_page)
+	undo_btn = _round_button("undo", I18n.t("Undo"), undo)
+	hint_btn = _round_button("hint", I18n.t("Hint"), hint)
+	key_btn = _key_button(_on_key)
+	knock_btn = _key_button(_on_second_key)
+	for b in [undo_btn, hint_btn, key_btn, knock_btn]:
+		actions.add_child(b)
+	scroll.resized.connect(func() -> void: Language.relayout_soon(self))
 	fx_layer = _layer()
 	fx_layer.z_index = 90
 	sheet_layer = _layer()
+	sheet_layer.layout_direction = I18n.direction()
 	sheet_layer.z_index = 100
 
 
@@ -335,6 +392,22 @@ func _fit_page() -> void:
 	if scroll == null or margin == null:
 		return
 	margin.custom_minimum_size.y = maxf(0.0, scroll.size.y)
+	# Always room for two lines at full size, so that the table keeps still when the line changes.
+	status.custom_minimum_size.y = ceilf(Fit.line_height(status.get_theme_font("font"), I18n.t("Your turn: draw a card."), Fit.px(18)) * 2.0) + status.get_theme_constant("line_spacing") + 2.0
+
+
+## The height the table may take without making the page scroll.
+func table_room() -> float:
+	var rest := 0.0
+	for c in page.get_children():
+		if c != board.root:
+			rest += (c as Control).get_combined_minimum_size().y + page.get_theme_constant("separation")
+	return scroll.size.y - rest - margin.get_theme_constant("margin_top") - margin.get_theme_constant("margin_bottom")
+
+
+## Called by the language list.
+func set_language(code: String) -> void:
+	Language.switch(self, code)
 
 
 func _clear_marks() -> void:
@@ -348,6 +421,33 @@ func start_hand(n: int) -> void:
 	sheets.close_sheets()
 	hand_no = clampi(n, 1, 999999)
 	st = R.deal(hand_no)
+	swap = {}
+	dealt = [dealt[0] + R.deadwood(st["hands"][0]), dealt[1] + R.deadwood(st["hands"][1]), dealt[2] + 1]
+	_begin()
+
+
+## The finished deal again, with the hands changed over: the player's own check that the cards
+## were fair. It does not count for the game.
+func play_swapped() -> void:
+	if not can_swap():
+		return
+	sheets.close_sheets()
+	swap = {"winner": int(st["result"].get("winner", -1)), "points": int(st["result"].get("points", 0)), "level": level_played}
+	st = R.swapped(hand_no)
+	_begin()
+
+
+## A swapped hand is played against the level of the first time, or it would be no comparison.
+func playing_level() -> int:
+	return level if swap.is_empty() else int(swap["level"])
+
+
+func can_swap() -> bool:
+	return swap.is_empty() and st["phase"] == "over"
+
+
+func _begin() -> void:
+	turn_no += 1
 	undo_stack.clear()
 	_clear_marks()
 	why_text = ""
@@ -407,7 +507,7 @@ func tap_stock() -> void:
 	if busy or st["phase"] == "over":
 		return
 	if not R.can_draw(st, 0, "stock"):
-		_refuse("Discard a card first." if st["phase"] == "discard" else "Wait for your turn.")
+		_refuse(I18n.t("Discard a card first.") if st["phase"] == "discard" else I18n.t("Wait for your turn."))
 		return
 	_take("stock")
 
@@ -419,10 +519,10 @@ func tap_discard() -> void:
 		if R.can_draw(st, 0, "discard"):
 			_take("discard")
 		else:
-			_refuse("Wait for your turn.")
+			_refuse(I18n.t("Wait for your turn."))
 		return
 	if sel < 0:
-		_refuse("Pick a card to discard first.")
+		_refuse(I18n.t("Pick a card to discard first."))
 		return
 	_discard(sel)
 
@@ -454,10 +554,10 @@ func tap_card(c: int) -> void:
 	hint_card = -1
 	hint_pile = ""
 	if st["phase"] != "discard" or st["turn"] != 0:
-		_refuse("Draw a card first.", c)
+		_refuse(I18n.t("Draw a card first."), c)
 		return
 	if c == st["taken"]:
-		_refuse("You just took that card.", c)
+		_refuse(I18n.t("You just took that card."), c)
 		return
 	sel = -1 if sel == c else c
 	note = ""
@@ -476,15 +576,23 @@ func _on_key() -> void:
 		_discard(sel)
 
 
+## Knock while you play; once the hand is over, the way back to its result.
+func _on_second_key() -> void:
+	if st["phase"] == "over":
+		sheets.show_hand_end()
+	else:
+		knock()
+
+
 func _discard(c: int) -> void:
 	if not R.can_discard(st, 0, c):
-		_refuse("You just took that card.", c)
+		_refuse(I18n.t("You just took that card."), c)
 		return
 	st = R.discard(st, 0, c)
 	undo_stack.clear()
 	_clear_marks()
 	note = ""
-	coach_step = COACH.size()
+	coach_step = COACH_STEPS
 	Feedback.play("place", self)
 	persist()
 	if st["phase"] == "over":
@@ -501,12 +609,29 @@ func knock() -> void:
 	undo_stack.clear()
 	_clear_marks()
 	note = ""
-	coach_step = COACH.size()
+	coach_step = COACH_STEPS
 	_end_hand()
 
 
 func _end_hand() -> void:
 	var res: Dictionary = st["result"]
+	if swap.is_empty():
+		level_played = level
+		_count_hand(res)
+	busy = false
+	persist()
+	render()
+	sheets.show_hand_end.call_deferred()
+	if is_inside_tree():
+		get_tree().create_timer(REST_S).timeout.connect(_at_rest)
+
+
+## The one place for the system review request: a finished hand, saved, nothing moving.
+func _at_rest() -> void:
+	review.maybe_request_review(RELEASE, st["phase"] == "over")
+
+
+func _count_hand(res: Dictionary) -> void:
 	scores = R.add_score(scores, res)
 	var mw := R.match_winner(scores)
 	if mw >= 0:
@@ -518,10 +643,7 @@ func _end_hand() -> void:
 		hands_won += 1
 		if res.get("kind", "") == "gin":
 			gins += 1
-	busy = false
-	persist()
-	render()
-	sheets.show_hand_end.call_deferred()
+	review.record_completion(maxi(hands_played, review.completions() + 1))
 
 
 # ── the computer ────────────────────────────────────────────────────────────
@@ -529,22 +651,25 @@ func _ai_turn() -> void:
 	busy = true
 	render()
 	if instant or reduced_motion or not is_inside_tree():
-		_ai_play()
+		_ai_play(turn_no)
 	else:
-		get_tree().create_timer(AI_DELAY).timeout.connect(_ai_play)
+		get_tree().create_timer(AI_DELAY).timeout.connect(_ai_play.bind(turn_no))
 
 
-func _ai_play() -> void:
+func _ai_play(turn: int) -> void:
+	if turn != turn_no:
+		return
+	turn_no += 1
 	if not is_inside_tree() or st["turn"] != 1 or st["phase"] != "draw":
 		busy = false
 		render()
 		return
-	var from := AI.draw_choice(st)
+	var from := AI.draw_choice(st, playing_level())
 	var took: int = (st["discard"] as Array).back() if from == "discard" else -1
 	st = R.draw(st, 1, from)
-	var pick := AI.discard_choice(st)
+	var pick := AI.discard_choice(st, playing_level())
 	var card: int = pick["card"]
-	var said := "Computer took the %s." % R.name_of(took) if took >= 0 else "Computer drew a card."
+	var said := I18n.t("Computer took this card: %s.") % R.name_of(took) if took >= 0 else I18n.t("Computer drew a card.")
 	if pick["knock"]:
 		st = R.knock(st, 1, card)
 		board.spawn[card] = opp_anchor
@@ -600,74 +725,56 @@ func knock_ready() -> int:
 
 
 # ── render ──────────────────────────────────────────────────────────────────
-func result_line() -> String:
-	var res: Dictionary = st["result"]
-	var kind: String = res.get("kind", "")
-	var winner: int = res.get("winner", -1)
-	var pts: int = res.get("points", 0)
-	match kind:
-		"draw":
-			return "Stock ran out. No score."
-		"gin":
-			return "Gin. You score %d." % pts if winner == 0 else "Computer went gin. It scores %d." % pts
-		"knock":
-			return "You knocked and score %d." % pts if winner == 0 else "Computer knocked. It scores %d." % pts
-		"undercut":
-			return "Undercut. You score %d." % pts if winner == 0 else "Undercut. Computer scores %d." % pts
-	return "Hand over."
-
-
-func status_text() -> String:
-	if st["phase"] == "over":
-		return result_line()
-	if busy:
-		return "Computer is thinking."
-	if note != "":
-		return note
-	if coach_step < COACH.size():
-		return COACH[coach_step]
-	if hint_card >= 0:
-		return "Try the lit card."
-	if hint_pile != "":
-		return "Try the lit pile."
-	if st["phase"] == "discard":
-		if sel >= 0 and R.can_knock(st, 0, sel):
-			return "You can knock."
-		if sel < 0 and knock_ready() == 0:
-			return "You can go gin: pick a card."
-		if sel < 0 and knock_ready() > 0:
-			return "You can knock: pick a card."
-		return "Choose a card to discard."
-	return "Your turn: draw a card."
-
-
 func render() -> void:
 	if not is_inside_tree() or board == null or board.root == null or status == null or st.is_empty():
 		return
-	title_sub.text = "Hand %d · first to %d" % [hand_no, R.TARGET]
-	status.text = status_text()
-	undo_btn.disabled = not can_undo()
-	hint_btn.disabled = not my_turn()
+	title_sub.text = I18n.t("Hand %d · hands swapped") % hand_no if not swap.is_empty() else I18n.t("Hand %d · %s · to %d") % [hand_no, Talk.level_name(level), R.TARGET]
+	title_sub.accessibility_name = title_sub.text
+	Fit.text(title, title.text, 24, title.size.x)
+	Fit.text(title_sub, title_sub.text, 18, title_sub.size.x)
+	status.text = Talk.status(self)
+	status.accessibility_name = status.text
+	Fit.text(status, status.text, 18, status.size.x - 2.0, 2)
+	_enable(undo_btn, "undo", can_undo())
+	_enable(hint_btn, "hint", my_turn())
 	var over: bool = st["phase"] == "over"
 	var discarding: bool = my_turn() and st["phase"] == "discard"
 	key_btn.visible = over or discarding
-	key_btn.text = ("New game" if R.match_winner(scores) >= 0 else "Next hand") if over else "Discard"
-	key_btn.accessibility_name = key_btn.text
 	key_btn.disabled = discarding and sel < 0
+	_name_key(key_btn, (I18n.t("New game") if R.match_winner(scores) >= 0 else I18n.t("Next hand")) if over else I18n.t("Discard"))
 	var can_k: bool = discarding and sel >= 0 and R.can_knock(st, 0, sel)
-	knock_btn.visible = can_k
-	if can_k:
-		var gin: bool = R.deadwood_without(st["hands"][0], sel) == 0
-		knock_btn.text = "Gin" if gin else "Knock"
-		knock_btn.accessibility_name = "Gin, no deadwood" if gin else "Knock with %d deadwood" % R.deadwood_without(st["hands"][0], sel)
+	knock_btn.visible = can_k or over
+	if over:
+		_name_key(knock_btn, I18n.t("Show the result"))
+	elif can_k:
+		var dw := R.deadwood_without(st["hands"][0], sel)
+		_name_key(knock_btn, I18n.t("Gin") if dw == 0 else I18n.t("Knock"))
+		knock_btn.accessibility_name += ", " + I18n.t("Deadwood %d") % dw
+	var keys := 2 if knock_btn.visible else 1
+	# There is nothing to undo or hint at once the hand is over: the two keys take the whole row.
+	undo_btn.visible = not over
+	hint_btn.visible = not over
+	var room: float = (page.size.x - (0.0 if over else 2.0 * ROUND + 16.0) - 8.0 * (keys - 1)) / keys - 18.0
+	for b in [key_btn, knock_btn]:
+		Fit.text(b, b.text, 20, room, 2, KEY_H - 6.0)
 	board.place_all()
+
+
+func _enable(b: Button, kind: String, on: bool) -> void:
+	b.disabled = not on
+	(icons[kind] as Marks.Icon).set_lit(on)
+
+
+func _name_key(b: Button, text: String) -> void:
+	b.text = text
+	b.accessibility_name = text
 
 
 func face(c: int) -> CardFace:
 	if faces.has(c):
 		return faces[c]
 	var f := CardFace.new()
-	f.setup(R.RANKS[R.rank(c)], R.SUITS[R.suit(c)], look)
+	f.show_card(c, look)
 	f.pressed.connect(tap_card.bind(c))
 	board.root.add_child(f)
 	faces[c] = f
@@ -675,108 +782,13 @@ func face(c: int) -> CardFace:
 
 
 # ── QA hooks (tests, tools/qa_shot.gd, store capture) ───────────────────────
-## A fresh deterministic hand, coach done, player to move.
 func qa_reset(seed_no: int) -> void:
-	instant = true
-	scores = [0, 0]
-	coach_step = COACH.size()
-	start_hand(seed_no if seed_no % 2 == 1 else seed_no + 1)
+	QA.reset(self, seed_no)
 
 
-## Plays n of your turns through the game's own methods (draw per hint, discard per hint).
 func qa_play_moves(n: int) -> void:
-	for _i in n:
-		if not my_turn() or st["phase"] == "over":
-			break
-		var d := AI.draw_hint(st, 0)
-		if d["from"] == "discard":
-			tap_discard()
-		else:
-			tap_stock()
-		var pick := AI.discard_hint(st, 0)
-		tap_card(pick["card"])
-		if R.can_knock(st, 0, pick["card"]) and (int(pick["dw"]) <= 4 or (st["stock"] as Array).size() < 16):
-			knock()
-			return
-		_discard(pick["card"])
-
-
-func _qa_hand(codes: String) -> Array:
-	var out: Array = []
-	for code in codes.split(" ", false):
-		out.append(R.SUITS.find(code.right(1)) * 13 + R.RANKS.find(code.left(code.length() - 1)))
-	return out
-
-
-## A knock-ready table: you hold 11 cards, dropping the king leaves 6 deadwood.
-func _qa_knock_table() -> void:
-	var mine := _qa_hand("AH 2H 3H 5C 5D 5S 9S 10S JS 6D KC")
-	var theirs := _qa_hand("4H 5H 8S 8D 8C QC KD 2D 3C 9D")
-	var used := {}
-	for c in mine + theirs:
-		used[c] = true
-	var rest: Array = []
-	for c in 52:
-		if not used.has(c):
-			rest.append(c)
-	var top: int = rest.pop_back()
-	st = {"hands": [mine, theirs], "stock": rest, "discard": [top], "turn": 0, "phase": "discard",
-		"taken": -1, "result": {}, "number": hand_no}
-	undo_stack.clear()
-	_clear_marks()
+	QA.play_moves(self, n)
 
 
 func qa_mode(mode: String) -> void:
-	instant = true
-	coach_step = COACH.size()
-	match mode:
-		"launch":
-			start_hand(1)
-		"mid", "help":
-			qa_reset(7)
-			qa_play_moves(3)
-			if st["phase"] == "draw":
-				tap_stock()
-			hint()
-			if mode == "help":
-				sheets.open_help()
-		"ready":
-			qa_reset(3)
-			_qa_knock_table()
-			coach_step = COACH.size()
-			sel = -1
-			render()
-		"knock":
-			qa_reset(3)
-			_qa_knock_table()
-			sel = _qa_hand("KC")[0]
-			render()
-			knock()
-		"gin":
-			qa_reset(3)
-			_qa_knock_table()
-			st["hands"][0] = _qa_hand("AH 2H 3H 4H 5C 5D 5S 9S 10S JS KC")
-			st["hands"][1] = _qa_hand("4D 5H 8S 8D 2C QC KD 2D 3C 9D")
-			var used := {}
-			for c in st["hands"][0] + st["hands"][1]:
-				used[c] = true
-			var rest: Array = []
-			for c in 52:
-				if not used.has(c):
-					rest.append(c)
-			st["discard"] = [rest.pop_back()]
-			st["stock"] = rest
-			sel = _qa_hand("KC")[0]
-			knock()
-		"menu":
-			qa_reset(5)
-			sheets.open_menu()
-		"win":
-			scores = [92, 60]
-			qa_reset(3)
-			scores = [92, 60]
-			_qa_knock_table()
-			sel = _qa_hand("KC")[0]
-			knock()
-	instant = DisplayServer.get_name() == "headless"
-	render()
+	QA.mode(self, mode)

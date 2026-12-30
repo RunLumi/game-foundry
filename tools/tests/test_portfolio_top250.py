@@ -35,6 +35,9 @@ class PortfolioTop250Tests(unittest.TestCase):
         for r in rows:
             for field in ("game", "family", "proposed_format", "source"):
                 self.assertTrue(r[field].strip(), f"rank {r['rank']} missing {field}")
+        game_counts = Counter(r["game"].strip().casefold() for r in rows)
+        dups = {name: n for name, n in game_counts.items() if n > 1}
+        self.assertEqual(dups, {}, f"duplicate game names in top-250.csv: {dups}")
         # Ensure markdown summary matches CSV format counts
         md = TOP_250_MD.read_text(encoding="utf-8")
         self.assertIn("203 new concepts", md)
@@ -62,6 +65,19 @@ class PortfolioTop250Tests(unittest.TestCase):
             src = r["source"].strip()
             if re.fullmatch(r"IR-\d+", src):
                 self.assertIn(src, reg_ids, f"rank {r['rank']}: unknown registry id {src}")
+
+    def test_idea_registry_ids_unique_and_required_fields_present(self):
+        rows = self._load_csv(IDEA_REGISTRY)
+        self.assertGreaterEqual(len(rows), 610)
+        id_counts = Counter(r["id"].strip() for r in rows)
+        dup_ids = {rid: n for rid, n in id_counts.items() if n > 1}
+        self.assertEqual(dup_ids, {}, f"duplicate IDs in idea-registry.csv: {dup_ids}")
+        optional = {"related_existing_entries"}
+        for idx, r in enumerate(rows, start=2):
+            self.assertRegex(r["id"].strip(), r"^IR-\d+$", f"line {idx}: invalid id {r['id']!r}")
+            for field, val in r.items():
+                if field not in optional:
+                    self.assertTrue((val or "").strip(), f"line {idx} ({r['id']}): blank {field}")
 
 
 if __name__ == "__main__":

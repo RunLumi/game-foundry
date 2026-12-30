@@ -1,10 +1,31 @@
 #!/usr/bin/env bash
-# Usage: tools/run_game_tests.sh <path-to-game-dir>   (set GODOT=/path/to/Godot to override)
+# Usage: tools/run_game_tests.sh <path-to-game-dir> [all|shared|independent]
+#   (set GODOT=/path/to/Godot to override)
 # Imports the Godot project headlessly, then runs every tests/test_*.gd script.
 # Prints PASS/FAIL per script and exits non-zero if any script fails.
+#
+# all (default)  every test, in order, with one HOME: some faults only show in what an earlier
+#                test left in the save folder.
+# A slow game can list tests that touch neither the scene nor the save folder in
+# tests/independent.txt (one file name per line, # for comments). CI then uses two runners:
+# shared         every test that is not listed, in order, with one HOME
+# independent    only the listed tests, one at a time, each with its own HOME
 set -u
 GODOT="${GODOT:-/Volumes/SSD/godot-4.7.2/Godot.app/Contents/MacOS/Godot}"
 game="${1:?game dir required}"
+part="${2:-all}"
+case "$part" in all|shared|independent) ;; *) echo "UNKNOWN PART: $part (all, shared or independent)"; exit 2 ;; esac
+list="$game/tests/independent.txt"
+listed=""
+if [ "$part" != all ]; then
+  [ -f "$list" ] || { echo "NO LIST: $list"; exit 2; }
+  listed="$(sed -e 's/[[:space:]]*$//' -e '/^#/d' -e '/^$/d' "$list")"
+  [ -n "$listed" ] || { echo "EMPTY LIST: $list"; exit 2; }
+  while IFS= read -r name; do
+    [[ "$name" == test_*.gd && -f "$game/tests/$name" ]] || { echo "NO SUCH TEST: $name (in $list)"; exit 2; }
+  done <<<"$listed"
+fi
+is_listed() { grep -qxF -- "$1" <<<"$listed"; }
 # macOS ends TMPDIR with a slash. A HOME with "//" in it makes Godot open the project folder as
 # user://, so tests would neither find nor clear their saves.
 tmp="${TMPDIR:-/tmp}"
@@ -23,7 +44,12 @@ fi
 
 fail=0; total=0
 for t in "$game"/tests/test_*.gd; do
-  name="$(basename "$t")"; total=$((total + 1))
+  name="$(basename "$t")"
+  case "$part" in
+    shared) is_listed "$name" && continue ;;
+    independent) is_listed "$name" || continue; export HOME="$log_dir/home-${name%.gd}"; mkdir -p "$HOME" ;;
+  esac
+  total=$((total + 1))
   if timeout 600 "$GODOT" --headless --path "$game" --script "res://tests/$name" >"$log_dir/$name.log" 2>&1 \
      && ! grep -qE 'SCRIPT ERROR|Parse Error' "$log_dir/$name.log"; then
     echo "PASS $name"
@@ -32,5 +58,5 @@ for t in "$game"/tests/test_*.gd; do
     fail=$((fail + 1))
   fi
 done
-echo "SUMMARY $game: $((total - fail))/$total passed (logs: $log_dir)"
+echo "SUMMARY $game ($part): $((total - fail))/$total passed (logs: $log_dir)"
 [ "$fail" -eq 0 ]

@@ -3,8 +3,9 @@ extends SceneTree
 ## the deal, throw, mid, show and counted screens keep the page from scrolling, the status, disc, board,
 ## buttons and cards inside the window, buttons at least 44 px, hand cards 40 px and played cards 20 px
 ## wide, the table's groups apart (a lifted card may rise 12 px), piles clear of play and hand, tally
-## rows on the table, disc text inside the disc. Eight played cards keep 20 px each. Sheets keep their
-## buttons inside the window or a ScrollContainer that is.
+## rows on the table, each card of a row drawn above its left neighbour, disc text inside the disc.
+## Eight played cards keep 20 px each. Sheets keep their buttons inside the window or a
+## ScrollContainer that is.
 const Display = preload("res://scripts/kit/display.gd")
 const CardFace = preload("res://scripts/kit/card_face.gd")
 const SIZES := [Vector2i(320, 640), Vector2i(360, 592), Vector2i(375, 667), Vector2i(414, 896),
@@ -107,6 +108,18 @@ func _check_row(scene: Node, where: String, cards: Array, min_px: float, what: S
 		expect(pair[1] + 0.5 >= min_px, "%s: %s card %s shows %d px (at least %d)" % [where, what, scene.faces[pair[0]].accessibility_name, int(pair[1]), int(min_px)])
 
 
+## In a row each card is drawn above its left neighbour, so the rank in its top-left corner is never
+## covered. Cards share one parent: the higher z is on top, and at equal z the later sibling.
+func _check_stacking(scene: Node, where: String, cards: Array, what: String) -> void:
+	var faces: Array = cards.map(func(c: int) -> Control: return scene.faces[c])
+	faces.sort_custom(func(a: Control, b: Control) -> bool: return a.position.x < b.position.x)
+	for i in range(1, faces.size()):
+		var a: Control = faces[i - 1]
+		var b: Control = faces[i]
+		var above: bool = b.z_index > a.z_index or (b.z_index == a.z_index and b.get_index() > a.get_index())
+		expect(above, "%s: %s card %s is drawn above its left neighbour %s" % [where, what, b.accessibility_name, a.accessibility_name])
+
+
 ## Launch and table screens: page, status, disc, board, buttons, cards, overlaps, tally, disc text.
 func _check_table(scene: Node, where: String) -> void:
 	expect(scene.page.get_combined_minimum_size().y + scene.PAGE_TOP + scene.PAGE_BOTTOM <= scene.scroll.size.y + 0.5,
@@ -131,6 +144,8 @@ func _check_table(scene: Node, where: String) -> void:
 			expect(_inside(scene.faces[c].get_global_rect(), 1.0), "%s: %s card %s is inside the window" % [where, key, scene.faces[c].accessibility_name])
 	_check_row(scene, where, g["hand"], HAND_MIN_PX, "hand")
 	_check_row(scene, where, g["mid"], PLAY_MIN_PX, "played")
+	for key in ["opp", "hand", "mid"]:
+		_check_stacking(scene, where, g[key], key)
 	_check_overlaps(scene, where, g)
 	_check_tally(scene, where, g)
 	_check_disc_text(scene, where)
@@ -219,6 +234,7 @@ func _check_long_count(scene: Node, where: String) -> void:
 	scene.kept = [[], []]
 	scene.crib = []
 	scene.starter = 51
+	scene.done = []  # the screen before may have left cards here that are in this count too
 	scene.seq = LONG_COUNT.duplicate()
 	scene.total = 12
 	scene.held = []
@@ -233,6 +249,7 @@ func _check_long_count(scene: Node, where: String) -> void:
 	var shown := LONG_COUNT.all(func(c: int) -> bool: return scene.faces.has(c) and scene.faces[c].is_visible_in_tree())
 	expect(shown, "%s: all eight played cards are visible" % tag)
 	_check_row(scene, tag, LONG_COUNT, PLAY_MIN_PX, "played")
+	_check_stacking(scene, tag, LONG_COUNT, "played")
 	_check_overlaps(scene, tag, _groups(scene))
 
 

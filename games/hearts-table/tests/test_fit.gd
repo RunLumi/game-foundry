@@ -5,7 +5,8 @@ extends SceneTree
 ## and trick cards do not overlap the seat chips. On a screen with a sheet (hand, review, review_deal,
 ## last) the sheet's buttons lie inside the window or inside a ScrollContainer that does. A first
 ## launch at each size must show all 13 hand cards inside the window, below the status line and above
-## the action buttons, with the page no taller than the scroll area.
+## the action buttons, with the page no taller than the scroll area. In every hand row a card is
+## drawn above its left neighbour, so the rank in its top-left corner is never covered.
 const Display = preload("res://scripts/kit/display.gd")
 const SIZES := [Vector2i(320, 640), Vector2i(360, 592), Vector2i(375, 667), Vector2i(414, 896),
 	Vector2i(430, 932), Vector2i(768, 1024), Vector2i(1024, 768)]
@@ -117,6 +118,7 @@ func _run() -> void:
 					_check_sheet(scene, where)
 				else:
 					_check_page(scene, where)
+					_check_stacking(scene, where)
 	Display.set_large_text(false)
 	Display.clear_saved()
 	_drop_bindings(scene)
@@ -176,6 +178,23 @@ func _check_page(scene: Node, where: String) -> void:
 		if not scene.faces.has(c) or not (scene.faces[c] as Control).is_visible_in_tree():
 			continue
 		expect(_inside((scene.faces[c] as Control).get_global_rect(), ROTATION_SLACK), "%s: a hand card is inside the window" % where)
+
+
+## In each hand row the drawing order follows the x order, whatever order the cards were created in.
+## The z must rise by itself: equal z falls back to the order of the nodes. Taps ignore z and go to
+## the last node under the finger, so the nodes must stand in the same order as the cards are drawn.
+func _check_stacking(scene: Node, where: String) -> void:
+	var hand: Array = scene.hands[0]
+	var top_n: int = (hand.size() + 1) / 2
+	for row in [hand.slice(0, top_n), hand.slice(top_n)]:
+		var faces: Array = row.map(func(c: int) -> Control: return scene.faces[c])
+		faces.sort_custom(func(a: Control, b: Control) -> bool: return a.position.x < b.position.x)
+		for i in range(1, faces.size()):
+			expect(faces[i].z_index > faces[i - 1].z_index, "%s: %s is drawn above its left neighbour %s" % [where, faces[i].accessibility_name, faces[i - 1].accessibility_name])
+	for i in range(1, hand.size()):
+		expect(scene.faces[hand[i]].get_index() > scene.faces[hand[i - 1]].get_index(), "%s: a tap where %s covers %s goes to the card on top" % [where, scene.faces[hand[i]].accessibility_name, scene.faces[hand[i - 1]].accessibility_name])
+	for c in hand:
+		expect(scene.faces[c].z_index < scene.fx_layer.z_index, "%s: hand cards stay below the effects and sheets" % where)
 
 
 ## A screen with a sheet: the sheet's buttons lie inside the window or inside a ScrollContainer that does.
