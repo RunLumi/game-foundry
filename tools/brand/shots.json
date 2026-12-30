@@ -671,20 +671,36 @@
  ],
  "ten-pair-table": [
   [
-   "launch",
-   "No timer, no ads"
+   "mid",
+   "Hints that lead to a win"
   ],
   [
-   "mid",
-   "Hints show the move"
+   "wrap",
+   "See how two tiles meet"
+  ],
+  [
+   "blocked",
+   "See which tile is in the way"
+  ],
+  [
+   "back",
+   "Stuck? Go back to where you can win"
+  ],
+  [
+   "win",
+   "Every pair becomes a brick"
+  ],
+  [
+   "daily",
+   "A new board every day"
   ],
   [
    "help",
    "Rules one tap away"
   ],
   [
-   "win",
-   "Clear the board"
+   "language",
+   "76 languages"
   ]
  ],
  "crazy-eights-table": [

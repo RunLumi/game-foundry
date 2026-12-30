@@ -4,7 +4,7 @@ extends SceneTree
 ## mark on the board (tile, picked tile, hint outline, empty slot, adds left, used add, spare add);
 ## "Why?" says no hint yet, then explains the last hint; Close hides the sheet and gives focus
 ## back to the Help button.
-const KEY_TEXTS := ["Tile:", "Picked tile", "Hint outline", "Empty slot", "Add left", "ring is an add used", "Spare add"]
+const KEY_TEXTS := ["Tile:", "Picked tile", "Dashed ring", "Thick ring", "Empty slot", "Circles", "Diamond", "Go back"]
 const NO_HINT := "No hint used yet."
 var checks := 0
 var failures := 0
@@ -74,7 +74,7 @@ func _run() -> void:
 	for node in scene.get_tree().get_nodes_in_group("help_key"):
 		if sheet != null and sheet.is_ancestor_of(node):
 			names.append(str((node as Control).accessibility_name))
-	expect(names.size() >= 6, "the key has an entry for every mark (%d)" % names.size())
+	expect(names.size() >= 8, "the key has an entry for every mark (%d)" % names.size())
 	for wanted in KEY_TEXTS:
 		var found := false
 		for item in names:

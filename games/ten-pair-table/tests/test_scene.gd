@@ -81,7 +81,7 @@ func _run() -> void:
 	expect(R.remaining(scene.st) == 24 and (scene.st["cells"] as Array) == cells and not scene.can_undo(), "undo takes the pair back exactly")
 	# Hint.
 	scene.hint()
-	expect(scene.hint_a >= 0 and R.can_pair(scene.st["cells"], scene.hint_a, scene.hint_b) and scene.why_text != "", "the hint names a legal pair and why: %s" % scene.why_text)
+	expect(scene.hint_a >= 0 and R.can_pair(scene.st["cells"], scene.hint_a, scene.hint_b) and scene.why_text() != "", "the hint names a legal pair and why: %s" % scene.why_text())
 	expect(scene.board.tile_at(scene.hint_a).hinted and scene.board.tile_at(scene.hint_b).hinted, "both hinted tiles are marked")
 	# Add rows.
 	var n0 := R.remaining(scene.st)
