@@ -94,6 +94,21 @@ class PortfolioTop250Tests(unittest.TestCase):
             for field in required:
                 self.assertTrue((r[field] or "").strip(), f"line {idx} ({r['id']}): blank {field}")
 
+    def test_launch_snapshot_csv_is_valid(self):
+        rows = self._load_csv(ROOT / "docs/portfolio/launch-snapshot-2026-12-23.csv")
+        self.assertGreaterEqual(len(rows), 16)
+        projects = [r["project"].strip() for r in rows]
+        self.assertEqual(len(projects), len(set(projects)), "duplicate project in launch snapshot")
+        allowed_scopes = {"Game Foundry", "App Foundry", "Separate project"}
+        for idx, r in enumerate(rows, start=2):
+            proj = r["project"].strip()
+            scope = r["scope"].strip()
+            self.assertIn(scope, allowed_scopes, f"line {idx} ({proj}): unexpected scope {scope!r}")
+            self.assertGreaterEqual(int(r["free_2w"]), 0, f"line {idx} ({proj}): negative free_2w")
+            self.assertGreaterEqual(int(r["photo"]), 1, f"line {idx} ({proj}): invalid photo index")
+            if scope == "Game Foundry":
+                self.assertTrue((ROOT / "games" / proj).is_dir(), f"line {idx}: missing games/{proj}")
+
 
 if __name__ == "__main__":
     unittest.main()
