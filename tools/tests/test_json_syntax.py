@@ -16,7 +16,7 @@ class JsonSyntaxTests(unittest.TestCase):
             text=True,
         )
         files = [line for line in out.splitlines() if line.strip()]
-        self.assertGreaterEqual(len(files), 6600)
+        self.assertGreaterEqual(len(files), 6999)
         invalid: list[str] = []
         for rel in files:
             path = ROOT / rel
