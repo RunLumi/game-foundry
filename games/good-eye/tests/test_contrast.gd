@@ -35,8 +35,16 @@ func _run() -> void:
 		await process_frame
 	var low := Display.contrast_failures(scene, NORMAL, LARGE)
 	expect(low.is_empty(), "text contrast >= %.1f:1 (large %.1f:1); low: %s" % [NORMAL, LARGE, "; ".join(low)])
+	# Each open sheet, at normal contrast, is checked on its own.
+	for sheet in ["menu", "map", "help", "eye"]:
+		await _open_sheet(scene, sheet)
+		var sheet_low := Display.contrast_failures(scene.sheets.sheet_layer, NORMAL, LARGE)
+		expect(sheet_low.is_empty(), "%s sheet: text contrast >= %.1f:1; low: %s" % [sheet, NORMAL, "; ".join(sheet_low)])
+		scene.sheets.close_all()
+		await process_frame
 	Display.set_high_contrast(true)
 	Display.apply(scene)
+
 	await process_frame
 	var high := Display.contrast_failures(scene, HIGH, HIGH)
 	expect(high.is_empty(), "High contrast reaches %.1f:1; low: %s" % [HIGH, "; ".join(high)])
@@ -50,3 +58,17 @@ func _run() -> void:
 	Display.clear_saved()
 	print("contrast checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures > 0 else 0)
+
+## Opens one of the sheets over the page by name (menu, map, help or eye).
+func _open_sheet(scene: Node, sheet: String) -> void:
+	match sheet:
+		"menu":
+			scene.sheets.open_menu()
+		"map":
+			scene.sheets.open_map()
+		"help":
+			scene.sheets.open_help()
+		_:
+			scene.sheets.open_eye()
+	for i in range(4):
+		await process_frame

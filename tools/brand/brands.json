@@ -231,6 +231,23 @@
       "path": "games/yatzy-veranda/fonts/Nunito-Variable.ttf"
     }
   },
+  "good-eye": {
+    "name": "Good Eye",
+    "tagline": "Cut it in half by eye",
+    "icon": "",
+    "bg": "#0A33F0",
+    "bg2": "#0626B8",
+    "ink": "#FFFFFF",
+    "muted": "#DDE4FF",
+    "accent": "#FF6A55",
+    "display": {
+      "path": "games/good-eye/fonts/BricolageGrotesque-Variable.ttf",
+      "weight": 800
+    },
+    "text": {
+      "path": "games/good-eye/fonts/Commissioner-Variable.ttf"
+    }
+  },
   "tangram-atelier": {
     "name": "Tangram Atelier",
     "tagline": "Seven pieces, 36 figures",

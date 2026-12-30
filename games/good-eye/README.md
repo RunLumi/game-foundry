@@ -1,19 +1,21 @@
-# Good Eye — playable Godot prototype
+# Good Eye
 
 > **Telemetry:** Configured native releases send minimal first-party usage statistics (such as app opens, sessions and active days) to count monthly active installs (a proxy for MAU). Collection is on by default with a Settings off switch; builds without telemetry configuration, Web exports and forks send nothing. No user content is sent. See [Game Foundry telemetry policy](../../docs/TELEMETRY.md).
 
-**Status: original offline-first visual-game prototype for user research; not an App Store launch.** See [experiment evidence](../../docs/research/global-45plus-top-three-games-2026-11-21.md), [design](DESIGN.md) and the [playtest protocol](../../docs/playtest.md).
+**Status: live on the App Store and Google Play (1.0); 1.1.0 is this version. Demand and age fit are not validated.** See [experiment evidence](../../docs/research/global-45plus-top-three-games-2026-11-21.md), [design](DESIGN.md) and the [playtest protocol](../../docs/playtest.md).
 
 ## Play
 
-1. Open `games/good-eye/project.godot` in **Godot 4.7.2 stable** (standard GDScript) and press **F5**.
-2. Tap the large shape where you want the cut line. Use **Move − / Turn − / Turn + / Move +** to fine-tune it. Practice gives a short direction cue. Levels and Daily Five keep the first cut unhinted. On a keyboard use arrows and Enter.
-3. Press **Cut shape**. See area A, area B, percentage-point error and a cut accuracy score (100 = perfect). Percentages stay hidden before cutting.
-4. **Levels** is the first screen. It has 200 fixed original shapes that unlock in order. Each level has a target, shown as "within X points of an even split", and a cut passes when it is within that target. Retry as often as you like; **Next level** opens after a pass. **Practice** lets you retry an identical seeded shape or advance to a new one. **Daily five** offers five reproducible UTC-day shapes and locks each first-attempt score. Progress, including every level's best result, saves locally.
+1. Open `games/good-eye/project.godot` in **Godot 4.7.2 stable** and press **F5**.
+2. Draw a line across the paper. A tap slides it, a handle turns it, the keys step it, Undo takes changes back.
+3. Press **Cut**. Both pieces show their share; inside the target the next board opens and the slice you missed appears beside the true half.
+4. The menu has the map of the 200 boards, **Daily five**, **Practice**, **Your eye**, settings and 76 languages. "?" explains every sign. Keyboard: arrows, Enter, Backspace (undo), Escape.
 
-Level shapes start as triangles and grow to twelve irregular sides. Rectangles and long, thin shapes appear along the way. Targets tighten in steps from 4.0 to 1.5 points.
+Progress is saved on the device (`user://good_eye_progress_v1.json`, the same file as before 1.1.0). A web build accepts `?seed=12345` and opens that shape in Practice.
 
-A web build accepts `?seed=12345` in its URL to open the same challenge in practice mode. The Share button prepares a seeded link **only when the Web export is hosted**; a local file, copied localhost address, or downloaded GitHub Actions artifact does not automatically provide a public shareable site. Clipboard access depends on host browser permissions. No detailed gameplay analytics, account, ads, purchases or backend are included.
+Languages: edit `i18n/ui/<locale>.json`, then `python3 tools/i18n_build.py` (`--check` only validates) and, after Chinese changes, `tools/make_cjk_fonts.py`. All 75 translations are machine drafts, native review pending.
+
+Captures: `tools/qa_shot.gd` with a mode from `scripts/qa.gd`, for example `pass23`, `de+map47`, `large+aim128`.
 
 ## Test
 

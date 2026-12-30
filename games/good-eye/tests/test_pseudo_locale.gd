@@ -8,6 +8,8 @@ extends SceneTree
 ##      lists it as board content in `localization_exempt()` (names, puzzle words);
 ##   2. nothing runs past the visible width, and buttons stay at least 44 pt tall;
 ##   3. no horizontal scroll bar appears.
+## The page and each open sheet (menu, map, help, eye) are checked, with and without Larger text.
+## Changed later: the game name "Good Eye" is exempt (brand, same in every language).
 const Display = preload("res://scripts/display.gd")
 const TABLE := "res://i18n/strings.csv"
 const MIN_BUTTON := 44.0
@@ -77,14 +79,43 @@ func _wordy(text: String) -> bool:
 	return regex.search(text) != null
 
 
+## The game's name is the same in every language (product identity); it is not in the table.
+
+
 func _check_scene(label: String) -> void:
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(scene)
 	for i in range(6):
 		await process_frame
+	# The scene sets the device language when it starts; the pseudo-locale comes after that.
+	TranslationServer.set_locale("zz")
+	scene.relocalize()
+	for i in range(6):
+		await process_frame
+	await _check_page(scene, label + " page")
+	for sheet in ["menu", "map", "help", "eye"]:
+		match sheet:
+			"menu":
+				scene.sheets.open_menu()
+			"map":
+				scene.sheets.open_map()
+			"help":
+				scene.sheets.open_help()
+			_:
+				scene.sheets.open_eye()
+		for i in range(4):
+			await process_frame
+		await _check_page(scene, "%s %s sheet" % [label, sheet])
+		scene.sheets.close_all()
+		await process_frame
+	scene.queue_free()
+	await process_frame
+
+
+func _check_page(scene: Node, label: String) -> void:
 	var exempt: Array = []
 	if scene.has_method("localization_exempt"):
-		exempt = scene.call("localization_exempt")
+		exempt.append_array(scene.call("localization_exempt"))
 	var width := root.get_visible_rect().size.x
 	var untranslated: PackedStringArray = []
 	var wide: PackedStringArray = []
@@ -111,8 +142,6 @@ func _check_scene(label: String) -> void:
 	expect(short.is_empty(), "%s: buttons stay %d pt tall: %s" % [label, int(MIN_BUTTON), ", ".join(short)])
 	for node in scene.find_children("*", "ScrollContainer", true, false):
 		expect(not (node as ScrollContainer).get_h_scroll_bar().visible, "%s: no horizontal scrolling (%s)" % [label, node.name])
-	scene.queue_free()
-	await process_frame
 
 
 func _run() -> void:

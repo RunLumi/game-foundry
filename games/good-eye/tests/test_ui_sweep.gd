@@ -3,15 +3,25 @@ extends SceneTree
 ##   - every visible, enabled button is at least 44 x 44 pt at phone width;
 ##   - at 375x667, 414x896, 430x932, iPad portrait and landscape, and phone
 ##     landscape, with Larger text off and on, nothing sticks out past the right
-##     edge and nothing needs horizontal scrolling;
+##     edge and nothing needs horizontal scrolling, on the page and on the menu,
+##     map and help sheets;
+##   - on boards 1 and 200 at 375x667 and 414x896 (normal text), no visible control
+##     passes the bottom edge and the page needs no vertical scrolling;
 ##   - 3,000 random taps on visible buttons (including rapid repeats) leave the
 ##     game running, and a fresh scene still loads the saved progress.
 const Display = preload("res://scripts/display.gd")
+const Save = preload("res://scripts/local_store.gd")
 const MIN_PT := 44.0
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896), Vector2i(430, 932),
 	Vector2i(1024, 1366), Vector2i(1366, 1024), Vector2i(844, 390)]
+const PHONES := [Vector2i(375, 667), Vector2i(414, 896)]
+const SHEETS := ["menu", "map", "help"]
 const FUZZ_TAPS := 3000
 const SKIP_TEXT := ["Copy challenge", "Share"]
+## Files this test writes, removed before and after the run.
+const WRITTEN := [Save.SAVE_PATH, Save.SAVE_PATH + ".tmp", "user://display.json", "user://settings.json",
+	"user://hints.json", "user://daily.json", "user://daily_board.json", "user://daily_board.json.tmp",
+	"user://milestones.json", "user://eye_log.json", "user://feedback.json"]
 var checks: int = 0
 var failures: int = 0
 
@@ -24,7 +34,7 @@ func expect(ok: bool, message: String) -> void:
 
 
 func _initialize() -> void:
-	var watchdog := create_timer(90.0)
+	var watchdog := create_timer(150.0)
 	watchdog.timeout.connect(func() -> void:
 		push_error("ui sweep watchdog")
 		quit(1))
@@ -45,16 +55,76 @@ func _settle(frames: int = 4) -> void:
 		await process_frame
 
 
-## Random taps may open today's board; leave no open daily board for later tests.
-func _clear_daily_board() -> void:
-	for path in ["user://daily_board.json", "user://daily_board.json.tmp"]:
+func _clean() -> void:
+	for path in WRITTEN:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
+## Opens a sheet by name over the page.
+func _open_sheet(scene: Node, sheet: String) -> void:
+	match sheet:
+		"menu":
+			scene.sheets.open_menu()
+		"map":
+			scene.sheets.open_map()
+		_:
+			scene.sheets.open_help()
+	await _settle(4)
+
+
+## Visible controls that stick out past the right edge of the viewport, as text.
+func _past_right(scene: Node, under: Node, width: float) -> Array[String]:
+	var out: Array[String] = []
+	for node in under.find_children("*", "Control", true, false):
+		var c := node as Control
+		if not c.is_visible_in_tree() or c.size.x <= 0.0 or c is ScrollBar:
+			continue
+		if c.get_global_rect().end.x > width + 1.0:
+			out.append("%s %s ends at %d" % [c.get_class(), c.name, int(c.get_global_rect().end.x)])
+	return out
+
+
+func _horizontal_bar(under: Node) -> bool:
+	for sc in under.find_children("*", "ScrollContainer", true, false):
+		if (sc as ScrollContainer).get_h_scroll_bar().visible:
+			return true
+	return false
+
+
+## Visible page controls that pass the bottom edge of the viewport (sheets excluded).
+func _past_bottom(scene: Node) -> Array[String]:
+	var out: Array[String] = []
+	var height: float = scene.get_viewport().get_visible_rect().size.y
+	for node in scene.find_children("*", "Control", true, false):
+		var c := node as Control
+		if not c.is_visible_in_tree() or c.size.y <= 0.0 or scene.sheets.sheet_layer.is_ancestor_of(c):
+			continue
+		if c.get_global_rect().end.y > height + 1.0:
+			out.append("%s \"%s\" ends at %d" % [c.get_class(), str(c.get("text")).left(20) if c.get("text") != null else c.name, int(c.get_global_rect().end.y)])
+	return out
+
+
+## The page column needs no vertical scrolling when its minimum height fits the scroll area.
+func _page_fits(scene: Node) -> String:
+	for child in scene.get_children():
+		if child is ScrollContainer:
+			var need: float = (child as ScrollContainer).get_child(0).get_combined_minimum_size().y
+			if need > (child as Control).size.y + 1.0:
+				return "needs %d pt, has %d pt" % [int(need), int((child as Control).size.y)]
+	return ""
+
+
+## Board `level` open on the page, every earlier board passed so that it is reachable.
+func _open_board(scene: Node, level: int) -> void:
+	for i in range(level):
+		scene.state["level_best"][i] = 0.0
+	scene.open_level(level)
+
+
 func _run() -> void:
+	_clean()
 	Display.clear_saved()
-	_clear_daily_board()
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	root.size = Vector2i(390, 844)
 	root.add_child(scene)
@@ -68,7 +138,7 @@ func _run() -> void:
 			small.append("%s \"%s\" %dx%d" % [b.get_class(), str(b.get("text")).left(20), int(s.x), int(s.y)])
 	expect(small.is_empty(), "buttons are at least 44x44 pt; small: %s" % ", ".join(small))
 
-	# U5: size sweep, Larger text off and on.
+	# U5: size sweep, Larger text off and on, for the page and for each sheet.
 	for large in [false, true]:
 		Display.set_large_text(large)
 		Display.apply(scene)
@@ -77,23 +147,36 @@ func _run() -> void:
 			await _settle(3)
 			# Stretch "expand" scales the canvas, so compare in canvas units.
 			var width: float = scene.get_viewport().get_visible_rect().size.x
-			var out: Array[String] = []
-			for node in scene.find_children("*", "Control", true, false):
-				var c := node as Control
-				if not c.is_visible_in_tree() or c.size.x <= 0.0 or c is ScrollBar:
-					continue
-				if c.get_global_rect().end.x > width + 1.0:
-					out.append("%s %s ends at %d" % [c.get_class(), c.name, int(c.get_global_rect().end.x)])
-			var hbar := false
-			for sc in scene.find_children("*", "ScrollContainer", true, false):
-				hbar = hbar or (sc as ScrollContainer).get_h_scroll_bar().visible
 			var label := "%dx%d%s" % [size.x, size.y, " large text" if large else ""]
+			var out := _past_right(scene, scene, width)
 			expect(out.is_empty(), "%s: nothing past the right edge; %s" % [label, ", ".join(out.slice(0, 5))])
-			expect(not hbar, "%s: no horizontal scrolling" % label)
+			expect(not _horizontal_bar(scene), "%s: no horizontal scrolling" % label)
+			for sheet in SHEETS:
+				await _open_sheet(scene, sheet)
+				var sheet_out := _past_right(scene, scene.sheets.sheet_layer, width)
+				expect(sheet_out.is_empty() and not _horizontal_bar(scene.sheets.sheet_layer),
+					"%s, %s sheet: nothing past the right edge, no horizontal scrolling; %s" % [label, sheet, ", ".join(sheet_out.slice(0, 5))])
+				scene.sheets.close_all()
+				await _settle(2)
 	Display.set_large_text(false)
 	Display.apply(scene)
 	root.size = Vector2i(390, 844)
 	await _settle(3)
+
+	# Boards 1 and 200 on the phone sizes, normal text: nothing past the bottom, no scrolling needed.
+	for level in [0, 199]:
+		_open_board(scene, level)
+		for size in PHONES:
+			root.size = size
+			await _settle(4)
+			var label := "board %d at %dx%d" % [level + 1, size.x, size.y]
+			var below := _past_bottom(scene)
+			expect(below.is_empty(), "%s: nothing past the bottom edge; %s" % [label, ", ".join(below.slice(0, 5))])
+			var short := _page_fits(scene)
+			expect(short.is_empty(), "%s: the page fits without scrolling (%s)" % [label, short])
+	root.size = Vector2i(390, 844)
+	await _settle(2)
+	_open_board(scene, 0)
 
 	# F2 / T3: random taps, including double taps, never wedge the game.
 	var rng := RandomNumberGenerator.new()
@@ -127,6 +210,6 @@ func _run() -> void:
 	again.queue_free()
 	await _settle(2)
 	Display.clear_saved()
-	_clear_daily_board()
+	_clean()
 	print("ui sweep checks=%d failures=%d taps=%d" % [checks, failures, taps])
 	quit(1 if failures > 0 else 0)

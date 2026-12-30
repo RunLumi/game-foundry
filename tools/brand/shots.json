@@ -317,6 +317,40 @@
    "76 languages"
   ]
  ],
+ "good-eye": [
+  [
+   "aim7",
+   "Can you cut it exactly in half?"
+  ],
+  [
+   "pass7",
+   "See the slice you missed"
+  ],
+  [
+   "aim95",
+   "200 boards, no timer"
+  ],
+  [
+   "eye",
+   "Which way does your eye lean?"
+  ],
+  [
+   "daily1",
+   "Five new shapes every day"
+  ],
+  [
+   "map47",
+   "Open any board you reached"
+  ],
+  [
+   "hint35",
+   "A hint that points, not solves"
+  ],
+  [
+   "large+aim128",
+   "Larger text, 76 languages"
+  ]
+ ],
  "tangram-atelier": [
   [
    "study",
