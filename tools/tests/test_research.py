@@ -77,6 +77,31 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(72, len(all_solutions))
         self.assertEqual(1, len(matching(all_solutions)))
 
+    def test_game_catalog_snapshot_is_valid(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        path = root / "docs/research/game-catalog-2026-12-18.csv"
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertGreaterEqual(len(rows), 93)
+        games = [r["game"].strip() for r in rows]
+        self.assertEqual(len(games), len(set(games)), "duplicate game in game-catalog CSV")
+        count_cols = (
+            "design_md",
+            "en_us_json",
+            "icon_1024",
+            "play_banner",
+            "raw_png",
+            "framed_png",
+            "framed_play_png",
+            "review_trigger_doc",
+        )
+        for idx, r in enumerate(rows, start=2):
+            slug = r["game"].strip()
+            self.assertTrue((root / "games" / slug).is_dir(), f"line {idx}: missing games/{slug}")
+            self.assertIn(r["engine"].strip(), {"Godot", "Unity"}, f"line {idx} ({slug}): bad engine")
+            for col in count_cols:
+                self.assertTrue(r[col].strip().isdigit(), f"line {idx} ({slug}): non-digit {col}={r[col]!r}")
+
 
 if __name__ == "__main__":
     unittest.main()
