@@ -1,0 +1,40 @@
+# Mind the Piano concept art: prompts (Codex built-in image generation, 2026-12-31)
+
+## icon-v1
+Square, full bleed, 1024x1024. Seen from straight above, like an architect's plan made real: one glossy black grand piano fills about 70 percent of the square, tilted about 12 degrees, wedged in an open doorway between two thick dark-teal walls. The piano's outline is unmistakable: straight side on the left, one flowing curve on the right, a gold iron frame with strings visible in the open case, a clean row of ivory keys along the lower edge with a thin red felt line above them. Warm honey oak parquet in the room below, pale celadon plaster beyond the door. One soft light from the upper left, one long soft shadow. Bold simple shapes that read at 60 pixels, rich tactile miniature-model photography, no other furniture.
+
+## header-v1
+Wide landscape, 1536x1024. A finely made miniature apartment without a ceiling, seen from a steep three-quarter angle: dark-teal walls, honey oak parquet. On the RIGHT two thirds: a crowded living room with a moss-green sofa, a brick-red corner sofa, a mustard armchair, a walnut bookcase, a potted plant and a gramophone, and among them, clearly the hero, one glossy black grand piano with a gold frame and ivory keys, just starting to roll through an open double door on the right. The LEFT 40 percent is calm: only bare parquet and a plain dark-teal wall in soft shadow, no furniture, because a title will be set there. Warm afternoon light through an unseen window, tactile scale-model photography, dry humour, tidy, unhurried.
+
+Rules for both: no words, no letters, no numerals, no people or hands, no logo, no border, no phone, no watermark. Original composition.
+
+# App Store banners (2026-12-31)
+
+## header-a
+Extra-wide cinematic landscape, the widest format and largest size available. A finely crafted miniature flat without a ceiling, seen from high above at a steep angle. EXACTLY IN THE CENTRE, small enough to have generous room on every side: one glossy black grand piano with a gold frame and ivory keys, halfway through an open white double door in a dark-teal wall, one long soft shadow. To the far left and far right the scene simply continues: honey oak parquet, a moss-green sofa, a brick-red corner sofa, a mustard armchair, a walnut bookcase, a potted plant, a gramophone, a bed with a blue blanket. Warm late-afternoon light in long bars across the floor. Tactile scale-model photography, rich colour, dry humour, quiet and tidy. Nothing important near the edges.
+
+## header-b
+Extra-wide cinematic landscape, the widest format and largest size available. Seen from straight above like an architect's plan made real: honey oak parquet fills the whole picture edge to edge. EXACTLY IN THE CENTRE, fairly small with generous empty floor around it: one glossy black grand piano, lid open, gold frame and strings, ivory keys, rolling to the right. Behind it, from the left, the furniture it has just squeezed past stands pushed aside in a neat puzzle: moss-green sofa, brick-red corner sofa, mustard armchair, blue bed, walnut bookcase, round plates on a table, a potted plant. From the piano to the right, five fine curved lines like a stave of music are inlaid in brass in the wooden floor and run out of the picture. One soft light from the upper left. Tactile miniature-model photography, elegant, calm.
+
+## search-a
+Landscape 3:2, largest size available. Seen from straight above: a square room with thick dark-teal walls and an oak parquet floor, packed like a sliding block puzzle with miniature furniture that fits together edge to edge: moss-green sofa, brick-red corner sofa, mustard armchair, blue bed, walnut bookcase with coloured books, table with plates. IN THE CENTRE, clearly the largest and brightest thing: one glossy black grand piano with gold frame and ivory keys, wedged between them, with one open white double door just to its right and warm light coming in. The room sits in the middle of the picture with a plain dark-teal border around it. Bold shapes that read at thumbnail size. Tactile miniature-model photography.
+
+## search-b
+Landscape 3:2, largest size available. A steep three-quarter view into a crowded miniature living room without a ceiling. IN THE CENTRE, large and unmistakable: one glossy black grand piano with a gold frame and ivory keys, stuck fast between a moss-green sofa and a brick-red corner sofa, with an open white double door and golden evening light directly behind it. Mustard armchair, walnut bookcase, gramophone and a potted plant close in from the sides. Dark-teal walls, oak parquet. Comic tension, warm light, rich colour, tactile scale-model photography, bold shapes that read at thumbnail size.
+
+Rules for all four: no words, no letters, no numerals, no people, no hands, no animals, no logo, no border graphics, no phone, no watermark. Exactly one piano. Original composition.
+
+Compared side by side: header-b (the brass stave in the floor) and search-a (the room as a puzzle) were chosen; in header-b the piano is too small for a focal point. Refined:
+
+## header-c
+Extra-wide cinematic landscape, about 2.4 to 1, largest size available. Seen from straight above like an architect's plan made real: warm honey oak parquet fills the whole picture edge to edge. EXACTLY IN THE CENTRE and LARGE, about half as tall as the picture: one glossy black grand piano seen from directly above, lid open, gold iron frame and strings gleaming, a clean row of ivory keys on its right-hand side. From the keys to the right edge five fine parallel curved brass lines, like a stave of music, are inlaid flush in the wood and flow in one slow wave out of the picture. On the left, close behind the piano, the furniture it has just squeezed past stands neatly pushed together like puzzle pieces, seen from directly above: a moss-green sofa, a brick-red corner sofa, a mustard armchair, a bed with a blue blanket, a walnut bookcase with coloured books. One soft light from the upper left, long gentle shadows. Tactile miniature-model photography, elegant, calm, rich contrast between black lacquer and golden wood.
+
+## header-d
+Extra-wide cinematic landscape, about 2.4 to 1, largest size available. A steep view from above onto one continuous honey oak parquet floor. EXACTLY IN THE CENTRE and LARGE, about 60 percent as tall as the picture: one glossy black grand piano, lid open, gold frame glowing, ivory keys towards the viewer, rolling out through a wide open white double door set in a low dark-teal wall that crosses the picture from top to bottom just left of the middle. Left of the wall: a crowded room in warm lamplight, moss-green sofa, brick-red corner sofa, mustard armchair, walnut bookcase, blue bed, packed edge to edge. Right of the wall: calm empty parquet in evening sun, with five fine curved brass lines like a stave of music inlaid in the floor, flowing from the piano out of the picture. Tactile miniature-model photography, rich colour, quiet joy.
+
+Rules for both: no words, no letters, no numerals, no people, no hands, no animals, no logo, no border graphics, no phone, no watermark. Exactly one piano. Original composition.
+
+Chosen: header-c. Its piano is taller than Apple's safe area, so the same picture was made again from further away:
+
+## header-e (edit of header-c)
+Use the attached picture as the approved concept and make the same picture again with the camera pulled straight up by about 30 percent, so that everything is smaller and more parquet shows on all sides. Same style, same materials, same light, same objects, same places: the grand piano seen from directly above EXACTLY in the centre of the picture, now only about 36 percent as tall as the picture; the neatly packed furniture close behind it on the left; the five fine curved brass lines inlaid in the floor flowing from the keyboard to the right edge. Extra-wide landscape, about 2.4 to 1, largest size available. No words, no letters, no numerals, no people, no hands, no animals, no logo, no border graphics, no watermark. Exactly one piano.
