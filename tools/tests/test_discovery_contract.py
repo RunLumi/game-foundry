@@ -143,6 +143,30 @@ class DiscoveryContractTests(unittest.TestCase):
                         issues.append(f"{slug}: intents[{idx}].metadata_file missing: {meta_file}")
         self.assertEqual(issues, [])
 
+    def test_portfolio_intents_registry_slugs_and_statuses_are_valid(self):
+        import csv
+        from collections import Counter
+
+        reg_path = ROOT / module.REGISTRY
+        with reg_path.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertGreaterEqual(len(rows), 103)
+        slug_counts = Counter((r.get("game_slug") or "").strip() for r in rows)
+        dup_slugs = {slug: n for slug, n in slug_counts.items() if n > 1}
+        self.assertEqual(dup_slugs, {}, f"duplicate game_slug entries in {module.REGISTRY}: {dup_slugs}")
+        allowed_statuses = {"hypothesis", "unassigned", "researched", "measured", "verified"}
+        issues = []
+        for idx, r in enumerate(rows, start=2):
+            slug = (r.get("game_slug") or "").strip()
+            if not slug or not (ROOT / "games" / slug).is_dir():
+                issues.append(f"line {idx}: missing games/{slug} directory")
+            status = (r.get("evidence_status") or "").strip()
+            if status not in allowed_statuses:
+                issues.append(f"line {idx} ({slug}): unexpected evidence_status {status!r}")
+            if not (r.get("research_queue") or "").strip():
+                issues.append(f"line {idx} ({slug}): empty research_queue")
+        self.assertEqual(issues, [])
+
 
 if __name__ == "__main__":
     unittest.main()
