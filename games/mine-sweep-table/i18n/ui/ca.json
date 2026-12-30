@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Usa els colors de text més intensos per llegir millor.",
   "Share anonymous usage statistics": "Comparteix estadístiques d'ús anònimes",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia recomptes anònims d'obertures de l'app i de temps de joc al nostre propi servidor. Desactiva-ho per deixar d'enviar-los i esborrar-los d'aquest dispositiu.",
-  "Privacy policy": "Política de privadesa"
+  "Privacy policy": "Política de privadesa",
+  "Classic": "Clàssic",
+  "Expert": "Expert",
+  "Show the whole board": "Mostra tot el tauler",
+  "Back to large squares": "Torna a les caselles grans",
+  "Laying out the board.": "Preparant el tauler.",
+  "Tap a spot to go there.": "Toca un punt per anar-hi.",
+  "Drag to move the board.": "Arrossega per moure el tauler.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Botó del mapa, en taulers grans: mostra tot el tauler; toca un punt per anar-hi",
+  "Large boards: drag to move, pinch to change the size of the squares": "Taulers grans: arrossega per moure, pinça per canviar la mida de les caselles"
 }

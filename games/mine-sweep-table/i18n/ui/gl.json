@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Usa as cores de texto máis fortes para ler mellor.",
   "Share anonymous usage statistics": "Compartir estatísticas de uso anónimas",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envía recontos anónimos de aperturas da app e do tempo de xogo ao noso propio servidor. Desactívao para deixar de envialos e borralos deste dispositivo.",
-  "Privacy policy": "Política de privacidade"
+  "Privacy policy": "Política de privacidade",
+  "Classic": "Clásico",
+  "Expert": "Experto",
+  "Show the whole board": "Ver o taboleiro completo",
+  "Back to large squares": "Volver ás casillas grandes",
+  "Laying out the board.": "Preparando o taboleiro.",
+  "Tap a spot to go there.": "Toca un punto para ir alí.",
+  "Drag to move the board.": "Arrastra para desprazar.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Botón do mapa, en taboleiros grandes: mostra o taboleiro completo; toca un punto para ir alí",
+  "Large boards: drag to move, pinch to change the size of the squares": "Taboleiros grandes: arrastra para mover, pinza para cambiar o tamaño das casillas"
 }

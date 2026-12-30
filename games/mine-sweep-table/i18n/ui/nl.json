@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Gebruikt de sterkste tekstkleuren voor makkelijker lezen.",
   "Share anonymous usage statistics": "Anonieme gebruiksstatistieken delen",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Stuurt anonieme tellingen van app-starts en speeltijd naar onze eigen server. Zet het uit om het versturen te stoppen en ze van dit apparaat te wissen.",
-  "Privacy policy": "Privacybeleid"
+  "Privacy policy": "Privacybeleid",
+  "Classic": "Klassiek",
+  "Expert": "Expert",
+  "Show the whole board": "Toon het hele bord",
+  "Back to large squares": "Terug naar grote vakjes",
+  "Laying out the board.": "Het bord wordt opgebouwd.",
+  "Tap a spot to go there.": "Tik op een plek om erheen te gaan.",
+  "Drag to move the board.": "Sleep om het bord te verplaatsen.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Kaartknop, op grote borden: toont het hele bord; tik op een plek om erheen te gaan",
+  "Large boards: drag to move, pinch to change the size of the squares": "Grote borden: slepen om te verplaatsen, knijpen om de grootte van de vakjes te wijzigen"
 }

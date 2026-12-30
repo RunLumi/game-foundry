@@ -43,8 +43,8 @@ func _run() -> void:
 
 
 func _levels() -> void:
-	expect(R.LEVELS.size() == 3, "three levels")
-	for lv in R.LEVELS:
+	expect(R.LEVELS.size() == 5, "five levels: three for a phone screen, two of the classic sizes")
+	for lv in R.LEVELS.slice(0, 3):   # the large boards move under the finger: test_large_boards.gd
 		expect(int(lv["w"]) <= 8, "%s has at most 8 columns so 44 px cells fit 375 pt" % lv["name"])
 		expect(int(lv["mines"]) > 0 and int(lv["mines"]) < int(lv["w"]) * int(lv["h"]) / 4, "%s mine density is playable" % lv["name"])
 	var s := R.new_game(0, 5)

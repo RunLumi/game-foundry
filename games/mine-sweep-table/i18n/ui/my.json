@@ -11,7 +11,7 @@
   "Reveal mode. Taps dig squares.": "ဖွင့်မုဒ်။ နှိပ်လျှင် စတုရန်းများ ဖွင့်သည်။",
   "Flag": "အလံ",
   "Flag mode. Taps mark mines.": "အလံမုဒ်။ နှိပ်လျှင် မိုင်းများကို အမှတ်အသားပြုသည်။",
-  "Hint": "အရိပ်အမြွက်",
+  "Hint": "အကြံ",
   "Hint. Open one square that is certainly safe.": "အရိပ်အမြွက်။ သေချာစွာ ဘေးကင်းသော စတုရန်းတစ်ခုကို ဖွင့်သည်။",
   "Undo": "ပြန်ဖျက်",
   "Undo the last move.": "နောက်ဆုံးအဆင့်ကို ပြန်ဖျက်သည်။",
@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "ဖတ်ရလွယ်စေရန် အရောင်အပြင်းဆုံး စာသားအရောင်များ သုံးသည်။",
   "Share anonymous usage statistics": "အမည်မဖော်သော အသုံးပြုမှုစာရင်းဇယားများ မျှဝေရန်",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "အက်ပ်ဖွင့်သည့်အကြိမ်ရေနှင့် ကစားချိန်ကို အမည်မဖော်ဘဲ ကျွန်ုပ်တို့၏ ကိုယ်ပိုင်ဆာဗာသို့ ပို့ပါသည်။ ပို့ခြင်းကို ရပ်ပြီး ဤစက်မှ ဖျက်ရန် ပိတ်ပါ။",
-  "Privacy policy": "ကိုယ်ရေးအချက်အလက် မူဝါဒ"
+  "Privacy policy": "ကိုယ်ရေးအချက်အလက် မူဝါဒ",
+  "Classic": "ဂန္ထဝင်",
+  "Expert": "ကျွမ်းကျင်သူ",
+  "Show the whole board": "ပုစ္ဆာတစ်ခုလုံး ပြရန်",
+  "Back to large squares": "စတုရန်းကြီးများသို့ ပြန်သွားရန်",
+  "Laying out the board.": "ပုစ္ဆာကို စီစဉ်နေသည်။",
+  "Tap a spot to go there.": "နေရာကို နှိပ်၍ သွားပါ။",
+  "Drag to move the board.": "ပုစ္ဆာကို ဆွဲ၍ရွှေ့ပါ။",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "မြေပုံခလုတ် (ကြီးသော ပုစ္ဆာများအတွက်): ပုစ္ဆာတစ်ခုလုံးကို ပြသည်။ နေရာကို နှိပ်၍ ထိုနေရာသို့ သွားပါ",
+  "Large boards: drag to move, pinch to change the size of the squares": "ကြီးသော ပုစ္ဆာ: ဆွဲ၍ရွှေ့ပါ၊ နှစ်ချောင်းဖြင့် ချဲ့/ချုံ့၍ စတုရန်းအရွယ်ကို ပြောင်းပါ"
 }

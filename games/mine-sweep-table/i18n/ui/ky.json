@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Окуу оңой болушу үчүн текстин эң күчтүү түстөрүн колдонот.",
   "Share anonymous usage statistics": "Анонимдүү колдонуу статистикасын бөлүшүү",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Колдонмонун ачылыш санын жана оюн убактысын анонимдүү түрдө өз серверибизге жөнөтөт. Жөнөтүүнү токтотуп, бул түзмөктөн өчүрүү үчүн аны өчүрүңүз.",
-  "Privacy policy": "Купуялык саясаты"
+  "Privacy policy": "Купуялык саясаты",
+  "Classic": "Классика",
+  "Expert": "Эксперт",
+  "Show the whole board": "Бүт талаани көрсөтүү",
+  "Back to large squares": "Чоң квадраттарга кайтуу",
+  "Laying out the board.": "Талаа коюлуп жатат.",
+  "Tap a spot to go there.": "Баруу үчүн жерди басыңыз.",
+  "Drag to move the board.": "Жылдыруу үчүн сүйрөңүз.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Чоң талааларда карта баскычы: бүт талааны көрсөтөт; баруу үчүн жерди басыңыз",
+  "Large boards: drag to move, pinch to change the size of the squares": "Чоң талаалар: жылдыруу үчүн сүйрөңүз, квадраттын өлчөмүн өзгөртүү үчүн эки манжаны жыйрыңыз же жайыңыз"
 }

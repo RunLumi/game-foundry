@@ -7,7 +7,7 @@
   "Mines left": "ඉතිරි මයින්",
   "Progress": "ප්‍රගතිය",
   "Time": "වේලාව",
-  "Reveal": "විවෘත කරන්න",
+  "Reveal": "අරින්න",
   "Reveal mode. Taps dig squares.": "විවෘත කිරීමේ ප්‍රකාරය. තට්ටු කිරීමෙන් කොටු විවෘත කරයි.",
   "Flag": "ධජය",
   "Flag mode. Taps mark mines.": "ධජ ප්‍රකාරය. තට්ටු කිරීමෙන් මයින් සලකුණු කරයි.",
@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "කියවීම පහසු කිරීමට තද පෙළ වර්ණ භාවිත කරයි.",
   "Share anonymous usage statistics": "නිර්නාමික භාවිත සංඛ්‍යාලේඛන බෙදාගන්න",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "යෙදුම විවෘත කළ වාර ගණන සහ ක්‍රීඩා කාලය නිර්නාමිකව අපගේම සේවාදායකයට යවයි. යැවීම නැවැත්වීමට සහ මෙම උපාංගයෙන් මකා දැමීමට එය අක්‍රිය කරන්න.",
-  "Privacy policy": "රහස්‍යතා ප්‍රතිපත්තිය"
+  "Privacy policy": "රහස්‍යතා ප්‍රතිපත්තිය",
+  "Classic": "සම්භාව්‍ය",
+  "Expert": "විශේෂඥ",
+  "Show the whole board": "සම්පූර්ණ පුවරුව පෙන්වන්න",
+  "Back to large squares": "විශාල කොටු වෙත ආපසු",
+  "Laying out the board.": "පුවරුව සකසමින්.",
+  "Tap a spot to go there.": "යාමට ස්ථානයක් තට්ටු කරන්න.",
+  "Drag to move the board.": "පුවරුව ගෙනයාමට අදින්න.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "විශාල පුවරුවල සිතියම් බොත්තම: සම්පූර්ණ පුවරුව පෙන්වයි; ස්ථානයක් තට්ටු කර එහි යන්න",
+  "Large boards: drag to move, pinch to change the size of the squares": "විශාල පුවරු: ගෙනයාමට අදින්න, කොටුවල ප්‍රමාණය වෙනස් කිරීමට පින්ච් කරන්න"
 }

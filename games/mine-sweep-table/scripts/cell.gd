@@ -9,24 +9,30 @@ const Icons = preload("res://scripts/icons.gd")
 
 var kind := "hidden":
 	set(v):
-		kind = v
-		queue_redraw()
+		if kind != v:
+			kind = v
+			queue_redraw()
 var num := 0:
 	set(v):
-		num = v
-		queue_redraw()
+		if num != v:
+			num = v
+			queue_redraw()
 var lit := false:       # the square the hint opened
 	set(v):
-		lit = v
-		queue_redraw()
+		if lit != v:
+			lit = v
+			queue_redraw()
 var clue := false:      # the number behind the hint
 	set(v):
-		clue = v
-		queue_redraw()
+		if clue != v:
+			clue = v
+			queue_redraw()
 ## A mine on a won board. Set from board.update (state-derived), so a new board clears it. It draws
 ## as a flat cleared square with a paper flower in place of the flag or burr.
 var bloom := false:
 	set(v):
+		if bloom == v:
+			return
 		bloom = v
 		if not v:
 			_end_bloom()
@@ -38,7 +44,11 @@ var bloom_scale := 1.0:
 		queue_redraw()
 var bloom_tween: Tween = null
 var font: Font = null
-var high_contrast := false
+var high_contrast := false:
+	set(v):
+		if high_contrast != v:
+			high_contrast = v
+			queue_redraw()
 
 ## A tap fires `tapped`; holding the square for HOLD_SECONDS fires `held` instead, and the release
 ## that ends the hold does not also tap. A ring fills round the square while it is held, so the
@@ -47,6 +57,8 @@ signal tapped
 signal held
 const HOLD_SECONDS := 0.45
 var _hold_t := -1.0       # seconds held so far; -1 when not holding
+var hold_on_release := false   # `held` waits until the finger lifts (a hold that would dig)
+var _armed := false       # such a hold is complete
 var _consumed := false    # the current press already fired `held`
 
 
@@ -67,6 +79,7 @@ func setup(f: Font) -> void:
 
 func _on_down() -> void:
 	_consumed = false
+	_armed = false
 	_hold_t = 0.0
 	set_process(true)
 
@@ -75,6 +88,9 @@ func _on_up() -> void:
 	_hold_t = -1.0
 	set_process(false)
 	queue_redraw()
+	if _armed:
+		_armed = false
+		held.emit()
 
 
 func _on_pressed() -> void:
@@ -84,6 +100,15 @@ func _on_pressed() -> void:
 	tapped.emit()
 
 
+## The press turned into a move of the board: neither a tap nor a hold comes of it.
+func cancel_press() -> void:
+	_consumed = true
+	_armed = false
+	_hold_t = -1.0
+	set_process(false)
+	queue_redraw()
+
+
 ## Advances a hold. Public so headless tests can drive it without real time passing.
 func advance_hold(delta: float) -> void:
 	if _hold_t < 0.0 or _consumed:
@@ -91,9 +116,12 @@ func advance_hold(delta: float) -> void:
 	_hold_t += delta
 	if _hold_t >= HOLD_SECONDS:
 		_consumed = true
-		_hold_t = -1.0
 		set_process(false)
-		held.emit()
+		if hold_on_release:
+			_armed = true   # the full ring stays until the finger lifts
+		else:
+			_hold_t = -1.0
+			held.emit()
 	queue_redraw()
 
 
@@ -139,8 +167,40 @@ func _face(fill: Color, edge: Color, radius: int, border: int) -> StyleBoxFlat:
 	return sb
 
 
+## Under this size a square is a spot on the map of the whole board, not something to read or tap.
+const MAP_PX := 30.0
+
+
+## The square on the map: raised or flat, a dot for a flag, a flower for a cleared mine.
+func _draw_map() -> void:
+	var r := Rect2(Vector2(0.5, 0.5), size - Vector2.ONE)
+	var raised := (kind == "hidden" or kind == "flag") and not bloom
+	draw_rect(r, Pal.PAPER if raised else Pal.DUG)
+	draw_rect(r, Pal.TILE_EDGE if raised else Pal.DUG_EDGE, false, 1.0)
+	var c := size / 2.0
+	var u := minf(size.x, size.y)
+	if bloom:
+		for k in 5:
+			var a := TAU * k / 5.0 - PI / 2.0
+			draw_circle(c + Vector2(cos(a), sin(a)) * u * 0.22 * bloom_scale, u * 0.19 * bloom_scale, Pal.PERSIMMON_DEEP)
+		draw_circle(c, u * 0.10, Pal.INK)
+	elif kind == "flag":
+		draw_circle(c, u * 0.30, Pal.PERSIMMON_DEEP)
+	elif kind == "mine" or kind == "boom":
+		draw_circle(c, u * 0.34, Pal.PERSIMMON if kind == "boom" else Pal.INK)
+	elif kind == "wrong":
+		Icons.draw(self, "cross", r, Pal.PERSIMMON_DEEP, Pal.PERSIMMON_DEEP)
+	elif kind == "num":
+		draw_circle(c, maxf(1.0, u * 0.09), Pal.INK)
+	if lit or clue:
+		draw_rect(r, Pal.PERSIMMON_DEEP if lit else Pal.INK, false, 3.0)
+
+
 func _draw() -> void:
 	var u := minf(size.x, size.y)
+	if u < MAP_PX:
+		_draw_map()
+		return
 	var r := Rect2(Vector2(1.5, 1.5), size - Vector2(3, 3))
 	var rad := int(maxf(5.0, u * 0.14))
 	var raised := (kind == "hidden" or kind == "flag") and not bloom

@@ -78,7 +78,7 @@ func _run() -> void:
 	scene.coach_step = 2
 	scene.render()
 	_audit(scene, "coach 3")
-	for mode in ["mid", "flagmode", "adv_mid", "lose", "win"]:
+	for mode in ["mid", "flagmode", "adv_mid", "lose", "win", "expert_drag", "expert", "expert_map"]:
 		scene.qa_mode(mode)
 		for i in 3:
 			await process_frame

@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Bruker de sterkeste tekstfargene for lettere lesing.",
   "Share anonymous usage statistics": "Del anonym bruksstatistikk",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sender anonyme tellinger av appåpninger og spilletid til vår egen server. Slå av for å stoppe sendingen og slette dem fra denne enheten.",
-  "Privacy policy": "Personvernerklæring"
+  "Privacy policy": "Personvernerklæring",
+  "Classic": "Klassisk",
+  "Expert": "Ekspert",
+  "Show the whole board": "Vis hele brettet",
+  "Back to large squares": "Tilbake til store ruter",
+  "Laying out the board.": "Brettet legges ut.",
+  "Tap a spot to go there.": "Trykk på et sted for å gå dit.",
+  "Drag to move the board.": "Dra for å flytte brettet.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Kartknapp, på store brett: viser hele brettet; trykk på et sted for å gå dit",
+  "Large boards: drag to move, pinch to change the size of the squares": "Store brett: dra for å flytte, klyp for å endre størrelsen på rutene"
 }

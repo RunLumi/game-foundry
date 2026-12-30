@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "使用最強的文字顏色，讓閱讀更輕鬆。",
   "Share anonymous usage statistics": "分享匿名使用統計",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我們自己的伺服器傳送 App 開啟次數與遊戲時間的匿名統計。關閉後將停止傳送，並從此裝置刪除這些資料。",
-  "Privacy policy": "隱私權政策"
+  "Privacy policy": "隱私權政策",
+  "Classic": "經典",
+  "Expert": "專家",
+  "Show the whole board": "顯示整個棋盤",
+  "Back to large squares": "返回大方塊",
+  "Laying out the board.": "正在鋪設棋盤。",
+  "Tap a spot to go there.": "點按某處即可前往。",
+  "Drag to move the board.": "拖曳以移動棋盤。",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "地圖按鈕（大棋盤用）：顯示整個棋盤；點按某處即可前往",
+  "Large boards: drag to move, pinch to change the size of the squares": "大棋盤：拖曳移動，雙指捏合可改變方塊大小"
 }

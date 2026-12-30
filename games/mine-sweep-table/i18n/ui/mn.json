@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Уншихад амар болгох хамгийн тод бичвэрийн өнгө ашиглана.",
   "Share anonymous usage statistics": "Нэргүй ашиглалтын статистик хуваалцах",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Аппыг нээсэн тоо, тоглосон хугацааны нэргүй тооллогыг манай өөрийн сервер рүү илгээнэ. Илгээхийг зогсоож, энэ төхөөрөмжөөс устгахын тулд унтраана уу.",
-  "Privacy policy": "Нууцлалын бодлого"
+  "Privacy policy": "Нууцлалын бодлого",
+  "Classic": "Сонгодог",
+  "Expert": "Эксперт",
+  "Show the whole board": "Бүх самбарыг харуулах",
+  "Back to large squares": "Том квадрат руу буцах",
+  "Laying out the board.": "Самбарыг бэлдэж байна.",
+  "Tap a spot to go there.": "Очих газраа товшино уу.",
+  "Drag to move the board.": "Зөөхийн тулд чирнэ үү.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Том самбарт газрын зургийн товч: бүх самбарыг харуулна; очих газраа товшино уу",
+  "Large boards: drag to move, pinch to change the size of the squares": "Том самбар: чирж зөөнө үү, хуруугаа нийлүүлэх эсвэл тараах замаар квадратын хэмжээг өөрчилнө үү"
 }

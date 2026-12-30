@@ -13,7 +13,7 @@
   "Flag mode. Taps mark mines.": "Դրոշակների ռեժիմ։ Հպումները նշում են ականները։",
   "Hint": "Ակնարկ",
   "Hint. Open one square that is certainly safe.": "Ակնարկ։ Բացում է մեկ քառակուսի, որը հաստատ անվտանգ է։",
-  "Undo": "Հետարկել",
+  "Undo": "Հետ",
   "Undo the last move.": "Հետարկել վերջին քայլը։",
   "%s · Daily %s %d": "%s · Օրվա %s %d",
   "%s · Board %d": "%s · Դաշտ %d",
@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Օգտագործում է ամենաուժեղ տեքստի գույները՝ ավելի հեշտ ընթերցանության համար։",
   "Share anonymous usage statistics": "Կիսվել անանուն օգտագործման վիճակագրությամբ",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Հավելվածի բացումների և խաղի տևողության անանուն հաշվարկներ է ուղարկում մեր սեփական սերվերին։ Անջատեք՝ ուղարկումը դադարեցնելու և այս սարքից ջնջելու համար։",
-  "Privacy policy": "Գաղտնիության քաղաքականություն"
+  "Privacy policy": "Գաղտնիության քաղաքականություն",
+  "Classic": "Դասական",
+  "Expert": "Էքսպերտ",
+  "Show the whole board": "Ցույց տալ ամբողջ դաշտը",
+  "Back to large squares": "Վերադառնալ մեծ քառակուսիներին",
+  "Laying out the board.": "Դաշտը դասավորվում է։",
+  "Tap a spot to go there.": "Հպեք վայրին՝ գնալու համար։",
+  "Drag to move the board.": "Քաշեք՝ տեղափոխելու համար։",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Մեծ դաշտերի քարտեզի կոճակ՝ ցույց է տալիս ամբողջ դաշտը; հպեք վայրին՝ այնտեղ գնալու համար",
+  "Large boards: drag to move, pinch to change the size of the squares": "Մեծ դաշտեր՝ քաշեք՝ տեղափոխելու, երկու մատը մերձեցրեք կամ հեռացրեք՝ քառակուսիների չափը փոխելու համար"
 }

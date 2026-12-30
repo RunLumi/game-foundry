@@ -11,7 +11,24 @@ extends RefCounted
 ## A board is "solvable without guessing" when these rules alone, repeated, clear every safe square.
 
 
+## Neighbour lists by board size. They never change, and asking for them is most of the work.
+static var _near := {}
+
+
+## The squares around `i`. The list is shared and read-only.
 static func nbrs(w: int, h: int, i: int) -> Array:
+	var size_key := w * 1000 + h
+	if not _near.has(size_key):
+		var all: Array = []
+		for k in w * h:
+			var one := _around(w, h, k)
+			one.make_read_only()
+			all.append(one)
+		_near[size_key] = all
+	return _near[size_key][i]
+
+
+static func _around(w: int, h: int, i: int) -> Array:
 	var out: Array = []
 	var x := i % w
 	var y := i / w

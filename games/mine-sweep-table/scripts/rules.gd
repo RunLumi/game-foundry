@@ -7,9 +7,11 @@ extends RefCounted
 ##         "guess_free": bool, "lost_undo": bool (the one undo after a lost board was used)}.
 ## The first dig is always safe: that square and its neighbours hold no mine, so it opens an area.
 ## Boards are generated at the first dig from (seed, first dig) alone, so they are repeatable, and
-## are retried until the deduction rules in solver.gd clear them without a guess.
+## are retried until the deduction rules in solver.gd clear them without a guess. The two large
+## boards have the classic sizes; forge.gd lays them out, because retrying would take too long.
 
 const Solver = preload("res://scripts/solver.gd")
+const Forge = preload("res://scripts/forge.gd")
 const I18n = preload("res://scripts/i18n.gd")
 
 const HIDDEN := 0
@@ -22,6 +24,8 @@ const LEVELS: Array = [
 	{"id": "beginner", "name": "Beginner", "w": 6, "h": 8, "mines": 6},
 	{"id": "intermediate", "name": "Intermediate", "w": 7, "h": 9, "mines": 10},
 	{"id": "advanced", "name": "Advanced", "w": 8, "h": 10, "mines": 16},
+	{"id": "classic", "name": "Classic", "w": 16, "h": 16, "mines": 40, "large": true},
+	{"id": "expert", "name": "Expert", "w": 16, "h": 30, "mines": 99, "large": true},
 ]
 const PHASES := ["ready", "play", "won", "lost"]
 
@@ -82,10 +86,18 @@ static func mines_left(st: Dictionary) -> int:
 
 static func opened(st: Dictionary) -> int:
 	var n := 0
-	for i in size(st):
-		if int(st["cells"][i]) == OPEN and not (st["mines"] as Array).has(i):
+	for c in st["cells"]:
+		if int(c) == OPEN:
 			n += 1
+	for m in st["mines"]:
+		if int(st["cells"][m]) == OPEN:
+			n -= 1
 	return n
+
+
+## True for the boards that are larger than a phone screen.
+static func is_large(level: int) -> bool:
+	return LEVELS[clampi(level, 0, LEVELS.size() - 1)].get("large", false) == true
 
 
 static func safe_total(st: Dictionary) -> int:
@@ -98,6 +110,8 @@ static func generate(level: int, seed_no: int, first: int) -> Dictionary:
 	var w: int = lv["w"]
 	var h: int = lv["h"]
 	var n: int = lv["mines"]
+	if is_large(level):
+		return Forge.new(w, h, n).make(seed_no, first)
 	var zone := {first: true}
 	for j in Solver.nbrs(w, h, first):
 		zone[j] = true
@@ -125,12 +139,13 @@ static func generate(level: int, seed_no: int, first: int) -> Dictionary:
 
 
 # ── moves ───────────────────────────────────────────────────────────────────
-static func reveal(st: Dictionary, i: int) -> Dictionary:
+## `layout` is what generate() gave for this board and square, if it was made ahead (on a thread).
+static func reveal(st: Dictionary, i: int, layout: Dictionary = {}) -> Dictionary:
 	var s := copy(st)
 	if over(s) or i < 0 or i >= size(s) or int(s["cells"][i]) != HIDDEN:
 		return s
 	if s["phase"] == "ready":
-		var g := generate(int(s["level"]), int(s["seed"]), i)
+		var g := layout if not layout.is_empty() else generate(int(s["level"]), int(s["seed"]), i)
 		s["mines"] = g["mines"]
 		s["guess_free"] = g["guess_free"]
 		s["first"] = i

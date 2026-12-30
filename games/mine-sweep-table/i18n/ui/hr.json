@@ -152,5 +152,14 @@
   "Uses the strongest text colours for easier reading.": "Koristi najjače boje teksta za lakše čitanje.",
   "Share anonymous usage statistics": "Dijeli anonimnu statistiku korištenja",
   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Šalje anonimne brojeve otvaranja aplikacije i vremena igranja na naš vlastiti poslužitelj. Isključite za prestanak slanja i brisanje s ovog uređaja.",
-  "Privacy policy": "Politika privatnosti"
+  "Privacy policy": "Politika privatnosti",
+  "Classic": "Klasik",
+  "Expert": "Ekspert",
+  "Show the whole board": "Prikaži cijelu zagonetku",
+  "Back to large squares": "Natrag na velika polja",
+  "Laying out the board.": "Pripremamo zagonetku.",
+  "Tap a spot to go there.": "Dodirnite mjesto za odlazak.",
+  "Drag to move the board.": "Povucite za pomicanje.",
+  "Map button, on large boards: shows the whole board; tap a spot to go there": "Gumb karte na velikim zagonetkama: prikazuje cijelu zagonetku; dodirnite mjesto da odete tamo",
+  "Large boards: drag to move, pinch to change the size of the squares": "Velike zagonetke: povucite za pomicanje, prstima stisnite ili raširite za promjenu veličine polja"
 }
