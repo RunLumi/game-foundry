@@ -14,6 +14,7 @@ except ImportError:
     sys.modules["jwt"] = types.ModuleType("jwt")
 
 import asc_declarations  # noqa: E402
+import asc_listing  # noqa: E402
 
 
 class ReleaseTypeTests(unittest.TestCase):
@@ -25,6 +26,19 @@ class ReleaseTypeTests(unittest.TestCase):
             asc_declarations.set_release_and_review("app1", {})
         patch.assert_any_call("appStoreVersions", "/v1/appStoreVersions/v1", "v1",
                               {"releaseType": "AFTER_APPROVAL"})
+
+    def test_first_listing_sends_the_english_promotional_text(self):
+        def get(path):
+            if path.endswith("appStoreVersionLocalizations"):
+                return {"data": [{"id": "l1", "attributes": {"locale": "en-US"}}]}
+            return {"data": [{"id": "v1", "attributes": {"appStoreState": "PREPARE_FOR_SUBMISSION"}}]}
+        meta = {"apple": {"description": "d", "keywords": "k", "support_url": "u", "promotional_text": "promo"}}
+        with mock.patch.object(asc_listing.asc, "get", side_effect=get), \
+                mock.patch.object(asc_listing.asc, "request", return_value={"data": {"id": "d1"}}), \
+                mock.patch.object(asc_listing.asc, "patch") as patch:
+            asc_listing.set_version("app1", meta, {})
+        sent = [c.args[3] for c in patch.call_args_list if c.args[0] == "appStoreVersionLocalizations"]
+        self.assertEqual([s.get("promotionalText") for s in sent], ["promo"])
 
     def test_no_store_catalog_script_sets_manual_release_type(self):
         hits = []

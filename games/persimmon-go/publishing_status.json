@@ -7,29 +7,29 @@
   "commit": "71fa7a9711aa77a3f9a2e2e7130f384aed296b16",
   "stage": "built",
   "demand_validated": false,
-  "updated_at": "2026-12-26T23:48:00+07:00",
+  "updated_at": "2026-12-30T10:30:00+07:00",
   "stores": {
     "app_store": {
-      "status": "not_started",
+      "status": "uploaded",
       "published": false,
-      "store_id": null,
+      "store_id": "6853947627",
       "reason_code": "needs_owner",
-      "reason": "Signed 1.0.0 (1) from 71fa7a971 is ready in $STORE_OUT/persimmon-go; bundle ID and App Store profile registered. No App Store Connect record: Apple's API cannot create one and the browser pane is signed out. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
-      "next_action": "Owner signs in to App Store Connect in the browser pane; then create the record, upload 1.0.0 (1) with STORE_VERSION=1.0.0, fill App Privacy and submit.",
+      "reason": "Record created 2026-12-30. 1.0.0 (1) from 71fa7a971 is uploaded, VALID and attached; 50 locales, eight pictures, review notes, free, all allowed territories, age rating 4+, automatic release. App Privacy is filled in and saved, not published: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as the build's privacy manifest says. Publishing it was left to the owner, because the session's permission check refused the same click for Long Acre on 2026-12-30. Not checked: any device or simulator, VoiceOver, airplane mode, players, native review of translations.",
+      "next_action": "Owner: App Store Connect > Persimmon Go > App Privacy > Publish. Then: STORE_VERSION=1.0.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json persimmon-go.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-26T23:48:00+07:00"
+      "checked_at": "2026-12-30T10:30:00+07:00"
     },
     "google_play": {
       "status": "not_started",
       "published": false,
       "store_id": null,
       "reason_code": "weekly_app_limit",
-      "reason": "Signed 1.0.0 (1) from 71fa7a971 is ready. Play Console refused the new app on 2026-12-26: 'You've reached your weekly limit for creating new apps. Try again next week.' The package name com.streamentry.persimmongo was free. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
+      "reason": "Signed 1.0.0 (1) from 71fa7a971 is ready. Play Console refused the new app on 2026-12-26 and again on 2026-12-30 at 10:21 (UTC+7): 'You've reached your weekly limit for creating new apps. Try again next week.' The package name com.streamentry.persimmongo was free. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
       "next_action": "Create the app when the weekly limit has passed, then play_listing.py, play_bundle.py (STORE_VERSION=1.0.0), the declarations and Send for review.",
       "owner_action_required": false,
       "retry_after": "2027-01-02",
-      "checked_at": "2026-12-26T23:48:00+07:00"
+      "checked_at": "2026-12-30T10:30:00+07:00"
     }
   }
 }

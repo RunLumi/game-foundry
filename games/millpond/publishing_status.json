@@ -7,29 +7,29 @@
   "commit": "fe3abf9060432312d1ab13a6f2288d8f2767a110",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-26T19:45:00+07:00",
+  "updated_at": "2026-12-30T10:30:00+07:00",
   "stores": {
     "app_store": {
-      "status": "not_started",
+      "status": "uploaded",
       "published": false,
-      "store_id": null,
+      "store_id": "6853948540",
       "reason_code": "needs_owner",
-      "reason": "Signed 1.0.0 (2) is ready; bundle ID and App Store profile registered. No App Store Connect record: Apple's API cannot create one and the browser pane is signed out. Not checked: any device or simulator, VoiceOver, airplane mode, players, native review of translations.",
-      "next_action": "Owner signs in to App Store Connect in the browser pane; then create the record, upload 1.0.0 (2) and submit; the owner publishes App Privacy.",
+      "reason": "Record created 2026-12-30. 1.0.0 (2) from fe3abf906 is uploaded, VALID and attached; 50 locales, eight pictures, review notes, free, all allowed territories, age rating 4+, automatic release. App Privacy is filled in and saved, not published: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as the build's privacy manifest says. Publishing it was left to the owner, because the session's permission check refused the same click for Long Acre on 2026-12-30. Not checked: any device or simulator, VoiceOver, airplane mode, players, native review of translations.",
+      "next_action": "Owner: App Store Connect > Millpond > App Privacy > Publish. Then: STORE_VERSION=1.0.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json millpond.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-26T19:35:00+07:00"
+      "checked_at": "2026-12-30T10:30:00+07:00"
     },
     "google_play": {
       "status": "in_review",
       "published": false,
       "store_id": "com.streamentry.millpond",
       "reason_code": null,
-      "reason": "1.0.0 (2) from fe3abf906 sent for review 2026-12-26 19:38 (UTC+7), 99 changes. Not approved, not live. Not checked: any device, TalkBack, airplane mode, players, native review of translations.",
+      "reason": "1.0.0 (2) from fe3abf906 sent for review 2026-12-26 19:38 (UTC+7), 99 changes. Not approved, not live (read again 2026-12-30: no public page). Not checked: any device, TalkBack, airplane mode, players, native review of translations.",
       "next_action": "Wait for Google's answer.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-26T19:45:00+07:00"
+      "checked_at": "2026-12-30T10:30:00+07:00"
     }
   }
 }
