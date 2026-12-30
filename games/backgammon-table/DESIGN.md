@@ -5,7 +5,7 @@
 Skills loaded for this build: `gamedev:game-ui-ux`, `gamedev:godot-ui-control`, `gamedev:game-feel`, `gamedev:game-ai`, `gamedev:godot-gdscript-headless-testing`, `gamedev:puzzle` (undo and rules checking).
 
 ## Why this game exists
-A calm, offline, ad-free, no-timer Backgammon against a computer at three levels, for adults 40+ who already know the game. This is a hypothesis to test with players, not proven demand; no discovery entry or store listing exists yet (see AGENTS.md before registering one). The player job: a relaxed game of backgammon on the sofa, with unlimited undo inside your own turn, hints that explain themselves, and a board a thumb can read.
+A calm, offline, ad-free, no-timer Backgammon against a computer at four levels, for adults 40+ who already know the game. This is a hypothesis to test with players, not proven demand; no discovery entry or store listing exists yet (see AGENTS.md before registering one). The player job: a relaxed game of backgammon on the sofa, with unlimited undo inside your own turn, hints that explain themselves, and a board a thumb can read.
 
 ## Fantasy & context
 A walnut board in lamplight: deep wood, teal and rust points, bone checkers against ebony ones with a bone ring, a brass line round the frame.
@@ -69,13 +69,19 @@ Short, plain, adult. The status line holds at most 10 words and one line ("Your 
 Events the build reacts to, each with one feedback; this local event list is not sent: `roll` (dice tumble, soft tap), `pick` (pop), `move` (glide, place sound), `hit` (gold-ringed glide, chime), `enter` (glide from the bar), `bear_off` (glide to the tray), `refuse` (shake, low tone, one-line reason), `undo` (snap back), `hint` (gold star, tap), `cpu_turn_done` (small ringed dots on where the computer moved from and diamonds where it landed, cleared on your first tap; not saved), `turn_pass` (status line "Turn done." or no legal move), `game_won`/`game_lost` (sheet, celebration only on a win). This local log is never sent; the separate anonymous usage statistics can be turned off in Settings.
 
 ## Pip count (on demand)
-The menu sheet shows "Pips to go: you N, computer M" and the game-end sheet shows pips left. A pip is one point of distance a checker still has to travel; a checker on the bar counts 25. It is never on the play screen, so the text budget is unchanged.
+The menu sheet shows "Pips to go: you N, computer M". A pip is one point of distance a checker still has to travel; a checker on the bar counts 25. It is never on the play screen, so the text budget is unchanged.
 
 ## Computer level ladder (checklist G6)
-Easy plays a random legal step per die (learn the rules without pressure). Medium scores whole-turn plays (hits, made points, blots, bar, primes). Hard re-ranks Medium's best four by the player's best reply over all 21 rolls. Rule set is identical at every level; only the opponent changes. Not validated against strong players.
+Beginner, Easy (new players start here), Medium, Hard: the same judge, seen more or less clearly. Shares of games won, 300 games each: Easy over Beginner 86%, Medium over Easy 91%, Hard over Medium 77%. Against 1.0.0: Hard wins 81% against its Medium and 87% against its Hard (60 games).
+
+## The result sheet (signature moment since 1.1.0)
+Half of the low reviews of rival apps are about dice. The answer is not a promise but three bars: the dice, your moves, the computer's moves, which add up to the result. Gold, plain and to the right helped you; ebony, hatched and to the left hurt you. Below: play on from the costliest move, or play the same game with the computer's dice. No blame in the wording, no grade, no score for skill.
+
+## Icons instead of words
+Undo, hint and menu are drawn signs with spoken names; the "?" sheet explains them. Main keys of sheets stand below the scrolling text.
 
 ## Known limits
-- The computer plays from the visible position with a hand-made score; it is simple and beatable, not a strong player. Hard looks one reply ahead for its best few candidates; it has not been tested against strong players.
+- The judge estimates plain wins; it does not weigh gammons, also when they count double. It has not been tested against strong players or other programs.
 - A move is one die at a time; there is no tap-once combined move.
 - In the "Gammon counts double" option a backgammon scores 2, the same as a gammon; there is no tripling.
 - Not tested on a real device or with players. Age fit is not validated.

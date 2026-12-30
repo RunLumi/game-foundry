@@ -11,6 +11,7 @@ extends RefCounted
 const R = preload("res://scripts/rules.gd")
 const P = preload("res://scripts/pieces.gd")
 const Look = preload("res://scripts/kit/skin.gd")
+const I18n = preload("res://scripts/i18n.gd")
 
 const MIN_ROW := 44.0
 const MAX_ROW := 60.0
@@ -291,42 +292,46 @@ func update_marks() -> void:
 	bar_me.side = 0
 	bar_me.selected = host.sel_from == R.BAR
 	bar_me.hinted = host.hint_from == R.BAR
-	bar_me.accessibility_name = "Your bar, %d checkers%s" % [bar_me.count, ", picked up" if bar_me.selected else ""]
+	bar_me.accessibility_name = _say(I18n.t("Your bar: %d") % bar_me.count, ["picked up"] if bar_me.selected else [])
 	bar_cpu.count = b1[25]
 	bar_cpu.side = 1
 	bar_cpu.cpu_from = came_from.has(host.TRAIL_BAR)
-	bar_cpu.accessibility_name = "Computer bar, %d checkers%s" % [bar_cpu.count,
-		", computer moved from here" if bar_cpu.cpu_from else ""]
+	bar_cpu.accessibility_name = _say(I18n.t("Computer's bar: %d") % bar_cpu.count, ["computer moved from here"] if bar_cpu.cpu_from else [])
 	off_me.count = b0[0]
 	off_me.lit = host.dest.has(0)
 	off_me.hint_to = host.hint_dest == 0
-	off_me.accessibility_name = "Your tray, %d borne off%s" % [off_me.count, ", bear off here" if off_me.lit else ""]
+	off_me.accessibility_name = _say(I18n.t("Your tray: %d") % off_me.count, ["legal move here"] if off_me.lit else [])
 	off_cpu.count = b1[0]
-	off_cpu.accessibility_name = "Computer tray, %d borne off" % off_cpu.count
+	off_cpu.accessibility_name = I18n.t("Computer's tray: %d") % off_cpu.count
 	for c in [bar_me, bar_cpu, off_me, off_cpu]:
 		(c as Cell).queue_redraw()
 
 
+## A spoken name with its marks after it, separated by commas.
+func _say(name: String, marks: Array) -> String:
+	for m in marks:
+		name += ", " + I18n.t(m)
+	return name
+
+
 func _name_point(c: Cell) -> String:
-	var what := "empty"
+	var name: String = I18n.t("Point %d, empty") % c.pip
 	if c.count > 0:
-		what = "%d of your checkers" % c.count if c.side == 0 else "%d computer checkers" % c.count
-		if c.count == 1:
-			what = "1 of your checkers" if c.side == 0 else "1 computer checker"
-	var extra := ""
+		name = (I18n.t("Point %d, your checkers: %d") if c.side == 0 else I18n.t("Point %d, computer's checkers: %d")) % [c.pip, c.count]
+	var marks: Array = []
 	if c.selected:
-		extra = ", picked up"
+		marks.append("picked up")
 	elif c.lit:
-		extra = ", legal move here"
+		marks.append("legal move here")
 	elif c.hinted:
-		extra = ", hint: move this checker"
+		marks.append("hint: move this checker")
 	elif c.hint_to:
-		extra = ", hint: move to here"
+		marks.append("hint: move to here")
 	if c.cpu_from:
-		extra += ", computer moved from here"
+		marks.append("computer moved from here")
 	if c.cpu_to:
-		extra += ", computer moved here"
-	return "Point %d, %s%s" % [c.pip, what, extra]
+		marks.append("computer moved here")
+	return _say(name, marks)
 
 
 func cell_for(pip: int) -> Cell:

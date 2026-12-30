@@ -2,28 +2,28 @@
   "schema_version": 1,
   "game_slug": "backgammon-table",
   "stage": "draft",
-  "player_job": "Play Backgammon Table offline against the computer with unlimited undo and hints that explain themselves, with no ads, account or timer.",
-  "distinctness": "Backgammon Table is a single-player backgammon game with its own rules engine, board, palette and layout, distinct from the other games in this catalog.",
-  "stop_test": "If the app is not in the US App Store top 10 for 'backgammon offline' within 30 days of going live, or brings fewer than 300 installs in 60 days, stop investing.",
+  "player_job": "Play backgammon offline against a computer whose dice can be checked, at a level that fits, on a large upright board, with no ads, account or timer.",
+  "distinctness": "The catalog's only backgammon game. Own rules engine, upright board, palette and a computer trained for this game by self-play. Since 1.1.0 each result is split into dice, your moves and the computer's moves, and a finished game can be replayed with the two sides' dice exchanged. Backgammon Galaxy reviews mention a luck score, so measuring luck is not unique; the exchanged replay was not seen in the listings or reviews read.",
+  "stop_test": "Outside the US App Store top 20 for 'backgammon no ads' 30 days after 1.1.0 goes live, or fewer than 300 installs in 60 days: stop investing.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "backgammon offline",
+      "primary_query": "backgammon no ads",
       "secondary_queries": [
-        "backgammon",
-        "backgammon no ads"
+        "backgammon offline",
+        "backgammon"
       ],
       "evidence": {
         "status": "observed",
-        "source": "iTunes Search API top 10; docs/research/offline-aso-keyword-scan-2026-12-13.csv",
-        "observed_on": "2026-12-13",
-        "metric": "top-10 rating counts for the query",
-        "value": "see scan CSV",
+        "source": "iTunes Search API, US, limit 200; Apple search hints; Apple review feed, 16 apps",
+        "observed_on": "2026-12-31",
+        "metric": "top-10 rating counts for 'backgammon no ads'; share of low reviews about dice",
+        "value": "0; 81135; 53301; 87247; 4457; 3811; 14918; 6670; 351; 0. Ours #152 (#81 for 'backgammon offline'). 177 of 509 reviews with 1 to 3 stars say rigged, cheat, unfair or fixed",
         "coverage": "US App Store only; no popularity, install or MAU data",
-        "competitor_audit": "see scan CSV row",
-        "gap": "whether a calm ad-free offline app can rank is the thing being tested"
+        "competitor_audit": "docs/research/aso-daily/20261231.md",
+        "gap": "dice that can be checked, no ads, and a result that says what was luck"
       },
       "metadata_file": "games/backgammon-table/docs/store/en-US.json",
       "native_review": {
@@ -42,13 +42,13 @@
         "backgammon no ads"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "not yet read",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
+        "status": "observed",
+        "source": "Google Play search page, US English, not signed in, about 30 results",
+        "observed_on": "2026-12-31",
+        "metric": "our place",
+        "value": "absent for 'backgammon offline', 'backgammon no ads' and 'backgammon'",
+        "coverage": "one observation",
+        "competitor_audit": "names only",
         "gap": "unknown"
       },
       "metadata_file": "games/backgammon-table/docs/store/en-US.json",
@@ -66,14 +66,24 @@
       "test_evidence": "tools/run_game_tests.sh games/backgammon-table"
     },
     {
-      "claim": "Computer opponent at three levels with unlimited undo",
-      "build_evidence": "games/backgammon-table/scripts/rules.gd",
-      "test_evidence": "games/backgammon-table/tests/test_rules.gd"
+      "claim": "Dice fixed at the start; the computer cannot see them early; the same game with the dice exchanged",
+      "build_evidence": "games/backgammon-table/scripts/rules.gd (roll_at, new_game), scripts/ai.gd",
+      "test_evidence": "games/backgammon-table/tests/test_record.gd"
     },
     {
-      "claim": "Undo, hints and a reason for each hint",
-      "build_evidence": "games/backgammon-table/scripts/main.gd, sheets.gd",
-      "test_evidence": "games/backgammon-table/tests/test_scene.gd, test_help_sheet.gd"
+      "claim": "What decided it: dice, your moves, the computer's moves",
+      "build_evidence": "games/backgammon-table/scripts/record.gd, judge.gd",
+      "test_evidence": "games/backgammon-table/tests/test_record.gd, test_judge.gd"
+    },
+    {
+      "claim": "Four levels",
+      "build_evidence": "games/backgammon-table/scripts/ai.gd",
+      "test_evidence": "games/backgammon-table/tests/test_levels.gd"
+    },
+    {
+      "claim": "Hints with a true reason",
+      "build_evidence": "games/backgammon-table/scripts/ai.gd (explain, shots)",
+      "test_evidence": "games/backgammon-table/tests/test_hint_audit.gd"
     }
   ],
   "web": {
