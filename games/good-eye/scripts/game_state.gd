@@ -297,6 +297,16 @@ static func can_advance(state: Dictionary) -> bool:
         and level_passed(state, state["level_index"]) and state["level_index"] < COUNT - 1
 
 
+## Opens any board that is already open. Returns false (and changes nothing) for a closed one.
+static func go_to_level(state: Dictionary, index: int) -> bool:
+    if index < 0 or index > frontier_index(state):
+        return false
+    state["mode"] = "levels"
+    state["level_index"] = index
+    state["level_attempt"] = []
+    return true
+
+
 static func level_previous(state: Dictionary) -> bool:
     if not can_go_back(state):
         return false

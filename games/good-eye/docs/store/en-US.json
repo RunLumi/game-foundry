@@ -1,33 +1,34 @@
 {
   "schema_version": 1,
   "game_slug": "good-eye",
-  "source_commit": "37422f1",
-  "source_note": "Visual-mechanic research prototype; local Good Eye usability edits are uncommitted.",
+  "source_commit": "pending",
+  "source_note": "Describes only behavior in version 1.1.0 (10).",
   "status": "draft — not release approved",
   "source_locale": "en-US",
   "apple": {
     "name": "Good Eye: Split the Shape",
     "subtitle": "Shape splitting puzzle",
-    "description": "Play 200 original levels in order, with shapes growing from 3 sides to 12. Choose a line to split an original shape, then see how close the two areas are to equal. Adjust its position and angle before the cut. Practice offers a short direction cue; Daily Five gives five UTC-based rounds and preserves first-attempt scores. Seeded practice and progress save on this device. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "shape,puzzle,area,geometry,split,visual,logic,daily,estimate",
+    "description": "Cut a paper shape in half by eye. Draw a line, adjust it until it looks right, then press Cut and see how close you came.\n\nDRAW, ADJUST, CUT\n• Draw the line with your finger at any angle. Nothing is cut until you press Cut\n• Tap to slide the line, pull a handle to turn it, or use the step keys\n• Undo takes back each change of the line\n\nSEE WHERE HALF WAS\n• Both pieces show their exact share of the paper\n• When a board is done, the slice you missed lights up beside the true half\n\n200 BOARDS\n• From triangles to papers with twelve sides, each board with its own target\n• A map opens any board you have reached\n• Daily five: five shapes a day, the same for everyone, and the first cut counts\n• Practice: new shapes without end, and the page says which piece is larger\n• The light bulb points at the keys to use, and ? tells you why\n\nYOUR EYE\n• After ten flat or steep cuts, a page tells you which way your eye leans. It stays on your device\n\nEASY TO READ\n• Larger text, High contrast, Reduce motion, and switches for sound and vibration\n• Keys for every step, so a steady hand is not needed\n\nNo timer, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "cut,half,slice,divide,equal,paper,area,estimate,geometry,offline,wifi,adults,daily,relax,draw,line",
     "support_url": "https://runlumi.app/games/good-eye/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
+    "release_notes": "• Draw the cut with your finger, at any angle, and adjust it before you press Cut.\n• After a finished board you see the slice you missed, beside the true half.\n• A map of all 200 boards, Undo for the line, and a \"?\" page for every sign.\n• Your eye: a page that tells you which way your cuts lean.\n• New look: bold cut paper in five colours. Everything fits on small phones.\n• The game now speaks 76 languages.",
+    "promotional_text": "Draw a line, press Cut, and see how close to half your eye came. 200 paper shapes, five new ones a day, and a page that shows how your eye leans. No ads."
   },
   "google_play": {
-    "title": "Good Eye",
-    "short_description": "Compare both areas after splitting an original shape.",
-    "full_description": "Play 200 original levels in order, with shapes growing from 3 sides to 12. Choose a line to split an original shape, then see how close the two areas are to equal. Adjust its position and angle before the cut. Practice offers a short direction cue; Daily Five gives five UTC-based rounds and preserves first-attempt scores. Seeded practice and progress save on this device. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Good Eye: Split the Shape",
+    "short_description": "Cut paper shapes in half by eye. Offline, no ads, no timer, 200 boards.",
+    "full_description": "Cut a paper shape in half by eye. Draw a line, adjust it until it looks right, then press Cut and see how close you came.\n\nDRAW, ADJUST, CUT\n• Draw the line with your finger at any angle. Nothing is cut until you press Cut\n• Tap to slide the line, pull a handle to turn it, or use the step keys\n• Undo takes back each change of the line\n\nSEE WHERE HALF WAS\n• Both pieces show their exact share of the paper\n• When a board is done, the slice you missed lights up beside the true half\n\n200 BOARDS\n• From triangles to papers with twelve sides, each board with its own target\n• A map opens any board you have reached\n• Daily five: five shapes a day, the same for everyone, and the first cut counts\n• Practice: new shapes without end, and the page says which piece is larger\n• The light bulb points at the keys to use, and ? tells you why\n\nYOUR EYE\n• After ten flat or steep cuts, a page tells you which way your eye leans. It stays on your device\n\nEASY TO READ\n• Larger text, High contrast, Reduce motion, and switches for sound and vibration\n• Keys for every step, so a steady hand is not needed\n\nNo timer, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/good-eye/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
+    "release_notes": "• Draw the cut with your finger and adjust it before you press Cut.\n• See the slice you missed beside the true half.\n• A map of all 200 boards, Undo, and a \"?\" page.\n• Your eye: which way do your cuts lean?\n• New look: bold cut paper in five colours.\n• The game now speaks 76 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.goodeye",
     "package_id": "com.streamentry.goodeye",
-    "version_name": "1.0.2",
-    "version_code": 9,
+    "version_name": "1.1.0",
+    "version_code": 10,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",

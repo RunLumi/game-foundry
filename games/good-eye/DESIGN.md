@@ -1,171 +1,71 @@
-# Good Eye — DESIGN.md (upgrade pass)
+# Good Eye: DESIGN.md (1.1.0)
 
 > **Telemetry:** Configured native releases send minimal first-party usage statistics (such as app opens, sessions and active days) to count monthly active installs (a proxy for MAU). Collection is on by default with a Settings off switch; builds without telemetry configuration, Web exports and forks send nothing. No user content is sent. See [Game Foundry telemetry policy](../../docs/TELEMETRY.md).
 
-## 1. Positioning and emotional promise
-Good Eye asks one question: how close to half can you cut this shape by eye? The promise is a quiet, exact moment: you commit a line, the shape splits cleanly, and the numbers say how good your eye is. It is a judgment game for adults, not a brain-training claim and not a "senior" product.
+Status: tests pass, not played by anyone in the audience. **Demand not validated. Age fit not validated.**
 
-**Adjectives:** warm, precise, quietly playful.
-**Signature interaction:** the cut. The moment you press Cut, the two revealed parts slide apart from one seam to a 7 px gap over 260 ms. It is the only large visual change in the game.
+## 1. Promise
+One question: how close to half can you cut this paper by eye? A quiet, exact moment: you draw a line, adjust it until it looks right, cut, and the paper itself shows how good your eye was. For adults 40+ (first band to test: 50 to 64, unverified). No brain training claim, no grade, no comparison with others.
 
-## 2. Color tokens
-Palette is drawn from the icon: cream field, cobalt-to-deep-teal family, one warm coral-ochre counterpoint. In-game teal (`accent`) sits in the same family as the icon's cobalt, and the ochre `shape` mirrors the icon's warm accent.
+**Adjectives:** bold, exact, unhurried. **Reference:** painted cut paper on a studio table; the game's own icon. **Unconventional choice:** the verdict is drawn, not told. After a cut the slice that was missing lies there in the colour of the thread, beside the true half.
 
-| Token | Hex | Use |
-| --- | --- | --- |
-| `bg` | `#F8F6EF` | Screen background (paper) |
-| `surface` | `#EFECE4` | Card and panel surface (not the board) |
-| `mat` | `#2B4A43` | Board mat: the deep teal ground the shape lies on |
-| `mat_grain` | `#34564E` | Light speck on the mat (fixed grain, texture only) |
-| `mat_grain_dark` | `#223F39` | Dark speck on the mat (fixed grain, texture only) |
-| `shadow` | `#0F221D` | Soft shadow under cut paper (drawn at 16% opacity in three steps) |
-| `surface_alt` | `#EAE3D3` | Secondary button fill |
-| `surface_alt_hover` | `#E0D6C4` | Secondary button hover/pressed |
-| `ink` | `#223D35` | Headings, cut guide, outlines |
-| `ink_muted` | `#52675E` | Supporting and status text |
-| `accent` | `#24786D` | Primary button, active mode, eyebrow |
-| `accent_hover` | `#1B5E54` | Primary button hover/pressed |
-| `accent_ink` | `#FFFFFF` | Text on `accent` |
-| `success` | `#2E6B45` | Celebration pieces only |
-| `error` | `#9E3E40` | Invalid-aim status text |
-| `focus` | `#223D35` | 3 px focus ring on every control |
-| `disabled` | `#DFE0D9` | Disabled button fill |
-| `shape` / `part_a` / `part_b` | `#DFC68F` / `#6FA99C` / `#DCA36D` | Uncut shape and revealed parts |
-| `outline` | `#27463D` | Shape outline on the board |
-| `cut` | `#203D36` | The player's cut line: a taut thread, a 3 px dark core with a 1 px `bg` highlight beside it, and end dots with a `bg` centre |
+## 2. Core loop
+```
+see the paper and its target ("Each piece: 46% to 54%")
+  -> draw a line across it (any angle), slide it with a tap, turn it by a handle, step it with keys
+  -> Cut: the pieces part, the numbers run from 50 to what they are
+  -> inside the target: the missing slice appears, the next board opens
+  -> outside: only the larger piece is named; "Try again" with the same paper
+```
+Nothing is cut by the drawing gesture itself: rivals that cut on the swipe are blamed for cuts "all over" (see `docs/improvements/ideas-20261231-0347.md`).
 
-**Contrast (WCAG 2.x, computed):**
-- `ink` on `bg` 10.87:1; `ink` on `surface` 9.95:1; `ink` on `surface_alt` 9.19:1.
-- `accent_ink` on `accent` 5.27:1; `accent_ink` on `accent_hover` 7.57:1.
-- `error` on `surface` 5.53:1; `error` on `bg` 6.04:1.
-- `ink_muted` on `bg` 5.61:1 (supporting text).
-- `focus` (`ink`) on `bg` 10.87:1, above the 3:1 non-text minimum.
-- `disabled` text (`ink_muted` on `disabled`) 4.57:1. Disabled controls are exempt from contrast rules; the state is also shown by the label and the greyed fill.
+**The slice is kept back after a miss on a journey board**, because it would give the retry away. Daily five and Practice always show it.
 
-**State is never color-only:** the result always appears as numbers (A %, B %, points off an even split, and in Levels how far outside the target). Invalid aim is a text sentence and a shake. The error colour only reinforces the sentence. The two revealed parts are told apart by the letters **A** and **B** drawn on each part (24 px, `ink`, 4.4:1 on `part_a`), not only by `part_a` and `part_b`. The cut guide is a dark line with end dots, so it differs from the outline by shape as well as colour. Checked in the QA pass: every state (idle, aimed, invalid, passed, not passed, locked, revealed) has a words or numbers signal.
+## 3. Colour (`scripts/palette.gd`, checked in `tests/test_papers.gd`)
+Page `#FAF1E4`, page shade `#F0E4D0`, ink `#17203A`, muted ink `#535A6E`, primary key cobalt `#0A33F0` with white text.
 
-## 3. Typography scale
-System font fallback, no custom font files. Sizes in px.
-
-| Role | Size | Weight | Used for |
+| Chapters | Paper | Thread | Second piece |
 | --- | --- | --- | --- |
-| Eyebrow | 16 | regular | "GOOD EYE / A MATTER OF HALVES" |
-| Title | 30 | regular | "How close to half?" |
-| Result | 24 | regular | A %, B % result line |
-| Body / buttons | 16 | regular | Instructions, button labels |
-| Caption | 16 | regular | Level or round line, target, detail, footer hint |
-| Status | 16 | regular | Live aim status and pass or retry message |
+| 1, 6, 11, 16 | cobalt `#0A33F0` | coral `#FF806C` (slice `#FF5A44`) | `#8FA9FF` |
+| 2, 7, 12, 17 | green `#0B6B50` | yellow `#FFC94A` | `#86CDB2` |
+| 3, 8, 13, 18 | plum `#7A1F6B` | apricot `#FFB08A` | `#DDA0D2` |
+| 4, 9, 14, 19 | brick `#A32A1C` | straw `#FFD98A` | `#F2A596` |
+| 5, 10, 15, 20 | night `#1D2A55` | yellow `#FFC94A` | `#9DB0DC` |
 
-Floor: no text in the game is smaller than 16 px. Pairing: one family, four distinct sizes for hierarchy. No second typeface.
+Colour never carries a state alone: pieces carry their numbers, the half has a line, map marks differ in shape, the hint rings its keys and adds a pointer, switches move their knob.
 
-## 4. Spacing and layout
-- Base unit 4 px; section gap 12 px; action gap 8 px.
-- Side margin 18 px; bottom 26 px. Column scrolls on compact phones (414×896 checked).
-- Minimum touch target 48 px; all buttons are 54 px high, primary actions 60 px.
-- Board 320 px minimum height, full width.
-- **Reading order (414×896, first screen):** eyebrow, heading, one rule line, one meta line (level · chapter · badge goal), the journey strip, the board, the cut result, Move/Turn, **Cut shape** (the only filled control before a cut; fully visible without scrolling), then the utility row, the status line, the navigation row, the daily line, the mode switch, Reduce motion, Sound and Vibration.
-- Above the board there are no mode tabs and no "new board" line: the header is one heading, one rule line, one meta line and the strip.
+## 4. Type
+Bricolage Grotesque 800 (titles) with Commissioner 500 and 700 (everything else, figures of one width). Both SIL OFL, licences in `fonts/`. Commissioner covers Latin, Vietnamese, Greek and Cyrillic; Chinese has bundled Noto Sans subsets; other scripts use the device's fonts. A title is set in one typeface: Commissioner when Bricolage lacks a letter. Sizes: 28 title, 22 target and result, 17 text, 20 numbers on the pieces, nothing below 16.
 
-## 5. Components
-- **Board:** the `mat` ground with its fixed grain. The shape is a piece of cut paper (`shape`, outline 2.5 px `outline`) with a soft `shadow`; the two revealed parts each keep their own shadow as they part. The cut is a taut thread (see `cut`) with end dots of radius 6 px.
-  - Contrast on the board: `shape` on `mat` 5.83:1; the dark thread core on `shape` 7.08:1; the `bg` highlight on `mat` 8.98:1. The A and B letters stay `ink` on their parts (above).
-- **Given / clue cell:** not applicable (no grid).
-- **Controls row:** four equal 54 px buttons (Move −, Turn −, Turn +, Move +).
-- **Primary button (Cut shape):** fill `accent`, label `accent_ink`, radius 14, shadow 3 px at 18% `ink`, offset y 2.
-  - normal: `accent` · hover: `accent_hover` · pressed: `accent_hover`, no shadow · focus: 3 px `focus` ring · disabled: `disabled` fill with `ink_muted` label.
-- **Utility row (outline):** Hint, Share challenge, Retry shape. Each is an outline of one size: transparent fill, 2 px `ink` border, radius 14, `ink` label. Retry (the restart) is always last. hover: `surface_alt_hover` fill · focus: ring · disabled: no outline, label `ink_muted` (5.6:1 on `bg`), so it reads as unavailable by weight, not by near-invisibility.
-  - Share challenge shows in Practice and Daily only.
-- **Navigation row (quiet text):** Previous level (Levels only), then Next level or Next shape. No fill and no outline; disabled keeps the muted label. Next level is enabled only after a passing result.
-- **Mode switch (quiet segmented row):** three text segments (Levels, Practice, Daily five) below the actions, no fill and no track, 48 px high. The active segment has a 2 px `ink` outline; the others have none. Hover: `surface_alt_hover` fill. The outline shows the active mode without colour.
-- **Daily line:** `Daily.status_text` in `ink_muted`, above the mode switch.
-- **Reduce motion toggle:** CheckButton, 48 px high, 16 px label, `ink`.
-- **Status banner:** 16 px `ink_muted` line under the board; `error` colour when the aim is invalid or a level is not yet passed.
+## 5. The page
+Top to bottom, all on one screen at 375x667: name with "?" and menu; board and chapter; the ten boards of the chapter as small papers (opens the map); the paper; target or result; one status line; a row of six drawn keys (undo, turn left, turn right, two move keys, hint); one big key. After a cut the row becomes "Same shape again" and the big key "Next" or "Try again".
 
-## 6. States
-- **Idle:** shape uncut, guide line in `ink`. In Levels the target appears under the board ("within X points of an even split") and the first cut is blind, as in Daily five.
-- **Selected / aimed:** guide line moves. Practice describes the imbalance ("A side is larger…"); Levels and Daily stay silent about direction.
-- **Related / peer highlight:** none (single shape, no peers).
-- **Conflict (invalid aim):** the line does not cross the shape; the headline reads "Move the line across the shape." (not "Your cut is ready"), the status line turns `error`, the text says what to do, the board shakes. The headline says "Your cut is ready" only when the game's own geometry (`Geometry.evaluate`) reports the line crosses the shape.
-- **Blind first cut (Levels and Daily):** the status line under the board is empty; the rule is said once in the subtitle and the Target line.
-- **Level inside the target:** the detail line reads "Inside the target of X points"; the next level opens ("is now open") and Next level is enabled. A level that is open stays open after a later try outside the target.
-- **Level outside the target (not yet open):** the detail line gives the distance outside the target; the status line names the target and offers Retry shape; Next level stays disabled.
-- **Locked:** levels above the first unpassed level cannot be reached. Previous level only moves back through unlocked levels.
-- **Solved (revealed):** parts shown in `part_a` and `part_b` with the split animation; near-perfect cuts (error ≤ 1 point) also celebrate.
+The two move keys show and say the way they push the line at its present angle. There is no "side A" any more; pieces are upper, lower, left or right.
 
-## 7. Motion system
-Shared timings from `scripts/motion.gd` (unchanged template).
+**Text budget** (`tests/test_text_budget.gd`): at most 20 words on board 1, 14 on later boards before a cut, 18 after one. Version 1.0.2 showed about 60.
 
-| Name | Trigger | Duration ms | Easing | Property |
-| --- | --- | --- | --- | --- |
-| Press | Any button tap | 90 | back, ease-out | `offset_transform_scale` 0.92 → 1 |
-| Pop | Move or Turn changes the line | 180 | back, ease-out | board `offset_transform_scale` (1.064, 0.96) → 1 (strength 0.4) |
-| Shake | Invalid cut | 260 | sine, ease-in-out | board `offset_transform_position` x ±7 px, damped |
-| Intro | Level load / restart / mode switch | 220, 16 ms stagger, capped 420 | back / cubic | control `offset_transform_scale`, `offset_transform_position`, `modulate:a` |
-| Slide | Next shape | 280 | cubic, ease-out | board `offset_transform_position` ±48 px, `modulate:a` |
-| Split (game-specific) | Cut revealed | 260 | cubic, ease-out | `reveal_gap` 0 → 7 px on the two parts |
-| Celebrate | Cut error ≤ 1 point | ≤ 1100 | cubic, ease-out | up to 22 soft pieces, freed afterwards |
+**"?"**: three drawn steps, "Why?" for the last hint, every sign of the page. **Menu**: map, Daily five, Practice, Your eye, settings, language.
 
-**Not used:** `sweep` (there are no completed rows, regions or words to sweep), a board-tap press (a drag would pulse constantly; the line moves at once instead), and camera shake or hit-stop (no impact event; the cut is a reveal).
+## 6. Touch (`scripts/shape_board.gd`, `tests/test_draw_cut.gd`)
+A stroke lays the line through its first and present place. A tap keeps the angle. From a handle, sideways turns the line about the other handle, inwards starts a new stroke; a stroke that ends where it began changes nothing. A second finger does nothing; a touch the system takes away restores the line. The line's place is limited to 0.26 of the shape's unit from its centre, as in the level proofs, so a stroke at the very edge is pulled in.
 
-**Signature moment:** the split. The seam opens from zero to 7 px while the numbers appear; no flash; the solve chime plays unless Sound is off.
+Until the first touch on board 1 a dot draws an example stroke again and again (still picture with Reduce motion).
 
-## 8. Reduced motion
-A visible "Reduce motion" toggle sits in the controls area and persists to `user://settings.json` as `{"reduced_motion": bool}`. When on, every call applies its final state instantly: no press, pop, shake, intro, slide or split animation, and no celebration pieces. The round, cut, score and all controls work identically. No flashing at any setting; the celebration pieces fade rather than flash.
+## 7. Motion and sound
+| Event | Movement | Length |
+| --- | --- | --- |
+| Cut | pieces part to 7 px, numbers run from 50, slice fades in | 260 and 520 ms |
+| Line set | paper gives a little | 180 ms |
+| Board done for the first time, or within 1 point | paper scraps in the board's colours | up to 1100 ms |
+| Miss of the paper | page shakes | 260 ms |
+| Next | page slides | 280 ms |
 
-## 9. Haptics, accessibility, icon and screenshots
-- **Haptics:** light patterns for tap, place, mistakes and solve, each switchable with Vibration; see § Sound and haptics.
-- **Accessibility checklist:**
-  - every button has text and a screen-reader name;
-  - the board has an accessible name and description;
-  - keyboard: arrows plus Enter, the same actions as the buttons;
-  - 48 px minimum touch targets; text at least 16 px everywhere;
-  - reduced-motion toggle; no timers; no colour-only state.
-  - Not yet verified on physical phones with VoiceOver or TalkBack.
-- **Icon:** the existing icon (cream field, cobalt blob, coral slash) is kept. The in-game palette shares its cool-to-warm pairing: teal accent beside an ochre shape.
-- **Screenshots:** `01` launch state (cut ready), `02` after taps (aim status). Captured at 414×896 @ 3×.
+Reduce motion shows every end state at once. Sounds: glass family (Kenney, CC0, `assets/sfx/sources.json`), Sound and Vibration switches in the menu.
 
-## 10. QA checklist
-1. `test_geometry`, `test_state`, `test_scene`, `test_levels` pass with 0 failures. `test_levels` proves every level's best button-reachable cut is within its target, names and shapes are unique, and unlock and save work.
-2. `test_motion` passes: reduced motion leaves no tween running and rest scale ONE; normal motion settles to rest within 0.6 s.
-3. Headless import and test runs print no `SCRIPT ERROR`, `Parse Error` or `ERROR:` lines.
-4. Screenshots at 414×896 show no clipped labels and no overlap; the toggle sits below the fold and scrolls.
-5. Invalid cut keeps its text cue and shakes; the status text returns to `ink_muted` after the next valid aim.
-6. Toggling "Reduce motion" writes `user://settings.json` and takes effect without restarting.
-7. Keyboard arrows and Enter still drive the same actions, and the shake and pop fire on them.
-8. Real-device check (not yet done): VoiceOver/TalkBack reading order, large system text, and the split on a phone at 60 fps.
+## 8. Your eye (`scripts/eye_log.gd`, `scripts/eye_view.gd`)
+The first cut of every shape counts, if no hint was used on it; retries never do. Flat and steep cuts are kept apart. From ten cuts of a kind the page says which piece comes out larger and by how much (average of the latest 20, nothing below half a point). Its own file `user://eye_log.json`, 200 cuts at most, never sent. The picture shows the latest cuts as strokes around the true half.
 
-## Sound and haptics
-
-- **Voice:** glass family, CC0 clips from Kenney's sound library (kenney.nl), filtered and levelled by `tools/store_catalog/sfx.py`; exact clips in `assets/sfx/sources.json`. Mid-range only (high-pass 150 Hz, low-pass 6 kHz), soft attack, quiet peaks; the solve is the loudest moment, the tap the quietest.
-- **Events** (fired from `scripts/motion.gd`, so they play even with Reduce motion on):
-
-| Event | Sound | Vibration |
-|---|---|---|
-| tap | light glass tick | 8 ms, light |
-| place | small glass ting | 14 ms |
-| error | soft low cue, never a buzzer | two 22 ms pulses |
-| row / region / word complete | glass ting | two short pulses |
-| solved | confirmation with a glass shimmer | three pulses, the last strongest |
-| next / previous level | quiet sweep | none |
-
-- **Control:** separate **Sound** and **Vibration** switches sit under Reduce motion and are saved on the device (`user://feedback.json`). Both default on. The game is fully playable muted; on iOS the ring/silent switch is respected.
-
-## Promise
-
-Good Eye gives you one quiet test of judgment: cut a shape as close to half as your eye can, then see the exact split and how far off you were. It is for adults 40+ (primary band to test: 50–64, unverified; the 40–49 and 65+ bands have no evidence yet).
-
-## Core loop
-
-```
-read the shape (Levels shows its target: "within X points of an even split")
-  -> decide where the cut line should go
-  -> act: Move or Turn (one press each), or tap the board to place the line
-  -> feedback: the aim line updates; Practice names the larger side
-  -> solve: Cut shape -> A % / B %, points off an even split, split animation
-  -> pass: a level within target unlocks the next; Daily and Practice save the result
-  -> next: Next level / Next shape, or Retry shape to try the same shape again
-  -> loop (Hint can make the next press for you after a nudge)
-```
+This is the reason to come back that belongs to the game: a slowly changing, true sentence about the player. It is not a score.
 
 ## Level plan
 
@@ -271,29 +171,17 @@ Board 1 (score 3.00) ties with breather 9 (score 3.00) as the easiest boards, as
 
 `tools/levelgen/good-eye.py --fresh SEED [--count N] [--out PATH]` makes N new outlines (default 20) from a seed other than the shipped one, using the same shape builder and the same checks as the shipped set: convex outline with the stated corner count, area in range, a reachable cut (the game's 18 angles by 53 offsets) that passes the target with margin, re-measured from that cut, and no outline equal to a shipped one under rotation, reflection and translation. It writes nothing under `games/`; `--out` is only written to a path given on the command line. Its final line is `FRESH good-eye seed=20261201 made=20 verified=20 shipped_duplicates=0 seconds=0.2`, and it exits 0 only when made = verified = N. Fresh outlines are not in the idea schedule and are not shipped without a separate review. Running the generator without `--fresh` writes the same file as before.
 
-## Hints, daily board and badges
-
-- **Hints:** one Hint button. The first press nudges: it names the Move or Turn group to look at, and changes nothing on the board. A second press on the same unchanged line makes that one press (the reveal) through the normal Move or Turn handler; the opposite press reverses it. The per-shape hint count is kept on this device and shown in the solve message as "Solved with N hints" (never scored). Hints are free and unlimited. Logic is in `scripts/hints.gd`; counts and the nudge pairing are in `scripts/hint_log.gd`, keyed by level, round or Practice seed.
-- **Daily five:** the existing Daily mode (button "Daily five"). It uses five fixed shapes per UTC day, scores only the first cut of each round, and is blind (no retry). The day counts as solved once all five first attempts are scored; the shared forgiving streak (`scripts/daily.gd`, `Daily.record_solve`) then records it once per day, and a one-day gap does not break it. The daily line above the mode switch shows `Daily.status_text`: "A new board is ready today." until the set is complete, then "Today's board is solved." with the streak when it is two days or more. Playing Daily never unlocks or changes the Levels position.
-- **Journey badges:** a passed Levels board calls `Milestones.record(str(level_index), Factory.COUNT)`, so the total is 200. The first pass of a board counts once. A new badge (First Ten at 10, Quarter Hundred at 25, Half Hundred at 50, Full Hundred at 100, Hundred and Fifty at 150, Two Hundred at 200, and Every Board at 200) adds its line to the solve message. The meta line above the board shows the level, the chapter and the badges earned with the next goal, joined by "  •  ", and refreshes on every solve and level change.
+## Hints, daily five, badges
+- **Hint:** the first press rings the two keys to use (turn or move); a second press on the same line makes one step. The hint aims at the closest cut the keys can reach from the present line (search over all reachable lines, `scripts/hints.gd`). "?" then says whether the angle or only the place has to change. Counted per shape, shown as "Solved with N hints", never punished.
+- **Daily five:** five shapes per UTC day, the same for everyone; the first cut of each is final. An uncut line is kept across restarts. Missing a day costs no progress.
+- **Badges:** at 10, 25, 50, 100, 150 and 200 boards, shown in the map.
+- **Review request:** the shared gate (`scripts/foundry/review_gate.gd`), two quiet seconds after a finished cut with no sheet open. Every finished cut counts, whatever its result.
 
 ## Events
+No game event is sent. The shared statistics count opens, sessions and active days only.
 
-Good Eye sends no game-specific event funnel. Configured native releases send minimal first-party usage statistics to count monthly active installs (a proxy for MAU), using a random install ID. They send no game content, typed text, hardware or advertising IDs. Level and daily event candidates below are not sent; store reports provide those totals.
+## Not doing
+Timers, energy, coins, advertisements, purchases, grades, rankings, shapes with holes or notches (the outline proof assumes convex papers), cutting on the swipe itself. Return reminders are not built. The share key of 1.0.2 is gone: a phone had no way to open a shared number. A web page with `?seed=N` still opens that shape.
 
-| Event | Where in code |
-| --- | --- |
-| First launch | `main.gd` `_ready()` when no save file exists (`local_store.gd` returns the fallback state). |
-| Level start | `main.gd` `_load_round()` in Levels mode (also after Next, Previous and Retry). |
-| Level solve (pass) | `main.gd` `_cut_shape()` then `_record_solve_rewards()`, when `Model.level_passed` is true. |
-| Level quit | No hook. The game saves on each cut and each change (`_persist()` in `_cut_shape`, `_switch_mode`, `_next_shape`, `_previous_level`, `_retry_shape`), so an unfinished round is kept, but leaving the app is not recorded. |
-| Hint | `main.gd` `_hint()` through `HintLog.step()`; a reveal adds to the per-shape count in `HintLog.add()`. |
-| Daily play | `main.gd` `_switch_mode("daily")` (entry) and `_cut_shape()` with `_record_solve_rewards()` (a complete set calls `Daily.record_solve`). |
-
-## Journey, first-pass feedback and best so far
-
-- **First-pass celebration:** the first pass of each Level celebrates once through `motion.celebrate` (reduced motion skips it), in addition to a near-perfect cut (within 1 point of an even split). Replays do not celebrate a pass. The Next button reads "Next: <level name>" and the status names the unlocked level (`Model.level_name`).
-- **Journey strip (Levels only):** the current chapter's 10 numbered cells from `Model.journey_marks`, below the meta line. The cells share one row at 375 pt (each cell takes an equal share of the width, 36 pt high; the cells are not tappable, so they are not held to the 48 px touch target). Each cell is drawn by `scripts/journey_cell.gd`, not a text glyph: current = solid `accent` pill with `accent_ink` number; passed = outlined box with a drawn check badge (`ink` disc, white check); open = outlined box with the number; locked = bare number in `ink_muted`. Each cell's screen-reader name says its state ("Level N, done", "current", "open" or "locked"). Built and restyled in `main.gd` (`_build_view()`, `_refresh_journey()`).
-- **Best so far:** after a cut on a Level, the detail line adds "Best so far: X points" from the player's own past cuts. It is not shown before the first cut on that Level.
-- **Daily five:** on completion, the status lists "Round N: A / B" entries (the two percentages of each round).
-- **Text size:** the only text-size setting is the shared "Larger text" switch in `scripts/display.gd` (x1.25, saved in `user://display.json`). The game has no separate larger-text toggle.
+## Not verified
+Real phones and tablets, VoiceOver and TalkBack, play by anyone aged 40+, native review of 75 languages.

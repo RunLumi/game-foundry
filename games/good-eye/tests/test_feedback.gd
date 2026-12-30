@@ -56,13 +56,14 @@ func _run() -> void:
 	for kind in Feedback.KINDS:
 		expect(motion_src.contains('Feedback.play("%s"' % kind), "motion.gd plays %s" % kind)
 
-	# Real scene: switches appear after the UI is built and drive the settings.
+	# Real scene: the switches live in the menu sheet, which exists only while it is open.
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(scene)
 	for i in range(4):
 		await process_frame
-	var sound := scene.find_child("FeedbackSoundToggle", true, false) as BaseButton
-	var vibration := scene.find_child("FeedbackVibrationToggle", true, false) as BaseButton
+	scene.sheets.open_menu()
+	var sound := scene.sheets.sheet_layer.find_child("FeedbackSoundToggle", true, false) as BaseButton
+	var vibration := scene.sheets.sheet_layer.find_child("FeedbackVibrationToggle", true, false) as BaseButton
 	expect(sound != null, "Sound switch is in the scene")
 	expect(vibration != null, "Vibration switch is in the scene")
 	if sound != null and vibration != null:

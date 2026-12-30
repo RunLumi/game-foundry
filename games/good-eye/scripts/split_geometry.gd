@@ -77,3 +77,65 @@ static func evaluate(points: PackedVector2Array, angle_degrees: float, offset: f
         "score": 100.0 - 2.0 * error,
         "normal": normal,
     }
+
+
+static func _normal(angle_degrees: float) -> Vector2:
+    var radians: float = deg_to_rad(angle_degrees)
+    return Vector2(-sin(radians), cos(radians))
+
+
+## Offset of the line at this angle that splits the area exactly in half (part A is the side the normal points to).
+static func half_offset(points: PackedVector2Array, angle_degrees: float) -> float:
+    var total: float = area(points)
+    if total <= EPS:
+        return 0.0
+    var normal: Vector2 = _normal(angle_degrees)
+    var low: float = INF
+    var high: float = -INF
+    for i in range(points.size()):
+        var projection: float = points[i].dot(normal)
+        low = minf(low, projection)
+        high = maxf(high, projection)
+    for _step in range(48):
+        var middle: float = (low + high) * 0.5
+        var part_a: float = area(clip(points, normal * middle, normal, true))
+        if part_a > total * 0.5:
+            low = middle
+        else:
+            high = middle
+    return (low + high) * 0.5
+
+
+## The slice between the player's line and the half line at the same angle; empty when they coincide.
+static func missing_slice(points: PackedVector2Array, angle_degrees: float, offset: float) -> PackedVector2Array:
+    var empty := PackedVector2Array()
+    if area(points) <= EPS:
+        return empty
+    var half: float = half_offset(points, angle_degrees)
+    if absf(half - offset) < 0.0001:
+        return empty
+    var normal: Vector2 = _normal(angle_degrees)
+    var low_offset: float = minf(half, offset)
+    var high_offset: float = maxf(half, offset)
+    var band: PackedVector2Array = clip(points, normal * low_offset, normal, true)
+    band = clip(band, normal * high_offset, normal, false)
+    if area(band) <= EPS:
+        return empty
+    return band
+
+
+## Screen-side names of part A and part B, for example ["lower", "upper"].
+static func side_names(angle_degrees: float) -> Array[String]:
+    var normal: Vector2 = _normal(angle_degrees)
+    var names: Array[String] = []
+    if absf(normal.y) >= absf(normal.x):
+        if normal.y > 0.0:
+            names = ["lower", "upper"]
+        else:
+            names = ["upper", "lower"]
+    else:
+        if normal.x > 0.0:
+            names = ["right", "left"]
+        else:
+            names = ["left", "right"]
+    return names
