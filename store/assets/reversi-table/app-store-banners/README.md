@@ -1,6 +1,6 @@
 # Reversi Table: App Store banners
 
-Made on 2026-12-31 under the workspace rule "App Store banners and screenshots must be superb". Not uploaded to App Store Connect yet.
+Made on 2026-12-31 under the workspace rule "App Store banners and screenshots must be superb". Uploaded and submitted to App Review on 2026-12-31 (submission `2a88cac3-506e-4f65-92b7-e358380cf4ab`, both images WAITING_FOR_REVIEW when checked). Not approved and not on the product page yet.
 
 | File | Placement | Size |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Header: five discs turn over one after another, which is the rule of the game an
 
 The art was generated with the Codex `imagegen` skill (built-in mode) from the game's icon, a real screen and the palette in `games/reversi-table/DESIGN.md`. It is promotional art, not a screenshot. `source-*.png` are the generated originals (1913 x 822 and 1536 x 1024). `export.py` crops, enlarges, sharpens and adds fine grain; on the header it also lets the felt beyond an 8 by 8 board fall into shadow. Rebuild with `python3 export.py .` (needs Pillow and NumPy).
 
-Checked: size, PNG without alpha, all five header discs inside Apple's safe area, look at 100% and at small sizes. Not checked: Preview in App Store Connect.
+Checked: size, PNG without alpha, all five header discs inside Apple's safe area, look at 100% and at small sizes. Not checked: Preview in App Store Connect. It has nothing to show until the images are approved and chosen for a version.
 
 ## Prompts
 

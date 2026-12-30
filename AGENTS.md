@@ -58,7 +58,7 @@ No transparency or alpha channel. Two separate banners usually do each job bette
 - Look at every picture at full size and at search-result size. Then use Preview in App Store Connect for iPhone and iPad, both orientations, light and dark. Redo anything that is cropped, hard to read, generic or merely acceptable.
 - Leave out prices, discounts, web addresses, copyright symbols, awards, Apple badges, other platforms' logos and claims the build does not support. Pictures must suit a 4+ rating, whatever the product's own rating ([guideline 2.3](https://developer.apple.com/app-store/review/guidelines/), [Apple's asset advice](https://developer.apple.com/app-store/asset-best-practices/)).
 - Keep the prompt, the source image and the final export in the product's store folder.
-- The repo's store scripts do not upload these banners yet (checked 2026-12-31). Use App Store Connect in the browser, or add support through the App Store Connect API.
+- Upload and submit with `tools/store_catalog/asc_banners.py` (App Store Connect API, `upload`, `status`, `submit`). It sends the banners on their own, so no new version is needed and a version already in review is left alone. After approval, choose them for the live version under Header and Search Results and check Preview.
 
 ## First priority: complete all 250 games
 
