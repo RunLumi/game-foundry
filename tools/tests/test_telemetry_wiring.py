@@ -28,7 +28,7 @@ class GodotGamesTests(unittest.TestCase):
     def test_every_godot_game_is_wired_with_a_switch(self):
         slugs = sync.all_slugs()
         self.assertGreaterEqual(len(slugs), 104, "the game list looks wrong")
-        broken = {slug: found for slug in slugs if (found := sync.problems(slug))}
+        broken = {slug: found for slug in slugs if (found := sync.problems(slug) + sync.apple_problems(slug))}
         self.assertEqual(broken, {}, "run tools/sync_foundry_telemetry.py and add the Settings switch")
 
     def test_web_presets_never_ship_the_key(self):

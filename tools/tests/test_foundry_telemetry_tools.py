@@ -229,25 +229,68 @@ class SyncTests(unittest.TestCase):
         self.assertNotIn("no tracking. Plays offline.", table)
         self.assertEqual(sync.string_problems(self.game), [])
 
-    def test_apple_addon_is_opt_in_ordered_and_checked(self):
+    def apple_root(self, tmp: str, platforms: tuple[str, ...]) -> tuple[Path, Path]:
+        """A folder with one game that has these store presets."""
+        root = Path(tmp)
+        game = root / "games/demo"
+        game.mkdir(parents=True)
+        (game / "project.godot").write_text(f"[autoload]\n\n{sync.AUTOLOAD_LINE}\n\n[display]\n")
+        if platforms:
+            (game / "export_presets.cfg").write_text("\n".join(
+                f'[preset.{n}]\n\nplatform="{name}"\ninclude_filter=""\n\n[preset.{n}.options]\n\nsome/option=true\n'
+                for n, name in enumerate(platforms)))
+        return root, game
+
+    def test_a_game_without_an_iphone_build_needs_no_apple_addon(self):
+        for platforms in ((), ("Web", "Android")):
+            with tempfile.TemporaryDirectory() as tmp:
+                root, game = self.apple_root(tmp, platforms)
+                self.assertEqual(sync.apple_problems("demo", root), [])
+                sync.wire("demo", root, sync.translations())
+                self.assertFalse((game / sync.APPLE_ADDON).exists())
+
+    def test_every_iphone_game_is_wired_for_apple_without_a_flag(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            addon = root / "shared/foundry-telemetry/apple/addon"
-            (addon / "ios").mkdir(parents=True)
-            (addon / "apple_net.gd").write_text("extends Node\n")
-            (addon / "ios/lib").write_bytes(b"\x00\x01")
-            game = root / "games/demo"
-            game.mkdir(parents=True)
-            project = game / "project.godot"
-            project.write_text(f"[autoload]\n\n{sync.AUTOLOAD_LINE}\n\n[display]\n")
+            root, game = self.apple_root(tmp, ("Web", "iOS", "Android"))
+            found = " ".join(sync.apple_problems("demo", root))
+            for part in ("add-on", "min_ios_version", "product_interaction", "device_id", "coarse_location", "test_apple_net.gd"):
+                self.assertIn(part, found)
+            self.assertIn("Apple add-on", sync.wire("demo", root, sync.translations()))
             self.assertEqual(sync.apple_problems("demo", root), [])
-            sync.wire_apple("demo", root)
-            sync.wire_apple("demo", root)
-            self.assertEqual(project.read_text().count("FoundryAppleNet="), 1)
+            self.assertEqual(sync.wire("demo", root, sync.translations()), [])
+            presets = (game / "export_presets.cfg").read_text()
+            for _start, _end, platform in sync.preset_sections(presets):
+                block = presets[_start:_end]
+                self.assertEqual("privacy/collected_data" in block, platform == "iOS", platform)
+                self.assertEqual("min_ios_version" in block, platform == "iOS", platform)
+
+    def test_wrong_iphone_answers_are_reported_and_corrected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, game = self.apple_root(tmp, ("iOS",))
+            presets = game / "export_presets.cfg"
+            presets.write_text(presets.read_text() + 'application/min_ios_version="14.0"\nprivacy/collected_data/device_id/collected=false\n')
+            sync.wire("demo", root, sync.translations())
             self.assertEqual(sync.apple_problems("demo", root), [])
-            (game / sync.APPLE_ADDON / "ios/lib").write_bytes(b"\x00\x02")
+            self.assertEqual(presets.read_text().count("device_id/collected="), 1)
+            self.assertEqual(presets.read_text().count("min_ios_version="), 1)
+            presets.write_text(presets.read_text().replace("device_id/linked_to_user=false", "device_id/linked_to_user=true"))
             self.assertEqual(len(sync.apple_problems("demo", root)), 1)
-            sync.wire_apple("demo", root)
+
+    def test_a_newer_minimum_ios_is_kept(self):
+        text = '[preset.0]\n\nplatform="iOS"\n\n[preset.0.options]\n\napplication/min_ios_version="16.0"\n'
+        self.assertIn('min_ios_version="16.0"', sync.with_apple_settings(text))
+
+    def test_apple_addon_is_ordered_and_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, game = self.apple_root(tmp, ("iOS",))
+            project = game / "project.godot"
+            sync.wire("demo", root, sync.translations())
+            sync.wire("demo", root, sync.translations())
+            self.assertEqual(project.read_text().count("FoundryAppleNet="), 1)
+            (game / sync.APPLE_ADDON / "apple_net.gd").write_text("extends Node\n")
+            self.assertEqual(len(sync.apple_problems("demo", root)), 1)
+            sync.wire("demo", root, sync.translations())
+            self.assertEqual(sync.apple_problems("demo", root), [])
             project.write_text(f"[autoload]\n\n{sync.APPLE_AUTOLOAD}\n{sync.AUTOLOAD_LINE}\n")
             self.assertEqual(len(sync.apple_problems("demo", root)), 1)
 

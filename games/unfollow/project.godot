@@ -13,6 +13,7 @@ boot_splash/image="res://theme/launch_blank.png"
 [autoload]
 
 FoundryTelemetry="*res://scripts/telemetry/telemetry.gd"
+FoundryAppleNet="*res://addons/foundry_apple_net/apple_net.gd"
 
 [display]
 window/size/viewport_width=720

@@ -8,6 +8,7 @@ config/features=PackedStringArray("4.7", "Mobile")
 
 [autoload]
 FoundryTelemetry="*res://scripts/telemetry/telemetry.gd"
+FoundryAppleNet="*res://addons/foundry_apple_net/apple_net.gd"
 
 [display]
 window/size/viewport_width=414
