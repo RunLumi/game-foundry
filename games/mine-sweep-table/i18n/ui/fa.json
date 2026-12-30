@@ -151,5 +151,6 @@
   "High contrast": "کنتراست بالا",
   "Uses the strongest text colours for easier reading.": "برای خواندن راحت‌تر، پررنگ‌ترین رنگ‌های متن را به کار می‌برد.",
   "Share anonymous usage statistics": "اشتراک‌گذاری آمار استفادهٔ ناشناس",
-  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "تعداد ناشناس دفعات باز شدن برنامه و مدت بازی را به سرور خودمان می‌فرستد. برای توقف ارسال و حذف آن‌ها از این دستگاه، آن را خاموش کنید."
+  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "تعداد ناشناس دفعات باز شدن برنامه و مدت بازی را به سرور خودمان می‌فرستد. برای توقف ارسال و حذف آن‌ها از این دستگاه، آن را خاموش کنید.",
+  "Privacy policy": "سیاست حفظ حریم خصوصی"
 }

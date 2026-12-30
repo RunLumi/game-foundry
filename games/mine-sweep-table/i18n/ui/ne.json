@@ -151,5 +151,6 @@
   "High contrast": "उच्च कन्ट्रास्ट",
   "Uses the strongest text colours for easier reading.": "सजिलो पढ्नका लागि सबैभन्दा गाढा पाठ रङहरू प्रयोग गर्छ।",
   "Share anonymous usage statistics": "अज्ञात प्रयोग तथ्याङ्क साझा गर्नुहोस्",
-  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "एप खोलिएको संख्या र खेल्ने समयको अज्ञात गणना हाम्रो आफ्नै सर्भरमा पठाउँछ। पठाउन रोक्न र यो उपकरणबाट मेटाउन यसलाई बन्द गर्नुहोस्।"
+  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "एप खोलिएको संख्या र खेल्ने समयको अज्ञात गणना हाम्रो आफ्नै सर्भरमा पठाउँछ। पठाउन रोक्न र यो उपकरणबाट मेटाउन यसलाई बन्द गर्नुहोस्।",
+  "Privacy policy": "गोपनीयता नीति"
 }

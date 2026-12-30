@@ -41,6 +41,7 @@ var sound_button: Button
 var finish_button: Button
 # Usage statistics switch in the pause menu; null in builds without telemetry config.
 var stats_switch: BaseButton
+var privacy_link: Button
 var last_positions := PackedVector2Array()
 var player_delta := Vector2.ZERO
 var street: StreetView
@@ -98,8 +99,8 @@ func _ready() -> void:
 	restart_button = make_button(Vector2(74, 914), Vector2(572, 86), "Walk again", restart)
 	finish_button = make_button(Vector2(74, 1010), Vector2(572, 86), "End walk", finish_walk)
 	stats_switch = Telemetry.switch_in(self)
-	if stats_switch != null:
-		place_stats_switch()
+	privacy_link = Telemetry.privacy_link_in(self)
+	place_pause_menu()
 	restart()
 	# Debug-only frame-time probe; the file is not exported to release builds.
 	if OS.is_debug_build() and not OS.get_environment("UNFOLLOW_PERF").is_empty() and ResourceLoader.exists("res://debug/perf_probe.gd"):
@@ -239,22 +240,39 @@ func make_button(pos: Vector2, dimensions: Vector2, value: String, action: Calla
 	add_child(button)
 	return button
 
-## Puts the usage statistics switch under Sound in the pause menu, styled like the menu
-## buttons. The six rows are tightened so the last one still ends above Let go.
-func place_stats_switch() -> void:
-	var rows: Array = [pace_button, motion_button, sound_button, stats_switch, restart_button, finish_button]
-	for i in rows.size():
-		var row: Control = rows[i]
-		row.position = Vector2(74, 620 + i * 88)
-		row.custom_minimum_size = Vector2(572, 80)
-		row.size = Vector2(572, 80)
-	stats_switch.focus_mode = Control.FOCUS_NONE
-	stats_switch.add_theme_font_size_override("font_size", 31)
-	for item in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
-		stats_switch.add_theme_color_override(item, PAPER)
-	for state in ["normal", "hover", "pressed", "disabled"]:
-		stats_switch.add_theme_stylebox_override(state, sound_button.get_theme_stylebox(state))
-	fitted[stats_switch] = {"base": 31, "width": 572.0}
+## The pause menu: Pace and Effects share a row, as do the two walk buttons. Sound, Privacy policy (too
+## long for half a row in nine languages) and the usage statistics switch (only with telemetry config)
+## have a row each. The rows stay at
+## least 48 px high on a 375 px wide phone, and the last one ends inside the panel.
+func place_pause_menu() -> void:
+	const HALF := 280.0
+	const FULL := 572.0
+	const STEP := 98.0
+	const HEIGHT := 94.0
+	for added: Button in [stats_switch, privacy_link]:
+		if added == null:
+			continue
+		added.focus_mode = Control.FOCUS_NONE
+		for item in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+			added.add_theme_color_override(item, PAPER)
+		for state in ["normal", "hover", "pressed", "disabled"]:
+			added.add_theme_stylebox_override(state, sound_button.get_theme_stylebox(state))
+	if privacy_link != null:
+		privacy_link.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var y := 614.0
+	for row: Array in [[pace_button, motion_button], [sound_button], [privacy_link], [stats_switch], [restart_button, finish_button]]:
+		var shown: Array = row.filter(func(b: Button) -> bool: return b != null)
+		if shown.is_empty():
+			continue
+		var width := FULL if shown.size() == 1 else HALF
+		for i in shown.size():
+			var button: Button = shown[i]
+			button.position = Vector2(74 + i * (FULL - HALF), y)
+			button.custom_minimum_size = Vector2(width, HEIGHT)
+			button.size = button.custom_minimum_size
+			button.add_theme_font_size_override("font_size", 31)
+			fitted[button] = {"base": 31, "width": width}
+		y += STEP
 
 func restart() -> void:
 	if run_number > 0 and started:
@@ -515,11 +533,19 @@ func update_ui() -> void:
 	modal_body.visible = show_modal
 	restart_button.visible = show_modal
 	finish_button.visible = paused and started
+	# Alone in its row, the restart button takes the whole width.
+	var restart_width: float = 280.0 if finish_button.visible else 572.0
+	if fitted[restart_button].width != restart_width:
+		fitted[restart_button].width = restart_width
+		fitted_text.erase(restart_button)
+		restart_button.custom_minimum_size.x = restart_width
 	pace_button.visible = paused
 	motion_button.visible = paused
 	sound_button.visible = paused
 	if stats_switch != null:
 		stats_switch.visible = paused
+	if privacy_link != null:
+		privacy_link.visible = paused
 	restart_button.text = "Walk again" if ended else "Start over"
 	if ended:
 		modal_title.text = "The street goes on."

@@ -98,5 +98,6 @@
  "Show pairs": "显示配对",
  ", pairs with it": "，可与其配对",
  "Share anonymous usage statistics": "共享匿名使用统计",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我们自己的服务器发送应用打开次数和游戏时长的匿名统计。关闭后将停止发送，并从此设备删除这些数据。"
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我们自己的服务器发送应用打开次数和游戏时长的匿名统计。关闭后将停止发送，并从此设备删除这些数据。",
+ "Privacy policy": "隐私政策"
 }

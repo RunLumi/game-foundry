@@ -34,5 +34,6 @@
  "Resume or end your walk.\nYour time is yours.": "Reprenez ou terminez votre marche.\nVotre temps vous appartient.",
  "Across all your walks: %d": "Sur toutes vos marches : %d",
  "Share anonymous usage statistics": "Partager des statistiques d'utilisation anonymes",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envoie à notre propre serveur des décomptes anonymes d'ouvertures de l'app et de temps de jeu. Désactivez pour arrêter l'envoi et les effacer de cet appareil."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envoie à notre propre serveur des décomptes anonymes d'ouvertures de l'app et de temps de jeu. Désactivez pour arrêter l'envoi et les effacer de cet appareil.",
+ "Privacy policy": "Politique de confidentialité"
 }

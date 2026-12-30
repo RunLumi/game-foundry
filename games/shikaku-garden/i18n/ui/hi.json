@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d वाले अंक (पंक्ति %d) का आयत जैसे भी रखें, वह निशान वाले खाने ढकता है। इससे गोल घेरे वाले %d के लिए एक ही आयत बचता है।",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "यहाँ कोई एक कदम किसी अंक को तय नहीं करता। खानों को एक-एक करके हटाने से यह अंक तय होता है: %d, पंक्ति %d।",
  "Language": "भाषा",
- "Device language": "डिवाइस की भाषा"
+ "Device language": "डिवाइस की भाषा",
+ "Privacy policy": "गोपनीयता नीति"
 }

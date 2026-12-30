@@ -57,6 +57,12 @@ func label(text: String, size: int) -> Label:
 func button(text: String, action: Callable, height: int = 54) -> Button:
 	var b := Button.new()
 	b.text = text
+	dress(b, height)
+	b.pressed.connect(action)
+	return b
+
+## The look every button on the page shares.
+func dress(b: Button, height: int) -> void:
 	b.custom_minimum_size.y = height
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", 20)
@@ -68,8 +74,6 @@ func button(text: String, action: Callable, height: int = 54) -> Button:
 		box.set_corner_radius_all(10)
 		b.add_theme_stylebox_override(state, box)
 		b.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", INK)
-	b.pressed.connect(action)
-	return b
 
 func _ready() -> void:
 	hands = Rules.hands()
@@ -157,6 +161,9 @@ func _ready() -> void:
 		stats_switch.add_theme_font_size_override("font_size", 20)
 		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 			stats_switch.add_theme_color_override(state, INK)
+	var policy := Telemetry.privacy_link_in(body)
+	if policy != null:
+		dress(policy, 54)
 	share_button = button("Copy both challenges", share)
 	body.add_child(share_button)
 	body.add_child(label("Use all four cards once for each goal. Only positive whole-number steps. No clock.", 17))

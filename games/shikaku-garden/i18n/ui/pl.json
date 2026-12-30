@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Jakkolwiek ułożysz liczbę %d w wierszu %d, zakryje zaznaczone pola. Wtedy dla liczby %d w kółku zostaje jeden prostokąt.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Żaden pojedynczy krok nie rozstrzyga tu liczby. Wykluczając pola po kolei, dochodzimy do liczby %d w wierszu %d.",
  "Language": "Język",
- "Device language": "Język urządzenia"
+ "Device language": "Język urządzenia",
+ "Privacy policy": "Polityka prywatności"
 }

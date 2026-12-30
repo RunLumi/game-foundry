@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Hoe je de %d in rij %d ook legt, hij bedekt de gemarkeerde vakjes. Dan blijft er één rechthoek over voor de omcirkelde %d.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Geen enkele losse stap beslist hier een getal. Door vakjes een voor een uit te sluiten kom je bij de %d in rij %d.",
  "Language": "Taal",
- "Device language": "Taal van apparaat"
+ "Device language": "Taal van apparaat",
+ "Privacy policy": "Privacybeleid"
 }

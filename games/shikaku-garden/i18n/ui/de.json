@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Wie du die %d in Zeile %d auch legst, sie bedeckt die markierten Felder. So bleibt nur ein Rechteck für die eingekreiste %d.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Kein einzelner Schritt klärt hier eine Zahl. Schließt man Felder nacheinander aus, kommt man zur %d in Zeile %d.",
  "Language": "Sprache",
- "Device language": "Gerätesprache"
+ "Device language": "Gerätesprache",
+ "Privacy policy": "Datenschutz"
 }

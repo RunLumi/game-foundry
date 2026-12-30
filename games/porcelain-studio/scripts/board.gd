@@ -34,6 +34,7 @@ var message = ""
 var countdown = 0.0
 var audio = AudioStreamPlayer.new()
 var toggle
+var policy
 var file = "user://progress.v1"
 var dragging = false
 var anchor = Vector2.ZERO
@@ -74,7 +75,12 @@ func layout():
 	mid = Vector2(195,h/2-6)
 	if toggle:
 		toggle.scale = Vector2.ONE*zoom
-		toggle.position = offset+Vector2(18,h/2+78)*zoom
+		toggle.position = offset+Vector2(34,h/2+46)*zoom
+		toggle.size = Vector2(322,48)
+	if policy:
+		policy.scale = Vector2.ONE*zoom
+		policy.position = offset+Vector2(34,h/2+99)*zoom
+		policy.size = Vector2(322,52)
 
 func load_progress():
 	var data = []
@@ -234,6 +240,9 @@ func action(id):
 	if toggle:
 		toggle.queue_free()
 		toggle = null
+	if policy:
+		policy.queue_free()
+		policy = null
 	if id is int:
 		begin(id)
 	else:
@@ -255,17 +264,32 @@ func action(id):
 			"close": panel = ""
 			"Options":
 				panel = id
-				toggle = Telemetry.switch_in(self)
-				layout()
+				add_settings_controls()
 			"music","type","motion":
 				if id=="music": muted = not muted
 				if id=="type": large = not large
 				if id=="motion": calm = not calm
 				panel = "Options"
-				toggle = Telemetry.switch_in(self)
-				layout()
+				add_settings_controls()
 			_: panel = id
 	save()
+
+## The statistics switch (null without telemetry config) and the privacy policy link.
+func add_settings_controls():
+	toggle = Telemetry.switch_in(self)
+	if toggle:
+		toggle.autowrap_mode = TextServer.AUTOWRAP_OFF # one line: without a width of its own a wrapping label collapses
+		for item in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+			toggle.add_theme_color_override(item,front)
+		# The stock switch art is white, which vanishes on a cream panel.
+		for item in ["button_checked_color","button_unchecked_color"]:
+			toggle.add_theme_color_override(item,front.lerp(Color.WHITE,0.4))
+	policy = Telemetry.privacy_link_in(self)
+	if policy:
+		policy.add_theme_font_size_override("font_size",17)
+		for item in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+			policy.add_theme_color_override(item,front)
+	layout()
 
 func box(r,c,radius=12):
 	var style = StyleBoxFlat.new()

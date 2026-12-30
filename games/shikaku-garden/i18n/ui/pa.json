@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d ਅੰਕ (ਕਤਾਰ %d) ਦਾ ਆਇਤ ਜਿਵੇਂ ਵੀ ਰੱਖੋ, ਉਹ ਨਿਸ਼ਾਨ ਵਾਲੇ ਖਾਨੇ ਢਕਦਾ ਹੈ। ਇਸ ਨਾਲ ਘੇਰੇ ਵਾਲੇ %d ਲਈ ਇੱਕੋ ਆਇਤ ਬਚਦਾ ਹੈ।",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "ਇੱਥੇ ਇੱਕ ਕਦਮ ਨਾਲ ਕੋਈ ਅੰਕ ਤੈਅ ਨਹੀਂ ਹੁੰਦਾ। ਖਾਨੇ ਇੱਕ-ਇੱਕ ਕਰਕੇ ਖਾਰਜ ਕਰਨ ਨਾਲ ਇਹ ਅੰਕ ਤੈਅ ਹੁੰਦਾ ਹੈ: %d, ਕਤਾਰ %d।",
  "Language": "ਭਾਸ਼ਾ",
- "Device language": "ਡਿਵਾਈਸ ਦੀ ਭਾਸ਼ਾ"
+ "Device language": "ਡਿਵਾਈਸ ਦੀ ਭਾਸ਼ਾ",
+ "Privacy policy": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ"
 }

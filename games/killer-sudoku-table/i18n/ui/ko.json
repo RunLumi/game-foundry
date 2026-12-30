@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "점선 테두리: 그룹, 그 수와 기호",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "빛나는 칸 주변의 점과 점 없는 경계를 보세요. 빛나는 칸 중 한 곳에만 %d이(가) 들어갈 수 있습니다.",
   "No dot: neither rule is true.": "점 없음: 두 규칙 모두 아닙니다.",
-  "1 and 2 can have either dot, because both rules are true.": "1과 2는 두 규칙이 모두 맞으므로 어느 점이든 올 수 있습니다."
+  "1 and 2 can have either dot, because both rules are true.": "1과 2는 두 규칙이 모두 맞으므로 어느 점이든 올 수 있습니다.",
+  "Privacy policy": "개인정보 처리방침"
 }

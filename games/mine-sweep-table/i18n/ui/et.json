@@ -151,5 +151,6 @@
   "High contrast": "Kõrge kontrast",
   "Uses the strongest text colours for easier reading.": "Kasutab lugemise hõlbustamiseks kõige tugevamaid tekstivärve.",
   "Share anonymous usage statistics": "Jaga anonüümset kasutusstatistikat",
-  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Saadab rakenduse avamiste ja mänguaja anonüümsed loendused meie oma serverisse. Lülita see välja, et saatmine lõpetada ja andmed sellest seadmest kustutada."
+  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Saadab rakenduse avamiste ja mänguaja anonüümsed loendused meie oma serverisse. Lülita see välja, et saatmine lõpetada ja andmed sellest seadmest kustutada.",
+  "Privacy policy": "Privaatsuseeskiri"
 }

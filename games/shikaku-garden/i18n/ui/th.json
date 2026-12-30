@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "ไม่ว่าจะวางเลข %d ในแถวที่ %d แบบใด ก็คลุมช่องที่ทำเครื่องหมายไว้ จึงเหลือสี่เหลี่ยมรูปเดียวสำหรับเลข %d ที่วงไว้",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "ตรงนี้ไม่มีขั้นตอนเดียวที่ตัดสินเลขได้ การตัดช่องออกทีละช่องจะนำไปสู่เลข %d ในแถวที่ %d",
  "Language": "ภาษา",
- "Device language": "ภาษาของอุปกรณ์"
+ "Device language": "ภาษาของอุปกรณ์",
+ "Privacy policy": "นโยบายความเป็นส่วนตัว"
 }

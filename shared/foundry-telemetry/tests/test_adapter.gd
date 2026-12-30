@@ -33,6 +33,7 @@ func _run() -> void:
 	_clean()
 	_helpers()
 	await _without_config()
+	await _privacy_link()
 	await _with_config()
 	print("test_adapter: %d checks, %d failures" % [_checks, _failures])
 	_clean()
@@ -73,6 +74,112 @@ func _without_config() -> void:
 	await process_frame
 
 
+func _links(node: Node) -> Array:
+	return node.find_children(Telemetry.PRIVACY_NAME, "Button", true, false)
+
+
+## The privacy policy link is in every build, so this runs without telemetry config.
+func _privacy_link() -> void:
+	var t := Telemetry.new()
+	t.name = "FoundryTelemetry"
+	root.add_child(t)
+	var opened: Array = []
+	t.open_url = func(address: String) -> void: opened.append(address)
+	# Placed without game code, under the display toggles.
+	var box := VBoxContainer.new()
+	root.add_child(box)
+	var anchor := _display_toggle(box)
+	for i in 3:
+		await process_frame
+	var found := _links(box)
+	_expect(found.size() == 1, "one privacy link next to the display toggles, without config")
+	var link := found[0] as Button if found.size() > 0 else null
+	if link != null:
+		_expect(link.get_index() == anchor.get_index() + 1, "the link takes the switch's place under High contrast")
+		_expect(link.size.y >= 48.0, "the link is at least 48 px high (%.0f)" % link.size.y)
+		_expect(link.auto_translate_mode == Node.AUTO_TRANSLATE_MODE_ALWAYS, "the link is translated in a game that turns auto translation off")
+		_expect(link.text == "Privacy policy" and link.accessibility_name == "Privacy policy", "the link has a label and an accessibility name")
+		_expect(link.get_theme_color("font_color") == Color("#123456"), "the link uses the setting's ink")
+		anchor.add_theme_font_size_override("font_size", 31)
+		await process_frame
+		_expect(link.get_theme_font_size("font_size") == 31, "the link follows a later text size change")
+		link.pressed.emit()
+		_expect(opened == ["https://runlumi.app/games/privacy/"], "pressing it opens the policy (%s)" % str(opened))
+	Telemetry.switch_after(anchor)
+	for i in 3:
+		await process_frame
+	_expect(_links(box).size() == 1, "a second call adds no second link")
+	# A setting inside a row: the link gets its own line under the row.
+	var column := VBoxContainer.new()
+	var row := HBoxContainer.new()
+	var in_row := CheckButton.new()
+	column.add_child(row)
+	row.add_child(in_row)
+	var close := Button.new()
+	root.add_child(column)
+	Telemetry.switch_after(in_row)
+	column.add_child(close)
+	for i in 3:
+		await process_frame
+	_expect(column.get_child_count() == 3 and column.get_child(1).name == Telemetry.PRIVACY_NAME, "the link goes under a row, not into it")
+	# switch_in: under the settings that exist at the call, before what the game adds afterwards.
+	var plain := VBoxContainer.new()
+	root.add_child(plain)
+	plain.add_child(Button.new())
+	Telemetry.switch_in(plain)
+	plain.add_child(Button.new())
+	for i in 3:
+		await process_frame
+	_expect(plain.get_child_count() == 3 and plain.get_child(1).name == Telemetry.PRIVACY_NAME, "switch_in places the link where the switch would be")
+	# switch_in after a row of settings: the look comes from a setting in the row, not from the row.
+	var page := VBoxContainer.new()
+	var grid := GridContainer.new()
+	var setting := CheckButton.new()
+	setting.add_theme_color_override("font_color", Color("#f4f1e8"))
+	grid.add_child(setting)
+	page.add_child(grid)
+	root.add_child(page)
+	Telemetry.switch_in(page)
+	for i in 3:
+		await process_frame
+	var after_row := page.get_child(-1) as Button
+	_expect(after_row != null and after_row.name == Telemetry.PRIVACY_NAME and after_row.get_theme_color("font_color") == Color("#f4f1e8"), "under a row the link still takes the setting's ink")
+	# A screen drawn by hand places the link itself.
+	var drawn := Node2D.new()
+	root.add_child(drawn)
+	_expect(Telemetry.switch_in(drawn) == null, "no switch without config")
+	for i in 3:
+		await process_frame
+	_expect(_links(drawn).is_empty(), "nothing is placed on a hand-drawn screen by itself")
+	var own_place := Telemetry.privacy_link_in(drawn)
+	_expect(own_place != null and Telemetry.privacy_link_in(drawn) == own_place, "privacy_link_in adds one link")
+	for i in 3:
+		await process_frame
+	var later := VBoxContainer.new()
+	root.add_child(later)
+	_display_toggle(later)
+	for i in 3:
+		await process_frame
+	_expect(_links(later).is_empty(), "a link the game placed itself is the only one")
+	later.queue_free()
+	for node in [box, column, plain, page, drawn]:
+		node.queue_free()
+	await process_frame
+	# A game with its own button keeps only that one.
+	var menu := VBoxContainer.new()
+	root.add_child(menu)
+	_display_toggle(menu)
+	var own := Button.new()
+	own.name = Telemetry.PRIVACY_NAME
+	menu.add_child(own)
+	for i in 3:
+		await process_frame
+	_expect(_links(menu) == [own], "a game's own PrivacyButton is the only link")
+	menu.queue_free()
+	t.queue_free()
+	await process_frame
+
+
 ## What shared/parlor-kit/display.gd builds: a toggle named DisplayHighContrastToggle in a settings column.
 func _display_toggle(box: Node) -> CheckButton:
 	var anchor := CheckButton.new()
@@ -107,6 +214,8 @@ func _with_config() -> void:
 	await process_frame
 	var sw := box.get_node_or_null(Telemetry.SWITCH_NAME) as BaseButton
 	_expect(sw != null and sw.get_index() == anchor.get_index() + 1, "switch inserted right after High contrast")
+	await process_frame
+	_expect(sw != null and box.get_child(sw.get_index() + 1).name == Telemetry.PRIVACY_NAME, "the privacy link sits right under the switch")
 	_expect(sw != null and sw.text == Telemetry.SWITCH_LABEL and sw.button_pressed, "switch reads the label and starts ON")
 	_expect(sw != null and sw.get_theme_color("font_color") == Color("#123456"), "switch copies the look of the game's toggle")
 	_expect(sw != null and sw.custom_minimum_size.y >= 44.0, "switch has a 44 pt touch target")

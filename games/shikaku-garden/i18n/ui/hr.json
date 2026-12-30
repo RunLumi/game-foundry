@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Kako god položili broj %d u retku %d, pokrit će označena polja. Tada za zaokruženi broj %d ostaje jedan pravokutnik.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Nijedan pojedinačni korak ovdje ne određuje broj. Isključivanjem polja jedno po jedno dolazimo do broja %d u retku %d.",
  "Language": "Jezik",
- "Device language": "Jezik uređaja"
+ "Device language": "Jezik uređaja",
+ "Privacy policy": "Politika privatnosti"
 }

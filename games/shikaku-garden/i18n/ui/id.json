@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Bagaimanapun angka %d di baris %d diletakkan, ia menutupi kotak bertanda. Maka tersisa satu persegi panjang untuk angka %d yang dilingkari.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Tidak ada satu langkah pun yang menentukan angka di sini. Mencoret kotak satu per satu menuntun ke angka %d di baris %d.",
  "Language": "Bahasa",
- "Device language": "Bahasa perangkat"
+ "Device language": "Bahasa perangkat",
+ "Privacy policy": "Kebijakan privasi"
 }

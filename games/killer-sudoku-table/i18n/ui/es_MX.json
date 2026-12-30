@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Borde punteado: un grupo, su número y su signo",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Mira los puntos y huecos alrededor de las casillas iluminadas. Solo en una de ellas puede ir el %d.",
   "No dot: neither rule is true.": "Sin punto: no se cumple ninguna regla.",
-  "1 and 2 can have either dot, because both rules are true.": "El 1 y el 2 pueden llevar cualquiera de los dos puntos, porque se cumplen ambas reglas."
+  "1 and 2 can have either dot, because both rules are true.": "El 1 y el 2 pueden llevar cualquiera de los dos puntos, porque se cumplen ambas reglas.",
+  "Privacy policy": "Política de privacidad"
 }

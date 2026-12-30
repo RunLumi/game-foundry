@@ -98,5 +98,6 @@
  "Show pairs": "แสดงคู่",
  ", pairs with it": ", จับคู่กับใบนี้ได้",
  "Share anonymous usage statistics": "แชร์สถิติการใช้งานแบบไม่ระบุตัวตน",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ส่งจำนวนครั้งที่เปิดแอปและเวลาเล่นแบบไม่ระบุตัวตนไปยังเซิร์ฟเวอร์ของเราเอง ปิดเพื่อหยุดส่งและลบข้อมูลออกจากอุปกรณ์นี้"
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ส่งจำนวนครั้งที่เปิดแอปและเวลาเล่นแบบไม่ระบุตัวตนไปยังเซิร์ฟเวอร์ของเราเอง ปิดเพื่อหยุดส่งและลบข้อมูลออกจากอุปกรณ์นี้",
+ "Privacy policy": "นโยบายความเป็นส่วนตัว"
 }

@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Как ни располагай число %d в строке %d, оно займёт отмеченные клетки. Тогда для числа %d в кружке остаётся один прямоугольник.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Здесь ни один простой шаг не решает число. Исключая клетки по одной, приходим к числу %d в строке %d.",
  "Language": "Язык",
- "Device language": "Язык устройства"
+ "Device language": "Язык устройства",
+ "Privacy policy": "Политика конфиденциальности"
 }

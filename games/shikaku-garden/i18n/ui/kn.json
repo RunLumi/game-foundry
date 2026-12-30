@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d ಸಂಖ್ಯೆಯ (ಅಡ್ಡಸಾಲು %d) ಆಯತವನ್ನು ಹೇಗೆ ಇಟ್ಟರೂ ಅದು ಗುರುತಿಸಿದ ಚೌಕಗಳನ್ನು ಆವರಿಸುತ್ತದೆ. ಹೀಗಾಗಿ ವೃತ್ತ ಹಾಕಿದ %d ಗೆ ಒಂದೇ ಆಯತ ಉಳಿಯುತ್ತದೆ.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "ಇಲ್ಲಿ ಒಂದೇ ಹೆಜ್ಜೆಯಿಂದ ಯಾವ ಸಂಖ್ಯೆಯೂ ನಿರ್ಧಾರವಾಗುವುದಿಲ್ಲ. ಚೌಕಗಳನ್ನು ಒಂದೊಂದಾಗಿ ತಳ್ಳಿಹಾಕಿದರೆ ಈ ಸಂಖ್ಯೆ ನಿರ್ಧಾರವಾಗುತ್ತದೆ: %d, ಅಡ್ಡಸಾಲು %d.",
  "Language": "ಭಾಷೆ",
- "Device language": "ಸಾಧನದ ಭಾಷೆ"
+ "Device language": "ಸಾಧನದ ಭಾಷೆ",
+ "Privacy policy": "ಗೌಪ್ಯತಾ ನೀತಿ"
 }

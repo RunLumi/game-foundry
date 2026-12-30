@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "%d या अंकाचा (ओळ %d) आयत कसाही ठेवा, तो खूण केलेले चौकोन झाकतो. त्यामुळे गोल केलेल्या %d साठी एकच आयत उरतो.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "इथे एका पायरीत कोणताही अंक ठरत नाही. चौकोन एकेक करून वगळल्यास हा अंक ठरतो: %d, ओळ %d.",
  "Language": "भाषा",
- "Device language": "डिव्हाइसची भाषा"
+ "Device language": "डिव्हाइसची भाषा",
+ "Privacy policy": "गोपनीयता धोरण"
 }

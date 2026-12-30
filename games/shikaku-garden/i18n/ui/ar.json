@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "كيفما وضعت الرقم %d في الصف %d فسيغطي الخانات المعلّمة. يبقى بذلك مستطيل واحد للرقم %d المحاط بدائرة.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "لا توجد خطوة واحدة تحسم رقمًا هنا. باستبعاد الخانات واحدة تلو الأخرى نصل إلى الرقم %d في الصف %d.",
  "Language": "اللغة",
- "Device language": "لغة الجهاز"
+ "Device language": "لغة الجهاز",
+ "Privacy policy": "سياسة الخصوصية"
 }

@@ -151,5 +151,6 @@
   "High contrast": "高对比度",
   "Uses the strongest text colours for easier reading.": "使用最深的文字颜色，便于阅读。",
   "Share anonymous usage statistics": "共享匿名使用统计",
-  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我们自己的服务器发送应用打开次数和游戏时长的匿名统计。关闭后将停止发送，并从此设备删除这些数据。"
+  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我们自己的服务器发送应用打开次数和游戏时长的匿名统计。关闭后将停止发送，并从此设备删除这些数据。",
+  "Privacy policy": "隐私政策"
 }

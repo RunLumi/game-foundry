@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.",
  "Language": "Language",
- "Device language": "Device language"
+ "Device language": "Device language",
+ "Privacy policy": "Privacy policy"
 }

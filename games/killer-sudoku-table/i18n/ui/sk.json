@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Prerušovaný obrys: skupina, jej číslo a znak",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Pozrite sa na bodky a hranice bez bodky okolo osvetlených políčok. Iba v jednom osvetlenom políčku môže byť %d.",
   "No dot: neither rule is true.": "Žiadna bodka: neplatí ani jedno pravidlo.",
-  "1 and 2 can have either dot, because both rules are true.": "Medzi 1 a 2 môže byť ktorákoľvek bodka, lebo platia obe pravidlá."
+  "1 and 2 can have either dot, because both rules are true.": "Medzi 1 a 2 môže byť ktorákoľvek bodka, lebo platia obe pravidlá.",
+  "Privacy policy": "Zásady ochrany osobných údajov"
 }

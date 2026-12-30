@@ -98,5 +98,6 @@
  "Show pairs": "Näytä parit",
  ", pairs with it": ", sopii pariin",
  "Share anonymous usage statistics": "Jaa nimettömiä käyttötilastoja",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Lähettää nimettömiä määriä sovelluksen avauksista ja peliajasta omalle palvelimellemme. Kytke pois, niin lähettäminen loppuu ja tiedot poistetaan tältä laitteelta."
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Lähettää nimettömiä määriä sovelluksen avauksista ja peliajasta omalle palvelimellemme. Kytke pois, niin lähettäminen loppuu ja tiedot poistetaan tältä laitteelta.",
+ "Privacy policy": "Tietosuojakäytäntö"
 }

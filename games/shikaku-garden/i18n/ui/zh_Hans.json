@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "数字 %d（第 %d 行）无论怎么放，都会盖住标记的格子。这样，圈出的数字 %d 就只剩一个长方形了。",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "这里没有哪一步能直接定下数字。逐一排除格子后，可以推到数字 %d（第 %d 行）。",
  "Language": "语言",
- "Device language": "设备语言"
+ "Device language": "设备语言",
+ "Privacy policy": "隐私政策"
 }

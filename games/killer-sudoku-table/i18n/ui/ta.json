@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "கோடிட்ட எல்லை: ஒரு குழு, அதன் எண், குறி",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "ஒளியூட்டப்பட்ட கட்டங்களைச் சுற்றியுள்ள புள்ளிகளையும் புள்ளியில்லா எல்லைகளையும் பாருங்கள். ஒளியூட்டப்பட்ட ஒரு கட்டத்தில் மட்டுமே %d வர முடியும்.",
   "No dot: neither rule is true.": "புள்ளி இல்லை: இரு விதிகளும் உண்மையில்லை.",
-  "1 and 2 can have either dot, because both rules are true.": "இரு விதிகளும் உண்மை என்பதால் 1-க்கும் 2-க்கும் இடையே எந்தப் புள்ளியும் இருக்கலாம்."
+  "1 and 2 can have either dot, because both rules are true.": "இரு விதிகளும் உண்மை என்பதால் 1-க்கும் 2-க்கும் இடையே எந்தப் புள்ளியும் இருக்கலாம்.",
+  "Privacy policy": "தனியுரிமைக் கொள்கை"
 }

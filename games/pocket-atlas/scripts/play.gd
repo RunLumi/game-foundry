@@ -39,6 +39,7 @@ var large=false
 var audio=AudioStreamPlayer.new()
 var sounds={}
 var privacy
+var policy
 var file=""
 
 func config(): pass
@@ -86,6 +87,7 @@ func load_progress():
 		sheet=v[8]
 		t=v[9]
 		resume_game()
+		if sheet=="Pause": add_pause_controls()
 
 func resize():
 	var area=Rect2(Vector2.ZERO,get_viewport_rect().size)
@@ -97,7 +99,12 @@ func resize():
 	origin=area.get_center()-Vector2(200,360)*unit
 	if privacy:
 		privacy.scale=Vector2.ONE*unit
-		privacy.position=origin+Vector2(24,445)*unit
+		privacy.position=origin+Vector2(35,405)*unit
+		privacy.size=Vector2(330,50)
+	if policy:
+		policy.scale=Vector2.ONE*unit
+		policy.position=origin+Vector2(35,463)*unit
+		policy.size=Vector2(330,53)
 
 func reset(n):
 	stage=n
@@ -151,7 +158,9 @@ func chime(hz=440):
 
 func _notification(what):
 	if is_node_ready() and what in [NOTIFICATION_APPLICATION_PAUSED,NOTIFICATION_APPLICATION_FOCUS_OUT,NOTIFICATION_WM_CLOSE_REQUEST]:
-		if sheet=="": sheet="Pause"
+		if sheet=="":
+			sheet="Pause"
+			add_pause_controls()
 		hold=false
 		save()
 
@@ -199,6 +208,9 @@ func command(id):
 	if privacy:
 		privacy.queue_free()
 		privacy=null
+	if policy:
+		policy.queue_free()
+		policy=null
 	match id:
 		"Pause","Help","Restart","Stages": sheet=id
 		"close": sheet=""
@@ -213,11 +225,22 @@ func command(id):
 		_:
 			if id is String and id.begins_with("stage-"): reset(int(id.substr(6)))
 			elif sheet=="": move(id)
-	if sheet=="Pause":
-		privacy=Telemetry.switch_in(self)
-		resize()
+	if sheet=="Pause": add_pause_controls()
 	save()
 	queue_redraw()
+
+## The statistics switch (null without telemetry config) and the privacy policy link on the Pause sheet,
+## which also opens by itself after an interruption and when a paused game is loaded.
+func add_pause_controls():
+	if privacy or policy: return
+	privacy=Telemetry.switch_in(self)
+	if privacy: privacy.autowrap_mode=TextServer.AUTOWRAP_OFF # one line: without a width of its own a wrapping label collapses
+	policy=Telemetry.privacy_link_in(self)
+	if policy:
+		policy.add_theme_font_size_override("font_size",18)
+		for item in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+			policy.add_theme_color_override(item,ink)
+	resize()
 
 func rect(x,y,w,h,col,r=12):
 	var style=StyleBoxFlat.new()

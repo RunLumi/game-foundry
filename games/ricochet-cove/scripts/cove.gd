@@ -36,6 +36,7 @@ var clock = 0.0
 var autosave = 0.0
 var buttons = []
 var switch
+var policy
 var audio = AudioStreamPlayer.new()
 
 var sparks = []
@@ -69,8 +70,13 @@ func resize():
 	offset = area.get_center()-Vector2(195,h/2)*zoom
 	mid = Vector2(195,0.5*h-9)
 	if switch:
-		switch.position = offset+Vector2(22,h/2+80)*zoom
+		switch.position = offset+Vector2(30,h/2+30)*zoom
+		switch.size = Vector2(330,48)
 		switch.scale = Vector2.ONE*zoom
+	if policy:
+		policy.position = offset+Vector2(30,h/2+84)*zoom
+		policy.scale = Vector2.ONE*zoom
+		policy.size = Vector2(330,52)
 
 func select(i):
 	mode = i
@@ -81,6 +87,9 @@ func select(i):
 	if switch:
 		switch.queue_free()
 		switch = null
+	if policy:
+		policy.queue_free()
+		policy = null
 
 func snapshot():
 	var all = []
@@ -267,6 +276,13 @@ func act(id):
 		"Options":
 			sheet = id
 			switch = Telemetry.switch_in(self)
+			if switch:
+				switch.autowrap_mode = TextServer.AUTOWRAP_OFF # one line: without a width of its own a wrapping label collapses
+			policy = Telemetry.privacy_link_in(self)
+			if policy:
+				policy.add_theme_font_size_override("font_size",18)
+				for item in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+					policy.add_theme_color_override(item,WHITE)
 			resize()
 		"sound": sound = not sound
 		"text": larger = not larger
@@ -414,7 +430,7 @@ func overlay():
 		"Options":
 			btn(30,y-125,330,"Sound "+("on" if sound else "off"),"sound")
 			btn(30,y-64,330,"Large text "+("on" if larger else "off"),"text")
-			txt(195,y+36,"Highest stage cleared  ·  %d"%best[mode],17,DIM)
+			txt(195,y+10,"Highest stage cleared  ·  %d"%best[mode],17,DIM)
 		"Restart":
 			txt(195,y-65,"Start this stage over?",20)
 			btn(30,y+64,330,"Restart stage","reset",true)

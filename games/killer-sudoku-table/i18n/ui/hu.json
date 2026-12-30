@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Szaggatott keret: egy csoport, a száma és a jele",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Nézd meg a pontokat és a pont nélküli határokat a kivilágított mezők körül. Csak egy kivilágított mezőbe kerülhet ez: %d.",
   "No dot: neither rule is true.": "Nincs pont: egyik szabály sem igaz.",
-  "1 and 2 can have either dot, because both rules are true.": "Az 1 és a 2 között bármelyik pont lehet, mert mindkét szabály igaz."
+  "1 and 2 can have either dot, because both rules are true.": "Az 1 és a 2 között bármelyik pont lehet, mert mindkét szabály igaz.",
+  "Privacy policy": "Adatvédelmi szabályzat"
 }

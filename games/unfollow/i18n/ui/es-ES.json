@@ -33,6 +33,7 @@
  "A moment of your own": "Un momento para ti",
  "Resume or end your walk.\nYour time is yours.": "Reanuda o termina tu paseo.\nEl tiempo es tuyo.",
  "Across all your walks: %d": "En todos tus paseos: %d",
- "Share anonymous usage statistics": "Share anonymous usage statistics",
- "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device."
+ "Share anonymous usage statistics": "Compartir estadísticas de uso anónimas",
+ "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envía recuentos anónimos de aperturas de la app y tiempo de juego a nuestro propio servidor. Desactívalo para dejar de enviarlos y borrarlos de este dispositivo.",
+ "Privacy policy": "Política de privacidad"
 }

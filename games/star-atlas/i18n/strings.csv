@@ -100,3 +100,4 @@ Region %s has only one square left that can hold a star.,Region %s has only one 
 "Region %s can only take its star in row %d, so no other square of row %d can.","Region %s can only take its star in row %d, so no other square of row %d can."
 Share anonymous usage statistics,Share anonymous usage statistics
 Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.,Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.
+Privacy policy,Privacy policy

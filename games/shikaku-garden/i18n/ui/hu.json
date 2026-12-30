@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Bárhogy teszed le ezt: %d (%d. sor), lefedi a jelölt mezőket. Így egy téglalap marad a bekarikázott számnak: %d.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Itt egyetlen lépés sem dönt el számot. A mezők egyenkénti kizárása ehhez a számhoz vezet: %d (%d. sor).",
  "Language": "Nyelv",
- "Device language": "Eszköz nyelve"
+ "Device language": "Eszköz nyelve",
+ "Privacy policy": "Adatvédelmi szabályzat"
 }

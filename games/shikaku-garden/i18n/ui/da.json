@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Uanset hvordan du lægger %d-tallet i række %d, dækker det de markerede felter. Så er der ét rektangel tilbage til det indcirklede %d-tal.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Intet enkelt trin afgør et tal her. Udelukker man felter ét for ét, når man frem til %d-tallet i række %d.",
  "Language": "Sprog",
- "Device language": "Enhedens sprog"
+ "Device language": "Enhedens sprog",
+ "Privacy policy": "Privatlivspolitik"
 }

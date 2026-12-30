@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Dù đặt số %d ở hàng %d thế nào, nó cũng phủ các ô đã đánh dấu. Vậy số được khoanh %d chỉ còn một hình chữ nhật.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Ở đây không có bước đơn nào quyết định được một số. Loại dần từng ô sẽ dẫn đến số %d ở hàng %d.",
  "Language": "Ngôn ngữ",
- "Device language": "Ngôn ngữ thiết bị"
+ "Device language": "Ngôn ngữ thiết bị",
+ "Privacy policy": "Chính sách quyền riêng tư"
 }

@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "Oricum ai așeza %d de pe rândul %d, acoperă celulele marcate. Rămâne astfel un singur dreptunghi pentru %d încercuit.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Aici niciun pas singur nu lămurește un număr. Excluzând celulele una câte una, ajungi la %d de pe rândul %d.",
  "Language": "Limbă",
- "Device language": "Limba dispozitivului"
+ "Device language": "Limba dispozitivului",
+ "Privacy policy": "Politica de confidențialitate"
 }

@@ -151,5 +151,6 @@
   "High contrast": "Yüksek kontrast",
   "Uses the strongest text colours for easier reading.": "Daha kolay okuma için en güçlü yazı renklerini kullanır.",
   "Share anonymous usage statistics": "Anonim kullanım istatistiklerini paylaş",
-  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Uygulama açılışlarının ve oyun süresinin anonim sayımlarını kendi sunucumuza gönderir. Göndermeyi durdurmak ve bu cihazdan silmek için kapatın."
+  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Uygulama açılışlarının ve oyun süresinin anonim sayımlarını kendi sunucumuza gönderir. Göndermeyi durdurmak ve bu cihazdan silmek için kapatın.",
+  "Privacy policy": "Gizlilik politikası"
 }

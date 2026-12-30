@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "De qualquer jeito que você coloque o %d na linha %d, ele cobre os quadrados marcados. Isso deixa um só retângulo para o %d circulado.",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "Aqui nenhum passo sozinho decide um número. Eliminar quadrados um a um leva ao %d na linha %d.",
  "Language": "Idioma",
- "Device language": "Idioma do dispositivo"
+ "Device language": "Idioma do dispositivo",
+ "Privacy policy": "Política de privacidade"
 }

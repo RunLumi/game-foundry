@@ -12,6 +12,7 @@ const Events = preload("res://scripts/events.gd")
 const Records = preload("res://scripts/records.gd")
 const Feedback = preload("res://scripts/feedback.gd")
 const LightStrip = preload("res://scripts/light_strip.gd")
+const Telemetry = preload("res://scripts/telemetry/telemetry.gd")
 
 const TITLE: String = "Twin Frames"
 const DIRECTION_KEYS: Dictionary = {
@@ -645,6 +646,8 @@ func _build_help_layer() -> void:
     vibration_check = _setting_check(LABEL_VIBRATION, "FeedbackVibrationToggle", Feedback.haptics_on, VIBRATION_HINT)
     vibration_check.toggled.connect(_on_vibration_toggled)
     column.add_child(vibration_check)
+    # Usage statistics switch (only with telemetry config) and the privacy policy link.
+    Telemetry.switch_after(vibration_check)
     column.add_child(_label(MSG_LIGHT_LOG, 18, Palette.INK))
     light_summary_label = _label("", 16, Palette.INK)
     column.add_child(light_summary_label)

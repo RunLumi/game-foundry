@@ -139,5 +139,6 @@
  "However you lay the %d in row %d, it covers the marked squares. That leaves one rectangle for the circled %d.": "「%d」（%d行目）はどう置いても印のマスを覆います。すると、丸で囲んだ「%d」に残る長方形は1つです。",
  "No single step settles a number here. Ruling out squares one by one leads to the %d in row %d.": "ここは一手で決まる数字がありません。マスを1つずつ除いていくと、「%d」（%d行目）にたどり着きます。",
  "Language": "言語",
- "Device language": "端末の言語"
+ "Device language": "端末の言語",
+ "Privacy policy": "プライバシーポリシー"
 }

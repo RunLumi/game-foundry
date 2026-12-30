@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "虛線框：一個區域及其數字和符號",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "看看亮起的格子周圍的圓點和無點邊界。只有一個亮起的格子能填 %d。",
   "No dot: neither rule is true.": "沒有點：兩條規則都不成立。",
-  "1 and 2 can have either dot, because both rules are true.": "1 和 2 之間可以是任一種點，因為兩條規則都成立。"
+  "1 and 2 can have either dot, because both rules are true.": "1 和 2 之間可以是任一種點，因為兩條規則都成立。",
+  "Privacy policy": "隱私權政策"
 }

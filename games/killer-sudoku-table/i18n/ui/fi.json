@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Katkoviiva: ryhmä, sen numero ja merkki",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Katso pisteitä ja pisteettömiä rajoja valaistujen ruutujen ympärillä. Vain yhteen valaistuun ruutuun käy %d.",
   "No dot: neither rule is true.": "Ei pistettä: kumpikaan sääntö ei päde.",
-  "1 and 2 can have either dot, because both rules are true.": "Lukujen 1 ja 2 välissä voi olla kumpi tahansa piste, koska molemmat säännöt pätevät."
+  "1 and 2 can have either dot, because both rules are true.": "Lukujen 1 ja 2 välissä voi olla kumpi tahansa piste, koska molemmat säännöt pätevät.",
+  "Privacy policy": "Tietosuojakäytäntö"
 }

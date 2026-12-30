@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Przerywany kontur: grupa, jej liczba i znak",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Spójrz na kropki i granice bez kropki wokół podświetlonych pól. Tylko w jednym podświetlonym polu może być %d.",
   "No dot: neither rule is true.": "Brak kropki: żadna reguła nie zachodzi.",
-  "1 and 2 can have either dot, because both rules are true.": "Między 1 a 2 może być dowolna kropka, bo zachodzą obie reguły."
+  "1 and 2 can have either dot, because both rules are true.": "Między 1 a 2 może być dowolna kropka, bo zachodzą obie reguły.",
+  "Privacy policy": "Polityka prywatności"
 }

@@ -103,7 +103,9 @@ func _ready() -> void:
 	column.add_child(reduce_toggle)
 	language_button = _entry(column, "Language")
 	language_button.pressed.connect(open_languages)
-	_entry(column, "Privacy policy").pressed.connect(func() -> void: open_url.call(PRIVACY_URL))
+	var privacy := _entry(column, "Privacy policy")
+	privacy.name = "PrivacyButton" # the telemetry kit adds its own link unless it finds this name
+	privacy.pressed.connect(func() -> void: open_url.call(PRIVACY_URL))
 	_entry(column, "Help and contact").pressed.connect(func() -> void: open_url.call(SUPPORT_URL))
 	column.add_child(Look.label("No ads, no account. Plays offline. Sends anonymous usage statistics (you can switch this off).", 16, Look.SURFACE_ALT))
 	map_page = _sheet("All ladders")

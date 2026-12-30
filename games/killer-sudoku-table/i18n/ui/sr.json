@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Испрекидан оквир: група, њен број и знак",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Погледајте тачке и границе без тачака око осветљених поља. Само једно осветљено поље може да садржи %d.",
   "No dot: neither rule is true.": "Без тачке: не важи ниједно правило.",
-  "1 and 2 can have either dot, because both rules are true.": "Између 1 и 2 може бити било која тачка, јер важе оба правила."
+  "1 and 2 can have either dot, because both rules are true.": "Између 1 и 2 може бити било која тачка, јер важе оба правила.",
+  "Privacy policy": "Политика приватности"
 }

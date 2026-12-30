@@ -152,5 +152,6 @@
   "Dashed outline: a group, its number and its sign": "Katkendjoon: grupp, selle number ja märk",
   "Look at the dots and gaps around the lit squares. Only one lit square can hold %d.": "Vaata täppe ja tühje vahesid esiletõstetud ruutude ümber. Ainult ühte neist saab panna %d.",
   "No dot: neither rule is true.": "Täppi pole: kumbki reegel ei kehti.",
-  "1 and 2 can have either dot, because both rules are true.": "1 ja 2 vahel võib olla ükskõik kumb täpp, sest kehtivad mõlemad reeglid."
+  "1 and 2 can have either dot, because both rules are true.": "1 ja 2 vahel võib olla ükskõik kumb täpp, sest kehtivad mõlemad reeglid.",
+  "Privacy policy": "Privaatsuseeskiri"
 }
