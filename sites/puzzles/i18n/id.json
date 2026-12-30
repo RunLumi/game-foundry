@@ -1283,6 +1283,15 @@
   "game.turncoat-shogi.blurb": {
    "en": "A free, offline game of shogi, or Japanese chess, for people who do not read Japanese.",
    "text": "Permainan shogi, atau catur Jepang, gratis dan offline untuk yang tidak bisa membaca huruf Jepang."
+  },
+  "game.lacquer-river.type": {
+   "en": "Xiangqi",
+   "text": "Xiangqi",
+   "keep": true
+  },
+  "game.lacquer-river.blurb": {
+   "en": "A free, offline game of xiangqi, or Chinese chess, for people who do not read Chinese and for people who want a clear board.",
+   "text": "Permainan xiangqi, atau catur Tiongkok, gratis dan offline untuk yang tidak bisa membaca huruf Tionghoa dan yang ingin papan yang jelas."
   }
  }
 }

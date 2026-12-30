@@ -1273,6 +1273,14 @@
   "game.turncoat-shogi.blurb": {
    "en": "A free, offline game of shogi, or Japanese chess, for people who do not read Japanese.",
    "text": "Trò chơi shogi, tức cờ tướng Nhật Bản, miễn phí và ngoại tuyến cho người không đọc được tiếng Nhật."
+  },
+  "game.lacquer-river.type": {
+   "en": "Xiangqi",
+   "text": "Cờ tướng"
+  },
+  "game.lacquer-river.blurb": {
+   "en": "A free, offline game of xiangqi, or Chinese chess, for people who do not read Chinese and for people who want a clear board.",
+   "text": "Trò chơi cờ tướng miễn phí và ngoại tuyến cho người không đọc được chữ Hán và người muốn bàn cờ rõ ràng."
   }
  }
 }
