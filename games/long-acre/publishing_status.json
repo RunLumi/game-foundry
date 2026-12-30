@@ -7,18 +7,18 @@
   "commit": "048bfc794bb4242aa0a0d14716faa43a2494a917",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-30T10:30:00+07:00",
+  "updated_at": "2026-12-30T22:36:20+07:00",
   "stores": {
     "app_store": {
-      "status": "uploaded",
+      "status": "in_review",
       "published": false,
       "store_id": "6852078164",
-      "reason_code": "needs_owner",
-      "reason": "1.0.0 (2) from 048bfc794 is uploaded, VALID and attached; 50 locales, eight pictures, review notes, free, all allowed territories, age rating 4+, automatic release. App Privacy is filled in and saved, not published: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as the build's privacy manifest says. The session's permission check refused the Publish click on 2026-12-30, as on 2026-12-25 and 2026-12-26. Not checked: any device or simulator, VoiceOver, airplane mode, players, native review of translations.",
-      "next_action": "Owner: App Store Connect > Long Acre > App Privacy > Publish. Then: STORE_VERSION=1.0.0 python3 tools/store_catalog/asc_submit.py $STORE_OUT/apple_apps.json long-acre.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "Submitted 2026-12-30, submission e81e5c90, built from 048bfc794. App Privacy published and read back: Product Interaction, Coarse Location, Device ID (analytics, not linked, no tracking). First iPhone release; no version is live.",
+      "next_action": "Wait for App Review.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-30T10:30:00+07:00"
+      "checked_at": "2026-12-30T22:36:20+07:00"
     },
     "google_play": {
       "status": "in_review",
