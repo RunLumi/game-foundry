@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "Mag-bid ng mga trick na inaasahan mong manalo. Nananalo ng trick ang as, hari at mataas na espada. Ang Nil ay walang trick, para sa 100.",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "Sundin ang suit na nilaro. Kung wala, maglaro ng anumang baraha: tinatalo ng espada ang lahat ng ibang suit. Makakapag-lead lang ng espada kapag may nalaro na nito.",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "Ang target ay ang bid mo kasama ang sa Partner: 10 bawat trick. Ang sobrang trick ay bag; 10 bag ay katumbas ng 100. Mauunang makarating sa %d ang mananalo.",
- "Key": "Susi",
+ "Key": "Paliwanag ng mga simbolo",
  "Gold edge: the card winning the trick so far": "Gintong gilid: ang baraha na nananalo sa trick sa ngayon",
  "Faded and lower: you can't play it now": "Kumupas at mas mababa: hindi mo ito maaaring laruin ngayon",
  "Rings: tricks bid. Filled: tricks won": "Singsing: mga trick na na-bid. Puno: mga trick na napanalunan",

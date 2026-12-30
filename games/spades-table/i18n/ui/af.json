@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "Bied die slae wat jy verwag om te wen. Asse, konings en hoë skoppens wen slae. Nil beteken geen, vir 100.",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "Volg die kleur wat uitgespeel is. As jy geen het nie, speel enige kaart: 'n skoppen klop elke ander kleur. Jy kan eers met skoppens begin nadat een gespeel is.",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "Jou bod plus Maat se bod is die doel: 10 per slag. Ekstra slae is sakke; 10 sakke kos 100. Die eerste wat %d bereik, wen.",
- "Key": "Sleutel",
+ "Key": "Legende",
  "Gold edge: the card winning the trick so far": "Goue rand: die kaart wat die slag tot dusver wen",
  "Faded and lower: you can't play it now": "Verbleek en laer: jy kan dit nou nie speel nie",
  "Rings: tricks bid. Filled: tricks won": "Ringe: slae gebied. Gevul: slae gewen",

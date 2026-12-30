@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "तो एक क्रम वर किंवा खाली असायला हवा.",
  "The stock is empty.": "साठा रिकामा आहे.",
  "From here it can be won.": "इथून डील जिंकता येते.",
- "%s of %s": "%s चा %s",
+ "%s of %s": "%s (%s)",
  "This move is part of a way to win.": "ही चाल जिंकण्याच्या एका मार्गाचा भाग आहे.",
  "No play from here clears the table, so turn the stock first.": "इथून कोणत्याही चालीने टेबल साफ होत नाही, म्हणून आधी साठा उलटा करा.",
  "Nothing open fits the pile card, so turn the next card from the stock.": "ढिगावरील पत्त्याशी एकही उघडा पत्ता जुळत नाही, म्हणून साठ्यातून पुढचा पत्ता उलटा करा.",

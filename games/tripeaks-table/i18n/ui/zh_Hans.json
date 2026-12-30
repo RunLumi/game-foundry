@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "需要比它大或小一点。",
  "The stock is empty.": "牌堆已空。",
  "From here it can be won.": "从这里还能赢。",
- "%s of %s": "%s %s",
+ "%s of %s": "%s（%s）",
  "This move is part of a way to win.": "这一步是通往获胜的路之一。",
  "No play from here clears the table, so turn the stock first.": "从这里走不出能清空牌桌的步，先翻牌堆。",
  "Nothing open fits the pile card, so turn the next card from the stock.": "没有能接上当前牌的明牌，请从牌堆翻下一张。",

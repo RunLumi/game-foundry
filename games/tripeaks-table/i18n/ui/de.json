@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "Sie muss eine Stufe höher oder tiefer sein.",
  "The stock is empty.": "Der Stapel ist leer.",
  "From here it can be won.": "Von hier aus ist sie noch zu gewinnen.",
- "%s of %s": "%s von %s",
+ "%s of %s": "%s (%s)",
  "This move is part of a way to win.": "Dieser Zug gehört zu einem Weg zum Sieg.",
  "No play from here clears the table, so turn the stock first.": "Von hier aus räumt kein Zug den Tisch, also zuerst den Stapel umdrehen.",
  "Nothing open fits the pile card, so turn the next card from the stock.": "Keine offene Karte passt zur Grundkarte, also die nächste Karte vom Stapel umdrehen.",

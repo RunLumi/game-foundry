@@ -1,5 +1,5 @@
 {
- "Welcome back. Your hand is as you left it.": "Добро дошли назад. Ваша рука је као што сте је оставили.",
+ "Welcome back. Your hand is as you left it.": "Добро дошли назад. Ваше карте су како сте их оставили.",
  "You": "Ви",
  "Computer": "Рачунар",
  "Two cards are chosen. Tap one to take it back.": "Две карте су већ изабране. Додирните једну да је вратите.",
@@ -62,7 +62,7 @@
  "Lamp: a hint": "Лампа: савет",
  "Card and lines: the last hand and your throw": "Карта и редови: последња рука и ваше одбацивање",
  "Why?": "Зашто?",
- "No hint used this hand yet.": "Савет још није коришћен у овој партији.",
+ "No hint used this hand yet.": "Савет још није коришћен у овом дељењу.",
  "Close": "Затвори",
  "Games %d · won %d · best hand %d": "Партије: %d · победе: %d · најбоља рука: %d",
  "Replay tips": "Поново прикажи савете",

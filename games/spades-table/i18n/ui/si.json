@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "ඔබ ජය ගනු ඇතැයි බලාපොරොත්තු වන ට්‍රික් ගණන බිඩ් කරන්න. ඒස්, රජුන් සහ ඉහළ ඉස්කෝප්ප ට්‍රික් ජය ගනී. Nil යනු කිසිවක් නොගැනීමයි, 100 සඳහා.",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "දැමූ සූට් එක අනුගමනය කරන්න. නැතිනම් ඕනෑම පතක් දමන්න: ඉස්කෝප්ප අනෙක් සියලු සූට් ජයගනී. ඉස්කෝප්ප පතක් දැමූ පසුව පමණක් ඉස්කෝප්ප මුලින් දැමිය හැක.",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "ඔබේ බිඩ් සහ පාර්ට්නර්ගේ බිඩ් එකතුව ඉලක්කයයි: ට්‍රික් එකකට 10. අමතර ට්‍රික් බෑග්; බෑග් 10ක් 100ක් වැය වේ. පළමුව %d ළඟා වන තැනැත්තා ජයගනී.",
- "Key": "යතුර",
+ "Key": "සංකේත",
  "Gold edge: the card winning the trick so far": "රන් දාරය: මේ වන විට ට්‍රික් එක ජය ගන්නා පත",
  "Faded and lower: you can't play it now": "මැකී අඩුවෙන්: ඔබට දැන් එය ක්‍රීඩා කළ නොහැක",
  "Rings: tricks bid. Filled: tricks won": "වළලු: බිඩ් කළ ට්‍රික්ස්. පිරුණු: ජය ගත් ට්‍රික්ස්",

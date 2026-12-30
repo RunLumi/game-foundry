@@ -9,7 +9,7 @@
  "It needs to be one higher or lower.": "Það þarf að vera einum hærra eða lægra.",
  "The stock is empty.": "Stokkurinn er tómur.",
  "From here it can be won.": "Héðan er hægt að vinna.",
- "%s of %s": "%s af %s",
+ "%s of %s": "%s (%s)",
  "This move is part of a way to win.": "Þessi leikur er hluti af leið til sigurs.",
  "No play from here clears the table, so turn the stock first.": "Enginn leikur héðan hreinsar borðið, svo flettu fyrst úr stokknum.",
  "Nothing open fits the pile card, so turn the next card from the stock.": "Ekkert opið spil passar við bunkann, svo flettu næsta spili úr stokknum.",

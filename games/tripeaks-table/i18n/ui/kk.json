@@ -34,7 +34,7 @@
  "Go back %d moves": "%d жүріс артқа",
  "How to play": "Қалай ойнау керек",
  "Clear all 28 cards from the three peaks.": "Үш шыңдағы барлық 28 картаны алыңыз.",
- "Tap an open card that is one higher or lower than the pile card. Ace and King are neighbours.": "Үйме картасынан бір дәреже жоғары не төмен ашық картаны түртіңіз. Тұз бен патша көрші.",
+ "Tap an open card that is one higher or lower than the pile card. Ace and King are neighbours.": "Үйме картасынан бір дәреже жоғары не төмен ашық картаны түртіңіз. Туз бен патша көрші.",
  "Nothing fits? Tap the stock to turn a new pile card.": "Сай карта жоқ па? Жаңа карта үшін қорды түртіңіз.",
  "Key": "Белгілер",
  "Face-down card: it turns over when both cards on top of it are gone": "Жабық карта: үстіндегі екі карта кеткенде ашылады",
@@ -99,7 +99,7 @@
  "Each game keeps its place when you change to another.": "Басқа ойынға ауысқанда әр ойын өз орнында сақталады.",
  "Clear all seven columns.": "Жеті бағанды түгел тазалаңыз.",
  "Clear all 35 cards from the seven columns.": "Жеті бағандағы барлық 35 картаны алыңыз.",
- "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Үйме картасынан бірге жоғары не төмен болса, бағанның алдыңғы картасын түртіңіз. Тұз бен патша көрші емес.",
+ "Tap the front card of a column if it is one higher or lower than the pile card. Ace and King are not neighbours.": "Үйме картасынан бірге жоғары не төмен болса, бағанның алдыңғы картасын түртіңіз. Туз бен патша көрші емес.",
  "Front card: tap it if it is one higher or lower than the pile card": "Алдыңғы карта: үйме картасынан бірге жоғары не төмен болса, түртіңіз",
  "Beside the pile: the two ranks that fit now": "Үйме жанында: қазір сай келетін екі дәреже",
  "Flag: this column is clear": "Жалауша: бұл баған бос",
@@ -107,5 +107,5 @@
  "The %s is next to the %s and frees the card behind it.": "%s мен %s көрші, артындағы карта босайды.",
  "Fits: %s or %s": "Сай: %s не %s",
  "Fits: %s": "Сай: %s",
- "Ace and King are not neighbours.": "Тұз бен патша көрші емес."
+ "Ace and King are not neighbours.": "Туз бен патша көрші емес."
 }

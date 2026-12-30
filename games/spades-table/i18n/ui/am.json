@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "የሚያሸንፏቸውን ዙሮች ጨረታ ያቅርቡ። ኤሶች፣ ንጉሦች እና ከፍተኛ ስፔዶች ዙሮችን ያሸንፋሉ። Nil ማለት ምንም አለማሸነፍ ማለት ነው፤ ለ100።",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "የተጫወተውን ቀለም ይከተሉ። ከሌለዎት ማንኛውንም ካርድ ይጫወቱ፤ ስፔድ ከሌላው ቀለም ሁሉ ይበልጣል። ስፔዶች መጀመር የሚችሉት አንድ ከተጫወተ በኋላ ብቻ ነው።",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "ግቡ የእርስዎ ጨረታ እና የአጋርዎ ጨረታ ነው፦ በዙር 10። ተጨማሪ ዙሮች ቦርሳዎች ናቸው፤ 10 ቦርሳዎች 100 ያስከፍላሉ። %d ላይ የደረሰ ያሸንፋል።",
- "Key": "ቁልፍ",
+ "Key": "ማብራሪያ",
  "Gold edge: the card winning the trick so far": "የወርቅ ጠርዝ፦ እስካሁን ዙሩን የሚያሸንፍ ካርድ",
  "Faded and lower: you can't play it now": "ደብዝዞ እና ዝቅ ያለ፦ አሁን መጫወት አይችሉም",
  "Rings: tricks bid. Filled: tricks won": "ክበቦች፦ የተጫረቱ ዙሮች። የተሞሉ፦ ያሸነፏቸው ዙሮች",

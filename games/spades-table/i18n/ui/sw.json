@@ -87,7 +87,7 @@
  "Bid the tricks you expect to win. Aces, kings and high spades win tricks. Nil means none, for 100.": "Zabuni mizunguko unayotarajia kushinda. Aisi, wafalme na majembe makubwa hushinda mizunguko. Nil ina maana hakuna, kwa 100.",
  "Follow the suit led. With none, play any card: a spade beats every other suit. Spades lead only after one is played.": "Fuata suti iliyoanzwa. Usipokuwa nayo, cheza kadi yoyote: jembe hushinda suti nyingine zote. Unaweza kuanza kwa jembe baada tu ya jembe kuchezwa.",
  "Your bid plus Partner's is the goal: 10 a trick. Extra tricks are bags; 10 bags cost 100. First to %d wins.": "Lengo ni zabuni yako pamoja na ya Mwenza: 10 kwa mzunguko. Mizunguko ya ziada ni mifuko; mifuko 10 inakata 100. Wa kwanza kufikia %d anashinda.",
- "Key": "Ufunguo",
+ "Key": "Maana za ishara",
  "Gold edge: the card winning the trick so far": "Ukingo wa dhahabu: kadi inayoshinda mzunguko wa sasa",
  "Faded and lower: you can't play it now": "Imefifia na chini: huwezi kuicheza sasa",
  "Rings: tricks bid. Filled: tricks won": "Pete: mizunguko iliyozabuniwa. Zilizojazwa: mizunguko iliyoshinda",
