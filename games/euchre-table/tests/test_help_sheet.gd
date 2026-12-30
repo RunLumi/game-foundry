@@ -21,6 +21,9 @@ const KEY_TEXTS := [
 	"Two cards: the last trick and who won it",
 ]
 const NO_HINT := "No hint used this hand yet."
+## A fixed deal in which the player is to act, so hint() always has a move to explain.
+## A random deal can let the partner go alone: the player then sits out the whole hand.
+const DEAL_SEED := 1
 var checks := 0
 var failures := 0
 
@@ -71,6 +74,7 @@ func _run() -> void:
 	root.size = Vector2i(414, 896)
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	scene.instant = true
+	scene.next_seed = DEAL_SEED
 	root.add_child(scene)
 	await _settle(5)
 	var help := _help_button(scene)
@@ -102,6 +106,7 @@ func _run() -> void:
 	expect(scene.sheet_layer.mouse_filter == Control.MOUSE_FILTER_IGNORE, "a closed sheet lets taps through")
 	expect(root.gui_get_focus_owner() == help, "Close returns focus to Help")
 	# After a hint, Why? explains it.
+	expect(scene.turn == 0 and scene.can_hint(), "it is the player's turn to call, discard or play")
 	scene.hint()
 	help.pressed.emit()
 	await _settle(2)

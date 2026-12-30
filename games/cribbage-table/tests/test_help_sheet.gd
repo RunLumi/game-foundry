@@ -10,6 +10,8 @@ const SCORE_LINES := ["Cards that add up to fifteen", "A pair, three or four of 
 	"A run of three or more, for each card", "Four or five cards of one suit", "The jack of the starter's suit",
 	"A jack as the starter, for the dealer", "Exactly 31 in the play", "The last card before 31"]
 const NO_HINT := "No hint used this hand yet."
+## A fixed deal in which the player is to act, so hint() always has a move to explain.
+const DEAL_SEED := 1
 var checks := 0
 var failures := 0
 
@@ -69,6 +71,7 @@ func _run() -> void:
 	scene.reduced_motion = true
 	scene.motion.reduced_motion = true
 	scene.instant = true
+	scene.next_seed = DEAL_SEED
 	root.add_child(scene)
 	await _settle(5)
 	var help := _help_button(scene)
@@ -133,6 +136,7 @@ func _run() -> void:
 	expect(scene.phase == "discard" and scene.hands[0].size() == 6, "closing leaves the hand as it was")
 
 	# After a hint, Why? explains it.
+	expect(scene.my_turn(), "it is the player's turn to throw")
 	scene.hint()
 	expect(scene.hinted and scene.why_text != "", "a hint leaves a reason")
 	help.pressed.emit()
