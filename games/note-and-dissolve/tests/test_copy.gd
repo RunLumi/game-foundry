@@ -69,7 +69,7 @@ func _check_store() -> void:
 	var listing: String = (String(apple["description"]) + " " + String(google["full_description"])).to_lower()
 	expect(listing.find("anonymous usage statistics") >= 0, "store copy discloses anonymous usage statistics")
 	expect(listing.find("no data collection") < 0, "store copy no longer claims no data collection")
-	expect(decisions["apple_id"] == null and decisions["play_app_id"] == null, "store identifiers are not invented")
+	expect(decisions["apple_id"] == "6842235354" and decisions["play_app_id"] == null, "store identifiers match store/release-status.csv: on the App Store, not on Google Play")
 	expect(String(decisions["audience_fit_45_plus"]) == "unknown", "audience fit is recorded as unknown")
 	var copy_text: String = (String(apple["description"]) + " " + String(google["full_description"]) + " "
 		+ String(google["short_description"]) + " " + String(apple["subtitle"])).to_lower()

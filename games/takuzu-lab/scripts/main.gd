@@ -750,7 +750,7 @@ func _refresh() -> void:
     else:
         if mode == "level":
             heading = tr("LEVEL %d of %d · %s") % [int(puzzle["level"]), Factory.COUNT, puzzle["name"]]
-        puzzle_label.text = tr("%s • %d×%d • %d starting clues") % [heading, size, size, puzzle["given_count"]]
+        puzzle_label.text = tr("%s • %d×%d • %d clues") % [heading, size, size, puzzle["given_count"]]
     # The date line is meta on today's board; on the other boards the name is the heading.
     puzzle_label.add_theme_color_override("font_color", INK_MUTED if mode == "daily" else INK)
     _refresh_meta()

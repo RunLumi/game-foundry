@@ -10,6 +10,12 @@ const PAPER := Color("#f4e8d0")
 const SAGE := Color("#b9d8aa")
 const CORAL := Color("#ff7b91")
 const RELEASE_HAPTIC_MS := 25
+# Top edges of the end card; the pause menu starts higher (see place_pause_menu).
+const PANEL_TOP := 386.0
+const TITLE_TOP := 408.0
+const BODY_TOP := 490.0
+const MENU_TOP := 614.0
+
 var model := Crowd.new()
 var audio := Soundscape.new()
 var started := false
@@ -42,6 +48,8 @@ var finish_button: Button
 # Usage statistics switch in the pause menu; null in builds without telemetry config.
 var stats_switch: BaseButton
 var privacy_link: Button
+## How far the pause panel, its title and its text move up to make room for the buttons.
+var pause_lift := 0.0
 var last_positions := PackedVector2Array()
 var player_delta := Vector2.ZERO
 var street: StreetView
@@ -88,9 +96,9 @@ func _ready() -> void:
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pause_button = make_button(Vector2(494, 21), Vector2(200, 92), "Pause", toggle_pause)
 	release_button = make_button(Vector2(24, 1160), Vector2(672, 90), "Let go", release_group)
-	modal_title = make_label(Vector2(52, 408), Vector2(616, 76), 42, "")
+	modal_title = make_label(Vector2(52, TITLE_TOP), Vector2(616, 76), 42, "")
 	modal_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	modal_body = make_label(Vector2(70, 490), Vector2(580, 170), 28, "")
+	modal_body = make_label(Vector2(70, BODY_TOP), Vector2(580, 170), 28, "")
 	modal_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	modal_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pace_button = make_button(Vector2(74, 620), Vector2(572, 86), "Pace: normal", toggle_pace)
@@ -240,15 +248,14 @@ func make_button(pos: Vector2, dimensions: Vector2, value: String, action: Calla
 	add_child(button)
 	return button
 
-## The pause menu: Pace and Effects share a row, as do the two walk buttons. Sound, Privacy policy (too
-## long for half a row in nine languages) and the usage statistics switch (only with telemetry config)
-## have a row each. The rows stay at
-## least 48 px high on a 375 px wide phone, and the last one ends inside the panel.
+## The pause menu, one full-width button per row: half a row is too narrow for several scripts.
+## The rows end inside the panel and stay at least 48 px high on a 375 px wide phone. The title,
+## text and panel start higher while paused, to make room for them.
 func place_pause_menu() -> void:
-	const HALF := 280.0
-	const FULL := 572.0
+	const WIDTH := 572.0
 	const STEP := 98.0
 	const HEIGHT := 94.0
+	const BOTTOM := 1098.0
 	for added: Button in [stats_switch, privacy_link]:
 		if added == null:
 			continue
@@ -259,20 +266,17 @@ func place_pause_menu() -> void:
 			added.add_theme_stylebox_override(state, sound_button.get_theme_stylebox(state))
 	if privacy_link != null:
 		privacy_link.autowrap_mode = TextServer.AUTOWRAP_OFF
-	var y := 614.0
-	for row: Array in [[pace_button, motion_button], [sound_button], [privacy_link], [stats_switch], [restart_button, finish_button]]:
-		var shown: Array = row.filter(func(b: Button) -> bool: return b != null)
-		if shown.is_empty():
-			continue
-		var width := FULL if shown.size() == 1 else HALF
-		for i in shown.size():
-			var button: Button = shown[i]
-			button.position = Vector2(74 + i * (FULL - HALF), y)
-			button.custom_minimum_size = Vector2(width, HEIGHT)
-			button.size = button.custom_minimum_size
-			button.add_theme_font_size_override("font_size", 31)
-			fitted[button] = {"base": 31, "width": width}
-		y += STEP
+	var rows: Array = [pace_button, motion_button, sound_button, privacy_link, stats_switch, restart_button, finish_button]
+	rows = rows.filter(func(b: Button) -> bool: return b != null)
+	var top := BOTTOM - HEIGHT - (rows.size() - 1) * STEP
+	pause_lift = maxf(0.0, MENU_TOP - top)
+	for i in rows.size():
+		var button: Button = rows[i]
+		button.position = Vector2(74, top + i * STEP)
+		button.custom_minimum_size = Vector2(WIDTH, HEIGHT)
+		button.size = button.custom_minimum_size
+		button.add_theme_font_size_override("font_size", 31)
+		fitted[button] = {"base": 31, "width": WIDTH}
 
 func restart() -> void:
 	if run_number > 0 and started:
@@ -533,12 +537,9 @@ func update_ui() -> void:
 	modal_body.visible = show_modal
 	restart_button.visible = show_modal
 	finish_button.visible = paused and started
-	# Alone in its row, the restart button takes the whole width.
-	var restart_width: float = 280.0 if finish_button.visible else 572.0
-	if fitted[restart_button].width != restart_width:
-		fitted[restart_button].width = restart_width
-		fitted_text.erase(restart_button)
-		restart_button.custom_minimum_size.x = restart_width
+	var lift: float = pause_lift if paused and not ended else 0.0
+	modal_title.position.y = TITLE_TOP - lift
+	modal_body.position.y = BODY_TOP - lift
 	pace_button.visible = paused
 	motion_button.visible = paused
 	sound_button.visible = paused
@@ -633,7 +634,8 @@ func draw_overlay() -> void:
 	overlay.draw_rect(Rect2(0, 1106, 720, 174), INK)
 	if paused or model.finished():
 		overlay.draw_rect(Rect2(0, 168, 720, 938), Color(0.05, 0.09, 0.1, 0.85))
-		overlay.draw_rect(Rect2(42, 386, 636, 716), Color("#293e40"))
+		var panel_top: float = PANEL_TOP - (pause_lift if not model.finished() else 0.0)
+		overlay.draw_rect(Rect2(42, panel_top, 636, 1102.0 - panel_top), Color("#293e40"))
 
 ## Centre x of the notch that marks where the high attention tier begins.
 func attention_notch_x() -> float:

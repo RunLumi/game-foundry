@@ -62,7 +62,7 @@ Next level,Next level
 Reduce motion,Reduce motion
 FREE PLAY,FREE PLAY
 LEVEL %d of %d · %s,LEVEL %d of %d · %s
-%s • %d×%d • %d starting clues,%s • %d×%d • %d starting clues
+%s • %d×%d • %d clues,%s • %d×%d • %d clues
 Complete. Every rule checks out.,Complete. Every rule checks out.
 "Row %d, column %d: %s","Row %d, column %d: %s"
 empty,empty
