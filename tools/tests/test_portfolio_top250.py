@@ -79,6 +79,21 @@ class PortfolioTop250Tests(unittest.TestCase):
                 if field not in optional:
                     self.assertTrue((val or "").strip(), f"line {idx} ({r['id']}): blank {field}")
 
+    def test_candidates_csv_ids_keywords_and_required_fields(self):
+        rows = self._load_csv(ROOT / "docs/ideas/candidates.csv")
+        self.assertGreaterEqual(len(rows), 113)
+        id_counts = Counter(r["id"].strip() for r in rows)
+        dup_ids = {rid: n for rid, n in id_counts.items() if n > 1}
+        self.assertEqual(dup_ids, {}, f"duplicate IDs in candidates.csv: {dup_ids}")
+        kw_counts = Counter(r["primary_search_keyword"].strip().casefold() for r in rows)
+        dup_kws = {kw: n for kw, n in kw_counts.items() if n > 1}
+        self.assertEqual(dup_kws, {}, f"duplicate primary keywords in candidates.csv: {dup_kws}")
+        required = ("id", "family", "primary_search_keyword", "mechanic", "research_queue", "research_status")
+        for idx, r in enumerate(rows, start=2):
+            self.assertRegex(r["id"].strip(), r"^GF-\d+$", f"line {idx}: invalid id {r['id']!r}")
+            for field in required:
+                self.assertTrue((r[field] or "").strip(), f"line {idx} ({r['id']}): blank {field}")
+
 
 if __name__ == "__main__":
     unittest.main()
