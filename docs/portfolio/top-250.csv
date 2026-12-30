@@ -48,7 +48,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 47,Research,Card / board / dice,27,Liar's Dice AI,New concept,,,liars dice offline,liars dice,9,Raise bids on the total of hidden dice or challenge,Bluff against AI under shaken-cup presentation.,IR-203
 48,Research,Other,7,Offline Darts (501 & Cricket),New concept,,,darts 501 offline,,,Aim and throw darts to finish 501 or close Cricket numbers,Swipe throws with checkout prompts.,IR-313
 49,Research,Word / logic,15,Classic Hangman (Zero Ads),New concept,,,hangman offline no ads,hangman,3,Guess letters to reveal themed words,Chalkboard art and offline word lists.,IR-259
-50,Research,Card / board / dice,28,Xiangqi (Chinese Chess),New concept,,,chinese chess offline,,,Move Chinese-chess pieces to capture the opposing general.,Offline play aimed at both local players and diaspora.,IR-026
+50,Research,Card / board / dice,28,Xiangqi (Chinese Chess),New concept,lacquer-river,,chinese chess offline,,,Move Chinese-chess pieces to capture the opposing general.,Offline play aimed at both local players and diaspora.,IR-026
 51,Research,Word / logic,16,Klotski / Wooden Sliding Block,New concept,sliding-tiles,,klotski sliding block,,,Slide blocks through a constrained board to free the target piece.,Boards with verified minimum-move solutions.,IR-030
 52,Research,Card / board / dice,29,Forty Thieves,Suite candidate,freecell-table,10,forty thieves solitaire,,,Build suit foundations across a challenging two-deck tableau,Veteran-focused patience with strict moves.,IR-130
 53,Research,Other,8,Pocket Mini-Golf (100 Holes),New concept,,,mini golf offline,,,Putt through compact obstacle courses,"Isometric windmills, banks, and moving hazards.",IR-307

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "category": "board-and-dice-games",
+  "game_type": "Xiangqi",
+  "also_called": [
+    "Chinese chess",
+    "Cờ tướng",
+    "Elephant chess"
+  ],
+  "seo_title": "Chinese Chess Offline (Xiangqi), No Ads | Lacquer River",
+  "meta_description": "Lacquer River is free, offline Chinese chess with pieces you can read. Play four opponents or a friend, or solve 60 small endings. No ads, no timer.",
+  "answer": "Lacquer River is a free, offline game of xiangqi, or Chinese chess, for people who do not read Chinese and for people who want a clear board. Every piece shows a picture, and the board marks what blocks a horse and what a cannon can jump. You play four computer opponents or a person beside you, or solve 60 small endings in which one first move works. There are no ads, no timer and no account.",
+  "how_to_play": [
+    "Pieces stand where the lines cross. Move one piece a turn.",
+    "Land on a piece of the other side to take it. It falls into the river.",
+    "A horse steps one point straight and then one diagonally. A piece next to it on the straight step blocks that way.",
+    "A cannon moves straight, but takes only by jumping over exactly one piece.",
+    "Give checkmate to win: the general is attacked and has no way out. A side with no legal move also loses."
+  ],
+  "rules_notes": [
+    {
+      "heading": "How is Chinese chess different from chess?",
+      "text": "Pieces stand on crossings, a river divides the board, and the general and his advisors never leave the palace. There is no queen. The cannon, which takes by jumping, has no match in chess."
+    },
+    {
+      "heading": "What are facing generals?",
+      "text": "The two generals may never stand on the same line with nothing between them. A move that would leave them so is not allowed, and that makes your own general useful in an attack."
+    },
+    {
+      "heading": "Can a game be a draw?",
+      "text": "Yes. The same position for the third time is a draw, unless only one side gave check with every move; then that side loses. So is a game with 60 moves by each side without a capture, or 400 moves in all. Chasing a piece for ever, which some tournaments forbid, is not judged."
+    }
+  ],
+  "tips": [
+    "Bring your rooks out early. They are the strongest pieces.",
+    "Before you move a horse, look at the four points next to it.",
+    "A cannon is strongest while there are many pieces to jump over, a horse when there are few.",
+    "Press Hint to see a move, then tap ? to read the reason."
+  ],
+  "faq": [
+    {
+      "q": "Do I need to read Chinese?",
+      "a": "No. The pieces show pictures. You can change them to letters or to Chinese characters in the menu."
+    },
+    {
+      "q": "Is it for beginners?",
+      "a": "Yes. The first opponent, Pearl, overlooks things on purpose, and you can ask the other side to start without a horse, a rook or both."
+    },
+    {
+      "q": "How strong are the opponents?",
+      "a": "Pearl plays like a beginner, Walter knows the moves, Nora looks two moves ahead and Viktor looks further. None of them is a match for a strong club player."
+    },
+    {
+      "q": "Can two people play?",
+      "a": "Yes, on one phone, taking turns. There is no online play."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules, facing generals, repeats, quiet moves, 400 moves, chasing not judged",
+      "file": "games/lacquer-river/scripts/rules.gd"
+    },
+    {
+      "claim": "four opponents and what they overlook",
+      "file": "games/lacquer-river/scripts/ai.gd"
+    },
+    {
+      "claim": "60 crossings, six chapters, one first move",
+      "file": "games/lacquer-river/scripts/problems.gd"
+    },
+    {
+      "claim": "pictures, letters, Chinese characters, blocked moves marked, two players, undo, offline, no ads, no timer, no account, 37 languages as machine drafts",
+      "file": "games/lacquer-river/README.md"
+    }
+  ]
+}
