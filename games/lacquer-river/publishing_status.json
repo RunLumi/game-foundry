@@ -1,0 +1,35 @@
+{
+  "product": "Lacquer River: Chinese Chess",
+  "type": "game",
+  "bundle_id": "com.streamentry.lacquerriver",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "eacc03c372f1724d88ad8c2b079b5eadbd680b18",
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2026-12-30T19:30:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "sign_in_required",
+      "reason": "No record. Signed 1.0.0 (1) from eacc03c37 (same game folder on main 15b7481e1, PR 708, 9 of 9 checks green) is ready; bundle ID and profile are registered. A new record can only be made in App Store Connect in a browser, and the built-in browser was signed out on 2026-12-30 at 18:05 and 19:14 (UTC+7). Not checked: any device or simulator, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
+      "next_action": "Owner signs in to App Store Connect in the app's built-in browser. Then: create the record, upload, listing, pictures, review notes, App Privacy (Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking), submit.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2026-12-30T19:30:00+07:00"
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "weekly_app_limit",
+      "reason": "Signed 1.0.0 (1) from eacc03c37 is ready. Not tried: Play Console refused a new app for the weekly limit on 2026-12-30 at 10:21 (UTC+7), and Persimmon Go, Turncoat Shogi and Ten Pair are ahead. Not checked: any device or simulator, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
+      "next_action": "After those three: create the app, then play_listing.py, play_bundle.py (STORE_VERSION=1.0.0), the declarations and Send for review.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": "2026-12-30T19:30:00+07:00"
+    }
+  }
+}
