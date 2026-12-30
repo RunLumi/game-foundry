@@ -770,5 +770,24 @@
       "path": "games/turncoat-shogi/fonts/Commissioner-Variable.ttf",
       "weight": 600
     }
+  },
+  "lacquer-river": {
+    "name": "Lacquer River",
+    "tagline": "Chinese chess you can read",
+    "icon": "icon-v1.png",
+    "bg": "#0B3A40",
+    "bg2": "#0F5358",
+    "ink": "#FFF3DC",
+    "muted": "#CFE3DD",
+    "accent": "#E2BE7E",
+    "photo": "store/assets/lacquer-river/concepts/header-v1.png",
+    "display": {
+      "path": "games/lacquer-river/fonts/Alegreya-Variable.ttf",
+      "weight": 700
+    },
+    "text": {
+      "path": "games/lacquer-river/fonts/Commissioner-Variable.ttf",
+      "weight": 600
+    }
   }
 }

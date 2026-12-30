@@ -1156,5 +1156,39 @@
    "small+day",
    "Take a piece and it joins you"
   ]
+ ],
+ "lacquer-river": [
+  [
+   "leg+day",
+   "Chinese chess you can read"
+  ],
+  [
+   "mate+day",
+   "Checkmate, explained on the board"
+  ],
+  [
+   "screen+day",
+   "See what the cannon jumps"
+  ],
+  [
+   "mid+day",
+   "Taken pieces drift in the river"
+  ],
+  [
+   "position_answered+day",
+   "A move that fails gets an answer"
+  ],
+  [
+   "shelf+day",
+   "60 small endings, one first move"
+  ],
+  [
+   "mid+dusk+large+letters",
+   "Letters, dusk and larger text"
+  ],
+  [
+   "late+chinese+day",
+   "Or the characters you grew up with"
+  ]
  ]
 }

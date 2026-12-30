@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "game_slug": "lacquer-river",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Lacquer River: Chinese Chess",
+  "subtitle": "Xiangqi offline, no ads",
+  "promotional_text": "Pieces with pictures you can read, blocked moves marked on the board, a first opponent a beginner can beat, and 60 small endings that show you why.",
+  "description": "Xiangqi, or Chinese chess, is a battle across a river, with elephants, cannons and two generals who may never face each other. This version is for people who like chess and have never been able to read the pieces, and for people who grew up with it and want a quiet, clear board.\n\nPieces you can read. Each lacquer disc carries a picture: a horse, an elephant, a cannon, a wheel for the rook. Tap one, and a sentence says how it moves while its points light up. Letters or Chinese characters are one tap away in the menu, free.\n\nSee what is in the way. A horse cannot jump if a piece stands on its leg, and a cannon takes only by jumping over another piece. Here you do not have to remember that: a bar marks the piece that blocks you, and an arc shows the jump. A move that is not allowed says why.\n\nA river that keeps score. Take a piece and it falls into the water between the two banks, beside the others taken so far.\n\nStart with a checkmate. The first of 60 crossings takes two taps. Six chapters of small endings follow, with rooks, cannons, horses and generals who face each other. In each, one first move works. If yours does not, the other side shows you why on the board; tap Undo and look again.\n\nPlay whole games. Pearl is a beginner and makes a beginner's mistakes. Walter knows the moves. Nora looks two moves ahead. Viktor looks further. Ask them to start without a horse, a rook or both, or pass one phone between two people.\n\nNever wonder what happened. A line shows which piece gives check. At checkmate, every point round the general shows what covers it.\n\nHint shows a move and says why. Undo takes back your last move and the reply. Close the app and your game is still there.\n\nPlays offline, with no ads, no timer, no purchases and no account. Larger text, high contrast and a dusk look are built in. Menus and help are in 37 languages; the translations are machine drafts.\n\nYour game stays on your device. Anonymous usage statistics can be switched off in the menu.",
+  "keywords": "beginner,learn,cotuong,strategy,board,classic,puzzle,two player,no wifi,checkmate,elephant,solo",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/lacquer-river/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_BOARD",
+  "review_items": {
+   "purpose": "Lacquer River is an original offline xiangqi (Chinese chess) game for one player against the computer or two people on one phone, with 60 original small checkmate puzzles, each checked to have exactly one first move that works, and no ads, purchases or sign-in.",
+   "setup": "no account, login, sample file or configuration. The first launch opens on a small puzzle: tap the red rook, then the marked point on the top edge, and it is checkmate. Menu starts a whole game.",
+   "material": "not applicable. Traditional public-domain board game. No real money, wagering, prizes or purchases. All art, puzzles and text are original to this app; sounds are CC0 and fonts are SIL OFL."
+  }
+ },
+ "google_play": {
+  "title": "Lacquer River: Chinese Chess",
+  "short_description": "Play xiangqi offline with pieces you can read. 60 puzzles. No ads, no timer.",
+  "full_description": "Xiangqi, or Chinese chess, is a battle across a river, with elephants, cannons and two generals who may never face each other. This version is for people who like chess and have never been able to read the pieces, and for people who grew up with it and want a quiet, clear board.\n\nPieces you can read. Each lacquer disc carries a picture: a horse, an elephant, a cannon, a wheel for the rook. Tap one, and a sentence says how it moves while its points light up. Letters or Chinese characters are one tap away in the menu, free.\n\nSee what is in the way. A horse cannot jump if a piece stands on its leg, and a cannon takes only by jumping over another piece. Here you do not have to remember that: a bar marks the piece that blocks you, and an arc shows the jump. A move that is not allowed says why.\n\nA river that keeps score. Take a piece and it falls into the water between the two banks, beside the others taken so far.\n\nStart with a checkmate. The first of 60 crossings takes two taps. Six chapters of small endings follow, with rooks, cannons, horses and generals who face each other. In each, one first move works. If yours does not, the other side shows you why on the board; tap Undo and look again.\n\nPlay whole games. Pearl is a beginner and makes a beginner's mistakes. Walter knows the moves. Nora looks two moves ahead. Viktor looks further. Ask them to start without a horse, a rook or both, or pass one phone between two people.\n\nNever wonder what happened. A line shows which piece gives check. At checkmate, every point round the general shows what covers it.\n\nHint shows a move and says why. Undo takes back your last move and the reply. Close the app and your game is still there.\n\nPlays offline, with no ads, no timer, no purchases and no account. Larger text, high contrast and a dusk look are built in. Menus and help are in 37 languages; the translations are machine drafts.\n\nYour game stays on your device. Anonymous usage statistics can be switched off in the menu.",
+  "support_url": "https://runlumi.app/games/lacquer-river/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.lacquerriver",
+  "package_id": "com.streamentry.lacquerriver",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (no objectionable content; no simulated gambling)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Board (primary), Games › Strategy (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'chinese chess offline'; rival listings read 2026-12-30, few reviews readable; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}
