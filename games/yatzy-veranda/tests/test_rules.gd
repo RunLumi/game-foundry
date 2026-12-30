@@ -28,7 +28,7 @@ func _run() -> void:
 	_check_bonus()
 	_check_extra_yatzy()
 	_check_commit_and_validity()
-	_check_describe()
+	_check_pace()
 	var avg_classic := _simulate(R.CLASSIC, 20261203)
 	var avg_nordic := _simulate(R.NORDIC, 20261204)
 	print("maren_average classic=%.1f nordic=%.1f games=%d" % [avg_classic, avg_nordic, GAMES])
@@ -167,28 +167,41 @@ func _full_card(style: int) -> Dictionary:
 	return card
 
 
-func _check_describe() -> void:
-	expect(R.describe_kept([5, 5, 6, 3, 4], 3) == "two fives", "describe a pair")
-	expect(R.describe_kept([5, 5, 6, 3, 4], 7) == "two fives and a six", "describe pair and single")
-	expect(R.describe_kept([1, 2, 3, 4, 5], 0) == "nothing", "describe nothing")
+func _check_pace() -> void:
+	expect(R.upper_pace({}) == 0 and R.upper_room({}) == 105, "an empty card is on pace with 105 to come")
+	expect(R.upper_pace({"ones": 3, "sixes": 24, "fives": 10}) == 1, "one six more, one five fewer: 1 ahead")
+	expect(R.upper_pace({"ones": 0, "chance": 30}) == -3, "a zero in Ones is 3 behind; lower boxes do not count")
+	expect(R.upper_room({"sixes": 0, "fives": 5}) == 50, "four open boxes can still give 50")
 
 
+## The games run side by side on worker threads, each with its own dice and memo; the checks
+## run here afterwards.
 func _simulate(style: int, seed_value: int) -> float:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value
-	var total_sum := 0
-	var boxes: Array = R.boxes(style)
-	for g in range(GAMES):
+	var played: Array = []
+	var lock := Mutex.new()
+	var play := func(g: int) -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = seed_value * 1000 + g
+		var memo := {}
 		var card := {}
 		var turns := 0
 		while not R.game_over(style, card) and turns < 40:
-			var r: Dictionary = Ai.simulate_turn(style, card, rng, seed_value + g * 97 + turns * 13)
-			card = r["card"]
+			card = Ai.simulate_turn(style, card, rng, seed_value + g * 97 + turns * 13, memo)["card"]
 			turns += 1
+		lock.lock()
+		played.append([g, card, turns])
+		lock.unlock()
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(play, GAMES))
+	expect(played.size() == GAMES, "every game was played")
+	var total_sum := 0
+	var boxes: Array = R.boxes(style)
+	for entry in played:
+		var g: int = entry[0]
+		var card: Dictionary = entry[1]
 		var ok_all := true
 		for b in boxes:
 			ok_all = ok_all and card.has(b)
-		expect(ok_all and turns == boxes.size(), "game %d fills every box once in %d turns" % [g, boxes.size()])
+		expect(ok_all and entry[2] == boxes.size(), "game %d fills every box once in %d turns" % [g, boxes.size()])
 		var sum := 0
 		for b in boxes:
 			sum += int(card[b])

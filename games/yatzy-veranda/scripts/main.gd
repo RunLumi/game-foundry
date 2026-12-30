@@ -1,29 +1,41 @@
 extends Control
-## Yatzy Veranda: game flow, saving, Maren's turns and QA hooks. Rules: rules.gd.
-## Maren: ai.gd. Dice tray: tray.gd. Score card: card.gd. Sheets: sheets.gd.
-## Tokens and copy: palette.gd. Identity: linen card, terracotta, sage, walnut tray.
-## See ../DESIGN.md.
+## Yatzy Veranda: game state, flow, saving and Maren's turns. Rules: rules.gd. Dice: fate.gd.
+## Maren: ai.gd. The hint: advisor.gd. Layout and drawing of the play screen: screen.gd, tray.gd,
+## card.gd. Sheets: sheets.gd. Tokens and copy: palette.gd. See ../DESIGN.md.
 
 const R = preload("res://scripts/rules.gd")
 const Ai = preload("res://scripts/ai.gd")
+const Advisor = preload("res://scripts/advisor.gd")
+const Fate = preload("res://scripts/fate.gd")
+const Daily = preload("res://scripts/daily.gd")
+const Milestones = preload("res://scripts/milestones.gd")
+const MarenPar = preload("res://scripts/maren_par.gd")
 const P = preload("res://scripts/palette.gd")
+const Screen = preload("res://scripts/screen.gd")
 const Tray = preload("res://scripts/tray.gd")
 const CardView = preload("res://scripts/card.gd")
 const Sheets = preload("res://scripts/sheets.gd")
 const Motion = preload("res://scripts/kit/motion.gd")
+const Feedback = preload("res://scripts/kit/feedback.gd")
 const Display = preload("res://scripts/kit/display.gd")
 const SafeArea = preload("res://scripts/kit/safe_area.gd")
 const Look = preload("res://scripts/kit/skin.gd")
+const I18n = preload("res://scripts/i18n.gd")
+const Words = preload("res://scripts/words.gd")
 const Save = preload("res://scripts/save.gd")
 const QA = preload("res://scripts/qa.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 
 const SAVE := "user://playtest_v1.json"
+## Raise with every store release (the build number): the system review request is made at most
+## once per release.
+const RELEASE := 11
 const MAREN_START_S := 0.7
 const MAREN_STEP_S := 0.9
 const COACH_DONE := 3
-const SIGNATURE_S := 2.8
+const REST_S := 2.0  # the pause after a finished game before the review request may show
 
-# ── state (saved) ───────────────────────────────────────────────────────────
+# ── the game on the table (saved) ───────────────────────────────────────────
 var style: int = R.CLASSIC
 var mode: int = P.MODE_SOLO
 var names: Array = ["You", P.MAREN_NAME]
@@ -35,48 +47,64 @@ var last_dice: Array = []
 var held := 0
 var rolls := 0
 var undo: Dictionary = {}
+var seed_no := 1
+var shared := false  # both players get the same dice
+var day := -1  # the day of the dice of the day, or -1
+var replay := false  # the same dice again: never a best score, a win or a loss
+var traced := true  # all dice came from the seed; false for a game begun before 1.1.0
+var before := -1  # the score these dice gave last time
+
+# ── records and settings (saved) ────────────────────────────────────────────
 var best: Array = [0, 0]
 var games := 0
 var wins := 0
 var losses := 0
+var results: Array = []  # one entry per finished game for the vine: 1 bonus, 2 Yatzy
+var rolled: Array = [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]  # every face rolled, by you and by Maren
+var daily_done: Array = []
+var home_game: Dictionary = {}  # your own game while the dice of the day are on the table
+var daily_game: Dictionary = {}  # an unfinished game with the dice of the day
 var coach := 0
 var reduced_motion := false
+var same_dice := true
+var lang := ""  # "" follows the device
 
 # ── not saved ───────────────────────────────────────────────────────────────
 var rng := RandomNumberGenerator.new()
 var motion := Motion.new()
+var review := ReviewBridge.new()
+var par := MarenPar.new()
+var advice: Dictionary = {}  # the last hint, until the dice change
 var pending_mode: int = P.MODE_SOLO
 var pending_style: int = R.CLASSIC
 var confirm_new := false
 var win_shown := false
+var new_best := false
+var new_bird := 0
 var maren_on := false
 var maren_reroll := false
 var maren_token := 0
+var today_override := -1
 var note := ""
-var signature_due := false
+var screen: Screen
 var tray: Tray
 var card_view: CardView
 var sheets: Sheets
 var page: VBoxContainer
 var scroll: ScrollContainer
 var f_display: Font
+var f_mark: Font
 var f_num: Font
 var f_ui: Font
 var f_ui_bold: Font
-var subtitle: Label
 var title_label: Label
 var help_button: Button
 var menu_button: Button
-var title_room := 0.0
-var plate_box: Array = []
-var plate_name: Array = []
-var plate_total: Array = []
-var plate_state: Array = []
 var roll_key: Button
 var undo_key: Button
+var hint_key: Button
 var readout: Label
 var coach_card: PanelContainer
-var coach_label: Label
 var fx_layer: Control
 var sheet_layer: Control
 
@@ -89,25 +117,97 @@ var slots: Array:
 func _ready() -> void:
 	motion.owner = self
 	rng.randomize()
-	_fonts()
 	_load()
+	review.load_state()
+	# Every string is translated explicitly (I18n.t), so the scene must not do it again.
+	I18n.apply(lang)
+	auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_fonts()
 	motion.reduced_motion = reduced_motion
-	_build()
+	_construct()
 	pending_mode = mode
 	pending_style = style
 	render()
 	Display.watch(self)
+	get_viewport().size_changed.connect(render)
 	if maren_turn():
 		_maren_arm()
 	elif not reduced_motion:
 		motion.stagger_in(tray.visible_slots())
 
 
+func _process(_delta: float) -> void:
+	screen.tick()
+	if par.arrived():
+		sheets.show_par(par.total)
+
+
+func _exit_tree() -> void:
+	par.finish()
+
+
+## Android's Back: a sheet closes first; with none open the game saves and leaves.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST or sheets == null:
+		return
+	if sheets.is_open():
+		sheets.back()
+	else:
+		persist()
+		get_tree().quit()
+
+
 func _fonts() -> void:
 	f_display = Look.font(P.FONT_DISPLAY, 650, {"opsz": 72}, {"lnum": 1})
+	f_mark = Look.font(P.FONT_DISPLAY, 650, {"opsz": 72}, {"lnum": 1})
 	f_num = Look.font(P.FONT_DISPLAY, 700, {"opsz": 48}, {"lnum": 1, "tnum": 1})
 	f_ui = Look.font(P.FONT_UI, 500)
 	f_ui_bold = Look.font(P.FONT_UI, 700)
+	Sheets.face = f_ui_bold
+	font_fallbacks()
+
+
+## Fallbacks for the current language (and, for the language list, every language's own name).
+## A language this device cannot draw is shown in English rather than as blanks.
+func font_fallbacks(with_names: bool = false) -> void:
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold], with_names):
+		TranslationServer.set_locale("en")
+		I18n.attach_fallbacks([f_ui, f_ui_bold], with_names)
+	var chain: Array[Font] = [Look.font(P.FONT_UI, 700)]
+	chain.append_array(f_ui_bold.fallbacks)
+	f_display.fallbacks = chain
+
+
+func _construct() -> void:
+	screen = Screen.new(self)
+	screen.build()
+	SafeArea.attach(scroll)
+
+
+## Saves and applies a language ("" follows the device). Call relocalize() to redraw.
+func set_language(code: String) -> void:
+	lang = code
+	I18n.apply(code)
+	_fonts()
+	persist()
+
+
+## Rebuilds the screen in the current language. The game itself is untouched.
+func relocalize() -> void:
+	# The kit binds viewport signals to controls; drop those bound to what is freed here.
+	var resized: Signal = get_viewport().size_changed
+	for conn in resized.get_connections():
+		var cb: Callable = conn["callable"]
+		if cb.get_bound_arguments().any(func(a: Variant) -> bool: return a is Node and is_instance_valid(a) and is_ancestor_of(a)):
+			resized.disconnect(cb)
+	for c in get_children():
+		if c.name != "FeedbackAudio":
+			remove_child(c)
+			c.queue_free()
+	note = ""
+	_construct()
+	Display.apply(self)
+	render()
 
 
 # ── persistence ─────────────────────────────────────────────────────────────
@@ -115,156 +215,65 @@ func read_data() -> Dictionary:
 	return Save.read(SAVE)
 
 
+func snapshot() -> Dictionary:
+	return {"style": style, "mode": mode, "names": names, "cards": cards.duplicate(true), "turn": turn, "round": round_no,
+		"dice": dice, "last_dice": last_dice, "held": held, "rolls": rolls, "undo": undo, "seed": seed_no,
+		"shared": shared, "day": day, "replay": replay, "before": before, "traced": traced}
+
+
 func persist() -> void:
-	Save.write(SAVE, {"style": style, "mode": mode, "names": names, "cards": cards, "turn": turn,
-		"round": round_no, "dice": dice, "last_dice": last_dice, "held": held, "rolls": rolls,
-		"undo": undo, "best": best, "games": games, "wins": wins, "losses": losses,
-		"coach": coach, "reduced_motion": reduced_motion})
+	var s := snapshot()
+	s.merge({"best": best, "games": games, "wins": wins, "losses": losses, "coach": coach,
+		"reduced_motion": reduced_motion, "same_dice": same_dice, "lang": lang, "results": results,
+		"rolled": rolled, "daily_done": daily_done, "home_game": home_game, "daily_game": daily_game})
+	Save.write(SAVE, s)
 
 
 func _load() -> void:
 	var s := read_data()
+	seed_no = Fate.new_seed(rng)
 	if s.is_empty():
 		return
-	var p := Save.parse_state(s)
-	if p.is_empty():
-		return   # corrupt or old save: start a fresh game
-	style = p["style"]
-	mode = p["mode"]
-	names = p["names"]
-	cards = p["cards"]
-	turn = p["turn"]
-	round_no = p["round"]
-	dice = p["dice"]
-	last_dice = p["last_dice"]
-	held = p["held"]
-	rolls = p["rolls"]
-	undo = p["undo"]
-	best = p["best"]
-	games = p["games"]
-	wins = p["wins"]
-	losses = p["losses"]
-	coach = p["coach"]
-	reduced_motion = p["reduced_motion"]
+	var r := Save.parse_records(s)
+	best = r["best"]
+	games = r["games"]
+	wins = r["wins"]
+	losses = r["losses"]
+	results = r["results"]
+	rolled = r["rolled"]
+	daily_done = r["daily_done"]
+	coach = r["coach"]
+	reduced_motion = r["reduced_motion"]
+	same_dice = r["same_dice"]
+	lang = I18n.saved(s.get("lang"))
+	home_game = Save.parse_game(s.get("home_game"), rng)
+	daily_game = Save.parse_game(s.get("daily_game"), rng)
+	var g := Save.parse_game(s, rng)
+	if g.is_empty():
+		g = home_game  # a damaged daily game must not take your own one with it
+		home_game = {}
+	if not g.is_empty():
+		_restore(g)
 
 
-# ── layout ──────────────────────────────────────────────────────────────────
-func _build() -> void:
-	var bg := ColorRect.new()
-	bg.color = P.LINEN
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	Look.texture_layer(self, Look.grain(P.GRAIN, 0.06, 128, 11))
-	scroll = ScrollContainer.new()
-	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	var margin_box := MarginContainer.new()
-	margin_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin_box.add_theme_constant_override("margin_left", 16)
-	margin_box.add_theme_constant_override("margin_right", 16)
-	margin_box.add_theme_constant_override("margin_top", 8)
-	margin_box.add_theme_constant_override("margin_bottom", 14)
-	scroll.add_child(margin_box)
-	page = VBoxContainer.new()
-	page.add_theme_constant_override("separation", 8)
-	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin_box.add_child(page)
-	SafeArea.attach(scroll)
-	fx_layer = _layer()
-	sheet_layer = _layer()
-	_build_header()
-	_build_plates()
-	tray = Tray.new(self)
-	tray.build(page)
-	_build_keys()
-	_build_coach()
-	card_view = CardView.new(self)
-	card_view.build(page, style)
-	sheets = Sheets.new(self)
-	sheets.sheet_layer = sheet_layer
-
-
-func _layer() -> Control:
-	var c := Control.new()
-	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(c)
-	return c
-
-
-func _build_header() -> void:
-	var head := HBoxContainer.new()
-	head.add_theme_constant_override("separation", 8)
-	page.add_child(head)
-	var titles := VBoxContainer.new()
-	titles.add_theme_constant_override("separation", 0)
-	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(titles)
-	title_label = Look.label(titles, "Yatzy Veranda", f_display, 30, P.TERRACOTTA, HORIZONTAL_ALIGNMENT_LEFT, false)
-	title_label.accessibility_name = "Yatzy Veranda"
-	title_label.clip_text = true
-	subtitle = Look.label(titles, "", f_ui, 16, P.INK)
-	help_button = Sheets.make_button("?", open_help, "plain", false, 24)
-	help_button.name = "HelpButton"
-	help_button.accessibility_name = "Help"
-	help_button.custom_minimum_size = Vector2(52, 52)
-	help_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	head.add_child(help_button)
-	menu_button = Sheets.make_button("Menu", _open_menu, "plain", false, 18)
-	menu_button.custom_minimum_size = Vector2(96, 52)
-	menu_button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	head.add_child(menu_button)
-
-
-func _build_plates() -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	page.add_child(row)
-	for i in range(2):
-		var plate := PanelContainer.new()
-		plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(plate)
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", 0)
-		plate.add_child(v)
-		plate_name.append(Look.label(v, "", f_ui_bold, 17, P.INK))
-		plate_total.append(Look.label(v, "0", f_num, 26, P.INK, HORIZONTAL_ALIGNMENT_LEFT, false))
-		plate_state.append(Look.label(v, "", f_ui, 16, P.PENCIL))
-		plate_box.append(plate)
-
-
-func _build_keys() -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	page.add_child(row)
-	roll_key = Sheets.make_button("Roll", _on_roll_key, "primary", false, 22)
-	roll_key.custom_minimum_size = Vector2(0, 58)
-	row.add_child(roll_key)
-	undo_key = Sheets.make_button("Undo", _on_undo, "plain", false, 18)
-	undo_key.custom_minimum_size = Vector2(104, 58)
-	undo_key.size_flags_horizontal = Control.SIZE_SHRINK_END
-	undo_key.accessibility_name = "Undo last score"
-	row.add_child(undo_key)
-	readout = Look.label(page, "", f_ui, 17, P.INK)
-	readout.custom_minimum_size = Vector2(0, 24)
-
-
-func _build_coach() -> void:
-	coach_card = PanelContainer.new()
-	coach_card.add_theme_stylebox_override("panel", Look.box(P.CARD_ALT, 14, P.TERRACOTTA, 2,
-		Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(12, 8, 12, 8)))
-	page.add_child(coach_card)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 10)
-	coach_card.add_child(h)
-	coach_label = Look.label(h, "", f_ui_bold, 17, P.INK)
-	coach_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var ok := Sheets.make_button("Got it", _got_it, "plain", false, 17)
-	ok.custom_minimum_size = Vector2(104, 48)
-	ok.size_flags_horizontal = Control.SIZE_SHRINK_END
-	h.add_child(ok)
+func _restore(g: Dictionary) -> void:
+	style = g["style"]
+	mode = g["mode"]
+	names = g["names"]
+	cards = g["cards"]
+	turn = g["turn"]
+	round_no = g["round"]
+	dice = g["dice"]
+	last_dice = g["last_dice"]
+	held = g["held"]
+	rolls = g["rolls"]
+	undo = g["undo"]
+	seed_no = g["seed"]
+	shared = g["shared"]
+	day = g["day"]
+	replay = g["replay"]
+	before = g["before"]
+	traced = g["traced"]
 
 
 # ── game state helpers ──────────────────────────────────────────────────────
@@ -288,7 +297,7 @@ func is_over() -> bool:
 
 
 func is_in_progress() -> bool:
-	return not is_over() and (not cards[0].is_empty() or not cards[1].is_empty())
+	return not is_over() and (not cards[0].is_empty() or not cards[1].is_empty() or not dice.is_empty())
 
 
 func maren_turn() -> bool:
@@ -306,8 +315,17 @@ func can_roll() -> bool:
 	return dice.is_empty() or held != 31
 
 
+## A player's name as shown.
+func name_of(i: int) -> String:
+	return Words.player(self, i)
+
+
 func _delay(seconds: float) -> float:
-	return 0.0 if reduced_motion or DisplayServer.get_name() == "headless" else seconds
+	return 0.0 if is_instant() else seconds  # a pause to follow her play, not a movement
+
+
+func is_instant() -> bool:
+	return DisplayServer.get_name() == "headless"
 
 
 func _teach(step: int) -> void:
@@ -315,10 +333,15 @@ func _teach(step: int) -> void:
 		coach = step + 1
 
 
-func start_game(m: int, s: int) -> void:
-	maren_on = false
-	maren_reroll = false
-	maren_token += 1
+func today() -> int:
+	return today_override if today_override >= 0 else Daily.today()
+
+
+# ── starting games ──────────────────────────────────────────────────────────
+## A fresh game. `with_seed` 0 draws new dice.
+func start_game(m: int, s: int, with_seed: int = 0) -> void:
+	_stop_maren()
+	par.stop()
 	if m == P.MODE_PASS and mode != P.MODE_PASS:
 		names = ["Player 1", "Player 2"]
 	elif m != P.MODE_PASS:
@@ -335,47 +358,114 @@ func start_game(m: int, s: int) -> void:
 	held = 0
 	rolls = 0
 	undo = {}
+	seed_no = with_seed if with_seed > 0 else Fate.new_seed(rng)
+	shared = m == P.MODE_MAREN and same_dice
+	day = -1
+	replay = false
+	traced = true
+	before = -1
+	advice = {}
 	win_shown = false
 	confirm_new = false
-	note = "New game."
+	note = ""
 	persist()
 	render()
+
+
+## The finished game once more with the same dice. It never sets a best score, a win or a loss.
+func play_again_same_dice() -> void:
+	var was := {"names": names, "shared": shared, "day": day, "score": total_of(0)}
+	start_game(mode, style, seed_no)
+	names = was["names"]
+	shared = was["shared"]
+	day = was["day"]
+	before = was["score"]
+	replay = true
+	note = I18n.t("Same dice again")
+	persist()
+	render()
+
+
+## Opens today's dice, where they were left. Your own game is put aside and comes back after.
+func play_daily() -> void:
+	var t := today()
+	if day == t and not is_over():
+		return
+	_stop_maren()
+	var own := home_game if day >= 0 else snapshot()
+	var left := daily_game
+	if int(left.get("day", -1)) == t:
+		_restore(left)
+	else:
+		start_game(P.MODE_SOLO, R.CLASSIC, Daily.seed_for(t))
+		day = t
+		replay = daily_done.has(t)
+	home_game = own
+	daily_game = {}
+	win_shown = false
+	advice = {}
+	note = ""
+	persist()
+	render()
+
+
+## Back from the dice of the day to your own game, exactly as it was left.
+func leave_daily() -> void:
+	if day < 0:
+		return
+	var left := {} if is_over() else snapshot()
+	var own := home_game
+	home_game = {}
+	daily_game = left
+	advice = {}
+	note = ""
+	win_shown = false
+	if own.is_empty():
+		start_game(P.MODE_SOLO, R.CLASSIC)
+	else:
+		_restore(own)
+		pending_mode = mode
+		pending_style = style
+		if is_over():
+			start_game(mode, style)
+	persist()
+	render()
+	if maren_turn():
+		_maren_arm()
 
 
 # ── rolling and holding ─────────────────────────────────────────────────────
 func roll() -> void:
 	if not can_roll():
 		return
-	var rolled := _apply_roll()
+	var moved := _apply_roll()
 	note = ""
 	_teach(0)
+	if rolls >= 3:
+		_teach(1)
 	persist()
 	render()
-	tray.tumble(rolled)
+	tray.tumble(moved)
+	Feedback.play("place", self)
 
 
-## Rolls the dice (all five at the start of a turn, otherwise the unheld ones).
-## Returns the indices that were rolled. Clears the undo snapshot: undo is only
-## allowed before the next roll.
+## Rolls the dice (all five at the start of a turn, otherwise the unheld ones). Returns the
+## places that moved. Clears the undo snapshot: undo is only allowed before the next roll.
 func _apply_roll() -> Array:
 	undo = {}
+	advice = {}
 	tray.reset_line()
-	var rolled: Array = []
 	if dice.is_empty():
-		dice = R.roll(rng, 5)
 		held = 0
-		rolls = 1
-		for i in range(5):
-			rolled.append(i)
-		return rolled
-	var d: Array = dice.duplicate()
-	for i in range(5):
-		if ((held >> i) & 1) == 0:
-			d[i] = rng.randi_range(1, 6)
-			rolled.append(i)
-	dice = d
+	var moved: Array = []
+	for i in 5:
+		if dice.is_empty() or ((held >> i) & 1) == 0:
+			moved.append(i)
+	dice = Fate.roll(seed_no, 0 if shared else turn, R.filled_count(style, cards[turn]), rolls, dice, held)
 	rolls += 1
-	return rolled
+	var who := 1 if mode == P.MODE_MAREN and turn == 1 else 0
+	rolled[who] = Fate.counted(rolled[who], dice, moved)
+	return moved
 
 
 func toggle_hold(i: int) -> void:
@@ -390,81 +480,90 @@ func toggle_hold(i: int) -> void:
 	render()
 
 
+# ── the hint ────────────────────────────────────────────────────────────────
+## Marks the dice worth keeping, or the box worth taking. It moves nothing. Hold and score are
+## the player's own; the reason waits behind "?".
+func hint() -> void:
+	if not is_live():
+		return
+	advice = Advisor.advise(style, dice, rolls, cards[turn])
+	note = ""
+	Feedback.play("tap", self)
+	render()
+	if advises_box():
+		card_view.show_row(String(advice["box"]))
+
+
+func advises_box() -> bool:
+	return not advice.is_empty() and int(advice["keep"]) == Ai.KEEP_ALL
+
+
+## The reason for the last hint, or for the underlined box when there is no hint.
+func why_text() -> String:
+	return Words.why(self)
+
+
 # ── scoring ─────────────────────────────────────────────────────────────────
 ## Scores `box` for the active player. A zero asks for confirmation first.
 func score_box(box: String, confirmed: bool = false) -> void:
 	if not is_live():
 		return
-	var p := turn
-	if not R.legal(style, box, dice, cards[p]):
-		note = _why_not(box)
-		var row := card_view.row(box)
-		if row != null:
-			motion.shake(row)
+	if not R.legal(style, box, dice, cards[turn]):
+		note = Words.why_not(self, box)
+		Feedback.play("error", self)
 		render()
+		if card_view.row(box) != null:
+			motion.shake(card_view.row(box))
 		return
-	if R.gain(style, box, dice, cards[p]) == 0 and not confirmed:
+	if R.gain(style, box, dice, cards[turn]) == 0 and not confirmed:
 		sheets.confirm_zero(box)
 		return
 	_commit(box, false)
 
 
-func _why_not(box: String) -> String:
-	var card: Dictionary = cards[turn]
-	if card.has(box):
-		return "%s is already filled." % R.box_name(box)
-	if R.extra_yatzy(style, dice, card):
-		var must: String = R.FACES[R.top_face(dice) - 1]
-		if not card.has(must):
-			return "Extra Yatzy goes in %s while that box is empty." % R.box_name(must)
-		return "Extra Yatzy counts as a joker: choose a lower box."
-	return "That box cannot take these dice."
-
-
 func _commit(box: String, by_maren: bool) -> void:
 	var p := turn
-	var before: Dictionary = cards[p]
-	var pts := R.gain(style, box, dice, before)
-	signature_due = box == "yatzy" and R.score(style, box, dice, before) == R.YATZY
-	if by_maren:
-		undo = {}
-	else:
-		undo = {"player": p, "card": before.duplicate(), "dice": dice.duplicate(), "held": held,
-			"rolls": rolls, "round": round_no}
-	cards[p] = R.commit(style, box, dice, before)
+	var old: Dictionary = cards[p]
+	var pts := R.gain(style, box, dice, old)
+	var signature := box == "yatzy" and pts == R.YATZY
+	var had_bonus := R.upper_bonus(style, old) > 0
+	undo = {} if by_maren else {"player": p, "card": old.duplicate(), "dice": dice.duplicate(), "held": held,
+		"rolls": rolls, "round": round_no}
+	cards[p] = R.commit(style, box, dice, old)
+	var line := "%s +%d" % [Words.box(box), pts]
+	note = I18n.t("Maren: %s") % line if by_maren else line
 	last_dice = dice.duplicate()
-	note = "%s scored %s for %d." % [names[p], R.box_name(box), pts]
 	dice = []
 	held = 0
 	rolls = 0
+	advice = {}
 	round_no += 1
-	if is_over():
+	if by_maren:
 		maren_on = false
-		maren_token += 1
+	if is_over():
+		_stop_maren()
 		_finish()
-	else:
-		if nplayers() == 2:
-			turn = 1 - turn
-		if by_maren:
-			maren_on = false
+	elif nplayers() == 2:
+		turn = 1 - turn
 	if maren_turn():
 		_maren_arm()
 	if not by_maren:
-		_teach(2)
+		coach = maxi(coach, COACH_DONE)
 	persist()
 	render()
-	if signature_due:
-		_signature()
+	card_view.celebrate_row(box, p == view_player() or by_maren)
+	if signature:
+		screen.signature()
+	elif not had_bonus and R.upper_bonus(style, cards[p]) > 0:
+		Feedback.play("chime", self)
 
 
 ## Takes back the last score of the player, if no roll has happened since.
 func undo_last() -> void:
-	if undo.is_empty():
+	if undo.is_empty() or is_over():
 		return
 	var u := undo
-	maren_on = false
-	maren_reroll = false
-	maren_token += 1
+	_stop_maren()
 	var p: int = int(u["player"])
 	cards[p] = u["card"]
 	turn = p
@@ -474,75 +573,55 @@ func undo_last() -> void:
 	round_no = int(u["round"])
 	last_dice = []
 	undo = {}
-	note = "Undid that score. Choose again."
+	advice = {}
+	tray.reset_line()
+	note = I18n.t("Taken back.")
 	persist()
 	render()
 
 
+## Records a finished game once. The last box is never a choice, so it cannot be taken back.
 func _finish() -> void:
-	games += 1
+	undo = {}
+	new_best = false
+	new_bird = 0
+	win_shown = false
+	note = ""
+	_record()
+	if mode == P.MODE_SOLO and traced:
+		par.begin(seed_no, style, is_instant())
+	sheets.ceremony.call_deferred()
+
+
+func _record() -> void:
 	var t0 := total_of(0)
 	var t1 := total_of(1)
-	if mode == P.MODE_SOLO:
+	games += 1
+	new_bird = Milestones.reached(games - 1, games)
+	# Dice played before are known dice: they grow a leaf but set no record.
+	if mode == P.MODE_SOLO and not replay:
+		new_best = t0 > int(best[style])
 		best[style] = maxi(int(best[style]), t0)
-	elif mode == P.MODE_MAREN:
-		if t0 > t1:
-			wins += 1
-		elif t1 > t0:
-			losses += 1
-	note = "Game over."
-	win_shown = false
-	call_deferred("_ceremony")
+	elif mode == P.MODE_MAREN and not replay:
+		wins += 1 if t0 > t1 else 0
+		losses += 1 if t1 > t0 else 0
+	var leaf := (1 if R.upper_bonus(style, cards[0]) > 0 else 0) + (2 if int(cards[0].get("yatzy", 0)) == R.YATZY else 0)
+	results = (results + [leaf]).slice(-Save.VINE_KEEP)
+	if day >= 0:
+		daily_done = Daily.mark(daily_done, day)
+	review.record_completion(maxi(games, review.completions() + 1))
+	if not is_instant():
+		get_tree().create_timer(REST_S).timeout.connect(at_rest)
 
 
-func _ceremony() -> void:
-	sheets.ceremony()
-
-
-func count_up(i: int, to: int) -> void:
-	if reduced_motion or not is_inside_tree():
-		return
-	var tw := create_tween()
-	tw.tween_method(_set_plate_total.bind(i), 0.0, float(to), 0.6)
-
-
-func _set_plate_total(v: float, i: int) -> void:
-	plate_total[i].text = str(int(v))
-
-
-## Yatzy signature: the dice line up and a sun banner rises over the tray.
-func _signature() -> void:
-	signature_due = false
-	tray.line_up()
-	var banner := PanelContainer.new()
-	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	banner.add_theme_stylebox_override("panel", Look.box(P.SUN, 18, P.SUN_DEEP, 3, P.SHADOW, 12,
-		Vector2(0, 4), Vector4(22, 10, 22, 10)))
-	Look.label(banner, "YATZY · 50", f_display, 30, P.INK, HORIZONTAL_ALIGNMENT_CENTER, false)
-	fx_layer.add_child(banner)
-	call_deferred("_place_banner", banner)
-	motion.celebrate(fx_layer, tray.panel.get_global_rect().get_center(), [P.SUN, P.TERRACOTTA, P.SAGE, P.IVORY])
-	get_tree().create_timer(SIGNATURE_S).timeout.connect(banner.queue_free)
-
-
-func _place_banner(banner: Control) -> void:
-	if not is_instance_valid(banner):
-		return
-	var center := tray.panel.get_global_rect().get_center()
-	banner.global_position = center - banner.size / 2.0
-	banner.pivot_offset = banner.size / 2.0
-	if reduced_motion or not is_inside_tree():
-		return
-	banner.modulate.a = 0.0
-	banner.scale = Vector2(0.6, 0.6)
-	var tw := create_tween().set_parallel(true)
-	tw.tween_property(banner, "modulate:a", 1.0, 0.35)
-	tw.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+## The one place for the system review request: a finished, saved game with its result still open.
+func at_rest() -> void:
+	review.maybe_request_review(RELEASE, is_over() and sheets.page == "result")
 
 
 # ── Maren's turns ───────────────────────────────────────────────────────────
-## Maren's turn plays one action at a time (roll, keep, reroll, score). Each action
-## changes the real state at once; only the pause before the next one waits.
+## Maren's turn plays one action at a time (roll, keep, reroll, score). Each action changes the
+## real state at once; only the pause before the next one waits.
 func _maren_arm() -> void:
 	maren_on = true
 	maren_reroll = false
@@ -550,14 +629,19 @@ func _maren_arm() -> void:
 	_schedule(MAREN_START_S, maren_token)
 
 
+func _stop_maren() -> void:
+	maren_on = false
+	maren_reroll = false
+	maren_token += 1
+
+
 func _schedule(seconds: float, token: int) -> void:
 	get_tree().create_timer(_delay(seconds)).timeout.connect(_maren_tick.bind(token))
 
 
 func _maren_tick(token: int) -> void:
-	if token != maren_token or not maren_on:
-		return
-	_maren_act()
+	if token == maren_token and maren_on:
+		_maren_act()
 
 
 func _maren_act() -> void:
@@ -565,35 +649,26 @@ func _maren_act() -> void:
 		maren_on = false
 		render()
 		return
-	if dice.is_empty():
-		var first := _apply_roll()
-		note = "Maren rolls."
-		_maren_step(first)
-		return
-	if maren_reroll:
+	if dice.is_empty() or maren_reroll:
 		maren_reroll = false
-		var again := _apply_roll()
-		note = "Maren rolls the rest."
-		_maren_step(again)
+		var moved := _apply_roll()
+		note = I18n.t("Maren rolls.")
+		persist()
+		render()
+		tray.tumble(moved)
+		_schedule(MAREN_STEP_S, maren_token)
 		return
 	var keep: int = Ai.KEEP_ALL
 	if rolls < 3:
-		keep = Ai.choose_hold(dice, 3 - rolls, cards[1], style, rng.randi())
-	if rolls >= 3 or keep == Ai.KEEP_ALL:
+		keep = Ai.choose_hold(dice, 3 - rolls, cards[1], style, Fate.choice_seed(seed_no, R.filled_count(style, cards[1]), rolls))
+	if keep == Ai.KEEP_ALL:
 		_commit(Ai.choose_box(dice, cards[1], style), true)
 		return
 	held = keep
 	maren_reroll = true
-	note = "Maren keeps %s." % R.describe_kept(dice, keep)
+	note = I18n.t("Maren keeps these.") if keep != 0 else I18n.t("Maren keeps none.")
 	persist()
 	render()
-	_schedule(MAREN_STEP_S, maren_token)
-
-
-func _maren_step(rolled: Array) -> void:
-	persist()
-	render()
-	tray.tumble(rolled)
 	_schedule(MAREN_STEP_S, maren_token)
 
 
@@ -603,9 +678,8 @@ func _on_die(i: int) -> void:
 
 
 func _on_box(box: String) -> void:
-	var row := card_view.row(box)
-	if row != null:
-		motion.press(row)
+	if card_view.row(box) != null:
+		motion.press(card_view.row(box))
 	score_box(box)
 
 
@@ -623,6 +697,11 @@ func _on_undo() -> void:
 	undo_last()
 
 
+func _on_hint() -> void:
+	motion.press(hint_key)
+	hint()
+
+
 func _got_it() -> void:
 	coach = mini(coach + 1, COACH_DONE)
 	persist()
@@ -634,35 +713,10 @@ func open_help() -> void:
 	sheets.open_help(help_button)
 
 
-## Fits the title on one line in `room`: the largest base size from 30 down to 18 whose
-## displayed size (Larger text scales it) fits beside the "?" and Menu buttons.
-func fit_title(room: float) -> void:
-	title_room = room
-	var k: float = Display.LARGE_SCALE if Display.large_text else 1.0
-	var base := 30
-	while base > 18 and f_display.get_string_size(title_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(round(base * k))).x > room:
-		base -= 1
-	title_label.set_meta(&"_display_px", base)
-	title_label.add_theme_font_size_override("font_size", int(round(base * k)))
-
-
-## One sentence for "Why?": the underlined box and what it scores now.
-func why_text() -> String:
-	if dice.size() != 5 or is_over() or maren_on or turn != view_player():
-		return ""
-	var best_box := ""
-	var top := 0
-	for b in R.legal_boxes(style, dice, cards[turn]):
-		var gain: int = R.gain(style, String(b), dice, cards[turn])
-		if gain > top:
-			top = gain
-			best_box = String(b)
-	if best_box.is_empty():
-		return "Every open box scores zero with these dice, so none is underlined."
-	return "%s is underlined: it scores %d now, the most of any open box." % [R.box_name(best_box), top]
-
-
 func _open_menu(animate: bool = true) -> void:
+	pending_mode = mode
+	pending_style = style
+	confirm_new = false
 	sheets.open_menu(animate)
 
 
@@ -676,124 +730,59 @@ func set_reduced_motion(on: bool) -> void:
 	persist()
 
 
+## Applies from the next game against Maren: dice never change in the middle of one.
+func set_same_dice(on: bool) -> void:
+	same_dice = on
+	persist()
+
+
 func replay_tips() -> void:
 	coach = 0
 	persist()
+	sheets.close_all()
 	render()
 
 
 func set_pending_mode(m: int) -> void:
 	pending_mode = m
 	confirm_new = false
-	sheets.open_menu(false)
+	sheets.refresh_menu()
 
 
 func set_pending_style(s: int) -> void:
 	pending_style = s
 	confirm_new = false
-	sheets.open_menu(false)
+	sheets.refresh_menu()
 
 
 func rename_player(i: int, text: String) -> void:
 	var clean := text.strip_edges()
-	if clean.is_empty():
+	if clean.is_empty() or clean == I18n.t("Player %d") % (i + 1):
 		clean = "Player %d" % (i + 1)
+	names = names.duplicate()
 	names[i] = clean.left(P.MAX_NAME)
 	persist()
 	render()
 
 
+## Starts the chosen game, after one confirmation when a game of your own would be lost. The
+## dice of the day are put aside, not lost, and so is nothing else.
 func start_pending() -> void:
-	if is_in_progress() and not confirm_new:
+	var loses: bool = is_in_progress() if day < 0 else Save.in_progress(home_game)
+	if loses and not confirm_new:
 		confirm_new = true
-		sheets.open_menu(false)
+		sheets.refresh_menu()
 		return
 	sheets.close_all()
+	if day >= 0:
+		daily_game = {} if is_over() else snapshot()
+		home_game = {}
 	start_game(pending_mode, pending_style)
 
 
-# ── render ──────────────────────────────────────────────────────────────────
 func render() -> void:
-	if page == null or tray == null:
-		return
-	subtitle.text = "%s · %s" % [P.MODE_NAMES[mode], P.STYLE_NAMES[style]]
-	var vw := get_viewport_rect().size.x
-	fit_title(vw - 32.0 - scroll.get_v_scroll_bar().get_combined_minimum_size().x
-		- help_button.get_combined_minimum_size().x - menu_button.get_combined_minimum_size().x - 16.0 - 4.0)
-	_render_plates()
-	var shown: Array = dice if not dice.is_empty() else last_dice
-	tray.render(shown, held, is_live(), dice.is_empty())
-	var view := view_player()
-	var previews: Array = dice if (dice.size() == 5 and turn == view and not maren_on) else []
-	card_view.set_style(style)
-	card_view.render(cards[view], previews, is_live())
-	_render_keys()
-	readout.text = note if not note.is_empty() else hint()
-	coach_card.visible = coach < COACH_DONE
-	if coach_card.visible:
-		coach_label.text = P.COACH[coach]
-
-
-func _render_plates() -> void:
-	for i in range(2):
-		plate_box[i].visible = i < nplayers()
-		if i >= nplayers():
-			continue
-		var active := turn == i and not is_over()
-		plate_name[i].text = names[i]
-		plate_total[i].text = str(total_of(i))
-		plate_state[i].text = _plate_state(i, active)
-		plate_box[i].add_theme_stylebox_override("panel", Look.box(P.CARD, 14,
-			P.TERRACOTTA if active else P.CARD, 2 if active else 0, Color(0, 0, 0, 0), 0,
-			Vector2.ZERO, Vector4(12, 8, 12, 8)))
-	subtitle.text = "%s · %s" % [P.MODE_NAMES[mode], P.STYLE_NAMES[style]]
-
-
-func _plate_state(i: int, active: bool) -> String:
-	if is_over():
-		return "Final"
-	if mode == P.MODE_SOLO:
-		var b := int(best[style])
-		return "Best %s: %d" % [P.STYLE_NAMES[style], b] if b > 0 else "Beat your best"
-	if not active:
-		return "Waiting"
-	if i == 1 and mode == P.MODE_MAREN:
-		return "Maren is playing"
-	return "Your turn" if mode == P.MODE_MAREN else "To play"
-
-
-func _render_keys() -> void:
-	if is_over():
-		roll_key.text = "See result"
-		roll_key.disabled = false
-	elif maren_on:
-		roll_key.text = "Maren is playing"
-		roll_key.disabled = true
-	elif dice.is_empty():
-		roll_key.text = "Roll"
-		roll_key.disabled = false
-	elif rolls >= 3 or held == 31:
-		roll_key.text = "Choose a box"
-		roll_key.disabled = true
-	else:
-		roll_key.text = "Roll %d of 3" % (rolls + 1)
-		roll_key.disabled = false
-	undo_key.disabled = undo.is_empty()
-
-
-## The one status line under the keys: where the turn stands, never a rule. Rules live
-## behind the "?" button.
-func hint() -> String:
-	if is_over():
-		return "Game over."
-	if maren_on:
-		return "Maren is playing."
-	if dice.is_empty():
-		return "%s: ready to roll." % names[turn] if mode == P.MODE_PASS else "Ready to roll."
-	if rolls >= 3 or held == 31:
-		return "Choose a box."
-	var left := 3 - rolls
-	return "%d roll%s left." % [left, "" if left == 1 else "s"]
+	if screen != null and tray != null and sheets != null:
+		screen.render()
 
 
 # ── QA hooks (tools/qa_shot.gd, store capture, tests); see qa.gd ───────────

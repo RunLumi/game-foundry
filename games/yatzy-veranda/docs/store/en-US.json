@@ -2,28 +2,28 @@
   "schema_version": 1,
   "game_slug": "yatzy-veranda",
   "source_commit": "pending",
-  "source_note": "Drafted from the current engineering build and DESIGN.md; describes only implemented behavior. No store record exists yet.",
+  "source_note": "Describes only behavior in version 1.1.0 (11).",
   "status": "draft — owner review pending",
   "source_locale": "en-US",
   "apple": {
     "name": "Yatzy Veranda: Offline",
-    "subtitle": "2 Players, No Ads, Dice Game",
-    "promotional_text": "Offline Yatzy for one or two players: roll five dice, fill your card, pass the phone to a friend or play Maren. Every box shows its points first. No ads.",
-    "description": "Offline Yatzy on a calm score card: play alone, pass one phone between two players, or play against Maren, a neighbour who takes her turns at a readable pace.\n\nRoll five dice up to three times. Keep the ones you want, roll the rest, then choose a box on your card. Every box shows the points it would score before you commit, so each choice is clear. Tap the ? button any time for the rules in three steps and a key to every mark on the card.\n\n• Two players on one phone: names you set, turns that say whose move it is\n• Classic card with 13 boxes, or a Nordic card with 15\n• Solo, against Maren, or pass and play\n• Upper-section bonus shown as you go\n• Undo your last choice until the next roll\n• Leave in the middle of a turn and come back to the same dice\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nThere's no money, no timer, no currency and no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "two,player,friend,pass,phone,hotseat,nordic,five dice,score card,family,classic,solo,large text",
-    "release_notes": "New: a ? Help button with the rules in three short steps, a key to every mark on the card, and why the underlined box is suggested. Two players on one phone is easier to find in the listing; the game's rules are unchanged.",
+    "subtitle": "Fair Dice, 2 Players, No Ads",
+    "promotional_text": "Dice you can check: you and Maren get the same ones, and every roll is counted. Offline Yatzy for one or two players, with hints that say why. No ads.",
+    "description": "Offline Yatzy with dice you can check. Roll five dice up to three times, keep the ones you want, then fill a box on your card. Play alone, pass one phone between two players, or play against Maren, a neighbour who takes her turns at a readable pace.\n\nFAIR DICE\n• Every die of a game is fixed when the game starts. Your score never changes it\n• Against Maren you both get the same dice, so only your choices differ. You can switch this off\n• A count of every die rolled on your device shows how close it is to one in six\n• Play a finished game again with the same dice\n\nA HINT THAT GIVES ITS REASON\n• The light bulb marks the dice worth keeping, or the box worth taking\n• Tap ? to read why, with the chance of the likeliest box\n\nMORE TO PLAY\n• Classic card with 13 boxes, or a Nordic card with 15\n• Dice of the day: the same for everyone, and missed days cost nothing\n• After a solo game, see what Maren scored with your dice\n• The upper bonus shows how far ahead or behind you are\n• Every finished game adds a leaf to your vine\n\nEASY TO READ\n• Every box shows its points before you choose\n• Larger text, High contrast, Reduce motion, and switches for Sound and Vibration\n• Undo your last score until the next roll\n• Leave in the middle of a turn and come back to the same dice\n\nNo timer, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "game,classic,nordic,score card,friend,family,solo,daily,hint,pass,five,large text,relax,no wifi",
+    "release_notes": "• Same dice for you and Maren, so only choices differ. You can switch it off.\n• A count of every die shows how fair they are.\n• New hint: marks what to keep and says why.\n• Dice of the day, and Maren's score with your dice.\n• A vine grows with every finished game.\n• The game now speaks 76 languages.\n• The whole Classic card fits on small phones.",
     "support_url": "https://runlumi.app/games/yatzy-veranda/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "review_items": {
-      "purpose": "Yatzy Veranda is an original, offline dice game in the public-domain Yatzy family (Classic 13 boxes or Nordic 15 boxes) for adults who want a calm score sheet that explains every box, solo or against one computer opponent. No ads, purchases, wagering or timers.",
-      "setup": "no account, login, sample file or configuration. Launch the app and a solo game starts; a short guide teaches the controls. Tap Roll, tap dice to hold them, then tap a box on the score sheet. The Menu switches scoring and opponent. Progress is saved on the device only.",
+      "purpose": "Yatzy Veranda is an original, offline dice game in the public-domain Yatzy family (Classic 13 boxes or Nordic 15 boxes) for adults who want a calm score card and dice they can check, solo, two on one phone, or against one computer opponent. No ads, purchases, wagering or timers.",
+      "setup": "no account, login, sample file or configuration. Launch the app and a solo game starts; a short guide teaches the controls. Tap Roll, tap dice to keep them, then tap a box on the score card. The light bulb gives a hint; the ? button explains it. The Menu has the dice of the day, the opponent, the scoring style, the dice count and 76 languages. Progress is saved on the device only.",
       "material": "not applicable. The rules are traditional public-domain games; all art, figures and puzzles are original to this app."
     }
   },
   "google_play": {
     "title": "Yatzy Veranda: Offline Dice",
-    "short_description": "Offline Yatzy for 1–2 players: five dice, a clear score card, no ads.",
-    "full_description": "Offline Yatzy on a calm score card: play alone, pass one phone between two players, or play against Maren, a neighbour who takes her turns at a readable pace.\n\nRoll five dice up to three times. Keep the ones you want, roll the rest, then choose a box on your card. Every box shows the points it would score before you commit, so each choice is clear. Tap the ? button any time for the rules in three steps and a key to every mark on the card.\n\n• Two players on one phone: names you set, turns that say whose move it is\n• Classic card with 13 boxes, or a Nordic card with 15\n• Solo, against Maren, or pass and play\n• Upper-section bonus shown as you go\n• Undo your last choice until the next roll\n• Leave in the middle of a turn and come back to the same dice\n• Larger text, High contrast, Reduce motion, and Sound and Vibration switches\n\nThere's no money, no timer, no currency and no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "short_description": "Offline Yatzy for 1–2 players: fair dice you can check, hints, no ads.",
+    "full_description": "Offline Yatzy with dice you can check. Roll five dice up to three times, keep the ones you want, then fill a box on your card. Play alone, pass one phone between two players, or play against Maren, a neighbour who takes her turns at a readable pace.\n\nFAIR DICE\n• Every die of a game is fixed when the game starts. Your score never changes it\n• Against Maren you both get the same dice, so only your choices differ. You can switch this off\n• A count of every die rolled on your device shows how close it is to one in six\n• Play a finished game again with the same dice\n\nA HINT THAT GIVES ITS REASON\n• The light bulb marks the dice worth keeping, or the box worth taking\n• Tap ? to read why, with the chance of the likeliest box\n\nMORE TO PLAY\n• Classic card with 13 boxes, or a Nordic card with 15\n• Dice of the day: the same for everyone, and missed days cost nothing\n• After a solo game, see what Maren scored with your dice\n• The upper bonus shows how far ahead or behind you are\n• Every finished game adds a leaf to your vine\n\nEASY TO READ\n• Every box shows its points before you choose\n• Larger text, High contrast, Reduce motion, and switches for Sound and Vibration\n• Undo your last score until the next roll\n• Leave in the middle of a turn and come back to the same dice\n\nNo timer, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/yatzy-veranda/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com"
@@ -31,8 +31,8 @@
   "release_decisions": {
     "bundle_id": "com.streamentry.yatzyveranda",
     "package_id": "com.streamentry.yatzyveranda",
-    "version_name": "1.0.3",
-    "version_code": 10,
+    "version_name": "1.1.0",
+    "version_code": 11,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ (all content descriptors None) / Everyone",
@@ -41,14 +41,14 @@
     "automatic_release": "AFTER_APPROVAL",
     "audience_fit_40_plus": "unknown",
     "apple_id": "6842456089",
-    "play_app_id": "not created — Play weekly new-app limit reached 2026-12-03",
+    "play_app_id": "4974510784271979343",
     "play_record_note": "No Play Console record. Requires explicit owner authorization.",
     "apple_record_note": "Created 2026-12-03 in App Store Connect as \"Yatzy Veranda\" (iOS, en-US, SKU = slug) with the founder's authorization.",
     "apple_listing_note": "2026-12-03 via API: listing text, 6.9-inch screenshots, rights (no third-party content), categories, age rating, free price in 176 territories, review contact and per-game review notes; App Privacy published in the browser. Build 8 uploaded and submitted; state WAITING_FOR_REVIEW, read back 2026-12-03. English only; translations not done.",
     "play_listing_note": "Not submitted. Listing, content rating, Data safety and target audience not set.",
     "store_record_note": "Apple submitted 2026-12-03. Play: app, listing, bundle, content declarations and review still to do once the weekly creation limit resets.",
-    "i18n_note": "2026-12-04: en + 75 machine-translated listings in docs/store/i18n (status 'native review pending'; each says the game's text is in English). Pushed by API to the Apple 1.0.2 version: 50 locales with description, keywords, promotional text, What's New and subtitle. Build 1.0.2 (9) uploaded; submitted 2026-12-04 with the founder's approval (WAITING_FOR_REVIEW, AFTER_APPROVAL). Play listings go up when the Play app is created.",
-    "aso_note": "2026-12-14 ASO bet: retitle for 'yatzy offline' / 'yatzy 2 players'; help sheet 1.0.3 (10) prepared in repo, not built or uploaded"
+    "i18n_note": "2026-12-30: 1.1.0 ships the game in 76 languages (English plus 75 machine drafts, native review pending); store texts rewritten in the same languages.",
+    "aso_note": "2026-12-30: subtitle now leads with fair dice (37 of 316 low-star US reviews of eight dice rivals call the dice or computer unfair); name and Google Play title unchanged."
   },
   "keyword_status": "draft terms; no keyword-demand evidence",
   "english_review": "not yet reviewed by the account owner"

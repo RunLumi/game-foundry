@@ -2,8 +2,8 @@
   "schema_version": 1,
   "game_slug": "yatzy-veranda",
   "stage": "draft",
-  "player_job": "Play Yatzy offline on a readable score card: alone, against a fair computer neighbour, or passing one phone between two players, without ads, timers or an account.",
-  "distinctness": "Our only five-dice score-card game besides Farkle Table (push-your-luck, different rules). Original veranda art, rules from the public-domain Yatzy family; no competitor names, art or trade dress used.",
+  "player_job": "Play Yatzy offline with dice you can trust: alone, against a computer neighbour with the same dice, or passing one phone between two players, on a readable card, without ads, timers or an account.",
+  "distinctness": "Our only five-dice score-card game besides Farkle Table (push-your-luck, different rules). Original veranda art, rules from the public-domain Yatzy family; no competitor names, art or trade dress used. Since 1.1.0: dice fixed at the start and counted in the open, the same dice for both players, and a hint that gives its reason.",
   "stop_test": "If 28 days after 1.0.3 is live on iOS, App Store Search impressions for Yatzy Veranda stay under 100 (owner-read App Store Connect analytics; the API key cannot read analytics), or the app is not in the top 50 for 'yatzy offline' in the iTunes Search API, stop investing in this intent and revisit.",
   "intents": [
     {
@@ -18,13 +18,13 @@
       ],
       "evidence": {
         "status": "observed",
-        "source": "iTunes Search API https://itunes.apple.com/search?term=yatzy%20offline&entity=software&country=us&limit=200 ; Apple search hints (US 143441) for 'yatzy' returned none",
-        "observed_on": "2026-12-14",
-        "metric": "top 10 for 'yatzy offline' has ratings 44, 3192, 12792, 8558, 5, 163, 742, 132, 61689, 20; 3 of 10 titles contain both words; no autocomplete hint or volume figure for yatzy terms (the only hint seen was 'yahtzee offline' for 'yatzy offline', a trademark we do not use)",
+        "source": "iTunes Search API, US, software, limit 50; Apple customer review feed (US, newest) for eight dice rivals",
+        "observed_on": "2026-12-30",
+        "metric": "top 8 for 'yatzy offline' has ratings 44, 3194, 12828, 8560, 7, 164, 6059, 132; the first result averages 3.14 stars; ours in no top 50 for seven yatzy and dice queries",
         "value": null,
         "coverage": "US App Store, English; one observation",
-        "competitor_audit": "docs/research/aso-daily/20261214.md: 237 recent 1-3 star reviews across the 'yatzy offline' top 10, 84 mention ads and 12 paywalls or purchases.",
-        "gap": "Ad-free offline Yatzy with two players on one phone and a score card that shows what every box would score; the weakest top-10 entries have 5-163 ratings."
+        "competitor_audit": "docs/game-improve-runs/20261230-2005-yatzy-veranda.md: of 740 recent US reviews of eight dice rivals 316 have 1 to 3 stars; 122 of those mention advertisements and 37, spread over seven of the eight, call the dice or the computer unfair (word search, not read one by one).",
+        "gap": "Dice that can be checked and shared with the opponent, and no ads."
       },
       "metadata_file": "games/yatzy-veranda/docs/store/en-US.json",
       "native_review": {
@@ -67,14 +67,29 @@
       "test_evidence": "games/yatzy-veranda/tests/test_scene.gd (pass and play)"
     },
     {
-      "claim": "? Help button with rules in three steps, key to every mark, and Why? for the underlined box",
-      "build_evidence": "games/yatzy-veranda/scripts/help_sheet.gd, sheets.gd open_help(), main.gd help_button",
-      "test_evidence": "games/yatzy-veranda/tests/test_help_sheet.gd"
-    },
-    {
       "claim": "Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
       "build_evidence": "No ads or third-party analytics code; first-party usage telemetry since 2026-12-19 (App Privacy to update from Data Not Collected to Data Not Linked to You: Usage Data, Device ID)",
       "test_evidence": "not separately tested"
+    },
+    {
+      "claim": "Every die is fixed when the game starts; you and Maren get the same dice; every die is counted",
+      "build_evidence": "games/yatzy-veranda/scripts/fate.gd, main.gd _apply_roll(), sheets.gd open_dice()",
+      "test_evidence": "games/yatzy-veranda/tests/test_fate.gd"
+    },
+    {
+      "claim": "The hint marks the best choice and gives its reason",
+      "build_evidence": "games/yatzy-veranda/scripts/advisor.gd, words.gd why()",
+      "test_evidence": "games/yatzy-veranda/tests/test_advisor.gd, tests/test_hint.gd"
+    },
+    {
+      "claim": "Dice of the day, the same for everyone; missed days cost nothing",
+      "build_evidence": "games/yatzy-veranda/scripts/daily.gd",
+      "test_evidence": "games/yatzy-veranda/tests/test_daily_flow.gd"
+    },
+    {
+      "claim": "76 languages",
+      "build_evidence": "games/yatzy-veranda/i18n/ui",
+      "test_evidence": "games/yatzy-veranda/tests/test_locales*.gd, tests/test_font_cover.gd"
     }
   ],
   "web": {
