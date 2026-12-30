@@ -54,7 +54,7 @@ func _run() -> void:
 				if not _bundled(font, c):
 					missing[String.chr(c)] = text.left(30)
 		expect(seen > 20 and missing.is_empty(), "%s: a bundled font has every character (missing: %s)" % [mode, missing])
-	for path in ["res://scripts/kit/card_face.gd", "res://scripts/canasta_card.gd", "res://scripts/board.gd", "res://scripts/sheets.gd", "res://scripts/main.gd"]:
+	for path in ["res://scripts/kit/card_face.gd", "res://scripts/canasta_card.gd", "res://scripts/rules.gd", "res://scripts/board.gd", "res://scripts/sheets.gd", "res://scripts/main.gd"]:
 		var code := FileAccess.get_file_as_string(path)
 		for s in ["♠", "♥", "♦", "♣"]:
 			expect(not code.contains(s), "%s prints no %s" % [path, s])
