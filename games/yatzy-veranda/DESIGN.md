@@ -14,17 +14,29 @@ Five dice; up to three rolls per turn; between rolls tap dice to hold/release; a
 **Nordic scoring (15 boxes):** Ones–Sixes; bonus +50 if upper ≥ 63; One pair (sum of the highest pair); Two pairs (sum of two different pairs); Three of a kind (sum of the three); Four of a kind (sum of the four); Small straight 1-2-3-4-5 = 15; Large straight 2-3-4-5-6 = 20; Full house (sum of all five, needs 3+2 of different faces); Chance; Yatzy 50. No extra-Yatzy bonus.
 `rules.gd` API (minimum): `boxes(style) -> Array`, `score(style, box, dice, card) -> int` (card needed for the joker), `upper_bonus(style, card)`, `total(style, card)`, `game_over(style, card)`.
 
+## Dice (`fate.gd`, 1.1.0)
+Every die of a game is fixed when the game starts. It is a pure function of the game's seed, whose dice they are, the turn, the roll and the place on the tray (SplitMix64, equal sixths by rejection). Scores, holds, undo and restarts cannot change it. `tests/test_fate.gd` pins the stream: changing it would change saved games and the shared dice of the day.
+- **Same dice for both** (on by default against Maren): both players read the same stream. She chooses from averages over dice of her own and is never given the stream. A game in progress keeps what it began with.
+- **Same dice again:** a finished game can be replayed. A replay sets no best score, win or loss; it is still a finished game, so its dice are counted and it grows a leaf. A game begun before 1.1.0 has no seed for its first turns, so it offers neither this nor Maren's total.
+- **The count:** every die rolled on the device, yours and Maren's, against the one-in-six line ("Are the dice fair?" in the menu).
+
 ## Modes
-**Solo** (beat your best), **Against Maren** (a neighbour; alternate turns), **Pass and play** (2 players, names editable). Records: best Solo score per style, games played, wins/losses against Maren.
+**Solo** (beat your best; the result says what Maren scored with the same dice), **Against Maren**, **Pass and play** (names editable), **Dice of the day** (`daily.gd`: solo Classic, one seed per calendar date; your own game is put aside and comes back exactly; a calm week row, no streak). Records: best solo score per style, games, wins and losses against Maren.
+
+## Hint (`advisor.gd`)
+The light bulb marks dice to keep (gold ring with pointer) or a box to take (gold frame with pointer) and moves nothing. It works out every way the remaining rolls can fall; a finished hand is worth its points less what that box brings on average, plus a weight for the upper bonus. "Why?" in the help sheet names the likeliest box and its chance in 100, or what the box makes on average. The terracotta underline stays: it is the most points now, which is often a different answer.
+
+## The vine (`vine.gd`, `milestones.gd`)
+Each finished game is a leaf, the upper bonus a flower, a Yatzy a lantern: three shapes, not three colours. Birds settle at 1, 10, 25, 50, 100 and 250 games. It never wilts and no missed day is mentioned. It lives in the solo plate, on the result card and in the menu.
 
 ## Maren (`ai.gd`)
 For each of the 32 hold subsets, estimate value by 80 seeded Monte Carlo completions of the remaining rolls, scoring the best open box with a small weight for keeping the upper bonus on track and a penalty for zeroing Yatzy/Large straight early. Chooses the box to score by the same value. Budget ≤ 150 ms per decision; deterministic with a seed.
 
 ## First 30 seconds
-Opens on a Solo Classic game. Coach: (1) "Tap Roll." (2) "Tap dice to keep them, then roll the rest — up to three rolls." (3) "Tap a box on the card to score this roll." Each box shows the points you would get right now in a pencil-grey preview.
+Opens on a Solo Classic game. Coach: (1) "Tap Roll." (2) "Tap the dice you want to keep. Roll the rest." (3) "Tap a box to score this roll." Each box shows the points you would get right now in a pencil-grey preview.
 
 ## Core loop & pacing
-Roll (cup shake → dice `tumble`) → hold (die lifts with a terracotta ring and "Kept" in its name) → roll again → score a box (preview numbers on every open box; best one gently underlined, never auto-chosen). Undo last scoring (once, before the next roll). Maren's turn plays back at a readable pace with narration ("Maren keeps the three fours.").
+Roll (cup shake → dice `tumble`) → hold (die lifts with a terracotta ring and "Kept" in its name) → roll again → score a box (preview numbers on every open box; best one gently underlined, never auto-chosen). Undo last scoring (once, before the next roll). Maren's turn plays back at a readable pace with short narration ("Maren keeps these."). After the last box nothing can be taken back: it was never a choice.
 
 ## Visual system
 | Token | Hex | Use | Contrast |
@@ -39,9 +51,13 @@ Roll (cup shake → dice `tumble`) → hold (die lifts with a terracotta ring an
 | `PENCIL` | `#6B625B` | preview scores, secondary text | 5.4:1 |
 Dice: `die_face.gd` ivory with INK pips; held = raised + terracotta ring + "Kept". Previews in PENCIL italic; scored values in INK bold (style difference, not colour only).
 
+Hint marks: `SUN` ring or frame edged in INK with a pointer (13.9:1 for the ink edge on the die). Bonus track: `SAGE` fill with an INK notch at an even pace.
+
 **Type:** Fraunces (display: title, totals, "YATZY"; `Look.font` 600–700, opsz high) + Nunito (UI and card rows, 600/500).
 
-**Layout (portrait):** header "Yatzy Veranda" + mode + Menu; players' totals strip; dice tray (5 dice ≥64 px, in a gentle arc on a wooden tray panel); Roll key (shows "Roll 2 of 3"); the score card as two columns (upper / lower) of rows ≥48 px with name, preview, score; upper-bonus progress text "Upper 41 of 63". At 414×896 the dice, Roll key and full card fit without scrolling.
+**Layout (portrait):** header with name, "?" and Menu; plates (one with the vine in solo, two otherwise); dice tray (five dice of 64 px on walnut); Roll, light bulb and undo arrow (drawn icons, named for screen readers); one status line; the score card in two columns with the bonus track. At 414×896 everything fits. Where that would scroll (a short phone, a tall script) plates and rows close up (`Screen.render`), so that the whole Classic card fits at 375×667 in normal text (`tests/test_hint.gd`); the Nordic card and Larger text scroll. Right-to-left languages mirror the page; the tray keeps its order.
+
+**Languages:** 76 (`i18n/ui/`, built by `tools/i18n_build.py`). English is the master; the other 75 are machine drafts, native review pending. Lato (OFL) covers Greek and Cyrillic that Nunito and Fraunces lack, Noto Sans SC/TC subsets cover Chinese, other scripts use the device's fonts.
 
 ## Motion language
 Roll: dice `tumble` with stagger; hold: lift; score: number writes in (`pop`), row `sweep`; upper bonus reached: sage sweep + chime; **signature moment** — Yatzy: the five dice slide into a straight line and a painted sun banner "YATZY · 50" rises (`celebrate` + solve). Game end: card totals count up, summary card ("232 · your best Classic score") with **New game** primary. Reduced motion: instant.
@@ -52,8 +68,14 @@ Dice and boxes are Buttons with full names ("Die 3, five, kept"; "Full house, sc
 ## Copy voice
 Easy-going: "Maren kept the fives." "Three of a kind for 23?" Not "JACKPOT".
 
+## Return reminders
+Not built. No notification is asked for or sent.
+
+## Statistics
+The factory client sends its standard events only (`first_open`, `session_start`, `session_end`, `active_day`, `telemetry_queue_loss`). No game event is added.
+
 ## QA modes
-`mid` (second roll, two dice held, previews visible), `win` (finished game summary), `menu`, `yatzy` (signature moment), `nordic` (Nordic card mid-game).
+`launch`, `mid`, `hint`, `hintbox`, `nordic`, `maren`, `marenwin`, `two`, `daily`, `dailywin`, `win`, `bird`, `yatzy`, `zero`, `dice`, `help`, `menu`, `language`; add `@<locale>` for a language (`hint@ja`).
 
 ## Icon
 Terracotta tile background, three ivory dice in a loose fan (five, five, five) with a sage leaf shadow.
@@ -62,4 +84,4 @@ Terracotta tile background, three ivory dice in a loose fan (five, five, five) w
 Never use "Yahtzee" (Hasbro trademark) or other app names anywhere; the game is Yatzy. No coins, ads, timers, streaks, wagering language.
 
 ## Open validation
-Demand present but contested; age fit not validated.
+Demand present but contested; age fit not validated. Whether "Are the dice fair?" changes the mind of anyone who distrusts dice games is untested.

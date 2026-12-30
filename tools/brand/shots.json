@@ -285,24 +285,36 @@
  ],
  "yatzy-veranda": [
   [
-   "launch",
-   "Five dice on a quiet veranda"
+   "hint",
+   "A hint that says why"
   ],
   [
-   "mid",
-   "Hold the dice you want to keep"
+   "maren",
+   "Same dice for you and Maren"
+  ],
+  [
+   "dice",
+   "See how fair the dice are"
   ],
   [
    "yatzy",
-   "Five of a kind: 50 points"
+   "Five alike: 50 points"
+  ],
+  [
+   "bird",
+   "Every game grows your vine"
+  ],
+  [
+   "daily",
+   "A daily game without streaks"
   ],
   [
    "nordic",
    "Classic or Nordic scoring"
   ],
   [
-   "menu",
-   "Larger text. High contrast. No ads."
+   "language",
+   "76 languages"
   ]
  ],
  "tangram-atelier": [

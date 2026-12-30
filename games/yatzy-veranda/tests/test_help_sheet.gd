@@ -4,6 +4,7 @@ extends SceneTree
 ## and tray show, and a "Why?" line for the underlined box; Close and a tap outside both
 ## close it and return focus to Help; pass and play opens it too.
 const HelpSheet = preload("res://scripts/help_sheet.gd")
+const Rules = preload("res://scripts/rules.gd")
 const MIN_PT := 44.0
 
 var checks: int = 0
@@ -112,9 +113,10 @@ func _run() -> void:
 	for line in HelpSheet.STEPS:
 		expect(texts.has(line), "the sheet has the step: %s" % line)
 	for key in HelpSheet.KEYS:
-		expect(texts.has(String(key[2])), "the key explains: %s" % key[2])
-		expect(texts.has(String(key[1])), "the key icon has an accessible name: %s" % key[1])
-	expect(_why_text(scene) == HelpSheet.NO_WHY, "before a roll, Why? says how the underline works")
+		expect(texts.count(String(key[1])) >= 2, "the key explains, in print and to a screen reader: %s" % key[1])
+	expect(_why_text(scene) == HelpSheet.NO_WHY, "before a roll, Why? points to Hint")
+	for box in Rules.boxes(scene.style).slice(6):
+		expect(texts.any(func(t: String) -> bool: return t.begins_with(Rules.box_name(box) + ": ")), "the sheet explains %s" % box)
 	var close := scene.sheet_layer.find_child("HelpClose", true, false) as Button
 	expect(close != null, "the sheet has a Close button")
 	if close != null:
@@ -129,7 +131,7 @@ func _run() -> void:
 	await _settle(3)
 	var why := _why_text(scene)
 	expect(why == scene.why_text() and why != HelpSheet.NO_WHY, "after a roll, Why? is the box sentence: %s" % why)
-	expect(why.contains("underlined"), "the Why? sentence mentions the underline")
+	expect(why.contains("Underlined"), "the Why? sentence mentions the underline")
 	var dim: Control = null
 	for child in scene.sheet_layer.get_children():
 		if child is ColorRect:
@@ -141,6 +143,15 @@ func _run() -> void:
 		tap.pressed = true
 		scene.sheets._on_dim_input(tap)
 	await _close_checks(scene, help, "A tap outside")
+
+	# After a hint, Why? explains the hint.
+	scene.hint()
+	expect(not scene.advice.is_empty(), "a hint is given")
+	help.pressed.emit()
+	await _settle(3)
+	expect(_why_text(scene) == scene.why_text() and _why_text(scene) != why and not _why_text(scene).contains("Underlined"), "after a hint, Why? explains the hint: %s" % _why_text(scene))
+	scene.sheets.close_all()
+	await _settle(2)
 
 	# Pass and play opens the same sheet.
 	scene.start_game(2, 0)

@@ -108,7 +108,7 @@ func _run() -> void:
 
 	# QA modes run and reach their states.
 	scene.qa_mode("mid")
-	expect(scene.dice.size() == 5 and scene.held == 3 and scene.rolls == 2, "mid: two dice kept on the second roll")
+	expect(scene.dice.size() == 5 and scene.held not in [0, 31] and scene.rolls == 1, "mid: some dice kept after the first roll")
 	scene.qa_mode("yatzy")
 	expect(scene.cards[0].get("yatzy") == 50, "yatzy: five alike scores the Yatzy box")
 	scene.qa_mode("nordic")
@@ -166,7 +166,7 @@ func _check_maren() -> void:
 	expect(not scene.maren_on, "Maren's turn finishes")
 	expect(scene.turn == 0, "the turn returns to the player")
 	expect(scene.cards[1].size() == 1, "Maren fills exactly one box per turn")
-	expect(scene.note.begins_with("Maren scored"), "Maren narrates the score")
+	expect(scene.note.begins_with("Maren: "), "Maren narrates the score")
 	scene.queue_free()
 	await _settle(2)
 

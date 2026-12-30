@@ -28,8 +28,6 @@ const NAMES := {
 	"small_straight": "Small straight", "large_straight": "Large straight", "yatzy": "Yatzy",
 	"chance": "Chance", "one_pair": "One pair", "two_pairs": "Two pairs",
 }
-const SINGULAR := ["", "one", "two", "three", "four", "five", "six"]
-const COUNT_WORDS := ["", "one", "two", "three", "four", "five"]
 
 
 ## Box ids in card order for a style: six upper faces, then the lower section.
@@ -236,6 +234,24 @@ static func upper_sum(card: Dictionary) -> int:
 	return s
 
 
+## Points ahead of three of each face over the filled upper boxes, which is the pace of 63.
+static func upper_pace(card: Dictionary) -> int:
+	var ahead := 0
+	for i in 6:
+		if card.has(FACES[i]):
+			ahead += int(card[FACES[i]]) - 3 * (i + 1)
+	return ahead
+
+
+## The most the open upper boxes can still give.
+static func upper_room(card: Dictionary) -> int:
+	var room := 0
+	for i in 6:
+		if not card.has(FACES[i]):
+			room += 5 * (i + 1)
+	return room
+
+
 ## The upper bonus is earned as soon as the upper total reaches 63.
 static func upper_bonus(style: int, card: Dictionary) -> int:
 	return UPPER_BONUS[style] if upper_sum(card) >= UPPER_TARGET else 0
@@ -290,21 +306,3 @@ static func roll(rng: RandomNumberGenerator, n: int) -> Array:
 	for i in range(n):
 		out.append(rng.randi_range(1, 6))
 	return out
-
-
-## Plain words for the dice held by `mask`, e.g. "two fives and a six".
-static func describe_kept(dice: Array, mask: int) -> String:
-	var c: Array = [0, 0, 0, 0, 0, 0, 0]
-	for i in range(dice.size()):
-		if (mask >> i) & 1:
-			c[int(dice[i])] += 1
-	var parts: Array[String] = []
-	for f in range(1, 7):
-		var n := int(c[f])
-		if n == 0:
-			continue
-		if n == 1:
-			parts.append("a %s" % SINGULAR[f])
-		else:
-			parts.append("%s %s" % [COUNT_WORDS[n], FACES[f - 1]])
-	return "nothing" if parts.is_empty() else " and ".join(parts)

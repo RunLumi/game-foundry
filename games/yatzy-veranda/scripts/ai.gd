@@ -24,16 +24,17 @@ const EARLY_OPEN := 4
 ## Base-6 weight of one die of each face: a dice multiset has a unique key.
 const KEY_WEIGHT := [0, 1, 6, 36, 216, 1296, 7776]
 
-static var _cache_sig := ""
-static var _cache: Dictionary = {}
+static var _shared_memo: Dictionary = {}
 
 
 ## Hold decision: returns the dice to keep as a bit mask (bit i = die i), or
-## KEEP_ALL to stop and score. `rolls_left` is the number of rolls still allowed.
-static func choose_hold(dice: Array, rolls_left: int, card: Dictionary, style: int, seed_value: int) -> int:
+## KEEP_ALL to stop and score. `rolls_left` is the number of rolls still allowed. A caller on
+## another thread passes its own `memo`.
+static func choose_hold(dice: Array, rolls_left: int, card: Dictionary, style: int, seed_value: int,
+		memo: Dictionary = _shared_memo) -> int:
 	if rolls_left < 1 or dice.size() != 5:
 		return KEEP_ALL
-	var cache := _cache_for(style, card)
+	var cache := _cache_for(style, card, memo)
 	var base := PackedInt32Array()
 	for v in dice:
 		base.append(int(v))
@@ -86,11 +87,12 @@ static func box_value(style: int, box: String, dice: Array, card: Dictionary) ->
 
 ## One simulated turn for Maren alone (used by the rules simulation test). Applies the
 ## same decisions the game makes: hold, reroll the rest, then score the best box.
-static func simulate_turn(style: int, card: Dictionary, rng: RandomNumberGenerator, seed_value: int) -> Dictionary:
+static func simulate_turn(style: int, card: Dictionary, rng: RandomNumberGenerator, seed_value: int,
+		memo: Dictionary = _shared_memo) -> Dictionary:
 	var d: Array = R.roll(rng, 5)
 	var rolls := 1
 	while rolls < 3:
-		var keep := choose_hold(d, 3 - rolls, card, style, seed_value + rolls)
+		var keep := choose_hold(d, 3 - rolls, card, style, seed_value + rolls, memo)
 		if keep == KEEP_ALL:
 			break
 		for i in range(5):
@@ -103,12 +105,12 @@ static func simulate_turn(style: int, card: Dictionary, rng: RandomNumberGenerat
 
 
 ## Values depend only on the card and style, so the two hold decisions of one turn share them.
-static func _cache_for(style: int, card: Dictionary) -> Dictionary:
+static func _cache_for(style: int, card: Dictionary, memo: Dictionary) -> Dictionary:
 	var sig := "%d|%s" % [style, str(card)]
-	if sig != _cache_sig:
-		_cache_sig = sig
-		_cache = {}
-	return _cache
+	if memo.get("sig") != sig:
+		memo["sig"] = sig
+		memo["values"] = {}
+	return memo["values"]
 
 
 static func _open(style: int, card: Dictionary) -> int:
