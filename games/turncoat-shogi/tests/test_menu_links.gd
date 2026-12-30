@@ -52,6 +52,9 @@ func _run() -> void:
 	for n in REQUIRED:
 		expect(menu.find_child(n, true, false) != null, "menu has %s" % n)
 	expect(scene.sheet_layer.find_children("ReduceMotionToggle", "", true, false).size() == 1, "exactly one ReduceMotionToggle")
+	var policy := menu.find_child("PrivacyButton", true, false) as Button
+	expect(policy.size.y >= 48.0, "the privacy link is at least 48 px high (%.0f)" % policy.size.y)
+	expect(policy.accessibility_name == policy.text and policy.text != "", "the privacy link has an accessibility name")
 	_press(menu, "PrivacyButton")
 	_press(menu, "SupportButton")
 	expect(opened == [Palette.PRIVACY_URL, Palette.SUPPORT_URL], "the store links open the privacy policy and support")

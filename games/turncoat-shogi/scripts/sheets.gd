@@ -20,6 +20,8 @@ const HEAD_TEXT := {0: "None", 1: "No bishop", 2: "No rook", 3: "No rook or bish
 const FACE_TEXT := {"pictures": "Pictures", "letters": "Letters", "japanese": "Japanese"}
 const LOOK_TEXT := {"auto": "Automatic", "day": "Day", "dusk": "Dusk"}
 const ASKS_HEAD := ["fair", "steady", "sharp"]
+## The least height of the link to the policy: what the telemetry kit gives its own link.
+const PRIVACY_HEIGHT := 48.0
 
 var host = null
 var pal: Dictionary = {}
@@ -247,7 +249,9 @@ func open_menu(refocus: String = "") -> void:
 	button(v, _language_label(), open_languages).name = "LanguageButton"
 	_backup(v)
 	_privacy_lines(v)
-	button(v, I18n.t("Privacy policy"), _open_link.bind(Palette.PRIVACY_URL)).name = "PrivacyButton"
+	var policy := button(v, I18n.t("Privacy policy"), _open_link.bind(Palette.PRIVACY_URL))
+	policy.name = "PrivacyButton"
+	policy.custom_minimum_size.y = PRIVACY_HEIGHT
 	button(v, I18n.t("Support"), _open_link.bind(Palette.SUPPORT_URL)).name = "SupportButton"
 	var close := button(v, I18n.t("Close"), close_and_return, true)
 	close.name = "CloseButton"
