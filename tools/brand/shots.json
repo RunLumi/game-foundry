@@ -488,27 +488,35 @@
  "pyramid-table": [
   [
    "launch",
-   "Every deal you get can be won"
+   "Pyramid solitaire you can win"
+  ],
+  [
+   "lost",
+   "Stuck? Go back to where you can win"
+  ],
+  [
+   "mid",
+   "Hints that lead to a win"
   ],
   [
    "pairs",
    "See which cards make 13"
   ],
   [
-   "mid",
-   "Hints follow a winning line"
+   "daily",
+   "A new deal every day"
   ],
   [
-   "seal",
-   "Calm seals for milestones"
+   "dailywin",
+   "Miss a day, lose nothing"
   ],
   [
    "help",
    "Rules one tap away"
   ],
   [
-   "win",
-   "Clear the table"
+   "language",
+   "76 languages"
   ]
  ],
  "tripeaks-table": [

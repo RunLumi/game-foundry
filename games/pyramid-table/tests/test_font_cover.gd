@@ -1,11 +1,11 @@
 extends SceneTree
-## Every letter of the Latin, Cyrillic, Greek and Vietnamese translations is drawn by a
-## bundled font (Nunito, then the Lato Greek subset), never by a device fallback. The
-## device fallback drew Greek with broken spacing and accents (seen 2026-12-19).
-const FontChain = preload("res://scripts/font_chain.gd")
-const Look = preload("res://scripts/kit/skin.gd")
-const BUNDLED := ["en", "bg", "ca", "cs", "da", "de", "el", "es", "fi", "fil", "fr", "hr", "hu", "id", "it",
-	"ms", "nb", "nl", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sv", "tr", "uk", "vi"]
+## Every letter of every string table in i18n/ui is drawn by a bundled font. Chinese (zh_Hans,
+## zh_Hant) by the bundled Noto Sans SC / TC subsets, every character. Greek, Cyrillic, Vietnamese
+## and Latin Extended by Fraunces, Nunito or the Lato Bold subset together. Device fallbacks do not
+## count: iOS gives none. A missing font file fails; the Chinese subsets are cut by
+## tools/make_cjk_fonts.py, so this test fails until they exist.
+const LATIN := ["res://fonts/Fraunces-Variable.ttf", "res://fonts/Nunito-Variable.ttf", "res://fonts/Lato-Pyramid-Bold.ttf"]
+const CJK := {"zh_Hans": "res://fonts/NotoSansSC-Pyramid.ttf", "zh_Hant": "res://fonts/NotoSansTC-Pyramid.ttf"}
 var checks := 0
 var failures := 0
 
@@ -17,33 +17,42 @@ func expect(ok: bool, message: String) -> void:
 		push_error("FAIL: " + message)
 
 
+## Basic and Latin-1 letters, Latin Extended, combining marks, Greek, Cyrillic and Vietnamese.
+func _is_latin_script(c: int) -> bool:
+	return c < 0x0250 or (c >= 0x0300 and c <= 0x036F) or (c >= 0x0370 and c <= 0x052F) or (c >= 0x1E00 and c <= 0x1EFF)
+
+
 func _initialize() -> void:
-	var f_ui := Look.font("res://fonts/Nunito-Variable.ttf", 600)
-	var f_bold := Look.font("res://fonts/Nunito-Variable.ttf", 800)
-	var f_title := Look.font("res://fonts/Fraunces-Variable.ttf", 700)
-	var f_num := Look.font("res://fonts/Fraunces-Variable.ttf", 800)
-	FontChain.apply(f_title, f_num, f_ui, f_bold)
-	var nunito := load("res://fonts/Nunito-Variable.ttf") as Font
-	var greek := load(FontChain.GREEK_REGULAR) as Font
-	var greek_bold := load(FontChain.GREEK_BOLD) as Font
-	expect(f_ui.fallbacks.size() > 0 and f_ui.fallbacks[0] == greek, "the UI font falls back to the Greek subset first")
-	expect(f_title.fallbacks.size() > 1 and f_title.fallbacks[0] == f_bold and f_title.fallbacks[1] == greek_bold,
-		"titles fall back to Nunito, then the Greek subset")
-	for code in BUNDLED:
-		var path := "res://i18n/src/%s.json" % code
-		var table: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-		if not (table is Dictionary):
-			expect(false, "%s parses" % path)
+	var latin: Array[Font] = []
+	for path in LATIN:
+		expect(ResourceLoader.exists(path), "bundled font exists: %s" % path)
+		if ResourceLoader.exists(path):
+			latin.append(load(path))
+	for file in DirAccess.get_files_at("res://i18n/ui"):
+		if not file.ends_with(".json"):
 			continue
+		var code := file.get_basename()
+		var table: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://i18n/ui/" + file))
+		if not (table is Dictionary):
+			expect(false, "%s parses as a table" % file)
+			continue
+		var cjk: Font = null
+		if CJK.has(code):
+			expect(ResourceLoader.exists(CJK[code]), "%s: bundled font exists (%s)" % [code, CJK[code]])
+			if ResourceLoader.exists(CJK[code]):
+				cjk = load(CJK[code])
 		var missing := {}
 		for v in (table as Dictionary).values():
 			var text := str(v)
 			for i in text.length():
 				var c := text.unicode_at(i)
-				if c <= 0x20 or c == 0x2009 or c == 0x202F or c == 0x200F or c == 0x200E:
+				if c <= 0x20:
 					continue
-				if not (nunito.has_char(c) or greek.has_char(c)):
+				if CJK.has(code):
+					if cjk == null or not cjk.has_char(c):
+						missing[String.chr(c)] = true
+				elif _is_latin_script(c) and not latin.any(func(f: Font) -> bool: return f.has_char(c)):
 					missing[String.chr(c)] = true
 		expect(missing.is_empty(), "%s: bundled fonts draw every letter (missing: %s)" % [code, "".join(missing.keys())])
-	print("test_font_cover: %d checks, %d failures" % [checks, failures])
+	print("test_font_cover checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures > 0 else 0)

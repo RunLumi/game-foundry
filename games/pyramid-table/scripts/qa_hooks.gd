@@ -3,6 +3,8 @@ extends RefCounted
 ## "@<locale>" (for example "mid@ja") to capture in that language. Not used in play.
 
 const R = preload("res://scripts/rules.gd")
+const Winnable = preload("res://scripts/winnable_deals.gd")
+const DAY := 29  # the daily deal of the captures
 
 
 static func run(host, mode: String) -> void:
@@ -19,10 +21,22 @@ static func run(host, mode: String) -> void:
 				play(host, 16)
 			host.hint()
 		"stuck":
-			host.new_deal(R.stuck_deal(1))
-			host._push_undo()
-			host.st = R.exhaust(host.st)
-			host.moves += 24
+			lose(host, true)
+		"lost":
+			lose(host, false)
+		"daily", "dailywin":
+			host.today_override = DAY
+			host.daily_cleared = [DAY - 5, DAY - 4, DAY - 2, DAY - 1]
+			if parts[0] == "dailywin":
+				host.games_played = maxi(host.games_played, 30)
+				host.games_won = maxi(host.games_won, 24)
+			host.play_daily()
+			play(host, 14 if parts[0] == "daily" else 1000)
+			if parts[0] == "daily":
+				host.hint()
+		"language":
+			host.new_deal(host.QA_DEAL)
+			host.sheets.open_language()
 		"win":
 			host.new_deal(host.QA_DEAL)
 			play(host, 1000)
@@ -80,4 +94,23 @@ static func play(host, n: int, from_k: int = 0) -> void:
 			host._finish()
 			break
 	host.sel = -1
-	host.hint_move = {}
+	host._forget_hint()
+
+
+## Plays winnable deals without a plan until one goes wrong: no move left (stuck), or moves left
+## but no way to win. The way back is then on offer.
+static func lose(host, stuck: bool) -> void:
+	for n in Winnable.DEALS:
+		host.new_deal(n)
+		for k in 120:
+			if host.stuck() or host.done:
+				break
+			var gone: Array = R.removal_moves(host.st)
+			host._try(gone[0] if not gone.is_empty() else ({"kind": "draw"} if R.can_move(host.st, {"kind": "draw"}) else {"kind": "recycle"}), -1)
+			if not stuck and k >= 12 and not host.stuck() and not host.done:
+				host.hint()
+				if host.advisor.lost and host.back_moves() in range(2, 12):
+					return
+				host._forget_hint()
+		if stuck and host.stuck() and host.can_go_back() and host.back_moves() > 1:
+			return
