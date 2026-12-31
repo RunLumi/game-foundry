@@ -58,7 +58,7 @@
     },
     {
       "q": "Which languages are the menus and help in?",
-      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
     }
   ],
   "sources": [
@@ -79,7 +79,7 @@
       "file": "games/puffin-pier/scripts/main.gd"
     },
     {
-      "claim": "offline, no ads, no account, 37 languages as machine drafts",
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
       "file": "games/puffin-pier/README.md"
     }
   ]

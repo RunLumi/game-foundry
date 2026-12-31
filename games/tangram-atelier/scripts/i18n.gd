@@ -5,7 +5,7 @@ extends RefCounted
 
 ## Supported locale codes in roster order. The picker lists a language once its translation
 ## is loaded (available()), so a code here is not yet a promise of a translation.
-const LANGS := ["en", "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "es", "fa", "fi", "fil", "fr", "he", "hi", "hr", "hu", "id", "it", "ja", "ko", "ms", "nb", "nl", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sv", "th", "tr", "uk", "ur", "vi", "zh_CN", "zh_TW"]
+const LANGS := ["en", "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "es", "fa", "fi", "fil", "fr", "he", "hi", "hr", "hu", "id", "it", "ja", "ko", "ms", "nb", "nl", "pl", "pt_BR", "pt_PT", "ro", "ru", "sk", "sv", "th", "tr", "uk", "ur", "zh_CN", "zh_TW"]
 
 ## Source keys (i18n/src/en.json), read once for availability checks.
 static var _keys_cache: Array = []
@@ -19,7 +19,7 @@ const NAMES := {
 	"ja": "日本語", "ko": "한국어", "ms": "Bahasa Melayu", "nb": "Norsk bokmål", "nl": "Nederlands",
 	"pl": "Polski", "pt_BR": "Português (Brasil)", "pt_PT": "Português (Portugal)", "ro": "Română",
 	"ru": "Русский", "sk": "Slovenčina", "sv": "Svenska", "th": "ไทย", "tr": "Türkçe",
-	"uk": "Українська", "ur": "اردو", "vi": "Tiếng Việt", "zh_CN": "中文(简体)", "zh_TW": "中文(繁體)",
+	"uk": "Українська", "ur": "اردو", "zh_CN": "中文(简体)", "zh_TW": "中文(繁體)",
 }
 
 

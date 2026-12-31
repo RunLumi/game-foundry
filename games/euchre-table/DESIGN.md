@@ -57,7 +57,7 @@ Contrast is checked live by `tests/test_contrast.gd`, also with High contrast on
 Marks, never colour alone: the winning card is lifted with an amber edge; unplayable cards are faded *and* lowered; rings fill with tricks won; the caller's chip carries the trump suit; a dash marks the partner sitting out; an amber disc shows the trump suit once it is named; a small "1" marks a lone caller; a tick, a cross or a star says how the hand went for each side. Undo is an arrow, Hint a lamp, Last trick two cards. Every mark has an accessibility name and a line in the "?" key.
 
 ## Windows and languages
-Designed at 375x640, three card sizes (`table.gd`): full, small, and tiny for Larger text in a short window. The play page never scrolls (`test_fit`, six window sizes). The call buttons take one line, or two lines beside the turned card when a language needs it. 76 languages (`i18n/`, machine drafts, native review pending); the table never mirrors, menus and headers do. Android Back closes the open sheet.
+Designed at 375x640, three card sizes (`table.gd`): full, small, and tiny for Larger text in a short window. The play page never scrolls (`test_fit`, six window sizes). The call buttons take one line, or two lines beside the turned card when a language needs it. 75 languages (`i18n/`, machine drafts, native review pending); the table never mirrors, menus and headers do. Android Back closes the open sheet.
 
 ## Events (E2)
 | Event | Sound | Motion | Status line |

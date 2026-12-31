@@ -99,7 +99,7 @@ internal static class CompanionLocaleTests
             Expect(LocalizedVillage.Speak(world, 0) != null, locale + ": the story's line is still there");
             checkedLocales++;
         }
-        Expect(checkedLocales >= 29, "every non-English language checked: " + checkedLocales);
+        Expect(checkedLocales >= 28, "every non-English language checked: " + checkedLocales);
         Expect(CompanionLocale.Speaks("en", LineBank.Empty), "English always speaks (today's sentences)");
     }
 

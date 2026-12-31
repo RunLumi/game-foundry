@@ -9,7 +9,7 @@ const Look = preload("res://scripts/kit/skin.gd")
 const BUNDLED := ["en", "af", "az", "be", "bg", "ca", "cs", "da", "de", "el", "es", "es_MX", "et", "eu",
 	"fi", "fil", "fr", "fr_CA", "gl", "hr", "hu", "id", "is", "it", "kk", "ky", "lt", "lv", "mk", "mn",
 	"ms", "nb", "nl", "pl", "pt", "pt_BR", "rm", "ro", "ru", "sk", "sl", "sq", "sr", "sv", "sw", "tr",
-	"uk", "vi", "zu"]
+	"uk", "zu"]
 var checks := 0
 var failures := 0
 const UI_FONT := "res://fonts/Manrope-Variable.ttf"

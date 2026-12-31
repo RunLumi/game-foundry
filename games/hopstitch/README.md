@@ -20,7 +20,7 @@ Chinese Checkers (Sternhalma) on a felt star, played with sewing buttons. Pick u
 - `scripts/ai.gd`: the other sides, the hint and the opening of a short game.
 - `scripts/main.gd` flow; `star.gd` board and touch, `hole.gd` keyboard and screen-reader targets, `sewn.gd` button and thread painter, `name_tag.gd`, `tape.gd`, `glyph.gd`; `sheets.gd` help, menu, result; `save.gd` saved data and backup; `nudges.gd` reminder triggers and lines.
 - `scripts/kit`, `scripts/foundry`, `scripts/telemetry`, `addons/foundry_apple_net`, `addons/foundry_review`: vendored. Do not edit here.
-- `i18n/ui/*.json`: 37 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …`.
+- `i18n/ui/*.json`: 36 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …`.
 - Icon, header and store pictures: `art/README.md`.
 
 ## Test

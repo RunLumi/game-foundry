@@ -6,7 +6,7 @@ Generated 2026-12-30 by `tools/brand/publish_checklist.py` from files on disk. A
 
 - [ ] SEO/GEO/ASO discovery contract (run tools/check_discovery.py --release yatzy-veranda; manual evidence review still required)
 - [x] English store master `docs/store/en-US.json`
-- [x] Store translations: 75 languages (target ≥ 60 of 76 mapped)
+- [x] Store translations: 74 languages (target ≥ 60 of 75 mapped)
 - [x] App icon 1024 wired in project.godot
 - [x] Android adaptive icon layers
 - [x] Google Play feature graphic 1024×500

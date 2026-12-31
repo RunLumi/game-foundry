@@ -57,7 +57,7 @@ Hint marks: `SUN` ring or frame edged in INK with a pointer (13.9:1 for the ink 
 
 **Layout (portrait):** header with name, "?" and Menu; plates (one with the vine in solo, two otherwise); dice tray (five dice of 64 px on walnut); Roll, light bulb and undo arrow (drawn icons, named for screen readers); one status line; the score card in two columns with the bonus track. At 414×896 everything fits. Where that would scroll (a short phone, a tall script) plates and rows close up (`Screen.render`), so that the whole Classic card fits at 375×667 in normal text (`tests/test_hint.gd`); the Nordic card and Larger text scroll. Right-to-left languages mirror the page; the tray keeps its order.
 
-**Languages:** 76 (`i18n/ui/`, built by `tools/i18n_build.py`). English is the master; the other 75 are machine drafts, native review pending. Lato (OFL) covers Greek and Cyrillic that Nunito and Fraunces lack, Noto Sans SC/TC subsets cover Chinese, other scripts use the device's fonts.
+**Languages:** 75 (`i18n/ui/`, built by `tools/i18n_build.py`). English is the master; the other 74 are machine drafts, native review pending. Lato (OFL) covers Greek and Cyrillic that Nunito and Fraunces lack, Noto Sans SC/TC subsets cover Chinese, other scripts use the device's fonts.
 
 ## Motion language
 Roll: dice `tumble` with stagger; hold: lift; score: number writes in (`pop`), row `sweep`; upper bonus reached: sage sweep + chime; **signature moment** — Yatzy: the five dice slide into a straight line and a painted sun banner "YATZY · 50" rises (`celebrate` + solve). Game end: card totals count up, summary card ("232 · your best Classic score") with **New game** primary. Reduced motion: instant.

@@ -70,7 +70,7 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py"
     },
     {
-      "claim": "500 boards in five books, one solution each, never a guess; hints with reasons; a board for every day; every board open; strokes; small crosses; 76 languages",
+      "claim": "500 boards in five books, one solution each, never a guess; hints with reasons; a board for every day; every board open; strokes; small crosses; 75 languages",
       "build_evidence": "games/star-atlas/scripts/",
       "test_evidence": "games/star-atlas/tests/test_logic.gd, test_rules.gd, test_hint_flow.gd, test_daily.gd, test_books.gd, test_scene.gd, test_long_lines.gd, test_locales.gd"
     }

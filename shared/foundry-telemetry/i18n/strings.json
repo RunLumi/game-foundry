@@ -440,12 +440,6 @@
    "No ads, no account. Plays offline. Sends anonymous usage statistics (you can switch this off).": "کوئی اشتہار نہیں، کوئی اکاؤنٹ نہیں۔ آف لائن کھیلیں۔ گمنام استعمال کے اعداد و شمار بھیجتا ہے (آپ اسے بند کر سکتے ہیں)۔",
    "Privacy policy": "رازداری کی پالیسی"
   },
-  "vi": {
-   "Share anonymous usage statistics": "Chia sẻ thống kê sử dụng ẩn danh",
-   "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Gửi số lần mở ứng dụng và thời gian chơi ẩn danh về máy chủ riêng của chúng tôi. Tắt đi để ngừng gửi và xóa chúng khỏi thiết bị này.",
-   "No ads, no account. Plays offline. Sends anonymous usage statistics (you can switch this off).": "Không quảng cáo, không cần tài khoản. Chơi ngoại tuyến. Gửi thống kê sử dụng ẩn danh (bạn có thể tắt).",
-   "Privacy policy": "Chính sách quyền riêng tư"
-  },
   "zh_CN": {
    "Share anonymous usage statistics": "共享匿名使用统计",
    "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "向我们自己的服务器发送应用打开次数和游戏时长的匿名统计。关闭后将停止发送，并从此设备删除这些数据。",

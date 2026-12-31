@@ -16,7 +16,7 @@ const LANGS := [
 	["nl", "Nederlands"], ["pl", "Polski"], ["pt", "Português (Portugal)"], ["pt_BR", "Português (Brasil)"],
 	["ro", "Română"], ["ru", "Русский"], ["sk", "Slovenčina"], ["sv", "Svenska"],
 	["th", "ไทย"], ["tr", "Türkçe"], ["uk", "Українська"], ["ur", "اردو"],
-	["vi", "Tiếng Việt"], ["zh_Hans", "简体中文"], ["zh_Hant", "繁體中文"],
+	["zh_Hans", "简体中文"], ["zh_Hant", "繁體中文"],
 ]
 
 ## Han characters need an explicit family; Japanese, Chinese and Korean draw them

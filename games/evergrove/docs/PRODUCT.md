@@ -12,7 +12,7 @@
 - **Emotional reward:** restore a dry creek, choose to protect trees, repair crossings or nurture wildflowers, then return to a village that visibly and consistently reflects those decisions.
 - **Gameplay consequence:** from chapter 2, the prior choice rotates the next watercourse and locks one ecologically protected connection. This is a *bounded* mechanical consequence, not just decoration; it is also not a self-running ecosystem.
 - **Narrative consequence:** Mira (gardener), Orin (builder) and Fen (naturalist) respond through authored, state-dependent lines and an ordered journal. No LLM invents their memories.
-- **Delivery:** Unity 6.3/C#, offline-first, portrait-oriented, optional 2.5D miniature, non-coercive assistance, 30 selectable draft languages.
+- **Delivery:** Unity 6.3/C#, offline-first, portrait-oriented, optional 2.5D miniature, non-coercive assistance, 29 selectable draft languages.
 
 ### Canonical repeatable loop
 
@@ -72,7 +72,7 @@ Job-to-be-done hypothesis: *“When I have a brief quiet moment, I want one sati
 
 ## 5. What is shipped in code vs merely envisioned?
 
-**In code:** 12 authored puzzles; 33 choice-specific follow-up transforms; unique solution solver; 3 explicit village decisions; deterministic cumulative consequence flags; authored NPC/journal/ending; 2D original art; opt-in procedural 2.5D; versioned local saves; 30-language draft catalogs; optional consent-first in-memory playtest notes.
+**In code:** 12 authored puzzles; 33 choice-specific follow-up transforms; unique solution solver; 3 explicit village decisions; deterministic cumulative consequence flags; authored NPC/journal/ending; 2D original art; opt-in procedural 2.5D; versioned local saves; 29-language draft catalogs; optional consent-first in-memory playtest notes.
 
 **Not in code:** independent plant/water/weather/soil dynamics, agent goals, AI decision-making, player-to-player trading, multiplayer, generated open-world content, mobile app release, secure user accounts or monetization. The optional Cloudflare demo only waters a separate demo tree; it does not operate the local village.
 

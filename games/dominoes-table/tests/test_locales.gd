@@ -30,7 +30,7 @@ func expect(ok: bool, message: String) -> void:
 	checks += 1
 	if not ok:
 		failures += 1
-		# One line per distinct problem keeps the log readable across 76 languages.
+		# One line per distinct problem keeps the log readable across 75 languages.
 		if not reported.has(message):
 			reported[message] = true
 			push_error("FAIL: " + message)

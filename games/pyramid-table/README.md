@@ -13,7 +13,7 @@ Offline Godot 4.7.2 / GDScript Pyramid solitaire with numbered deals, unlimited 
 
 ## Files
 - `scripts/rules.gd` pure rules (no UI): deal, exposure, pairs, kings, stock, recycle, win, stuck, hint choice, solver.
-- `scripts/main.gd` state, taps, hint, undo, save and resume. `scripts/solver.gd` the exact search; `scripts/advisor.gd` hints and the way back, spread over frames; `scripts/winnable_deals.gd` and `scripts/daily_deals.gd` the generated lists (`tools/check_deals.gd`, `tools/build_deals.py`); `scripts/daily.gd` the deal of the day; `scripts/qa_hooks.gd` capture modes; `scripts/i18n.gd` and `i18n/` the 76 languages; `scripts/pair_mark.gd`, `scripts/pair_card.gd`, `scripts/seal.gd`, `scripts/milestones.gd` pair marks and seals. Save file: `user://pyramid_v1.json`.
+- `scripts/main.gd` state, taps, hint, undo, save and resume. `scripts/solver.gd` the exact search; `scripts/advisor.gd` hints and the way back, spread over frames; `scripts/winnable_deals.gd` and `scripts/daily_deals.gd` the generated lists (`tools/check_deals.gd`, `tools/build_deals.py`); `scripts/daily.gd` the deal of the day; `scripts/qa_hooks.gd` capture modes; `scripts/i18n.gd` and `i18n/` the 75 languages; `scripts/pair_mark.gd`, `scripts/pair_card.gd`, `scripts/seal.gd`, `scripts/milestones.gd` pair marks and seals. Save file: `user://pyramid_v1.json`.
 - `scripts/board.gd` card layout (cards are Buttons; the whole card rectangle is the tap target). `scripts/sheets.gd` help, menu and win sheets.
 - `scripts/kit/` the vendored Parlor kit (motion, sound, haptics, display settings, safe area, drawn cards). Do not edit here; sync with `tools/sync_parlor_kit.py`.
 

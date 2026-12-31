@@ -87,7 +87,7 @@
       "test_evidence": "games/yatzy-veranda/tests/test_daily_flow.gd"
     },
     {
-      "claim": "76 languages",
+      "claim": "75 languages",
       "build_evidence": "games/yatzy-veranda/i18n/ui",
       "test_evidence": "games/yatzy-veranda/tests/test_locales*.gd, tests/test_font_cover.gd"
     }

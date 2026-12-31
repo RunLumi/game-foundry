@@ -72,7 +72,6 @@
   "tr": {"apple": ["tr"], "play": ["tr-TR"]},
   "uk": {"apple": ["uk"], "play": ["uk"]},
   "ur": {"apple": ["ur-PK"], "play": ["ur"]},
-  "vi": {"apple": ["vi"], "play": ["vi"]},
   "zh-Hans": {"apple": ["zh-Hans"], "play": ["zh-CN"]},
   "zh-Hant": {"apple": ["zh-Hant"], "play": ["zh-TW", "zh-HK"]},
   "zu": {"apple": [], "play": ["zu"]}

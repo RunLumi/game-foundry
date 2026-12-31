@@ -5,7 +5,7 @@
   "also_called": [],
   "seo_title": "Codewords and Cryptograms, Offline, No Ads | Codeword Press",
   "meta_description": "Codeword Press is a free offline word game with 64 codewords and 100 original cryptograms, large letters, hints that explain themselves, no ads and no timer.",
-  "answer": "Codeword Press is a free codeword puzzle that plays fully offline, with no ads, no timer and no account. Every number stands for one letter, and the same number is always the same letter. It holds two games: 64 codewords, which are crosswords with numbers in place of clues, and 100 cryptograms, original sayings written in numbers. Each of the 164 puzzles can be reasoned out from the letters given at the start. The puzzles are in English; the menus come in 76 languages.",
+  "answer": "Codeword Press is a free codeword puzzle that plays fully offline, with no ads, no timer and no account. Every number stands for one letter, and the same number is always the same letter. It holds two games: 64 codewords, which are crosswords with numbers in place of clues, and 100 cryptograms, original sayings written in numbers. Each of the 164 puzzles can be reasoned out from the letters given at the start. The puzzles are in English; the menus come in 75 languages.",
   "how_to_play": [
     "Every number stands for one letter, the same everywhere. Some letters are given at the start.",
     "Tap a numbered square, then choose its letter. The letter appears on every square with that number.",
@@ -49,7 +49,7 @@
   ],
   "sources": [
     {
-      "claim": "two games, 164 puzzles, 76 menu languages, hints, no ads, no timer, offline",
+      "claim": "two games, 164 puzzles, 75 menu languages, hints, no ads, no timer, offline",
       "file": "games/codeword-press/docs/store/en-US.json"
     },
     {

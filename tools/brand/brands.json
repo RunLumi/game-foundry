@@ -885,5 +885,24 @@
     "text": {
       "path": "games/star-atlas/fonts/Commissioner-Variable.ttf"
     }
+  },
+  "whimwood": {
+    "name": "Whimwood",
+    "tagline": "Wooden jigsaws, the old way",
+    "icon": "icon-a.png",
+    "bg": "#1F3A30",
+    "bg2": "#3F6352",
+    "ink": "#FFF6E4",
+    "muted": "#D5E2D3",
+    "accent": "#F2C15A",
+    "photo": "store/assets/whimwood/concepts/play-a.png",
+    "display": {
+      "path": "games/whimwood/fonts/YoungSerif-Regular.ttf",
+      "weight": 400
+    },
+    "text": {
+      "path": "games/whimwood/fonts/Commissioner-Variable.ttf",
+      "weight": 700
+    }
   }
 }

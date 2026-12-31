@@ -21,9 +21,9 @@ Official design references: [Apple accessibility HIG](https://developer.apple.co
 
 ## Existing localization infrastructure
 
-[LOCALIZATION.md](../../LOCALIZATION.md) is the canonical inventory and detection specification. Current code has **30 selectable development/research languages** (English plus 29 JSON catalogs), auto-detection, manual override, bundled offline resources and state-independent language switching. A source-level [consumer locale policy](../../Assets/Scripts/Core/LocaleShippingPolicy.cs) restricts future non-development candidates to English until specifically reviewed locales are added. All **101 compact player-facing keys** (including nine garden-file and six screen-reader keys) are present in the catalog inventory, but **translations are editorial drafts**. The richer original English narrative is not translated in full; `LocalizedVillage` supplies a concise cross-locale authored script.
+[LOCALIZATION.md](../../LOCALIZATION.md) is the canonical inventory and detection specification. Current code has **29 selectable development/research languages** (English plus 28 JSON catalogs), auto-detection, manual override, bundled offline resources and state-independent language switching. A source-level [consumer locale policy](../../Assets/Scripts/Core/LocaleShippingPolicy.cs) restricts future non-development candidates to English until specifically reviewed locales are added. All **101 compact player-facing keys** (including nine garden-file and six screen-reader keys) are present in the catalog inventory, but **translations are editorial drafts**. The richer original English narrative is not translated in full; `LocalizedVillage` supplies a concise cross-locale authored script.
 
-**Available locale codes (30):** `en`, `zh-Hans`, `zh-Hant`, `es`, `pt-BR`, `fr`, `de`, `ja`, `ko`, `ar`, `hi`, `ru`, `id`, `vi`, `tr`, `th`, `it`, `nl`, `pl`, `uk`, `fa`, `he`, `ms`, `fil`, `bn`, `ur`, `ta`, `te`, `sw`, `sv`.
+**Available locale codes (29):** `en`, `zh-Hans`, `zh-Hant`, `es`, `pt-BR`, `fr`, `de`, `ja`, `ko`, `ar`, `hi`, `ru`, `id`, `tr`, `th`, `it`, `nl`, `pl`, `uk`, `fa`, `he`, `ms`, `fil`, `bn`, `ur`, `ta`, `te`, `sw`, `sv`.
 
 Current detection examples: `zh-TW`→`zh-Hant`; `zh-CN`→`zh-Hans`; `es-MX`→`es`; `pt-PT`→`pt-BR` (only supported Portuguese catalog). Unsupported languages fall back to English. Manual choice is stored separately from world progress. Verify this behavior on device, not just via .NET tests.
 
@@ -37,8 +37,8 @@ The current UI uses **legacy Unity uGUI Text** and best-effort OS fonts. Right a
 | Hindi `hi`, Bengali `bn`, Tamil `ta`, Telugu `te` | Conjuncts, ligatures, combining marks, line height, wrapping, fallback glyphs |
 | Thai `th` | Word/line breaking without spaces, clipping, focus and long choice text |
 | Chinese `zh-Hans/zh-Hant`, Japanese `ja`, Korean `ko` | Glyph coverage, punctuation, compact layout, consistent font fallback |
-| Vietnamese `vi` and other Latin/extended Latin locales | Diacritics, line-height, truncation, long compound words and button widths |
-| All 30 | Full 101-key coverage, placeholder parity, meaning, gender, cultural nuance, font license, screen reader, save independence |
+| Latin and extended Latin locales | Diacritics, line-height, truncation, long compound words and button widths |
+| All 29 | Full 101-key coverage, placeholder parity, meaning, gender, cultural nuance, font license, screen reader, save independence |
 
 Reference: [Unity Advanced Text Generator](https://docs.unity.com/en-us/engine/6000.0/manual/uitoolkits/uielements/uie-work-with-text/uie-advanced-text-generator) and [language direction](https://docs.unity.com/en-us/engine/6000.3/manual/uitoolkits/uielements/uie-work-with-text/language-direction). Do not distribute system fonts or assume OS availability.
 
@@ -57,9 +57,9 @@ The 44×44 **points** iOS and 48×48 **density-independent pixels** Android guid
 
 ### Locale state machine
 
-`Draft → Technical QA → Native QA → Store QA → Certified` (also `Rejected / Deferred`). Production builds must expose **only Certified locales**, not all 30 draft entries. The current safeguard exposes English as a **default candidate**, not as a certified locale; without English native/device/store approval, M5 remains blocked. A certified record needs reviewer identity outside public participant data, date, exact source/build hash, screenshot set, placeholders, glyph coverage, bidi/Indic shaping, line breaks, compact-layout and store-copy approval. Initially **no locale has such a record**.
+`Draft → Technical QA → Native QA → Store QA → Certified` (also `Rejected / Deferred`). Production builds must expose **only Certified locales**, not all 29 draft entries. The current safeguard exposes English as a **default candidate**, not as a certified locale; without English native/device/store approval, M5 remains blocked. A certified record needs reviewer identity outside public participant data, date, exact source/build hash, screenshot set, placeholders, glyph coverage, bidi/Indic shaping, line breaks, compact-layout and store-copy approval. Initially **no locale has such a record**.
 
-Current first-stream markers in the code branch have been changed from text `S/G` to **blue waves (spring) and green sprout (garden)**; the first-stream copy has been updated in all 30 draft languages. This resolves Latin-letter dependence **in source only**. The art's contrast, recognizability and screen-reader equivalents still require device QA (`PUZ-007`, `A11Y-002`).
+Current first-stream markers in the code branch have been changed from text `S/G` to **blue waves (spring) and green sprout (garden)**; the first-stream copy has been updated in all 29 draft languages. This resolves Latin-letter dependence **in source only**. The art's contrast, recognizability and screen-reader equivalents still require device QA (`PUZ-007`, `A11Y-002`).
 
 `pt-PT` → `pt-BR` is a **regional fallback**, not native European Portuguese. A Portugal launch must explicitly approve that fallback with a qualified reviewer, add a separate `pt-PT` catalog, or avoid claiming regional Portuguese support (`LOC-004`). Never silently equate catalog completeness with regional appropriateness.
 

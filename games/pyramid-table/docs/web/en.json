@@ -57,7 +57,7 @@
     },
     {
       "q": "Is the game in my language?",
-      "a": "Game text is in 76 languages from version 1.1.0, and English is the reference. Every other language is a machine translation that a native speaker has not yet checked."
+      "a": "Game text is in 75 languages from version 1.1.0, and English is the reference. Every other language is a machine translation that a native speaker has not yet checked."
     },
     {
       "q": "What is new in version 1.1.0?",
@@ -78,7 +78,7 @@
       "file": "games/pyramid-table/scripts/sheets.gd"
     },
     {
-      "claim": "offline, no ads, no timer, no wagers, no account, 76 languages with machine translations pending native review, winnable deal default, hints, Go back, deal of the day, seals at first, 10th, 25th, 50th and 100th deals, version 1.1.0 and its release notes",
+      "claim": "offline, no ads, no timer, no wagers, no account, 75 languages with machine translations pending native review, winnable deal default, hints, Go back, deal of the day, seals at first, 10th, 25th, 50th and 100th deals, version 1.1.0 and its release notes",
       "file": "games/pyramid-table/docs/store/en-US.json"
     },
     {

@@ -6,7 +6,7 @@ extends SceneTree
 const I18n = preload("res://scripts/i18n.gd")
 const Look = preload("res://scripts/kit/skin.gd")
 const BUNDLED := ["en", "bg", "ca", "cs", "da", "de", "el", "es", "fi", "fil", "fr", "hr", "hu", "id", "it", "ms", "nb",
-	"nl", "pl", "pt", "pt_BR", "ro", "ru", "sk", "sv", "tr", "uk", "vi"]
+	"nl", "pl", "pt", "pt_BR", "ro", "ru", "sk", "sv", "tr", "uk"]
 var checks := 0
 var failures := 0
 

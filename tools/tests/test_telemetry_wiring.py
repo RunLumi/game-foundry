@@ -127,7 +127,7 @@ class MosseloraTests(unittest.TestCase):
         self.assertIn('GameLocalization.Text("telemetry_switch")', code)
         self.assertIn("Share anonymous usage statistics", code)  # English default lives in the C# table
         locales = sorted((self.GAME / "Assets" / "Resources" / "Evergrove" / "Locales").glob("*.json"))
-        self.assertGreaterEqual(len(locales), 29)
+        self.assertGreaterEqual(len(locales), 28)
         missing = [p.name for p in locales if '"telemetry_switch"' not in p.read_text(encoding="utf-8")]
         self.assertEqual(missing, [], "the switch label needs a translation in every locale")
 
