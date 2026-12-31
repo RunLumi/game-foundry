@@ -1,12 +1,12 @@
 # Akari Evening — original independent Light Up / Akari playtest
 
-**Game Foundry prototype 29 · GF-062 · Godot 4.7.2**, purely a research implementation. No app-store production approval or business validation.
+**Game Foundry prototype 29 · GF-062 · Godot 4.7.2**, version 1.1.0. Demand and age fit are not validated.
 
 ## Game
 
-Place lamps that illuminate all open cells without any pair seeing each other, while honoring numbered wall adjacency.
+Hang lamps in a lane at night until every square is lit, no two lamps shine on each other, and every numbered house has its lamps.
 
-**Interaction:** Tap an open cell to cycle lamp → cross note → empty; the board highlights lit cells. **Content:** 100 original numbered-wall boards, from 4×4 to 7×7, each with exactly one valid lamp arrangement (proven by an exhaustive solver in `tools/levelgen/akari-evening.py`). Each original puzzle is playable on a standalone Godot project with offline saved progress, Undo, Restart, Next, no timer, account, ads, payments or analytics SDK.
+**Interaction:** tap a dark square to hang a lamp, again for a cross note, again to clear it. **Content:** 150 original boards from 4×4 to 7×7, each with exactly one solution that can be reached without guessing; from board 102 on some houses carry no number. One shared board a day, hints with reasons, a map, 76 languages. Plays offline, no ads, no account; anonymous usage statistics that can be switched off.
 
 ## Build and test locally
 

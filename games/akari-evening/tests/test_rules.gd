@@ -46,33 +46,60 @@ func _initialize()->void:
     var lit_solved:Array=Rules.lit_count(board,ref)
     expect(lit_solved[0]==lit_solved[1] and lit_solved[1]>0,"authored solution lights every open square")
 
-    var hinted_levels:int=0
-    var hint_total:int=0
-    for index in range(Factory.COUNT):
-        var puzzle:Dictionary=Factory.make(index)
-        var answer:Array=Factory.reference_solution(index)
-        var entries:Array=Rules.blank(puzzle)
-        var walls_here:Dictionary=Rules.wall_map(puzzle)
-        var steps:int=0
-        while steps<200:
-            var h:Dictionary=Rules.hint(puzzle,entries)
-            if h.is_empty():break
-            var cell:int=int(h["cell"])
-            expect(not walls_here.has(cell),"hint never targets a wall on board %d"%(index+1))
-            if str(h["kind"])=="lamp":
-                expect(int(answer[cell])==1,"lamp hint on board %d matches the unique solution"%(index+1))
-                entries[cell]=1
-            else:
-                expect(int(answer[cell])!=1,"dark hint on board %d matches the unique solution"%(index+1))
-                entries[cell]=2
-            expect(Rules.valid_entries(puzzle,entries) and Rules.no_collision(puzzle,entries),
-                "hinted board %d stays legal"%(index+1))
-            steps+=1
-        if steps>0:hinted_levels+=1
-        hint_total+=steps
-    expect(hinted_levels>0,"hints produce at least one deduction across the set")
-    expect(Rules.hint(Factory.make(0),Factory.reference_solution(0)).is_empty(),"no hint on a solved board")
-    print("Hint coverage: %d of %d boards have at least one hint step (%d steps total)"%[hinted_levels,Factory.COUNT,hint_total])
+    # A house with -1 has no number: any number of lamps may stand beside it.
+    var house_board:Dictionary={"size":4,"walls":[[5,-1],[10,2],[0,1],[15,0]]}
+    expect(Rules.valid_level(house_board),"-1 is a valid wall value")
+    expect(not Rules.valid_level({"size":4,"walls":[[5,-2],[10,2],[0,1]]}),"-2 is not a valid wall value")
+    expect(not Rules.valid_level({"size":4,"walls":[[5,5],[10,2],[0,1]]}),"5 is not a valid wall value")
+    var side_lamps:Array=Rules.blank(house_board)
+    side_lamps[4]=1
+    side_lamps[6]=1
+    expect(Rules.wall_state(house_board,side_lamps,5)=="none","a house without a number is never short or over")
+    expect(Rules.wall_state(house_board,side_lamps,10)=="short","a numbered wall with too few lamps is short")
+    expect(Rules.wall_state(house_board,side_lamps,0)=="met","a 1 wall with one lamp beside it is met")
+    expect(Rules.wall_state(house_board,side_lamps,4)=="none","a square that is not a wall has no state")
+    var over_board:Dictionary={"size":4,"walls":[[5,-1],[10,1],[0,1]]}
+    var over_lamps:Array=Rules.blank(over_board)
+    over_lamps[6]=1
+    over_lamps[9]=1
+    expect(Rules.wall_state(over_board,over_lamps,10)=="over","two lamps beside a 1 wall is over")
+    expect(Rules.wall_state(over_board,over_lamps,10)!="met","over is not met")
+    var met_lamps:Array=Rules.blank(over_board)
+    met_lamps[6]=1
+    expect(Rules.wall_state(over_board,met_lamps,10)=="met","one lamp beside a 1 wall is met")
+    var ok_lamps:Array=Rules.blank(house_board)
+    ok_lamps[4]=1
+    ok_lamps[6]=1
+    ok_lamps[9]=1
+    expect(Rules.problem(house_board,ok_lamps)=={"kind":"","cells":[]},"a legal partial board has no problem")
+    var flood:Dictionary={"size":4,"walls":[[5,-1],[10,0],[0,1],[15,0]]}
+    var flood_lamps:Array=Rules.blank(flood)
+    for p in [1,4,6,9]:flood_lamps[p]=1
+    expect(Rules.problem(flood,flood_lamps)=={"kind":"house","cells":[0,10]},"lamps beside the 0 and the 1 wall are named, the -1 house is not")
+    var lamp_pair:Dictionary={"size":4,"walls":[[0,-1],[10,-1],[15,-1]]}
+    var pair_lamps:Array=Rules.blank(lamp_pair)
+    pair_lamps[4]=1
+    pair_lamps[7]=1
+    var clash:Dictionary=Rules.problem(lamp_pair,pair_lamps)
+    expect(clash["kind"]=="clash" and clash["cells"]==[4,7],"two lamps in one row see each other and are both named")
+    var too_many:Dictionary={"size":4,"walls":[[5,1],[10,-1],[0,-1]]}
+    var many_lamps:Array=Rules.blank(too_many)
+    many_lamps[4]=1
+    many_lamps[6]=1
+    var house_problem:Dictionary=Rules.problem(too_many,many_lamps)
+    expect(house_problem=={"kind":"house","cells":[5]},"a numbered wall with too many lamps is named; a blank one never is")
+    expect(Rules.problem(too_many,Rules.blank(too_many))=={"kind":"","cells":[]},"an empty board has no problem")
+    expect(Rules.count_solutions({"size":4,"walls":[[5,-1],[10,-1],[0,-1]]},2)>=1,"a board with only blank houses can be solved")
+    var blank_count:int=Rules.count_solutions({"size":4,"walls":[[5,-1],[10,-1],[0,-1]]},1000)
+    var numbered_count:int=Rules.count_solutions({"size":4,"walls":[[5,0],[10,-1],[0,-1]]},1000)
+    expect(blank_count>=numbered_count,"a blank house adds no constraint, so it never removes a solution")
+    var lit:Array=Rules.lit_count({"size":4,"walls":[[5,-1]]},Rules.blank({"size":4,"walls":[[5,-1]]}))
+    expect(lit==[0,15],"a house without a number is a wall for light and not counted as open")
+    var sees_through:Dictionary={"size":4,"walls":[[1,-1]]}
+    expect(not Rules.visible(0,2,Rules.wall_map(sees_through),4),"a house without a number stops light")
+    var wall_only:Array=Rules.blank({"size":4,"walls":[[1,-1]]})
+    wall_only[0]=1
+    expect(not Rules.complete({"size":4,"walls":[[1,-1]]},wall_only),"one lamp does not light a 4x4 board that has a blank house")
 
-    print("Rules: %d checks, %d failures"%[checks,failures])
+    print("Rules: checks=%d failures=%d"%[checks,failures])
     quit(0 if failures==0 else 1)

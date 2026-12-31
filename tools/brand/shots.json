@@ -1354,5 +1354,6 @@
    "mid+day+large",
    "Larger text and no clock"
   ]
- ]
+ ],
+  "akari-evening": [["mid61", "Light the whole lane"], ["solved43", "Every window on"], ["hint88", "Hints that tell you why"], ["mid146", "Houses without a number"], ["clash30", "See what went wrong"], ["map47", "150 boards, no guessing"], ["daily", "One new board a day"], ["large+mid20", "Larger text, 76 languages"]]
 }

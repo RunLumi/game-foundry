@@ -1,6 +1,6 @@
 extends SceneTree
 ## In-game text is localizable (QA checklist Z4): every UI string comes from the string
-## table `res://i18n/strings.csv` (header `keys,en`), and the layout survives text 30%
+## table `res://i18n/ui/en.json`, and the layout survives text 30%
 ## longer. The test builds a pseudo-locale "zz" from the table — each word grows by 30%
 ## and each message is wrapped in ‹ › — then loads the real scene at 390×844, with and
 ## without Larger text, and checks:
@@ -9,7 +9,6 @@ extends SceneTree
 ##   2. nothing runs past the visible width, and buttons stay at least 44 pt tall;
 ##   3. no horizontal scroll bar appears.
 const Display = preload("res://scripts/display.gd")
-const TABLE := "res://i18n/strings.csv"
 const MIN_BUTTON := 44.0
 var checks: int = 0
 var failures: int = 0
@@ -43,21 +42,16 @@ static func expand(text: String) -> String:
 
 
 func _load_table() -> Translation:
-	var file := FileAccess.open(TABLE, FileAccess.READ)
-	expect(file != null, "string table %s exists" % TABLE)
-	if file == null:
+	# The UI strings live in i18n/ui/en.json (the English master of every shipped table).
+	var table: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://i18n/ui/en.json"))
+	expect(table is Dictionary, "the English table res://i18n/ui/en.json parses")
+	if not (table is Dictionary):
 		return null
-	var header := file.get_csv_line()
-	expect(header.size() >= 2 and header[0] == "keys" and header[1] == "en", "table header is keys,en")
 	var pseudo := Translation.new()
 	pseudo.locale = "zz"
-	while not file.eof_reached():
-		var row := file.get_csv_line()
-		if row.size() < 2 or row[0].strip_edges() == "":
-			continue
-		expect(not keys.has(row[0]), "key is listed once: %s" % row[0].left(40))
-		keys[row[0]] = true
-		pseudo.add_message(row[0], expand(row[1]))
+	for key in table:
+		keys[key] = true
+		pseudo.add_message(key, expand(str(table[key])))
 	expect(keys.size() >= 10, "table lists the UI strings (%d)" % keys.size())
 	return pseudo
 
@@ -80,6 +74,11 @@ func _wordy(text: String) -> bool:
 func _check_scene(label: String) -> void:
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(scene)
+	for i in range(6):
+		await process_frame
+	# The game sets the device language when it starts; the pseudo-locale is put on afterwards.
+	TranslationServer.set_locale("zz")
+	scene.relocalize()
 	for i in range(6):
 		await process_frame
 	var exempt: Array = []

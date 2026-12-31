@@ -1,94 +1,82 @@
 extends RefCounted
 ## Pure hint logic for Akari Evening (contract in hint_log.gd).
 ## Mistakes first: a lamp off the solution, or a cross note on a solution lamp.
-## Otherwise, in order: a numbered wall whose remaining lamps are forced (the
-## open sides left equal the lamps it still needs), then a dark open square that
-## only one open square can light, then the first missing lamp in reading order.
+## Otherwise the next named deduction from Logic (logic.gd): a lamp or a cross, with
+## the house or dark square it is about. Every text is one of the fixed strings below.
 
 const Rules = preload("res://scripts/rules.gd")
+const Logic = preload("res://scripts/logic.gd")
 
 const LAMP := 1
 const CROSS := 2
 
 
-@warning_ignore("integer_division")
 static func next_hint(level: Dictionary, entries: Array, solution: Array) -> Dictionary:
 	var n: int = Rules.size_of(level)
-	var walls: Dictionary = Rules.wall_map(level)
 	var answer := {}
 	for index in solution:
 		answer[int(index)] = true
 	for i in range(entries.size()):
 		var value := int(entries[i])
 		if value == LAMP and not answer.has(i):
-			return {"kind": "mistake", "cells": [i], "area": [i],
-				"text": str(TranslationServer.translate("This lamp does not belong here. Tap it to change it."))}
+			return _mistake(i, "This lamp does not belong here.")
 		if value == CROSS and answer.has(i):
-			return {"kind": "mistake", "cells": [i], "area": [i],
-				"text": str(TranslationServer.translate("A lamp belongs on this square. Tap it to clear the cross."))}
-	var placed: Array = Rules.lamps(entries)
-	if placed.size() == solution.size():
-		return {"kind": "none", "cells": [], "area": [], "text": str(TranslationServer.translate("Every lamp is in place."))}
-	var blocked := _blocked(level, entries, placed, walls, n)
-	var wall_keys: Array = walls.keys()
-	wall_keys.sort()
-	for w in wall_keys:
-		var lit_sides := 0
-		for q in Rules.neighbors(int(w), n):
-			if int(entries[q]) == LAMP:
-				lit_sides += 1
-		var need: int = int(walls[w]) - lit_sides
-		if need <= 0:
-			continue
-		var sides: Array = []
-		for q in Rules.neighbors(int(w), n):
-			if not blocked.has(q):
-				sides.append(q)
-		if sides.size() != need:
-			continue
-		var where := str(TranslationServer.translate("row %d, column %d")) % [int(w) / n + 1, int(w) % n + 1]
-		var text := str(TranslationServer.translate("Look at the %d wall in %s: all %d of its open sides need lamps.")) % [
-			int(walls[w]), where, sides.size()]
-		if sides.size() == 1:
-			text = str(TranslationServer.translate("Look at the %d wall in %s: its only open side needs a lamp.")) % [int(walls[w]), where]
-		var area: Array = [int(w)]
-		area.append_array(sides)
-		return _reveal(int(sides[0]), area, text, n)
-	for p in range(n * n):
-		if walls.has(p) or Rules.illuminated(level, entries, p):
-			continue
-		var options: Array = []
-		for q in range(n * n):
-			if not blocked.has(q) and Rules.visible(p, q, walls, n):
-				options.append(q)
-		if options.size() == 1:
-			var place := int(options[0])
-			var text := str(TranslationServer.translate("Look at the dark square in row %d, column %d: only one open square can still light it.")) % [
-				int(p) / n + 1, int(p) % n + 1]
-			return _reveal(place, [p, place], text, n)
-	for index in solution:
-		var lamp := int(index)
-		if int(entries[lamp]) == LAMP:
-			continue
-		var text := str(TranslationServer.translate("Look at row %d, column %d: a lamp fits on this square.")) % [lamp / n + 1, lamp % n + 1]
-		return _reveal(lamp, [lamp], text, n)
-	return {"kind": "none", "cells": [], "area": [], "text": str(TranslationServer.translate("Every lamp is in place."))}
+			return _mistake(i, "A lamp belongs under this cross.")
+	var known := Logic.known_from(level, entries)
+	var step := Logic.next_step(level, known)
+	if step.is_empty():
+		return _none()
+	return _reveal(level, known, step, n)
 
 
-## Squares where no lamp may go: walls, cross notes, and squares a placed lamp sees.
-static func _blocked(level: Dictionary, entries: Array, placed: Array, walls: Dictionary, n: int) -> Dictionary:
-	var out := {}
-	for p in range(n * n):
-		if walls.has(p) or int(entries[p]) == CROSS:
-			out[p] = true
-	for lamp in placed:
-		for q in range(n * n):
-			if Rules.visible(int(lamp), q, walls, n):
-				out[q] = true
-	return out
+static func _mistake(cell: int, text: String) -> Dictionary:
+	return {"kind": "mistake", "cells": [cell], "area": [cell], "text": str(TranslationServer.translate(text)),
+		"value": 0, "rule": "", "reveal_text": ""}
 
 
-@warning_ignore("integer_division")
-static func _reveal(cell: int, area: Array, text: String, n: int) -> Dictionary:
-	return {"kind": "reveal", "cells": [cell], "value": LAMP, "area": area, "text": text,
-		"reveal_text": str(TranslationServer.translate("A lamp belongs in row %d, column %d.")) % [cell / n + 1, cell % n + 1]}
+static func _none() -> Dictionary:
+	return {"kind": "none", "cells": [], "area": [], "text": str(TranslationServer.translate("Every lamp is in place.")),
+		"value": 0, "rule": "", "reveal_text": ""}
+
+
+static func _reveal(level: Dictionary, known: Dictionary, step: Dictionary, n: int) -> Dictionary:
+	var cell := int(step["cell"])
+	var value := int(step["value"])
+	var rule := str(step["rule"])
+	var anchor := int(step["house"]) if int(step["house"]) >= 0 else int(step["square"])
+	var area: Array = []
+	if anchor >= 0 and anchor != cell:
+		area.append(anchor)
+	area.append(cell)
+	var reveal_text := "A lamp goes here."
+	if value == CROSS:
+		reveal_text = "No lamp goes here, so a cross marks it."
+	return {"kind": "reveal", "cells": [cell], "value": value, "area": area,
+		"text": str(TranslationServer.translate(_reason(level, known, step, n))), "rule": rule,
+		"reveal_text": str(TranslationServer.translate(reveal_text))}
+
+
+static func _reason(level: Dictionary, known: Dictionary, step: Dictionary, n: int) -> String:
+	var rule := str(step["rule"])
+	var cell := int(step["cell"])
+	var value := int(step["value"])
+	if rule == "sides":
+		var walls := Rules.wall_map(level)
+		var free := 0
+		for q in Rules.neighbors(int(step["house"]), n):
+			if not walls.has(q) and not known.has(q):
+				free += 1
+		if free == 1:
+			return "This house has one free side left, and it still needs a lamp."
+		return "This house needs a lamp on every free side it has left."
+	if rule == "only":
+		if int(step["square"]) == cell:
+			return "No other square can light this one."
+		return "Only one square can still light this dark one."
+	if rule == "short":
+		return "A lamp here would leave this house without enough lamps."
+	if rule == "cut":
+		return "A lamp here would leave that square dark for good."
+	if value == CROSS:
+		return "Suppose a lamp stood here: the lamps after it would not fit."
+	return "Suppose this square stayed empty: the lamps after it would not fit."

@@ -1,33 +1,39 @@
 {
   "schema_version": 1,
   "game_slug": "akari-evening",
-  "source_commit": "5dc8efa8",
-  "source_note": "Listing master drafted from the current build's README, design notes and scripts; describes only implemented behavior.",
+  "source_commit": "pending",
+  "source_note": "Describes only behavior in version 1.1.0 (10).",
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
     "name": "Akari Evening",
     "subtitle": "Light every open cell",
-    "description": "Place lamps on boards from 4×4 to 7×7 so that every open cell is lit, no two lamps shine on each other, and each numbered wall touches exactly that many lamps.\n\nTap an open cell to cycle through lamp, cross note and empty; lit cells are highlighted as you go.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "light up,lamp,bulb,illuminate,logic,grid,puzzle,wall numbers",
+    "description": "Akari, also called Light Up, as an evening walk: hang lamps in a dark lane until every square is lit and the houses have their windows on.\n\nTHREE RULES\n• Light runs across and down until a house stops it\n• Lamps must not shine on each other\n• A number on a house says how many lamps stand right beside it\n\n150 BOARDS IN 15 CHAPTERS\n• From 4×4 to 7×7, each with exactly one solution\n• No guessing: every board can be solved step by step\n• From board 102 on, some houses carry no number, and that changes how you think\n• Today's board: one a day, the same for everyone\n• A map opens any board you have reached, and an unfinished board keeps its lamps\n\nHINTS THAT EXPLAIN\n• The light bulb shows where to look and gives the reason. Press again and it makes that step\n• Undo takes back every change, even starting again\n\nEASY TO SEE\n• Lit and dark squares differ strongly in brightness. When a house has all its lamps, a window lights up behind the number\n• Two lamps that shine on each other are joined by a jagged line\n• Larger text, High contrast, Reduce motion, and switches for sound and vibration\n\nNo timer, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "light up,lamp,bulb,logic,grid,puzzle,offline,wifi,adults,daily,relax,lantern,brain teaser,night",
     "support_url": "https://runlumi.app/games/akari-evening/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "Placed lamps are now drawn shapes, so they show on every phone. New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
+    "release_notes": "• New look: a lane at night, with light that runs out from every lamp and houses whose windows light up.\n• 50 new boards, 150 in all. Some houses now carry no number.\n• Hints now give the reason for every step.\n• A map of all boards, and a \"?\" page for every sign. Unfinished boards keep their lamps.\n• Everything fits on small phones.\n• The game now speaks 76 languages.",
+    "promotional_text": "Hang lamps until the whole lane is lit. 150 logic boards with one solution each, hints that tell you why, and one new board a day. No timer, no ads.",
+    "review_items": {
+      "purpose": "Akari Evening is an original, offline logic puzzle for adults with the classic Akari (Light Up) rules. The board is a lane at night: the player hangs lamps until every square is lit, no two lamps shine on each other, and each numbered house has that many lamps beside it. 150 original boards, all with one solution that can be reached without guessing, and one shared board a day. What sets it apart: light runs out from each lamp square by square, a house lights its window when its number is met, two clashing lamps are joined by a jagged line, and every hint explains the reasoning. No ads, purchases or timers.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready. Tap a dark square to hang a lamp, tap again for a cross (a note), and again to clear it. When every square is lit, press Next. The light bulb gives a hint and its reason, ? explains every sign. The menu has the map of the boards, Today's board, settings and 76 languages. Progress is saved on the device only.",
+      "material": "not applicable. All boards and art are original to this app; Akari / Light Up is a generic puzzle type."
+    }
   },
   "google_play": {
-    "title": "Akari Evening",
-    "short_description": "Place lamps so every open cell is lit and no two lamps see each other.",
-    "full_description": "Place lamps on boards from 4×4 to 7×7 so that every open cell is lit, no two lamps shine on each other, and each numbered wall touches exactly that many lamps.\n\nTap an open cell to cycle through lamp, cross note and empty; lit cells are highlighted as you go.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Akari Evening: Light Up Puzzle",
+    "short_description": "Hang lamps until every square is lit. 150 logic boards, offline, no ads.",
+    "full_description": "Akari, also called Light Up, as an evening walk: hang lamps in a dark lane until every square is lit and the houses have their windows on.\n\nTHREE RULES\n• Light runs across and down until a house stops it\n• Lamps must not shine on each other\n• A number on a house says how many lamps stand right beside it\n\n150 BOARDS IN 15 CHAPTERS\n• From 4×4 to 7×7, each with exactly one solution\n• No guessing: every board can be solved step by step\n• From board 102 on, some houses carry no number, and that changes how you think\n• Today's board: one a day, the same for everyone\n• A map opens any board you have reached, and an unfinished board keeps its lamps\n\nHINTS THAT EXPLAIN\n• The light bulb shows where to look and gives the reason. Press again and it makes that step\n• Undo takes back every change, even starting again\n\nEASY TO SEE\n• Lit and dark squares differ strongly in brightness. When a house has all its lamps, a window lights up behind the number\n• Two lamps that shine on each other are joined by a jagged line\n• Larger text, High contrast, Reduce motion, and switches for sound and vibration\n\nNo timer, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/akari-evening/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "Placed lamps are now drawn shapes, so they show on every phone. New sounds. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
+    "release_notes": "• New look: a lane at night, with light that runs out from every lamp and houses whose windows light up.\n• 50 new boards, 150 in all. Some houses now carry no number.\n• Hints now give the reason for every step.\n• A map of all boards, and a \"?\" page for every sign. Unfinished boards keep their lamps.\n• Everything fits on small phones.\n• The game now speaks 76 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.akarievening",
     "package_id": "com.streamentry.akarievening",
-    "version_name": "1.0.2",
-    "version_code": 9,
+    "version_name": "1.1.0",
+    "version_code": 10,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",

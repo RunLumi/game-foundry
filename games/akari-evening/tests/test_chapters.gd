@@ -77,10 +77,12 @@ func _check_names() -> void:
 
 func _check_helpers() -> void:
 	var count: int = Factory.COUNT
-	expect(Chapters.line(1, count) == "Chapter 1 of 10 · " + Chapters.NAMES[0], "line() for board 1")
-	expect(Chapters.line(10, count) == "Chapter 1 of 10 · " + Chapters.NAMES[0], "line() for board 10")
-	expect(Chapters.line(11, count) == "Chapter 2 of 10 · " + Chapters.NAMES[1], "line() for board 11")
-	expect(Chapters.line(count, count) == "Chapter 10 of 10 · " + Chapters.NAMES[9], "line() for the last board")
+	var chapters: int = Chapters.chapter_count(count)
+	expect(chapters == 15, "150 boards make 15 chapters, got %d" % chapters)
+	expect(Chapters.line(1, count) == "Chapter 1 of 15 · " + Chapters.NAMES[0], "line() for board 1")
+	expect(Chapters.line(10, count) == "Chapter 1 of 15 · " + Chapters.NAMES[0], "line() for board 10")
+	expect(Chapters.line(11, count) == "Chapter 2 of 15 · " + Chapters.NAMES[1], "line() for board 11")
+	expect(Chapters.line(count, count) == "Chapter 15 of 15 · " + Chapters.NAMES[14], "line() for the last board")
 	for board in range(LAST_BOARD_STEP, count + 1, LAST_BOARD_STEP):
 		expect(Chapters.is_last_in_chapter(board, count), "board %d ends a chapter" % board)
 	expect(Chapters.is_last_in_chapter(count, count), "the last board ends a chapter")
@@ -91,14 +93,14 @@ func _check_helpers() -> void:
 ## Journey board 10 is solved on the real scene; the note says the chapter is complete.
 func _check_scene() -> void:
 	var scene: Node = await _open_scene()
-	expect(scene.chapter_label.visible, "the chapter label shows on the journey")
-	expect(scene.chapter_label.text.begins_with(Chapters.line(1, Factory.COUNT)), "the journey label shows board 1's chapter line first")
+	expect(scene.round_label.visible, "the chapter label shows on the journey")
+	expect(scene.round_label.text.contains(Chapters.name_of(1)), "the journey label shows board 1's chapter line first")
 
-	scene.daily_button.pressed.emit()
-	expect(scene.chapter_label.text.find("Chapter") == -1,
+	scene.open_daily()
+	expect(scene.round_label.text.find(Chapters.name_of(1)) == -1,
 		"the chapter part is hidden while today's board is open")
-	scene.daily_button.pressed.emit()
-	expect(scene.chapter_label.visible, "the chapter label returns after Back to my boards")
+	scene.close_daily()
+	expect(scene.round_label.visible, "the chapter label returns after Back to my boards")
 
 	_solve_through_taps(scene, 0)
 	expect(scene.status_label.text.find("Chapter complete") == -1, "board 1 does not complete a chapter")
@@ -106,7 +108,7 @@ func _check_scene() -> void:
 	for step in range(LAST_BOARD_STEP - 1):
 		scene._next()
 	expect(int(scene.state["level"]) == LAST_BOARD_STEP - 1, "navigation reaches board 10")
-	expect(scene.chapter_label.text.begins_with(Chapters.line(LAST_BOARD_STEP, Factory.COUNT)),
+	expect(scene.round_label.text.contains(Chapters.name_of(LAST_BOARD_STEP)),
 		"the label shows board 10's chapter line")
 	_solve_through_taps(scene, LAST_BOARD_STEP - 1)
 	var note := "Chapter complete: %s." % Chapters.NAMES[0]

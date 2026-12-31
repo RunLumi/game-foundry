@@ -868,5 +868,6 @@
       "path": "games/puffin-pier/fonts/Mulish-Variable.ttf",
       "weight": 700
     }
-  }
+  },
+  "akari-evening": {"name": "Akari Evening", "tagline": "Hang lamps until the lane is lit", "icon": "icon-live.png", "apply_to_game": false, "bg": "#160C38", "bg2": "#24379C", "ink": "#FFF3D6", "muted": "#C3BAE6", "accent": "#FFD24A", "photo": "store/assets/akari-evening/concepts/play-b.png", "display": {"path": "games/akari-evening/fonts/YesevaOne-Regular.ttf"}, "text": {"path": "games/akari-evening/fonts/Commissioner-Variable.ttf"}}
 }

@@ -1,679 +1,691 @@
 extends Control
-## Akari Evening: an original, touch-first Light Up puzzle. Pure rules live in rules.gd.
+## Akari Evening: put lamps in a lane at night until every square is lit. One screen: street, board,
+## one line of text, one row of keys. Rules live in rules.gd and logic.gd, sheets in sheets.gd.
+
 const SafeArea = preload("res://scripts/safe_area.gd")
+const SafeFile = preload("res://scripts/safe_file.gd")
 const Feedback = preload("res://scripts/feedback.gd")
-const Factory=preload("res://scripts/level_factory.gd")
-const Rules=preload("res://scripts/rules.gd")
-const Progress=preload("res://scripts/progress.gd")
-const Motion=preload("res://scripts/motion.gd")
-const Hints=preload("res://scripts/hints.gd")
-const HintLog=preload("res://scripts/hint_log.gd")
-const Daily=preload("res://scripts/daily.gd")
-const Milestones=preload("res://scripts/milestones.gd")
-const DailyBoard=preload("res://scripts/daily_board.gd")
-const Chapters=preload("res://scripts/chapters.gd")
-## Design board width (414-pt phones). Narrower viewports shrink the cells via _cell_side.
-const BOARD_WIDTH:float=343.0
-## Board cells fit the viewport: 16 px page gutter each side plus 10 px well padding each side.
-const PAGE_AND_WELL_INSET:float=52.0
-const CELL_MIN:int=44
-const CELL_MAX:int=76
-const CELL_GAP:int=4
-const CELL_GAP_TIGHT:int=2
-const TITLE:String="Akari Evening"
-const SETTINGS_PATH:String="user://settings.json"
-## Palette drawn from the app icon: night navy, amber tiles, lamp gold. See DESIGN.md section 2.
-const BG:Color=Color("#1C1A2B")
-const WELL:Color=Color("#15132A")
-const SURFACE:Color=Color("#2F3347")
-const LIT:Color=Color("#696763")
-const LAMP:Color=Color("#F1DFA6")
-const WALL:Color=Color("#F6F1E3")
-const INK:Color=Color("#1C1A2B")
-const PAPER:Color=Color("#F6F1E3")
-const INK_MUTED:Color=Color("#C9C2D9")
-const ACCENT:Color=Color("#AD7B3C")
-const ACCENT_INK:Color=Color("#1C1A2B")
-const SUCCESS:Color=Color("#9BE3B9")
-const ERROR:Color=Color("#F5A8A2")
-const FOCUS:Color=Color("#F6F1E3")
-const DISABLED_BG:Color=Color("#3A3E52")
-const TONAL:Color=Color("#D8CDB4")
-const HISTORY_LIMIT:int=60
+const Display = preload("res://scripts/display.gd")
+const Factory = preload("res://scripts/level_factory.gd")
+const Rules = preload("res://scripts/rules.gd")
+const Progress = preload("res://scripts/progress.gd")
+const Motion = preload("res://scripts/motion.gd")
+const Hints = preload("res://scripts/hints.gd")
+const HintLog = preload("res://scripts/hint_log.gd")
+const Daily = preload("res://scripts/daily.gd")
+const DailyBoard = preload("res://scripts/daily_board.gd")
+const Milestones = preload("res://scripts/milestones.gd")
+const Chapters = preload("res://scripts/chapters.gd")
+const I18n = preload("res://scripts/i18n.gd")
+const Keys = preload("res://scripts/keys.gd")
+const Street = preload("res://scripts/street.gd")
+const Lane = preload("res://scripts/lane.gd")
+const Sheets = preload("res://scripts/sheets.gd")
+const Look = preload("res://scripts/fonts.gd")
+const P = preload("res://scripts/palette.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
+const Qa = preload("res://scripts/qa.gd")
 
-var state:Dictionary={}
-## The saved journey while a daily board is open (empty otherwise). The journey is
-## never written while a daily board is open, so the daily board cannot move it.
-var journey_state:Dictionary={}
-var daily_index:int=-1
-## Milestone line for the latest journey solve, shown with the solve message.
-var solve_note:String=""
-var level:Dictionary={}
-var history:Array=[]
-var cells:Array=[]
-var grid:GridContainer
-var heading:Label
-var chapter_label:Label
-var badge_label:Label
-var help_label:Label
-var daily_button:Button
-var daily_label:Label
-var status_label:Label
-var progress_label:Label
-var next_button:Button
-var prev_button:Button
-var undo_button:Button
-var hint_button:Button
-var reduce_check:CheckButton
-## Hint state is display-only: it highlights one square and is cleared by any move.
-var hint_cell:int=-1
-var hint_text:String=""
-var motion:=Motion.new()
-var solution:Array=[]
+const TITLE := "Akari Evening"
+const SETTINGS_PATH := "user://settings.json"
+const MAX_WIDTH := 620.0
+const HISTORY_LIMIT := 300
+const RELEASE := 10  # the build number in export_presets.cfg
+const REST_S := 2.0  # quiet seconds after a finished board before a review may be asked for
 
-func _ready()->void:
-    motion.watch_buttons(self)
-    state=Progress.load_saved()
-    motion.reduced_motion=_load_reduced_motion()
-    _build_ui()
-    _load_level()
-    get_viewport().size_changed.connect(_fit_board)
-    if DailyBoard.was_open(Daily.today()):_toggle_daily()
+## The board on the screen: the journey, or today's board in a state of its own.
+var state: Dictionary = {}
+## The journey while today's board is open, otherwise empty. Today's board never changes it.
+var journey_state: Dictionary = {}
+## The day of the open daily board; it stays that day when midnight passes.
+var daily_date := ""
+var level: Dictionary = {}
+var solution: Array = []
+var history: Array = []
+var cells: Array:
+	get:
+		return lane.cells if lane != null else []
+var lane: Lane
+var page_scroll: ScrollContainer
+var motion := Motion.new()
+var sheets: Sheets
+var lang := ""
+var f_display: Font
+var f_ui: Font
+var f_ui_bold: Font
 
-## Gap between cells: the normal gap, or the tight gap when the normal one would push cells under 44 px.
-func _board_gap(n:int)->int:
-    return CELL_GAP if _fit_px(n,CELL_GAP)>=CELL_MIN else CELL_GAP_TIGHT
+var title_label: Label
+var round_label: Label
+var street: Street
+var progress_label: Label
+var status_label: Label
+var undo_button: Keys.IconKey
+var restart_button: Keys.IconKey
+var hint_button: Keys.IconKey
+var help_button: Button
+var menu_button: Keys.IconKey
+var next_button: Button
+var hint_text := ""
 
-## Unclamped cell size that fills the viewport width for n columns at this gap.
-func _fit_px(n:int,gap:int)->int:
-    var width:float=get_viewport().get_visible_rect().size.x if is_inside_tree() else BOARD_WIDTH+PAGE_AND_WELL_INSET
-    return int(floor((width-PAGE_AND_WELL_INSET-gap*(n-1))/float(n)))
+var _page: ColorRect
+var _margin: MarginContainer
+var _why := ""
+var _solve_note := ""
+var _notes: Dictionary = {}  # badge and chapter lines of this session, by board
+var _mistake_shown := ""
+var _review := ReviewBridge.new()
 
-## Cell size for n columns: fits the viewport, never below 44 px, never above the design size (414+ px phones unchanged).
-func _cell_side(n:int,gap:int)->int:
-    var design:int=mini(CELL_MAX,floori((BOARD_WIDTH-4.0*(n-1))/n))
-    return clampi(_fit_px(n,gap),CELL_MIN,design)
 
-## Re-applies the gap and cell sizes for the current board (on load and on viewport resize).
-func _fit_board()->void:
-    if grid==null:return
-    var n:int=grid.columns
-    var gap:int=_board_gap(n)
-    grid.add_theme_constant_override("h_separation",gap)
-    grid.add_theme_constant_override("v_separation",gap)
-    var side:int=_cell_side(n,gap)
-    for item in cells:(item as Button).custom_minimum_size=Vector2(side,side)
+func _ready() -> void:
+	motion.watch_buttons(self)
+	Display.load_settings()
+	state = Progress.load_saved()
+	_read_settings()
+	I18n.apply(lang)
+	_review.load_state()
+	_build_view()
+	_load_board()
+	if DailyBoard.was_open(Daily.today()):
+		open_daily()
 
-func _load_reduced_motion()->bool:
-    if not FileAccess.file_exists(SETTINGS_PATH):return false
-    var file:=FileAccess.open(SETTINGS_PATH,FileAccess.READ)
-    if file==null:return false
-    var parser:=JSON.new()
-    if parser.parse(file.get_as_text())!=OK:return false
-    if typeof(parser.data)!=TYPE_DICTIONARY:return false
-    var data:Dictionary=parser.data
-    var value:Variant=data.get("reduced_motion",false)
-    return typeof(value)==TYPE_BOOL and bool(value)
 
-func _save_reduced_motion(on:bool)->void:
-    var file:=FileAccess.open(SETTINGS_PATH,FileAccess.WRITE)
-    if file==null:
-        push_warning(TITLE+" could not save the reduce-motion setting.")
-        return
-    file.store_string(JSON.stringify({"reduced_motion":on}))
-    file.close()
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if sheets != null and sheets.is_open():
+			sheets.back()
+		elif in_daily():
+			close_daily()
+		else:
+			get_tree().quit()
 
-func _on_reduce_toggled(on:bool)->void:
-    motion.reduced_motion=on
-    _save_reduced_motion(on)
 
-func _label(value:String,px:int,color:Color=PAPER)->Label:
-    var item:=Label.new()
-    item.text=value
-    item.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-    item.add_theme_font_size_override("font_size",px)
-    item.add_theme_color_override("font_color",color)
-    item.add_theme_color_override("font_focus_color", color)
-    item.add_theme_color_override("font_hover_pressed_color", color)
-    return item
+# ── settings ────────────────────────────────────────────────────────────────
+## user://settings.json {"reduced_motion": bool, "lang": String}, apart from the progress.
+func _read_settings() -> void:
+	if not FileAccess.file_exists(SETTINGS_PATH):
+		return
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(SETTINGS_PATH)) != OK or typeof(json.data) != TYPE_DICTIONARY:
+		return
+	var data: Dictionary = json.data
+	motion.reduced_motion = typeof(data.get("reduced_motion")) == TYPE_BOOL and data["reduced_motion"]
+	lang = I18n.saved(data.get("lang", ""))
 
-## glow: a candle halo drawn as the box shadow (lamps and lit squares only).
-func _shape(fill:Color,edge:Color,width:int,shadow:int,glow:Color=Color(0,0,0,0))->StyleBoxFlat:
-    var box:=StyleBoxFlat.new()
-    box.bg_color=fill
-    box.border_color=edge
-    box.set_border_width_all(width)
-    box.set_corner_radius_all(11)
-    if glow.a>0.0:
-        box.shadow_size=12 if glow.a>0.5 else 8
-        box.shadow_color=glow
-    elif shadow>0:
-        box.shadow_size=shadow
-        box.shadow_color=Color(INK,0.18)
-    return box
 
-## ring: a thick ink ring on a lamp that shines on another lamp (a shape, not only a colour).
-func _style(item:Button,bg:Color,ink:Color,active:bool=false,raised:bool=false,disabled_fill:Color=DISABLED_BG,glow:Color=Color(0,0,0,0),ring:bool=false)->void:
-    var edge:Color=ACCENT if active else (INK if ring else Color(PAPER,0.25))
-    var width:int=3 if (active or ring) else 1
-    var shadow:int=3 if raised else 0
-    item.add_theme_stylebox_override("normal",_shape(bg,edge,width,shadow,glow))
-    item.add_theme_stylebox_override("hover",_shape(bg.lerp(WALL,0.08),edge,width,shadow,glow))
-    item.add_theme_stylebox_override("pressed",_shape(bg.lerp(INK,0.08),edge,width,0,glow))
-    item.add_theme_stylebox_override("disabled",_shape(disabled_fill,edge,width,0,glow))
-    var focus:=StyleBoxFlat.new()
-    focus.bg_color=Color.TRANSPARENT
-    focus.border_color=FOCUS
-    focus.set_border_width_all(3)
-    focus.set_corner_radius_all(11)
-    item.add_theme_stylebox_override("focus",focus)
-    for mode in ["font_color","font_hover_color","font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
-        item.add_theme_color_override(mode,ink)
-    item.add_theme_color_override("font_disabled_color",INK_MUTED)
+func _write_settings() -> void:
+	if not SafeFile.write_text(SETTINGS_PATH, JSON.stringify({"reduced_motion": motion.reduced_motion, "lang": lang})):
+		push_warning(TITLE + ": settings could not be saved.")
 
-## Three button roles (DESIGN.md section 5). primary: the one filled action. Default: outline
-## (secondary). quiet: text only, for navigation. Every role keeps the same node and callback.
-func _button(title:String,cb:Callable,primary:bool=false,quiet:bool=false)->Button:
-    var button:=Button.new()
-    button.text=title
-    button.accessibility_name=title
-    button.custom_minimum_size=Vector2(0,54)
-    button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-    button.add_theme_font_size_override("font_size",17)
-    if quiet:
-        _style_quiet(button)
-    elif primary:
-        _style(button,ACCENT,ACCENT_INK,false,true)
-    else:
-        _style_outline(button)
-    button.pressed.connect(cb)
-    return button
 
-func _box(fill:Color,edge:Color,width:int)->StyleBoxFlat:
-    var box:=StyleBoxFlat.new()
-    box.bg_color=fill
-    box.border_color=edge
-    box.set_border_width_all(width)
-    box.set_corner_radius_all(11)
-    return box
+func set_reduced_motion(value: bool) -> void:
+	motion.reduced_motion = value
+	lane.still = value
+	lane.show_entries(state["entries"])
+	_write_settings()
 
-func _focus_ring(item:Button)->void:
-    var focus:=_box(Color.TRANSPARENT,FOCUS,3)
-    item.add_theme_stylebox_override("focus",focus)
 
-func _ink(item:Button,ink:Color)->void:
-    for mode in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_hover_pressed_color"]:
-        item.add_theme_color_override(mode,ink)
-    item.add_theme_color_override("font_disabled_color",INK_MUTED)
+func set_language(code: String) -> void:
+	lang = code
+	I18n.apply(lang)
+	_write_settings()
 
-## Secondary: transparent, 2 px paper outline, paper text.
-func _style_outline(item:Button)->void:
-    item.add_theme_stylebox_override("normal",_box(Color(0,0,0,0),PAPER,2))
-    item.add_theme_stylebox_override("hover",_box(Color(PAPER,0.08),PAPER,2))
-    item.add_theme_stylebox_override("pressed",_box(Color(PAPER,0.16),PAPER,2))
-    item.add_theme_stylebox_override("disabled",_box(Color(0,0,0,0),INK_MUTED,2))
-    _focus_ring(item)
-    _ink(item,PAPER)
 
-## Tonal (Undo only, DESIGN.md section 5): soft warm fill, ink text, 1 px paper edge.
-func _style_tonal(item:Button)->void:
-    item.add_theme_stylebox_override("normal",_box(TONAL,PAPER,1))
-    item.add_theme_stylebox_override("hover",_box(TONAL.lerp(WALL,0.12),PAPER,1))
-    item.add_theme_stylebox_override("pressed",_box(TONAL.lerp(INK,0.1),PAPER,1))
-    item.add_theme_stylebox_override("disabled",_box(DISABLED_BG,PAPER,1))
-    _focus_ring(item)
-    _ink(item,INK)
-    item.add_theme_color_override("font_disabled_color",INK_MUTED)
+## Builds the page again in the present language; the board and its history stay.
+func relocalize() -> void:
+	var steps := history.duplicate()
+	sheets.close_all()
+	for child in page_scroll.get_children():
+		page_scroll.remove_child(child)
+		child.queue_free()
+	_build_view()
+	_load_board()
+	history = steps
+	_refresh()
 
-## Navigation: no fill, no border, muted text; the hit area stays 54 px tall.
-func _style_quiet(item:Button)->void:
-    item.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
-    item.add_theme_stylebox_override("hover",_box(Color(PAPER,0.08),Color(0,0,0,0),0))
-    item.add_theme_stylebox_override("pressed",_box(Color(PAPER,0.16),Color(0,0,0,0),0))
-    item.add_theme_stylebox_override("disabled",StyleBoxEmpty.new())
-    _focus_ring(item)
-    _ink(item,INK_MUTED)
 
-func _row()->HBoxContainer:
-    var row:=HBoxContainer.new()
-    row.add_theme_constant_override("separation",8)
-    return row
+## Fonts for the present language; `with_names` adds every language's own name for the list.
+func font_fallbacks(with_names: bool = false) -> void:
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_display], with_names):
+		TranslationServer.set_locale("en")  # no font on this device draws the language: never blank text
+		I18n.attach_fallbacks([f_ui, f_ui_bold, f_display], with_names)
 
-func _build_ui()->void:
-    var background:=ColorRect.new()
-    background.color=BG
-    background.mouse_filter=Control.MOUSE_FILTER_IGNORE
-    add_child(background)
-    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    var scroll:=ScrollContainer.new()
-    scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER  # scrolls by touch; no permanent bar
-    add_child(scroll)
-    scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    SafeArea.attach(scroll)
-    (func() -> void: Feedback.attach_toggles(self)).call_deferred()
-    scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
-    var margin:=MarginContainer.new()
-    scroll.add_child(margin)
-    margin.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-    for kv in [["margin_left",16],["margin_right",16],["margin_top",20],["margin_bottom",24]]:
-        margin.add_theme_constant_override(kv[0],kv[1])
-    var column:=VBoxContainer.new()
-    margin.add_child(column)
-    column.add_theme_constant_override("separation",12)
-    column.add_child(_label("AKARI EVENING / LAMPS IN THE DARK",16,INK_MUTED))
-    column.add_child(_label("Light every open square.",28))
-    column.add_child(_label("Place lamps to light every open square. Light shines across and down until a wall stops it. No two lamps may shine on each other. A numbered wall needs exactly that many lamps next to it.",16))
-    heading=_label("",16)
-    column.add_child(heading)
-    chapter_label=_label("",16,INK_MUTED)
-    column.add_child(chapter_label)
-    # The chapter and badge lines share one muted meta line (chapter_label). badge_label keeps the
-    # badge text and stays hidden.
-    badge_label=_label("",16,INK_MUTED)
-    badge_label.visible=false
-    column.add_child(badge_label)
-    var well:=PanelContainer.new()
-    var well_box:=StyleBoxFlat.new()
-    well_box.bg_color=WELL
-    well_box.set_corner_radius_all(14)
-    well_box.set_content_margin_all(10)
-    well.add_theme_stylebox_override("panel",well_box)
-    well.size_flags_horizontal=Control.SIZE_SHRINK_CENTER
-    column.add_child(well)
-    grid=GridContainer.new()
-    grid.add_theme_constant_override("h_separation",4)
-    grid.add_theme_constant_override("v_separation",4)
-    well.add_child(grid)
-    progress_label=_label("",16)
-    column.add_child(progress_label)
-    status_label=_label("",16)
-    column.add_child(status_label)
-    # Shown on journey board 1 only (see _refresh).
-    help_label=_label("Tap an open square: lamp → cross note → blank.",16)
-    column.add_child(help_label)
-    var actions:=_row()
-    undo_button=_button("Undo",_undo)
-    _style_tonal(undo_button)
-    actions.add_child(undo_button)
-    hint_button=_button("Hint",_hint)
-    hint_button.accessibility_description="First press shows where to look. Press again to make that one step."
-    actions.add_child(hint_button)
-    actions.add_child(_button("Restart",_restart))
-    column.add_child(actions)
-    # A flow row: one line at normal text, wrapping (never clipping) at larger text.
-    var nav:=HFlowContainer.new()
-    nav.add_theme_constant_override("h_separation",16)
-    nav.add_theme_constant_override("v_separation",0)
-    prev_button=_button("Previous",_previous,false,true)
-    next_button=_button("Next",_next,false,true)
-    daily_button=_button("Today's board",_toggle_daily,false,true)
-    daily_button.accessibility_description="Plays the same board as everyone today. Does not change your progress."
-    nav.add_child(prev_button)
-    nav.add_child(next_button)
-    nav.add_child(daily_button)
-    column.add_child(nav)
-    column.add_child(_button("Copy challenge",_share,false,true))
-    daily_label=_label("",16,INK_MUTED)
-    column.add_child(daily_label)
-    reduce_check=CheckButton.new()
-    reduce_check.text="Reduce motion"
-    reduce_check.accessibility_name="Reduce motion"
-    reduce_check.custom_minimum_size=Vector2(0,48)
-    reduce_check.add_theme_font_size_override("font_size",17)
-    reduce_check.add_theme_color_override("font_color",PAPER)
-    reduce_check.add_theme_color_override("font_focus_color", PAPER)
-    reduce_check.add_theme_color_override("font_hover_pressed_color", PAPER)
-    reduce_check.set_pressed_no_signal(motion.reduced_motion)
-    reduce_check.toggled.connect(_on_reduce_toggled)
-    column.add_child(reduce_check)
-    column.add_child(_label("No timer, no account, no ads. Your progress stays on this device.",16))
 
-func _load_level()->void:
-    level=Factory.make(int(state["level"]))
-    solution=Rules.lamps(Factory.reference_solution(int(state["level"])))
-    solve_note=""
-    HintLog.reset_pending()
-    history.clear()
-    _clear_hint()
-    for old in grid.get_children():
-        grid.remove_child(old)
-        old.queue_free()
-    cells.clear()
-    var n:int=int(level["size"])
-    grid.columns=n
-    for id in range(n*n):
-        var item:=Button.new()
-        item.add_theme_font_size_override("font_size",19)
-        item.focus_mode=Control.FOCUS_ALL
-        item.pressed.connect(_tap.bind(id))
-        item.draw.connect(_draw_lamp.bind(item))
-        grid.add_child(item)
-        cells.append(item)
-    _fit_board()
-    _refresh()
-    motion.stagger_in(cells)
+## The game's name stays the same in every language.
+func localization_exempt() -> Array:
+	return [TITLE]
 
-## The lamp's sun is drawn, not typed: an iPhone leaves the sun character blank.
-func _draw_lamp(item:Button)->void:
-    if not bool(item.get_meta("lamp",false)):return
-    var centre:Vector2=item.size*0.5
-    var unit:float=minf(item.size.x,item.size.y)
-    item.draw_circle(centre,unit*0.13,INK,true,-1.0,true)
-    for ray in range(8):
-        var way:Vector2=Vector2.from_angle(TAU*ray/8.0)
-        item.draw_line(centre+way*unit*0.19,centre+way*unit*0.28,INK,maxf(2.0,unit*0.045),true)
 
-func _lit_cells()->Array:
-    var out:Array=[]
-    for p in range(cells.size()):
-        if Rules.illuminated(level,state["entries"],p):out.append(p)
-    return out
+# ── view ────────────────────────────────────────────────────────────────────
+func _build_view() -> void:
+	f_display = Look.display()
+	f_ui = Look.ui(500)
+	f_ui_bold = Look.ui(700)
+	font_fallbacks()
+	theme = Theme.new()
+	theme.default_font = f_ui_bold
+	theme.default_font_size = 17
+	var track := Keys.box(P.CLEAR)
+	track.content_margin_left = 4.0
+	track.content_margin_right = 4.0
+	theme.set_stylebox("scroll", "VScrollBar", track)
+	for item in ["grabber", "grabber_highlight", "grabber_pressed"]:
+		var grabber := Keys.box(P.EDGE, P.CLEAR, 0, 4)
+		grabber.content_margin_left = 4.0
+		grabber.content_margin_right = 4.0
+		theme.set_stylebox(item, "VScrollBar", grabber)
+	layout_direction = I18n.direction()
+	if page_scroll == null:
+		_build_frame()
+	var column := _build_column()
+	_build_header(column)
+	_build_board(column)
+	_build_keys(column)
+	Display.watch(self)
 
-func _newly_lit(before:Array)->Array:
-    var out:Array=[]
-    for p in _lit_cells():
-        if not before.has(p):out.append(cells[p])
-    return out
 
-func _push_history(snapshot:Array)->void:
-    history.append(snapshot)
-    if history.size()>HISTORY_LIMIT:history.pop_front()
+## What stays for the life of the scene: the page colour, the scrolling frame and the sheet
+## layer. A change of language rebuilds only what is inside them.
+func _build_frame() -> void:
+	_page = ColorRect.new()
+	_page.color = P.PAGE
+	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_page)
+	_page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	scroll.resized.connect(_fit_column)
+	page_scroll = scroll
+	sheets = Sheets.new(self)
+	sheets.sheet_layer = Control.new()
+	sheets.sheet_layer.name = "SheetLayer"
+	sheets.sheet_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for layer in [scroll, sheets.sheet_layer]:
+		add_child(layer)
+		layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	SafeArea.attach(scroll)
+	SafeArea.attach(sheets.sheet_layer)
 
-func _tap(index:int)->void:
-    if Rules.wall_map(level).has(index):return
-    var cell:Button=cells[index]
-    motion.press(cell)
-    if not _set_entry(index,(int(state["entries"][index])+1)%3):
-        motion.shake(cell)
 
-## One undoable board change, shared by taps and hints. Returns false if refused.
-func _set_entry(index:int,next:int)->bool:
-    _clear_hint()
-    var cell:Button=cells[index]
-    _push_history(state["entries"].duplicate())
-    var was_complete:bool=Rules.complete(level,state["entries"])
-    var lit_before:Array=_lit_cells()
-    var success:bool=Progress.update(state,index,next)
-    if not success:
-        history.pop_back()
-        return false
-    if _in_daily():
-        state["unlocked"]=journey_state["unlocked"]   # a daily board never unlocks journey boards
-    if not was_complete and Rules.complete(level,state["entries"]):
-        _on_solved()
-    _save()
-    _refresh()
-    motion.pop(cell)
-    if int(state["entries"][index])==1:
-        motion.sweep(_newly_lit(lit_before),LAMP)
-    if not was_complete and Rules.complete(level,state["entries"]):
-        motion.sweep(cells,LAMP)
-        motion.celebrate(self,grid.get_global_rect().get_center(),[ACCENT,LAMP,BG])
-    return true
+## A column that fills the safe area, at most MAX_WIDTH wide, and scrolls only when a small
+## window with larger text leaves no room.
+func _build_column() -> VBoxContainer:
+	_margin = MarginContainer.new()
+	_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_margin.add_theme_constant_override("margin_top", 8)
+	_margin.add_theme_constant_override("margin_bottom", 12)
+	page_scroll.add_child(_margin)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 6)
+	_margin.add_child(column)
+	_fit_column()
+	return column
 
-## Records a solve once: a daily board counts toward the streak, a journey board
-## toward the badges. Neither changes the other or the journey's unlocked boards.
-func _on_solved()->void:
-    solve_note=""
-    if _in_daily():
-        Daily.record_solve(Daily.today())
-    else:
-        solve_note=Milestones.record(str(int(state["level"])),Factory.COUNT)
-        var board:int=int(state["level"])+1
-        if Chapters.is_last_in_chapter(board,Factory.COUNT):
-            solve_note=_joined(solve_note,TranslationServer.translate("Chapter complete: %s.")%Chapters.name_of(board))
 
-## Joins two short sentences with one space, skipping an empty first one.
-func _joined(first:String,second:String)->String:
-    return second if first=="" else first+" "+second
+func _fit_column() -> void:
+	if not is_instance_valid(_margin):
+		return
+	var side := int(maxf(14.0, (page_scroll.size.x - MAX_WIDTH) * 0.5))
+	_margin.add_theme_constant_override("margin_left", side)
+	_margin.add_theme_constant_override("margin_right", side)
+	fit_lane.call_deferred()
 
-## The Hint button: nudge first (the square to look at, nothing changes), reveal on a
-## second press of the same board. A mistake comes first; then the calm forced step.
-func _hint()->void:
-    if Rules.complete(level,state["entries"]):return
-    var hint:Dictionary=_next_step()
-    var action:=HintLog.step(_level_key(),str(state["entries"]),hint)
-    if action=="reveal":
-        var cell_index:=int(hint["cells"][0])
-        _set_entry(cell_index,int(hint["value"]))
-        if not Rules.complete(level,state["entries"]):
-            status_label.text=str(hint["reveal_text"])
-            status_label.add_theme_color_override("font_color",ACCENT)
-            status_label.add_theme_color_override("font_focus_color", ACCENT)
-            status_label.add_theme_color_override("font_hover_pressed_color", ACCENT)
-        cells[cell_index].grab_focus()
-        return
-    _show_nudge(hint)
 
-## The step the Hint button works from: a mistake from Hints, else a forced deduction
-## from Rules.hint (a lamp or a cross note), else Hints' own next step.
-func _next_step()->Dictionary:
-    var hint:Dictionary=Hints.next_hint(level,state["entries"],solution)
-    if hint["kind"]=="mistake":return hint
-    var calm:Dictionary=Rules.hint(level,state["entries"])
-    if calm.is_empty():return hint
-    var n:int=int(level["size"])
-    var cell:int=int(calm["cell"])
-    var lamp:bool=str(calm["kind"])=="lamp"
-    var template:String=TranslationServer.translate("A lamp belongs in row %d, column %d.") if lamp else TranslationServer.translate("A cross note marks row %d, column %d as dark.")
-    return {"kind":"reveal","cells":[cell],"value":Hints.LAMP if lamp else Hints.CROSS,
-        "area":[int(calm["wall"]),cell],"text":str(calm["text"]),
-        "reveal_text":template%[int(cell/n)+1,cell%n+1]}
+## The board takes the height it can use before the sky above the street gets any.
+func fit_lane() -> void:
+	if not is_instance_valid(lane) or lane.level.is_empty() or not lane.is_inside_tree():
+		return
+	# Two lines of text always have their place, so a message never moves the board.
+	var px := status_label.get_theme_font_size("font_size")
+	# Tall scripts get what is left on a small phone; there a long hint may scroll the page.
+	status_label.custom_minimum_size.y = ceilf(minf(status_label.get_theme_font("font").get_height(px) * 2.0 + 3.0, px * 3.0))
+	var n := int(level["size"])
+	var least := Lane.MIN_SIDE * n
+	var others := _margin.get_combined_minimum_size().y - lane.custom_minimum_size.y
+	var width := minf(page_scroll.size.x - 28.0, MAX_WIDTH)
+	var best := minf(minf(width, Lane.MAX_SIDE * n), page_scroll.size.y - others)
+	lane.custom_minimum_size.y = maxf(least, floorf(best))
 
-## Shows a nudge: the square to look at and the words for it. The board does not change.
-func _show_nudge(hint:Dictionary)->void:
-    hint_cell=int(hint["cells"][0]) if not hint["cells"].is_empty() else -1
-    hint_text=str(hint["text"])
-    _refresh()
-    Feedback.play("tap",self)
-    for i in hint["area"]:motion.pulse(cells[int(i)],0.08)
-    if hint_cell>=0:cells[hint_cell].grab_focus()
 
-func _undo()->void:
-    if history.is_empty():return
-    _clear_hint()
-    state["entries"]=history.pop_back()
-    _save()
-    _refresh()
+func _build_header(column: VBoxContainer) -> void:
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 8)
+	column.add_child(header)
+	title_label = Keys.label(header, TITLE, f_display, 26)
+	title_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var help := Keys.icon("help", I18n.t("Help"), func() -> void: sheets.open_help(help_button))
+	help.text = "?"
+	help.add_theme_font_size_override("font_size", 24)
+	help_button = help
+	menu_button = Keys.icon("menu", I18n.t("Menu"), func() -> void: sheets.open_menu())
+	for key in [help_button, menu_button]:
+		key.custom_minimum_size = Vector2(48, 48)
+		key.add_theme_font_override("font", Look.ui(700))  # without the tall fallback fonts
+		key.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		header.add_child(key)
+	round_label = Keys.label(column, "", f_ui_bold, 17, P.MUTED)
+	street = Street.new()
+	street.name = "Street"
+	street.custom_minimum_size = Vector2(0, 46)
+	street.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	street.size_flags_stretch_ratio = 0.45
+	street.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	for item in ["normal", "hover", "pressed", "disabled"]:
+		street.add_theme_stylebox_override(item, StyleBoxEmpty.new())
+	street.add_theme_stylebox_override("focus", Keys.box(P.CLEAR, P.CREAM, 3))
+	street.pressed.connect(func() -> void: sheets.open_map(street))
+	column.add_child(street)
 
-## Restart is itself undoable: the board before the restart goes on the history stack.
-func _restart()->void:
-    HintLog.reset_pending()
-    _clear_hint()
-    var blank:Array=Rules.blank(level)
-    if state["entries"]!=blank:
-        _push_history(state["entries"].duplicate())
-        state["entries"]=blank
-        _save()
-    _refresh()
-    motion.stagger_in(cells)
 
-func _clear_hint()->void:
-    hint_cell=-1
-    hint_text=""
+func _build_board(column: VBoxContainer) -> void:
+	lane = Lane.new()
+	lane.name = "Lane"
+	lane.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	lane.still = motion.reduced_motion
+	lane.font = Look.ui(800)
+	lane.tapped.connect(_tap)
+	column.add_child(lane)
+	progress_label = Keys.label(column, "", f_ui_bold, 20, P.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	status_label = Keys.label(column, "", f_ui, 17, P.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	status_label.custom_minimum_size.y = 44
+	status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	status_label.accessibility_live = AccessibilityServer.LIVE_POLITE  # hints and warnings are read aloud
 
-func _next()->void:
-    if _in_daily() or not Progress.can_advance(state):return
-    Progress.set_level(state,int(state["level"])+1)
-    _save()
-    _load_level()
-    motion.slide_swap(grid,1)
 
-func _previous()->void:
-    if _in_daily() or int(state["level"])==0:return
-    Progress.set_level(state,int(state["level"])-1)
-    _save()
-    _load_level()
-    motion.slide_swap(grid,-1)
+func _build_keys(column: VBoxContainer) -> void:
+	var row := HBoxContainer.new()
+	row.name = "KeyRow"
+	row.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	row.add_theme_constant_override("separation", 8)
+	column.add_child(row)
+	undo_button = Keys.icon("undo", I18n.t("Undo"), _undo)
+	restart_button = Keys.icon("restart", I18n.t("Start again"), _restart)
+	hint_button = Keys.icon("hint", I18n.t("Hint"), _hint)
+	hint_button.accessibility_description = I18n.t("Shows where to look and why. Press again and it makes that step.")
+	next_button = Keys.wide("", _next, "primary", false, 22)
+	next_button.custom_minimum_size.y = 56
+	next_button.size_flags_stretch_ratio = 3.0
+	for key in [undo_button, restart_button, hint_button, next_button]:
+		key.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(key)
 
-func _in_daily()->bool:
-    return not journey_state.is_empty()
 
-## Key for hint bookkeeping: the journey board number, or today's daily key.
-func _level_key()->String:
-    if _in_daily():return Daily.level_key(Daily.today())
-    return str(int(state["level"]))
+# ── the board ───────────────────────────────────────────────────────────────
+func _load_board() -> void:
+	level = Factory.make(int(state["level"]))
+	solution = Rules.lamps(Factory.reference_solution(int(state["level"])))
+	history = []
+	_solve_note = str(_notes.get(_level_key(), ""))
+	HintLog.reset_pending()
+	_clear_hint()
+	var hour := P.hour_of(Chapters.index_of(int(state["level"]) + 1))
+	_page.color = hour["page"]
+	lane.dark = hour["square"]
+	lane.solved = is_solved()
+	lane.open(level, state["entries"])
+	_refresh()
+	fit_lane.call_deferred()
 
-## Today's board: remember the journey, then play the shared daily board in a copy
-## of the state. Pressing the same button again returns to the journey board.
-func _toggle_daily()->void:
-    if _in_daily():_leave_daily()
-    else:_enter_daily()
 
-func _enter_daily()->void:
-    journey_state=state.duplicate(true)
-    daily_index=Daily.index_for(Daily.today(),Factory.COUNT)
-    state=state.duplicate(true)
-    Progress.set_level(state,daily_index)
-    _resume_daily()
-    _load_level()
-    DailyBoard.save(Daily.today(),true,state)
+func is_solved() -> bool:
+	return Rules.complete(level, state["entries"])
 
-## Restores today's board from its own save when that save passes the game's validation
-## and is for today's index. The journey's unlocked count is not checked here: validated()
-## is given the full count, and a rejected save comes back as fresh() with unlocked 1.
-func _resume_daily()->void:
-    var saved:Dictionary=DailyBoard.state_for(Daily.today())
-    if saved.is_empty():return
-    var checked:Dictionary=Progress.validated(saved.merged({"unlocked":Factory.COUNT},true))
-    if int(checked["unlocked"])!=Factory.COUNT or int(checked["level"])!=daily_index:return
-    state["entries"]=checked["entries"]
 
-func _leave_daily()->void:
-    DailyBoard.save(Daily.today(),false,state)
-    state=journey_state
-    journey_state={}
-    daily_index=-1
-    _load_level()
+## A tap goes round: lamp, cross, empty.
+func _tap(index: int) -> void:
+	if Rules.wall_map(level).has(index):
+		return
+	_set_entry(index, (int(state["entries"][index]) + 1) % 3)
 
-## Badges earned and the next goal, joined on one line under the heading.
-func _refresh_badges()->void:
-    var parts:PackedStringArray=[]
-    for line in [Milestones.badges_text(Factory.COUNT),Milestones.next_text(Factory.COUNT)]:
-        if line!="":parts.append(line)
-    badge_label.text="  •  ".join(parts)
 
-## One muted meta line under the heading: the chapter (journey only) and the badge goal.
-func _refresh_meta(on_journey:bool)->void:
-    var parts:PackedStringArray=[]
-    if on_journey:parts.append(Chapters.line(int(state["level"])+1,Factory.COUNT))
-    if badge_label.text!="":parts.append(badge_label.text)
-    chapter_label.text="  •  ".join(parts)
-    chapter_label.visible=not parts.is_empty()
+## One change that can be undone, from a tap or a hint.
+func _set_entry(index: int, value: int) -> void:
+	var before: Array = state["entries"].duplicate()
+	var was_solved := is_solved()
+	var met := _met_houses()
+	if not Progress.update(state, index, value):
+		return
+	_clear_hint()
+	HintLog.reset_pending()
+	_remember(before)
+	if in_daily():
+		state["unlocked"] = Factory.COUNT
+	var solved := is_solved()
+	if solved and not was_solved:
+		_record_solve()
+	_save()
+	lane.solved = solved
+	lane.show_entries(state["entries"], index if value == 1 else -1)
+	_refresh()
+	if solved and not was_solved:
+		motion.celebrate(self, lane.middle(), [P.LAMP, P.LIT_NEAR, P.CREAM])
+		next_button.grab_focus(true)  # for the keyboard; no ring until a key is used
+		get_tree().create_timer(REST_S).timeout.connect(_at_rest)
+	else:
+		Feedback.play(_sound_of(value, met), self)
 
-## Lamps that shine on another lamp. They get the ring so the warning is not colour alone.
-func _clashing_lamps()->Array:
-    var n:int=int(level["size"])
-    var walls:Dictionary=Rules.wall_map(level)
-    var placed:Array=Rules.lamps(state["entries"])
-    var clashing:Array=[]
-    for lamp in placed:
-        for other in placed:
-            if int(other)!=int(lamp) and Rules.visible(int(lamp),int(other),walls,n):
-                clashing.append(int(lamp))
-                break
-    return clashing
 
-func _refresh_daily()->void:
-    var caption:="Back to my boards" if _in_daily() else "Today's board"
-    daily_button.text=caption
-    daily_button.accessibility_name=caption
-    daily_label.text=Daily.status_text(Daily.today())
+func _sound_of(value: int, met_before: int) -> String:
+	if value == 1 and Rules.problem(level, state["entries"])["kind"] != "":
+		return "error"
+	if _met_houses() > met_before:
+		return "chime"
+	return "place" if value == 1 else "tap"
 
-func _refresh()->void:
-    if _in_daily():
-        heading.text=TranslationServer.translate("TODAY'S BOARD  •  %s")%str(level["name"])
-    else:
-        heading.text=TranslationServer.translate("PUZZLE %d OF %d  •  %s")%[int(state["level"])+1,Factory.COUNT,str(level["name"])]
-    var on_journey:bool=not _in_daily()
-    _refresh_badges()
-    _refresh_meta(on_journey)
-    _refresh_daily()
-    help_label.visible=on_journey and int(state["level"])==0
-    var clashing:Array=_clashing_lamps()
-    for i in range(cells.size()):
-        var item:Button=cells[i]
-        var value:int=int(state["entries"][i])
-        var tile:String=""
-        var spoken:String=""
-        var background:Color=SURFACE
-        var foreground:Color=PAPER
-        var glow:Color=Color(0,0,0,0)
-        var ring:bool=value==1 and clashing.has(i)
-        var fixed:bool=value==3
-        if fixed:
-            for pair in level["walls"]:
-                if int(pair[0])==i:
-                    tile=str(pair[1])
-                    spoken=TranslationServer.translate("wall with number %d")%int(pair[1])
-            background=WALL
-            foreground=INK
-        else:
-            # Each state has its own glyph and shape as well as its fill (DESIGN.md section 2, X1):
-            # lamp = drawn sun on a glowing square, cross note = ×, lit with no lamp = dot on a warm
-            # square with a faint halo, dark = no mark on the slate.
-            var lit:bool=Rules.illuminated(level,state["entries"],i)
-            tile="×" if value==2 else ("•" if lit and value!=1 else "")
-            spoken=TranslationServer.translate("lamp in conflict") if ring else (TranslationServer.translate("lamp") if value==1 else (TranslationServer.translate("cross note") if value==2 else (TranslationServer.translate("lit, no lamp") if lit else TranslationServer.translate("open, not lit"))))
-            if value==1:
-                background=LAMP
-                foreground=INK
-                glow=Color(LAMP,0.7)
-            elif value==2:
-                foreground=INK_MUTED
-            elif lit:
-                background=LIT
-                glow=Color(LAMP,0.35)
-        if i==hint_cell:spoken+=", "+TranslationServer.translate("hint")
-        item.text=tile
-        item.set_meta("lamp",value==1)
-        item.queue_redraw()
-        item.disabled=fixed
-        item.accessibility_name=TranslationServer.translate("Row %d, column %d, %s")%[
-            int(i/int(level["size"]))+1,i%int(level["size"])+1,spoken if spoken!="" else tile.replace("\n"," ")]
-        _style(item,background,foreground,i==hint_cell,false,background,glow,ring)
-        if fixed:
-            # Walls are disabled so they cannot be tapped; their number still needs dark ink on the light block.
-            item.add_theme_color_override("font_disabled_color",INK)
-    progress_label.text=TranslationServer.translate("%d lamps placed  •  %d of %d open squares lit")%[
-        Rules.lamps(state["entries"]).size(),_lit_cells().size(),cells.size()-level["walls"].size()]
-    var status:String=Rules.status(level,state["entries"])
-    var done:bool=Rules.complete(level,state["entries"])
-    var broken:bool=not Rules.no_collision(level,state["entries"]) or status.begins_with(TranslationServer.translate("A numbered wall has more bulbs than allowed."))
-    if done and HintLog.used(_level_key())>0:
-        status+=" "+HintLog.solved_note(_level_key())
-    if done and solve_note!="":
-        status+=" "+solve_note
-    var can_next:bool=not _in_daily() and Progress.can_advance(state)
-    if done and can_next:
-        status+=" "+TranslationServer.translate("Tap Next for the next board.")
-    elif hint_text!="" and not done:
-        status=hint_text
-    status_label.text=("✓ " if done else ("! " if broken else ""))+status
-    status_label.add_theme_color_override("font_color",SUCCESS if done else (ERROR if broken else (ACCENT if hint_text!="" else PAPER)))
-    status_label.add_theme_color_override("font_focus_color", SUCCESS if done else (ERROR if broken else (ACCENT if hint_text!="" else PAPER)))
-    status_label.add_theme_color_override("font_hover_pressed_color", SUCCESS if done else (ERROR if broken else (ACCENT if hint_text!="" else PAPER)))
-    undo_button.disabled=history.is_empty()
-    hint_button.disabled=done
-    prev_button.disabled=_in_daily() or int(state["level"])==0
-    next_button.disabled=not can_next
-    next_button.text=TranslationServer.translate("Next puzzle") if done and not next_button.disabled else TranslationServer.translate("Next")
-    next_button.accessibility_name=next_button.text
-    # After a solve, Next is the one filled action; otherwise it reads as navigation.
-    if done and not next_button.disabled:_style(next_button,ACCENT,ACCENT_INK,false,true)
-    else:_style_quiet(next_button)
 
-## Writes the journey while on a journey board, and the saved journey (never the copy) while on today's board.
-func _save()->void:
-    var saved:Dictionary=journey_state if _in_daily() else state
-    if not Progress.save(saved):push_warning(TITLE+" failed to save local progress.")
-    if _in_daily() and not DailyBoard.save(Daily.today(),true,state):push_warning(TITLE+" failed to save today's board.")
+func _met_houses() -> int:
+	var walls := Rules.wall_map(level)
+	return walls.keys().filter(func(w: int) -> bool: return Rules.wall_state(level, state["entries"], w) == "met").size()
 
-func _share()->void:
-    var challenge:String=TITLE+TranslationServer.translate(": play puzzle %d")%(int(state["level"])+1)
-    if OS.has_feature("web"):
-        var base:Variant=JavaScriptBridge.eval("window.location.origin + window.location.pathname",true)
-        if typeof(base)==TYPE_STRING and str(base).begins_with("http"):
-            challenge+="\n"+str(base)+"?level="+str(int(state["level"])+1)
-    DisplayServer.clipboard_set(challenge)
-    status_label.text=TranslationServer.translate("Challenge text prepared where clipboard access allows.")
+
+func _remember(before: Array) -> void:
+	history.append(before)
+	if history.size() > HISTORY_LIMIT:
+		history.pop_front()
+
+
+## Today's board counts for its day, a board of the journey for the badges.
+func _record_solve() -> void:
+	_review.record_completion(_review.completions() + 1)
+	if in_daily():
+		Daily.record_solve(daily_date)
+		return
+	var number := int(state["level"]) + 1
+	var note := Milestones.record(str(number - 1), Factory.COUNT)
+	if Chapters.is_last_in_chapter(number, Factory.COUNT):
+		note = (I18n.t("Chapter complete: %s.") % Chapters.name_of(number) + " " + note).strip_edges()
+	if note != "":
+		_notes[_level_key()] = note
+	_solve_note = str(_notes.get(_level_key(), ""))
+
+
+## Asks only while a finished, saved board is on the page and nothing else is open.
+func _at_rest() -> void:
+	_review.maybe_request_review(RELEASE, is_solved() and not sheets.is_open())
+
+
+func _undo() -> void:
+	if history.is_empty():
+		return
+	_replace_entries(history.pop_back())
+
+
+## Starting again can itself be undone.
+func _restart() -> void:
+	var blank := Rules.blank(level)
+	if state["entries"] == blank:
+		return
+	_remember(state["entries"].duplicate())
+	_replace_entries(blank)
+
+
+func _replace_entries(entries: Array) -> void:
+	HintLog.reset_pending()
+	_clear_hint()
+	state["entries"] = entries
+	_save()
+	lane.solved = is_solved()
+	lane.show_entries(entries)
+	Feedback.play("tap", self)
+	_refresh()
+
+
+# ── hint ────────────────────────────────────────────────────────────────────
+## The first press rings the place and says why; a second press on the same board makes the step.
+func _hint() -> void:
+	if is_solved():
+		return
+	var hint: Dictionary = Hints.next_hint(level, state["entries"], solution)
+	var action := HintLog.step(_level_key(), str(state["entries"]), hint)
+	var reason := str(hint["text"])
+	if hint["kind"] == "mistake" and _mistake_shown == str(state["entries"]):
+		_set_entry(int(hint["cells"][0]), 0)  # shown before: the second press takes the wrong mark away
+		return
+	_mistake_shown = str(state["entries"]) if hint["kind"] == "mistake" else ""
+	if action == "reveal":
+		var cell := int(hint["cells"][0])
+		_set_entry(cell, int(hint["value"]))
+		if not is_solved():
+			_why = reason
+			_ring(hint)
+			_say(str(hint["reveal_text"]))
+			lane.cells[cell].grab_focus(true)
+		return
+	_why = reason
+	hint_text = reason
+	_ring(hint)
+	Feedback.play("tap", self)
+	_refresh()
+	if lane.hint_cell >= 0:
+		lane.cells[lane.hint_cell].grab_focus(true)
+
+
+func _ring(hint: Dictionary) -> void:
+	lane.hint_cell = int(hint["cells"][0]) if not hint["cells"].is_empty() else -1
+	lane.hint_area = hint["area"]
+	lane.queue_redraw()
+
+
+func _clear_hint() -> void:
+	_mistake_shown = ""
+	hint_text = ""
+	_why = ""
+	lane.hint_cell = -1
+	lane.hint_area = []
+
+
+## Why the last hint said what it said, for the "?" sheet; "" when there was none.
+func why_text() -> String:
+	return _why
+
+
+## Key for the hint count: the journey board, or today's date.
+func _level_key() -> String:
+	return Daily.level_key(daily_date) if in_daily() else str(int(state["level"]))
+
+
+# ── moving between boards ───────────────────────────────────────────────────
+func _next() -> void:
+	if in_daily():
+		close_daily()
+	elif Progress.can_advance(state):
+		open_board(int(state["level"]) + 1)
+	else:
+		sheets.open_map(next_button)
+
+
+## Opens a board of the journey; closed boards stay closed, an unfinished one keeps its lamps.
+func open_board(index: int) -> void:
+	if in_daily():
+		close_daily()
+	if index < 0 or index >= int(state["unlocked"]) or index == int(state["level"]):
+		return  # the board one is on keeps its lamps and its history
+	var way := 1 if index >= int(state["level"]) else -1
+	Progress.set_level(state, index)
+	_save()
+	_load_board()
+	motion.slide_swap(lane, way)
+
+
+func in_daily() -> bool:
+	return not journey_state.is_empty()
+
+
+func open_daily() -> void:
+	if in_daily():
+		return
+	journey_state = state
+	daily_date = Daily.today()
+	var saved: Dictionary = DailyBoard.state_for(daily_date)
+	# A board begun today stays today's board, also when an update brought more boards.
+	var index := int(saved.get("level", -1))
+	if index < 0 or index >= Factory.COUNT:
+		index = Daily.index_for(daily_date, Factory.COUNT)
+	state = Progress.daily_state(index)
+	if int(saved.get("level", -1)) == int(state["level"]):
+		var checked: Dictionary = Progress.validated(saved.merged({"unlocked": Factory.COUNT}, true))
+		if int(checked["level"]) == int(state["level"]):
+			state["entries"] = checked["entries"]
+	_save()
+	_load_board()
+
+
+func close_daily() -> void:
+	if not in_daily():
+		return
+	DailyBoard.save(daily_date, false, state)
+	state = journey_state
+	journey_state = {}
+	_load_board()
+
+
+func _save() -> void:
+	if in_daily():
+		if not DailyBoard.save(daily_date, true, state):
+			push_warning(TITLE + ": today's board could not be saved.")
+	elif not Progress.save(state):
+		push_warning(TITLE + ": progress could not be saved.")
+
+
+# ── what the page says ──────────────────────────────────────────────────────
+func _refresh() -> void:
+	var number := int(state["level"]) + 1
+	var solved := is_solved()
+	round_label.text = I18n.t("Today's board") if in_daily() \
+		else "%s · %s" % [I18n.t("Board %d") % number, Chapters.name_of(number)]
+	street.hour = float(number - 1) / Factory.COUNT
+	street.show_marks([] if in_daily() else street_marks(Chapters.index_of(number)), "%s. %s" % [I18n.t("Map of the boards"),
+		I18n.t("Boards done: %d of %d") % [Progress.done_count(state), Factory.COUNT]])
+	var count := Rules.lit_count(level, state["entries"])
+	progress_label.text = I18n.t("Every square is lit") if solved else I18n.t("Dark squares: %d") % (count[1] - count[0])
+	_say(_status_line(solved))
+	lane.set_coach(_coach_cell())
+	undo_button.disabled = history.is_empty()
+	restart_button.disabled = state["entries"] == Rules.blank(level)
+	hint_button.disabled = solved
+	hint_button.visible = not solved
+	next_button.visible = solved
+	next_button.disabled = not solved
+	next_button.text = _next_text()
+	next_button.accessibility_name = next_button.text
+	for key in [undo_button, restart_button, hint_button]:
+		key.queue_redraw()
+	_name_squares()
+
+
+func _say(text: String) -> void:
+	status_label.text = text
+
+
+func _status_line(solved: bool) -> String:
+	if solved:
+		return _solved_line()
+	if hint_text != "":
+		return hint_text
+	match Rules.problem(level, state["entries"])["kind"]:
+		"clash":
+			return I18n.t("Two lamps shine on each other.")
+		"house":
+			return I18n.t("Too many lamps beside a house.")
+	return _coach_line()
+
+
+func _solved_line() -> String:
+	var hints := HintLog.solved_note(_level_key())
+	if in_daily():
+		return " ".join(PackedStringArray([Daily.status_text(daily_date), hints])).strip_edges()
+	var open := I18n.t("Board %d is open.") % (int(state["level"]) + 2)
+	if int(state["level"]) == Factory.COUNT - 1:
+		open = I18n.t("That was the last board.")
+	return " ".join(PackedStringArray([_solve_note if _solve_note != "" else open, hints])).strip_edges()
+
+
+## On board 1 the page teaches while the hands play: each lamp brings the next sentence.
+func _coach_line() -> String:
+	if in_daily() or int(state["level"]) != 0:
+		return ""
+	match Rules.lamps(state["entries"]).size():
+		0:
+			return I18n.t("Tap a dark square to hang a lamp.")
+		1:
+			return I18n.t("Its light runs until a house stops it.")
+		2:
+			return I18n.t("A house with a 1 wants one lamp beside it.")
+	return I18n.t("Light every square. Lamps must not shine on each other.")
+
+
+## The square the pointer rests on: the first lamp of board 1, before anything is placed.
+func _coach_cell() -> int:
+	var fresh: bool = not in_daily() and int(state["level"]) == 0 and int(state["unlocked"]) == 1 \
+		and state["entries"] == Rules.blank(level) and hint_text == ""
+	return int(solution[0]) if fresh else -1
+
+
+func _next_text() -> String:
+	if in_daily():
+		return I18n.t("Back to the boards")
+	return I18n.t("Next") if Progress.can_advance(state) else I18n.t("Back to the map")
+
+
+## Marks of the ten boards of a chapter, for the street and the map.
+func street_marks(chapter: int) -> Array:
+	var journey: Dictionary = journey_state if in_daily() else state
+	var out: Array = []
+	for index in range(chapter * Chapters.SIZE, mini((chapter + 1) * Chapters.SIZE, Factory.COUNT)):
+		var done := Progress.is_done(journey, index)
+		var mark := "done" if done else ("open" if index < int(journey["unlocked"]) else "closed")
+		if index == int(journey["level"]):
+			mark = "here_done" if done else "here"
+		out.append(mark)
+	return out
+
+
+## What a screen reader says for each square.
+func _name_squares() -> void:
+	var n := Rules.size_of(level)
+	var walls := Rules.wall_map(level)
+	var problem := Rules.problem(level, state["entries"])
+	for i in lane.cells.size():
+		var cell: Button = lane.cells[i]
+		var what := ""
+		if walls.has(i):
+			var states := {"none": "house without a number", "short": "house %d, not enough lamps yet",
+				"met": "house %d, enough lamps", "over": "house %d, too many lamps"}
+			what = I18n.t(states[Rules.wall_state(level, state["entries"], i)])
+			if walls[i] >= 0:
+				what = what % walls[i]
+		elif int(state["entries"][i]) == 1:
+			what = I18n.t("lamp, shines on another lamp") if problem["kind"] == "clash" and i in problem["cells"] else I18n.t("lamp")
+		else:
+			var lit := Rules.illuminated(level, state["entries"], i)
+			if int(state["entries"][i]) == 2:
+				what = I18n.t("cross, lit") if lit else I18n.t("cross, dark")
+			else:
+				what = I18n.t("lit") if lit else I18n.t("dark")
+		cell.disabled = walls.has(i)
+		cell.set_meta("lamp", int(state["entries"][i]) == 1)
+		cell.accessibility_name = I18n.t("Row %d, column %d: %s") % [i / n + 1, i % n + 1, what]
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if sheets.is_open():
+		if event.keycode == KEY_ESCAPE:
+			sheets.back()
+			get_viewport().set_input_as_handled()
+		return
+	match event.keycode:
+		KEY_BACKSPACE:
+			_undo()
+		KEY_H:
+			_hint()
+		_:
+			return
+	get_viewport().set_input_as_handled()
+
+
+## States for store pictures and checks (tools/qa_shot.gd); never called by the game.
+func qa_mode(mode: String) -> void:
+	Qa.show(self, mode)
