@@ -1375,5 +1375,6 @@
     ["day+hint", "A hint whenever you want one"],
     ["dusk+lid", "Look at the lid, or hide it"],
     ["day+greenmid+bigtext", "Larger text, no clock, no ads"]
-  ]
+  ],
+ "lemon-court": [["day+mid", "Rummy tiles you can read"], ["day+look", "Never miss a play by accident"], ["day+hint", "A hint whenever you want one"], ["day+lemon", "The lemon stands for any tile"], ["day+results", "Same bag, other seat"], ["day+crowded", "Take the table apart"], ["dusk+laid", "No clock, no coins, no ads"], ["day+chosen+bigtext", "Larger text built in"]]
 }

@@ -31,6 +31,7 @@ PUBLIC = ROOT / "sites" / "puzzles" / "public"
 SHOTS_JSON = ROOT / "tools" / "brand" / "shots.json"
 STORE_OUT = Path(os.environ.get("STORE_OUT", "/Volumes/SSD/game-foundry-store"))
 SHOT_WIDTH = 600
+SHOT_BYTES = 118_000  # tests/test_puzzle_site.py allows 120,000
 MAX_SHOTS = 4
 OG_SIZE = (1200, 630)
 PAPER = (247, 242, 232)
@@ -146,7 +147,11 @@ def screenshots(slug: str, name: str) -> tuple[Shot, ...]:
         if _stale(target, key):
             image = Image.open(source).convert("RGB")
             height = round(image.height * SHOT_WIDTH / image.width)
-            image.resize((SHOT_WIDTH, height), Image.LANCZOS).save(target, "WEBP", quality=80, method=6)
+            small = image.resize((SHOT_WIDTH, height), Image.LANCZOS)
+            for quality in range(80, 55, -4):  # a very detailed picture is pressed a little harder
+                small.save(target, "WEBP", quality=quality, method=6)
+                if target.stat().st_size < SHOT_BYTES:
+                    break
             _record(target, key)
         with Image.open(target) as written:
             width, height = written.size

@@ -1273,6 +1273,22 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "나무 부두에서 즐기는 무료 오프라인 에어하키 게임입니다."
+  },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "타일 러미"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "혼자서 컴퓨터 상대 한 명에서 세 명과 겨루는 무료 오프라인 타일 러미 게임."
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "직소 퍼즐"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "1910년 무렵 손으로 켠 나무 퍼즐을 본뜬 무료 오프라인 직소 퍼즐 게임."
   }
  }
 }

@@ -30,7 +30,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 29,Research,Word / logic,7,Cryptic Crossword Coach,New concept,,,cryptic crossword trainer,,,Solve compact British cryptic crossword clues,Step-by-step parse hints teach clue structure.,IR-251
 30,Research,Card / board / dice,20,Oh Hell (Exact Bid),New concept,spades-table,,oh hell card game offline,,,Bid and win the exact number of tricks,Hand sizes shrink and grow across rounds.,IR-152
 31,Research,Word / logic,8,Fillomino (Polyomino Regions),New concept,,,fillomino puzzle,,,Partition cells into connected numbered regions,Each region's area must equal its repeated digit.,IR-105
-32,Research,Card / board / dice,21,Tile Rummy,New concept,,,tile rummy offline,,,Rearrange numbered tiles into runs and sets,Drag-and-split interactions designed for small screens.,IR-237
+32,Research,Card / board / dice,21,Tile Rummy,New concept,lemon-court,,tile rummy offline,,,Rearrange numbered tiles into runs and sets,Drag-and-split interactions designed for small screens.,IR-237
 33,Research,Other,4,Nostalgia Decade Trivia (1950s–1990s),New concept,,,nostalgia trivia offline,,,"Answer music, film, and history questions by decade.",Offline decade-based quiz packs.,IR-050
 34,Research,Word / logic,9,Yajilin (Arrow Loops),New concept,loop-lantern,,yajilin puzzle,,,Use arrow clues to shade cells and draw a single loop,Directional counts constrain shaded cells while preserving one loop.,IR-112
 35,Research,Card / board / dice,22,Yukon Solitaire,Suite candidate,freecell-table,10,yukon solitaire offline,,,Build suit foundations and move face-up card groups,Any face-up group can move regardless of sequence order.,IR-128
