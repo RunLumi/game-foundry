@@ -68,12 +68,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("slugs", nargs="*")
     args = ap.parse_args(argv)
     out = Path(os.environ["STORE_OUT"])
+    failed = 0
     for game in select(args.slugs):
         try:
             print(game.slug, publish(game, out, args.status, args.version_code, args.release_name, args.notes), flush=True)
         except play.PlayError as err:
+            failed += 1
             print(game.slug, "FAIL", str(err)[:500], flush=True)
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

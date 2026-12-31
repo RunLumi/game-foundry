@@ -106,9 +106,12 @@ def set_availability(app_id: str, territories: list[str]) -> None:
 
 
 def main(argv: list[str]) -> int:
+    if not argv:
+        raise SystemExit(__doc__)
     apps = json.loads(Path(argv[0]).read_text())
     contact = review_contact()
     territories = [t["id"] for t in asc.get("/v1/territories?limit=200")["data"]]
+    failed = 0
     for game in select(argv[1:]):
         app_id = apps[game.slug]["apple_id"]
         meta = game.metadata()
@@ -122,9 +125,10 @@ def main(argv: list[str]) -> int:
                 fn()
                 result.append(f"{name}=ok")
             except asc.AscError as err:
+                failed += 1
                 result.append(f"{name}=FAIL {str(err)[:300]}")
         print(game.slug, " ".join(result), flush=True)
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
