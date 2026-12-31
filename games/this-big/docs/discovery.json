@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "game_slug": "this-big",
+  "stage": "draft",
+  "player_job": "Play a game of liar's dice alone on a phone, offline, without coins, advertisements, an account or strangers, and see at a glance how bold a claim is.",
+  "distinctness": "Our only game of bluff with hidden dice. Farkle Table and Yatzy Veranda score open dice. The claim is drawn as a fish on a ruler as long as all dice; three opponents with different honesty; a log book of claims that were too big and of every die. Risk: shared menu, saving and language code, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "liars dice",
+      "secondary_queries": [
+        "liar's dice offline",
+        "dudo dice"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB, CA, AU), up to four pages per app and country",
+        "observed_on": "2027-01-01",
+        "metric": "'liars dice': eight of the first ten results under 1,000 ratings; Liar's Dice Online Multiplayer 1,438 at 4.61 first, the next ones 0 to 20 ratings. 'liar's dice offline': five of ten under 1,000, mostly other dice games. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Six rivals, 272 reviews read by a script, 125 with 1 to 3 stars, 104 of them the leader's; the newest 28 or fewer of each read by the agent. The leader's repeat: coins that run out and ads, wiped accounts, lost connections, 'not random' dice and bots, no 'spot on' call, the rule for ones, waiting for others.",
+        "gap": "Hypothesis, untested: no coins, account or connection; dice that can be checked in a log book; opponents whose honesty can be learned; the claim drawn to scale; Exactly and wild ones as switches. Behind: play against people, iPad, ratings, any player evidence."
+      },
+      "metadata_file": "games/this-big/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "The claim is a fish as long as the claim on a ruler of all dice",
+      "build_evidence": "scripts/table_view.gd _board(); scripts/art.gd fish()",
+      "test_evidence": "tests/test_flow.gd calls(); captures"
+    },
+    {
+      "claim": "The tinted part shows how big it probably is, going by your own dice",
+      "build_evidence": "scripts/odds.gd likely()",
+      "test_evidence": "tests/test_round.gd odds()"
+    },
+    {
+      "claim": "Maud likes to be right, Olaf doubts early, Rita tells tall stories",
+      "build_evidence": "scripts/seat.gd TEMPER",
+      "test_evidence": "tests/test_round.gd games()"
+    },
+    {
+      "claim": "The log book counts whose claims were too big and every die",
+      "build_evidence": "scripts/save.gd logged(); scripts/result_sheet.gd",
+      "test_evidence": "tests/test_flow.gd log_book()"
+    },
+    {
+      "claim": "All dice are rolled before anybody speaks; the others know only their own",
+      "build_evidence": "scripts/round.gd throw(); scripts/seat.gd view()",
+      "test_evidence": "tests/test_round.gd rolls(), others(); tests/test_flow.gd fair_play()"
+    },
+    {
+      "claim": "The hint says how many times in 100 a claim is right",
+      "build_evidence": "scripts/main.gd on_hint(); scripts/seat.gd advise(); scripts/odds.gd",
+      "test_evidence": "tests/test_round.gd odds(), advice(); tests/test_flow.gd hints()"
+    },
+    {
+      "claim": "Ones and Exactly can be switched off",
+      "build_evidence": "scripts/round.gd; scripts/sheets.gd",
+      "test_evidence": "tests/test_menu_links.gd test_choices()"
+    },
+    {
+      "claim": "Out of dice is the end of the game",
+      "build_evidence": "scripts/round.gd is_over()",
+      "test_evidence": "tests/test_flow.gd end_of_game()"
+    },
+    {
+      "claim": "The game is saved",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd coming_back(); tests/test_save.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

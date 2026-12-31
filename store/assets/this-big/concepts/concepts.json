@@ -1,0 +1,65 @@
+{
+ "rules": "No words, letters, numerals, logo, watermark, border, frame or phone. No alcohol, no money, no coins, no smoking. Dice have only round pips in the usual arrangement. No transparency. Original composition, no resemblance to an existing game, brand or artist's work. Style: hand-pulled linocut print on warm oat paper, bold carved black-green lines, visible gouge marks, three flat inks only: deep bottle green-black, salmon red and pale sea green on oat paper. Slight ink texture.",
+ "images": [
+  {
+   "id": "icon-a",
+   "size": "square 1024x1024, full bleed app icon, square corners",
+   "brief": "One enamel mug turned upside down, seen from the front, and out from under its rim sticks a very long comical salmon-red fish that curls round the mug because it is far too big to hide. Fills 80 percent of the picture. Flat salmon-free pale sea green background. Very strong simple silhouette that reads at 60 pixels."
+  },
+  {
+   "id": "icon-b",
+   "size": "square 1024x1024, full bleed app icon, square corners",
+   "brief": "A big salmon-red fish with a sly smile balances one large oat-white die with five round pips on its nose. Deep bottle green background with a few carved wave lines. Very bold simple shapes, reads at 60 pixels."
+  },
+  {
+   "id": "maud",
+   "size": "square 1024x1024",
+   "brief": "Portrait bust of an old fisherwoman in her seventies, round face, white bun, oilskin coat with collar, calm honest eyes, a small smile. Looks straight at us. Plain pale sea green background, the head fills most of the picture, centred, simple enough to read at 42 pixels."
+  },
+  {
+   "id": "olaf",
+   "size": "square 1024x1024",
+   "brief": "Portrait bust of a stout bearded fisherman in his fifties, knitted cap in salmon red, thick eyebrows, one eyebrow raised in doubt. Looks at us. Plain oat paper background, the head fills most of the picture, centred, simple enough to read at 42 pixels."
+  },
+  {
+   "id": "rita",
+   "size": "square 1024x1024",
+   "brief": "Portrait bust of a woman in her forties with a short dark bob, a striped sweater and a crooked grin that gives away that she is telling a tall story, one eye almost winking. Plain salmon red background, the head fills most of the picture, centred, simple enough to read at 42 pixels."
+  },
+  {
+   "id": "table-day",
+   "size": "portrait 1024x1536",
+   "brief": "Background for a dice game, seen from exactly above: the scrubbed planks of a fishing hut table, printed as a very quiet linocut in oat and slightly darker oat, only fine wood grain lines, very low contrast, almost empty. Only in the two top corners a little coil of rope and a cork float are cut off by the edge. At least 88 percent is calm and light. For this picture use only two close tones plus a hint of sea green."
+  },
+  {
+   "id": "table-dusk",
+   "size": "portrait 1024x1536",
+   "brief": "Background for a dice game, seen from exactly above: the scrubbed planks of a fishing hut table at night, printed as a very quiet linocut in deep bottle green and slightly lighter bottle green, only fine wood grain lines, very low contrast, almost empty. Only in the two top corners a little coil of rope and a cork float are cut off by the edge. At least 88 percent is calm and dark. For this picture use only two close dark tones."
+  },
+  {
+   "id": "header-a",
+   "size": "extra-wide cinematic landscape, about 2.4 to 1, largest size available",
+   "brief": "A fishing hut at the edge of a grey-green sea. In the exact middle, inside the central 40 percent of the width and 38 percent of the height, a small old fisherwoman in oilskin at a wooden table stretches both arms wide to show how big the fish was, an upside-down enamel mug and two dice before her. Behind her on the horizon, as part of the calm background, the giant shadow of a fish as long as the whole picture lies under the water. Left and right only sea, waves, a boat, gulls."
+  },
+  {
+   "id": "header-b",
+   "size": "extra-wide cinematic landscape, about 2.4 to 1, largest size available",
+   "brief": "In the exact middle, inside the central 40 percent of the width and 38 percent of the height, three upside-down enamel mugs stand on a plank table and a salmon-red fish pokes its head out from under the left one and its tail out from under the right one, as if one enormous fish were hiding under all three. Two oat-white dice beside them. Left and right only calm atmosphere: plank table, ropes, cork floats, a window with a grey-green sea."
+  },
+  {
+   "id": "search-a",
+   "size": "landscape 1536x1024, largest size available",
+   "brief": "At one glance a game of bluff with dice. In the exact middle, filling the central 56 percent of the width and 40 percent of the height, a hand-free scene: an enamel mug has just been lifted off five oat-white dice, tilted in the air above them, and beside it a sly fisherwoman with a crooked grin and a bearded man with a raised eyebrow look at the dice across the table. Around them calm pale sea green with a few carved wave lines."
+  },
+  {
+   "id": "search-b",
+   "size": "landscape 1536x1024, largest size available",
+   "brief": "In the exact middle, filling the central 56 percent of the width and 40 percent of the height: a very long salmon-red fish lies on a wooden measuring board, held at the nose by an old fisherwoman with a proud face and at the tail by a bearded fisherman with a doubting face, and in front of it five oat-white dice with round pips and one upside-down enamel mug. Around them calm oat paper and a few carved waves."
+  },
+  {
+   "id": "play-a",
+   "size": "landscape, about 2 to 1, largest size available",
+   "brief": "On the right half an upside-down enamel mug with a long salmon-red fish sticking out from under it and three oat-white dice with round pips. The left half is quiet deep bottle green with a few carved wave lines, with room for a title to be added later."
+  }
+ ]
+}

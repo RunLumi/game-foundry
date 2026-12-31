@@ -1289,6 +1289,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "لعبة أحجية صور مجانية تعمل بلا إنترنت، على غرار الأحاجي الخشبية المنشورة يدويًا نحو عام 1910."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "نرد الخداع"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "لعبة نرد الخداع مجانية وبلا إنترنت، لشخص واحد ضد لاعب إلى ثلاثة لاعبين يديرهم الحاسوب."
   }
  }
 }
