@@ -7,18 +7,18 @@
   "commit": null,
   "stage": "built",
   "demand_validated": false,
-  "updated_at": "2026-12-31T20:45:00+07:00",
+  "updated_at": "2027-01-01T01:29:00+07:00",
   "stores": {
     "app_store": {
       "status": "not_started",
       "published": false,
-      "store_id": null,
+      "store_id": "6854802708",
       "reason_code": "gate_failed",
-      "reason": "No App Store record and no signed build yet: the commit needs green CI first. Bundle ID and App Store profile are registered.",
-      "next_action": "After green CI: build and sign that commit, create the record, upload, set App Privacy, add both banners, submit.",
+      "reason": "No signed build yet: the commit needs green CI first. An empty App Store Connect record (Apple ID 6854802708) exists since 2027-01-01; bundle ID and App Store profile are registered.",
+      "next_action": "After green CI: build and sign that commit, upload, set App Privacy, add both banners, submit.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-01T01:29:00+07:00"
     },
     "google_play": {
       "status": "not_started",
