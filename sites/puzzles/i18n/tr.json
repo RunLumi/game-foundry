@@ -1320,6 +1320,14 @@
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "1910 dolaylarında elle kesilen ahşap yapbozlardan esinlenen ücretsiz, çevrimdışı bir yapboz oyunu."
   },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Yalancı zarı"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Bir kişinin bir ila üç bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı yalancı zarı oyunu."
+  },
   "game.wake-the-cat.type": {
    "en": "Mirror and light beam puzzle",
    "text": "Ayna ve ışık bulmacası"

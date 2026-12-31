@@ -1290,6 +1290,14 @@
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "लगभग 1910 की हाथ से काटी गई लकड़ी की पहेलियों जैसा मुफ़्त, ऑफ़लाइन जिगसॉ गेम।"
   },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "ब्लफ़ वाला पासा खेल"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "एक व्यक्ति के लिए मुफ़्त, ऑफ़लाइन ब्लफ़ वाला पासा खेल, एक से तीन कंप्यूटर खिलाड़ियों के ख़िलाफ़।"
+  },
   "game.wake-the-cat.type": {
    "en": "Mirror and light beam puzzle",
    "text": "दर्पण और प्रकाश किरण पहेली"

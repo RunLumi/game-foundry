@@ -1329,6 +1329,14 @@
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Ein kostenloses Offline-Puzzle nach dem Vorbild der handgesägten Holzpuzzles um 1910."
   },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Lügenwürfeln"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Ein kostenloses Lügenwürfeln, offline, für eine Person gegen einen bis drei Computerspieler."
+  },
   "game.wake-the-cat.type": {
    "en": "Mirror and light beam puzzle",
    "text": "Spiegel- und Lichtstrahlrätsel"

@@ -2788,6 +2788,43 @@ Questions:
 - Can I tell the sides apart without colour? Yes. Each side's tokens carry their own mark: a ring, a bar, a dot or a diamond.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### This Big (Liar's dice)
+
+URL: https://runlumi.app/games/this-big/
+Available: not available to download yet
+
+This Big is a free, offline game of liar's dice for one person against one to three computer players. Everybody rolls five dice under a mug and claims how many dice of one number are on the whole table. The claim is drawn as a fish on a ruler as long as all the dice. A hint gives the odds, and a log book counts whose claims were too big. No coins, betting, ads or account.
+
+How to play:
+1. Everybody rolls under a mug. You see only your own dice.
+2. Claim how many dice of one number are on the whole table.
+3. The next claim must be bigger: more dice, or as many of a higher number.
+4. If you do not believe a claim, doubt it. The mugs go up and the dice are counted.
+5. Too few dice: whoever claimed loses one. Enough: whoever doubted does. The last one with dice wins.
+
+What do ones do? Ones count as every number, and then cannot be claimed for themselves. You can switch this off in the menu.
+
+What does Exactly mean? You say the claim is right to the die. If it is, all others lose a die. If not, you lose one. You can switch this call off.
+
+What happens when I am out of dice? The game is over. You do not have to watch the others finish.
+
+Tips:
+- With ones wild, about a third of the dice you cannot see count for any number from two to six.
+- Look at the log book: Rita's claims are too big more often than Maud's.
+- A claim just past the tinted part of the board is a fair one to doubt.
+
+Questions:
+- Is This Big free? This Big will be free. There are no ads, no in-app purchases and no subscription.
+- Does This Big work offline? Yes. This Big plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play This Big on? This Big is not available to download yet.
+- Does This Big collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. This Big has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in This Big? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can I play against other people? No. This Big is for one person against computer players.
+- Do the computer players see my dice? No. Each is given its own dice, the number of dice everybody has, and what was claimed.
+- Is there betting or money in the game? No. Players lose dice, nothing else. There are no coins and no prizes.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Turncoat Shogi (Shogi)
 
 URL: https://runlumi.app/games/turncoat-shogi/

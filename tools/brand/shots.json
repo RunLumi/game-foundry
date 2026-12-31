@@ -1383,6 +1383,16 @@
     "Larger text, high contrast"
    ]
   ],
+  "this-big": [
+    ["day+tale", "Somebody is exaggerating"],
+    ["day+opened", "Doubt it, and count the dice"],
+    ["day+hint", "A hint in plain numbers"],
+    ["day+full", "Three faces to read"],
+    ["day+log", "See whose fish were too big"],
+    ["day+exact", "Or call it to the die"],
+    ["dusk+full", "No coins, no ads, offline"],
+    ["day+mid+bigtext", "Larger text built in"]
+  ],
   "wake-the-cat": [
     ["day+room118done", "Wake the cat with sunlight"],
     ["day+room149m2", "Bend the light with mirrors"],

@@ -1294,6 +1294,14 @@
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "1910年ごろの手びき木製ジグソーを手本にした、無料でオフラインのジグソーパズル。"
   },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "ブラフダイス"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "1人で1〜3人のコンピュータープレイヤーと対戦する、無料でオフラインのブラフダイスです。"
+  },
   "game.wake-the-cat.type": {
    "en": "Mirror and light beam puzzle",
    "text": "鏡と光線のパズル"

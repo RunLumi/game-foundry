@@ -4,21 +4,21 @@
   "bundle_id": "com.streamentry.wakethecat",
   "version": "1.0.0",
   "build": "1",
-  "commit": "7931760ee4b1c434d642549ce1524388e9f5118d",
+  "commit": "bef24b516a0d3eb0be9eac342153adfc76e0b69c",
   "stage": "built",
   "demand_validated": false,
-  "updated_at": "2027-01-01T05:05:00+07:00",
+  "updated_at": "2027-01-01T05:25:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "uploaded",
       "published": false,
       "store_id": "6854855551",
       "reason_code": "gate_failed",
-      "reason": "Not submitted yet: record 6854855551 created on 2027-01-01 with text in 38 locales and eight pictures; both App Store banners are missing. Codex image generation answered at 04:29: \"Your workspace is out of credits.\"",
-      "next_action": "Make both banners when Codex has credits again, upload the signed build, publish App Privacy and submit.",
+      "reason": "Build 1 from bef24b516 (CI 8 of 8) uploaded at 05:19; text in 38 locales, eight pictures and App Privacy are in place. Not submitted: both App Store banners are missing, and the owner's rule makes them a gate. Codex image generation answered: \"Your workspace is out of credits.\"",
+      "next_action": "Make both banners with Codex when it has credits, then submit build 1.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-01T05:10:00+07:00"
+      "checked_at": "2027-01-01T05:19:00+07:00"
     },
     "google_play": {
       "status": "not_started",

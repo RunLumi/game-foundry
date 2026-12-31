@@ -1325,6 +1325,14 @@
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Un puzzle gratuito e offline ispirato ai puzzle di legno segati a mano intorno al 1910."
   },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Dadi del bugiardo"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Un gioco gratuito di dadi del bugiardo, offline, per una persona contro da uno a tre giocatori controllati dal computer."
+  },
   "game.wake-the-cat.type": {
    "en": "Mirror and light beam puzzle",
    "text": "Rompicapo con specchi e raggi di luce"

@@ -1322,6 +1322,14 @@
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Un rompecabezas gratis y sin conexión, inspirado en los de madera cortados a mano hacia 1910."
   },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Dados mentirosos"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Un juego gratuito de dados mentirosos, sin conexión, para una persona contra uno a tres jugadores de la computadora."
+  },
   "game.wake-the-cat.type": {
    "en": "Mirror and light beam puzzle",
    "text": "Rompecabezas de espejos y luz"

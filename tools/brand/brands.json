@@ -942,6 +942,24 @@
     "path": "games/one-path/fonts/Manrope-Variable.ttf"
    }
   },
+  "this-big": {
+    "name": "This Big",
+    "tagline": "Liar's dice, no coins",
+    "icon": "icon-a.png",
+    "bg": "#15302C",
+    "bg2": "#1B4A42",
+    "ink": "#F6EEDD",
+    "muted": "#C5D5CB",
+    "accent": "#E8694B",
+    "display": {
+      "path": "games/this-big/fonts/Oswald-Variable.ttf",
+      "weight": 600
+    },
+    "text": {
+      "path": "games/this-big/fonts/SofiaSans-Variable.ttf",
+      "weight": 700
+    }
+  },
   "wake-the-cat": {
     "name": "Wake the Cat",
     "tagline": "Mirrors and sunlight",

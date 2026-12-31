@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "game_slug": "this-big",
+  "source_commit": "",
+  "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+  "status": "draft — owner review pending",
+  "source_locale": "en-US",
+  "apple": {
+    "name": "This Big: Liar's Dice",
+    "subtitle": "Bluff offline, no ads",
+    "promotional_text": "The claim is a fish, and it grows every time somebody opens their mouth. Play liar's dice offline against Maud, Olaf and Rita. One of them exaggerates.",
+    "description": "Say how big the fish was. Somebody may not believe you.\n\nThis Big is liar's dice for one person: a game of claims, doubt and straight faces, played in a fishing hut against one, two or three others who are not always honest.\n\nHow it goes. Everybody rolls five dice under a mug and looks only at their own. You say how many dice of one number are on the whole table. The next claim must be bigger. When somebody doubts it, the mugs go up and the dice are counted. Whoever was wrong loses a die. The last one with dice wins.\n\nThe claim is a fish. It lies on a measuring board with one mark for every die on the table, and it grows with every claim, so you see at a glance how tall the story has become. The tinted part shows how big it probably is, going by your own dice. You can switch that off.\n\nThree people to read. Maud likes to be right. Olaf doubts early. Rita tells tall stories. The log book counts how often their claims were too big, so you can learn whom to believe.\n\nFair dice. All dice are rolled before anybody speaks, and the others know only their own. The log book also shows how often each number has come up under your mug and theirs.\n\nA hint whenever you want one. It tells you how many times in 100 a claim is right, from what you can see, and what to do about it.\n\nYour rules. Ones count as every number, or only as ones. The call \"Exactly\" can be used or left out.\n\nNo clock and no waiting: when you are out of dice, the game is over, and nobody makes you watch. No ads, no coins, no purchases, no account. Plays offline. Larger text, high contrast, reduced motion and a night look are built in. Menus and help are in 36 languages.\n\nYour game is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.\n\nPlaying against people, online or on one phone, is not in the game. No betting, no prizes.",
+    "keywords": "bluff,dudo,cup,mug,roll,doubt,claim,hint,seniors,classic,board,solo,no wifi,strategy,fishing,calm",
+    "release_notes": "First release.",
+    "support_url": "https://runlumi.app/games/this-big/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "subcategory": "GAMES_BOARD",
+    "review_items": {
+      "purpose": "This Big is an original offline version of the traditional public-domain dice game known as liar's dice, for one person against one to three computer players. The claim is drawn as a fish on a measuring board that is as long as all dice on the table. Players lose dice, never money or points: there is no betting, no currency, no prize and nothing to buy. No ads and no sign-in.",
+      "setup": "no account, login, sample file or configuration. The first launch begins a game: press Claim to say what is set ready, wait for the others, then press Claim or Doubt it. The lamp button gives a hint.",
+      "material": "the portraits, the table and the icon were made for this app with image generation and chosen by us; dice, mugs and the fish are drawn by our code; the short interface sounds are CC0 and the fonts are SIL OFL. No real money, wagering or prizes."
+    }
+  },
+  "google_play": {
+    "title": "This Big: Liar's Dice",
+    "short_description": "Liar's dice against three fishing folk. Bluff, doubt, no coins, no ads. Offline.",
+    "full_description": "Say how big the fish was. Somebody may not believe you.\n\nThis Big is liar's dice for one person: a game of claims, doubt and straight faces, played in a fishing hut against one, two or three others who are not always honest.\n\nHow it goes. Everybody rolls five dice under a mug and looks only at their own. You say how many dice of one number are on the whole table. The next claim must be bigger. When somebody doubts it, the mugs go up and the dice are counted. Whoever was wrong loses a die. The last one with dice wins.\n\nThe claim is a fish. It lies on a measuring board with one mark for every die on the table, and it grows with every claim, so you see at a glance how tall the story has become. The tinted part shows how big it probably is, going by your own dice. You can switch that off.\n\nThree people to read. Maud likes to be right. Olaf doubts early. Rita tells tall stories. The log book counts how often their claims were too big, so you can learn whom to believe.\n\nFair dice. All dice are rolled before anybody speaks, and the others know only their own. The log book also shows how often each number has come up under your mug and theirs.\n\nA hint whenever you want one. It tells you how many times in 100 a claim is right, from what you can see, and what to do about it.\n\nYour rules. Ones count as every number, or only as ones. The call \"Exactly\" can be used or left out.\n\nNo clock and no waiting: when you are out of dice, the game is over, and nobody makes you watch. No ads, no coins, no purchases, no account. Plays offline. Larger text, high contrast, reduced motion and a night look are built in. Menus and help are in 36 languages.\n\nYour game is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.\n\nPlaying against people, online or on one phone, is not in the game. No betting, no prizes.",
+    "support_url": "https://runlumi.app/games/this-big/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "support_email": "hi@mosselora.com"
+  },
+  "release_decisions": {
+    "bundle_id": "com.streamentry.thisbig",
+    "package_id": "com.streamentry.thisbig",
+    "version_name": "1.0.0",
+    "version_code": 1,
+    "price": "free",
+    "territories": "all available",
+    "age_rating": "4+ / Everyone (dice game without betting, currency or prizes; no simulated gambling: nothing is staked or won)",
+    "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+    "category": "Games › Board (primary), Games › Family (secondary)",
+    "automatic_release": "AFTER_APPROVAL",
+    "audience_fit_40_plus": "unknown"
+  },
+  "keyword_status": "targets 'liars dice' and 'liar's dice offline'; rival listings and low reviews read 2027-01-01; no search volume (unknown); demand not validated",
+  "english_review": "not yet reviewed by the account owner"
+}
