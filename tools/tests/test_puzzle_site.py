@@ -491,6 +491,24 @@ class PuzzleSiteTest(unittest.TestCase):
                 self.assertTrue(isinstance(val.get("en"), str) and val["en"].strip(), f"{path.name}:{key}: blank en")
                 self.assertTrue(isinstance(val.get("text"), str) and val["text"].strip(), f"{path.name}:{key}: blank text")
 
+    def test_site_store_live_json_is_valid(self) -> None:
+        data = json.loads((DATA / "store_live.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(data.keys()), {"checked", "country", "developer", "games"})
+        self.assertRegex(data["checked"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertRegex(data["country"], r"^[A-Z]{2}$")
+        for key in ("apple", "google_play"):
+            self.assertTrue(data["developer"].get(key, "").startswith("https://"), f"bad developer {key} URL")
+        games = data["games"]
+        self.assertGreaterEqual(len(games), 86)
+        for slug, entry in games.items():
+            self.assertTrue((ROOT / "games" / slug).is_dir(), f"missing games/{slug}")
+            for store in ("apple", "play"):
+                if store in entry:
+                    self.assertIsInstance(entry[store].get("live"), bool, f"{slug}.{store}.live")
+                    url = entry[store].get("url")
+                    if entry[store]["live"] or url:
+                        self.assertTrue((url or "").startswith("https://"), f"{slug}.{store}.url")
+
 
 if __name__ == "__main__":
     unittest.main()
