@@ -28,8 +28,13 @@ class RunGameTests(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             homes = seen.read_text().split("\n")[:-1]
             self.assertEqual(len(homes), 2)
+            expected_root = str(root)
+            if os.name == "nt":
+                expected_root = subprocess.check_output(
+                    ["bash", "-c", 'cd "$1" && pwd', "_", expected_root], text=True
+                ).strip()
             for home in homes:
-                self.assertTrue(home.startswith(f"{root}/gametests."), home)
+                self.assertTrue(home.startswith(f"{expected_root}/gametests."), home)
                 self.assertNotIn("//", home)
 
     def run_part(self, *part: str, tests: str = "abcd", independent: str = "") -> tuple:

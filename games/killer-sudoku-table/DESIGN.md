@@ -3,10 +3,12 @@
 Skills loaded for this build: `gamedev:puzzle`, `gamedev:game-ui-ux`, `gamedev:godot-ui-control`, `gamedev:game-feel`, `gamedev:procedural-gen`, `gamedev:godot-gdscript-headless-testing`.
 
 ## Why this game exists
-A calm, offline, ad-free, no-timer Killer Sudoku (9x9 with dashed cages and sums) for adults 40+ who already know Sudoku and want the next step up. This is a hypothesis to test with players, not proven demand; Version 1.0.0 is live on the App Store (2026-12); the Play listing is not yet created. The player job: a quiet half hour with a puzzle where every board falls to reasoning, a hint that shows the next deduction and says why in one sentence, and no guessing.
+A calm, offline, ad-free, untimed Killer Sudoku for adults 40+ who know Sudoku and want the real thing: boards with no number given, where the rule of 45 is needed, tools for the reasoning, and hints that say why. This is a hypothesis to test with players, not proven demand.
+
+1.2.0 answers Apple's 4.3(a) rejection of 1.1.0 (2026-12-31: similar to other developers' apps, with only minor differences). The criticism was fair in two measurable ways. The Hard boards gave away 5.7 numbers on average as single-square cages and never needed the rule of 45; and the page was a white grid with dashed lines like every other Killer Sudoku.
 
 ## Fantasy & context
-A sheet of graph paper under a lamp: warm paper, graphite rules, a violet pen for your numbers and cages, a yellow highlighter on the square you are on.
+**A table of inlaid wood.** Every cage is one piece of veneer (maple, ash, cherry, pear, walnut), cut to its outline, its grain running its own way. Brass strips part the nine boxes. The table stands on a dusty blue workshop bench. You solve in petrol ink; a finished cage is polished and gets a brass edge; a finished table catches the light. **The unconventional choice:** the cage outline, the hardest thing to read in every Killer Sudoku, is gone. The material says where a cage ends.
 
 ## First 30 seconds
 The app opens straight into Board 1 (Easy). A lone-number square is lit and the coach line teaches by doing:
@@ -14,15 +16,24 @@ The app opens straight into Board 1 (Easy). A lone-number square is lit and the 
 2. "Pick its number below." (advances when you place a number)
 3. "Groups add up to their corner number." (clears after your next number)
 
-First real move: two taps (lit square, then the number equal to its corner total). Board 1 has a dozen single-square groups, so the first fill is fast; the first board finishes in a minute or two. Signature moment: the solved sheet with a drawn violet seal and a tick, then "Next board". No splash, streaks, timers, currency or ads.
+The Expert book opens with one line: "No numbers given. Every row adds up to 45." Then: "Draw along a row to add up its cages."
+
+First real move: two taps (lit square, then the number equal to its corner total). Board 1 has a dozen single-square groups, so the first fill is fast; the first board finishes in a minute or two. Signature moment: light runs over the finished table (1.1 s), then the solved sheet with "Next board". No splash, streaks, timers, currency or ads.
 
 ## Core loop & pacing
-Tap a square, tap a number (the same number again clears it). Notes turns the pad into pencil marks. Undo and Redo are unlimited and saved with the board. Hint lights the next deduction (target square with a double frame, the squares involved in yellow); tapping Hint again fills it. Cage sums (a setting, on by default) puts the digit sets that still fit the selected square's cage on the status line, without solving anything. Nothing is timed.
+Tap a square, tap a number (the same number again clears it). Notes turns the pad into pencil marks. Undo and Redo are unlimited and saved with the board. Hint lights the next deduction (target square with a double frame, the squares involved in yellow); tapping Hint again fills it. **The set tray** (setting "Cage sums", on by default) lays out every number set that fits the selected square's cage. Tap a set to cross it out: the marks are the player's own, never judged, saved and undone like any move. A short stroke on a number key says that the number is in no set still open; the key keeps working. Nothing is timed.
 
-Rules as built (standard Killer Sudoku): each row, column and 3x3 box holds 1 to 9 once; each dashed cage holds different digits that add up to its corner total. Single-square cages are allowed (the total is the number). Placing a number clears that digit from the notes of its row, column, box and cage; Undo brings them back. Check as I go (a setting, off by default) slashes a wrong number immediately; with it off, a full board that is not right slashes the wrong numbers once.
+Rules as built (standard Killer Sudoku): each row, column and 3x3 box holds 1 to 9 once; each cage holds different digits that add up to its corner total. Single-square cages are allowed (the total is the number). Placing a number clears that digit from the notes of its row, column, box and cage; Undo brings them back. Check as I go (a setting, off by default) slashes a wrong number immediately; with it off, a full board that is not right slashes the wrong numbers once.
 
 ### Today's board
 One shared Medium board per local date, from the same generator and seed rule everywhere (a hash of the date text), so everyone on a day gets the same puzzle. It opens from the first button on the Boards sheet and has its own undo, redo, notes and progress. Playing it never changes the journey's board number, solved boards or progress. Solving it records the day for a calm streak that forgives one missed day; the solved sheet then offers "Back to the journey". The Boards sheet shows one calm status line near the button and no countdown, reminder or guilt message.
+
+### Expert
+300 boards without a single given number (`data/expert.json`), after which the book starts again with each board turned, mirrored or counted down (every d becomes 10 - d).
+- **Dealt by** `dev/expert_gen.c`: random cages of 2 to 5 squares, re-dealt around open squares until the reasons below finish the board; a second, plain search proves the one answer; boards that can do without the rule of 45 are dropped. `dev/pick_expert.py` takes 300 of 1,580 by effort (71 to 356, climbing) and `--verify` checks them without the game's code. **Never re-deal after release:** saves belong to these boards.
+- **The 45 ruler** (`scripts/ruler.gd`): draw a finger along a row, a column or a box. The rest of the table dims, the squares the sum is for get a double frame, and the status line shows the arithmetic in figures: "45 − 31 − 6 = 8". It picks the side with fewer open squares (inside, or sticking out) and never looks at the solution. Works in Cages too.
+- **Hints** (`scripts/expert.gd`): a number, or numbers to cross out in red. Reasons for a number: last square of a cage, last number for a square, last place in a row/column/box, the rule of 45. Reasons to cross out: no set fits, the squares left by the rule of 45, a cage that must hold a number, a number tied to a few squares, two or three squares that share their numbers. `plan()` widens round by round to the nearest number and drops every step it does not need. The second tap crosses the numbers out and pencils in what is left; one undo takes both back.
+- **Labels:** Easy, Medium and Hard are a hundred boards each, relative to this book.
 
 ### Dots and Operators
 Two more ways to play on the same sheet, for the same player: someone who likes a 9x9 grid, pencil notes and a reason for every number. They replace two rejected small games (Kropki Pairs and Cage Hearth) with full-size boards; see `docs/decisions/2026-12-23-merge-spam-rejected-games.md`. The rules came over, the boards did not.
@@ -34,7 +45,7 @@ Two more ways to play on the same sheet, for the same player: someone who likes 
 - Today's board stays a Cages board. Leaving it returns to the mode the player came from.
 
 ### Milestones
-Badges for boards solved on this device, in any mode, at 10, 25, 50, 100 and 150, and for all 180 boards. A player who earned Every Board when the game had 60 boards keeps it. A new badge adds one line to the solved sheet with a small drawn seal; the Boards sheet shows the badges earned and the next goal. Badges are never lost. Boards solved before milestones existed are credited without a popup.
+Badges for boards solved on this device, in any mode, at 10, 25, 50, 100, 150 and 200, and for all 480 boards. A player who earned Every Board when the game had 60 or 180 boards keeps it. A new badge adds one line to the solved sheet with a small drawn seal; the Boards sheet shows the badges earned and the next goal. Badges are never lost. Boards solved before milestones existed are credited without a popup.
 
 ## The puzzles
 - `scripts/generator.gd`: seeded (same seed, difficulty and ramp give the same board). Deals a random grid, deals cages from a size mix per difficulty, then runs a local search that re-deals the cages around open cells until the solver's own propagation (cage sums, singles) fills the whole board. That proves one solution, and also that logic alone finishes it, so a hint always exists. Cost charges extra for given (single-square) cages.
@@ -51,24 +62,22 @@ Badges for boards solved on this device, in any mode, at 10, 25, 50, 100 and 150
 ## Visual system
 | Token | Hex | Use |
 | --- | --- | --- |
-| PAPER | #F1EEE5 | page |
-| PAPER_DEEP | #E4DFD0 | tool keys, sheet wells |
-| CELL | #FBF9F2 | board squares, number keys |
-| INK | #1D2327 | sums, rules, text |
-| INK_SOFT | #565D62 | secondary text, pencil notes |
-| VIOLET | #4A3FA6 | your numbers, cage outlines, primary keys |
-| VIOLET_DEEP | #2F2680 | pressed keys, selected-square frame |
-| VIOLET_TINT | #E3E0F2 | row, column and box of the selected square |
-| HILITE | #F7DE5A | selected square (highlighter) |
-| HILITE_SOFT | #FBEEA6 | squares a hint is about |
-| RED / RED_TINT | #B3261E / #F6DAD6 | a number that does not fit |
+| PAPER / PAPER_DEEP | #D3E0E4 / #BCCED5 | the bench: page, sheets, tool keys |
+| CELL | #FCF8EE | number keys, set chips |
+| INK / INK_SOFT | #17120E / #33444D | totals, text |
+| PEN / PEN_DEEP | #0F3D5C / #082638 | your numbers, primary keys, frames |
+| HILITE / HILITE_SOFT | #FFE57A / #FFF3C4 | selected square, squares a hint is about |
+| RED / RED_TINT | #A01912 / #FBE3DD | a wrong number, a number to cross out |
+| SEAM / BRASS / FRAME | #2E1B10 / #D8AE4E / #4A2E1D | cuts, strips, the table's edge |
+
+Veneers: `dev/make_veneers.py` draws them (no photographs); the darkest pixel keeps a luminance of 0.40, so ink and pen stay above 4.5:1 on every wood (`tests/test_expert_play.gd`). `scripts/wood.gd` gives touching cages different woods; High contrast replaces wood by white and greys with black cuts.
 
 Contrast is checked live by `tests/test_contrast.gd`, also with High contrast on (the board switches to pure black ink and outlines). Type: **Literata Bold** (title, numbers, number keys) + **Manrope** 500/800 (sums, labels, buttons), both OFL variable fonts in `fonts/`, pinned to a fixed weight by `Look.font`. Pairing not used by another catalog title.
 
-Marks, never colour alone: a cage is a dashed outline with its total in the top-left corner (16 px, 18 px with Larger text); the selected square is a heavy frame as well as yellow; a hint target has a double frame; another square holding the same number gets a ring; a wrong number is slashed as well as red; a number-pad key shows a ring (the square holds it), a dot (it is a pencil note there) or a tick (all nine placed); Notes shows a dot when on. Every control carries an accessibility name; the board describes the selected square ("Row 4, column 4. Empty. Cage total 17.").
+Marks, never color alone: a cage is one piece of wood inside a dark cut, its total in the top-left corner (16 px, 18 px with Larger text); a finished cage has a brass edge and a band of light; the selected square is a heavy frame as well as yellow; a hint target has a double frame; another square holding the same number gets a ring; a wrong number is slashed as well as red; a number-pad key shows a ring (the square holds it), a dot (it is a pencil note there) or a tick (all nine placed); Notes shows a dot when on. Every control carries an accessibility name; the board describes the selected square ("Row 4, column 4. Empty. Cage total 17.").
 
 ## Layout
-Header (title, board label, "?" 48 px, Menu), the board (as wide as the screen, square), one status line, Undo / Redo / Notes / Hint (icon above a label), then the number pad in two rows of five (1 to 5, 6 to 9 and Erase), all at least 52 px tall. The pad sits at the bottom for thumb reach. At 375x667 the board is 359 px wide (cells 39.9 px) and everything fits; wide windows cap the board at 640 px. Phone landscape scrolls vertically (the board keeps a 270 px minimum).
+Header (book, board label, three round keys: books, "?", Menu), the table (as wide as the screen), one strip shared by the status line and the set tray, Undo / Redo / Notes / Hint, the number pad in two rows. The tray and a long status line are never needed together, so the board never moves. The page is laid out for 414 x 736 and grows; at 375x667 everything is drawn at 91 % (74 % before 1.2.0). The books moved from tabs on the page into the books sheet.
 
 ## Motion language
 | Event | Motion | Reduce motion |
@@ -76,7 +85,8 @@ Header (title, board label, "?" 48 px, Menu), the board (as wide as the screen, 
 | Place a number | digit pops in 0.18 s | none |
 | Key / tool press | short press squash | none |
 | Sheet opens | 0.18 s fade | none |
-| Solved | confetti burst and seal | none |
+| Cage finished | light runs over the piece, 0.6 s | none |
+| Solved | light runs over the table, 1.1 s, then the sheet and confetti | none, sheet at once |
 
 ## Audio direction
 Kit sounds: soft tap, a place sound, a low error tone, a flourish for a solved board. Sound and Vibration switches are in the menu.
@@ -88,7 +98,7 @@ Short, plain, adult. The status line holds at most 10 words ("34 of 81 filled.",
 16 px text floor (board totals included), Larger text, High contrast, Reduce motion, 44 pt or larger buttons (the number pad and tools are 52 to 60 px), safe-area insets, undo and redo, keyboard play (arrows, Tab, Enter), a Cage sums switch in the menu, and a "?" sheet with the rules in three drawn steps, a key to every mark and tool, and "Why?" for the last hint.
 
 ## Languages
-Menus, rules, help, hints, coach lines and accessibility names come from `i18n/ui/<locale>.json` (75 locales, 121 strings), built into `i18n/strings.csv` by `tools/i18n_build.py`. The menu has a Language row ("Device language" first, then native names); the choice is saved with the game. Non-Latin scripts use device fonts with explicit fallbacks; Chinese uses bundled Noto Sans SC/TC subsets made by `tools/make_cjk_fonts.py` (OFL). Every translation is a machine draft, native review pending. Known gap: row/column/box names drop into hint sentences without grammatical case, which reads awkwardly in languages with noun cases or gender (for example bg, cs, et, fi, it, lt, ru, sv). `tests/test_locales.gd` checks every locale for missing keys, English leakage, overflow at 375x667 and 414x896 (Larger text on and off) and glyph coverage.
+Menus, rules, help, hints, coach lines and accessibility names come from `i18n/ui/<locale>.json` (75 locales, 172 strings), built into `i18n/strings.csv` by `tools/i18n_build.py`. The menu has a Language row ("Device language" first, then native names); the choice is saved with the game. Non-Latin scripts use device fonts with explicit fallbacks; Chinese uses bundled Noto Sans SC/TC subsets made by `tools/make_cjk_fonts.py` (OFL). Every translation is a machine draft, native review pending. Known gap: row/column/box names drop into hint sentences without grammatical case, which reads awkwardly in languages with noun cases or gender (for example bg, cs, et, fi, it, lt, ru, sv). `tests/test_locales.gd` checks every locale for missing keys, English leakage, overflow at 375x667 and 414x896 (Larger text on and off) and glyph coverage.
 
 ## Events
 | Event | Trigger | Feedback |
@@ -100,18 +110,24 @@ Menus, rules, help, hints, coach lines and accessibility names come from `i18n/u
 | Wrong number | Check as I go, or a full wrong board | slash and red |
 | Hint (1st tap) | Hint | double frame and lit squares, "Why?" in the help sheet |
 | Hint (2nd tap) | Hint again | fills the number |
+| Set crossed out | tap on a set | red stroke, pad marks change |
+| Ruler | finger along a row, column or box | rest dims, squares framed, sum in figures |
 | Undo / Redo | tool keys | previous or next state, notes included |
 | Board solved | last correct number | seal, solve sound, solved sheet; milestone line at 10/25/50 and all 60 |
 | Today's board solved | last correct number | solved sheet with "Back to the journey" |
 | Language changed | Menu > Language | screen rebuilt in the new language |
 
 ## Known limits
+- 1.2.0 has not run on any phone. No player has seen it. No rival was played side by side.
+- Return nudges and a backup or export of progress are still missing (`AGENTS.md` asks for both).
 - Dots and Operators have not been played by anyone outside the build: no device run, no players, no native review of their text. Demand is not validated.
 - The review request is wired on the game's side, but the native iOS and Android plugins are not built, so it never appears yet.
-- The page is laid out 896 units tall and scaled down on short phones. At 375x667 the tabs are 46 pt, but number keys are about 42 pt and corner totals about 12 pt. This was so before the modes.
 - Boards after number 60 are dealt when opened: up to about 1 s on an M4 Mac, longer on an old phone (not measured).
 - Every Easy Dots board uses the simplest reasoning step only; they differ by how many numbers they start with.
-- Pencil notes are drawn at about 10 to 11 px (nine of them share a 40 px square), below the 16 px floor that every other text meets. The selected square's notes are echoed as dots on the number pad.
+- Pencil notes are 12 to 13 px (10 to 11 before 1.2.0), below the 16 px floor every other text meets.
+- On the smallest phones a square is about 37 pt. In Burmese with Larger text it is about 32 pt there.
+- The ruler needs a finger or a mouse: it cannot be used with the keyboard or a screen reader. Hints name the same sums in words.
+- The first number of a few Expert boards needs a line of thought of up to 29 steps.
 - The 81 squares are one drawn control, not 81 buttons: squares are 40 pt wide at 375, under the 44 pt button floor, and a screen reader hears the selected square's description but cannot step square by square.
 - Difficulty is a hardness score (cage sizes, given squares, hidden-single and combination steps) tuned on generated boards; Hard is harder than Easy on average but all boards fall to the same logic, none needs the 45 rule or a guess.
 - Not benchmarked against a competitor, not tested on a real device or with players. Age fit is not validated.

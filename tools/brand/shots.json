@@ -866,39 +866,15 @@
   ]
  ],
  "killer-sudoku-table": [
-  [
-   "launch",
-   "No timer, no ads"
+   ["expert", "Every cage is a piece of wood"],
+   ["expert_ruler", "The rule of 45 at your fingertip"],
+   ["expert_sets", "Cross out the sets that fail"],
+   ["expert_hint", "Hints that show the reasoning"],
+   ["expert_boards", "300 Expert boards, none a guess"],
+   ["dots", "Dots: no dot is a clue too"],
+   ["ops", "Operators: + − × ÷ cages"],
+   ["expert_large", "Larger text, no ads, no timer"]
   ],
-  [
-   "dots",
-   "Dots: no dot is a clue too"
-  ],
-  [
-   "ops",
-   "Operators: + − × ÷ cages"
-  ],
-  [
-   "mid",
-   "Cage sums show what fits"
-  ],
-  [
-   "hint",
-   "Hints show the move"
-  ],
-  [
-   "ops_boards",
-   "Sixty boards in each mode"
-  ],
-  [
-   "help",
-   "Rules one tap away"
-  ],
-  [
-   "win",
-   "Solve the cages"
-  ]
- ],
  "nonogram-canvas": [
   [
    "solved",

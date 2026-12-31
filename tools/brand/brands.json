@@ -595,13 +595,13 @@
   },
   "killer-sudoku-table": {
     "name": "Killer Sudoku Table",
-    "tagline": "Killer Sudoku, no ads or timer",
-    "icon": "icon-v1.png",
-    "bg": "#2F2680",
-    "bg2": "#1F1A5C",
-    "ink": "#F1EEE5",
-    "muted": "#CFCAEA",
-    "accent": "#F7DE5A",
+    "tagline": "480 boards, no ads or timer",
+    "icon": "icon-v2.png",
+    "bg": "#0F3A50",
+    "bg2": "#0A2838",
+    "ink": "#FFF6E3",
+    "muted": "#CFE0E6",
+    "accent": "#D8AE4E",
     "display": {
       "path": "games/killer-sudoku-table/fonts/Literata-Variable.ttf",
       "weight": 700

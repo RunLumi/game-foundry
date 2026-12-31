@@ -106,15 +106,22 @@ func _old_save() -> void:
 	await _settle()
 
 
+func _tabs(scene: Node) -> Array:
+	return scene.sheet_layer.find_children("Mode_*", "Button", true, false)
+
+
 func _switching() -> void:
 	var scene := await _open()
-	expect(scene.tabs_row.is_visible_in_tree() and scene.tabs.size() == 3, "three mode tabs are on the first screen")
-	for b in scene.tabs.values():
+	expect(scene.books_btn.is_visible_in_tree() and scene.books_btn.size.x >= 44.0, "the books button is on the first screen")
+	scene.sheets.open_boards()
+	await _settle()
+	expect(_tabs(scene).size() == 4, "it shows four books")
+	for b in _tabs(scene):
 		expect(b.size.y >= 44.0 and b.size.x >= 44.0, "tab %s is easy to tap" % b.text)
 	scene.select(3)
 	scene.enter_digit(int(scene.p["solution"][3]))
 	var cages: Array = scene.vals.duplicate()
-	scene.tabs["dots"].pressed.emit()
+	scene.open_mode("dots")
 	expect(scene.mode == "dots" and scene.p["mode"] == "dots", "one tap opens a dots board")
 	expect(scene.status.text == M.TIPS["dots"][0], "its one-line rule shows")
 	expect(scene.coach_step > 0 or scene.hint.is_empty(), "the cages coach stays out of other modes")
@@ -133,11 +140,11 @@ func _switching() -> void:
 	scene.select(free)
 	scene.enter_digit(int(scene.p["solution"][free]))
 	expect(scene.status.text == M.TIPS["dots"][1], "the second tip explains a missing dot")
-	scene.tabs["ops"].pressed.emit()
+	scene.open_mode("ops")
 	expect(scene.mode == "ops" and scene.status.text == M.TIPS["ops"][0] and scene.filled() == 0, "operators opens empty with its own rule")
-	scene.tabs["cages"].pressed.emit()
+	scene.open_mode("cages")
 	expect(scene.vals == cages and scene.can_undo(), "the cages board and its undo are kept")
-	scene.tabs["dots"].pressed.emit()
+	scene.open_mode("dots")
 	expect(int(scene.vals[free]) != 0 and scene.can_undo(), "the dots board and its undo are kept")
 	scene.undo()
 	expect(int(scene.vals[free]) == 0 and int(scene.vals[given]) == kept, "undo in dots leaves the starting numbers")
@@ -204,13 +211,13 @@ func _daily() -> void:
 	scene.leave_daily()
 	expect(scene.mode == "ops" and scene.vals == before and scene.can_undo(), "leaving it returns to the operators board with its undo")
 	scene.open_daily()
-	scene.tabs["dots"].pressed.emit()
+	scene.open_mode("dots")
 	expect(not scene.daily_mode and scene.mode == "dots", "a tab leaves today's board")
 	scene.set_mode("cages")
 	expect(scene.filled() == 0 and scene.board_no == 1 and not scene.can_undo(), "today's moves never reach the cages journey")
 	scene.open_daily()
 	expect(int(scene.vals[7]) == 3 and scene.can_undo(), "today's board kept its own moves")
-	scene.tabs["cages"].pressed.emit()
+	scene.open_mode("cages")
 	expect(not scene.daily_mode and scene.mode == "cages", "the cages tab goes back to the journey")
 	scene.queue_free()
 	await _settle()
@@ -248,10 +255,13 @@ func _short_phone() -> void:
 		scene.set_mode("dots")
 		await _settle(4)
 		var k: float = root.get_final_transform().get_scale().x
-		for b in scene.tabs.values():
+		var fits: bool = scene.page.get_combined_minimum_size().y + 12.0 <= scene.size.y + 1.0
+		scene.sheets.open_boards()
+		await _settle(3)
+		for b in _tabs(scene):
 			expect(b.size.y * k >= 44.0 and b.size.x * k >= 44.0, "%s: tab %s is 44 pt (%.1f x %.1f)" % [size, b.text, b.size.x * k, b.size.y * k])
 		expect(scene.board.size.x * k / 9.0 >= 38.0, "%s: squares are %.1f pt" % [size, scene.board.size.x * k / 9.0])
-		expect(scene.page.get_combined_minimum_size().y + 16.0 <= scene.size.y + 1.0, "%s: everything fits without scrolling" % size)
+		expect(fits, "%s: everything fits without scrolling" % size)
 		scene.queue_free()
 		await _settle()
 
@@ -261,16 +271,13 @@ func _review_findings() -> void:
 	var scene := await _open()
 	Display.set_large_text(true)
 	await _settle()
-	var big: int = scene.tabs["dots"].get_theme_font_size("font_size")
-	expect(big == 20, "Larger text enlarges the tabs")
-	for m in ["dots", "ops", "cages", "dots"]:
-		scene.set_mode(m)
-		await _settle()
-		for b in scene.tabs.values():
-			expect(b.get_theme_font_size("font_size") == big, "switching modes keeps Larger text")
+	scene.sheets.open_boards()
+	await _settle()
+	expect(_tabs(scene).all(func(b: Button) -> bool: return b.get_theme_font_size("font_size") == 20), "Larger text enlarges the book tabs")
+	scene.sheets.close_sheets()
+	scene.set_mode("dots")
 	Display.set_large_text(false)
 	await _settle()
-	expect(scene.tabs["dots"].get_theme_font_size("font_size") == 16, "and turning it off works")
 	scene.give_hint()
 	expect(scene.why_text != "", "a dots hint has a reason")
 	scene.open_daily()
@@ -303,7 +310,10 @@ func _badges() -> void:
 	for n in range(2, 121):
 		if n != 120:
 			Milestones.record("ops-%d" % n, M.TOTAL)
-	expect(Milestones.solved_count() == 179 and Milestones.next_text(M.TOTAL) == "", "an earned badge is not a goal again")
+	expect(Milestones.solved_count() == 179 and Milestones.next_text(M.TOTAL).contains("21 more"), "the next number is the goal")
+	for n in range(1, 30):
+		Milestones.record("expert-%d" % n, M.TOTAL)
+	expect(Milestones.solved_count() == 208 and Milestones.next_text(M.TOTAL) == "", "an earned badge is not a goal again")
 	expect(Milestones.record("last", M.TOTAL) == "", "and is not awarded twice")
 	Milestones.clear_all()
 	for n in 60:

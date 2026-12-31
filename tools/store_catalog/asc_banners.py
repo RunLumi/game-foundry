@@ -94,17 +94,24 @@ def main(argv: list[str]) -> None:
     if len(argv) < 2 or argv[0] not in ("upload", "status", "submit"):
         raise SystemExit(__doc__)
     command, app_id, rest = argv[0], argv[1], argv[2:]
+    failed: list[str] = []
     if command == "upload":
         if not rest:
             raise SystemExit(__doc__)
         for made in [upload(app_id, Path(p)) for p in rest]:
-            print(describe(wait_processed(made["id"])))
+            image = wait_processed(made["id"])
+            print(describe(image))
+            state = image["attributes"]["state"]
+            if state != "PREPARE_FOR_SUBMISSION":
+                failed.append(f"{image['id']} ({state})")
     elif command == "submit":
         if not rest:
             raise SystemExit(__doc__)
         print(submit(app_id, rest))
     for image in library_images(app_id):
         print("library:", describe(image))
+    if failed:
+        raise SystemExit(f"upload did not reach PREPARE_FOR_SUBMISSION: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

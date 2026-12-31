@@ -3,7 +3,7 @@ extends SceneTree
 ## it shows the rules in three drawn steps and a key that explains every mark on the board
 ## and every tool; "Why?" says no hint yet, then explains the last hint; Close hides the sheet
 ## and gives focus back to the Help button.
-const KEY_TEXTS := ["Dashed outline", "Yellow square", "Tinted row", "Ring", "pencil notes", "Slash", "Double frame", "Hint", "Notes", "Undo", "Erase"]
+const KEY_TEXTS := ["Piece of wood", "Number sets", "Short stroke", "Brass edge", "Yellow square", "Tinted row", "Ring", "pencil notes", "Slash", "Double frame", "Hint", "Notes", "Undo", "Erase"]
 const NO_HINT := "No hint used yet."
 const SAVE := "user://killer_sudoku_v1.json"
 var checks := 0

@@ -1,7 +1,9 @@
 """Validate exported App Store banners (AGENTS.md 2026-12-31) and asc_banners.py guards."""
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import struct
 import sys
 import tempfile
@@ -149,6 +151,81 @@ class AppStoreBannersTests(unittest.TestCase):
         lib_lookups = [p for method, p in calls if method == "GET" and p.endswith("/assetLibrary")]
         self.assertEqual(len(lib_lookups), 1)
         self.assertEqual([m for m, _ in calls if m in ("POST", "PATCH")], ["POST", "PATCH"])
+
+    def test_asc_banners_upload_main_checks_final_state(self) -> None:
+        class FakeImageCtx:
+            format = "PNG"
+            mode = "RGB"
+            info: dict = {}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+        fake_pil = types.ModuleType("PIL")
+        fake_image_mod = types.ModuleType("PIL.Image")
+        fake_image_mod.open = lambda _path: FakeImageCtx()  # type: ignore[attr-defined]
+        fake_pil.Image = fake_image_mod  # type: ignore[attr-defined]
+
+        for final_state, should_fail in (
+            ("PREPARE_FOR_SUBMISSION", False),
+            ("FAILED", True),
+            ("UPLOAD_COMPLETE", True),
+        ):
+            with self.subTest(state=final_state):
+                image_payload = {
+                    "id": "img-new",
+                    "attributes": {
+                        "fileName": "header-3840x1646.png",
+                        "state": final_state,
+                        "imageAsset": {"width": 3840, "height": 1646},
+                        "specId": "HEADER",
+                    },
+                }
+                fake_asc = types.ModuleType("asc_client")
+
+                def fake_get(path: str, payload=image_payload) -> dict:
+                    if path.endswith("/assetLibrary"):
+                        return {"data": {"id": "lib-1"}}
+                    if path == "/v1/appAssetLibraryImages/img-new":
+                        return {"data": payload}
+                    if "filter[category]=CREATIVE_ASSETS" in path:
+                        return {"data": [payload] if any_uploaded else []}
+                    return {"data": []}
+
+                any_uploaded = False
+
+                def fake_post(rtype: str, path: str, attrs: dict, rels: dict) -> dict:
+                    return {"data": {"id": "img-new", "attributes": {"uploadOperations": []}}}
+
+                def fake_patch(rtype: str, path: str, rid: str, attrs: dict) -> dict:
+                    nonlocal any_uploaded
+                    any_uploaded = True
+                    return {"data": {"id": rid, "attributes": {"state": "UPLOAD_COMPLETE"}}}
+
+                fake_asc.get = fake_get  # type: ignore[attr-defined]
+                fake_asc.post = fake_post  # type: ignore[attr-defined]
+                fake_asc.patch = fake_patch  # type: ignore[attr-defined]
+                fake_asc.rel = lambda t, i: {"data": {"type": t, "id": i}}  # type: ignore[attr-defined]
+
+                mod = load_asc_banners(fake_asc, fake_pil)
+                out = io.StringIO()
+                with tempfile.TemporaryDirectory() as tmp:
+                    png = Path(tmp) / "header-3840x1646.png"
+                    png.write_bytes(PNG_SIG)
+                    with mock.patch.object(mod.time, "sleep"), contextlib.redirect_stdout(out):
+                        if should_fail:
+                            with self.assertRaises(SystemExit) as ctx:
+                                mod.main(["upload", "123456789", str(png)])
+                            self.assertIn("img-new", str(ctx.exception))
+                            self.assertIn(final_state, str(ctx.exception))
+                        else:
+                            mod.main(["upload", "123456789", str(png)])
+                printed = out.getvalue()
+                self.assertIn(f"img-new header-3840x1646.png {final_state}", printed)
+                self.assertIn("library: img-new header-3840x1646.png", printed)
 
 
 if __name__ == "__main__":

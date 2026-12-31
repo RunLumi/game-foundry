@@ -4,6 +4,7 @@ extends SceneTree
 ## shows the sets for a selected 2+ square cage, hides them with the switch off, falls back to the
 ## count when the placed digit fits no set, and remembers the switch (an old save defaults to on).
 const R = preload("res://scripts/rules.gd")
+const M = preload("res://scripts/modes.gd")
 const SAVE := "user://killer_sudoku_v1.json"
 var checks := 0
 var failures := 0
@@ -128,11 +129,12 @@ func _run() -> void:
 	var total: int = pair[2]
 	scene.coach_step = 3
 	scene.select(a)
-	var want := R.combos_text(total, 2, R.cage_combos(total, 2, []))
-	expect(scene.status.text == want and scene.status.text.begins_with("%d = " % total), "selecting a 2-square cage shows its sets: '%s'" % scene.status.text)
+	var want: Array = M.sets(scene.p, scene.vals, scene.p["cage"][a])
+	expect(want.size() == R.cage_combos(total, 2, []).size() and scene.tray.row.get_child_count() == want.size(), "selecting a 2-square cage puts its sets on the tray")
+	expect(scene.status.text == "%d of 81 filled." % scene.filled(), "the status line keeps the count: '%s'" % scene.status.text)
 	scene.cage_help = false
 	scene.render()
-	expect(scene.status.text == "%d of 81 filled." % scene.filled(), "with Cage sums off the status shows the count: '%s'" % scene.status.text)
+	expect(scene.tray.row.get_child_count() == 0, "with Cage sums off the tray is empty")
 	scene.cage_help = true
 	var digit := -1
 	for d in range(1, 10):
@@ -142,7 +144,7 @@ func _run() -> void:
 	expect(digit > 0, "some digit fits no set of %d in 2" % total)
 	scene.vals[a] = digit
 	scene.select(b)
-	expect(scene.status.text == "%d of 81 filled." % scene.filled(), "a placed digit that fits no set falls back to the count: '%s'" % scene.status.text)
+	expect(scene.tray.row.get_child_count() == 0 and scene.in_play() == R.FULL, "a placed digit that fits no set leaves the tray empty and the pad unmarked")
 	# The switch persists; an old save without the key defaults to on.
 	scene.cage_help = false
 	scene.persist()

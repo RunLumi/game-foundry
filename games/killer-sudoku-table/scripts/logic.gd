@@ -212,9 +212,14 @@ static func _forty_five(p: Dictionary, vals: Array, cells: Array) -> Dictionary:
 		# Outie: cells of the touching cages that lie outside the unit.
 		open = []
 		known = 0
+		var outside := 0
+		var figures := "%d − 45" % touch_sum
 		for c in touch_cells:
 			if in_u.has(c):
 				continue
+			outside += 1
+			if int(vals[c]) != 0:
+				figures += " − %d" % int(vals[c])
 			if int(vals[c]) == 0:
 				open.append(c)
 			else:
@@ -224,7 +229,7 @@ static func _forty_five(p: Dictionary, vals: Array, cells: Array) -> Dictionary:
 			if d2 >= 1 and d2 <= 9:
 				var marks: Array = us[u].duplicate()
 				marks.append(open[0])
-				return _make(open[0], d2, "outie", 2, marks,
+				return _make(open[0], d2, "outie", 2, marks, "%s = %d" % [figures, d2] if outside > 1 else
 					I18n.t("The cages over this %s stick out by one cell, which must be %d.") % [R.unit_name(u), d2])
 	return {}
 
