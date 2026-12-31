@@ -1,175 +1,96 @@
-# Star Atlas — visual and motion system (v0.2, upgrade)
+# Star Atlas: design (1.1.0)
 
 > **Telemetry:** Configured native releases send minimal first-party usage statistics (such as app opens, sessions and active days) to count monthly active installs (a proxy for MAU). Collection is on by default with a Settings off switch; builds without telemetry configuration, Web exports and forks send nothing. No user content is sent. See [Game Foundry telemetry policy](../../docs/TELEMETRY.md).
 
-## 1. Positioning and emotional promise
+## 1. Promise
 
-Star Atlas is a quiet night-sky chart. Each round is a small constellation to map: one star per row, column and lettered region, none touching, on a board of 5 to 8 squares a side. The promise is calm, deliberate satisfaction. The sky is dark and steady; the gold stars are the only things that glow. This is a logic playtest for competent adults, not a treatment or training claim.
+The Queens puzzle on a hand-colored star chart, for adults who like one honest logic puzzle at a time: one queen in every row, column and color, never touching, and never a guess. For adults 40+ (band to test first: 50 to 64, unverified). No timer, no lives, no claims about memory or health.
 
-**Three adjectives:** nocturnal · steady · luminous.
+**Three words:** painted, exact, nocturnal. **Signature moment:** the last queen is placed and night falls: the colors go dark, the borders turn gold, every crown becomes a star, and a line joins them into a constellation. The solved board is the picture on the icon.
 
-**Signature interaction:** a tap places a star that settles with a small overshoot and then keeps a slow, gentle twinkle, so the player can see at a glance which stars are placed. Region boundaries are drawn as thick gold lines, so the lettered regions read as map borders rather than as tiny letters alone.
+**The unusual choice:** the reward is not a prize on top of the board, it is the board itself, seen at night. The row above the board does the same for ten boards: each is a star of a constellation that joins up as boards are done.
 
-## 2. Color tokens
+## 2. Colors
+
+Tokens in `scripts/palette.gd`, checked in `tests/test_colours.gd`.
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `bg` | `#0E1638` | Sky base; background gradient runs `#1E2A5E` (top) to `#0A0F2C` (bottom) |
-| `surface` | `#1C2A5C` | Board cells (region tints vary slightly around this value) |
-| `surface_alt` | `#26366B` | Secondary buttons, cell hover |
-| `surface_hover` | `#30437F` | Hover fill of secondary buttons |
-| `tonal` | `#2E4280` | Undo: the one soft-filled action below the board (ink text on it 8.4 : 1) |
-| `ink` | `#F4F1E6` | Headline, body, status, labels (warm white, not pure white) |
-| `ink_muted` | `#B9C2E0` | Helper text, meta line, navigation text, secondary outlines, dots |
-| `accent` | `#F5D27A` | Pale-gold stars, region outlines, primary button fill, kicker |
-| `accent_ink` | `#0A0F2C` | Text on gold buttons |
-| `success` | `#9FE3B5` | Solved status text (always with the word "stars") |
-| `error` | `#FF9B8A` | Conflict status text (always with the explanation) |
-| `focus` | `#9CC3FF` | Keyboard focus ring, 3 px |
+| `PAGE`, `PAGE_ALT` | `#141C46`, `#26336E` | night page, keys |
+| `WASHES` | nine, `#F39A86` to `#F4F4F0` | one for each region; ink on every one is 7:1 or better |
+| `INK` | `#10163A` | borders, crosses, outlines of crowns |
+| `GOLD`, `CROWN` | `#F5D27A`, `#FFC93F` | board edge, stars, main key; crowns |
+| `NIGHT` | `#1C2A5C` | squares of a solved board |
+| `CREAM`, `MUTED` | `#FFF6E0`, `#BFC8EA` | text on night |
+| `WARN_DEEP` | `#B3122F` | the jagged line between clashing queens |
 
-Region tints for cells (subtle, all close to `surface`), cycled by region letter, A first: `#1C2A5C`, `#213166`, `#18244F`, `#26366B`, `#1F2D5E`. Region letters follow reading order of each region's first square (the region met first, top-left to bottom-right, is A); the same letter is used on the board, in hint text and in accessibility names (`Rules.region_letter`).
+**Never color alone:** regions have thick dark borders. `scripts/tints.gd` gives each board the washes whose neighbors differ most, measured in Oklab for normal sight and for deuteranopia (nearest neighbors on all 871 boards: 0.059). High contrast engraves a different pattern into each wash. Clashing queens are joined by a jagged line and one sentence. A screen reader calls colors by letters in reading order.
 
-**Contrast (WCAG 2.x, computed):**
-- `ink` on `surface`: **12.1:1** (`ink` on `surface_alt` 10.2:1, on `bg` 15.6:1)
-- `accent_ink` on `accent`: **12.9:1**
-- `error` on `surface`: **6.7:1** (on `bg` 8.7:1)
-- `success` on `surface`: **9.2:1**
-- `ink_muted` on `surface`: **7.7:1**
-- `focus` on `surface`: **7.6:1**
+## 3. Type
 
-**State is never color-only.** A star is a drawn five-point shape; a dot is a drawn circle; a region is identified by its thick gold outline (the letter names it once, in the region's first square); conflict and solved are stated in text; the focus ring is a border, not only a tint.
+Playfair Display (titles) with Commissioner (everything else), both SIL OFL. No other game of ours uses this pair. Smallest text 17 px. Chinese comes from cut Noto Sans SC and TC; other scripts from the device.
 
-## 3. Typography scale
+## 4. The page
 
-| Role | Face | Size (px) | Weight |
-| --- | --- | --- | --- |
-| Kicker (`STAR ATLAS / ...`) | system sans | 12 | bold, letter-spaced by caps |
-| Title (`Stars. A little order.`) | serif (Georgia, fallback system serif) | 27 | bold |
-| Body / instructions | system sans | 15 | regular |
-| Heading (`ROUND n OF N`, N = board count) | system sans | 16 | semibold |
-| Status / progress | system sans | 15 | semibold |
-| Buttons | system sans | 16 | semibold |
-| Cell region letter (one per region) | system sans | 18 | regular, `ink` (top-left of the region's first square) |
-| Helper / footer | system sans | 13 | regular |
+One screen from 375x667: name, "?" and menu; "Hard · Board 58"; the row of ten stars; the board; "Queens: 4 of 8"; one line that speaks only when there is something to say; undo, start again, hint. After a solve the hint key gives way to **Next**.
 
-Scale is set with theme overrides on the existing nodes. Text reflows; it never clips at 414 px width.
+- The board takes the height first. Squares are 44 pt or more up to 8x8 and 39 pt on 9x9 on the narrowest phone (41 on a 390 pt phone). That is under our 44 pt rule for keys: nine squares do not fit otherwise. A wrong tap costs nothing, and only Expert, Sunday's board and no other use 9x9.
+- The line under the board never takes more than two rows, so the board never moves. In some languages a long hint shows its first sentence; "?" has the whole reason (`tests/test_long_lines.gd`).
+- Sheets (menu, books, a book, languages, "?") come up from below, close with one tap, Escape or Back, and return the focus. Right-to-left languages mirror the page, not the board.
 
-## 4. Spacing and layout
+## 5. Playing
 
-- Base unit **6 px**; side margin **18 px**; vertical rhythm **12 px** between blocks.
-- Board: n × n cells (n = 5 to 8), centred. Cell size = the largest that fits a 380 px board, capped at 64 px: 5×5 uses 64 px cells with 6 px gaps (344 px); 6×6 uses 58 px with 6 px gaps (378 px); 7×7 uses 50 px with 4 px gaps; 8×8 uses 44 px with 4 px gaps (380 px). Cell touch target is the cell size (min 44 px).
-- Controls: 54 px tall buttons, 8 px gap in a row.
-- Reference size 414 x 896. The screen scrolls on short heights; nothing essential is shrunk.
+A tap goes round: cross, queen, empty. A finger drawn across squares crosses them out; begun on a cross it wipes crosses; queens stay. The board refuses nothing: what breaks a rule is shown and said. Undo takes back every change, a whole stroke and "start again" included, also after a look at another board (until the app is closed). A finished board changes by Undo and "start again" only.
 
-## 5. Components
+**Cross out for me** (off at first): small crosses show every square a queen rules out. They are drawn, not written, so they vanish with the queen.
 
-- **Board cell (Button):** fill = region tint, 1 px `#2D3D7A` border, 10 px corner radius. Normal / hover (`surface_alt`) / pressed (`#16214A`) / focus (3 px `focus` border) / disabled-not-used. Children: a star or dot drawn by `StarMark` (mouse ignored). The region letter (18 px, never smaller) is printed once per region, inset about 6 px from the top-left corner of that region's first square in reading order, clear of the gold wall lines (`_region_letter` in `scripts/main.gd`); no other square carries a letter. Each cell's accessibility name still states its region letter.
-- **Star mark:** five-point polygon, outer radius 0.32 of the cell, inner radius 0.42 of outer, fill `accent`. Dot: circle radius 6 px in `ink_muted`.
-- **Region outlines:** one overlay drawn above the cells. Regions are told apart by these borders and by the subtle tint, so they stay distinct in grayscale. Thick 4 px `accent` lines on every boundary between cells of different regions, and on the outer board edge. Walls run through the gaps between cells and reach half a gap plus half the line width past each corner, so walls meet and close at every corner with no notch.
-- **Primary button** ("Next puzzle", only once the round is solved): fill `accent`, text `accent_ink`; hover lightens 6 %; pressed darkens 8 %; focus ring `focus`; disabled = 40 % opacity.
-- **Undo (tonal):** `tonal` fill with a 1 px `ink_muted` edge and `ink` text, the same size as the others; the one soft-filled button under the board, so it reads heavier than the outlines in grayscale. Hover lightens 6 %, pressed darkens 8 %.
-- **Secondary button** (Hint, Restart): no fill at rest, a 2 px `ink_muted` outline, text `ink`; hover fills `surface_alt`; pressed `#16214A`; focus ring; disabled = `ink_muted` outline at 50 % and text at 45 %.
-- **Navigation** (Previous, Next puzzle, Today's board): a quiet text row in a wrapping container, no fill or border, `ink_muted` text; disabled = `ink_muted` at 50 %, no fill. Next takes the primary style only after a solve. Atlas and Copy challenge sit in a second quiet text row under it, never bordered buttons.
-- **Layout order:** headline and rules once; the meta line; the first-board coach line (journey board 1 only); progress count ("N of M stars placed") and one status line that is empty while nothing is wrong; the board (the main action, so no filled button before a solve); the action row in this order (Undo tonal, Hint and Restart outlined, Restart last); the navigation row (Previous, Next puzzle, Today's board); today's status; the quiet extras row (Atlas, Copy challenge); Reduce motion; the Sound and Vibration switches; the footer ("No countdown, ads, or score penalty.").
-- **Meta line:** one muted line under the headline: "Chapter 1 of 10 · name  •  badge goal" (journey) or the badge goal alone (today's board). Badge and goal text are part of this one line.
-- **Toggle:** "Reduce motion" `CheckButton` in the controls area, 48 px tall, text `ink`.
-- **Panel / status banner:** status text line under the board; no filled box, so it does not compete with the sky.
+**Board 1 teaches while the hands play:** a ring rests on one square ("Tap a square."); the first cross says what it is; each of the next queens brings one rule.
 
-## 6. States
+**Hints** (`scripts/logic.gd`, `scripts/hints.gd`): the first press lights the rows, columns or colors the reason is about, rings the squares and gives the reason; the second makes the step. A wrong queen or cross is named first. Five reasons, easiest first:
 
-- **Idle:** navy cell, no mark.
-- **Selected / just tapped:** press dip (see motion), focus ring if keyboard.
-- **Star placed:** gold five-point star, gentle twinkle (off with reduce motion).
-- **Dot (marked no-star):** small `ink_muted` dot.
-- **Related / completed group:** when a region receives its single star, its cells glow briefly (sweep).
-- **Conflict:** placed star violates the rules: the cell shakes, the first clashing pair (row, then column, region, touch) each get a dashed `error` ring (10 dashes, 2 px, radius 0.42 of the cell; a shape, so it reads in grayscale), their accessibility names end in "clashing", and the status names the clash exactly ("Two stars share row 2.", "Two stars share region C.", "Two stars touch (row 3, column 2 and row 4, column 3)."). `Rules.first_clash()` is pure and tested.
-- **Solved:** status reads "N stars, one per row, column and region. Beautiful." in `success`; all cells sweep once; a short burst of soft tiles; and the board's **constellation** appears: gold lines join the stars in a fixed nearest-neighbour chain (`scripts/constellation.gd`, start at the lowest square), 2 px `accent` at 70 % over a 6 px 15 % glow, drawn one segment per 120 ms (instant with Reduce motion, and on reopening a solved board). Undo or Restart removes it.
+| Reason | Example |
+| --- | --- |
+| single | This row has only one square left for its queen. |
+| inside | This color only has room in this row. The rest of the row is out. |
+| cut | A queen here would leave this column without a square. |
+| pair | Two colors fill these two rows. The rest of these rows is out. |
+| triple | the same with three |
 
-## 7. Motion system
+**Books:** five of 100 boards, all open. Easy needs at most "inside", Medium "cut", Hard "pair", Expert "pair" or "triple" at least twice. Mixed holds the hundred boards of 1.0, from 5x5 to 8x8.
 
-| Name | Trigger | Duration | Easing | Property |
-| --- | --- | --- | --- | --- |
-| press | tap on any cell | 90 ms | back-out | cell `offset_transform_scale` 0.92 → 1 |
-| pop | a value changes (star, dot, clear) | 180 ms | back-out | cell scale 1.16 x / 0.90 y → 1 |
-| shake | placed star conflicts | 260 ms | sine in-out | cell `offset_transform_position` x, damped |
-| stagger_in | level load / restart | 16 ms step (cap 420 ms), 220 ms each | cubic / back-out | scale 0.86 → 1, y +10 → 0, alpha |
-| sweep | a region becomes complete, and on solve | 35 ms step, 260 ms each | sine out | scale 1.08 → 1, `self_modulate` to gold-white and back |
-| slide_swap | next / previous level, after state applied | 280 ms | cubic out | board x ±48 → 0, alpha |
-| celebrate | solved | ≤ 1100 ms, 22 pieces | cubic out | position, rotation, alpha, then freed |
-| constellation | the solving move | 120 ms per segment | ease out | line length, segment by segment (instant under reduce motion) |
-| coach fade | coach line text changes | 200 ms | linear | label alpha 0 → 1 (instant under reduce motion) |
-| twinkle (signature) | a star is placed | 1400 ms half-cycle, looping | sine in-out | star mark `scale` 1 → 1.07 → 1 |
+**Today's board** (`scripts/boards.gd`, `day_index`): 371 boards of their own, so none is met in a book: easy on Monday and Tuesday, medium, hard, expert on Sunday; one comes back after 53 weeks. The streak forgives one missed day.
 
-Game state updates first; every animation only follows. Twinkle is the one loop, kept small (7 %) and slow.
+**Review request:** after a solved, saved board, two quiet seconds, no sheet open; limits in `scripts/foundry/review_gate.gd`.
 
-## 8. Reduced motion
+## 6. Motion
 
-A visible "Reduce motion" toggle in the controls area; persisted to `user://settings.json` as `{"reduced_motion": bool}`.
+| What | Time | Reduce motion |
+| --- | --- | --- |
+| crown or cross grows, slightly past its size, and rests | 200 ms | at once |
+| pointer of board 1 breathes | slow, until the first queen | still ring |
+| night falls, crowns become stars | 700 ms | at once |
+| the line runs from star to star | 90 ms each | at once |
+| board slides in from the side | 280 ms | none |
 
-- Every motion call becomes instant: the final rest value is applied synchronously.
-- Twinkle is not started; star marks stay still.
-- Celebration is omitted (no pieces); the solved status text still appears.
-- No flashing anywhere. The sweep glow is a single tint change, not a blink, and it is replaced by an instant tint under reduce motion.
-
-## 9. Haptics, accessibility, icon and screenshots
-
-- **Haptics:** light patterns for tap, place, mistakes and solve, each switchable with Vibration; see § Sound and haptics.
-- **Accessibility checklist:** cell accessibility names state row, column, region and star/dot/empty; cells 44 px or larger; focus ring on all controls; status always in words; contrast ratios above; reduce-motion toggle; no timers.
-- **Icon:** deep navy night sky gradient, pale-gold stars, thick gold region outlines around cell groups. The in-game palette uses the same navy and gold family; the in-game outlines are thicker than the icon's to read at phone size.
-- **Screenshots:** capture a 5x5 board mid-play with two stars placed and one region swept, and a solved board. Real device capture still pending.
-
-## 10. QA checklist
-
-1. Stars draw as five-point shapes; no `★` glyph remains in any cell.
-2. Region outlines appear on every boundary between different regions, and on the board edge.
-3. Every motion tween ends at its rest value (scale 1, position 0, alpha 1) within its duration.
-4. With reduce motion on: no tweens are running on cells; no twinkle loop exists.
-5. Tap during an animation still changes state immediately.
-6. Conflict shake fires only when a placed star breaks the rules, and the status text names it.
-7. Layout fits 414 x 896 and scrolls on short heights; no clipped labels at larger text.
-8. Keyboard focus ring visible on every control.
+Nothing flashes. The game never waits for an animation.
 
 ## Sound and haptics
 
-- **Voice:** glass family, CC0 clips from Kenney's sound library (kenney.nl), filtered and levelled by `tools/store_catalog/sfx.py`; exact clips in `assets/sfx/sources.json`. Mid-range only (high-pass 150 Hz, low-pass 6 kHz), soft attack, quiet peaks; the solve is the loudest moment, the tap the quietest.
-- **Events** (fired from `scripts/motion.gd`, so they play even with Reduce motion on):
+- **Voice:** glass family, CC0 clips from Kenney's sound library (kenney.nl), filtered and levelled by `tools/store_catalog/sfx.py`; exact clips in `assets/sfx/sources.json`. Mid-range only, soft attack, quiet peaks; the solve is the loudest moment, the tap the quietest.
 
 | Event | Sound | Vibration |
 |---|---|---|
-| tap | light glass tick | 8 ms, light |
-| place | small glass ting | 14 ms |
-| error | soft low cue, never a buzzer | two 22 ms pulses |
-| row / region / word complete | glass ting | two short pulses |
+| tap, cross, a square of a stroke | light glass tick | 8 ms, light |
+| queen | small glass ting | 14 ms |
+| a queen that clashes | soft low cue, never a buzzer | two 22 ms pulses |
 | solved | confirmation with a glass shimmer | three pulses, the last strongest |
-| next / previous level | quiet sweep | none |
+| next / previous board | quiet sweep | none |
 
-- **Control:** separate **Sound** and **Vibration** switches sit under Reduce motion and are saved on the device (`user://feedback.json`). Both default on. The game is fully playable muted; on iOS the ring/silent switch is respected.
-
-## Promise
-
-Star Atlas gives an adult who likes quiet logic a calm, honest constellation to map, with one fair answer, no timer and no hidden solution, for adults 40+ (primary band to test: 50–64, unverified).
+- **Control:** separate **Sound** and **Vibration** switches in the menu, saved on the device. Both default on. The game is fully playable muted.
 
 ## Core loop
 
-```
-read the board: 5 to 8 squares a side, letters mark the regions
-        |
-        v
-decide: which row, column and region can take a star without touching one?
-        |
-        v
-act: tap a square (Star -> Dot -> Blank), or Hint, Undo, Restart
-        |
-        v
-feedback: a clashing star shakes and the status line names the clash;
-          a region that gets its star sweeps gold; a placed star twinkles
-        |
-        v
-solve: one star per row, column and region, none touching  --> sweep, celebration
-        |
-        v
-next: Next puzzle (journey), or Today's board (one shared board a day)
-```
+read the colors → rule squares out until a queen has one place left → tap → the board answers → night → Next, another book, or today's board.
 
 ## Level plan
 
@@ -208,49 +129,4 @@ One hundred authored boards, read from `scripts/level_factory.gd` (round N = 100
 - **Reorder note:** this changed which board sits at each number, and board 1 is no longer North Lights. Saved progress and badges keyed by board number now point at different boards for anyone who played an earlier build.
 - **Names:** 100 names for the 98 generated boards, plus North Lights and Driftwood. All distinct (checked by `verify()` and `tests/test_levels.gd`), 8 to 13 characters, drawn from sky, water and weather words.
 
-## Content runway
-
-Estimates only; no solve time has been measured in play.
-
-| Board size | Boards | Estimated minutes per board (unmeasured) | Subtotal |
-| --- | --- | --- | --- |
-| 5×5 | 18 | 3 | 54 min |
-| 6×6 | 32 | 5 | 160 min |
-| 7×7 | 30 | 7 | 210 min |
-| 8×8 | 20 | 9 | 180 min |
-| **Total** | **100** | | **604 min ≈ 10.1 hours** |
-
-The checklist target (L7) is 10 hours for a player who plays 15 minutes a day, which is 600 minutes. **The runway meets it:** 604 minutes at these estimates. At 15 minutes a day, the 100 boards last about 40 days. Today's board draws from the same 100, so it adds no new content.
-
-## First board coach
-
-On journey board 1 a first-time player sees one gold line above the board (`scripts/coach.gd`, saved in `user://coach.json`): "Tap any square to place a star." → after a tapped star, "Tap a star again to make it a dot: a note that no star goes there." → after that star becomes a dot, "One star in every row, column and region. Stars never touch." Only real taps advance it (Hint reveals do not). Solving board 1 by any route ends it for good. It never shows on today's board, on other boards, or for a player whose save has already unlocked board 2.
-
-## Atlas
-
-The **Atlas** button (beside Copy challenge) opens a full-screen panel (`scripts/atlas_panel.gd`): ten chapters, each with "n of 10 mapped" and its ten rounds as 56 px buttons. Rounds reached are enabled; a solved round carries a small drawn gold star; the current round has a gold border; locked rounds are shown but disabled. Choosing a round loads it and saves, like Previous and Next. Disabled on today's board. Close returns focus to the Atlas button.
-
-## Hints, daily board and badges
-
-- **Hints** (`scripts/hints.gd`, `scripts/hint_log.gd`, `scripts/deduce.gd`): a two-press hint. The first press names the next step without changing the board: a wrong star or a dot on a solution square is pointed out first; otherwise, when the rules force a star from the player's correct stars and dots ("Row 4 has only one square left that can hold a star."), that reason is named and its row, column or region highlighted; otherwise the region with the fewest squares that can still hold its star is highlighted and named.
-- **Deduction trace (G3):** `scripts/deduce.gd` applies three sound rules (a row, column or region with one candidate left; a region confined to one row or column; a square that every remaining candidate of a unit touches). `tests/test_deduce.gd` checks every step on all 100 boards against the unique solution (no unsound step) and that these rules alone finish **28 of 100** boards (5×5 10, 6×6 10, 7×7 7, 8×8 1), asserted as a floor. The other 72 need deeper reasoning than these three rules; uniqueness is still checked by the exhaustive solver. The second press on the same board places that one star through `_set_entry`, so Undo removes it. Hint is disabled once the board is solved. Reveals are counted per board on this device and shown as "Solved with N hints." Journey hints use the board number as their key; daily hints use `Daily.level_key(today)`.
-- **Today's board** (`scripts/daily.gd`, `scripts/main.gd` `_toggle_daily`): one board per local date, `Daily.index_for(today, 100)`. Pressing it copies the journey state, plays the daily board in that copy, and disables Previous and Next. The saved journey, its position and its unlocked boards are never written while the daily board is open. **Back to my boards** returns to the journey board. The label under the button shows `Daily.status_text`, refreshed after each solve. A solve calls `Daily.record_solve`; the streak forgives one missed day.
-- **Badges and next goal** (`scripts/milestones.gd`): each journey solve calls `Milestones.record(board number, 100)`, and a new milestone line is added to the solve message. The meta line under the heading (section 5) shows the badges earned and the next goal, joined by "  •  ". Badges come at 10 (First Ten), 25 (Quarter Hundred), 50 (Half Hundred) and at all 100 boards (Every Board). Daily solves do not count toward badges.
-- **Known gap (G4):** Undo after the move that solves a journey board restores the board, but not the unlocked count, so the next board stays unlocked. Undo restores the board in every other case. `tests/test_undo_fuzz.gd` starts each random board with at most n−2 correct stars, so its 1,000 taps never complete a board and do not reach this case. Not changed here.
-
-## Content pipeline (L8)
-
-`python3 tools/levelgen/star-atlas.py --fresh SEED [--count 20]` makes new one-star boards from SEED, sizes 5, 6, 7 and 8 in turn, with the same builder and checks as shipped boards: connected regions of the minimum size, exactly one solution, no symmetric duplicate of a shipped board, unique titles. It never writes into `games/`; `--out PATH` writes the boards as JSON to a path you give. Result line, seed 20261201: `FRESH star-atlas seed=20261201 made=20 verified=20 shipped_duplicates=0 seconds=0.3`. Fresh titles pair the first and second words of the existing names, so no new hand-written content is needed.
-
-## Events
-
-The game collects no detailed gameplay analytics. Store reports provide installs and crashes; shared first-party telemetry provides monthly active install counts. The events below are named by the checklist (E2); the game does not send any of them.
-
-| Event | Where it happens in code |
-| --- | --- |
-| First launch | `main.gd` `_ready()`: the save file is absent, so `Progress.load_saved()` returns a fresh state. |
-| Level start | `main.gd` `_load_level()`, called on launch, Previous, Next, Today's board and Back to my boards. |
-| Level solve | `main.gd` `_set_entry()` calls `_on_solved()` once per solve; the solved branch of `_refresh()` shows it. |
-| Level quit | No hook. The app has no quit handler, and Previous and Next change the board without a separate quit event. |
-| Hint | `main.gd` `_hint()`, with the `HintLog.step()` result: nudge, reveal or mistake. |
-| Daily play | `main.gd` `_enter_daily()` (start) and the daily branch of `_on_solved()` (solve, `Daily.record_solve`). |
+The ten boards 16, 36, 46, 50, 53, 69, 88, 91, 94 and 95 were replaced in 1.1.0: they could not be finished without a guess. The new ones keep the size, the plan above and nearly the same search effort (`tools/levelgen/star_atlas_books.py`). Boards 101 to 500 and the boards of the days come from the same tool.

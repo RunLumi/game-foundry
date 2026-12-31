@@ -1,8 +1,10 @@
 {
  "lang": "vi",
  "status": "machine translation — native review pending",
- "subtitle": "Câu đố đặt sao",
- "keywords": "chòm,vùng,hàng,cột,logic,lưới,thiên văn,câu đố",
- "short_description": "Đặt một ngôi sao mỗi hàng, cột và vùng, không chạm nhau.",
- "description": "Đặt các ngôi sao lên lưới sao cho mỗi hàng, mỗi cột và mỗi vùng có nhãn đều có đúng một ngôi sao, và không có hai ngôi sao nào chạm nhau, kể cả theo đường chéo.\n\nChạm vào một ô để luân phiên giữa ngôi sao, chấm và ô trống; chấm là ghi chú cho các ô bạn đã loại trừ.\n\n100 bảng gốc, từ 5×5 đến 8×8, mỗi bảng mở bảng tiếp theo khi hoàn thành. Luôn có Hoàn tác và Chơi lại, không có đồng hồ đếm giờ, và tiến trình được lưu trên thiết bị này. Chơi được khi ngoại tuyến. Không quảng cáo, không cần tài khoản. Gửi thống kê sử dụng ẩn danh, có thể tắt trong Cài đặt."
+ "subtitle": "Không quảng cáo, ngoại tuyến",
+ "keywords": "hậu,cờ vua,logic,câu đố,lưới,sudoku,ngoại tuyến,trí não",
+ "short_description": "Một hậu trên mỗi hàng, cột và màu. 500 bảng, chơi ngoại tuyến.",
+ "description": "Trò chơi Hậu trên bản đồ sao vẽ màu bằng tay. Đặt một hậu vào mỗi hàng, mỗi cột và mỗi màu. Các hậu không chạm nhau, kể cả ở góc. Hoàn thành bảng và màn đêm buông xuống: mỗi hậu thành một ngôi sao, và một đường nối chúng thành chòm sao.\n\nKHÔNG BAO GIỜ PHẢI ĐOÁN\n• 500 bảng trong năm sách: Hỗn hợp, Dễ, Vừa, Khó và Chuyên gia, từ 5×5 đến 9×9\n• Mỗi bảng có đúng một lời giải, và chỉ cần logic là tìm ra\n• Mọi bảng đều mở từ đầu. Muốn thì vào thẳng mức Khó\n• Chơi bao nhiêu tùy thích. Không có giới hạn mỗi ngày\n\nGỢI Ý GIẢI THÍCH\n• Bóng đèn chỉ chỗ nên nhìn và cho biết lý do. Nhấn lại để thực hiện bước đó\n• Hoàn tác đưa lại mọi thay đổi, kể cả bắt đầu lại\n\nMỘT BẢNG CHO MỖI NGÀY\n• Thứ Hai dễ, giữa tuần khó dần, Chủ nhật là Chuyên gia\n\nDỄ CHO TAY VÀ MẮT\n• Chạm một lần để đánh X, hai lần để đặt hậu, hoặc kéo ngón tay qua các ô để đánh dấu X nhiều ô\n• \"Đánh X giúp tôi\" đánh dấu mọi ô mà hậu loại trừ\n• Độ tương phản cao thêm hoa văn vào màu. Chữ lớn hơn, Giảm chuyển động, cùng công tắc âm thanh và rung\n• Hai hậu xung đột được nối bằng một đường răng cưa, và một câu cho biết lý do\n\nKhông bộ đếm giờ, không mạng sống, không xu, không mua hàng.\n\nChơi ngoại tuyến. Không quảng cáo, không tài khoản. Gửi thống kê sử dụng ẩn danh, bạn có thể tắt trong Cài đặt.",
+ "promotional_text": "Một hậu trên mỗi hàng, cột và màu. 500 bảng không cần đoán, gợi ý giải thích lý do và một bảng mới mỗi ngày. Không bộ đếm giờ, không quảng cáo.",
+ "release_notes": "• Diện mạo mới: bản đồ sao vẽ màu bằng tay với các hậu. Khi bảng xong, màn đêm buông xuống và các hậu thành sao.\n• 400 bảng mới, tổng 500, tới 9×9, và một bảng mới mỗi ngày.\n• Không bảng nào còn cần đoán. Mười bảng cũ cần đoán đã được thay thế.\n• Gợi ý giờ nêu lý do cho mọi bước.\n• Mọi bảng đều mở từ đầu.\n• Kéo ngón tay qua các ô để đánh dấu X nhiều ô.\n• Trò chơi nay nói được 76 ngôn ngữ."
 }
