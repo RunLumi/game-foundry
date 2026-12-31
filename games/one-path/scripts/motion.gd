@@ -98,6 +98,7 @@ func _hook(b: BaseButton) -> void:
 
 ## The finger-down dip: smaller than press(), silent, back at rest after PRESS_MS.
 func dip(c: Control) -> void:
+	Feedback.arm()
 	if reduced_motion or not c.is_inside_tree():
 		return
 	_prep(c)
@@ -113,6 +114,7 @@ func dip(c: Control) -> void:
 static func touch_ring(board: Control, pos: Vector2, color := Color(0.5, 0.5, 0.5, 0.6)) -> void:
 	if not board.is_inside_tree():
 		return
+	Feedback.arm()
 	var ring := Panel.new()
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color(color, 0.0)
@@ -140,6 +142,7 @@ static func touch_ring(board: Control, pos: Vector2, color := Color(0.5, 0.5, 0.
 
 ## Small tier: a quick dip that confirms a touch (select / tap).
 func press(c: Control) -> void:
+	Feedback.arm()
 	Feedback.play("tap", c)
 	if reduced_motion or not c.is_inside_tree():
 		_rest(c)

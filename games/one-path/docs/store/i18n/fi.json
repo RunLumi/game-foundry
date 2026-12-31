@@ -1,8 +1,10 @@
 {
  "lang": "fi",
  "status": "machine translation — native review pending",
- "subtitle": "Käytä jokainen viiva kerran",
- "keywords": "graafi,reitti,reunapulma,yhdistä pisteet,eulerin polku,logiikka",
- "short_description": "Suunnittele reitti, joka käyttää jokaista yhteyttä kerran.",
- "description": "Käytä jokainen näkyvä yhteys täsmälleen kerran. Pisteisiin saa palata; ristäykset ilman pistettä eivät ole risteyksiä. Ratkaise 190 alkuperäistä graafilautaa jäljittämällä reitti tai napauttamalla suuria pistepainikkeita. Kumoa, aloita alusta, palaa aiempiin lautoihin ja jatka paikallista reittiäsi ja avattua edistymistäsi."
+ "subtitle": "Yksi veto, ei mainoksia",
+ "keywords": "yhdistä pisteet,piirtopeli,aivojumppa,logiikka,arvoitus,pulma,offline,neon,Euler,yksi veto",
+ "short_description": "Saa neonkyltti loistamaan yhdellä vedolla. 630 tehtävää, vihjeitä, offline.",
+ "description": "Saa neonkyltti loistamaan yhdellä viivalla. Aseta sormi pisteelle ja vedä lasiputkien pitkin: jokainen viiva kerran, yhdellä vedolla. Kun viimeinen putki palaa, koko kyltti syttyy.\n\n630 TEHTÄVÄÄ, EI YKSI KAAN SAMA\n• 40 kylttiä piirrettäväksi yhdellä vedolla: kissa, purjevene, polkupyörä, teekannu ja muuta\n• Helppo, Keskitaso ja Vaikea, jokainen kirja vaikeampi kuin edellinen, mitattu tehtävä kerrallaan\n• Yksisuuntainen: putket nuolilla ja kaksoisputket, jotka palavat kahdesti\n• Yksikään tehtävä ei palaa käännettynä tai peilattuna\n• Jokainen tehtävä on auki alusta asti. Siirry suoraan Vaikeaan, jos haluat\n\nVIHJEET, JOTKA SELITTÄVÄT\n• Hehkulamppu näyttää seuraavan viivan ja kertoo miksi. Paina uudelleen, niin se syttyy\n• Viivat, joiden täytyy odottaa, on yliviivattu\n• Meni pieleen? Vihje näyttää, kuinka pitkälle sinun täytyy palata\n\nHELPPO KÄDELLE\n• Liu'uta takaisin viivaa pitkin sen sammuttamiseksi tai paina Kumoa. Aloituksenkin voi kumota\n• Napauta pisteitä piirtämisen sijaan, jos haluat\n• Sormi putken vieressä lasketaan myös\n\nUUSI TEHTÄVÄ JOKA PÄIVÄ\n• Helppo maanantaina, vaikea sunnuntaina\n\nIsompi teksti, Korkea kontrasti, Vähennä liikettä, sekä kytkimet äänelle ja värinälle.\n\nEi ajastinta, ei elämiä, ei kolikoita, ei ostoksia.\n\nToimii offline. Ei mainoksia, ei tiliä. Lähettää anonyymeja käyttötilastoja, jotka voit kytkeä pois Asetuksista.",
+ "promotional_text": "Sytytä neonkyltti yhdellä viivalla. 630 erilaista tehtävää, vihjeitä jotka kertovat miksi, ja uusi joka päivä. Ei ajastinta, ei mainoksia.",
+ "release_notes": "• Uusi ulkoasu: jokainen tehtävä on nyt neonkyltti tiiliseinällä, ja se syttyy, kun viimeinen viiva palaa.\n• 440 uutta tehtävää, 630 yhteensä: kyltit, Helppo, Keskitaso, Vaikea ja Yksisuuntainen nuolilla ja kaksoisviivoilla.\n• Uusi tehtävä joka päivä.\n• Vihjeet kertovat nyt syyn ja näyttävät, kuinka pitkälle sinun täytyy palata.\n• Liu'uta takaisin viivaa pitkin sen sammuttamiseksi.\n• Jokainen tehtävä on auki alusta asti. Se mitä olit jo tehnyt, pysyy tehtynä.\n• Peli puhuu nyt 75 kieltä."
 }

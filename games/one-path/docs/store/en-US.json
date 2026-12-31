@@ -1,41 +1,48 @@
 {
-  "schema_version": 1,
-  "game_slug": "one-path",
-  "source_commit": "37422f1",
-  "source_note": "Graph-puzzle research prototype; player and acquisition gates remain open.",
-  "status": "draft — not release approved",
-  "source_locale": "en-US",
-  "apple": {
-    "name": "One Path: Graph Puzzles",
-    "subtitle": "Use each line exactly once",
-    "description": "Use each visible connection exactly once. You may revisit dots; crossings without a dot are not junctions. Solve 190 original graph boards by tracing or tapping large dot buttons. Undo, restart, revisit earlier boards, and resume your local route and unlocked progress. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "graph,route,edge puzzle,connect dots,euler trail,logic",
-    "support_url": "https://runlumi.app/games/one-path/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "Each traced line now shows its step number, so you can read your route and see what Undo will remove. Dead ends now say where you stopped and how many lines are left. A strip under the chapter name shows which of its ten boards you have solved. Three short tips guide your first board."
-  },
-  "google_play": {
-    "title": "One Path",
-    "short_description": "Plan a route that uses every connection once.",
-    "full_description": "Use each visible connection exactly once. You may revisit dots; crossings without a dot are not junctions. Solve 190 original graph boards by tracing or tapping large dot buttons. Undo, restart, revisit earlier boards, and resume your local route and unlocked progress. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "support_url": "https://runlumi.app/games/one-path/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
-  },
-  "release_decisions": {
-    "bundle_id": "com.streamentry.onepath",
-    "package_id": "com.streamentry.onepath",
-    "version_name": "1.0.2",
-    "version_code": 9,
-    "price": "free",
-    "territories": "all available",
-    "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",
-    "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
-    "automatic_release": "AFTER_APPROVAL",
-    "audience_fit_45_plus": "unknown",
-    "apple_id": "6840300553",
-    "play_app_id": null
-  },
-  "keyword_status": "draft terms; no keyword-demand evidence",
-  "english_review": "not yet reviewed by the account owner"
+ "schema_version": 1,
+ "game_slug": "one-path",
+ "source_commit": "pending",
+ "source_note": "Describes only behavior in version 1.1.0 (10).",
+ "status": "release candidate — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "One Path: One Line Puzzle",
+  "subtitle": "Draw It in One Go, No Ads",
+  "description": "Light a neon sign with one line. Put your finger on a dot and draw along the glass tubes: every line once, in one go. When the last tube is lit, the whole sign comes on.\n\n630 BOARDS, NO TWO THE SAME\n• 40 signs to draw in one go: a cat, a sailboat, a bicycle, a teapot and more\n• Easy, Medium and Hard, each book harder than the one before, measured board by board\n• One way: tubes with arrows, and double tubes that are lit twice\n• Not one board comes back turned round or mirrored\n• Every board is open from the start. Go straight to Hard if you like\n\nHINTS THAT EXPLAIN\n• The light bulb shows the next line and says why. Press again and it lights it\n• Lines that have to wait are crossed out\n• Gone wrong? The hint shows how far to go back\n\nEASY ON THE HAND\n• Slide back along a line to put it out, or press Undo. Even starting again can be undone\n• Tap the dots instead of drawing, if you prefer\n• A finger beside the tube still counts\n\nA NEW BOARD EVERY DAY\n• Easy on Monday, Hard on Sunday\n\nLarger text, High contrast, Reduce motion, and switches for sound and vibration.\n\nNo timer, no lives, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "keywords": "stroke,drawing,dots,connect,trace,brain,teaser,logic,offline,wifi,relax,adults,neon,euler,single",
+  "support_url": "https://runlumi.app/games/one-path/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "release_notes": "• New look: every board is now a neon sign on a brick wall, and it comes on when the last line is lit.\n• 440 new boards, 630 in all: signs, Easy, Medium, Hard, and One way with arrows and double lines.\n• A new board for every day.\n• Hints now give the reason, and show how far to go back.\n• Slide back along a line to put it out.\n• Every board is open from the start. What you had done stays done.\n• The game now speaks 75 languages.",
+  "promotional_text": "Light a neon sign with one line. 630 different boards, hints that tell you why, and a new board every day. No timer, no ads.",
+  "review_items": {
+   "purpose": "One Path is an original, offline one-line drawing puzzle for adults. Every board is a neon sign made of glass tubes; the player lights every tube once with one continuous line. 630 boards in six books and 371 boards for the days, all different drawings. What sets it apart: 40 pictures drawn for this game, tubes that go one way or are lit twice, hints that give the reason for the next line and show how far to go back, every board open from the start, and a sign that comes on when it is finished. No ads, purchases or timers.",
+   "setup": "no account, login, sample file or configuration. Launch the app and the first sign is ready. Put a finger on a dot and draw along the lines, or tap dot after dot. The light bulb gives a hint and its reason, ? explains every sign. The row of bulbs above the board opens the books. The menu has Today's board, settings and 75 languages. Progress is saved on the device only.",
+   "material": "not applicable. All boards and art are original to this app; drawing a figure in one line is a generic puzzle type."
+  }
+ },
+ "google_play": {
+  "title": "One Path: One Line Puzzle",
+  "short_description": "Light every line of a neon sign in one go. 630 boards, hints, offline, no ads.",
+  "full_description": "Light a neon sign with one line. Put your finger on a dot and draw along the glass tubes: every line once, in one go. When the last tube is lit, the whole sign comes on.\n\n630 BOARDS, NO TWO THE SAME\n• 40 signs to draw in one go: a cat, a sailboat, a bicycle, a teapot and more\n• Easy, Medium and Hard, each book harder than the one before, measured board by board\n• One way: tubes with arrows, and double tubes that are lit twice\n• Not one board comes back turned round or mirrored\n• Every board is open from the start. Go straight to Hard if you like\n\nHINTS THAT EXPLAIN\n• The light bulb shows the next line and says why. Press again and it lights it\n• Lines that have to wait are crossed out\n• Gone wrong? The hint shows how far to go back\n\nEASY ON THE HAND\n• Slide back along a line to put it out, or press Undo. Even starting again can be undone\n• Tap the dots instead of drawing, if you prefer\n• A finger beside the tube still counts\n\nA NEW BOARD EVERY DAY\n• Easy on Monday, Hard on Sunday\n\nLarger text, High contrast, Reduce motion, and switches for sound and vibration.\n\nNo timer, no lives, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "support_url": "https://runlumi.app/games/one-path/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com",
+  "release_notes": "• New look: every board is now a neon sign on a brick wall, and it comes on when the last line is lit.\n• 440 new boards, 630 in all: signs, Easy, Medium, Hard, and One way with arrows and double lines.\n• A new board for every day.\n• Hints now give the reason, and show how far to go back.\n• Slide back along a line to put it out.\n• Every board is open from the start. What you had done stays done.\n• The game now speaks 75 languages."
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.onepath",
+  "package_id": "com.streamentry.onepath",
+  "version_name": "1.1.0",
+  "version_code": 10,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_45_plus": "unknown",
+  "apple_id": "6840300553",
+  "play_app_id": null
+ },
+ "keyword_status": "draft terms; no keyword-demand evidence",
+ "english_review": "not yet reviewed by the account owner"
 }

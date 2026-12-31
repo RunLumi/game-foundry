@@ -1,8 +1,10 @@
 {
  "lang": "lv",
  "status": "machine translation — native review pending",
- "subtitle": "Katru līniju pa vienam reizi",
- "keywords": "grafs,malu mīkla,punktu savienošana,eilera,loģika",
- "short_description": "Plāno maršrutu, kas izmanto katru savienojumu tieši vienreiz.",
- "description": "Izmanto katru redzamo savienojumu tieši vienreiz. Punktus var apmeklēt atkārtoti; krustojumi bez punkta nav mezgli. Atrisini 190 oriģinālas grafu tāfeles, sekojot līnijai vai pieskaroties lielām punktu pogām. Atsaukt, restartēt, atgriezties pie iepriekšējām tāfelēm un turpināt savu lokālo maršrutu un atvērto progresu."
+ "subtitle": "Vienā vilcienā, bez reklāmām",
+ "keywords": "savienot punktus,viena līnija,loģikas spēles,prāta spēles,offline,bez wifi,neona,mīklas",
+ "short_description": "Iedegi neona izkārtni ar līniju. 630 uzdevumi, norādes, offline, bez reklāmām.",
+ "description": "Iedegi neona izkārtni ar vienu līniju. Uzliec pirkstu uz punkta un velc pa stikla caurulēm: katru līniju vienreiz, vienā vilcienā. Kad iedegas pēdējā caurule, spīd visa izkārtne.\n\n630 UZDEVUMI, NEVIENS NEATKĀRTOJAS\n• 40 izkārtnes, ko zīmēt vienā vilcienā: kaķis, burinieks, velosipēds, tējkanna un citas\n• Viegls, Vidējs un Grūts, katrs krājums grūtāks par iepriekšējo, mērīts uzdevumu pēc uzdevuma\n• Vienvirziena: caurules ar bultiņām un dubultās caurules, kas deg divreiz\n• Neviens uzdevums neatgriežas apgriezts vai spoguļattēlā\n• Katrs uzdevums ir atvērts no paša sākuma. Ja gribi, uzreiz dodies uz Grūto\n\nNORĀDES, KAS PASKAIDRO\n• Spuldze parāda nākamo līniju un pasaka, kāpēc. Nospied vēlreiz, un līnija iedegas\n• Līnijas, kurām jāpagaida, ir pārsvītrotas\n• Kaut kas nogāja greizi? Norāde parāda, cik tālu jāatgriežas\n\nĒRTI ROKAI\n• Pavelc atpakaļ pa līniju, lai tā nodziest, vai nospied Atcelt. Pat sākumu var atcelt\n• Ja vēlies, vari pieskarties punktiem, nevis zīmēt\n• Pirksts blakus caurulei arī tiek ieskaitīts\n\nKATRU DIENU JAUNS UZDEVUMS\n• Pirmdienā viegls, svētdienā grūts\n\nLielāks teksts, augsts kontrasts, samazināta kustība un skaņas un vibrācijas slēdži.\n\nBez taimera, bez dzīvībām, bez monētām un pirkumiem.\n\nDarbojas bezsaistē. Bez reklāmām un konta. Sūta anonīmu lietošanas statistiku, ko var izslēgt Iestatījumos.",
+ "promotional_text": "Iedegi neona izkārtni vienā vilcienā. 630 dažādi uzdevumi, norādes, kas paskaidro kāpēc, un jauns uzdevums katru dienu. Bez taimera un reklāmām.",
+ "release_notes": "• Jauns izskats: katrs uzdevums ir neona izkārtne uz ķieģeļu sienas, kas iedegas, kad deg pēdējā līnija.\n• 440 jauni uzdevumi, kopā 630: izkārtnes, Viegls, Vidējs, Grūts un Vienvirziena ar bultiņām un dubultām līnijām.\n• Jauns uzdevums katru dienu.\n• Norādes tagad pasaka iemeslu un parāda, cik tālu atgriezties.\n• Pavelc atpakaļ pa līniju, lai tā nodziest.\n• Katrs uzdevums ir atvērts no sākuma. Paveiktais paliek.\n• Spēle tagad runā 75 valodās."
 }

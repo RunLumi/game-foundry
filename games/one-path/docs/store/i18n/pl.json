@@ -1,8 +1,10 @@
 {
  "lang": "pl",
  "status": "machine translation — native review pending",
- "subtitle": "Użyj każdej linii raz",
- "keywords": "graf,trasa,łamigłówka krawędzi,łączenie kropek,ścieżka Eulera,logika",
- "short_description": "Zaplanuj trasę, która użyje każdego połączenia dokładnie raz.",
- "description": "Użyj każdego widocznego połączenia dokładnie raz. Kropki możesz odwiedzać ponownie; skrzyżowania bez kropki nie są węzłami. Rozwiąż 190 oryginalnych plansz grafów, śledząc trasę lub dotykając dużych przycisków z kropkami. Cofaj, zaczynaj od nowa, wracaj do wcześniejszych plansz i wznawiaj lokalną trasę oraz odblokowany postęp."
+ "subtitle": "Jednym ruchem, bez reklam",
+ "keywords": "połącz kropki,jednym ruchem,łamigłówki,logika,mózg,offline,bez wifi,neon,rysowanie,zagadki",
+ "short_description": "Zapal neonowy szyld jedną linią. 630 plansz, podpowiedzi, offline, bez reklam.",
+ "description": "Zapal neonowy szyld jedną linią. Połóż palec na kropce i rysuj po szklanych rurkach: każdą linię raz, za jednym razem. Gdy zapali się ostatnia rurka, cały szyld się rozświetli.\n\n630 PLANSZ, ŻADNA NIE POWTARZA SIĘ\n• 40 szyldów do narysowania za jednym razem: kot, żaglówka, rower, czajnik i inne\n• Łatwe, Średnie i Trudne, każda księga trudniejsza od poprzedniej, mierzona plansza po planszy\n• Jednokierunkowe: rurki ze strzałkami i podwójne rurki, które świecą dwa razy\n• Żadna plansza nie wraca odwrócona ani lustrzana\n• Każda plansza jest od początku otwarta. Jeśli chcesz, od razu idź do Trudnych\n\nPODPOWIEDZI, KTÓRE TŁUMACZĄ\n• Żarówka pokazuje następną linię i mówi, dlaczego. Naciśnij ponownie, a linia się zapali\n• Linie, które muszą poczekać, są przekreślone\n• Coś poszło źle? Podpowiedź pokazuje, jak daleko się cofnąć\n\nWYGODNIE DLA RĘKI\n• Przesuń palcem wstecz po linii, by ją zgasić, albo naciśnij Cofnij. Nawet zaczęcie od nowa można cofnąć\n• Jeśli wolisz, stukaj w kropki zamiast rysować\n• Palec obok rurki też się liczy\n\nNOWA PLANSZA KAŻDEGO DNIA\n• W poniedziałek łatwa, w niedzielę trudna\n\nWiększy tekst, wysoki kontrast, ograniczony ruch oraz przełączniki dźwięku i wibracji.\n\nBez czasomierza, bez żyć, bez monet i zakupów.\n\nDziała offline. Bez reklam i konta. Wysyła anonimowe statystyki użycia, które można wyłączyć w Ustawieniach.",
+ "promotional_text": "Zapal neonowy szyld jednym ruchem. 630 różnych plansz, podpowiedzi, które tłumaczą dlaczego, i nowa plansza każdego dnia. Bez czasomierza i reklam.",
+ "release_notes": "• Nowy wygląd: każda plansza to neonowy szyld na ceglanej ścianie, który zapala się, gdy świeci ostatnia linia.\n• 440 nowych plansz, razem 630: szyldy, Łatwe, Średnie, Trudne i Jednokierunkowe ze strzałkami i podwójnymi liniami.\n• Nowa plansza na każdy dzień.\n• Podpowiedzi podają teraz powód i pokazują, jak daleko się cofnąć.\n• Przesuń palcem wstecz po linii, by ją zgasić.\n• Każda plansza jest od początku otwarta. To, co już zrobiłeś, zostaje.\n• Gra mówi teraz 75 językami."
 }
