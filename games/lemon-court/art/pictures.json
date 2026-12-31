@@ -1,0 +1,15 @@
+{
+ "rules": "No words, letters, numerals, logo, watermark, border, frame, phone or hands. No transparency. Original composition, no resemblance to an existing game, brand or artwork.",
+ "images": [
+  {
+   "id": "table-day",
+   "size": "portrait 1024x1536",
+   "brief": "Background for a tile game, seen from exactly above: a large old garden table of pale warm limestone with a very fine, smooth, nearly plain surface, in a Mediterranean lemon courtyard on a bright morning. Soft dappled leaf shadows fall across it. Only at the very top corners a few glossy lemon leaves and two ripe lemons hang into the picture; everything else, at least 85 percent, is empty, calm, light and low in contrast, so that small cream tiles can lie on it and be read easily. Photographic painterly realism, soft light, cream and pale sand with a hint of cool blue in the shadows."
+  },
+  {
+   "id": "table-dusk",
+   "size": "portrait 1024x1536",
+   "brief": "Background for a tile game, seen from exactly above: a large old garden table of dark blue-grey slate with a very fine, smooth, nearly plain surface, in a lemon courtyard late in the evening. A warm lantern somewhere outside the picture throws a soft glow from the upper right, and faint leaf shadows. Only at the very top corners a few dark glossy lemon leaves and two lemons hang into the picture; at least 85 percent is empty, calm, dark and low in contrast. Deep teal and ink blue with a little amber."
+  }
+ ]
+}

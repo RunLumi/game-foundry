@@ -1273,6 +1273,22 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "लकड़ी के घाट पर खेला जाने वाला मुफ़्त, ऑफ़लाइन एयर हॉकी गेम।"
+  },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "टाइल रमी"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "एक व्यक्ति के लिए मुफ़्त, ऑफ़लाइन टाइल रमी गेम, एक से तीन कंप्यूटर खिलाड़ियों के ख़िलाफ़।"
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "जिगसॉ पहेली"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "लगभग 1910 की हाथ से काटी गई लकड़ी की पहेलियों जैसा मुफ़्त, ऑफ़लाइन जिगसॉ गेम।"
   }
  }
 }

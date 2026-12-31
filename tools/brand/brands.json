@@ -904,5 +904,24 @@
       "path": "games/whimwood/fonts/Commissioner-Variable.ttf",
       "weight": 700
     }
+  },
+ "lemon-court": {
+  "name": "Lemon Court",
+  "tagline": "Rummy tiles, no clock",
+  "icon": "icon-a.png",
+  "bg": "#12366E",
+  "bg2": "#1C4A8C",
+  "ink": "#FFFAEE",
+  "muted": "#DCE6F5",
+  "accent": "#F3C623",
+  "photo": "store/assets/lemon-court/concepts/play-a.png",
+  "display": {
+   "path": "games/lemon-court/fonts/YesevaOne-Regular.ttf",
+   "weight": 400
+  },
+  "text": {
+   "path": "games/lemon-court/fonts/SofiaSans-Variable.ttf",
+   "weight": 700
   }
+ }
 }
