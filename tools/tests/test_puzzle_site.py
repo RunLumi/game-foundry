@@ -449,6 +449,21 @@ class PuzzleSiteTest(unittest.TestCase):
                     if target is not None:
                         self.assertTrue(target.is_file(), f"broken link {ref} -> {target}")
 
+    def test_site_data_lastmod_and_assets_are_valid(self) -> None:
+        lastmod = json.loads((DATA / "lastmod.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(lastmod), 230)
+        for url, entry in lastmod.items():
+            self.assertTrue(url.startswith("https://runlumi.app/games/"), f"unexpected URL {url!r}")
+            self.assertIsInstance(entry, dict, f"bad entry for {url}")
+            self.assertRegex(entry.get("hash", ""), r"^[0-9a-f]{16}$", f"bad hash for {url}")
+            self.assertRegex(entry.get("lastmod", ""), r"^\d{4}-\d{2}-\d{2}$", f"bad lastmod for {url}")
+
+        assets = json.loads((DATA / "assets.json").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(assets), 490)
+        for rel, digest in assets.items():
+            self.assertRegex(digest, r"^[0-9a-f]{16,64}$", f"bad digest for {rel}")
+            self.assertTrue((PUBLIC / rel).is_file(), f"missing asset file {rel}")
+
 
 if __name__ == "__main__":
     unittest.main()
