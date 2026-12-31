@@ -47,6 +47,17 @@ mkdir -p "$EVIDENCE_ROOT"
 EVIDENCE="$(mktemp -d "$EVIDENCE_ROOT/run-XXXXXX")"
 export EVERGROVE_OUTPUT_ROOT="$EVIDENCE/output"
 
+sha256_file() {
+  if command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$1"
+  elif command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1"
+  else
+    echo "Neither shasum nor sha256sum is available." >&2
+    return 1
+  fi
+}
+
 # Unity legitimately creates .meta files, package lockfiles and fresh
 # ProjectSettings/*.asset when importing this minimal scaffold. Do not let
 # those generated files break subsequent probes or silently claim that HEAD
@@ -66,7 +77,7 @@ record_untracked_inputs() {
           echo "Unexpected non-file generated Unity input: $file" >&2
           return 1
         fi
-        shasum -a 256 "$file" >> "$record"
+        sha256_file "$file" >> "$record"
         ;;
       *)
         echo "Untracked non-generated Unity input blocks source-SHA evidence: $file" >&2
@@ -111,7 +122,7 @@ if ! git diff --quiet HEAD -- games/evergrove tools/evergrove_unity_local_prefli
     exit 1
   fi
   cp "$PROJECT/ProjectSettings/ProjectSettings.asset" "$EVIDENCE/ProjectSettings.asset.effective-build-input"
-  shasum -a 256 "$EVIDENCE/ProjectSettings.asset.effective-build-input" > "$EVIDENCE/ProjectSettings.asset.effective-build-input.sha256"
+  sha256_file "$EVIDENCE/ProjectSettings.asset.effective-build-input" > "$EVIDENCE/ProjectSettings.asset.effective-build-input.sha256"
   PROJECT_SETTINGS_BUILD_INPUT_SHA="$(awk '{print $1}' "$EVIDENCE/ProjectSettings.asset.effective-build-input.sha256")"
   git show HEAD:games/evergrove/ProjectSettings/ProjectSettings.asset > "$PROJECT/ProjectSettings/ProjectSettings.asset"
   if ! git diff --quiet HEAD -- games/evergrove tools/evergrove_unity_local_preflight.sh; then
@@ -170,8 +181,25 @@ else
     echo "Expected nonempty export marker missing: $MARKER" >&2
     exit 1
   fi
-  shasum -a 256 "$MARKER" > "$EVIDENCE/marker.sha256"
-  python3 - "$OUTDIR" "$EVIDENCE" "$SOURCE_SHA" "$MODE" "$EXPECTED_VERSION" "$BUILD_CHANNEL" "$PROJECT_SETTINGS_BUILD_INPUT_SHA" <<'PY'
+  sha256_file "$MARKER" > "$EVIDENCE/marker.sha256"
+  PY_BIN=""
+  for cand in python3 python; do
+    if command -v "$cand" >/dev/null 2>&1 && "$cand" -c 'import sys; raise SystemExit(0 if sys.version_info[0] == 3 else 1)' >/dev/null 2>&1; then
+      PY_BIN="$cand"
+      break
+    fi
+  done
+  if [ -z "$PY_BIN" ]; then
+    echo "Python 3 is required to hash the local export manifest." >&2
+    exit 1
+  fi
+  PY_OUTDIR="$OUTDIR"
+  PY_EVIDENCE="$EVIDENCE"
+  if command -v cygpath >/dev/null 2>&1; then
+    PY_OUTDIR="$(cygpath -m "$OUTDIR")"
+    PY_EVIDENCE="$(cygpath -m "$EVIDENCE")"
+  fi
+  "$PY_BIN" - "$PY_OUTDIR" "$PY_EVIDENCE" "$SOURCE_SHA" "$MODE" "$EXPECTED_VERSION" "$BUILD_CHANNEL" "$PROJECT_SETTINGS_BUILD_INPUT_SHA" <<'PY'
 import hashlib
 import json
 from pathlib import Path
@@ -216,7 +244,7 @@ print("Local export file hashes recorded:", len(items))
 PY
 fi
 
-shasum -a 256 "$LOG" > "$EVIDENCE/editor-log.sha256"
+sha256_file "$LOG" > "$EVIDENCE/editor-log.sha256"
 printf 'source_commit_sha=%s\nrequested_unity_editor_version=%s\nmode=%s\nbuild_channel=%s\nlocal_run_dir=%s\n' \
   "$SOURCE_SHA" "$EXPECTED_VERSION" "$MODE" "$BUILD_CHANNEL" "$EVIDENCE" > "$EVIDENCE/probe-context.txt"
 if [ -n "$PROJECT_SETTINGS_BUILD_INPUT_SHA" ]; then
