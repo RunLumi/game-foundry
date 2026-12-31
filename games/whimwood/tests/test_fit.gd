@@ -56,11 +56,32 @@ func run() -> void:
 			for state in STATES:
 				await _check(size, state, large)
 	Display.set_large_text(false)
+	await _fonts_change()
 	app.queue_free()
 	Save.write(Save.defaults())
 	Display.clear_saved()
 	print("checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures > 0 else 0)
+
+
+## Opening the language list gives the fonts other fallbacks. A name drawn with them can get wider and need
+## another line; the page must be fitted again, although no text has changed.
+func _fonts_change() -> void:
+	root.size = Vector2i(375, 667)
+	var wide := FontVariation.new()
+	wide.base_font = load("res://fonts/Vollkorn-Titles.ttf")
+	app.f_title.fallbacks = [wide.base_font] as Array[Font]
+	app.title_label.text = "Четырнадцать"  # letters that only the fallback has
+	await _frames(6)
+	expect(app.title_label.get_line_count() == 1, "fonts change: the name starts on one line")
+	wide.spacing_glyph = 12
+	app.title_label.text = "Два зонта и кот"
+	await _frames(6)
+	app.f_title.fallbacks = [wide] as Array[Font]
+	await _frames(6)
+	var l: Label = app.title_label
+	expect(l.get_line_count() > 1, "fonts change: the wider letters need a second line")
+	expect(l.get_visible_line_count() >= l.get_line_count(), "fonts change: the name shows all its lines (%d of %d)" % [l.get_visible_line_count(), l.get_line_count()])
 
 
 func _frames(n: int) -> void:

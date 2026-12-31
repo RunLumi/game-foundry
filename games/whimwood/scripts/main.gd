@@ -206,7 +206,8 @@ func _fit_page() -> void:
 	if scroll == null or margin == null or next_btn == null:
 		return
 	var now := hash([get_viewport_rect().size, scroll.offset_top, scroll.offset_bottom, scroll.offset_left, scroll.offset_right,
-		Display.large_text, title_label.text, sentence.text, hint_btn.text, picture_btn.text, shelf_btn.text, next_btn.text, drawer_row.visible])
+		Display.large_text, title_label.text, sentence.text, hint_btn.text, picture_btn.text, shelf_btn.text, next_btn.text, drawer_row.visible,
+		f_title.fallbacks, f_ui.fallbacks])  # the language list changes them, and with them how wide a text is
 	if now != _fitted:
 		_fitted = now
 		_settling = 3
