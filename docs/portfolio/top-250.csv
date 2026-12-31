@@ -45,7 +45,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 44,Research,Word / logic,13,4x4 Category Grouping,New concept,,,word grouping puzzle offline,,,Sort sixteen words into four hidden themes,Untangle thematic groups in a compact board.,IR-261
 45,Research,Card / board / dice,26,500 Card Game,New concept,spades-table,,500 card game offline,,,Bid and take tricks with joker-trump rules,Offline tables for a game popular in Australia and North America.,IR-157
 46,Research,Word / logic,14,Adjacent Letter Hunt,Existing game mode,word-search-shores,,word hunt offline,,,Swipe adjacent letters to form words,Three-minute offline sprints.,IR-256
-47,Research,Card / board / dice,27,Liar's Dice AI,New concept,,,liars dice offline,liars dice,9,Raise bids on the total of hidden dice or challenge,Bluff against AI under shaken-cup presentation.,IR-203
+47,Research,Card / board / dice,27,Liar's Dice AI,New concept,this-big,,liars dice offline,liars dice,9,Raise bids on the total of hidden dice or challenge,Bluff against AI under shaken-cup presentation.,IR-203
 48,Research,Other,7,Offline Darts (501 & Cricket),New concept,,,darts 501 offline,,,Aim and throw darts to finish 501 or close Cricket numbers,Swipe throws with checkout prompts.,IR-313
 49,Research,Word / logic,15,Classic Hangman (Zero Ads),New concept,,,hangman offline no ads,hangman,3,Guess letters to reveal themed words,Chalkboard art and offline word lists.,IR-259
 50,Research,Card / board / dice,28,Xiangqi (Chinese Chess),New concept,lacquer-river,,chinese chess offline,,,Move Chinese-chess pieces to capture the opposing general.,Offline play aimed at both local players and diaspora.,IR-026

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "category": "board-and-dice-games",
+  "game_type": "Liar's dice",
+  "also_called": [
+    "Dudo",
+    "Bluff dice"
+  ],
+  "seo_title": "Liar's Dice Offline, No Ads, No Coins | This Big",
+  "meta_description": "This Big is a free, offline game of liar's dice against one to three computer players. No coins, no ads, no account. The claim is a fish that grows.",
+  "answer": "This Big is a free, offline game of liar's dice for one person against one to three computer players. Everybody rolls five dice under a mug and claims how many dice of one number are on the whole table. The claim is drawn as a fish on a ruler as long as all the dice, so you see how bold it is. A hint tells you how many times in 100 a claim is right, and a log book counts whose claims were too big. There are no coins, no betting, no ads and no account.",
+  "how_to_play": [
+    "Everybody rolls under a mug. You see only your own dice.",
+    "Claim how many dice of one number are on the whole table.",
+    "The next claim must be bigger: more dice, or as many of a higher number.",
+    "If you do not believe a claim, doubt it. The mugs go up and the dice are counted.",
+    "Too few dice: whoever claimed loses one. Enough: whoever doubted does. The last one with dice wins."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What do ones do?",
+      "text": "Ones count as every number, and then cannot be claimed for themselves. You can switch this off in the menu."
+    },
+    {
+      "heading": "What does Exactly mean?",
+      "text": "You say the claim is right to the die. If it is, all others lose a die. If not, you lose one. You can switch this call off."
+    },
+    {
+      "heading": "What happens when I am out of dice?",
+      "text": "The game is over. You do not have to watch the others finish."
+    }
+  ],
+  "tips": [
+    "With ones wild, about a third of the dice you cannot see count for any number from two to six.",
+    "Look at the log book: Rita's claims are too big more often than Maud's.",
+    "A claim just past the tinted part of the board is a fair one to doubt."
+  ],
+  "faq": [
+    {
+      "q": "Can I play against other people?",
+      "a": "No. This Big is for one person against computer players."
+    },
+    {
+      "q": "Do the computer players see my dice?",
+      "a": "No. Each is given its own dice, the number of dice everybody has, and what was claimed."
+    },
+    {
+      "q": "Is there betting or money in the game?",
+      "a": "No. Players lose dice, nothing else. There are no coins and no prizes."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/this-big/scripts/round.gd"
+    },
+    {
+      "claim": "chances",
+      "file": "games/this-big/scripts/odds.gd"
+    },
+    {
+      "claim": "computer players know their own dice and the claims only; how they differ",
+      "file": "games/this-big/scripts/seat.gd"
+    },
+    {
+      "claim": "hint, log book",
+      "file": "games/this-big/scripts/main.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/this-big/README.md"
+    }
+  ]
+}

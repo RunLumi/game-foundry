@@ -1371,5 +1371,15 @@
     ["day+hint", "A hint whenever you want one"],
     ["dusk+lid", "Look at the lid, or hide it"],
     ["day+greenmid+bigtext", "Larger text, no clock, no ads"]
+  ],
+  "this-big": [
+    ["day+tale", "Somebody is exaggerating"],
+    ["day+opened", "Doubt it, and count the dice"],
+    ["day+hint", "A hint in plain numbers"],
+    ["day+full", "Three faces to read"],
+    ["day+log", "See whose fish were too big"],
+    ["day+exact", "Or call it to the die"],
+    ["dusk+full", "No coins, no ads, offline"],
+    ["day+mid+bigtext", "Larger text built in"]
   ]
 }
