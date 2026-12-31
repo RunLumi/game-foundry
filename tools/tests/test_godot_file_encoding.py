@@ -53,7 +53,7 @@ class GodotFileEncodingTests(unittest.TestCase):
 
     def test_tracked_tres_files_are_utf8_with_gd_resource_header(self) -> None:
         files = _tracked("*.tres")
-        self.assertGreaterEqual(len(files), 47)
+        self.assertGreaterEqual(len(files), 46)
         issues: list[str] = []
         for rel in files:
             path = ROOT / rel

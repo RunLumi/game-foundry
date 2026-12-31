@@ -1,30 +1,15 @@
-# Bridge Isles — original, independent logic playtest
+# Bridge Isles
 
-**Status: research prototype (Game Foundry #10, GF-007), not a mobile release or validated business opportunity.** Built with Godot **4.7.2 stable**. No ad SDK, account, third-party analytics, purchases, or timed pressure; first-party usage telemetry only (app opens, sessions, active days; switch in Settings).
+Hashi (Hashiwokakero, Bridges) on a sea seen from above: every island gets its number of bridges, at most two for a pair, none across another, and all islands end up joined. Godot 4.7.2, GDScript, offline. No ads, account or purchases; first-party usage statistics with a switch in the menu.
 
-## Play
+- **580 boards** in five books (Small, Easy, Medium, Hard, Expert; 5x5 to 9x11), all open, and **371 boards for the days**. Each has one solution and is solved by five named reasons; `tests/test_logic.gd` proves it for every board in the game's own code.
+- **Hints** give the reason, then make the step.
+- **75 languages**, machine drafts, native review pending.
 
-Connect visible neighboring numbered islands with zero, one or two straight bridges, without crossings, and keep the network connected.
-
-**Controls:** Tap one island and another to cycle bridge strength; use large island-letter controls as a nonprecision alternative. There are **180 reproducible small boards**, with local-only saved progress and level unlocking on a rules-verified completion. A shared browser game can open a specific puzzle with `?level=2`; only genuine HTTPS hosting makes those links usable outside the developer's computer.
-
-## Run and test
-
-Open `games/bridge-isles/project.godot` in the Godot 4.7.2 standard editor and press **F5**. Or run:
+Design and rules of play: [DESIGN.md](DESIGN.md). Strings: `i18n/ui/*.json`, built with `python3 tools/i18n_build.py`; after a change of Chinese text run `tools/make_cjk_fonts.py`. Boards: `python3 tools/levelgen/bridge_isles_books.py` (about a minute; `--check` only checks).
 
 ```bash
-godot --headless --path games/bridge-isles --editor --import --quit
-godot --headless --path games/bridge-isles --script res://tests/test_rules.gd
-godot --headless --path games/bridge-isles --script res://tests/test_progress.gd
-godot --headless --path games/bridge-isles --script res://tests/test_scene.gd
+bash tools/run_game_tests.sh games/bridge-isles
 ```
 
-**Correctness checked:** Exact island degrees, no crossings, global connectivity, each authored board has one bridge-strength solution. Tests also attempt gameplay via the actual scene, save/resume and malformed-save rejection. Puzzle reference answers are for testing only, not player-validated ratings of difficulty.
-
-The [Bridge Isles Web Playtest workflow](../../.github/workflows/bridge-isles-preview.yml) exports a **downloadable Godot single-threaded WebGL2 ZIP**, *not* public hosting. Download the complete artifact from its successful Actions run, extract the files, and run `python3 serve.py` from inside the extracted directory. Visit **http://127.0.0.1:8000/** on the same computer. `python3 serve.py --smoke` verifies the four assets over HTTP. Direct opening through `file://` can cause NetworkError.
-
-## Validation boundaries
-
-**Testable hypothesis:** Do visual bridge lines and direct letters make Hashi navigation easier on smaller phones? **Strongest objection:** Hashi is mature, and rendering bridges is not a defensible distribution advantage. Neither source code nor a successful web export proves an advantage versus direct incumbents, official Apple Ads keyword popularity, adult-45+ retention, paid conversion or global adoption. Real iOS/Android device QA, VoiceOver/TalkBack, 200% text, contrast checks, and actual user studies are pending.
-
-See [independent visual identity](DESIGN.md) and [comparison/stop rules](../../docs/research/next-five-game-experiments-2026-11-22.md).
+**Not verified:** demand, age fit, real phones, VoiceOver and TalkBack, native review of the translations.

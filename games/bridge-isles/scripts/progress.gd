@@ -1,112 +1,139 @@
 extends RefCounted
+## Progress on this device: the open board, its entries, the entries of unfinished boards ("kept")
+## and, from version 1.0, the finished boards of the first book ("solved", or only how far it was
+## "unlocked"). Saves of 1.0 load with everything done in them. Bad parts of a file are dropped,
+## never the whole save.
+
 const SafeFile = preload("res://scripts/safe_file.gd")
-## Offline-only state. Versioned local JSON, validation, atomic replacement.
-const Factory = preload("res://scripts/level_factory.gd")
+const Boards = preload("res://scripts/boards.gd")
 const Rules = preload("res://scripts/rules.gd")
-const VERSION: int = 1
-const FILE_PATH: String = "user://bridge_isles_v1.json"
-const MAX_INPUT: int = 2
+const Milestones = preload("res://scripts/milestones.gd")
+const VERSION := 1
+const FILE_PATH := "user://bridge_isles_v1.json"
+
 
 static func fresh() -> Dictionary:
-    return {"version": VERSION, "level": 0, "unlocked": 1,
-        "entries": Rules.blank(Factory.make(0)), "solved": []}
+	return _open(0)
+
+
+static func _open(index: int) -> Dictionary:
+	return {"version": VERSION, "level": index, "unlocked": 1, "solved": [], "entries": Rules.blank(Boards.make(index)), "kept": {}}
+
 
 static func _whole(value: Variant, low: int, high: int) -> bool:
-    if typeof(value) not in [TYPE_INT, TYPE_FLOAT]:
-        return false
-    var num: float = float(value)
-    return is_finite(num) and floorf(num) == num and num >= low and num <= high
+	if typeof(value) not in [TYPE_INT, TYPE_FLOAT]:
+		return false
+	var number := float(value)
+	return is_finite(number) and floorf(number) == number and number >= low and number <= high
 
-## Legacy saves have no "solved" list; every unlock came from a verified solve,
-## so the solved set is inferred from the unlock count.
-static func _solved_list(raw: Variant, unlocked: int) -> Array:
-    var out: Array = []
-    if typeof(raw) != TYPE_ARRAY:
-        for i in range(unlocked - 1):
-            out.append(i)
-        return out
-    for value in raw:
-        if _whole(value, 0, Factory.COUNT - 1) and not out.has(int(value)):
-            out.append(int(value))
-    out.sort()
-    return out
 
-static func validated(raw: Variant) -> Dictionary:
-    if typeof(raw) != TYPE_DICTIONARY:
-        return fresh()
-    var saved: Dictionary = raw
-    if not _whole(saved.get("version"), VERSION, VERSION) or \
-            not _whole(saved.get("level"), 0, Factory.COUNT - 1) or \
-            not _whole(saved.get("unlocked"), 1, Factory.COUNT):
-        return fresh()
-    var index: int = int(saved["level"])
-    if not Rules.valid_entries(Factory.make(index), saved.get("entries", null)):
-        return fresh()
-    var normalized: Array = []
-    for entry in saved["entries"]:
-        normalized.append(int(entry))
-    saved["version"] = VERSION
-    saved["level"] = index
-    saved["unlocked"] = int(saved["unlocked"])
-    saved["entries"] = normalized
-    saved["solved"] = _solved_list(saved.get("solved", null), int(saved["unlocked"]))
-    return saved
+## `last` is the highest board allowed: today's boards have numbers of their own.
+static func validated(raw: Variant, last: int = Boards.COUNT - 1) -> Dictionary:
+	if typeof(raw) != TYPE_DICTIONARY or not _whole(raw.get("version"), VERSION, VERSION):
+		return fresh()
+	var out := fresh()
+	if _whole(raw.get("unlocked"), 1, Boards.LENGTH[0]):
+		out["unlocked"] = int(raw["unlocked"])
+	out["solved"] = _solved(raw.get("solved"), out["unlocked"])
+	out["kept"] = _kept(raw.get("kept"))
+	if _whole(raw.get("level"), 0, last):
+		out["level"] = int(raw["level"])
+		out["entries"] = _entries(Boards.make(out["level"]), raw.get("entries"))
+	return out
+
+
+static func _entries(board: Dictionary, raw: Variant) -> Array:
+	return Rules.uncrossed(board, raw) if Rules.valid_entries(board, raw) else Rules.blank(board)
+
+
+## The first versions had no list: there a board opened when the one before was done.
+static func _solved(raw: Variant, unlocked: int) -> Array:
+	if typeof(raw) != TYPE_ARRAY:
+		return range(unlocked - 1)
+	var out: Array = []
+	for value in raw:
+		if _whole(value, 0, Boards.LENGTH[0] - 1) and not out.has(int(value)):
+			out.append(int(value))
+	return out
+
+
+static func _kept(raw: Variant) -> Dictionary:
+	var out := {}
+	if typeof(raw) != TYPE_DICTIONARY:
+		return out
+	for key in raw:
+		if not str(key).is_valid_int():
+			continue
+		var index := int(str(key))
+		if index >= 0 and index < Boards.COUNT and Rules.valid_entries(Boards.make(index), raw[key]):
+			out[str(index)] = _entries(Boards.make(index), raw[key])
+	return out
+
 
 static func load_saved() -> Dictionary:
-    if not FileAccess.file_exists(FILE_PATH):
-        return fresh()
-    var file := FileAccess.open(FILE_PATH, FileAccess.READ)
-    if file == null:
-        return fresh()
-    var parser := JSON.new()
-    if parser.parse(file.get_as_text()) != OK:
-        return fresh()
-    return validated(parser.data)
+	if not FileAccess.file_exists(FILE_PATH):
+		return fresh()
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(FILE_PATH)) != OK:
+		return fresh()
+	return validated(json.data)
+
 
 static func save(state: Dictionary) -> bool:
-    var temporary: String = FILE_PATH + ".tmp"
-    var file := FileAccess.open(temporary, FileAccess.WRITE)
-    if file == null:
-        return false
-    file.store_string(JSON.stringify(state))
-    file.flush()
-    file.close()
-    if not SafeFile.verified(temporary, JSON.stringify(state)):
-        return false
-    return DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary),
-        ProjectSettings.globalize_path(FILE_PATH)) == OK
+	return SafeFile.write_text(FILE_PATH, JSON.stringify(state))
 
-static func set_level(state: Dictionary, index: int) -> void:
-    state["level"] = clampi(index, 0, Factory.COUNT - 1)
-    state["entries"] = Rules.blank(Factory.make(int(state["level"])))
 
-static func update(state: Dictionary, index: int, value: int) -> bool:
-    var board: Dictionary = Factory.make(int(state["level"]))
-    if index < 0 or index >= state["entries"].size() or value < 0 or value > MAX_INPUT:
-        return false
-    state["entries"][index] = value
-    if Rules.complete(board, state["entries"]):
-        state["unlocked"] = maxi(int(state["unlocked"]), mini(Factory.COUNT, int(state["level"]) + 2))
-        state["solved"] = _with_solved(state)
-    return true
+## The state with another board open. The board one leaves keeps its entries unless it is empty or
+## finished; the board one opens gets its own back.
+static func with_level(state: Dictionary, index: int) -> Dictionary:
+	var here := int(state["level"])
+	var kept: Dictionary = state["kept"].duplicate()
+	kept.erase(str(here))
+	var board := Boards.make(here)
+	if state["entries"] != Rules.blank(board) and not Rules.complete(board, state["entries"]):
+		kept[str(here)] = state["entries"].duplicate()
+	var next := clampi(index, 0, Boards.COUNT - 1)
+	var entries: Array = kept.get(str(next), Rules.blank(Boards.make(next)))
+	kept.erase(str(next))
+	return state.merged({"level": next, "entries": entries.duplicate(), "kept": kept}, true)
 
-static func _with_solved(state: Dictionary) -> Array:
-    var current: Variant = state.get("solved", [])
-    var out: Array = []
-    if typeof(current) == TYPE_ARRAY:
-        out = (current as Array).duplicate()
-    var index: int = int(state["level"])
-    if not out.has(index):
-        out.append(index)
-    out.sort()
-    return out
 
-static func solved_count(state: Dictionary) -> int:
-    var current: Variant = state.get("solved", [])
-    if typeof(current) != TYPE_ARRAY:
-        return 0
-    return (current as Array).size()
+## The same state with other entries on the open board.
+static func with_entries(state: Dictionary, entries: Array) -> Dictionary:
+	return state.merged({"entries": entries.duplicate()}, true)
 
-static func can_advance(state: Dictionary) -> bool:
-    return int(state["level"]) + 1 < Factory.COUNT and \
-        int(state["unlocked"]) > int(state["level"]) + 1
+
+## A state for today's board; it never touches the books.
+static func daily_state(index: int) -> Dictionary:
+	return _open(index)
+
+
+static func is_done(state: Dictionary, index: int) -> bool:
+	if state["solved"].has(index):
+		return true
+	Milestones.solved_count()
+	return Milestones._solved.has(str(index))
+
+
+static func is_begun(state: Dictionary, index: int) -> bool:
+	if index == int(state["level"]):
+		return state["entries"].any(func(v: int) -> bool: return v > 0)
+	return state["kept"].has(str(index))
+
+
+static func done_in_book(state: Dictionary, book: int) -> int:
+	var first: int = Boards.FIRST[book]
+	return range(first, first + Boards.LENGTH[book]).filter(func(i: int) -> bool: return is_done(state, i)).size()
+
+
+## The board to continue with in a book: the first after `index` that is not done, going round once;
+## -1 when the whole book is done.
+static func next_open(state: Dictionary, index: int) -> int:
+	var book := Boards.book_of(index)
+	var first: int = Boards.FIRST[book]
+	var length: int = Boards.LENGTH[book]
+	for step in range(1, length + 1):
+		var at := first + (index - first + step) % length
+		if not is_done(state, at):
+			return at
+	return -1
