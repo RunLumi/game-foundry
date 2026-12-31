@@ -22,7 +22,7 @@ from catalog import VERSION_NAME, Game, select
 EDITABLE = ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED")
 SUBCATEGORIES = {"Word": "GAMES_WORD", "Puzzle": "GAMES_PUZZLE", "Card": "GAMES_CARD", "Board": "GAMES_BOARD",
                  "Casual": "GAMES_CASUAL", "Family": "GAMES_FAMILY", "Trivia": "GAMES_TRIVIA",
-                 "Strategy": "GAMES_STRATEGY"}
+                 "Strategy": "GAMES_STRATEGY", "Sports": "GAMES_SPORTS"}
 
 
 def subcategories(category: str) -> list[str]:

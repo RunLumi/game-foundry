@@ -2565,6 +2565,44 @@ Questions:
 - What are the small positions? There are 60 in six chapters. You are black and move first, and one first move works. After any other move the other side shows on the board how it answers, and you can take your move back.
 - Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Puffin Pier (Air hockey)
+
+URL: https://runlumi.app/games/puffin-pier/
+Available: not available to download yet
+
+Puffin Pier is a free, offline air hockey game set on a wooden pier. The mallets are puffins seen from above. You play against five computer birds on thirty tables, or lay the phone between two people. The game runs only while a finger touches the table: lift it and the rally waits. Every goal leaves a chalk line showing how the puck went in, and a slow replay. There are no ads, no accounts and no clock.
+
+How to play:
+1. Put a finger on your half of the table. Your puffin follows just ahead of it.
+2. Push the puck into the far goal and guard your own.
+3. The side that conceded gets the puck and may take its time.
+4. Lift your finger to stop everything; touch the table to go on.
+5. The first side to the chosen number of goals wins: 3, 5 or 7.
+
+Can my mallet cross the middle? No. Each puffin stays on its own half. A puck lying on the middle line can be reached from both sides.
+
+What happens to a puck that stops in a corner? The air carries a resting puck away from rails, posts and beams, so a mallet can always get behind it.
+
+What are the bells? Round brass posts. The puck leaves a bell a little faster than it came, up to the top speed you have chosen.
+
+Tips:
+- Strike through the puck: it takes the speed of your puffin at the moment they meet.
+- Play off the side rail when the other bird stands in front of its goal.
+- Lift your finger before a difficult shot and look at the table for as long as you like.
+
+Questions:
+- Is Puffin Pier free? Puffin Pier will be free. There are no ads, no in-app purchases and no subscription.
+- Does Puffin Pier work offline? Yes. Puffin Pier plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Puffin Pier on? Puffin Pier is not available to download yet.
+- Does Puffin Pier collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Puffin Pier has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Puffin Pier? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can two people play on one phone? Yes. Choose Two players in the menu and lay the phone between you. Each uses one finger on their own half. There is no online or wireless play.
+- Does the computer cheat? The birds see the puck a little late and aim a little off, and those numbers stay the same whatever the score. Their mallets cannot move faster than yours. They have been measured against each other, not against people.
+- Can I make it slower? Yes. There are three puck speeds, and a helping hand that makes your goal smaller and your puffin bigger.
+- Are there ads or purchases? No. There are no ads, purchases or accounts.
+- Is a game saved when I close the app? Yes, in the middle of a rally if need be.
+- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Reversi Table (Reversi)
 
 URL: https://runlumi.app/games/reversi-table/

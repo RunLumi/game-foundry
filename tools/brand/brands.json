@@ -849,5 +849,24 @@
       214,
       36
     ]
+  },
+  "puffin-pier": {
+    "name": "Puffin Pier",
+    "tagline": "Air hockey, and the birds play",
+    "icon": "icon-a.png",
+    "bg": "#12384C",
+    "bg2": "#1C5570",
+    "ink": "#FFF8EA",
+    "muted": "#CFE3EA",
+    "accent": "#FFB45C",
+    "photo": "store/assets/puffin-pier/concepts/play-a.png",
+    "display": {
+      "path": "games/puffin-pier/fonts/DelaGothic-Pier.ttf",
+      "weight": 400
+    },
+    "text": {
+      "path": "games/puffin-pier/fonts/Mulish-Variable.ttf",
+      "weight": 700
+    }
   }
 }

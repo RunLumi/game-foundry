@@ -1,0 +1,34 @@
+# Puffin Pier concept art: prompts (Codex built-in image generation, 2026-12-31)
+
+Rules for all: no words, no letters, no numerals, no people, no hands, no logo, no border graphics, no phone, no watermark. Original composition.
+
+## icon-a
+Square, full bleed, 1024x1024 app icon. Seen from straight above: one plump round puffin that is also an air hockey mallet, its body a perfect glossy black circle filling about 62 percent of the picture, two white cheek patches, one bold orange beak with a slate-blue base and a thin cream stripe, pointing down to the right at a round silver tin puck with a tiny pressed fish on it. They stand on a cream enamelled table with a sparse grid of tiny air holes; behind the puffin, cropped by the edge, one big orange-and-cream life ring painted on the table. Deep navy rail with one brass bolt in the upper left corner. One soft light from the upper left, one long soft shadow. Bold simple shapes that read at 60 pixels, rich tactile painted-wood and enamel miniature, joyful, no clutter.
+
+## icon-b
+Square, full bleed, 1024x1024 app icon. Low, close front view across an air hockey table: one plump puffin, chin almost on the cream table, filling about 70 percent of the picture, staring with comic concentration at a round silver tin puck right in front of its big orange beak. White cheeks, black back, one raised wing ready to strike. Behind it plain deep navy with one warm out-of-focus lamp bulb. One soft key light from the upper left. Bold simple shapes that read at 60 pixels, tactile hand-carved painted-wood toy look, warm humour, no clutter.
+
+## header-a
+Extra-wide cinematic landscape, about 2.4 to 1, largest size available. Seen from high above at a steep angle: one old wooden seaside pier at golden hour crosses the picture from left to right, calm teal sea on both sides. EXACTLY IN THE CENTRE and fairly small, about 36 percent as tall as the picture: one cream air hockey table with a navy rail, brass corners and an orange-and-cream life ring painted in its middle, two round puffins leaning in from its two ends, a silver puck between them. To the far left and far right the pier simply continues: strings of warm lamps, small groups of puffins watching, a coil of rope, a crate of sardines, a red-and-white lighthouse far away on the right. Tactile painted-wood miniature, rich colour, gentle humour, quiet joy. Nothing important near the edges.
+
+## header-b
+Extra-wide cinematic landscape, about 2.4 to 1, largest size available. Seen from straight above: weathered honey-coloured pier planks fill the whole picture, with a strip of teal sea along the top and the bottom edge. EXACTLY IN THE CENTRE, about 38 percent as tall as the picture, lying on its side: one cream air hockey table with a deep navy rail, brass corners, an orange rope line and a life ring in the middle; at each end one perfectly round black puffin with white cheeks and an orange beak; a silver puck shoots between them and leaves one fine dashed chalk line that bounces once off the rail. All along both sides of the pier, loose rows of small puffins in funny hats look towards the table, thinning out towards the edges. Warm lamp light, long soft shadows, tactile painted-wood miniature, elegant, witty.
+
+## search-a
+Landscape 3:2, largest size available. Seen from straight above: IN THE CENTRE, large and unmistakable, a cream air hockey table with a deep navy rail and brass corners, an orange rope line and an orange-and-cream life ring in the middle, one round black puffin with white cheeks and an orange beak at the left end, one round puffin with a yellow sou'wester at the right end, a silver puck in flight between them. Round it plain weathered pier planks and at the rim calm teal sea. Bold shapes that read at thumbnail size. Tactile painted-wood and enamel miniature, warm evening light.
+
+## search-b
+Landscape 3:2, largest size available. A low view along a cream air hockey table: IN THE CENTRE one plump puffin with a big orange beak lunges forward with one wing to strike a silver tin puck that flies towards us; at the back, out of focus, a second puffin in a yellow sou'wester gapes in the open goal; warm bulbs on a string, teal evening sea. Comic drama, rich colour, tactile hand-carved painted-wood toy look, bold shapes that read at thumbnail size.
+
+## play-a
+Wide landscape, 1536x1024. The same world: a wooden seaside pier at golden hour seen from a steep three-quarter angle. On the RIGHT half: a cream air hockey table with a navy rail and an orange life ring painted in the middle, one round puffin at each end, a silver puck between them, three small puffins in funny hats watching under a string of warm lamps. The LEFT 45 percent is calm: only plain teal sea in soft evening light, nothing else, because a title will be set there. Tactile painted-wood miniature, rich colour, gentle humour.
+
+# Second round (same rules)
+
+Compared side by side: icon-a (a puffin that is a mallet, the game's own idea), header-b and search-a (the real table from above) and play-a were chosen. header-a is handsome, but its birds hold separate mallets, which the game does not have. In header-b and search-a the table is larger than Apple's safe area, so both pictures were made again from further away:
+
+## header-c (edit of header-b)
+Use the attached picture as the approved concept and make the same picture again with the camera pulled straight up by about 35 percent, so that everything is smaller and more pier and sea show on all sides. Same style, materials, warm lamp light, objects and places: the cream air hockey table with navy rails, brass corners, orange lines and life belt lies EXACTLY in the centre of the picture and is now only about 40 percent as wide and about 34 percent as tall as the picture; one round black puffin at each end with its orange beak clearly visible and pointing at the puck, the silver puck and its dashed chalk line between them; the crowd of small puffins in hats stands on both sides and thins out towards the edges; more teal sea along the top and the bottom. Extra-wide landscape, about 2.4 to 1, largest size available.
+
+## search-c (edit of search-a)
+Use the attached picture as the approved concept and make the same picture again with the camera pulled straight up by about 45 percent, so that everything is smaller. Same style, materials and light. The cream air hockey table with navy rails, brass corners, orange lines, life belt, the two round puffins (the right one with its yellow sou'wester) and the flying silver puck lies in the horizontal centre and a little below the vertical centre of the picture, about 52 percent as wide as the picture. All round it the weathered wooden pier deck continues with rope-wrapped posts, a few warm bulbs and small puffins in hats watching from the far edge at the top; teal evening sea along the top and the bottom rim. Landscape 3:2, largest size available.

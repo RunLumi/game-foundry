@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "category": "board-and-dice-games",
+  "game_type": "Air hockey",
+  "also_called": [
+    "Table hockey",
+    "Puck game"
+  ],
+  "seo_title": "Air Hockey for Two, Offline, No Ads | Puffin Pier",
+  "meta_description": "Puffin Pier is a free, offline air hockey game for one or two players on one phone. Lift your finger and everything waits. Slow replays, no ads.",
+  "answer": "Puffin Pier is a free, offline air hockey game set on a wooden pier. The mallets are puffins seen from above. You play against five computer birds on thirty tables, or lay the phone between two people. The game runs only while a finger touches the table: lift it and the rally waits. Every goal leaves a chalk line showing how the puck went in, and a slow replay. There are no ads, no accounts and no clock.",
+  "how_to_play": [
+    "Put a finger on your half of the table. Your puffin follows just ahead of it.",
+    "Push the puck into the far goal and guard your own.",
+    "The side that conceded gets the puck and may take its time.",
+    "Lift your finger to stop everything; touch the table to go on.",
+    "The first side to the chosen number of goals wins: 3, 5 or 7."
+  ],
+  "rules_notes": [
+    {
+      "heading": "Can my mallet cross the middle?",
+      "text": "No. Each puffin stays on its own half. A puck lying on the middle line can be reached from both sides."
+    },
+    {
+      "heading": "What happens to a puck that stops in a corner?",
+      "text": "The air carries a resting puck away from rails, posts and beams, so a mallet can always get behind it."
+    },
+    {
+      "heading": "What are the bells?",
+      "text": "Round brass posts. The puck leaves a bell a little faster than it came, up to the top speed you have chosen."
+    }
+  ],
+  "tips": [
+    "Strike through the puck: it takes the speed of your puffin at the moment they meet.",
+    "Play off the side rail when the other bird stands in front of its goal.",
+    "Lift your finger before a difficult shot and look at the table for as long as you like."
+  ],
+  "faq": [
+    {
+      "q": "Can two people play on one phone?",
+      "a": "Yes. Choose Two players in the menu and lay the phone between you. Each uses one finger on their own half. There is no online or wireless play."
+    },
+    {
+      "q": "Does the computer cheat?",
+      "a": "The birds see the puck a little late and aim a little off, and those numbers stay the same whatever the score. Their mallets cannot move faster than yours. They have been measured against each other, not against people."
+    },
+    {
+      "q": "Can I make it slower?",
+      "a": "Yes. There are three puck speeds, and a helping hand that makes your goal smaller and your puffin bigger."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No. There are no ads, purchases or accounts."
+    },
+    {
+      "q": "Is a game saved when I close the app?",
+      "a": "Yes, in the middle of a rally if need be."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules, speeds, air, bells, halves",
+      "file": "games/puffin-pier/scripts/sim.gd"
+    },
+    {
+      "claim": "how the birds play",
+      "file": "games/puffin-pier/scripts/brain.gd"
+    },
+    {
+      "claim": "thirty tables, five birds",
+      "file": "games/puffin-pier/scripts/pier.gd"
+    },
+    {
+      "claim": "waiting, replay, saving, two players",
+      "file": "games/puffin-pier/scripts/main.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 37 languages as machine drafts",
+      "file": "games/puffin-pier/README.md"
+    }
+  ]
+}
