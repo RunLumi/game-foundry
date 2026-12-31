@@ -15,6 +15,8 @@ const DAY := {
 	"hint": Color("#0B6F6A"), "on_hint": Color("#F1FBF9"),
 	"die": Color("#FBF6E8"), "pip": Color("#2B2118"),
 	"shade": Color(0.17, 0.13, 0.09, 0.55),
+	"cast": Color(0.20, 0.12, 0.05, 0.26), "shine": Color(1.0, 0.98, 0.90, 0.62), "glow": Color(0, 0, 0, 0),
+	"leafage": Color("#4E7440"), "leaf_lit": Color("#A3BF6B"), "bloom": Color("#FBF6E8"),
 }
 const DUSK := {
 	"ground": Color("#1F1A26"), "panel": Color("#2D2636"), "ink": Color("#F4ECDD"),
@@ -28,6 +30,8 @@ const DUSK := {
 	"hint": Color("#6FE3D6"), "on_hint": Color("#06201D"),
 	"die": Color("#F4ECDD"), "pip": Color("#1F1A26"),
 	"shade": Color(0.03, 0.02, 0.05, 0.7),
+	"cast": Color(0.02, 0.01, 0.05, 0.42), "shine": Color(1.0, 0.86, 0.62, 0.20), "glow": Color(1.0, 0.74, 0.36, 0.014),
+	"leafage": Color("#26382D"), "leaf_lit": Color("#5C7A55"), "bloom": Color("#E6DCEB"),
 }
 const LOOKS := ["auto", "day", "dusk"]
 const PRIVACY_URL := "https://runlumi.app/games/privacy/"

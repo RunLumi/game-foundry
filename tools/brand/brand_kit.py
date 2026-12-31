@@ -79,8 +79,10 @@ def photo_backdrop(w: int, h: int, b: dict) -> Image.Image:
     wide = w > h
     ramp = Image.linear_gradient("L")  # black at the top, white at the bottom
     ramp = (ramp.rotate(90) if wide else ramp).resize((w, h))
+    first, last = b.get("tall_shade", [238, 128])  # how solid `bg` lies over a tall picture, top and bottom
+    tall = lambda v: round(first - (first - last) * v / 255)
     # Wide: solid under the icon and title, clearing over the last quarter. Tall: solid under the caption.
-    shade = (lambda v: round(238 - 205 * max(0.0, (v / 255 - 0.62) / 0.38) ** 1.3)) if wide else (lambda v: round(238 - 110 * v / 255))
+    shade = (lambda v: round(238 - 205 * max(0.0, (v / 255 - 0.62) / 0.38) ** 1.3)) if wide else tall
     mask = ramp.point(shade)
     return Image.composite(Image.new("RGB", (w, h), hexc(b["bg"])), art, mask).convert("RGBA")
 

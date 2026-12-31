@@ -9,6 +9,7 @@ const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
 const Board = preload("res://scripts/board.gd")
 
+const BIG_DIE := 96.0
 const SHORT_PX := 700.0
 const STATUS_PX := 18
 const TWO_LINES_GAP := 3.0
@@ -33,7 +34,7 @@ static func apply(host: Node) -> void:
 			var face := b.get_theme_stylebox(state) as StyleBoxFlat
 			face.content_margin_left = k["pad"]
 			face.content_margin_right = k["pad"]
-	host.die_btn.custom_minimum_size = Vector2(k["die"], k["die"])
+	_size_tray(host, k["die"])  # measured from the smallest tray, never from the last one
 	host.margin.add_theme_constant_override("margin_top", k["top"])
 	host.margin.add_theme_constant_override("margin_bottom", k["bottom"])
 	# The round "?" is as tall as its font, not its padding, so the header keeps one row.
@@ -45,20 +46,40 @@ static func apply(host: Node) -> void:
 	titles.add_theme_constant_override("separation", k["title_gap"])
 	font_px(host.title_label, k["title"])
 	_fit_board(host)
+	_grow_die(host, k["die"])
+
+
+## The die grows into height the board cannot use, and the cards with it.
+static func _grow_die(host: Node, least: float) -> void:
+	var free: float = _room(host) - _others(host) - host.board.custom_minimum_size.y
+	var side := floorf(clampf(least + free * 0.4, least, BIG_DIE))
+	_size_tray(host, side)
+
+
+static func _size_tray(host: Node, side: float) -> void:
+	host.die_btn.custom_minimum_size = Vector2(side, side)
+	for c in host.cards:
+		c.custom_minimum_size.y = side
+
+
+static func _room(host: Node) -> float:
+	return host.scroll.size.y - host.margin.get_theme_constant("margin_top") - host.margin.get_theme_constant("margin_bottom")
+
+
+## The height of everything on the page but the board.
+static func _others(host: Node) -> float:
+	var sum: float = host.page.get_theme_constant("separation") * (host.page.get_child_count() - 1)
+	for c in host.page.get_children():
+		if c != host.court:
+			sum += (c as Control).get_combined_minimum_size().y
+	return sum + host.court.get_theme_constant("separation") + host.status.get_combined_minimum_size().y
 
 
 ## The board is as tall as its width asks for, or as the page has left beside everything else.
 static func _fit_board(host: Node) -> void:
-	var margin: MarginContainer = host.margin
-	var room: float = host.scroll.size.y - margin.get_theme_constant("margin_top") - margin.get_theme_constant("margin_bottom")
-	var width: float = host.scroll.size.x - margin.get_theme_constant("margin_left") - margin.get_theme_constant("margin_right")
-	var others: float = host.page.get_theme_constant("separation") * (host.page.get_child_count() - 1)
-	for c in host.page.get_children():
-		if c != host.court:
-			others += (c as Control).get_combined_minimum_size().y
-	others += host.court.get_theme_constant("separation") + host.status.get_combined_minimum_size().y
+	var width: float = host.scroll.size.x - host.margin.get_theme_constant("margin_left") - host.margin.get_theme_constant("margin_right")
 	var least := Board.GRID * Board.MIN_CELL
-	host.board.custom_minimum_size.y = clampf(room - others, least, maxf(least, minf(width, Board.GRID * Board.MAX_CELL)))
+	host.board.custom_minimum_size.y = clampf(_room(host) - _others(host), least, maxf(least, minf(width, Board.GRID * Board.MAX_CELL)))
 
 
 ## Height of two status lines, measured in the current language: Chinese comes from a fallback

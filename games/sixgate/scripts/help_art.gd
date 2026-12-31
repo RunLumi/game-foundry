@@ -18,7 +18,7 @@ var host = null
 func _tile(rect: Rect2, fill: Color) -> void:
 	var box := StyleBoxFlat.new()
 	box.bg_color = fill
-	box.set_corner_radius_all(6)
+	box.set_corner_radius_all(int(minf(6.0, rect.size.x * 0.22)))
 	box.border_color = pal["tile_edge"]
 	box.set_border_width_all(1)
 	draw_style_box(box, rect)
@@ -80,6 +80,46 @@ func _draw() -> void:
 			_backdrop()
 			Board.dashed_ring(self, c, r * 0.8, pal["rim"], 5.0)
 			Board.dashed_ring(self, c, r * 0.8, pal["hint"], 3.0)
+		"tiles":
+			# Three home-column tiles, drawn as the board paints them for side 0.
+			_backdrop()
+			for i in 3:
+				_tile(Rect2(Vector2(4.0 + i * 14.0, c.y - 6.5), Vector2(13.0, 13.0)), pal["side0"].lerp(pal["tile"], 0.45))
+		"middle":
+			# The four coloured triangles of the middle square, each in its side's colour.
+			_backdrop()
+			var h := minf(size.x, size.y) * 0.36
+			var corners := [c + Vector2(-h, -h), c + Vector2(h, -h), c + Vector2(h, h), c + Vector2(-h, h)]
+			for k in 4:
+				draw_colored_polygon(PackedVector2Array([corners[k], corners[(k + 1) % 4], c]), pal["side%d" % k])
+			draw_polyline(PackedVector2Array([corners[0], corners[1], corners[2], corners[3], corners[0]]), pal["rim"], 1.5, true)
+		"border":
+			# A small chip with the heavy border and side 0's token, as the chips above the board.
+			var chip := StyleBoxFlat.new()
+			chip.bg_color = pal["panel"]
+			chip.set_corner_radius_all(8)
+			chip.border_color = pal["ink"]
+			chip.set_border_width_all(3)
+			draw_style_box(chip, Rect2(Vector2(2.0, 4.0), size - Vector2(4.0, 8.0)))
+			Board.paint_token(self, Vector2(c.x - 8.0, c.y), 9.0, 0, pal)
+			draw_line(Vector2(c.x + 5.0, c.y), Vector2(size.x - 9.0, c.y), pal["ink"], 3.0, true)
+		"rolls":
+			_backdrop()
+			for i in 2:
+				var x := c.x + (i - 0.5) * 22.0
+				Die.paint(self, Rect2(x - 9.0, c.y - 15.0, 18.0, 18.0), [4, 2][i], pal["die"], pal["pip"], pal["soft"], 1.5)
+				Board.paint_token(self, Vector2(x, c.y + 11.0), 6.0, [0, 3][i], pal)
+		"ring":
+			# The die with its thick ring: the tap-to-roll mark.
+			_backdrop()
+			var face := Rect2(c - Vector2(14.0, 14.0), Vector2(28.0, 28.0))
+			Die.paint(self, face, 5, pal["die"], pal["pip"], pal["side0"], 2.0)
+			var halo := StyleBoxFlat.new()
+			halo.draw_center = false
+			halo.border_color = pal["ink"]
+			halo.set_border_width_all(3)
+			halo.set_corner_radius_all(8)
+			draw_style_box(halo, face.grow(4.0))
 		"number":
 			_backdrop()
 			Board.paint_token(self, c, r * 0.8, 0, pal)

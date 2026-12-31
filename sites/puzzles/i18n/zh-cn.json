@@ -1257,6 +1257,14 @@
   "game.mind-the-piano.blurb": {
    "en": "A free, offline sliding block puzzle of the Klotski kind.",
    "text": "一款免费的离线滑块益智游戏，玩法类似华容道。"
+  },
+  "game.sixgate.type": {
+   "en": "Ludo",
+   "text": "卢多棋"
+  },
+  "game.sixgate.blurb": {
+   "en": "A free, offline Ludo game set in a walled garden courtyard.",
+   "text": "一款免费离线的卢多棋，棋盘是一座有围墙的花园庭院。"
   }
  }
 }

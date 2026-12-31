@@ -1689,6 +1689,16 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.shikakugarden"
    }
   },
+  "sixgate": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.sixgate",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.sixgate"
+   }
+  },
   "skyline-steps": {
    "apple": {
     "content_rating": "4+",

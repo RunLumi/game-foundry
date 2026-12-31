@@ -1289,6 +1289,14 @@
   "game.mind-the-piano.blurb": {
    "en": "A free, offline sliding block puzzle of the Klotski kind.",
    "text": "Trò xếp trượt khối miễn phí kiểu Klotski, chơi được khi không có mạng."
+  },
+  "game.sixgate.type": {
+   "en": "Ludo",
+   "text": "Cờ cá ngựa (Ludo)"
+  },
+  "game.sixgate.blurb": {
+   "en": "A free, offline Ludo game set in a walled garden courtyard.",
+   "text": "Trò Ludo miễn phí, chơi không cần mạng, trong một sân vườn có tường bao."
   }
  }
 }

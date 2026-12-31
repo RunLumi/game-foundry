@@ -1,6 +1,7 @@
 extends Button
 ## The die: a real Button that rolls when it is your turn. Its pips are drawn, so no font is
-## needed; the value is also its spoken name. A thick ring means "tap me".
+## needed; the value is also its spoken name. A thick ring means "tap me". Ivory with a lit
+## edge and a shaded foot, like the die on the icon.
 
 const PIPS := {
 	1: [Vector2(0.5, 0.5)],
@@ -24,6 +25,7 @@ func _init() -> void:
 	text = ""
 	focus_mode = Control.FOCUS_ALL
 	custom_minimum_size = Vector2(64, 64)
+	size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var none := StyleBoxEmpty.new()
 	for k in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed"]:
 		add_theme_stylebox_override(k, none)
@@ -49,15 +51,25 @@ func show_value(v: int, tumble: bool) -> void:
 
 
 static func paint(ci: CanvasItem, rect: Rect2, v: int, face: Color, pip: Color, rim: Color, w: float) -> void:
+	var radius := rect.size.x * 0.22
+	var foot := rect.size.y * 0.07
+	_slab(ci, rect, rim, radius)
+	var body := rect.grow(-w)
+	_slab(ci, body, face.darkened(0.2), radius - w)
+	var top := Rect2(body.position, body.size - Vector2(0, foot))
+	_slab(ci, top, face, radius - w)
+	for p in PIPS.get(v, []):
+		var at: Vector2 = top.position + top.size * p
+		ci.draw_circle(at, rect.size.x * 0.085, pip, true, -1.0, true)
+		ci.draw_arc(at, rect.size.x * 0.085, deg_to_rad(20.0), deg_to_rad(110.0), 8, Color(1, 1, 1, 0.5), maxf(0.8, rect.size.x * 0.014), true)
+
+
+static func _slab(ci: CanvasItem, rect: Rect2, fill: Color, radius: float) -> void:
 	var box := StyleBoxFlat.new()
-	box.bg_color = face
-	box.set_corner_radius_all(int(rect.size.x * 0.2))
-	box.border_color = rim
-	box.set_border_width_all(int(w))
+	box.bg_color = fill
+	box.set_corner_radius_all(int(radius))
 	box.anti_aliasing = true
 	ci.draw_style_box(box, rect)
-	for p in PIPS.get(v, []):
-		ci.draw_circle(rect.position + rect.size * p, rect.size.x * 0.085, pip, true, -1.0, true)
 
 
 func _draw() -> void:
@@ -72,7 +84,6 @@ func _draw() -> void:
 		halo.set_border_width_all(3)
 		halo.set_corner_radius_all(int(side * 0.26))
 		draw_style_box(halo, rect.grow(4.0))
-	draw_rect(Rect2(rect.position + Vector2(0, 3), rect.size), Color(0, 0, 0, 0.0))
 	paint(self, rect, _shown, pal["die"], pal["pip"], edge if not disabled or value > 0 else pal["guide"], 3.0)
 	if _shown == 0:
 		# Nothing rolled yet: a small die corner turned up, so the square reads as a die.

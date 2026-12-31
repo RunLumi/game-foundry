@@ -1286,5 +1286,39 @@
     "room30+ja+day",
     "Menus and help in 37 languages"
   ]
+  ],
+ "sixgate": [
+  [
+   "choose+day",
+   "See where every move lands"
+  ],
+  [
+   "capture+day",
+   "Send them back to the yard"
+  ],
+  [
+   "dice+day",
+   "Dice you can check"
+  ],
+  [
+   "roll+day",
+   "Follow what the others did"
+  ],
+  [
+   "whycapture+day",
+   "A hint that says why"
+  ],
+  [
+   "choose+dusk",
+   "A garden by lantern light"
+  ],
+  [
+   "players+day",
+   "Play the computer or pass the phone"
+  ],
+  [
+   "six+large+day",
+   "Larger text and no timer"
   ]
+ ]
 }

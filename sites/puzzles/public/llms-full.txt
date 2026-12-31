@@ -2023,6 +2023,19 @@ Which backgammon rules does this build simplify? Each move is played one die at 
 
 What is a gammon? With Gammon counts double switched on, a gammon scores 2. A gammon is a win where the loser has borne off none of their checkers. A backgammon is a gammon where the loser also has a checker on the bar or in the winner's home board, and it also scores 2.
 
+Features:
+- All dice of a game are fixed when it starts. Your moves and the level never change them, and the computer cannot see them early
+- Play a finished game again with the computer's dice: every throw it had is now yours
+- A running count of throws and doubles, yours and the computer's
+- After each game: how much was the dice, how much your moves, how much the computer's
+- Your costliest move is found for you. Play on from there with a stronger one
+- Beginner, Easy, Medium and Hard, all included
+- The light bulb marks a good move, and ? tells you why
+- Take back any move until your turn ends
+- Legal moves light up, and forced moves can be played for you
+- Larger text, High contrast, Reduce motion, and switches for Sound and Vibration
+- Leave at any time and come back to the same position
+
 Tips:
 - Make points early, especially in your home board. Two checkers on one point block the computer's moves, and a made point is safe.
 - Before you leave a lone checker in reach of an opposing checker, count how many numbers on the dice would hit it.
@@ -2600,6 +2613,49 @@ Questions:
 - Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 - Can I make it easier to read? Yes. The Menu has Larger text, High contrast and Reduce motion. The two kinds of disc differ by shape as well as colour.
 
+### Sixgate (Ludo)
+
+URL: https://runlumi.app/games/sixgate/
+Available: not available to download yet
+
+Sixgate is a free, offline Ludo game set in a walled garden courtyard. After each roll, every token that may move shows the square where it would land and a badge for what happens there, and one large card per choice sits under the board. A dice record shows how often each face has come up for each side. You play one to three computer players or pass one phone between two to four people. There are no ads, coins, timers or accounts.
+
+How to play:
+1. Roll the die. A six lets a token leave your yard through the gate, and you roll again.
+2. Move one token as many squares as the die shows.
+3. Land on another side's token to send it back to its yard.
+4. Stars and start squares are safe: nobody is captured there.
+5. Bring every token round the path and up your home column. The last step home needs the exact roll.
+6. The first side with every token home wins.
+
+What happens with three sixes in a row? The third six is not played and the turn passes. A six still gives another roll when no token can use it.
+
+Does a capture give another roll? No. In Sixgate only a six gives another roll.
+
+What are blocks? A switch in the menu, off by default. With blocks on, two tokens of one side on a plain square cannot be landed on or passed by the others. With blocks off, they are captured together. Two tokens on a safe square are never a block.
+
+Why does each side start with one token out? So that the first roll is a move. It is a switch in the menu, on by default; switch it off for the strict rule, where every token waits for a six.
+
+How long is a game? The first game is a Quick game with two tokens each. The full game has four tokens each. No game length has been measured with players.
+
+Tips:
+- A token on a star or a start square cannot be captured. The star badge marks a move that lands there.
+- Count six squares behind your token: another side's token there can reach it with one roll.
+- Press Hint to see a move, then tap ? to read the reason.
+
+Questions:
+- Is Sixgate free? Sixgate will be free. There are no ads, no in-app purchases and no subscription.
+- Does Sixgate work offline? Yes. Sixgate plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Sixgate on? Sixgate is not available to download yet.
+- Does Sixgate collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Sixgate has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Sixgate? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Are the dice fair? Each die comes from a generator that is given only the game's number and the count of rolls so far. It is not told who is rolling. Tap ? during a game to see how often each face has come up for each side. The latest rolls also stand beside the die while it is your turn to roll.
+- How strong are the computer players? Easy moves at random. Steady captures when it can, then leaves the yard, then looks for a safe square. Sharp weighs the whole position: how far its tokens have come and how likely each one is to be sent back. None of them has been measured against people.
+- Can several people play? Yes, two to four on one phone, taking turns. There is no online play.
+- Can I undo a move? Yes, your last move, until the next die is rolled. The die stays the same.
+- Can I tell the sides apart without colour? Yes. Each side's tokens carry their own mark: a ring, a bar, a dot or a diamond.
+- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Turncoat Shogi (Shogi)
 
 URL: https://runlumi.app/games/turncoat-shogi/
@@ -2844,6 +2900,21 @@ How to play:
 How is a cut scored? The two areas are measured from the clipped shape, not from its bounding box. The error is how far the larger share sits from an exact 50 percent split, shown in points. Many cuts can be equally good, so there is no single answer.
 
 What is Daily Five? Daily Five is five rounds of shapes that are the same for everyone on a given UTC date. Each round's first cut is saved and counted, so the day's scores cannot be replayed to improve them.
+
+Features:
+- Draw the line with your finger at any angle. Nothing is cut until you press Cut
+- Tap to slide the line, pull a handle to turn it, or use the step keys
+- Undo takes back each change of the line
+- Both pieces show their exact share of the paper
+- When a board is done, the slice you missed lights up beside the true half
+- From triangles to papers with twelve sides, each board with its own target
+- A map opens any board you have reached
+- Daily five: five shapes a day, the same for everyone, and the first cut counts
+- Practice: new shapes without end, and the page says which piece is larger
+- The light bulb points at the keys to use, and ? tells you why
+- After ten flat or steep cuts, a page tells you which way your eye leans. It stays on your device
+- Larger text, High contrast, Reduce motion, and switches for sound and vibration
+- Keys for every step, so a steady hand is not needed
 
 Tips:
 - Judge the area, not the outline. Look at how much of the shape sits on each side of the line, rather than how long each side looks.

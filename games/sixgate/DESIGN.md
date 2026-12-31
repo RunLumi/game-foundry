@@ -36,7 +36,7 @@ A walled garden courtyard seen from above, painted flat: four yards with lawn an
 
 - **Three adjectives:** sunlit, plain-spoken, unhurried.
 - **Signature moment:** the gate. Roll a six and your yard's gate swings open (0.42 s, a slight overshoot); it shuts when the turn passes.
-- **Unconventional choice:** the tray under the board. A Ludo board on a phone has squares of about 24 pt, too small to tap with confidence, so every choice is also one large card: your token, an arrow, and the badge of what the move does. The board shows where; the card is where the thumb goes.
+- **Unconventional choice:** the tray under the board. A Ludo board on a phone has squares of about 24 pt, too small to tap with confidence, so every choice is also one large card: your token, an arrow, and the badge of what the move does. The board shows where; the card is where the thumb goes. While there is nothing to choose, the latest rolls stand there instead, each with the mark of the side that rolled it: the answer to "the dice are rigged" is on the play screen, not only behind "?".
 - **Recognisable with name and colour hidden:** four rounded walled squares with a gate each, round pawns with a ring, bar, dot or diamond, a die at the lower left with cards beside it.
 - **Not like its siblings:** no slate and chalk (Millpond), no felt and buttons (Hopstitch), no leather and points (Backgammon Table). Type pairing Piazzolla + Sofia Sans is used by no other game here.
 
@@ -52,6 +52,7 @@ Tested in `tests/test_rules.gd`, written before `scripts/rules.gd`.
 - **The end.** The first side with every token home wins and the game stops.
 - **Start with one token out** (switch, on by default): each side begins with one token on its start square, so the first roll is a move. Off is the strict rule.
 - **Blocks** (switch, off by default): two tokens of one side on a plain square cannot be landed on or passed by the others. Off: they are captured together. Two tokens on a safe square are never a block.
+- **Passing the phone.** For 0.6 s after the turn goes from one person to another the die ignores taps, also when a computer played in between, so a double tap never rolls the next person's die (`tests/test_pass_and_play.gd`). One person against computers, a second roll after a six, Undo and a new game are not held up.
 - Who starts moves on by one seat each game; a person starts the first.
 
 ## The dice
@@ -61,8 +62,8 @@ Tested in `tests/test_rules.gd`, written before `scripts/rules.gd`.
 It sees the board and the rolled die. `scripts/ai.gd` never reads the seed, the roll count or the generator (`tests/test_ai.gd › _no_peeking`).
 - **Easy** picks any legal move.
 - **Steady** captures if it can, else leaves the yard, else reaches a safe square, else moves its token furthest on.
-- **Sharp** scores each move: home, capture (more for a token far along), leaving the yard, safety, a block, minus what the token risks where it lands (each token of another side within six squares behind it), plus what it stops risking where it stood.
-- Measured in `tests/test_ai.gd`, 200 two-sided games each: sharp beat easy 184 times, steady beat easy 176, sharp beat steady 128. Against people: not measured.
+- **Sharp** judges its whole position after each move: how far its tokens have come, less what each stands to lose. The risk of a token is the chance that one roll of another side (a face, or a six and then a face) lands on it, times all it has gained. A captured token counts what it had gained, more when it belongs to the side in front.
+- Measured (2026-12-31). Two sides, 200 games each (`tests/test_ai.gd`): sharp beat easy 180 times, steady beat easy 176, sharp beat steady 128. Four sides, two sharp and two steady seats, 1,200 games on seeds not used for tuning: sharp seats won 56.2 % (standard error 1.4; chance is 50 %; the version before won 51.7 %). A small edge: Ludo is mostly dice. Quick games with two tokens and games against people: not measured.
 - The four computer seats are named Aloe, Bay, Cress and Dill.
 
 ## The board shows the move
@@ -77,6 +78,12 @@ It sees the board and the rolled die. `scripts/ai.gd` never reads the seed, the 
 | Dashed arrow in a side's colour | That side's move since you last rolled |
 | Dashed ring | The hint |
 | Pips beside a name | Tokens home |
+| Coloured tiles / middle square | That side's way home / home |
+| Heavy border round a name | This side is playing |
+| Thick ring round the die | Tap to roll |
+| Small dice beside the die | The latest rolls, newest first |
+
+Every line of this table is in the key behind "?" (`tests/test_help_sheet.gd`).
 
 Colour is never the only signal: each side has its mark, each outcome its own shape, the side to play a heavy border.
 
@@ -86,7 +93,7 @@ A tap on the die always answers: it rolls, or the status line says why not ("Wai
 The game opens on the board, your roll, one line: "Tap the die to roll." No splash, menu or sign-in. The first game is a Quick game for four with one token out, so the first roll moves a token. Three coach lines, each shown only until you have done the thing once: roll ("Tap the die to roll."), choose ("Tap a token with a halo. Its badge shows what happens."), gate ("Only a six opens your gate.").
 
 ## Layout
-Header (name, "?" and Menu), a chip for each side, the board, one status line, the tray (the die and a card for each choice), Undo and Hint. `scripts/fit.gd` makes spacing and buttons smaller in short windows and with Larger text so nothing scrolls; the status line keeps room for two lines so the board never moves. Sheets rise from the bottom, keep keyboard focus inside and give it back.
+Header (name, "?" and Menu), a chip for each side, the board, one status line, the tray (the die and a card for each choice, or the latest rolls), Undo and Hint. The die **never changes place**: a centred die that moved aside after the roll would put a card under a finger that taps twice. It grows from 56 or 68 pt to 96 pt with height the board cannot use, and the cards with it (`tests/test_tray.gd`). What is still free above the board and below its sentence is a border of flowering shrubs, never behind text. A side's name is never cut: it takes the chip's whole width, then a smaller size down to 16 px, then two lines in every chip (`tests/test_chip_names.gd`, 37 languages). `scripts/fit.gd` makes spacing and buttons smaller in short windows and with Larger text so nothing scrolls; the status line keeps room for two lines so the board never moves. Sheets rise from the bottom, keep keyboard focus inside and give it back.
 
 ## Visual system
 - **Type.** Piazzolla 700 for the name, headings and numbers; Sofia Sans 500/700 for everything else. Both SIL OFL, both cover Latin, Greek and Cyrillic. Scale: 28 name, 26 sheet title, 20 heading, 18 body and buttons, 16 small. 16 px floor.
@@ -94,6 +101,7 @@ Header (name, "?" and Menu), a chip for each side, the board, one status line, t
 - **Colours** (`scripts/palette.gd`). Daylight: plaster `#F4ECD9`, panel `#E9DDC3`, ink `#2B2118`, soft ink `#5A4838`, leaf `#234B36`, tile `#F6EBD0`, joints `#CDB98E`, lawn `#A9C189`; sides blue `#2A6F97`, clay `#B5462C`, ochre `#D8A21F`, plum `#6C3A78`; hint teal `#0B6F6A`. Dusk: ground `#1F1A26`, panel `#2D2636`, ink `#F4ECDD`, lantern `#F0B95C`, tile `#4A4254`, lawn `#3C5142`; sides `#62AEDD`, `#E67A58`, `#F0C452`, `#C08FCD`; hint `#6FE3D6`.
 - **Contrast.** Daylight: ink on plaster 13.4:1, soft ink on panel 6.4:1, button text on leaf 8.7:1, marks on their pawns 4.8:1 to 7.4:1, star on tile 4.4:1. Ochre on a tile is only 1.9:1, so every pawn has a dark foot (13.3:1). Dusk: ink on ground 14.5:1, marks on pawns 6.5:1 to 11.3:1, pawns on tiles 3.3:1 to 5.8:1. `tests/test_looks.gd` checks marks at 3:1 and every sheet's text at 4.5:1, and 7:1 with High contrast.
 - **Spacing.** 6 pt page margin, 8 pt between rows (4 in short windows), 14 pt corner radius on buttons, 18 on sheets.
+- **Material** (`scripts/ground.gd`, drawn by code, no texture files). One morning light from the top left, as on the icon: walls have a lit edge and a shaded foot and throw a shadow, lawns lie lower than their walls and are mown in bands, every paving stone has its own slight shade, shrubs have lit leaves. At Dusk a lantern glows by each gate. The courtyard is drawn once and again only when the sides, the look or the size change; the marks and tokens are drawn over it.
 - **Icon brief.** The courtyard from above reduced to one yard: a clay wall, a lawn, the gate standing open and one blue pawn with its ring stepping out onto a pale tile. No text. The icon in this build was generated with Codex image generation from a layout drawn by the game's own painters (`art/make_icon.gd`); see `art/README.md`.
 
 ## Motion and sound
