@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "game_slug": "sixgate",
+ "source_commit": "uncommitted (branch launch/20261231-sixgate)",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Sixgate: Ludo",
+  "subtitle": "Offline Ludo, see every move",
+  "promotional_text": "After each roll, every token shows where it would land and what happens there. A dice record lets you check the rolls. No ads, no coins, no timers.",
+  "description": "Ludo in a walled garden courtyard: four yards, a gate in each, a tiled path and a die. Roll, leave your yard on a six, send the others back, and bring your tokens home with the exact roll.\n\nBefore you move, you see it. After every roll, each token that may move gets a halo, a line to the square where it would land, and a small badge for what happens there: a cross for a capture, a star for a safe square, a house for home, a gate for leaving the yard. Under the board, one large card for each choice shows the same thing, so you never have to hit a small token.\n\nDice you can check. Behind the ? button, the dice record shows how often each face has come up for each side in the game you are playing. The dice are rolled the same way for you and for the computer, and the computer never sees a die before it is rolled.\n\nCalm and fast. No coins, chests, spins, timers or offers popping up. Choose how fast the computer's turns are shown: Calm, Brisk or Instant. Its last moves stay drawn on the board, so you can follow them even at full speed.\n\nPlay alone against one to three computer players at three levels, or pass one phone between two, three or four people. A quick game has two tokens each; the full game has four. Two house rules can be switched: start with one token out, and blocks, where two of your tokens hold a square.\n\nHint shows a move, and ? says why in one sentence. Undo takes back your last move until the next roll; the die stays the same. Close the app at any time, also in the middle of a turn, and the game is still there.\n\nEach side has its own mark as well as its colour: ring, bar, dot and diamond. Larger text, high contrast, reduced motion and a dusk look are built in. Menus and help are in 37 languages; the translations other than English are machine drafts.\n\nPlays offline, with no ads, no purchases and no account. There is no online play. Your game stays on your device. Anonymous usage statistics can be switched off in the menu.",
+  "keywords": "board game,dice,offline,no wifi,no ads,pass and play,two player,family,classic,race,hint,undo",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/sixgate/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_BOARD",
+  "review_items": {
+   "purpose": "Sixgate is an original offline Ludo game for one person against one to three computer players, or two to four people on one phone. After each roll it shows where every token would land and what happens there. No ads, purchases, sign-in or online play.",
+   "setup": "no account, login, sample file or configuration. Launch the app and a game starts on the board; tap the die to roll.",
+   "material": "not applicable. Traditional public-domain board game. The die is a plain game die: no real money, wagering, prizes or purchases. All art and text are original to this app; sounds are CC0 and fonts are SIL OFL."
+  }
+ },
+ "google_play": {
+  "title": "Sixgate: Ludo",
+  "short_description": "Offline Ludo. See where each move lands before you tap. No ads, no timers.",
+  "full_description": "Ludo in a walled garden courtyard: four yards, a gate in each, a tiled path and a die. Roll, leave your yard on a six, send the others back, and bring your tokens home with the exact roll.\n\nBefore you move, you see it. After every roll, each token that may move gets a halo, a line to the square where it would land, and a small badge for what happens there: a cross for a capture, a star for a safe square, a house for home, a gate for leaving the yard. Under the board, one large card for each choice shows the same thing, so you never have to hit a small token.\n\nDice you can check. Behind the ? button, the dice record shows how often each face has come up for each side in the game you are playing. The dice are rolled the same way for you and for the computer, and the computer never sees a die before it is rolled.\n\nCalm and fast. No coins, chests, spins, timers or offers popping up. Choose how fast the computer's turns are shown: Calm, Brisk or Instant. Its last moves stay drawn on the board, so you can follow them even at full speed.\n\nPlay alone against one to three computer players at three levels, or pass one phone between two, three or four people. A quick game has two tokens each; the full game has four. Two house rules can be switched: start with one token out, and blocks, where two of your tokens hold a square.\n\nHint shows a move, and ? says why in one sentence. Undo takes back your last move until the next roll; the die stays the same. Close the app at any time, also in the middle of a turn, and the game is still there.\n\nEach side has its own mark as well as its colour: ring, bar, dot and diamond. Larger text, high contrast, reduced motion and a dusk look are built in. Menus and help are in 37 languages; the translations other than English are machine drafts.\n\nPlays offline, with no ads, no purchases and no account. There is no online play. Your game stays on your device. Anonymous usage statistics can be switched off in the menu.",
+  "support_url": "https://runlumi.app/games/sixgate/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.sixgate",
+  "package_id": "com.streamentry.sixgate",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (no objectionable content; a game die, no simulated gambling, no wagering)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Board (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'ludo offline no ads'; rival listings read 2026-12-31; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

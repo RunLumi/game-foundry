@@ -1,0 +1,35 @@
+{
+  "product": "Sixgate: Ludo",
+  "type": "game",
+  "bundle_id": "com.streamentry.sixgate",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2026-12-31T12:50:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No signed build exists. The store tool submits only a commit on origin/main with green CI, and this game is on branch launch/20261231-sixgate in an open pull request that launch-factory may not merge. No App Store record, no provisioning profile id in export_presets.cfg, and the two banners are made but not uploaded. The store state was not checked because no record exists.",
+      "next_action": "After the pull request is merged with green CI: register the profile, build and sign 1.0.0 (1) from that commit, create the record, upload pictures and both banners, submit with AFTER_APPROVAL.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "No signed AAB exists (same merge requirement as the App Store). Google Play's weekly limit for new apps was recorded as reached in store/release-status.csv on 2026-12-31, and older finished games wait for a record first. Not tried in this run; the Play state was not checked.",
+      "next_action": "After the merge and from about 2027-01-02: build the AAB, create the record once the older games have theirs, send for review.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": null
+    }
+  }
+}
