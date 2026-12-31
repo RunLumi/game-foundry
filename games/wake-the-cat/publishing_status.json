@@ -4,21 +4,21 @@
   "bundle_id": "com.streamentry.wakethecat",
   "version": "1.0.0",
   "build": "1",
-  "commit": "",
-  "stage": "building",
+  "commit": "7931760ee4b1c434d642549ce1524388e9f5118d",
+  "stage": "built",
   "demand_validated": false,
   "updated_at": "2027-01-01T05:05:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
-      "store_id": null,
+      "store_id": "6854855551",
       "reason_code": "gate_failed",
-      "reason": "Not submitted yet: CI on the commit, the signed build and both App Store banners are open. Codex answered at 04:29 on 2027-01-01: \"Your workspace is out of credits.\"",
-      "next_action": "Make both banners when Codex has credits again, build from the commit with green CI, create the record and submit.",
+      "reason": "Not submitted yet: record 6854855551 created on 2027-01-01 with text in 38 locales and eight pictures; both App Store banners are missing. Codex image generation answered at 04:29: \"Your workspace is out of credits.\"",
+      "next_action": "Make both banners when Codex has credits again, upload the signed build, publish App Privacy and submit.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-01T05:10:00+07:00"
     },
     "google_play": {
       "status": "not_started",
