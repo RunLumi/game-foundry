@@ -1356,6 +1356,16 @@
   ]
  ],
   "akari-evening": [["mid61", "Light the whole lane"], ["solved43", "Every window on"], ["hint88", "Hints that tell you why"], ["mid146", "Houses without a number"], ["clash30", "See what went wrong"], ["map47", "150 boards, no guessing"], ["daily", "One new board a day"], ["large+mid20", "Larger text, 76 languages"]],
+  "star-atlas": [
+    ["begun358", "The Queens puzzle, never a guess"],
+    ["solved420", "Solve it and night falls"],
+    ["hint371", "Hints that tell you why"],
+    ["books", "500 boards, all open"],
+    ["auto+mid236", "Crosses out squares for you"],
+    ["daily", "A new board every day"],
+    ["clash316", "See at once what clashes"],
+    ["large+contrast+begun271", "Larger text, high contrast"]
+  ],
   "whimwood": [
     ["day+mid", "Pieces shaped like birds and keys"],
     ["day+chosen", "Five drawers. Nothing gets lost."],

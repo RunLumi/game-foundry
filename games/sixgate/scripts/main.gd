@@ -200,8 +200,7 @@ func _drop_children() -> void:
 func _fonts() -> void:
 	f_title = Look.font("res://fonts/Piazzolla-Variable.ttf", 700, {"opsz": 30})
 	f_num = Look.font("res://fonts/Piazzolla-Variable.ttf", 700, {"opsz": 14}, {"lnum": 1, "tnum": 1})
-	# Sofia Sans lacks letters Vietnamese needs; a word must not come from two fonts.
-	var ui := "res://fonts/%s.ttf" % ("Commissioner-Vietnamese" if TranslationServer.get_locale().begins_with("vi") else "SofiaSans-Variable")
+	var ui := "res://fonts/SofiaSans-Variable.ttf"
 	f_ui = Look.font(ui, 500)
 	f_ui_bold = Look.font(ui, 700)
 	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_title, f_num]):

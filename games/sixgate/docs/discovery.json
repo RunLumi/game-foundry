@@ -80,7 +80,7 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py; not tested in airplane mode on a device"
     },
     {
-      "claim": "Menus and help in 37 languages, machine drafts",
+      "claim": "Menus and help in 36 languages, machine drafts",
       "build_evidence": "i18n/ui/*.json",
       "test_evidence": "tests/test_locales.gd, tests/test_locales_b.gd; no native review"
     }

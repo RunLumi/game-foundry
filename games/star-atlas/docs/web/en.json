@@ -49,7 +49,7 @@
     },
     {
       "claim": "100 boards: 18 at 5x5, 32 at 6x6, 30 at 7x7, 20 at 8x8; regions are connected; each board has exactly one legal placement",
-      "file": "games/star-atlas/README.md"
+      "file": "games/star-atlas/DESIGN.md"
     },
     {
       "claim": "100 fixtures",
@@ -57,7 +57,7 @@
     },
     {
       "claim": "chapters of ten boards",
-      "file": "games/star-atlas/scripts/chapters.gd"
+      "file": "games/star-atlas/scripts/level_factory.gd"
     },
     {
       "claim": "one star per row, column and region; no touching in 8 directions; clash kinds; region letters in reading order",

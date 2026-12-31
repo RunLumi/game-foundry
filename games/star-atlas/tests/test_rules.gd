@@ -1,114 +1,109 @@
-extends SceneTree
-const Factory = preload("res://scripts/level_factory.gd")
-const Rules = preload("res://scripts/rules.gd")
-var count: int = 0
-var errors: int = 0
-
-func expect(ok: bool, note: String) -> void:
-    count += 1
-    if not ok:
-        errors += 1
-        push_error("FAIL: " + note)
-
-func _stars_at(level: Dictionary, cells: Array) -> Array:
-    var entries: Array = Rules.blank(level)
-    for index in cells:
-        entries[int(index)] = 1
-    return entries
+extends "res://tests/base.gd"
+## The rules, the reasons and the hints, without a screen.
 
 
-## First two cells (ascending) that share a region but not a row or column, and do not touch.
-func _find_region_pair(level: Dictionary) -> Array:
-    var n: int = int(level["size"])
-    for a in range(n * n):
-        for b in range(a + 1, n * n):
-            if int(a / n) == int(b / n) or a % n == b % n:
-                continue
-            if int(level["regions"][a]) == int(level["regions"][b]) and not Rules.touching(a, b, n):
-                return [a, b]
-    return []
+func run() -> void:
+	_rules()
+	_reasons()
+	_hints()
 
 
-## First two cells (ascending) that touch diagonally in different regions.
-func _find_touch_pair(level: Dictionary) -> Array:
-    var n: int = int(level["size"])
-    for a in range(n * n):
-        for b in range(a + 1, n * n):
-            if int(a / n) == int(b / n) or a % n == b % n:
-                continue
-            if Rules.touching(a, b, n) and int(level["regions"][a]) != int(level["regions"][b]):
-                return [a, b]
-    return []
+func _entries(level: Dictionary, queens: Array, crosses: Array = []) -> Array:
+	var out := Rules.blank(level)
+	for i in queens:
+		out[i] = Rules.QUEEN
+	for i in crosses:
+		out[i] = Rules.CROSS
+	return out
 
 
-func _check_clashes(level: Dictionary) -> void:
-    var n: int = int(level["size"])
-    expect(Rules.first_clash(level, Rules.blank(level)).is_empty(), "empty board has no clash")
-
-    var row_pair: Array = [n, 2 * n - 1]   # row 2, columns 1 and n
-    var row_entries: Array = _stars_at(level, row_pair)
-    var row_clash: Dictionary = Rules.first_clash(level, row_entries)
-    expect(row_clash.get("kind", "") == "row" and row_clash.get("cells", []) == row_pair,
-        "same row gives row clash on exactly those cells")
-    expect(Rules.status(level, row_entries).contains("Two stars share row 2."),
-        "row clash status names row 2")
-
-    var column_pair: Array = [0, (n - 1) * n]   # column 1, rows 1 and n
-    var column_clash: Dictionary = Rules.first_clash(level, _stars_at(level, column_pair))
-    expect(column_clash.get("kind", "") == "column" and column_clash.get("cells", []) == column_pair,
-        "same column gives column clash on exactly those cells")
-    expect(Rules.status(level, _stars_at(level, column_pair)).contains("Two stars share column 1."),
-        "column clash status names column 1")
-
-    var region_pair: Array = _find_region_pair(level)
-    expect(region_pair.size() == 2, "fixture has a region-only pair")
-    if region_pair.size() == 2:
-        var region_clash: Dictionary = Rules.first_clash(level, _stars_at(level, region_pair))
-        expect(region_clash.get("kind", "") == "region" and region_clash.get("cells", []) == region_pair,
-            "same region gives region clash on exactly those cells")
-        var letter: String = str(char(65 + int(level["regions"][region_pair[0]])))
-        expect(Rules.status(level, _stars_at(level, region_pair)).contains("Two stars share region %s." % letter),
-            "region clash status names the region letter")
-
-    var touch_pair: Array = _find_touch_pair(level)
-    expect(touch_pair.size() == 2, "fixture has a diagonal touching pair")
-    if touch_pair.size() == 2:
-        var touch_clash: Dictionary = Rules.first_clash(level, _stars_at(level, touch_pair))
-        expect(touch_clash.get("kind", "") == "touch" and touch_clash.get("cells", []) == touch_pair,
-            "diagonal neighbours give touch clash on exactly those cells")
-        expect(Rules.status(level, _stars_at(level, touch_pair)).contains("Two stars touch (row"),
-            "touch clash status describes the touch")
-
-    var partial: Array = Factory.reference_stars(0).slice(0, 2)
-    expect(Rules.first_clash(level, _stars_at(level, partial)).is_empty(),
-        "valid partial board has no clash")
-    expect(not Rules.status(level, _stars_at(level, partial)).contains("Two stars"),
-        "valid partial board shows no clash status")
+func _rules() -> void:
+	var level := Boards.make(0)
+	var n := int(level["size"])
+	var right := _entries(level, Boards.queens(0))
+	expect(Rules.complete(level, right), "the stored solution completes board 1")
+	for i in Boards.queens(0):
+		var less := right.duplicate()
+		less[i] = 0
+		expect(not Rules.complete(level, less), "a missing queen does not")
+	expect(Rules.clash_kind(level, 0, 1) == "row", "same row")
+	expect(Rules.clash_kind(level, 0, n * 2) == "column", "same column")
+	var kinds := {}
+	for a in n * n:
+		for b in range(a + 1, n * n):
+			var kind := Rules.clash_kind(level, a, b)
+			kinds[kind] = true
+			expect(kind == Rules.clash_kind(level, b, a), "a clash does not depend on the order")
+			var free: bool = a / n != b / n and a % n != b % n and level["regions"][a] != level["regions"][b] and not Rules.touching(a, b, n)
+			expect((kind == "") == free, "squares %d and %d: '%s'" % [a, b, kind])
+	expect(kinds.size() == 5, "all four clashes and none occur (%s)" % str(kinds.keys()))
+	expect(Rules.clashes(level, _entries(level, [0, 1, 2])).size() == 3, "three queens in a row clash in pairs")
+	var gone := Rules.ruled_out(level, _entries(level, [0]))
+	expect(gone.has(1) and gone.has(n) and gone.has(n + 1) and gone.has(n - 1) and not gone.has(0), "a queen rules out row, column and corner, not itself")
+	expect(not Rules.valid_entries(level, [1, 2]) and not Rules.valid_entries(level, null) and not Rules.valid_entries(level, right.map(func(v: int) -> float: return v + 0.5)), "wrong entries are refused")
+	var broken := level.duplicate(true)
+	broken["regions"][n * n - 1] = broken["regions"][0]
+	expect(not Rules.valid_level(broken) or broken["regions"] == level["regions"], "a region in two pieces is refused")
 
 
-func _initialize() -> void:
-    var seen: Dictionary = {}
-    for index in range(Factory.COUNT):
-        var board: Dictionary = Factory.make(index)
-        expect(Rules.valid_level(board), "board %d has five connected regions" % index)
-        expect(Rules.count_solutions(board, 2) == 1, "board %d has one star placement" % index)
-        var stars: Array = Factory.reference_stars(index)
-        var entries: Array = Rules.blank(board)
-        for id in stars:
-            entries[int(id)] = 1
-        expect(Rules.complete(board, entries), "board %d reference solution" % index)
-        expect(Rules.valid_entries(board, entries), "board %d entries can be saved" % index)
-        var key: String = str(board["regions"])
-        expect(not seen.has(key), "board %d has a distinct placement of regions" % index)
-        seen[key] = true
-    var first: Dictionary = Factory.make(0)
-    var altered: Array = Rules.blank(first)
-    altered[0] = 1
-    altered[1] = 1
-    expect(not Rules.complete(first, altered), "adjacent stars rejected")
-    expect(not Rules.valid_entries(first, [2, 1]), "invalid save length")
-    expect(Rules.touching(0, 6, 5) and not Rules.touching(0, 14, 5),
-        "diagonal contact and distant independence")
-    _check_clashes(first)
-    print("Star Atlas rules: %d checks, %d failures" % [count, errors])
-    quit(0 if errors == 0 else 1)
+## From any correct state, whatever the player crossed out, a step never contradicts the solution.
+func _reasons() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var used := {}
+	# "Three share three" is needed on few boards: every fourth state comes from one of them.
+	var threes := range(400, 500).filter(func(i: int) -> bool: return Logic.solve(Boards.make(i))["hardest"] == 4)
+	for round in 1500:
+		var index: int = rng.randi_range(0, Boards.COUNT + Boards.DAY_COUNT - 1) if round % 4 else threes[round / 4 % threes.size()]
+		var level := Boards.make(index)
+		var queens := Boards.queens(index)
+		var entries := Rules.blank(level)
+		if round % 4 < 2:  # somewhere in the middle of a game played by reasons: here the hard ones come up
+			for k in rng.randi_range(0, 40):
+				var played := Logic.next_step(level, entries)
+				if played.is_empty():
+					break
+				for i in played["cells"]:
+					entries[i] = played["value"]
+		for i in entries.size():
+			if i in queens:
+				entries[i] = Rules.QUEEN if entries[i] == Rules.QUEEN or (round % 4 >= 2 and rng.randf() < 0.3) else 0
+			elif rng.randf() < (0.02 if round % 4 < 2 else 0.35):
+				entries[i] = Rules.CROSS
+		if Rules.stars(entries).size() == queens.size():
+			continue
+		var step := Logic.next_step(level, entries)
+		expect(not step.is_empty(), "board %d: a correct state always has a next step" % index)
+		if step.is_empty():
+			continue
+		used[step["rule"]] = true
+		expect(not step["cells"].is_empty(), "a step changes something")
+		for i in step["cells"]:
+			expect(int(entries[i]) == 0 and (i in queens) == (step["value"] == Rules.QUEEN), "board %d: %s is true for square %d" % [index, step["rule"], i])
+	expect(used.size() == Logic.NAMES.size(), "all five reasons came up (%s)" % str(used.keys()))
+
+
+## Hints alone finish boards of every book; every reason has a sentence of its own.
+func _hints() -> void:
+	var texts := {}
+	for index in range(0, Boards.COUNT, 9) + range(400, 500, 3):
+		var level := Boards.make(index)
+		var queens := Boards.queens(index)
+		var entries := Rules.blank(level)
+		var guard := 0
+		while not Rules.complete(level, entries) and guard < 200:
+			guard += 1
+			var hint := Hints.next_hint(level, entries, queens)
+			expect(hint["kind"] == "reveal" and hint["text"] != "" and hint["reveal_text"] != "", "board %d: the hint has a reason" % index)
+			texts[hint["text"]] = true
+			for i in hint["cells"]:
+				expect(i in hint["area"], "the squares of the step are in the light")
+				entries[i] = hint["value"]
+		expect(Rules.complete(level, entries), "board %d is finished by hints alone" % index)
+	expect(texts.size() >= 14, "many different reasons were given (%d)" % texts.size())
+	var level := Boards.make(0)
+	var queens := Boards.queens(0)
+	var wrong := range(25).filter(func(i: int) -> bool: return not i in queens)[0] as int
+	expect(Hints.next_hint(level, _entries(level, [wrong]), queens)["kind"] == "mistake", "a wrong queen is named first")
+	expect(Hints.next_hint(level, _entries(level, [], [queens[0]]), queens)["kind"] == "mistake", "a cross on a queen's square is named first")
+	expect(Hints.next_hint(level, _entries(level, queens), queens)["kind"] == "none", "a finished board has no hint")

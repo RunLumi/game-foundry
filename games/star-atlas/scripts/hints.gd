@@ -1,90 +1,74 @@
 extends RefCounted
-## Pure hint logic for Star Atlas (contract in hint_log.gd).
-## Mistakes first (a star off the solution, or a dot on a solution star); else the
-## region with the fewest squares that can still hold its star, then its star.
+## What the hint says (contract in hint_log.gd). A wrong queen or cross is named first; otherwise
+## the next step of logic.gd with its reason. Every text is one of the fixed sentences below.
 
-const Deduce = preload("res://scripts/deduce.gd")
 const Rules = preload("res://scripts/rules.gd")
+const Logic = preload("res://scripts/logic.gd")
 
-const STAR := 1
-const DOT := 2
+const SINGLE := {
+	"row": "This row has only one square left for its queen.",
+	"column": "This column has only one square left for its queen.",
+	"region": "This color has only one square left for its queen.",
+}
+const CUT := {
+	"row": "A queen here would leave this row without a square.",
+	"column": "A queen here would leave this column without a square.",
+	"region": "A queen here would leave this color without a square.",
+}
+const INSIDE := {
+	"region>row": "This color only has room in this row. The rest of the row is out.",
+	"region>column": "This color only has room in this column. The rest of the column is out.",
+	"row>region": "This row only has room in this color. The rest of the color is out.",
+	"column>region": "This column only has room in this color. The rest of the color is out.",
+}
+const PAIR := {
+	"region>row": "Two colors fill these two rows. The rest of these rows is out.",
+	"region>column": "Two colors fill these two columns. The rest of these columns is out.",
+	"row>region": "Two rows fill these two colors. The rest of these colors is out.",
+	"column>region": "Two columns fill these two colors. The rest of these colors is out.",
+}
+const TRIPLE := {
+	"region>row": "Three colors fill these three rows. The rest of these rows is out.",
+	"region>column": "Three colors fill these three columns. The rest of these columns is out.",
+	"row>region": "Three rows fill these three colors. The rest of these colors is out.",
+	"column>region": "Three columns fill these three colors. The rest of these colors is out.",
+}
 
 
-@warning_ignore("integer_division")
+## {"kind": "mistake"|"reveal"|"none", "cells", "area", "value", "rule", "text", "reveal_text"}
 static func next_hint(level: Dictionary, entries: Array, solution: Array) -> Dictionary:
-	var n: int = int(level["size"])
-	var regions: Array = level["regions"]
-	var answer := {}
-	for index in solution:
-		answer[int(index)] = true
-	for i in range(entries.size()):
+	for i in entries.size():
 		var value := int(entries[i])
-		if value == STAR and not answer.has(i):
-			return {"kind": "mistake", "cells": [i], "area": [i],
-				"text": _t("This star does not belong here. Tap it to change it.")}
-		if value == DOT and answer.has(i):
-			return {"kind": "mistake", "cells": [i], "area": [i],
-				"text": _t("A star belongs under this dot.")}
-	var placed: Array = []
-	for index in solution:
-		if int(entries[int(index)]) == STAR:
-			placed.append(int(index))
-	if placed.size() == solution.size():
-		return {"kind": "none", "cells": [], "area": [], "text": _t("Every star is in place.")}
-	# Every star on the board is correct here, so the rules can give a reasoned step.
-	var dotted_off := {}
-	for i in range(entries.size()):
-		if int(entries[i]) == DOT and not answer.has(i):
-			dotted_off[i] = true
-	var step: Dictionary = Deduce.next_step(level, placed, dotted_off)
-	if str(step.get("kind", "")) == Deduce.PLACE and answer.has(int(step["cells"][0])):
-		var cell := int(step["cells"][0])
-		return {"kind": "reveal", "cells": [cell], "value": STAR, "area": step["area"],
-			"text": str(step["text"]) + " " + _t("Tap Hint again to see it."),
-			"reveal_text": _t("A star goes in row %d, column %d.") % [cell / n + 1, cell % n + 1]}
-	var best_region := -1
-	var best_open := 1 << 30
-	var best_star := -1
-	for index in solution:
-		var star := int(index)
-		if placed.has(star):
-			continue
-		var region := int(regions[star])
-		var open := _open_cells(level, entries, placed, region).size()
-		if open < best_open or (open == best_open and region < best_region):
-			best_open = open
-			best_region = region
-			best_star = star
-	var letter := Rules.region_letter(level, best_region)
+		if value == Rules.QUEEN and not solution.has(i):
+			return _hint("mistake", [i], [i], 0, "", "This queen does not belong here.", "")
+		if value == Rules.CROSS and solution.has(i):
+			return _hint("mistake", [i], [i], 0, "", "This cross is wrong: a queen goes here.", "")
+	var step := Logic.next_step(level, entries)
+	if step.is_empty():
+		return _hint("none", [], [], 0, "", "Every queen is in place", "")
 	var area: Array = []
-	for i in range(regions.size()):
-		if int(regions[i]) == best_region:
+	for unit in step["from"]:
+		area.append_array(unit["cells"].filter(func(i: int) -> bool: return not area.has(i)))
+	for unit in step["to"]:
+		area.append_array(unit["cells"].filter(func(i: int) -> bool: return not area.has(i)))
+	for i in step["cells"]:
+		if not area.has(i):
 			area.append(i)
-	var where := _t("only one square") if best_open == 1 else _t("%d squares") % best_open
-	return {"kind": "reveal", "cells": [best_star], "value": STAR, "area": area,
-		"text": _t("Look at region %s: %s can still hold its star. Tap Hint again to see it.") % [letter, where],
-		"reveal_text": _t("Region %s's star is in row %d, column %d.") % [letter, best_star / n + 1, best_star % n + 1]}
+	var after := "A queen goes here." if step["value"] == Rules.QUEEN else "Crosses mark the squares that are out."
+	return _hint("reveal", step["cells"], area, step["value"], step["rule"], reason(step), after)
 
 
-## Squares in a region not dotted and not ruled out by stars already placed correctly.
-@warning_ignore("integer_division")
-static func _open_cells(level: Dictionary, entries: Array, placed: Array, region: int) -> Array:
-	var n: int = int(level["size"])
-	var out: Array = []
-	for i in range(entries.size()):
-		if int(level["regions"][i]) != region or int(entries[i]) == DOT:
-			continue
-		var blocked := false
-		for star in placed:
-			if star / n == i / n or star % n == i % n \
-					or (absi(star / n - i / n) <= 1 and absi(star % n - i % n) <= 1):
-				blocked = true
-				break
-		if not blocked:
-			out.append(i)
-	return out
+static func reason(step: Dictionary) -> String:
+	var from: String = step["from"][0]["kind"]
+	match step["rule"]:
+		"single":
+			return SINGLE[from]
+		"cut":
+			return CUT[from]
+	var way: String = from + ">" + str(step["to"][0]["kind"])
+	return {"inside": INSIDE, "pair": PAIR, "triple": TRIPLE}[step["rule"]][way]
 
 
-## Translated through the game's string table (QA Z4); English when no table matches.
-static func _t(text: String) -> String:
-	return str(TranslationServer.translate(text))
+static func _hint(kind: String, cells: Array, area: Array, value: int, rule: String, text: String, after: String) -> Dictionary:
+	return {"kind": kind, "cells": cells, "area": area, "value": value, "rule": rule,
+		"text": str(TranslationServer.translate(text)), "reveal_text": str(TranslationServer.translate(after)) if after != "" else ""}

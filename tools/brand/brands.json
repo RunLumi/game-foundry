@@ -870,6 +870,24 @@
     }
   },
   "akari-evening": {"name": "Akari Evening", "tagline": "Hang lamps until the lane is lit", "icon": "icon-live.png", "apply_to_game": false, "bg": "#160C38", "bg2": "#24379C", "ink": "#FFF3D6", "muted": "#C3BAE6", "accent": "#FFD24A", "photo": "store/assets/akari-evening/concepts/play-b.png", "display": {"path": "games/akari-evening/fonts/YesevaOne-Regular.ttf"}, "text": {"path": "games/akari-evening/fonts/Commissioner-Variable.ttf"}},
+  "star-atlas": {
+    "name": "Star Atlas",
+    "tagline": "One queen in every row, column and color",
+    "icon": "icon-live.png",
+    "apply_to_game": false,
+    "bg": "#141C46",
+    "bg2": "#2B3A86",
+    "ink": "#FFF6E0",
+    "muted": "#BFC8EA",
+    "accent": "#F5D27A",
+    "display": {
+      "path": "games/star-atlas/fonts/PlayfairDisplay-Variable.ttf",
+      "weight": 700
+    },
+    "text": {
+      "path": "games/star-atlas/fonts/Commissioner-Variable.ttf"
+    }
+  },
   "whimwood": {
     "name": "Whimwood",
     "tagline": "Wooden jigsaws, the old way",

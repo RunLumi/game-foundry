@@ -2692,7 +2692,7 @@ Questions:
 - Can several people play? Yes, two to four on one phone, taking turns. There is no online play.
 - Can I undo a move? Yes, your last move, until the next die is rolled. The die stays the same.
 - Can I tell the sides apart without colour? Yes. Each side's tokens carry their own mark: a ring, a bar, a dot or a diamond.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Turncoat Shogi (Shogi)
 
