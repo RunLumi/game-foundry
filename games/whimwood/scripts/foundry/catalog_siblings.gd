@@ -1,4 +1,5 @@
 extends RefCounted
+## Vendored from shared/foundry-kit — foundry-kit v1 (2026-12-19). Edit there, then run tools/sync_foundry_kit.py.
 ## Generated from sites/puzzles/data/store_live.json by tools/sync_foundry_kit.py --refresh-catalog.
 ## Contains ONLY verified live store links and canonical runlumi.app/games pages.
 
