@@ -61,6 +61,7 @@ func _run() -> void:
 	root.add_child(scene)
 	for i in range(4):
 		await process_frame
+	scene.sheets.open_menu()
 	var sound := scene.find_child("FeedbackSoundToggle", true, false) as BaseButton
 	var vibration := scene.find_child("FeedbackVibrationToggle", true, false) as BaseButton
 	expect(sound != null, "Sound switch is in the scene")

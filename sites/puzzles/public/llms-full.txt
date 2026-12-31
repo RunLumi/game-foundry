@@ -1201,6 +1201,19 @@ What does an island's number mean? The number is the exact count of bridges that
 
 Can bridges cross each other? No. A bridge cannot cross another bridge. Bridges that meet at the same island share that island and do not count as crossing.
 
+Features:
+- 580 boards in five books: Small, Easy, Medium, Hard and Expert, from 5×5 to 9×11 with up to 31 islands
+- Every board has exactly one solution, and logic alone finds it
+- Every board is open from the start. Go straight to Hard if you like
+- The light bulb shows where to look and says why. Press again and it makes the step
+- Undo takes back every change, even starting again
+- Draw a finger from island to island, tap the water between them, or tap one island and then the other
+- Hold a finger on the water to set a buoy: your note that no bridge goes there
+- Dots show where a bridge can still go. Switch them off if you want to find out yourself
+- A finished island turns green and gets a house, so you see at a glance what is left
+- Easy on Monday, a little harder through the week, Expert on Sunday
+- Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration
+
 Tips:
 - Start with islands whose number equals the bridges they could still take. Every possible bridge to such an island must be used.
 - Look at the islands along the edges and in the corners first. They have fewer routes, so their numbers are easier to pin down.

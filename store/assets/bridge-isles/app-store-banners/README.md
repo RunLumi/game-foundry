@@ -1,0 +1,12 @@
+# Bridge Isles: App Store banners
+
+Made on 2026-12-31 for version 1.1.0. No words, so both work in every language. Promotional art, not screenshots.
+
+| File | Placement | Source |
+| --- | --- | --- |
+| `header-3840x1646.png` | Product page header | `source-header.png` (header-b) |
+| `search-1920x1280.png` | Search results | `source-search.png` (search-b) |
+
+Header: people with striped parasols walk over a footbridge from island to island. Search: a real solved board of the game (Easy 91), built as a miniature: every island and every single or double bridge is where it is in the game. search-b is search-a with more sea round the board, so that Apple's crop keeps it whole.
+
+Prompts: `../concepts/PROMPTS.md` (Codex built-in image generation). Rebuild: `python3 tools/store_catalog/banner_export.py store/assets/bridge-isles/app-store-banners`. Google Play header: `../v1/make_feature.py`.
