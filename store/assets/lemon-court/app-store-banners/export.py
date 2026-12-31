@@ -27,4 +27,6 @@ def finish(im, grain):
 if __name__ == "__main__":
     root = Path(sys.argv[1])
     finish(fit(Image.open(root / "source-header.png").convert("RGB"), HEADER), 1.6).save(root / "header-3840x1646.png")
-    finish(fit(Image.open(root / "source-search.png").convert("RGB"), SEARCH), 1.2).save(root / "search-3840x2560.png")
+    # A little closer, so that the faces can be read at the size of a search result.
+    search = Image.open(root / "source-search.png").convert("RGB").crop((106, 92, 106 + 1335, 92 + 890))
+    finish(fit(search, SEARCH), 1.2).save(root / "search-3840x2560.png")
