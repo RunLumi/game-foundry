@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "category": "board-and-dice-games",
+  "game_type": "Ludo",
+  "also_called": [
+    "Ludo board game"
+  ],
+  "seo_title": "Ludo Offline, No Ads | Sixgate",
+  "meta_description": "Sixgate is free, offline Ludo. After each roll every token shows where it would land and what happens there. Computer players, pass-and-play, a dice record. No ads.",
+  "answer": "Sixgate is a free, offline Ludo game set in a walled garden courtyard. After each roll, every token that may move shows the square where it would land and a badge for what happens there, and one large card per choice sits under the board. A dice record shows how often each face has come up for each side. You play one to three computer players or pass one phone between two to four people. There are no ads, coins, timers or accounts.",
+  "how_to_play": [
+    "Roll the die. A six lets a token leave your yard through the gate, and you roll again.",
+    "Move one token as many squares as the die shows.",
+    "Land on another side's token to send it back to its yard.",
+    "Stars and start squares are safe: nobody is captured there.",
+    "Bring every token round the path and up your home column. The last step home needs the exact roll.",
+    "The first side with every token home wins."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What happens with three sixes in a row?",
+      "text": "The third six is not played and the turn passes. A six still gives another roll when no token can use it."
+    },
+    {
+      "heading": "Does a capture give another roll?",
+      "text": "No. In Sixgate only a six gives another roll."
+    },
+    {
+      "heading": "What are blocks?",
+      "text": "A switch in the menu, off by default. With blocks on, two tokens of one side on a plain square cannot be landed on or passed by the others. With blocks off, they are captured together. Two tokens on a safe square are never a block."
+    },
+    {
+      "heading": "Why does each side start with one token out?",
+      "text": "So that the first roll is a move. It is a switch in the menu, on by default; switch it off for the strict rule, where every token waits for a six."
+    },
+    {
+      "heading": "How long is a game?",
+      "text": "The first game is a Quick game with two tokens each. The full game has four tokens each. No game length has been measured with players."
+    }
+  ],
+  "tips": [
+    "A token on a star or a start square cannot be captured. The star badge marks a move that lands there.",
+    "Count six squares behind your token: another side's token there can reach it with one roll.",
+    "Press Hint to see a move, then tap ? to read the reason."
+  ],
+  "faq": [
+    {
+      "q": "Are the dice fair?",
+      "a": "Each die comes from a generator that is given only the game's number and the count of rolls so far. It is not told who is rolling. Tap ? during a game to see how often each face has come up for each side."
+    },
+    {
+      "q": "Can I check the dice myself?",
+      "a": "Yes. The dice record behind the ? button counts every roll of the game you are playing, side by side."
+    },
+    {
+      "q": "How strong are the computer players?",
+      "a": "Easy moves at random. Steady captures when it can, then leaves the yard, then looks for a safe square. Sharp also weighs how many tokens could reach the square it lands on. In our own test of 200 two-sided games Sharp beat Easy 184 times. It has not been measured against people."
+    },
+    {
+      "q": "Can several people play?",
+      "a": "Yes, two to four on one phone, taking turns. There is no online play."
+    },
+    {
+      "q": "Can I undo a move?",
+      "a": "Yes, your last move, until the next die is rolled. The die stays the same."
+    },
+    {
+      "q": "Can I tell the sides apart without colour?",
+      "a": "Yes. Each side's tokens carry their own mark: a ring, a bar, a dot or a diamond."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules, sixes, captures, safe squares, exact roll, blocks, one token out, undo until the next roll",
+      "file": "games/sixgate/scripts/rules.gd"
+    },
+    {
+      "claim": "the dice generator and the dice record",
+      "file": "games/sixgate/tests/test_dice.gd"
+    },
+    {
+      "claim": "Easy, Steady and Sharp; 184 of 200",
+      "file": "games/sixgate/tests/test_ai.gd"
+    },
+    {
+      "claim": "path, landing ring, badges, cards, marks for each side",
+      "file": "games/sixgate/scripts/board.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, pass-and-play, 37 languages as machine drafts",
+      "file": "games/sixgate/README.md"
+    }
+  ]
+}

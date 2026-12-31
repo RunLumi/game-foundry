@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "game_slug": "sixgate",
+  "stage": "draft",
+  "player_job": "Play a whole game of Ludo offline against one to three computer players or with people on the same phone, seeing where each token would land and what happens there before moving, with no ads, coins, timer or account.",
+  "distinctness": "Our only game with these rules: four sides race tokens round a 52-square loop by one die, leave the yard on a six, capture by landing and need the exact roll home. Closest sibling is Backgammon Table (also dice and a race, but two sides, fifteen checkers, points and a doubling cube); Millpond, Hopstitch, Checkers Porch and Long Acre have no dice. Original courtyard, gate and pawn art; no competitor names, art or trade dress. The name Sixgate: no app or game of that name found on the App Store, Google Play or the web on 2026-12-31; no trademark register searched. Risk: Apple may still see many board games from one account as similar (guideline 4.3(a)).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it; fold it into a future board-game suite.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "ludo offline no ads",
+      "secondary_queries": [
+        "ludo pass and play",
+        "ludo fair dice"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "App Store and Google Play listings, the iTunes Search API and the App Store review feed, read on 2026-12-31: https://apps.apple.com/us/app/ludo-king/id993090598 ; https://apps.apple.com/us/app/ludo-club-fun-dice-board-game/id1267900294 ; https://apps.apple.com/us/app/ludo-star/id1198143062 ; https://apps.apple.com/us/app/classic-ludo-offline-online/id630720558 ; https://apps.apple.com/us/app/ludo-offline-dice-board-game/id1644845652 ; https://itunes.apple.com/search?term=ludo+offline+no+ads&country=us&entity=software&limit=15",
+        "observed_on": "2026-12-31",
+        "metric": "first ten results for 'ludo offline no ads' in the US App Store (name, rating, ratings): Classic Ludo Offline & Online 4.39 / 3,396; Ludo STAR 4.51 / 106,366; Ludo Party : Dice Board Game 4.55 / 2,458; Lucky Ludo 4.11 / 1,705; Ludo Offline (SNG) 4.28 / 32; Ludo Club 4.44 / 54,568; LUDO (Yarsa Labs) 4.65 / 7,356; Ludo Clash 4.62 / 2,986; Ludo Star Offline 4.06 / 17; Ludo Stars: Family Dice Game 4.11 / 81. No search volume, no download figure for the query.",
+        "value": null,
+        "coverage": "US App Store and US Google Play listings in English; nothing installed or played; whether the iOS apps show ads is unknown (the App Store page has no ads badge); grossing rank unknown; age of players unknown.",
+        "competitor_audit": "Ludo King (GAMETION GLOBAL TECHNOLOGIES PTE LIMITED): App Store US: free, in-app purchases, 3.73 from 19,228 ratings, 4+. Google Play (com.ludo.king): contains ads, in-app purchases, 4.1 from 10.4M reviews, 1B+ downloads. Listing mentions offline play against the computer, local multiplayer, coins, diamonds, voice chat, clubs. Ludo Club・Fun Dice Board Game (MOONFROG LABS PRIVATE LIMITED): App Store US: free, in-app purchases, 4.44 from 54,568 ratings, 4+. Google Play (com.moonfrog.ludo.club): in-app purchases, 4.3 from 2.01M reviews, 100M+ downloads. Listing mentions offline mode, computer, coins, daily bonus, chat; pass-and-play not mentioned. Ludo STAR (Gameberry Labs Private Limited): App Store US: free, in-app purchases, 4.51 from 106,366 ratings, 4+. Google Play (com.superking.ludo.star): contains ads, in-app purchases, 4.6 from 1.63M reviews, 100M+ downloads. Listing mentions live and voice chat, clubs, tournaments. Classic Ludo Offline & Online (SUDHAKAR KANAKARAJ): App Store US only: free, 4.39 from 3,396 ratings, 4+, last updated 2023-12-23. First result for 'ludo offline no ads'. Listing mentions offline play with any mix of computer and people, online with Facebook friends; no coins, spins, chests or chat mentioned. Google Play: unknown. Ludo Offline: Dice Board Game (Shenzhen Qingxin Technology Co., Ltd.): App Store US only: free, 4.58 from 822 ratings, 4+. Listing mentions single player against the computer and offline local play for 2 to 4. Google Play: unknown. Recurring complaint: 77 one- and two-star reviews read on 2026-12-31 from the 50 most recent US App Store reviews of each of six apps (Ludo King, Ludo Club, Ludo STAR, Yalla Ludo, Parchisi STAR, Classic Ludo Offline & Online; dated 2026-10-24 to 2026-12-29, the last one 2022-09 to 2026-07), source https://itunes.apple.com/us/rss/customerreviews/page=1/id=<id>/sortby=mostrecent/json. Groups, most common first: rigged or non-random dice (all six apps); pay to win (three); ads during a game (two); crashes, black screens and lost coins (two); bots posing as players (two); abuse in chat (two); missing rewards and poor support (two). 'Forced online' did not come up. Not counted per group. Google Play reviews: unknown.",
+        "gap": "Hypothesis, untested with players: (1) every token that may move shows its path, its landing square and a badge for the outcome before the tap, with one large card per choice; (2) the dice come from a seeded generator that does not know who rolls, and a dice record per side is one tap away; (3) no pop-ups, coins, chests, spins, timers or chat, and the computer's pace is a setting. No ads, no account, no purchases, no online play. Target improvement: the first tap is a roll and the first roll moves a token; 0 taps on the die without an answer. Baseline on a rival: not measured, nothing was installed."
+      },
+      "metadata_file": "games/sixgate/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Before you move, each token shows where it would land and what happens there",
+      "build_evidence": "scripts/rules.gd preview; scripts/board.gd _previews; scripts/card.gd",
+      "test_evidence": "tests/test_rules.gd _preview, _captures_and_safety, _blocks, _home; tests/test_scene.gd _previews"
+    },
+    {
+      "claim": "The dice record shows how often each face came up for each side",
+      "build_evidence": "scripts/rules.gd roll (counts); scripts/help_art.gd _record; scripts/sheets.gd open_help",
+      "test_evidence": "tests/test_dice.gd _record_is_the_rolls; tests/test_scene.gd _help_shows_record"
+    },
+    {
+      "claim": "The dice are rolled the same way for you and for the computer",
+      "build_evidence": "scripts/rules.gd die_at(seed, index)",
+      "test_evidence": "tests/test_dice.gd _even, _same_dice_for_every_table, _nobody_is_favoured, _source_has_no_side"
+    },
+    {
+      "claim": "The computer never sees a die before it is rolled",
+      "build_evidence": "scripts/ai.gd reads only the board and the rolled die",
+      "test_evidence": "tests/test_ai.gd _no_peeking"
+    },
+    {
+      "claim": "Calm, Brisk or Instant; the computer's moves stay drawn",
+      "build_evidence": "scripts/palette.gd PACE; scripts/main.gd trails; scripts/board.gd _trails",
+      "test_evidence": "tests/test_scene.gd _pace_changes_nothing, _computers_step (the motion itself is not checked by a test)"
+    },
+    {
+      "claim": "One to three computer players at three levels, or two to four people on one phone",
+      "build_evidence": "scripts/sheets.gd open_players; scripts/ai.gd",
+      "test_evidence": "tests/test_scene.gd _whole_games, _restart_asks; tests/test_ai.gd"
+    },
+    {
+      "claim": "Undo takes back your last move until the next roll; the die stays the same",
+      "build_evidence": "scripts/rules.gd can_take_back, take_back; scripts/main.gd undo",
+      "test_evidence": "tests/test_undo.gd; tests/test_rules.gd _take_back"
+    },
+    {
+      "claim": "Close the app at any time, also in the middle of a turn, and the game is still there",
+      "build_evidence": "scripts/save.gd; scripts/main.gd persist",
+      "test_evidence": "tests/test_save_resume.gd"
+    },
+    {
+      "claim": "No pop-ups, coins, chests, spins or timers; no ads, purchases, account or online play",
+      "build_evidence": "none of them exists in scripts/; the only network code is the vendored usage statistics",
+      "test_evidence": "tools/tests/test_telemetry_wiring.py; not tested in airplane mode on a device"
+    },
+    {
+      "claim": "Menus and help in 37 languages, machine drafts",
+      "build_evidence": "i18n/ui/*.json",
+      "test_evidence": "tests/test_locales.gd, tests/test_locales_b.gd; no native review"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-03-31",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}
