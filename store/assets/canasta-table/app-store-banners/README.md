@@ -1,6 +1,6 @@
 # Canasta Table: App Store banners
 
-Made on 2026-12-31 for the live app (App Store ID 6846770148) under the workspace rule "App Store banners and screenshots must be superb". Not uploaded to App Store Connect yet.
+Made on 2026-12-31 for the live app (App Store ID 6846770148) under the workspace rule "App Store banners and screenshots must be superb". Uploaded and submitted to App Review on 2026-12-31 (submission `3bf1933c-13b8-41b8-8bcc-ea92f66e9222`, both images WAITING_FOR_REVIEW when checked). Not approved and not on the product page yet.
 
 | File | Placement | Size |
 | --- | --- | --- |

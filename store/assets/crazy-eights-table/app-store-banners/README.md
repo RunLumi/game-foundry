@@ -1,6 +1,6 @@
 # Crazy Eights Table: App Store banners
 
-Made on 2026-12-31 for the live app (App Store ID 6846762259) under the workspace rule "App Store banners and screenshots must be superb". Not uploaded to App Store Connect yet.
+Made on 2026-12-31 for the live app (App Store ID 6846762259) under the workspace rule "App Store banners and screenshots must be superb". Uploaded and submitted to App Review on 2026-12-31 (submission `6876cfed-6a41-4ae7-8773-52f368fdf30e`, both images WAITING_FOR_REVIEW when checked). Not approved and not on the product page yet.
 
 | File | Placement | Size |
 | --- | --- | --- |

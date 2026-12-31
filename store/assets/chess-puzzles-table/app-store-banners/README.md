@@ -1,6 +1,6 @@
 # Chess Puzzles Table: App Store banners
 
-Made on 2026-12-31 for the live app (App Store ID 6846772157) under the workspace rule "App Store banners and screenshots must be superb". Not uploaded to App Store Connect yet.
+Made on 2026-12-31 for the live app (App Store ID 6846772157) under the workspace rule "App Store banners and screenshots must be superb". Uploaded and submitted to App Review on 2026-12-31 (submission `27769b40-397a-4310-af1b-2dc01078238e`, both images WAITING_FOR_REVIEW when checked). Not approved and not on the product page yet.
 
 | File | Placement | Size |
 | --- | --- | --- |
