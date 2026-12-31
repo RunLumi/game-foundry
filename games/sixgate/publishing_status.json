@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "build": "1",
   "commit": "4861a4f04eb4207ce0fe63a80d68ba3d97332db5",
-  "stage": "built",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-31T13:45:00+07:00",
+  "updated_at": "2026-12-31T15:30:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "sign_in",
-      "reason": "Signed 1.0.0 (1) built from 4861a4f04 (PR 746, 8 of 8 checks green, merged as 70f6bd46d) and read back: ID, version, App Store signature, encryption answer, privacy manifest (product interaction, coarse location, device ID; not linked; no tracking), iPhone only. Bundle ID and profile are registered. Banners, eight 1290 x 2796 pictures and 37 listing languages are in the repository. No App Store record: Apple's API cannot create one and the built-in browser was signed out of App Store Connect at every look between 13:18 and 13:43 (UTC+7). Not checked: any device or simulator, sound, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
-      "next_action": "Owner signs in at appstoreconnect.apple.com in the app's built-in browser. Then: create the record (Sixgate: Ludo, com.streamentry.sixgate, SKU sixgate, English US), add its Apple ID to apple_apps.json, upload_ios.sh, asc_listing.py, i18n_store.py apple, asc_media.py --brand, review_notes.py, asc_banners.py upload and submit, App Privacy in the browser, asc_submit.py with AFTER_APPROVAL.",
-      "owner_action_required": true,
+      "store_id": "6854563361",
+      "reason_code": null,
+      "reason": "Record created 2026-12-31 after the owner signed in. 1.0.0 (1) built from 4861a4f04 (PR 746, 8 of 8 checks green), submission 07290e4b-816a-4050-a0fe-1a69344ca32f, WAITING_FOR_REVIEW, automatic release. 39 locales, eight pictures, header and search banners placed on the version and waiting too, review notes that name the usage statistics, free, 4+, iPhone only, all territories except mainland China. App Privacy published and read back: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as in the build. Not checked: any device or simulator, sound, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
+      "next_action": "Read Apple's answer. After a 4.3(a) rejection stop and tell the owner.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-31T13:43:00+07:00"
+      "checked_at": "2026-12-31T15:28:00+07:00"
     },
     "google_play": {
       "status": "not_started",
