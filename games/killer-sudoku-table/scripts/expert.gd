@@ -119,7 +119,8 @@ static func _placement(ctx: Dictionary, cand: PackedInt32Array) -> Dictionary:
 				return _number(m["lit"][0], m["sum"], "innie", marks,
 					I18n.t("Every %s adds up to 45. Whole cages and placed numbers make %d, so this square is %d.") % [R.unit_name(u), 45 - int(m["sum"]), m["sum"]], [u])
 			marks.append(m["lit"][0])
-			return _number(m["lit"][0], m["sum"], "outie", marks,
+			# With more squares outside, some filled, the sum in figures says it, as on the ruler.
+			return _number(m["lit"][0], m["sum"], "outie", marks, m["text"] if m["count"] > 1 else
 				I18n.t("The cages over this %s stick out by one cell, which must be %d.") % [R.unit_name(u), m["sum"]], [u])
 	return {}
 

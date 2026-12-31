@@ -69,4 +69,4 @@ static func _side(vals: Array, squares: Array, from: int, minus: int, inside: bo
 		else:
 			left -= d
 			text += " − %d" % d
-	return {"lit": lit, "sum": left, "text": "%s = %d" % [text, left], "inside": inside}
+	return {"lit": lit, "sum": left, "text": "%s = %d" % [text, left], "inside": inside, "count": squares.size()}

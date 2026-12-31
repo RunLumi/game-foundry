@@ -69,6 +69,7 @@ func _run() -> void:
 	await _tray(scene)
 	_ruler(scene)
 	scene = await _hints(scene)
+	_review(scene)
 	await _finish(scene)
 	print("test_expert_play: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -143,6 +144,42 @@ func _hints(scene: Node) -> Node:
 	scene.set_mode("expert")
 	expect([scene.vals, scene.notes, scene.ruled, scene.struck, scene.board_no] == before, "another book in between changes nothing")
 	return scene
+
+
+## What an independent review found wrong before release.
+func _review(scene: Node) -> void:
+	scene.hint = {}
+	while scene.hint.is_empty():
+		scene.give_hint()
+	var away := range(81).filter(func(i: int) -> bool: return i != int(scene.hint["cell"]) and int(scene.vals[i]) == 0 and M.sets(scene.p, scene.vals, scene.p["cage"][i]).size() > 0)[0] as int
+	scene.select(away)
+	expect(scene.hint.is_empty() and scene.tray.visible, "looking at another square puts the hint away and shows its sets")
+	# A cross-out keeps the numbers the player already removed.
+	for _i in 60:
+		scene.give_hint()
+		if scene.hint.has("drop"):
+			break
+	expect(scene.hint.has("drop"), "a hint that crosses out")
+	var c: int = scene.hint["drop"].keys()[0]
+	var left: int = M.candidates(scene.p, scene.vals, scene.ruled)[c] & ~int(scene.hint["drop"][c])
+	var mine: int = R.bit(R.digits_of(left)[0])
+	scene.notes[c] = mine
+	scene.give_hint()
+	expect(int(scene.notes[c]) == mine, "a hint never pencils in what the player took out")
+	# Undo of a crossed set goes to its cage.
+	scene.select(away)
+	var k := int(scene.p["cage"][away])
+	scene.strike_set(M.sets(scene.p, scene.vals, k)[0])
+	scene.select(range(81).filter(func(i: int) -> bool: return int(scene.p["cage"][i]) != k)[0])
+	scene.undo()
+	expect(int(scene.p["cage"][scene.sel]) == k, "undo shows the cage whose set came back")
+	expect(scene._unpack([[[90, 1, 0]], [[190, 5, 0]], [[-3, 1, 1]], [[999, 1, 1]], [[80, 5, 0]]]).size() == 1, "undo entries that stand for nothing are dropped")
+	# After 300 no board is an old one again.
+	var seen := {}
+	for n in [14, 314, 614, 914, 1214, 1514, 1814, 4514]:
+		var p := M.puzzle("expert", n)
+		seen[str(p["cage"]) + str(p["solution"])] = true
+	expect(seen.size() == 8, "a later board is never a copy")
 
 
 func _finish(scene: Node) -> void:

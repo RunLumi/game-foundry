@@ -51,6 +51,13 @@ func _init() -> void:
 						expect(int(s["drop"][c]) & R.bit(int(p["solution"][c])) == 0 and int(vals[c]) == 0, "board %d: a crossed number is never the answer" % n)
 						ruled[c] |= int(s["drop"][c])
 				else:
+					if s["kind"] == "outie" and s["text"].contains("stick out by one"):
+						var unit: Array = R.units()[s["units"][0]]
+						var out := {}
+						for i in 81:
+							if not i in unit and unit.any(func(u: int) -> bool: return p["cage"][u] == p["cage"][i]):
+								out[i] = true
+						expect(out.size() == 1, "'one cell' is said only of one cell")
 					expect(int(s["digit"]) == int(p["solution"][s["cell"]]), "board %d: a filled number is the answer" % n)
 					vals[s["cell"]] = s["digit"]
 		expect(R.is_solved(p, vals), "board %d is solved by hints alone" % n)

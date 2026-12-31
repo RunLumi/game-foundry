@@ -2,7 +2,7 @@ extends RefCounted
 ## The Expert book: 300 boards from data/expert.json, gentler to harder. No cage is a single
 ## square, and every board needs the rule of 45 (dev/expert_gen.c deals them, dev/pick_expert.py
 ## chooses). Past the last board the book starts again with each board turned, mirrored or
-## counted down (every number d becomes 10 - d), which keeps the reasoning and changes the board.
+## counted down (every number d becomes 10 - d), which keeps the reasoning and changes the board: no two of the first 4,800 are the same.
 
 const R = preload("res://scripts/rules.gd")
 const PATH := "res://data/expert.json"
@@ -29,7 +29,7 @@ static func puzzle(n: int) -> Dictionary:
 	if n < 1 or list.size() != COUNT:
 		return {}
 	var at := (n - 1) % COUNT
-	return _build(list[at], (at * 7 + (n - 1) / COUNT * 5) % VIEWS if n > COUNT else 0, n)
+	return _build(list[at], 1 + (at * 7 + (n - 1) / COUNT) % (VIEWS - 1) if n > COUNT else 0, n)
 
 
 static func _build(entry: Dictionary, view: int, n: int) -> Dictionary:

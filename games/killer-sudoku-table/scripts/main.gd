@@ -340,8 +340,8 @@ func _unpack(v: Variant) -> Array:
 			var changes: Array = []
 			if entry is Array:
 				for t in entry:
-					if t is Array and t.size() == 3 and _is_num(t[0]) and _is_num(t[1]) and _is_num(t[2]):
-						changes.append([clampi(int(t[0]), 0, 280), clampi(int(t[1]), 0, 511 if int(t[0]) > 80 else 9), clampi(int(t[2]), 0, 511)])
+					if t is Array and t.size() == 3 and _is_num(t[0]) and _is_num(t[1]) and _is_num(t[2]) and int(t[0]) >= 0 and int(t[0]) % 100 < R.CELLS and int(t[0]) < 300:
+						changes.append([int(t[0]), clampi(int(t[1]), 0, 511 if int(t[0]) > 80 else 9), clampi(int(t[2]), 0, 511)])
 			if not changes.is_empty():
 				out.append(changes)
 	return out
@@ -381,7 +381,7 @@ func read_data() -> Dictionary:
 	if not FileAccess.file_exists(SAVE):
 		return {}
 	var f := FileAccess.open(SAVE, FileAccess.READ)
-	if f == null or f.get_length() > 900000:
+	if f == null or f.get_length() > 8000000:
 		return {}
 	var v: Variant = JSON.parse_string(f.get_as_text())
 	if v is Dictionary and v.get("version") == 1 and v.get("state") is Dictionary:
@@ -405,6 +405,7 @@ func set_language(code: String) -> void:
 	# Lines already on screen were written in the old language; the next move writes new ones.
 	note = ""
 	why_text = ""
+	hint = {}
 	var gone: Array[Node] = []
 	for c in get_children():
 		if c.name != "FeedbackAudio":
@@ -1006,7 +1007,8 @@ func select(i: int) -> void:
 	sel = i
 	note = ""
 	measure = {}
-	if hint.get("kind", "") == "coach":
+	# Looking at another square puts the hint away; Hint finds it again.
+	if hint.get("kind", "") == "coach" or int(hint.get("cell", i)) != i:
 		hint = {}
 	if coach_step == 0 and mode == "cages":
 		coach_step = 1
@@ -1223,6 +1225,9 @@ func _swap(from: Array, to: Array) -> void:
 		if t[0] >= UNDO_SET:
 			now.append(t)
 			_flip_set(t[0] - UNDO_SET, t[1])
+			# Show the cage whose set changed.
+			if sel < 0 or int(p["cage"][sel]) != t[0] - UNDO_SET:
+				sel = p["cage"].find(t[0] - UNDO_SET)
 			continue
 		now.append([t[0], int(vals[t[0]]), int(notes[t[0]])])
 		vals[t[0]] = t[1]
@@ -1294,9 +1299,12 @@ func at_rest() -> void:
 
 ## The finished table is the reward: light runs over the whole of it before the sheet comes up.
 func _celebrate() -> void:
+	var finished_board := [mode, board_no, daily_mode]
 	if not instant and not motion.reduced_motion and is_inside_tree():
 		board.shine(board.ALL)
 		await get_tree().create_timer(1.3).timeout
+	if finished_board != [mode, board_no, daily_mode]:
+		return
 	if is_done() and sheet_layer.get_child_count() == 0:
 		sheets.show_solved()
 
@@ -1349,7 +1357,9 @@ func _cross_out(drop: Dictionary) -> void:
 		ruled[c] = int(ruled[c]) | int(drop[c])
 	var left := M.candidates(p, vals, ruled)
 	for c in drop:
-		notes[c] = left[c]
+		# Numbers the player already took out of the notes stay out.
+		var own := int(notes[c]) & left[c]
+		notes[c] = own if own != 0 else left[c]
 	_record(before)
 	hint = {}
 	note = ""
