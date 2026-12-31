@@ -1,6 +1,7 @@
 extends SceneTree
 ## No word is drawn from two fonts: in each of the 36 languages every letter of a word is in the
-## main font, or none is (then the whole word comes from the fallback).
+## main font, or none is (then the whole word comes from the fallback). Found on a capture:
+## Vietnamese words had single letters from another font.
 const I18n = preload("res://scripts/i18n.gd")
 const Save = preload("res://scripts/save.gd")
 ## Scripts neither bundled Latin font has; whole words come from a bundled or device font.

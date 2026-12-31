@@ -26,7 +26,7 @@ Ludo in a walled garden courtyard. Roll the die, leave your yard on a six, send 
 - `scripts/ai.gd`: Easy, Steady, Sharp and the hint.
 - `scripts/main.gd` flow, `ground.gd` the courtyard, `board.gd` + `spot.gd` its marks and tokens, `die.gd`, `card.gd` and `rolls.gd` the tray, `chip.gd` the sides, `sheets.gd` help/menu/players/result, `help_art.gd` drawn examples and the dice record, `save.gd` saved data and backup, `nudges.gd` reminder triggers and lines (inert), `fit.gd` sizes for short windows and Larger text, `words.gd` the sentences, `qa_stage.gd` staged moments.
 - `scripts/kit`, `scripts/foundry`, `scripts/telemetry`, `addons/foundry_apple_net`, `addons/foundry_review`: vendored. Do not edit here.
-- `i18n/ui/*.json`: 36 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_extract.py` (lists strings missing from `en.json`), then `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …` (needs fonttools).
+- `i18n/ui/*.json`: 36 languages (no Vietnamese: owner, 2026-12-31), English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_extract.py` (lists strings missing from `en.json`), then `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …` (needs fonttools).
 - Icon and store art: `art/README.md`.
 
 ## Test
