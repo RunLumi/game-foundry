@@ -102,6 +102,27 @@ class ResearchTests(unittest.TestCase):
             for col in count_cols:
                 self.assertTrue(r[col].strip().isdigit(), f"line {idx} ({slug}): non-digit {col}={r[col]!r}")
 
+    def test_competitors_snapshot_is_valid(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        path = root / "docs/research/competitors-2026-12-01.csv"
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertGreaterEqual(len(rows), 165)
+        count_cols = (
+            "rank",
+            "reviews_read",
+            "mentions_ads",
+            "mentions_timer",
+            "mentions_small_text",
+            "mentions_paywall",
+        )
+        for idx, r in enumerate(rows, start=2):
+            slug = r["game"].strip()
+            self.assertTrue((root / "games" / slug).is_dir(), f"line {idx}: missing games/{slug}")
+            self.assertTrue(r["store_url"].strip().startswith("https://"), f"line {idx} ({slug}): non-https store_url")
+            for col in count_cols:
+                self.assertTrue(r[col].strip().isdigit(), f"line {idx} ({slug}): non-digit {col}={r[col]!r}")
+
 
 if __name__ == "__main__":
     unittest.main()
