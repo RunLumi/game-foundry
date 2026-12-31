@@ -145,21 +145,19 @@
   },
   "bridge-isles": {
     "name": "Bridge Isles",
-    "tagline": "Link the islands",
-    "icon": "icon-v1.png",
+    "tagline": "Join every island",
+    "icon": "icon-live.png",
     "apply_to_game": false,
-    "bg": "#E6F1EF",
-    "bg2": "#D2E6E3",
-    "ink": "#163B44",
-    "muted": "#3E5F66",
-    "accent": "#C98B3A",
+    "bg": "#FBE3AE",
+    "bg2": "#F1BE5E",
+    "ink": "#06272C",
+    "muted": "#4A3A17",
+    "accent": "#0A4C54",
     "display": {
-      "path": "games/dust-and-gold/fonts/Literata-Variable.ttf",
-      "weight": 700
+      "path": "games/bridge-isles/fonts/YoungSerif-Regular.ttf"
     },
     "text": {
-      "path": "games/slowstep/fonts/Figtree-Variable.ttf",
-      "weight": 500
+      "path": "games/bridge-isles/fonts/Commissioner-Variable.ttf"
     }
   },
   "kakuro-compass": {

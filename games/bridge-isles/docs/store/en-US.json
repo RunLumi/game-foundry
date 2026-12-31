@@ -1,33 +1,39 @@
 {
   "schema_version": 1,
   "game_slug": "bridge-isles",
-  "source_commit": "5dc8efa8",
-  "source_note": "Listing master drafted from the current build's README, design notes and scripts; describes only implemented behavior.",
+  "source_commit": "pending",
+  "source_note": "Describes only behavior in version 1.1.0 (10).",
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Bridge Isles",
-    "subtitle": "Link islands with bridges",
-    "description": "Connect numbered islands with zero, one or two straight bridges so that each island ends up with exactly its number, no bridges cross, and every island is joined into one network.\n\nTap one island and then another to cycle the bridge between them. Large island-letter controls offer an alternative to tapping precisely on the board.\n\n180 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "hashi,hashiwokakero,bridges,islands,connect,logic,number,puzzle",
+    "name": "Bridge Isles: Hashi Puzzle",
+    "subtitle": "Offline, No Ads, No Guessing",
+    "description": "Hashi, the puzzle of islands and bridges, on a sunlit sea seen from above. Every island has a number: that many bridges lead to it. Bridges run straight, never cross, and at most two join the same pair. Give every island its bridges and join them all into one group. Then people with parasols stroll across everything you built.\n\nNEVER A GUESS\n• 580 boards in five books: Small, Easy, Medium, Hard and Expert, from 5×5 to 9×11 with up to 31 islands\n• Every board has exactly one solution, and logic alone finds it\n• Every board is open from the start. Go straight to Hard if you like\n\nHINTS THAT EXPLAIN\n• The light bulb shows where to look and says why. Press again and it makes the step\n• Undo takes back every change, even starting again\n\nBUILT FOR FINGERS\n• Draw a finger from island to island, tap the water between them, or tap one island and then the other\n• Hold a finger on the water to set a buoy: your note that no bridge goes there\n• Dots show where a bridge can still go. Switch them off if you want to find out yourself\n• A finished island turns green and gets a house, so you see at a glance what is left\n\nA BOARD FOR EVERY DAY\n• Easy on Monday, a little harder through the week, Expert on Sunday\n\nEASY ON THE EYE\n• Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration\n\nNo timer, no lives, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "bridges,islands,hashiwokakero,logic,number,brain,daily,sudoku,adults,wifi,connect,relax,japanese",
     "support_url": "https://runlumi.app/games/bridge-isles/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "New sounds. Long labels wrap instead of being cut off. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
+    "release_notes": "• 400 new boards, 580 in all, up to 9×11, and a new board every day.\n• No board needs a guess. Hints now give the reason for every step.\n• New look: finished islands turn green, and people with parasols cross your bridges.\n• Draw a finger from island to island to build.\n• Every board is open. Your progress is kept.\n• 75 languages.",
+    "promotional_text": "Join every island with bridges. 580 boards that never need a guess, hints that tell you why, and a new board every day. No timer, no ads.",
+    "review_items": {
+      "purpose": "Bridge Isles is an original, offline logic puzzle for adults with the classic rules of Hashi (Hashiwokakero, also called Bridges). The player joins numbered islands with straight bridges, at most two for a pair and none across another, until every island has its number and all are one group. 580 original boards in five books and 371 boards for the days, all with one solution that logic alone finds. What sets it apart: every hint explains the reasoning, a buoy notes where no bridge can go, finished islands turn green with a house, and on a solved board people with parasols walk over every bridge. No ads, purchases or timers.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready. Draw a finger from one island to its neighbor for a bridge, again for a second one, once more to clear. Tapping the water between two islands, or one island and then the other, does the same. Hold a finger on the water for a buoy (a note: no bridge). The light bulb gives a hint and its reason, ? explains every sign. The row of ten islets above the board opens the five books. The menu has Today's board, settings and 75 languages. Progress is saved on the device only.",
+      "material": "not applicable. All boards and art are original to this app; Hashi is a generic puzzle type."
+    }
   },
   "google_play": {
-    "title": "Bridge Isles",
-    "short_description": "Join numbered islands with bridges so each number is met.",
-    "full_description": "Connect numbered islands with zero, one or two straight bridges so that each island ends up with exactly its number, no bridges cross, and every island is joined into one network.\n\nTap one island and then another to cycle the bridge between them. Large island-letter controls offer an alternative to tapping precisely on the board.\n\n180 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Bridge Isles: Hashi Puzzle",
+    "short_description": "Join islands with bridges. 580 Hashi boards, no guessing, offline, no ads.",
+    "full_description": "Hashi, the puzzle of islands and bridges, on a sunlit sea seen from above. Every island has a number: that many bridges lead to it. Bridges run straight, never cross, and at most two join the same pair. Give every island its bridges and join them all into one group. Then people with parasols stroll across everything you built.\n\nNEVER A GUESS\n• 580 boards in five books: Small, Easy, Medium, Hard and Expert, from 5×5 to 9×11 with up to 31 islands\n• Every board has exactly one solution, and logic alone finds it\n• Every board is open from the start. Go straight to Hard if you like\n\nHINTS THAT EXPLAIN\n• The light bulb shows where to look and says why. Press again and it makes the step\n• Undo takes back every change, even starting again\n\nBUILT FOR FINGERS\n• Draw a finger from island to island, tap the water between them, or tap one island and then the other\n• Hold a finger on the water to set a buoy: your note that no bridge goes there\n• Dots show where a bridge can still go. Switch them off if you want to find out yourself\n• A finished island turns green and gets a house, so you see at a glance what is left\n\nA BOARD FOR EVERY DAY\n• Easy on Monday, a little harder through the week, Expert on Sunday\n\nEASY ON THE EYE\n• Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration\n\nNo timer, no lives, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/bridge-isles/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "New sounds. Long labels wrap instead of being cut off. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
+    "release_notes": "• 400 new boards, 580 in all, up to 9×11, and a new board every day.\n• No board needs a guess. Hints now give the reason for every step.\n• New look: finished islands turn green, and people with parasols cross your bridges.\n• Draw a finger from island to island to build.\n• Every board is open. Your progress is kept.\n• 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.bridgeisles",
     "package_id": "com.streamentry.bridgeisles",
-    "version_name": "1.0.2",
-    "version_code": 9,
+    "version_name": "1.1.0",
+    "version_code": 10,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",

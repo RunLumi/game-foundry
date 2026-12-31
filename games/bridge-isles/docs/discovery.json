@@ -2,8 +2,8 @@
   "schema_version": 1,
   "game_slug": "bridge-isles",
   "stage": "draft",
-  "player_job": "Link numbered islands with single or double bridges so every island count is met and all islands form one connected group, offline with no ads or timer.",
-  "distinctness": "Our only Hashiwokakero (Bridges) island-connection puzzle; differs from Numberlink Paths, Loop Lantern and One Path. Original sea-teal and sand harbor chart visual system; no competitor names, art or puzzles used.",
+  "player_job": "Join numbered islands with one or two straight bridges until every number is met and all islands are one group, on boards from 5x5 to 9x11 that never need a guess, offline with no ads or timer.",
+  "distinctness": "Our only Hashi (Hashiwokakero, Bridges) puzzle. Bridges are drawn with a finger, every hint gives its reason, finished islands turn green, and people with parasols walk over a solved board. Original drawing in code; no competitor names, art or puzzles used.",
   "stop_test": "If 28 days after the next store update is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'hashi bridges puzzles' in the iTunes Search API, stop investing in this intent and revisit.",
   "intents": [
     {
@@ -12,19 +12,19 @@
       "locale": "en-US",
       "primary_query": "hashi bridges puzzles",
       "secondary_queries": [
+        "hashi",
         "hashiwokakero",
-        "bridges puzzle offline",
-        "island bridge logic"
+        "bridges puzzle offline"
       ],
       "evidence": {
         "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
+        "source": "Apple's public search API and review feed, US (reviews also DE)",
+        "observed_on": "2026-12-31",
+        "metric": "organic top ten and rating counts",
         "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "coverage": "seven queries; search volume unknown",
+        "competitor_audit": "Hashi: Bridges (1,054 ratings), #Bridges (199), Linkdoku (33), Hashi Puzzle (23); about ten others with 0 to 10",
+        "gap": "Low reviews of the leader: boards that need trial and error, no hint with the next logical move, repeated rating windows (6 low reviews among 100 read). 'hashi offline no ads' shows one Hashi game, with 0 ratings."
       },
       "metadata_file": "games/bridge-isles/docs/store/en-US.json",
       "native_review": {
@@ -39,8 +39,8 @@
       "locale": "en-US",
       "primary_query": "hashi bridges puzzles",
       "secondary_queries": [
-        "hashiwokakero",
-        "bridges puzzle offline"
+        "hashi",
+        "hashiwokakero offline"
       ],
       "evidence": {
         "status": "unknown",
@@ -67,9 +67,14 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py"
     },
     {
-      "claim": "Hashi / Bridges puzzles with deterministic generation and playable scene",
-      "build_evidence": "games/bridge-isles/scripts/",
-      "test_evidence": "tools/run_game_tests.sh games/bridge-isles"
+      "claim": "580 boards and 371 daily boards, one solution each, no guessing",
+      "build_evidence": "games/bridge-isles/scripts/boards.gd, level_books.gd, level_factory.gd, logic.gd",
+      "test_evidence": "games/bridge-isles/tests/test_logic.gd, tests/test_books.gd; tools/levelgen/bridge_isles_books.py --check"
+    },
+    {
+      "claim": "Hints say why",
+      "build_evidence": "games/bridge-isles/scripts/hints.gd",
+      "test_evidence": "games/bridge-isles/tests/test_hint_flow.gd, tests/test_partial.gd"
     }
   ],
   "web": {
