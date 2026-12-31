@@ -1375,5 +1375,15 @@
     ["day+hint", "A hint whenever you want one"],
     ["dusk+lid", "Look at the lid, or hide it"],
     ["day+greenmid+bigtext", "Larger text, no clock, no ads"]
+  ],
+  "one-path": [
+    ["mid193", "Draw it in one line"],
+    ["solved207", "Finish it and it lights up"],
+    ["mid500", "From easy to truly hard"],
+    ["wait440", "Hints that tell you why"],
+    ["book0", "630 boards, no two the same"],
+    ["mid560", "One way and double lines"],
+    ["solved229", "No ads between boards"],
+    ["large+contrast+mid224", "Larger text, high contrast"]
   ]
 }

@@ -1,8 +1,10 @@
 {
  "lang": "az",
  "status": "machine translation — native review pending",
- "subtitle": "Hər xətti bir dəfə keçin",
- "keywords": "qraf,marşrut,kənar tapmacası,nöqtə birləşdirmə,Eyler izi,məntiq",
- "short_description": "Hər əlaqəni yalnız bir dəfə istifadə edən marşrut planlayın.",
- "description": "Hər görünən əlaqəni dəqiq bir dəfə istifadə edin. Nöqtələrə yenidən toxuna bilərsiniz; nöqtəsiz kəsişmələr birləşmə nöqtəsi sayılmır. 190 orijinal qraf lövhəsini həll edin: marşrutu izləyərək və ya böyük nöqtə düymələrinə toxunaraq. Geri al, yenidən başla, əvvəlki lövhələrə qayıdın və yerli marşrutunuzu və açılmış irəliləyişinizi davam etdirin."
+ "subtitle": "Tək xətlə neon lövhəni yandır",
+ "keywords": "bir xətt,nöqtələri birləşdir,beyin tapmacası,məntiq,offline,neon,tapmaca",
+ "short_description": "Neon lövhəni bir dəfəyə yandırın. 630 lövhə, ipucu, offline, reklamsız.",
+ "description": "Bir xətlə neon lövhəni yandırın. Barmağınızı nöqtəyə qoyun və şüşə borular boyunca çəkin: hər xətt bir dəfə, bir sıçrayışda. Son boru yananda bütün lövhə işıqlanır.\n\n630 LÖVHƏ, HEÇ BİRİ EYNİ DEYİL\n• Bir sıçrayışda çəkilən 40 lövhə: pişik, yelkənli, velosiped, çaydan və s.\n• Asan, Orta və Çətin; hər kitab əvvəlkindən çətindir, lövhə-lövhə ölçülüb\n• Bir istiqamət: oxlu borular və iki dəfə yanan cüt borular\n• Heç bir lövhə fırladılmış və ya güzgü şəklində geri qayıtmır\n• Hər lövhə əvvəldən açıqdır. İstəsəniz birbaşa Çətin-ə keçin\n\nİZAH EDƏN İPUCLAR\n• Lampa işarəsi növbəti xətti göstərir və səbəbini deyir. Yenidən basın, xətt yanır\n• Gözləməli olan xətlər üstü xətlidir\n• Səhv getdiniz? İpucu nə qədər geri qayıtmalı olduğunuzu göstərir\n\nƏLƏ YAXŞI\n• Xətt boyunca geri sürüşdürərək söndürün, ya da Geri Al düyməsinə basın. Hətta yenidən başlamaq geri alına bilər\n• Çəkmək əvəzinə istəsəniz nöqtələrə toxunun\n• Borunun yanındakı barmaq da sayılır\n\nHƏR GÜN YENİ LÖVHƏ\n• Bazar ertəsi asan, bazar günü çətin\n\nBöyük mətn, Yüksək kontrast, Hərəkəti azalt və səs və titrəmə üçün keçidlər.\n\nTaymer yoxdur, canlar yoxdur, sikkələr yoxdur, alış-veriş yoxdur.\n\nOffline oynanır. Reklam yoxdur, hesab tələb olunmur. Parametrlərdə söndürülə bilən anonim istifadə statistikası göndərir.",
+ "promotional_text": "Bir xətlə neon lövhəni yandırın. 630 fərqli lövhə, səbəbini izah edən ipuclar və hər gün yeni lövhə. Vaxt məhdudiyyəti və reklam yoxdur.",
+ "release_notes": "• Yeni görünüş: hər lövhə kərpic divarda neon lövhədir və son xətt yananda işıqlanır.\n• 440 yeni lövhə, cəmi 630: Lövhələr, Asan, Orta, Çətin və oxlu və cüt xətli Bir istiqamət.\n• Hər gün yeni lövhə.\n• İpucları artıq səbəbi verir və nə qədər geri qayıtmalı olduğunuzu göstərir.\n• Xətt boyunca geri sürüşdürərək söndürə bilərsiniz.\n• Hər lövhə əvvəldən açıqdır. Artıq tamamladıqlarınız qalır.\n• Oyun indi 75 dili dəstəkləyir."
 }

@@ -61,6 +61,7 @@ func _run() -> void:
 	root.add_child(scene)
 	for i in range(4):
 		await process_frame
+	scene.sheets.open_menu()
 	var sound := scene.find_child("FeedbackSoundToggle", true, false) as BaseButton
 	var vibration := scene.find_child("FeedbackVibrationToggle", true, false) as BaseButton
 	expect(sound != null, "Sound switch is in the scene")
@@ -76,6 +77,7 @@ func _run() -> void:
 		expect(not Feedback.haptics_on, "turning Vibration off stops vibration")
 		sound.button_pressed = true
 		expect(Feedback.sound_on, "turning Sound on again works")
+	Feedback.arm()
 	Feedback.play("solve", scene)
 	var holder := scene.find_child("FeedbackAudio", true, false)
 	expect(holder != null and holder.get_child_count() == Feedback.PLAYERS, "audio players are created on first sound")

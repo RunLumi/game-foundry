@@ -52,19 +52,19 @@
     },
     {
       "claim": "Use each visible connection exactly once, revisit dots, cross without a dot is not a junction, tap, drag or Dot A to H buttons, earlier boards revisitable, 190 original graph puzzles",
-      "file": "games/one-path/README.md"
+      "file": "games/one-path/DESIGN.md"
     },
     {
       "claim": "Euler trail rules: every edge exactly once, vertices may be revisited, odd vertices count 0 or 2, a line can be used once",
-      "file": "games/one-path/scripts/trail_rules.gd"
+      "file": "games/one-path/scripts/rules.gd"
     },
     {
       "claim": "COUNT 190 boards, tip that every dot has an even number of lines so any dot can start",
-      "file": "games/one-path/scripts/graph_factory.gd"
+      "file": "games/one-path/scripts/first_trails.gd"
     },
     {
       "claim": "chapters of ten boards",
-      "file": "games/one-path/scripts/chapters.gd"
+      "file": "games/one-path/scripts/boards.gd"
     },
     {
       "claim": "hint order: a line that keeps the rest finishable, a bridge only when nothing else works",

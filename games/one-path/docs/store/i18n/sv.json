@@ -1,8 +1,10 @@
 {
  "lang": "sv",
  "status": "machine translation — native review pending",
- "subtitle": "Använd varje linje en gång",
- "keywords": "graf,rutt,kantpussel,koppla punkter,eulerstig,logik",
- "short_description": "Planera en rutt som använder varje förbindelse exakt en gång.",
- "description": "Använd varje synlig förbindelse exakt en gång. Du får besöka punkter flera gånger; korsningar utan punkt är inga knutpunkter. Lös 190 originala grafbanor genom att spåra rutten eller trycka på stora punktknappar. Ångra, starta om, gå tillbaka till tidigare banor och återuppta din lokala rutt och upplåsta framsteg."
+ "subtitle": "Ett svep, utan annonser",
+ "keywords": "koppla punkter,ritspel,hjärngympa,logik,pussel,offline,neon,Euler,ett drag,avkoppling,gåta",
+ "short_description": "Tänd en neonskylt med ett svep. 630 pussel, tips, offline, inga annonser.",
+ "description": "Låt ett neonskylt lysa upp med en enda linje. Lägg fingret på en punkt och dra längs glasrören: varje linje en gång, i ett svep. När det sista röret lyser, tänds hela skylten.\n\n630 PUSSEL, INGET LIKT ANNAT\n• 40 skyltar att rita i ett svep: en katt, en segelbåt, en cykel, en tekanna och mer\n• Lätt, Mellan och Svår, där varje bok är svårare än den förra, mätt pussel för pussel\n• Enkelriktat: rör med pilar och dubbla rör som lyser två gånger\n• Inget pussel kommer tillbaka vänt eller speglat\n• Varje pussel är öppet från start. Gå direkt till Svår om du vill\n\nTIPS SOM FÖRKLARAR\n• Glödlampan visar nästa linje och säger varför. Tryck igen så tänds den\n• Linjer som måste vänta är överstrukna\n• Gick det fel? Tipset visar hur långt tillbaka du behöver gå\n\nLÄTT FÖR HANDEN\n• Dra tillbaka längs en linje för att släcka den, eller tryck på Ångra. Även att börja om kan ångras\n• Tryck på punkterna i stället för att rita, om du föredrar det\n• Ett finger bredvid röret räknas också\n\nETT NYTT PUSSEL VARJE DAG\n• Lätt på måndag, svår på söndag\n\nStörre text, Hög kontrast, Minska rörelse, och reglage för ljud och vibration.\n\nIngen timer, inga liv, inga mynt, inga köp.\n\nFungerar offline. Inga annonser, inget konto. Skickar anonym användningsstatistik, som du kan stänga av under Inställningar.",
+ "promotional_text": "Tänd en neonskylt med en enda linje. 630 olika pussel, tips som förklarar varför och ett nytt varje dag. Ingen timer, inga annonser.",
+ "release_notes": "• Ny look: varje pussel är nu ett neonskylt på en tegelvägg, och det tänds när sista linjen lyser.\n• 440 nya pussel, 630 totalt: skyltar, Lätt, Mellan, Svår och Enkelriktat med pilar och dubbla linjer.\n• Ett nytt pussel varje dag.\n• Tipsen ger nu skälet och visar hur långt tillbaka du ska gå.\n• Dra tillbaka längs en linje för att släcka den.\n• Varje pussel är öppet från start. Det du redan har gjort står kvar.\n• Spelet talar nu 75 språk."
 }

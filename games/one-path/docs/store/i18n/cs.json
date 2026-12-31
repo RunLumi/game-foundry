@@ -1,8 +1,10 @@
 {
  "lang": "cs",
  "status": "machine translation — native review pending",
- "subtitle": "Použijte každou čáru jednou",
- "keywords": "graf,trasa,hádanka hran,spojování teček,eulerovská cesta,logika",
- "short_description": "Naplánujte trasu, která použije každé spojení právě jednou.",
- "description": "Použijte každé viditelné spojení přesně jednou. Tečky můžete navštívit znovu; křížení bez tečky nejsou uzly. Vyřešte 190 původních grafových desek sledováním trasy nebo klepáním na velká tlačítka s tečkami. Vracejte tahy, začněte znovu, procházejte předchozí desky a pokračujte v místní trase a odemčeném postupu."
+ "subtitle": "Jedním tahem, bez reklam",
+ "keywords": "spojování teček,jedním tahem,hlavolam,logika,mozkovka,offline,bez wifi,neon,relax,hádanky",
+ "short_description": "Rozsvit neonový nápis jednou čárou. 630 úloh, nápověda, offline, bez reklam.",
+ "description": "Rozsvit neonový nápis jednou čárou. Polož prst na tečku a táhni podél skleněných trubic: každou čáru jednou, jedním tahem. Když se rozsvítí poslední trubice, rozsvítí se celý nápis.\n\n630 ÚLOH, ŽÁDNÁ NENÍ STEJNÁ\n• 40 nápisů k nakreslení jedním tahem: kočka, plachetnice, kolo, konvice a další\n• Lehké, Střední a Těžké, každá sada těžší než předchozí, měřeno úlohu po úloze\n• Jednosměrné: trubice se šipkami a dvojité trubice, které svítí dvakrát\n• Žádná úloha se nevrací otočená nebo zrcadlově\n• Každá úloha je od začátku otevřená. Chceš-li, jdi rovnou na Těžké\n\nNÁPOVĚDA, KTERÁ VYSVĚTLUJE\n• Žárovka ukáže další čáru a řekne proč. Stiskni znovu a čára se rozsvítí\n• Čáry, které musí počkat, jsou přeškrtnuté\n• Něco se pokazilo? Nápověda ukáže, kam se vrátit\n\nPOHODLNÉ PRO RUCE\n• Přejeď zpět po čáře, aby zhasla, nebo stiskni Zpět. I začátek lze vrátit\n• Chceš-li, můžeš místo kreslení klepat na tečky\n• Prst vedle trubice se také počítá\n\nKAŽDÝ DEN NOVÁ ÚLOHA\n• V pondělí lehká, v neděli těžká\n\nVětší text, vysoký kontrast, omezení pohybu a přepínače zvuku a vibrací.\n\nBez časomíry, bez životů, bez mincí a nákupů.\n\nHraje offline. Bez reklam a bez účtu. Posílá anonymní statistiky používání, které lze vypnout v Nastavení.",
+ "promotional_text": "Rozsvit neonový nápis jedním tahem. 630 různých úloh, nápověda, která vysvětlí proč, a nová úloha každý den. Bez časomíry a reklam.",
+ "release_notes": "• Nový vzhled: každá úloha je neonový nápis na cihlové zdi, který se rozsvítí, když svítí poslední čára.\n• 440 nových úloh, celkem 630: nápisy, Lehké, Střední, Těžké a Jednosměrné se šipkami a dvojitými čárami.\n• Nová úloha pro každý den.\n• Nápověda teď říká důvod a ukazuje, kam se vrátit.\n• Přejeď zpět po čáře, aby zhasla.\n• Každá úloha je od začátku otevřená. Co jsi udělal, zůstává.\n• Hra nyní mluví 75 jazyky."
 }

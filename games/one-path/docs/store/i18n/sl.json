@@ -1,8 +1,10 @@
 {
  "lang": "sl",
  "status": "machine translation — native review pending",
- "subtitle": "Vsako črto enkrat uporabi",
- "keywords": "graf,trasa,uganka povezav,poveži pike,eulerjeva veriga,logika",
- "short_description": "Načrtuj pot, ki uporabi vsako povezavo natanko enkrat.",
- "description": "Vsako vidno povezavo uporabi natanko enkrat. Lahko se vračaš k pikam; križišča brez pike niso odcepi. Reši 190 izvirnih grafičnih plošč tako, da slediš poti ali tapaš velike tipke s pikami. Razveljavi, ponastavi, se vrni k prejšnjim ploščam in nadaljuj lokalno traso ter odklenjen napredek."
+ "subtitle": "V enem zamahu, brez oglasov",
+ "keywords": "povezovanje pik,risanje v enem zamahu,uganke,logika,možgani,offline,brez wifi,neon,sprostitev",
+ "short_description": "Prižgi neonski napis z eno črto. 630 nalog, namigi, offline, brez oglasov.",
+ "description": "Prižgi neonski napis z eno črto. Položi prst na piko in riši po steklenih ceveh: vsako črto enkrat, v enem zamahu. Ko zasveti zadnja cev, zasveti ves napis.\n\n630 NALOG, NOBENA NI ENAKA\n• 40 napisov za risanje v enem zamahu: mačka, jadrnica, kolo, čajnik in drugi\n• Lahke, Srednje in Težke, vsaka zbirka je težja od prejšnje, merjena nalogo za nalogo\n• Enosmerne: cevi s puščicami in dvojne cevi, ki svetijo dvakrat\n• Nobena naloga se ne vrne obrnjena ali zrcalno\n• Vsaka naloga je odprta od začetka. Če želiš, pojdi naravnost na Težke\n\nNAMIGI, KI POJASNIJO\n• Žarnica pokaže naslednjo črto in pove, zakaj. Pritisni znova in črta zasveti\n• Črte, ki morajo počakati, so prečrtane\n• Je šlo kaj narobe? Namig pokaže, kako daleč nazaj\n\nPRIJAZNO ZA ROKO\n• Podrsaj nazaj po črti, da ugasne, ali pritisni Nazaj. Tudi začetek se lahko povrne\n• Če raje, lahko namesto risanja tapkaš po pikah\n• Prst ob cevi se tudi šteje\n\nVSAK DAN NOVA NALOGA\n• Ob ponedeljkih lahka, ob nedeljah težka\n\nVečje besedilo, visok kontrast, zmanjšano gibanje ter stikala za zvok in vibracije.\n\nBrez časovnika, brez življenj, brez kovancev in nakupov.\n\nDeluje brez povezave. Brez oglasov in računa. Pošilja anonimno statistiko uporabe, ki jo lahko izklopite v Nastavitvah.",
+ "promotional_text": "Prižgi neonski napis v enem zamahu. 630 različnih nalog, namigi, ki povedo zakaj, in nova naloga vsak dan. Brez časovnika in oglasov.",
+ "release_notes": "• Nov videz: vsaka naloga je neonski napis na opečni steni, ki zasveti, ko zasveti zadnja črta.\n• 440 novih nalog, skupaj 630: napisi, Lahke, Srednje, Težke in Enosmerne s puščicami in dvojnimi črtami.\n• Nova naloga za vsak dan.\n• Namigi zdaj povedo razlog in pokažejo, kako daleč nazaj.\n• Podrsaj nazaj po črti, da ugasne.\n• Vsaka naloga je odprta od začetka. Kar si že naredil, ostane.\n• Igra zdaj govori v 75 jezikih."
 }

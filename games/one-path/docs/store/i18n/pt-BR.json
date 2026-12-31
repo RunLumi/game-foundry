@@ -1,8 +1,10 @@
 {
  "lang": "pt-BR",
  "status": "machine translation — native review pending",
- "subtitle": "Use cada linha uma vez",
- "keywords": "grafo,rota,quebra-cabeça de arestas,ligar pontos,trilha euleriana,lógica",
- "short_description": "Planeje uma rota que use cada conexão uma única vez.",
- "description": "Use cada conexão visível exatamente uma vez. Você pode revisitar pontos; cruzamentos sem ponto não são junções. Resolva 190 tabuleiros de grafos originais traçando ou tocando em grandes botões de pontos. Desfaça, reinicie, revisite tabuleiros anteriores e retome sua rota local e o progresso desbloqueado."
+ "subtitle": "Um traço, sem anúncios",
+ "keywords": "ligar pontos,desenho de um traço,quebra-cabeça,lógica,cérebro,sem internet,offline,neon,desafio",
+ "short_description": "Acenda um letreiro de neon com um traço. 630 desafios, sem internet.",
+ "description": "Acenda um letreiro de neon com um traço só. Coloque o dedo em um ponto e arraste pelos tubos de vidro: cada linha uma vez, em um traço só. Quando o último tubo acende, o letreiro inteiro se ilumina.\n\n630 DESAFIOS, NENHUM IGUAL\n• 40 letreiros para desenhar em um traço só: um gato, um veleiro, uma bicicleta, um bule de chá e mais\n• Fácil, Médio e Difícil, cada livro mais difícil que o anterior, medido desafio por desafio\n• Mão única: tubos com setas e tubos duplos, que acendem duas vezes\n• Nenhum desafio volta girado ou espelhado\n• Cada desafio já começa aberto. Vá direto para o Difícil, se quiser\n\nDICAS QUE EXPLICAM\n• A lâmpada mostra a próxima linha e diz o motivo. Toque de novo e ela acende\n• As linhas que precisam esperar aparecem riscadas\n• Errou? A dica mostra até onde voltar\n\nFÁCIL PARA A MÃO\n• Arraste para trás em uma linha para apagá-la, ou toque em Desfazer. Até recomeçar pode ser desfeito\n• Toque nos pontos em vez de desenhar, se preferir\n• Um dedo ao lado do tubo também conta\n\nUM DESAFIO NOVO TODO DIA\n• Fácil na segunda, difícil no domingo\n\nTexto maior, alto contraste, reduzir movimento, e chaves para o som e a vibração.\n\nSem cronômetro, sem vidas, sem moedas, sem compras.\n\nFunciona sem internet. Sem anúncios, sem conta. Envia estatísticas de uso anônimas, que você pode desligar em Configurações.",
+ "promotional_text": "Acenda um letreiro de neon com um traço só. 630 desafios diferentes, dicas que explicam o motivo e um novo todo dia. Sem cronômetro e sem anúncios.",
+ "release_notes": "• Visual novo: cada desafio é um letreiro de neon em uma parede de tijolos, e acende quando a última linha acende.\n• 440 desafios novos, 630 no total: letreiros, Fácil, Médio, Difícil e Mão única com setas e linhas duplas.\n• Um desafio novo para cada dia.\n• As dicas agora dão o motivo e mostram até onde voltar.\n• Arraste para trás em uma linha para apagá-la.\n• Cada desafio já começa aberto. O que você já tinha feito continua feito.\n• O jogo agora fala 75 idiomas."
 }
