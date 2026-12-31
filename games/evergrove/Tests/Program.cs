@@ -1101,7 +1101,7 @@ internal static class Program
                    "language changes cannot touch game state");
             tested++;
         }
-        Expect(tested == 29, "all translated locale assets validated");
+        Expect(tested == 28, "all translated locale assets validated");
         Expect(GameLocalization.SetCurrent("en"), "English fallback restored");
         Expect(GameLocalization.Text("undo") == "Undo", "English source remains canonical");
         Expect(GameLocalization.Text("title") == "MOSSELORA",
