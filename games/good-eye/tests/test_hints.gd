@@ -9,6 +9,7 @@ const Hints = preload("res://scripts/hints.gd")
 const HintLog = preload("res://scripts/hint_log.gd")
 const Model = preload("res://scripts/game_state.gd")
 const Save = preload("res://scripts/local_store.gd")
+const Keys = preload("res://scripts/keys.gd")
 var checks: int = 0
 var failures: int = 0
 
@@ -84,6 +85,9 @@ func _check_level(index: int) -> void:
     expect(result.get("valid", false) and absf(float(result["error"]) - float(best["error"])) < 0.000001,
         "level %d: hints reach the best reachable cut" % (index + 1))
     expect(walk["presses"] <= 60, "level %d: a sensible number of presses (%d)" % [index + 1, walk["presses"]])
+    var end: Dictionary = Hints.next_hint(shape, walk["angle"], walk["offset"])
+    expect(end["kind"] == "none" and end.has("why") and str(end["why"]) != "",
+        "level %d: the end of the hints (kind none) still carries a why" % (index + 1))
 
 
 func _check_never_mistake() -> void:
@@ -110,28 +114,32 @@ func _check_scene() -> void:
     root.add_child(scene)
     for i in range(4):
         await process_frame
-    var buttons := scene.find_children("*", "Button", true, false).filter(
-        func(b: Button) -> bool: return b.text == "Hint")
-    expect(buttons.size() == 1, "one Hint button")
-    if buttons.size() != 1:
+    var hint_button: Keys.IconKey = scene.hint_button
+    expect(hint_button != null and hint_button.accessibility_name == "Hint", "one Hint key, named Hint")
+    if hint_button == null:
         scene.queue_free()
         await process_frame
         return
-    var hint_button: Button = buttons[0]
-    expect(hint_button.custom_minimum_size.y >= 44.0, "Hint button is at least 44 pt tall")
+    expect(hint_button.custom_minimum_size.y >= 44.0 and hint_button.custom_minimum_size.x >= 44.0,
+        "Hint key is at least 44 pt on each side")
 
     var board = scene.board
     var start_angle: float = board.angle_degrees
     var start_offset: float = board.offset
+    var group: String = Hints.next_hint(board.shape, start_angle, start_offset)["group"]
     hint_button.pressed.emit()
     expect(board.angle_degrees == start_angle and board.offset == start_offset,
         "first press only shows where to look")
-    expect(scene.status_label.text.begins_with("Look at"), "first press explains where to look")
+    expect(scene.status_label.text.begins_with("Turn the line") or scene.status_label.text.begins_with("Move the line"),
+        "first press names the keys to use")
+    var ringed: Array = scene._group_buttons(group)
+    expect(ringed.all(func(key: Keys.IconKey) -> bool: return key.lit), "first press rings the keys of that group")
     hint_button.pressed.emit()
     var angle_changed: bool = absf(board.angle_degrees - start_angle) > 0.0001
     var offset_changed: bool = absf(board.offset - start_offset) > 0.0001
     expect(angle_changed != offset_changed, "second press makes exactly one Turn or Move")
-    expect(scene.status_label.text.contains("was pressed for you"), "the reveal says what changed")
+    expect(scene.status_label.text == "Turned one step." or scene.status_label.text == "Moved one step.",
+        "the reveal says what changed (%s)" % scene.status_label.text)
     expect(HintLog.used("level-1") == 1, "the reveal is counted under the level key")
 
     var guard := 0
@@ -140,7 +148,7 @@ func _check_scene() -> void:
         hint_button.pressed.emit()
         guard += 1
     hint_button.pressed.emit()
-    expect(scene.status_label.text.contains("as close to even"), "hints stop at the best reachable line")
+    expect(scene.status_label.text.contains("cannot get closer"), "hints stop at the best reachable line")
     scene._cut_shape()
     expect(Model.level_passed(scene.state, 0), "the hinted line passes level one")
     expect(scene.status_label.text.contains("Solved with"), "the result notes the hints used")

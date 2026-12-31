@@ -9,6 +9,7 @@ const Milestones = preload("res://scripts/milestones.gd")
 const Save = preload("res://scripts/local_store.gd")
 const HintLog = preload("res://scripts/hint_log.gd")
 const Chapters = preload("res://scripts/chapters.gd")
+const I18n = preload("res://scripts/i18n.gd")
 var checks: int = 0
 var failures: int = 0
 
@@ -63,24 +64,24 @@ func _run() -> void:
 	root.add_child(scene)
 	for i in range(4):
 		await process_frame
-	# The chapter line is merged into the one meta line (round_label) above the board.
-	expect(scene.round_label.text.contains(Chapters.line(int(scene.state["level_index"]) + 1, count)),
-		"the chapter line shows in the meta line on a journey level")
-	expect(scene.chapter_label.text == Chapters.line(int(scene.state["level_index"]) + 1, count),
-		"the chapter line matches the journey level")
-	expect(scene.chapter_label.get_theme_font_size("font_size") >= 16, "chapter line is at least 16 px")
+	# The chapter name is part of the one meta line above the board (round_label).
+	var number: int = int(scene.state["level_index"]) + 1
+	var meta := "%s · %s" % [I18n.t("Board %d") % number, Chapters.name_of(number)]
+	expect(scene.round_label.text == meta, "the meta line names the board and its chapter (got \"%s\")" % scene.round_label.text)
+	expect(scene.round_label.get_theme_font_size("font_size") >= 16, "the meta line is at least 16 px")
 
 	scene._switch_mode("daily")
-	expect(not scene.round_label.text.contains("Chapter "), "the chapter line is hidden in Daily Five")
+	expect(not scene.round_label.text.contains(Chapters.name_of(number)), "the chapter name is hidden in Daily Five")
 	scene._switch_mode("practice")
-	expect(not scene.round_label.text.contains("Chapter "), "the chapter line is hidden in Practice")
+	expect(not scene.round_label.text.contains(Chapters.name_of(number)), "the chapter name is hidden in Practice")
 	scene._switch_mode("levels")
-	expect(scene.round_label.text.contains("Chapter "), "the chapter line returns with Levels")
+	expect(scene.round_label.text.contains(Chapters.name_of(number)), "the chapter name returns with Levels")
 
 	# Passing level 10 finishes chapter 1.
 	scene.state["level_index"] = 9
 	scene._load_round()
-	expect(scene.chapter_label.text == Chapters.line(10, count), "level 10 shows its chapter")
+	var ten := "%s · %s" % [I18n.t("Board %d") % 10, Chapters.name_of(10)]
+	expect(scene.round_label.text == ten, "level 10 shows its chapter (got \"%s\")" % scene.round_label.text)
 	var reference: Dictionary = Factory.reference_solution(9)
 	scene.board.angle_degrees = reference["angle"]
 	scene.board.offset = reference["offset"]

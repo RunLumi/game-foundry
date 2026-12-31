@@ -1,6 +1,7 @@
 extends SceneTree
 ## Daily five, forgiving streak, journey badges and the visible goal line on the real scene
-## (QA checklist P2, P3, P4, P5). Daily keeps its own mode: no second daily button is added.
+## (QA checklist P2, P3, P4, P5). Daily is entered from the menu sheet; the goal lines are
+## read from the map sheet, where they now live.
 
 const Daily = preload("res://scripts/daily.gd")
 const Milestones = preload("res://scripts/milestones.gd")
@@ -48,6 +49,21 @@ func _solve_journey(scene: Node) -> void:
 	scene._next_shape()
 
 
+## Presses a key on an open sheet by its node name.
+func _press(scene: Node, node_name: String) -> Button:
+	var key := scene.sheets.sheet_layer.find_child(node_name, true, false) as Button
+	if key != null:
+		key.pressed.emit()
+	return key
+
+
+func _sheet_texts(scene: Node) -> Array:
+	var texts: Array = []
+	for node in scene.sheets.sheet_layer.find_children("*", "Label", true, false):
+		texts.append((node as Label).text)
+	return texts
+
+
 func _run() -> void:
 	_clean()
 	var scene: Node = load("res://scenes/main.tscn").instantiate()
@@ -55,17 +71,25 @@ func _run() -> void:
 	for i in range(4):
 		await process_frame
 
-	expect(scene.daily_button.custom_minimum_size.y >= 44.0, "daily button is at least 44 pt tall")
-	expect(scene.daily_status_label.text == Daily.status_text(scene.state["daily_day"]),
-		"daily status label shows Daily.status_text for the daily day")
-	expect(scene.daily_status_label.text == "A new board is ready today.", "daily status before any solve")
-	expect(scene.journey_label.text == "10 more boards to the First Ten badge.", "journey shows the first goal")
+	scene.sheets.open_menu()
+	var daily_key := scene.sheets.sheet_layer.find_child("DailyKey", true, false) as Button
+	expect(daily_key != null and daily_key.custom_minimum_size.y >= 44.0, "daily key is in the menu and at least 44 pt tall")
+	expect(_sheet_texts(scene).has(Daily.status_text(scene.state["daily_day"])),
+		"menu shows Daily.status_text for the daily day")
+	expect(_sheet_texts(scene).has("A new board is ready today."), "daily status before any solve")
+	scene.sheets.close_all()
+
+	scene.sheets.open_map()
+	expect(_sheet_texts(scene).has("10 more boards to the First Ten badge."), "map shows the first goal")
+	scene.sheets.close_all()
 
 	# Journey level one solved: one board counted, goal line updated, no badge yet.
 	_solve_journey(scene)
 	expect(Milestones.solved_count() == 1, "solving journey level one counts one board")
-	expect(scene.journey_label.text == "9 more boards to the First Ten badge.",
-		"goal line reads 9 more after one solve (%s)" % scene.journey_label.text)
+	scene.sheets.open_map()
+	expect(_sheet_texts(scene).has("9 more boards to the First Ten badge."),
+		"goal line reads 9 more after one solve")
+	scene.sheets.close_all()
 	expect(scene.state["level_index"] == 1 and Model.passed_count(scene.state) == 1,
 		"journey moved to level two after the pass")
 
@@ -73,8 +97,9 @@ func _run() -> void:
 	var day: String = scene.state["daily_day"]
 	var journey_before: int = scene.state["level_index"]
 	var passed_before: int = Model.passed_count(scene.state)
-	scene._switch_mode("daily")
-	expect(scene.state["mode"] == "daily", "daily mode is entered from the existing button")
+	scene.sheets.open_menu()
+	_press(scene, "DailyKey")
+	expect(scene.state["mode"] == "daily", "daily mode is entered from the menu's Daily key")
 	expect(scene.state["level_index"] == journey_before and Model.passed_count(scene.state) == passed_before,
 		"entering daily leaves the journey position and unlocks unchanged")
 	for round in range(Model.DAILY_ROUNDS):
@@ -88,16 +113,20 @@ func _run() -> void:
 	expect(Model.daily_complete(scene.state), "all five daily rounds are scored")
 	expect(Daily.is_solved(day), "a complete daily set records a solve for the day")
 	expect(Daily.streak(day) == 1, "first daily solve starts a one-day streak")
-	expect(scene.daily_status_label.text == "Today's board is solved.",
-		"daily label says solved after the set (%s)" % scene.daily_status_label.text)
 	expect(Milestones.solved_count() == 1, "daily sets do not count as journey boards")
 
 	# Back to the journey: same level, same unlocks, goal line unchanged.
-	scene._switch_mode("levels")
+	scene.sheets.open_menu()
+	_press(scene, "BoardsKey")
+	scene.sheets.open_menu()
+	expect(_sheet_texts(scene).has("Today's board is solved."), "menu says solved after the set (outside Daily)")
+	scene.sheets.close_all()
 	expect(scene.state["mode"] == "levels" and scene.state["level_index"] == journey_before,
 		"switching back returns to the journey level")
 	expect(Model.passed_count(scene.state) == passed_before, "journey unlocks unchanged by daily")
-	expect(scene.journey_label.text == "9 more boards to the First Ten badge.", "goal line unchanged after daily")
+	scene.sheets.open_map()
+	expect(_sheet_texts(scene).has("9 more boards to the First Ten badge."), "goal line unchanged after daily")
+	scene.sheets.close_all()
 
 	# Tenth board: the badge line is appended to the solve message and the next goal moves on.
 	for i in range(8):
@@ -110,8 +139,11 @@ func _run() -> void:
 	expect(Milestones.solved_count() == 10, "ten journey boards solved (%d)" % Milestones.solved_count())
 	expect(scene.status_label.text.contains("You earned the First Ten badge."),
 		"tenth solve announces the First Ten badge")
-	expect(scene.journey_label.text == "Badges: First Ten  •  15 more boards to the Quarter Hundred badge.",
-		"badge and next goal shown together (%s)" % scene.journey_label.text)
+	scene.sheets.open_map()
+	var lines := _sheet_texts(scene)
+	expect(lines.has("Badges: First Ten"), "map lists the First Ten badge")
+	expect(lines.has("15 more boards to the Quarter Hundred badge."), "map names the next goal after the badge")
+	scene.sheets.close_all()
 
 	_clean()
 	scene.queue_free()
