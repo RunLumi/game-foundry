@@ -5,7 +5,7 @@ attention-span,experimental,,,,unassigned,separate-experiment
 battleship-harbor,logic,battleship solitaire puzzles,US,en-US,hypothesis,backlog
 box-forecast,experimental,,,,unassigned,separate-experiment
 bridge-isles,logic,hashi bridges puzzles,US,en-US,researched,active
-cage-hearth,number,arithmetic cage puzzles,US,en-US,hypothesis,backlog
+cage-hearth,number,calcudoku,US,en-US,hypothesis,backlog
 checkers-porch,board,checkers offline,US,en-US,researched,aso-daily-20261230b
 codeword-press,word,codeword puzzle,US,en-US,hypothesis,backlog
 cribbage-table,card,cribbage offline,US,en-US,researched,active

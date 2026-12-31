@@ -1,77 +1,48 @@
-extends SceneTree
-const Factory = preload("res://scripts/level_factory.gd")
-const Rules = preload("res://scripts/rules.gd")
-const Progress = preload("res://scripts/progress.gd")
+extends "res://tests/base.gd"
+## Motion on the real scene: with Reduce motion nothing moves; without it a cage that makes its clue
+## burns, and is at rest within a second. The switch is remembered.
 const Motion = preload("res://scripts/motion.gd")
-const SETTINGS_PATH: String = "user://settings.json"
 
-var checks: int = 0
-var failures: int = 0
 
-func expect(ok: bool, message: String) -> void:
-    checks += 1
-    if not ok:
-        failures += 1
-        push_error("FAIL: " + message)
-
-func _initialize() -> void:
-    call_deferred("_run")
-
-func _cleanup() -> void:
-    for path in [Progress.FILE_PATH, Progress.FILE_PATH + ".tmp", SETTINGS_PATH]:
-        if FileAccess.file_exists(path):
-            DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-
-func _run() -> void:
-    _cleanup()
-    var source: PackedScene = load("res://scenes/main.tscn")
-    expect(source != null, "Godot project main scene loads")
-    if source == null:
-        quit(1)
-        return
-    var app = source.instantiate()
-    root.add_child(app)
-    await process_frame
-
-    var answer: Array = Factory.reference_solution(0)
-
-    # Let the level-load intro finish first, so only the tests' own motion is measured.
-    await create_timer(0.6).timeout
-
-    # Reduced motion ON: select and place must finish instantly, with no running tweens.
-    app._set_reduced_motion(true)
-    expect(app.motion.reduced_motion, "reduced motion is applied to the motion helper")
-    var first: int = 0
-    app._select(first)
-    app._enter(int(answer[first]))
-    var cell: Button = app.cells[first]
-    expect(Motion.running(cell) == 0, "reduced motion: no running motion tweens after select and place")
-    expect(cell.offset_transform_scale == Vector2.ONE, "reduced motion: placed cell is at rest scale")
-
-    # Reduced motion OFF: a placed value animates, then settles back at rest.
-    app._set_reduced_motion(false)
-    expect(not app.motion.reduced_motion, "reduced motion turned off")
-    var second: int = 1
-    app._select(second)
-    app._enter(int(answer[second]))
-    var moving: Button = app.cells[second]
-    await process_frame
-    expect(Motion.running(moving) > 0, "motion on: placed cell is animating")
-    await create_timer(0.6).timeout
-    expect(Motion.running(moving) == 0, "motion on: placed cell motion finished within 0.6 s")
-    expect(moving.offset_transform_scale.is_equal_approx(Vector2.ONE),
-        "motion on: placed cell returned to rest scale")
-
-    # The setting survives a fresh scene load.
-    app.queue_free()
-    await process_frame
-    var again = source.instantiate()
-    root.add_child(again)
-    await process_frame
-    expect(again.motion.reduced_motion == false, "motion setting persisted as false across reload")
-    again.queue_free()
-    await process_frame
-
-    _cleanup()
-    print("Motion: %d checks, %d failures" % [checks, failures])
-    quit(0 if failures == 0 else 1)
+func run() -> void:
+	var g := await open_game()
+	g.set_reduced_motion(true)
+	expect(g.motion.reduced_motion and g.kiln.still, "the switch reaches the page and the board")
+	press(g, 0, int(g.solution[0]))
+	press(g, 4, int(g.solution[4]))
+	var cage: int = g.kiln.cage_at(0)
+	expect(g.kiln.is_fired(cage) and not g.kiln.moving() and g.kiln._heat[cage] == 1.0, "reduced: the cage is glazed at once")
+	solve_by_keys(g)
+	expect(not g.kiln.moving() and g.kiln._shine == 1.0, "reduced: no light runs over the finished board")
+	g._next()
+	expect(Motion.running(g.kiln) == 0, "reduced: the next board does not slide")
+	g.set_reduced_motion(false)
+	g._restart()
+	var cells: Array = g.level["cages"][0]["cells"]
+	for cell in cells:
+		press(g, cell, int(g.solution[cell]))
+	await settle(2)
+	cage = g.kiln.cage_at(cells[0])
+	expect(g.kiln.moving() and g.kiln._heat[cage] < 1.0, "with motion the cage burns")
+	await create_timer(0.8).timeout
+	expect(not g.kiln.moving() and g.kiln._heat[cage] == 1.0, "and is glazed soon")
+	# two cages one after the other: neither stays half burned
+	for index in [1, 2]:
+		for cell in g.level["cages"][index]["cells"]:
+			press(g, cell, int(g.solution[cell]))
+	await create_timer(0.8).timeout
+	expect(g.kiln._heat[1] == 1.0 and g.kiln._heat[2] == 1.0, "quick work leaves no cage half burned")
+	# a number taken out while its cage burns: the cage is clay again and stays so
+	var last: int = g.level["cages"][2]["cells"][0]
+	press(g, last, 0)
+	press(g, last, int(g.solution[last]))
+	await settle(3)
+	expect(g.kiln.moving(), "the cage burns once more")
+	g._undo()
+	await create_timer(0.8).timeout
+	expect(not g.kiln.is_fired(2) and g.kiln._heat[2] == 0.0, "undone in the middle, it is clay")
+	g.set_reduced_motion(true)
+	await close_game(g)
+	g = await open_game()
+	expect(g.motion.reduced_motion, "the switch is remembered")
+	await close_game(g)

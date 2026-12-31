@@ -30,6 +30,9 @@ Usage:
   python3 tools/levelgen/cage-hearth.py            # verify and print report
   python3 tools/levelgen/cage-hearth.py --text     # also print the GDScript text
   python3 tools/levelgen/cage-hearth.py --write    # rewrite games/cage-hearth/scripts/level_factory.gd
+
+Since version 1.1 of the game, boards 56, 112, 119 and 126 in level_factory.gd differ by hand from what this
+script writes: one square of each is a cage of its own, so that they need no guess. Do not overwrite the file.
 """
 import argparse
 import itertools

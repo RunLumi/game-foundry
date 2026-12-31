@@ -41,7 +41,7 @@ func _check_fixtures() -> void:
     var level: Dictionary = Factory.make(0)
     var blank: Array = Rules.blank(level)
     expect(Rules.problems(level, blank).is_empty(), "empty board has no problems")
-    expect(Rules.problem_text(level, blank) == "", "empty board has no problem text")
+    expect(Rules.problems(level, blank).is_empty(), "empty board has no problem")
 
     var row_pair: Array = Rules.blank(level)
     row_pair[0] = 3
@@ -51,14 +51,15 @@ func _check_fixtures() -> void:
     if row_found.size() == 1:
         expect(row_found[0]["cells"] == [0, 2], "row problem names exactly the two clashing cells")
         expect(row_found[0]["digit"] == 3 and row_found[0]["index"] == 0, "row problem names digit and row")
-    expect(Rules.problem_text(level, row_pair) == "Two 3s in row 1.", "row clash sentence")
-    expect(Rules.status(level, row_pair) == "Two 3s in row 1.", "status shows the row clash")
+    var named: Dictionary = Rules.problems(level, row_pair)[0]
+    expect(named["kind"] == "row" and named["index"] == 0 and named["digit"] == 3, "the row clash is named: 3 in row 1")
 
     var triple: Array = Rules.blank(Factory.make(0))
     triple[4] = 1
     triple[5] = 1
     triple[6] = 1
-    expect(Rules.problem_text(Factory.make(0), triple) == "Repeated 1 in row 2.", "three copies say Repeated")
+    named = Rules.problems(Factory.make(0), triple)[0]
+    expect(named["digit"] == 1 and named["index"] == 1 and named["cells"].size() == 3, "three copies are one problem with three squares")
 
     var column_pair: Array = Rules.blank(level)
     column_pair[0] = 2
@@ -67,7 +68,8 @@ func _check_fixtures() -> void:
     expect(column_found.size() == 1 and column_found[0]["kind"] == "column", "two equal digits in a column give one column problem")
     if column_found.size() == 1:
         expect(column_found[0]["cells"] == [0, 8], "column problem names exactly the two clashing cells")
-    expect(Rules.problem_text(level, column_pair) == "Two 2s in column 1.", "column clash sentence")
+    named = Rules.problems(level, column_pair)[0]
+    expect(named["kind"] == "column" and named["index"] == 0 and named["digit"] == 2, "the column clash is named: 2 in column 1")
 
     for k in [0, Factory.COUNT - 1]:
         var board: Dictionary = Factory.make(k)
@@ -82,7 +84,7 @@ func _check_fixtures() -> void:
             expect(cage_found[0]["label"] == "%d%s" % [int(cage["target"]), str(cage["op"])], "cage problem carries the clue label")
         var first: Dictionary = Rules.problems(board, wrong)[0]
         if first["kind"] == "cage":
-            expect(Rules.problem_text(board, wrong) == "The %s cage cannot meet its clue with these numbers." % str(first["label"]), "cage clash sentence names the cage")
+            expect(first["label"] == Rules.label(board["cages"][first["index"]]), "the cage clash names the cage by its clue")
 
 func _check_random_boards() -> void:
     var rng := RandomNumberGenerator.new()
@@ -105,9 +107,7 @@ func _check_random_boards() -> void:
                     var same_line: bool = int(cell / 4) == int(p["index"]) if p["kind"] == "row" else cell % 4 == int(p["index"])
                     expect(same_line, "line problem cells share the row or column")
                     expect(int(entries[cell]) == digit, "line problem cells hold the digit")
-        if conflict:
-            expect(Rules.problem_text(level, entries) != "", "conflict always has a sentence")
-            expect(Rules.status(level, entries) == Rules.problem_text(level, entries), "status is the problem sentence on conflict")
+        expect(Rules.problems(level, entries).is_empty() != conflict, "a conflict always has a problem to name")
 
 func _check_scene() -> void:
     if FileAccess.file_exists(Progress.FILE_PATH):
@@ -130,23 +130,15 @@ func _check_scene() -> void:
             break
     expect(digit > 0, "some digit fits cell 0 alone")
 
-    app._select(0)
-    app._enter(digit)
-    app._select(1)
-    app._enter(digit)
-    expect(app.feedback.text.contains("row 1"), "clash feedback names row 1")
-    expect(app.cells[0].accessibility_name.contains("clashes"), "first clashing cell is announced as clashing")
-    expect(app.cells[1].accessibility_name.contains("clashes"), "second clashing cell is announced as clashing")
-    var normal: StyleBoxFlat = app.cells[1].get_theme_stylebox("normal")
-    expect(normal.border_color == Color("#A31F1F"), "clashing cell border uses the error colour")
-    expect(normal.border_width_top == 3 and normal.border_width_left == 3, "clashing cell border is 3 px")
-
+    for cell in [0, 1]:
+        app.kiln.squares[cell].pressed.emit()
+        app.enter(digit)
+    expect(app.status_label.text == "The number %d is twice in one row." % digit, "the clash is said")
+    for cell in [0, 1]:
+        expect(app.kiln.squares[cell].accessibility_name.contains("cannot be right"), "clashing square %d is announced" % cell)
+        expect(app.kiln.is_faulty(cell), "and drawn as a fault")
     app._undo()
-    var any_clash: bool = false
-    for cell in app.cells:
-        if cell.accessibility_name.contains("clashes"):
-            any_clash = true
-    expect(not any_clash, "after undo no cell is announced as clashing")
+    expect(not app.kiln.squares.any(func(b: Button) -> bool: return b.accessibility_name.contains("cannot be right")), "after undo no square is announced as clashing")
 
     app.queue_free()
     await process_frame
