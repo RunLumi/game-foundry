@@ -164,7 +164,12 @@ class PreflightShellContractTests(unittest.TestCase):
         self.assertTrue(manifest.is_file())
         self.assertIn("effective_project_settings_sha256", manifest.read_text())
         self.assertIn("FAKE", (android_run / "output" / "Android" / "Evergrove-Playtest.apk").read_text())
-        self.assertIn(str(android_run / "output"), (android_run / "unity-editor.log").read_text())
+        expected_output = str(android_run / "output")
+        if os.name == "nt":
+            expected_output = subprocess.check_output(
+                ["bash", "-c", 'cd "$1" && pwd', "_", expected_output], text=True
+            ).strip()
+        self.assertIn(expected_output, (android_run / "unity-editor.log").read_text())
 
     def test_release_candidate_android_uses_aab_and_channel_marker(self) -> None:
         result = self._run("Android", EVERGROVE_BUILD_CHANNEL="release-candidate")
