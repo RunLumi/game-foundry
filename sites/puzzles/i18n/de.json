@@ -1304,6 +1304,14 @@
   "game.sixgate.blurb": {
    "en": "A free, offline Ludo game set in a walled garden courtyard.",
    "text": "Ein kostenloses Offline-Ludo in einem ummauerten Gartenhof."
+  },
+  "game.puffin-pier.type": {
+   "en": "Air hockey",
+   "text": "Airhockey"
+  },
+  "game.puffin-pier.blurb": {
+   "en": "A free, offline air hockey game set on a wooden pier.",
+   "text": "Ein kostenloses Offline-Airhockey auf einem hölzernen Pier."
   }
  }
 }

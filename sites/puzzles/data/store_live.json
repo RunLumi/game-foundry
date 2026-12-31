@@ -2252,6 +2252,16 @@
     "package": "com.streamentry.yatzyveranda",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.yatzyveranda"
    }
+  },
+  "puffin-pier": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.puffinpier",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.puffinpier"
+   }
   }
  }
 }

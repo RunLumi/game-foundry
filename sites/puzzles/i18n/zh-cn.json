@@ -1265,6 +1265,14 @@
   "game.sixgate.blurb": {
    "en": "A free, offline Ludo game set in a walled garden courtyard.",
    "text": "一款免费离线的卢多棋，棋盘是一座有围墙的花园庭院。"
+  },
+  "game.puffin-pier.type": {
+   "en": "Air hockey",
+   "text": "桌上冰球"
+  },
+  "game.puffin-pier.blurb": {
+   "en": "A free, offline air hockey game set on a wooden pier.",
+   "text": "一款免费的离线桌上冰球游戏，场景是一座木栈桥。"
   }
  }
 }

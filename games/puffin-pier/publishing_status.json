@@ -1,0 +1,35 @@
+{
+  "product": "Puffin Pier: Air Hockey",
+  "type": "game",
+  "bundle_id": "com.streamentry.puffinpier",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2026-12-31T16:00:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "sign_in",
+      "reason": "No App Store record: Apple's API cannot create one and the built-in browser was signed out of App Store Connect at 14:04 (UTC+7). Bundle ID and profile are registered. Banners, eight pictures and 37 listing languages are in the repository.",
+      "next_action": "Owner signs in at appstoreconnect.apple.com in the app's built-in browser. Then Sixgate first, then this game: create the record, upload, listing, App Privacy, both banners, submit.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2026-12-31T14:04:00+07:00"
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "weekly_app_limit",
+      "reason": "Not tried: Play Console refused a new app for the weekly limit on 2026-12-30, and six finished games are ahead.",
+      "next_action": "After Persimmon Go, Turncoat Shogi, Ten Pair, Lacquer River, Mind the Piano and Sixgate: create the app, listing, bundle, Data safety, declarations, Send for review.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": null
+    }
+  }
+}

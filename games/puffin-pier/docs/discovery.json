@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "game_slug": "puffin-pier",
+  "stage": "draft",
+  "player_job": "Play a few rallies of air hockey offline, alone or across one phone, with a game that waits when the finger is lifted and shows no advertisements.",
+  "distinctness": "Our only real-time game with a puck. No sibling shares its rules, controls or physics. Puffins seen from above as mallets, a table that stands still while nobody touches it, a chalk line and slow replay for every goal, a helping hand for unequal players. Risk: a crowded field, and Apple rejected some of our games under 4.3(a) on 2026-12-16.",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "air hockey 2 player offline",
+      "secondary_queries": [
+        "air hockey no ads",
+        "air hockey"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB, CA, AU), up to three pages per app and country",
+        "observed_on": "2026-12-31",
+        "metric": "'air hockey 2 player offline' order: Duo Air Hockey 2 ratings; Air Hockey Gold 3,297 at 4.52; Hockey Glow 244 at 3.91; 2 Player Games 452,468 at 4.81; Tic Tac Toe 71,989; Air Hockey 279 at 4.62 (paid). No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Eight rivals, 2,127 reviews in the feeds, 539 with 1 to 3 stars, the newest 16 of each read. Repeated: ads that cannot be removed, puck physics that jump or change, difficulty called fake or uneven, power-ups that cannot be switched off, wireless play that fails, accidental pauses.",
+        "gap": "Hypothesis, untested: a game that waits when the finger is lifted, the path and slow replay of each goal, opponents that do not follow the score, help for the weaker of two players, no ads. Behind: ratings, online play, themes, any player evidence."
+      },
+      "metadata_file": "games/puffin-pier/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Lift your finger and everything waits",
+      "build_evidence": "scripts/main.gd run(); scripts/table_view.gd live()",
+      "test_evidence": "tests/test_flow.gd"
+    },
+    {
+      "claim": "A chalk line for each goal and a slow replay",
+      "build_evidence": "scripts/tape.gd",
+      "test_evidence": "tests/test_flow.gd"
+    },
+    {
+      "claim": "A puck cannot leave the table except through a goal",
+      "build_evidence": "scripts/sim.gd",
+      "test_evidence": "tests/test_sim.gd"
+    },
+    {
+      "claim": "The score never changes how the birds play; no bird's mallet is faster than yours",
+      "build_evidence": "scripts/brain.gd; Sim.MALLET_SPEED",
+      "test_evidence": "tests/test_brain.gd"
+    },
+    {
+      "claim": "30 tables, each stretch harder than the one before",
+      "build_evidence": "scripts/pier.gd",
+      "test_evidence": "tests/test_pier.gd; tools/measure.gd"
+    },
+    {
+      "claim": "Two players on one phone, a helping hand for either",
+      "build_evidence": "scripts/table_view.gd; Sim.help()",
+      "test_evidence": "tests/test_flow.gd; tests/test_sim.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-03-31",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

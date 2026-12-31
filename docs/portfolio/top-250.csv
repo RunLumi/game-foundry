@@ -86,7 +86,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 85,Reserve,Card / board / dice,42,Skat,Suite candidate,,,skat offline,,,Bid for a solo contract against two defenders.,Walk through the bid value.,IR-020
 86,Reserve,Word / logic,30,Palindrome Forge,New concept,,,palindrome puzzle,,,Arrange letters into phrases that read both ways,Symmetric backward-and-forward phrases.,IR-267
 87,Reserve,Card / board / dice,43,Doppelkopf,Suite candidate,,,doppelkopf offline,,,Infer partners during trick play.,Explain the partnership after each hand.,IR-020
-88,Reserve,Other,15,2-Player Tabletop Air Hockey,New concept,,,2 player air hockey offline,,,Control two strikers and score goals on a shared screen.,Responsive multi-touch puck physics.,IR-032
+88,Reserve,Other,15,2-Player Tabletop Air Hockey,New concept,puffin-pier,,2 player air hockey offline,,,Control two strikers and score goals on a shared screen.,Responsive multi-touch puck physics.,IR-032
 89,Reserve,Word / logic,31,Latin & Greek Root Matcher,New concept,,,etymology word game,,,Combine roots and affixes to infer definitions,Unlock uncommon word meanings through morphology.,IR-270
 90,Reserve,Card / board / dice,44,Schnapsen / Sixty-Six,New concept,,,schnapsen offline,,,Play a fast two-player duel with a 20-card deck,A compact Austrian/German ruleset.,IR-170
 91,Reserve,Word / logic,32,Rhyme & Meter Verse Puzzle,New concept,,,rhyming word game,,,Complete rhyming lines and meter patterns,Offline poem and limerick puzzles.,IR-272

@@ -1265,6 +1265,14 @@
   "game.sixgate.blurb": {
    "en": "A free, offline Ludo game set in a walled garden courtyard.",
    "text": "담으로 둘러싸인 정원 마당에서 즐기는 무료 오프라인 루도 게임입니다."
+  },
+  "game.puffin-pier.type": {
+   "en": "Air hockey",
+   "text": "에어하키"
+  },
+  "game.puffin-pier.blurb": {
+   "en": "A free, offline air hockey game set on a wooden pier.",
+   "text": "나무 부두에서 즐기는 무료 오프라인 에어하키 게임입니다."
   }
  }
 }

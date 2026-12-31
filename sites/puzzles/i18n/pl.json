@@ -1296,6 +1296,14 @@
   "game.sixgate.blurb": {
    "en": "A free, offline Ludo game set in a walled garden courtyard.",
    "text": "Darmowa gra w ludo bez internetu, na dziedzińcu otoczonym murem."
+  },
+  "game.puffin-pier.type": {
+   "en": "Air hockey",
+   "text": "Cymbergaj"
+  },
+  "game.puffin-pier.blurb": {
+   "en": "A free, offline air hockey game set on a wooden pier.",
+   "text": "Darmowy cymbergaj offline na drewnianym molo."
   }
  }
 }

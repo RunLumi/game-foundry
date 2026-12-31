@@ -1309,6 +1309,14 @@
   "game.sixgate.blurb": {
    "en": "A free, offline Ludo game set in a walled garden courtyard.",
    "text": "Game Ludo gratis dan offline di halaman taman bertembok."
+  },
+  "game.puffin-pier.type": {
+   "en": "Air hockey",
+   "text": "Hoki udara"
+  },
+  "game.puffin-pier.blurb": {
+   "en": "A free, offline air hockey game set on a wooden pier.",
+   "text": "Permainan hoki udara gratis dan offline di atas dermaga kayu."
   }
  }
 }

@@ -1297,6 +1297,14 @@
   "game.sixgate.blurb": {
    "en": "A free, offline Ludo game set in a walled garden courtyard.",
    "text": "Trò Ludo miễn phí, chơi không cần mạng, trong một sân vườn có tường bao."
+  },
+  "game.puffin-pier.type": {
+   "en": "Air hockey",
+   "text": "Khúc côn cầu bàn"
+  },
+  "game.puffin-pier.blurb": {
+   "en": "A free, offline air hockey game set on a wooden pier.",
+   "text": "Trò khúc côn cầu bàn miễn phí, chơi ngoại tuyến trên một cầu tàu gỗ."
   }
  }
 }
