@@ -62,8 +62,8 @@ Tested in `tests/test_rules.gd`, written before `scripts/rules.gd`.
 It sees the board and the rolled die. `scripts/ai.gd` never reads the seed, the roll count or the generator (`tests/test_ai.gd › _no_peeking`).
 - **Easy** picks any legal move.
 - **Steady** captures if it can, else leaves the yard, else reaches a safe square, else moves its token furthest on.
-- **Sharp** scores each move: home, capture (more for a token far along), leaving the yard, safety, a block, minus what the token risks where it lands (each token of another side within six squares behind it), plus what it stops risking where it stood.
-- Measured in `tests/test_ai.gd`, 200 two-sided games each: sharp beat easy 184 times, steady beat easy 176, sharp beat steady 128. Against people: not measured.
+- **Sharp** judges its whole position after each move: how far its tokens have come, less what each stands to lose. The risk of a token is the chance that one roll of another side (a face, or a six and then a face) lands on it, times all it has gained. A captured token counts what it had gained, more when it belongs to the side in front.
+- Measured (2026-12-31). Two sides, 200 games each (`tests/test_ai.gd`): sharp beat easy 180 times, steady beat easy 176, sharp beat steady 128. Four sides, two sharp and two steady seats, 1,200 games on seeds not used for tuning: sharp seats won 56.2 % (standard error 1.4; chance is 50 %; the version before won 51.7 %). A small edge: Ludo is mostly dice. Quick games with two tokens and games against people: not measured.
 - The four computer seats are named Aloe, Bay, Cress and Dill.
 
 ## The board shows the move

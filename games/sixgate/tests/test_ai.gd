@@ -17,6 +17,7 @@ func expect(ok: bool, message: String) -> void:
 func _initialize() -> void:
 	_legal_everywhere()
 	_sharp_beats_easy()
+	_four_sided_sharp()
 	_steady_priorities()
 	_danger()
 	_hints_are_true()
@@ -81,6 +82,26 @@ func _sharp_beats_easy() -> void:
 	print("sharp beat steady in %d of %d games" % [top, games])
 	expect(top >= int(games * 0.5), "sharp is at least as good as steady (%d of %d)" % [top, games])
 
+
+## Four sides, four tokens: sharp seats (two of four, rotating so no seat is favoured) against
+## steady seats. The whole-position evaluation must win clearly more than half the games.
+func _four_sided_share() -> float:
+	var pairs := [[0, 2], [1, 3], [0, 1], [2, 3]]
+	var sharp := 0
+	var games := 400
+	for g in games:
+		var seats: Array = ["steady", "steady", "steady", "steady"]
+		for s in pairs[g % 4]:
+			seats[s] = "sharp"
+		var w := play(21000 + g, seats, 4, false)
+		sharp += 1 if w >= 0 and seats[w] == "sharp" else 0
+	return float(sharp) / games
+
+
+func _four_sided_sharp() -> void:
+	var share := _four_sided_share()
+	print("four-sided: sharp seats won %.1f%% of 400 games" % (share * 100.0))
+	expect(share > 0.53, "sharp seats win clearly more than half of four-sided games (%.3f)" % share)
 
 func _seed_for(want: Array) -> int:
 	for s in range(1, 4000000):

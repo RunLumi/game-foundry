@@ -57,41 +57,99 @@ static func danger(st: Dictionary, side: int, progress: int) -> int:
 	return n
 
 
-## The game as it would stand after the move, to judge the square it lands on.
-static func score(st: Dictionary, token: int) -> float:
+## What a token of progress p is worth to its side: the yard is worth a little less than the
+## start square (a six is still needed), home a little more than the last square.
+const YARD_VALUE := -15.0
+const HOME_VALUE := 60.0
+
+
+static func worth(progress: int) -> float:
+	if progress == R.YARD:
+		return YARD_VALUE
+	if progress == R.HOME:
+		return HOME_VALUE
+	return float(progress)
+
+
+## The whole position after `token` moves with the rolled die, for the side that moves: the
+## progress of its tokens, less what each stands to lose on a square where another side may
+## land, plus what the move takes from the others. A token taken loses all it has gained.
+static func position_value(st: Dictionary, token: int) -> float:
 	var pv := R.preview(st, token)
 	if pv.is_empty():
 		return -INF
 	var side: int = st["turn"]
 	var after := R.move(st, token)
-	var from: int = pv["from"]
-	var to: int = pv["to"]
-	var s := 0.0
-	match pv["kind"]:
-		"home":
-			s += 30.0
-		"capture":
-			for c in pv["captured"]:
-				s += 22.0 + float(st["pos"][c[0]][c[1]]) * 0.6
-		"enter":
-			s += 16.0
-		"safe":
-			s += 7.0
-		"block":
-			s += 6.0
-	s += float(to - maxi(from, 0)) * 0.3 + float(to) * 0.05
-	# What the token stands to lose where it lands, and what it leaves behind where it stood.
-	s -= float(danger(after, side, to)) * (7.0 + float(to) * 0.45)
-	if from >= 0:
-		s += float(danger(st, side, from)) * (6.0 + float(from) * 0.4)
-	return s
+	var v := 0.0
+	for p in after["pos"][side]:
+		v += worth(int(p))
+		var square := R.square_of(side, int(p))
+		if square >= 0 and not R.is_safe(square):
+			v -= hit_chance(after, side, square) * (worth(int(p)) - YARD_VALUE)
+	for c in pv["captured"]:
+		v += _lead_weight(st, c[0]) * (worth(int(st["pos"][c[0]][c[1]])) - YARD_VALUE)
+	return v
+
+
+## A side that is further on is worth more to take: 1 at the average, up to 1.5 or down to 0.75.
+static func _lead_weight(st: Dictionary, other: int) -> float:
+	var mine := 0.0
+	var sum := 0.0
+	var n := 0
+	for s in R.SIDES:
+		if not st["active"][s]:
+			continue
+		var total := 0.0
+		for p in st["pos"][s]:
+			total += worth(int(p))
+		if s == other:
+			mine = total
+		else:
+			sum += total
+			n += 1
+	if n == 0:
+		return 1.0
+	return clampf(1.0 + (mine - sum / n) / 104.0, 0.75, 1.5)
+
+
+## The chance that one roll of another side lands on `square`: a face that moves one of its
+## tokens onto it, or a six (roll again) and then the face that does. A yard token enters on
+## a six, so it counts only as the second step, from its start square.
+static func hit_chance(st: Dictionary, side: int, square: int) -> float:
+	var miss := 1.0
+	for other in R.SIDES:
+		if other == side or not st["active"][other]:
+			continue
+		var direct := {}
+		var after_six := {}
+		for t in st["pos"][other].size():
+			var p: int = st["pos"][other][t]
+			if p == R.HOME:
+				continue
+			if p == R.YARD:
+				var from_start: int = (square - R.STARTS[other] + R.TRACK) % R.TRACK
+				if from_start >= 1 and from_start <= 6:
+					after_six[from_start] = true
+				continue
+			var gap := (square - R.square_of(other, p) + R.TRACK) % R.TRACK
+			if gap >= 1 and gap <= 6 and p + gap <= R.LAST and R.can_move(st, other, t, gap):
+				direct[gap] = true
+			elif gap >= 7 and gap <= 12 and p + gap <= R.LAST:
+				after_six[gap - 6] = true
+		var p_side := float(direct.size()) / 6.0
+		if not direct.has(6):
+			var faces := direct.duplicate()
+			faces.merge(after_six)
+			p_side += float(faces.size()) / 36.0
+		miss *= 1.0 - p_side
+	return 1.0 - miss
 
 
 static func _best(st: Dictionary, options: Array) -> int:
 	var best: int = options[0]
 	var best_score := -INF
 	for t in options:
-		var sc := score(st, t)
+		var sc := position_value(st, t)
 		if sc > best_score + 0.0001:
 			best_score = sc
 			best = t
