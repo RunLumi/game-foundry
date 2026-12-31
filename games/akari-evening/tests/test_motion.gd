@@ -59,15 +59,17 @@ func _run()->void:
     expect(int(app.state["entries"][lamps[0]])==1,"reduced motion: lamp placed")
     expect(Motion.running(first)==0,"reduced motion: no tween running on placed cell")
     expect(first.offset_transform_scale.is_equal_approx(Vector2.ONE),"reduced motion: scale at rest")
+    expect(app.lane._lamp[lamps[0]]==1.0 and app.lane._glow[lamps[0]]==1.0,"reduced motion: the lamp light is at rest at once")
 
     # Reduced motion off through the real toggle handler: placement animates, then settles.
-    app._on_reduce_toggled(false)
+    app.set_reduced_motion(false)
     expect(not app.motion.reduced_motion,"toggle turns reduced motion off")
     app._tap(lamps[1])
     var second:Control=app.cells[lamps[1]]
     expect(int(app.state["entries"][lamps[1]])==1,"motion on: second lamp placed")
     expect(Motion.running(second)>0 or second.offset_transform_scale.is_equal_approx(Vector2.ONE),
         "motion on: placement animates or is already at rest")
+    expect(app.lane._lamp[lamps[1]]<1.0 or app.lane._at_rest(),"motion on: the lamp light grows over time or is already at rest")
     # Wait in real time: the newly-lit sweep can take up to ~0.8 s for 16 cells.
     var started:int=Time.get_ticks_msec()
     while Time.get_ticks_msec()-started<1300:

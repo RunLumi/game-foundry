@@ -60,7 +60,7 @@ func _run() -> void:
 		# New board and a random starting position, reached through the real taps.
 		var board: int = rng.randi_range(0, Factory.COUNT - 1)
 		Progress.set_level(scene.state, board)
-		scene._load_level()
+		scene._load_board()
 		var size: int = int(scene.level["size"])
 		var open: Array = []
 		for i in range(size * size):

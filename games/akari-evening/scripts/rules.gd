@@ -2,11 +2,14 @@ extends RefCounted
 ## Akari: lamps illuminate their own open square plus unobstructed
 ## horizontal/vertical rays, walls stop light, no lamps may see each
 ## other, and each numbered wall needs exactly its adjacent lamp count.
+## A wall value of -1 is a house without a number: it stops light, and any
+## number of lamps may stand beside it.
 ## Blank open squares and X notes may be left unmarked on success.
 ## Boards are square; the size comes from level["size"] (4 to 7).
 
 const MIN_SIZE:int=3
 const MAX_SIZE:int=7
+const NO_NUMBER:int=-1
 
 static func size_of(level:Dictionary)->int:
     return int(level.get("size",4))
@@ -41,7 +44,7 @@ static func valid_level(level:Dictionary)->bool:
         if pair.size()!=2:return false
         var p:int=int(pair[0])
         var v:int=int(pair[1])
-        if p<0 or p>=n*n or v<0 or v>4 or seen.has(p):return false
+        if p<0 or p>=n*n or v<NO_NUMBER or v>4 or seen.has(p):return false
         seen[p]=true
     return true
 
@@ -102,24 +105,52 @@ static func complete(level:Dictionary,entries:Array)->bool:
     for p in range(n*n):
         if not walls.has(p) and not illuminated(level,entries,p):return false
     for p in walls:
+        if int(walls[p])==NO_NUMBER:continue
         var total:int=0
         for q in neighbors(int(p),n):
             if int(entries[q])==1:total+=1
         if total!=int(walls[p]):return false
     return true
 
-static func status(level:Dictionary,entries:Array)->String:
-    if complete(level,entries):return str(TranslationServer.translate("All open squares lit, and no lamps see each other."))
-    if not no_collision(level,entries):return str(TranslationServer.translate("Two lamps see each other. Put a wall or move one lamp."))
+## What is wrong on the board right now, for the screen to point at.
+## {"kind":"clash","cells":[lamps that see another lamp]} when any lamp sees another,
+## else {"kind":"house","cells":[numbered walls with too many lamps]},
+## else {"kind":"","cells":[]}.
+static func problem(level:Dictionary,entries:Array)->Dictionary:
     var n:int=size_of(level)
     var walls:Dictionary=wall_map(level)
-    for p in walls:
-        var actual:int=0
-        for q in neighbors(int(p),n):
-            if int(entries[q])==1:actual+=1
-        if actual>int(walls[p]):return str(TranslationServer.translate("A numbered wall has more bulbs than allowed."))
-    # Neutral: nothing to report. The progress line already counts the lit squares, and the rules stay in the headline paragraph.
-    return ""
+    var placed:Array=lamps(entries)
+    var clash:Array=[]
+    for a in placed:
+        for b in placed:
+            if a!=b and visible(int(a),int(b),walls,n):
+                clash.append(int(a))
+                break
+    if not clash.is_empty():return {"kind":"clash","cells":clash}
+    var house:Array=[]
+    for w in walls:
+        if int(walls[w])==NO_NUMBER:continue
+        if _lamps_beside(int(w),entries,n)>int(walls[w]):house.append(int(w))
+    house.sort()
+    if not house.is_empty():return {"kind":"house","cells":house}
+    return {"kind":"","cells":[]}
+
+## "none" for a wall without a number (or no wall), else "short", "met" or "over".
+static func wall_state(level:Dictionary,entries:Array,wall:int)->String:
+    var n:int=size_of(level)
+    var walls:Dictionary=wall_map(level)
+    if not walls.has(wall) or int(walls[wall])==NO_NUMBER:return "none"
+    var have:int=_lamps_beside(wall,entries,n)
+    var need:int=int(walls[wall])
+    if have>need:return "over"
+    if have==need:return "met"
+    return "short"
+
+static func _lamps_beside(wall:int,entries:Array,n:int)->int:
+    var total:int=0
+    for q in neighbors(wall,n):
+        if int(entries[q])==1:total+=1
+    return total
 
 ## Lit open squares and total open squares, as [lit, open]. Walls are not counted.
 static func lit_count(level:Dictionary,entries:Array)->Array:
@@ -133,75 +164,19 @@ static func lit_count(level:Dictionary,entries:Array)->Array:
         if illuminated(level,entries,p):lit+=1
     return [lit,open]
 
-static func _sees_any_lamp(p:int,placed:Array,walls:Dictionary,n:int)->bool:
-    for lamp in placed:
-        if visible(p,int(lamp),walls,n):return true
-    return false
-
-## One forced deduction from the current state, or {} when neither rule applies.
-## Never places a lamp. Rule A: a numbered wall still needing exactly as many lamps
-## as it has open neighbours that can take one; the target must hold a lamp.
-## Rule B: a numbered wall already at its count; its open neighbours must stay dark.
-## Cross notes are ignored, so the hint stays sound whatever notes the player made.
-static func hint(level:Dictionary,entries:Array)->Dictionary:
-    if not valid_entries(level,entries) or not no_collision(level,entries):return {}
-    if complete(level,entries):return {}
-    var n:int=size_of(level)
-    var walls:Dictionary=wall_map(level)
-    for w in walls:
-        var lamps_here:int=0
-        for q in neighbors(int(w),n):
-            if int(entries[q])==1:lamps_here+=1
-        if lamps_here>int(walls[w]):return {}
-    var placed:Array=lamps(entries)
-    var wall_ids:Array=walls.keys()
-    wall_ids.sort()
-    var found:Dictionary={}
-    for w in wall_ids:
-        var need:int=int(walls[w])
-        var have:int=0
-        var candidates:Array=[]
-        for q in neighbors(int(w),n):
-            if walls.has(q):continue
-            if int(entries[q])==1:have+=1
-            elif not _sees_any_lamp(q,placed,walls,n):candidates.append(q)
-        var remaining:int=need-have
-        if remaining>0 and candidates.size()==remaining:
-            var target:int=int(candidates[0])
-            for q in candidates:
-                if int(entries[q])==0:
-                    target=int(q)
-                    break
-            found={"cell":target,"kind":"lamp","wall":int(w),
-                "text":TranslationServer.translate("Look at the wall marked %d in row %d, column %d: it still needs %d lamp(s), and only %d open square(s) beside it can take one. The highlighted square needs a lamp.")%[need,int(int(w)/n)+1,int(w)%n+1,remaining,candidates.size()]}
-            break
-    if found.is_empty():
-        for w in wall_ids:
-            var need_dark:int=int(walls[w])
-            var have_dark:int=0
-            var open_dark:Array=[]
-            for q in neighbors(int(w),n):
-                if walls.has(q):continue
-                if int(entries[q])==1:have_dark+=1
-                elif not _sees_any_lamp(q,placed,walls,n):open_dark.append(q)
-            if have_dark!=need_dark:continue
-            for q in open_dark:
-                if int(entries[q])==0:
-                    found={"cell":int(q),"kind":"dark","wall":int(w),
-                        "text":TranslationServer.translate("Look at the wall marked %d in row %d, column %d: it already has its %d lamp(s), so the highlighted square stays dark.")%[need_dark,int(int(w)/n)+1,int(w)%n+1,need_dark]}
-                    break
-            if not found.is_empty():break
-    return found
-
 ## Exhaustive backtracking solver. Every open cell is decided lamp or not-lamp
 ## in row-major order. Branches are pruned only when no solution can exist:
-## a lamp that sees another lamp, a wall over its count, a wall that can no
-## longer reach its count, or an open cell whose every possible light is decided and dark.
+## a lamp that sees another lamp, a numbered wall over its count, a numbered wall
+## that can no longer reach its count, or an open cell whose every possible light
+## is decided and dark. Houses without a number add no constraint.
 static func count_solutions(level:Dictionary,limit:int=2)->int:
     if not valid_level(level):return 0
     var n:int=size_of(level)
     var walls:Dictionary=wall_map(level)
-    var ctx:Dictionary={"walls":walls,"limit":limit,"found":0,"open":[],"idx":{},
+    var numbers:Dictionary={}
+    for w in walls:
+        if int(walls[w])!=NO_NUMBER:numbers[w]=walls[w]
+    var ctx:Dictionary={"walls":numbers,"limit":limit,"found":0,"open":[],"idx":{},
         "vis":{},"cand":{},"cw":{},"rem":{},"cnt":{},"by_step":[],"lamp":[],"m":0}
     for p in range(n*n):
         if not walls.has(p):
@@ -212,11 +187,11 @@ static func count_solutions(level:Dictionary,limit:int=2)->int:
     ctx["lamp"].resize(m)
     ctx["lamp"].fill(false)
     for i in range(m):ctx["by_step"].append([])
-    for w in walls:
+    for w in numbers:
         var free:int=0
         for q in neighbors(int(w),n):
             if not walls.has(q):free+=1
-        if free==0 and int(walls[w])>0:return 0
+        if free==0 and int(numbers[w])>0:return 0
         ctx["rem"][w]=free
         ctx["cnt"][w]=0
     for p in ctx["open"]:
@@ -231,7 +206,7 @@ static func count_solutions(level:Dictionary,limit:int=2)->int:
         ctx["by_step"][last].append(p)
         var adj_walls:Array=[]
         for q in neighbors(p,n):
-            if walls.has(q):adj_walls.append(q)
+            if numbers.has(q):adj_walls.append(q)
         ctx["cw"][p]=adj_walls
     _solve_step(0,ctx)
     return int(ctx["found"])

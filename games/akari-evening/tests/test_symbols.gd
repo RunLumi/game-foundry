@@ -40,14 +40,21 @@ func _run()->void:
     await process_frame
     await process_frame
     expect(cell.get_meta("lamp") and cell.text=="","a lamp is a drawn sun, not a character")
-    expect(cell.draw.get_connections().size()>=1,"the square draws the sun itself")
+    var started:int=Time.get_ticks_msec()
+    while Time.get_ticks_msec()-started<600:
+        await process_frame
+    expect(app.lane._lamp[lamp]>=1.0,"the board draws the sun itself (lamp light full)")
     expect(cell.accessibility_name.contains("lamp"),"a screen reader hears the lamp")
     _look(app,"lamp")
     # Every open square a lamp: lamps that see each other bring up the warning line.
     for i in range(app.cells.size()):
         if int(app.state["entries"][i])==0:
             app._tap(i)
-    expect(app.status_label.text.begins_with("! "),"the warning line starts with a mark (%s)"%app.status_label.text)
+    var warning:String=app.status_label.text
+    expect(warning.begins_with("Two lamps shine on each other.") and not warning.contains("!") ,"the warning line is a plain sentence with no glyph that an iPhone leaves blank (%s)"%warning)
+    for sign in BLANK_ON_IPHONE:
+        expect(not warning.contains(sign),"the warning line uses no blank-on-iPhone glyph %s"%sign)
+    expect(app.lane._clashes().size()>0,"the board shows the clashing lamps")
     _look(app,"conflict")
     app._restart()
     expect(not cell.get_meta("lamp"),"Restart takes the sun away")

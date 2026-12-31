@@ -25,6 +25,10 @@ const IDEA_NAMES := {
 	"centre": "a numbered wall in the middle of a 6x6 or 7x7 board", # z4: not ui
 	"big7": "a 7x7 board", # z4: not ui
 	"very_crowded": "sixteen or more numbered walls", # z4: not ui
+	"blank": "a house with no number: any lamps may stand beside it", # z4: not ui
+	"blank_four": "four or more houses with no number", # z4: not ui
+	"blank_most": "more houses with no number than with a number", # z4: not ui
+	"blank_five": "a house with no number on a board with five numbers or fewer", # z4: not ui
 }
 
 
@@ -61,6 +65,19 @@ static func ideas_in(level: Dictionary) -> Array:
 		tags.append("crowded")
 	if walls.size() >= VERY_CROWDED_WALLS:
 		tags.append("very_crowded")
+	var blanks: int = 0
+	for p in walls:
+		if int(walls[p]) == Rules.NO_NUMBER:
+			blanks += 1
+	var numbers: int = walls.size() - blanks
+	if blanks >= 1:
+		tags.append("blank")
+	if blanks >= 4:
+		tags.append("blank_four")
+	if blanks > numbers:
+		tags.append("blank_most")
+	if blanks >= 1 and numbers <= 5:
+		tags.append("blank_five")
 	if lamps.size() >= MANY_LAMPS:
 		tags.append("many")
 	if n >= 5:

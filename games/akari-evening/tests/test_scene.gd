@@ -30,13 +30,14 @@ func _run()->void:
         return
     var app=packed.instantiate()
     root.add_child(app)
-    await process_frame
+    for i in range(6):
+        await process_frame
     expect(app.state["level"]==0,"first level opens offline")
     expect(app.next_button.disabled,"next level stays locked before solve")
     var board:Dictionary=app.level
     var answer:Array=Factory.reference_solution(0)
     var before:Array=app.state["entries"].duplicate()
-    expect(app.cells.size()==16 and app.cells[0].custom_minimum_size.x>=48,
+    expect(app.cells.size()==16 and app.cells[0].size.x>=44 and app.cells[0].size.y>=44,
         "large original Akari wall and lamp board")
     var first:int=-1
     for i in range(answer.size()):
@@ -56,7 +57,7 @@ func _run()->void:
     expect(Rules.complete(app.level,app.state["entries"]),
         "first board solved through actual player controls")
     expect(not app.next_button.disabled,"correct solution unlocks next")
-    expect(app.next_button.text=="Next puzzle","solved board names the next step")
+    expect(app.next_button.text=="Next" and app.status_label.text.contains("Board 2 is open."),"solved board names the next step")
     var solved_entries:Array=app.state["entries"].duplicate()
     app._restart()
     expect(app.state["entries"]==Rules.blank(app.level),"Restart clears the board")
@@ -66,7 +67,7 @@ func _run()->void:
     app._next()
     await process_frame
     expect(app.state["level"]==1,"second original puzzle loads")
-    expect(app.next_button.text=="Next","unsolved board keeps the plain Next label")
+    expect(not app.next_button.visible,"unsolved board hides the Next key until it is solved")
     app.motion.reduced_motion=true
     var rng:=RandomNumberGenerator.new()
     rng.seed=20261130
@@ -85,9 +86,9 @@ func _run()->void:
     app._hint()
     expect(not app.hint_text.is_empty(),"Hint explains a deduction or says none is visible")
     app._tap(open_cells[0])
-    expect(app.hint_text.is_empty() and app.hint_cell==-1,"any move clears the hint")
+    expect(app.hint_text.is_empty() and app.lane.hint_cell==-1,"any move clears the hint")
     app.motion.reduced_motion=false
-    app._previous()
+    app.open_board(0)
     await process_frame
     expect(app.state["level"]==0,"Previous returns to first level")
     app.queue_free()

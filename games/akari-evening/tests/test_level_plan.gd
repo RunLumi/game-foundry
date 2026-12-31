@@ -66,6 +66,19 @@ func _initialize() -> void:
 		for follow in range(board + 1, mini(board + TEST_BOARDS_AFTER_INTRO, count) + 1):
 			expect((tags[follow - 1] as Array).has(tag), "idea %s from board %d is used again on board %d" % [tag, board, follow])
 
+	# (e) a house without a number is a wall, never a value: only the blank tags see it
+	var blank_board: Dictionary = {"size": 4, "walls": [[0, -1], [5, -1], [10, 2], [15, -1]], "lamps": []}
+	var blank_tags: Array = LevelPlan.ideas_in(blank_board)
+	expect(blank_tags.has("blank") and not blank_tags.has("blank_four"), "three blank houses: blank yes, blank_four no")
+	expect(blank_tags.has("blank_five") and blank_tags.has("blank_most"), "three blank houses against one number: blank_five and blank_most")
+	expect(not blank_tags.has("zero") and not blank_tags.has("three") and not blank_tags.has("four"), "-1 is never read as a number")
+	var most_board: Dictionary = {"size": 4, "walls": [[0, -1], [5, -1], [10, -1], [15, -1], [3, 1]], "lamps": []}
+	expect(LevelPlan.ideas_in(most_board).has("blank_four") and LevelPlan.ideas_in(most_board).has("blank_most"), "four blank houses against one number: blank_four and blank_most")
+	var many_numbers: Dictionary = {"size": 4, "walls": [[0, -1], [1, 1], [2, 1], [3, 1], [4, 1], [6, 1], [7, 1]], "lamps": []}
+	expect(LevelPlan.ideas_in(many_numbers).has("blank") and not LevelPlan.ideas_in(many_numbers).has("blank_five"), "blank_five needs five numbers or fewer: six numbers do not get it")
+	for tag in ["blank", "blank_four", "blank_most", "blank_five"]:
+		expect(LevelPlan.IDEA_NAMES.has(tag), "the blank idea %s has a plain name" % tag)
+
 	# (d) every tag has a plain name
 	for t in tags:
 		for tag in t:

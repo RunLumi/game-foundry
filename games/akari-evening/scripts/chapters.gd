@@ -7,6 +7,7 @@ const SIZE := 10
 const NAMES := [
 	"First Lamp", "Porch Light", "Lane Lamps", "Window Glow", "Market Lanterns",
 	"Supper Hour", "Reading Light", "Late Candles", "Moonlit Roofs", "Midnight Glow",
+	"Second Evening", "Quiet Houses", "Dark Windows", "Long Lane", "Before Dawn",
 ]
 
 

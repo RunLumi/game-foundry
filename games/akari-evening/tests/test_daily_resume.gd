@@ -42,6 +42,21 @@ func _clean() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(Progress.FILE_PATH))
 
 
+## The menu's key for today's board, or for the way back when today's board is open.
+func _daily_key(scene: Node) -> Button:
+	scene.sheets.close_all()
+	scene.sheets.open_menu()
+	var name := "BoardsKey" if scene.in_daily() else "DailyKey"
+	return scene.sheets.sheet_layer.find_child(name, true, false) as Button
+
+
+func _toggle_daily(scene: Node) -> void:
+	var key := _daily_key(scene)
+	if key != null:
+		key.pressed.emit()
+	scene.sheets.close_all()
+
+
 ## Entries as plain ints, so a board read back from JSON compares equal.
 func _ints(values: Array) -> Array:
 	var out: Array = []
@@ -85,7 +100,7 @@ func _run() -> void:
 
 	# First session: open today's board and make two real moves.
 	var scene: Node = await _open_scene()
-	scene.daily_button.pressed.emit()
+	_toggle_daily(scene)
 	expect(int(scene.state["level"]) == today_index, "today's board is open before the restart")
 	_place_lamps(scene, today_index)
 	var entries: Array = _ints(scene.state["entries"])
@@ -101,13 +116,13 @@ func _run() -> void:
 	expect(not scene.journey_state.is_empty(), "closing mid-daily reopens today's board")
 	expect(int(scene.state["level"]) == today_index, "the reopened board is today's index")
 	expect(_ints(scene.state["entries"]) == entries, "the reopened board has the same entries")
-	expect(int(scene.state["unlocked"]) == int(journey_before["unlocked"]),
+	expect(int(scene.journey_state["unlocked"]) == int(journey_before["unlocked"]),
 		"the reopened board keeps the journey's unlocked count")
-	expect(scene.heading.text.begins_with("TODAY'S BOARD"), "the heading says Today's board")
+	expect(scene.round_label.text == "Today's board", "the page says Today's board")
 	expect(Progress.load_saved() == journey_before, "the journey save is unchanged after reopening")
 
 	# Back to my boards: the journey opens and today's board is saved as closed.
-	scene.daily_button.pressed.emit()
+	_toggle_daily(scene)
 	expect(scene.journey_state.is_empty(), "Back to my boards leaves today's board")
 	expect(int(scene.state["level"]) == int(journey_before["level"]), "Back to my boards opens the journey")
 	expect(not DailyBoard.was_open(Daily.today()), "leaving saves today's board as closed")
@@ -117,7 +132,7 @@ func _run() -> void:
 	scene = await _open_scene()
 	expect(scene.journey_state.is_empty(), "a restart after Back to my boards opens the journey")
 	expect(int(scene.state["level"]) == int(journey_before["level"]), "the journey board is the same after restart")
-	scene.daily_button.pressed.emit()
+	_toggle_daily(scene)
 	expect(_ints(scene.state["entries"]) == entries, "Today's board returns the same entries")
 	await _close_scene(scene)
 
@@ -129,7 +144,7 @@ func _run() -> void:
 	expect(DailyBoard.state_for(Daily.today()).is_empty(), "a board saved for another date is not returned today")
 	scene = await _open_scene()
 	expect(scene.journey_state.is_empty(), "another date's board does not reopen on start")
-	scene.daily_button.pressed.emit()
+	_toggle_daily(scene)
 	expect(Rules.lamps(scene.state["entries"]).is_empty(), "today's board starts fresh when only another date was saved")
 	await _close_scene(scene)
 
