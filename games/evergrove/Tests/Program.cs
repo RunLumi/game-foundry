@@ -993,7 +993,7 @@ internal static class Program
 
     private static void LocalizationTests()
     {
-        Expect(GameLocalization.Available.Count == 30, "exactly thirty research catalog choices");
+        Expect(GameLocalization.Available.Count == 29, "exactly twenty-nine research catalog choices");
         var consumer = LocaleShippingPolicy.Selectable(false);
         var research = LocaleShippingPolicy.Selectable(true);
         Expect(consumer.Count == 1 && consumer[0].Code == "en",
@@ -1039,7 +1039,7 @@ internal static class Program
 
         string directory = FindLocaleDirectory();
         string[] assets = Directory.GetFiles(directory, "*.json");
-        Expect(assets.Length == 29, "29 offline catalogs plus built-in English");
+        Expect(assets.Length == 28, "28 offline catalogs plus built-in English");
         int tested = 0;
         var options = new JsonSerializerOptions { IncludeFields = true };
         foreach (GameLanguage language in GameLocalization.Available)

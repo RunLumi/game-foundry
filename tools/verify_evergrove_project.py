@@ -131,7 +131,7 @@ assert len(keys) == 147 and len(keys) == len(set(keys)), "canonical locale key s
 bundle_dir = game / "Assets" / "Resources" / "Evergrove" / "Locales"
 supported = {
     "zh-Hans", "zh-Hant", "es", "pt-BR", "fr", "de", "ja", "ko", "ar",
-    "hi", "ru", "id", "vi", "tr", "th", "it", "nl", "pl", "uk", "fa",
+    "hi", "ru", "id", "tr", "th", "it", "nl", "pl", "uk", "fa",
     "he", "ms", "fil", "bn", "ur", "ta", "te", "sw", "sv"
 }
 locale_files = {file.stem for file in bundle_dir.glob("*.json")}

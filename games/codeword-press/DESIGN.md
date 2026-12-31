@@ -69,7 +69,7 @@ Soft piano set (generated).
 Squares: "Number 7, R, row 2, square 3, given, chosen". Keys: "R, on number 7". High contrast uses the light copper for the chosen square. Larger text enlarges menus, status and keys; letters in squares already use the room there is.
 
 ## Languages
-76 for the interface (`i18n/ui/`, machine drafts, native review pending). Puzzles stay English and the store page says so. Atkinson Hyperlegible, then Literata (Latin, Greek, Cyrillic, Vietnamese), bundled Noto Sans SC/TC subsets for Chinese, device fonts for the rest.
+75 for the interface (`i18n/ui/`, machine drafts, native review pending). Puzzles stay English and the store page says so. Atkinson Hyperlegible, then Literata (Latin, Greek, Cyrillic, Vietnamese), bundled Noto Sans SC/TC subsets for Chinese, device fonts for the rest.
 
 ## Key events (E2, definitions only; the game sends none of them)
 First launch (`_load()` with an empty save), puzzle opened (`level()`), letter (`put()`), lamp (`hint()`), printed (`_finish()`), game changed (`change_game()`), daily opened (menu).

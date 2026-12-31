@@ -1,6 +1,6 @@
 # Backgammon Table
 
-Offline Godot 4.7.2 / GDScript Backgammon for one player against a computer at four levels. Seeded dice, unlimited undo inside your own turn, hints that explain themselves. No account, ads, payments or gambling; first-party usage telemetry only (app opens, sessions, active days; switch in Settings). 76 languages (machine drafts, native review pending).
+Offline Godot 4.7.2 / GDScript Backgammon for one player against a computer at four levels. Seeded dice, unlimited undo inside your own turn, hints that explain themselves. No account, ads, payments or gambling; first-party usage telemetry only (app opens, sessions, active days; switch in Settings). 75 languages (machine drafts, native review pending).
 
 ## Rules as built
 - 24 points, 15 checkers each. You move from point 24 down to point 1 (your home board is bottom right on screen); the computer moves the other way.

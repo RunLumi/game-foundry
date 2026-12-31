@@ -24,7 +24,7 @@ An endless second mode (button **Big gardens**): 8 × 8, 8 × 10 and 9 × 12 gar
 
 ## Languages
 
-47 in game (46 machine drafts, native review pending). Edit `i18n/ui/<locale>.json`, never `strings.csv`; then:
+46 in game (45 machine drafts, native review pending). Edit `i18n/ui/<locale>.json`, never `strings.csv`; then:
 
 ```bash
 python3 tools/i18n_pipeline.py --build shikaku-garden

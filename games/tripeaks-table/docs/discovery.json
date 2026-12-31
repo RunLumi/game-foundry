@@ -89,7 +89,7 @@
       "test_evidence": "games/tripeaks-table/tests/test_daily.gd, test_deals.gd"
     },
     {
-      "claim": "Game text in 76 languages (machine translations, native review pending)",
+      "claim": "Game text in 75 languages (machine translations, native review pending)",
       "build_evidence": "games/tripeaks-table/i18n/strings.csv",
       "test_evidence": "games/tripeaks-table/tests/test_locales.gd (four parts), test_font_cover.gd"
     },

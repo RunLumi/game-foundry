@@ -17,7 +17,7 @@
 | 2D art baseline, optional 2.5D miniature | Show small persistent world from different vantage points | 2.5D may add GPU and art costs without attachment gain | [Visual ADR](../../../docs/decisions/2026-11-22-evergrove-visual-direction-2p5d.md), [PR #38](https://github.com/RunLumi/game-foundry/pull/38) |
 | Bounded NPC memory with authored dialogue | Narrative is consistent, reproducible and privacy-protecting | Some people may want richer spontaneous agency; first test whether three characters suffice | [Player experience](PLAYER_EXPERIENCE.md) |
 | Save schema v4 and v1/v2/v3 migration | No player should lose a garden when routing evolves | Rollback compatibility and disk errors need real-platform QA | [Save spec](SAVE_AND_MIGRATION.md) |
-| 30 selectable draft languages | Broadens global usability hypothesis without network translation | Unreviewed copy and RTL/Indic shaping make broad release unsafe | [Localization](../LOCALIZATION.md) |
+| 29 selectable draft languages | Broadens global usability hypothesis without network translation | Unreviewed copy and RTL/Indic shaping make broad release unsafe | [Localization](../LOCALIZATION.md) |
 | Consent-first local playtest notes only | Learn with minimal personal data | Can't measure D1/D7 cohorts without separate consent/process | [Validation](VALIDATION.md) |
 | Cloudflare prototype not attached to gameplay | Avoids identity, security, latency and moderation before proof of need | Cloud sync may help portability; require separate ADR | [Mosselora Worker backend](../backend/README.md) |
 
@@ -43,7 +43,7 @@
 | **Medium** | Bounded content causes churn | Players finish 12 chapters and do not return | Test preference before building content factory; avoid faux “infinite AI” |
 | **Medium** | NPC memories don't feel personal | Reactions seem generic despite choices | Improve authored specificity after observing actual confusion |
 | **Medium** | Optional cloud harms trust | Network failures, secret in PlayerPrefs, sync conflicts | Keep off until explicit identity/security/product ADR |
-| **Medium** | Overcounting locale readiness | 29 catalogs pass static tests, no reviews | Require native sign-off per launch language |
+| **Medium** | Overcounting locale readiness | 28 catalogs pass static tests, no reviews | Require native sign-off per launch language |
 | **Medium** | Vanity analytics | Reported “engagement” is facilitator-driven | Use voluntary unprompted return; show denominator and refusals |
 
 Risk severity is a **decision heuristic**, not a measured incident rate.

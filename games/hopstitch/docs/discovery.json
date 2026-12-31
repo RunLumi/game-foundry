@@ -23,7 +23,7 @@
         "value": null,
         "coverage": "US App Store, English, one observation; Google Play not observed for this query",
         "competitor_audit": "Largest: Chinese Checkers - Jump Game (2,041 ratings, 4.43, 4.8 of 2026-11-09); some reviews complain about pop-up ads and odd computer play. Chinese Checkers HD (104, 3.94): a 2024 review reports several ads before play. JumpStar (21, 4.71) and BBChecker (405, 4.48) say they have no ads; BBChecker mentions coloured multi-hop paths and JumpStar replays of long jumps; Chinese Checkers-A.I. Enhanced (309, 4.44) says unlimited undo. Read from listings, not played; review samples are small.",
-        "gap": "Hypothesis, untested: on a phone the star is small and long hops are misjudged. Path drawn and numbered before the move, other players' last moves kept on the star, buttons told apart by shape, short game, 37 languages. No ads, offline play, undo and drawn paths each exist somewhere among rivals; none is unique alone."
+        "gap": "Hypothesis, untested: on a phone the star is small and long hops are misjudged. Path drawn and numbered before the move, other players' last moves kept on the star, buttons told apart by shape, short game, 36 languages. No ads, offline play, undo and drawn paths each exist somewhere among rivals; none is unique alone."
       },
       "metadata_file": "games/hopstitch/docs/store/en-US.json",
       "native_review": {

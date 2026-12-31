@@ -38,6 +38,8 @@ def whats_new(t: dict, meta: dict, is_update: bool) -> dict:
 
 def apple(game: Game, app_id: str) -> str:
     import asc_client as asc
+    from unsupported_locales import apple as remove_unsupported
+    remove_unsupported(app_id)
     meta = game.metadata()
     name = meta["apple"]["name"]
     info = [i for i in asc.get(f"/v1/apps/{app_id}/appInfos")["data"]
@@ -86,6 +88,7 @@ def apple(game: Game, app_id: str) -> str:
 
 def play(game: Game) -> str:
     import play_client as pc
+    from unsupported_locales import play_edit as remove_unsupported
     meta = game.metadata()["google_play"]
     pkg = game.app_id
     edit = pc.call("POST", f"{pc.BASE}/{pkg}/edits", {})["id"]
@@ -100,6 +103,7 @@ def play(game: Game) -> str:
                 done += 1
             except pc.PlayError as err:
                 failed.append(f"{loc}: {str(err)[:160]}")
+    remove_unsupported(base)
     pc.call("POST", f"{base}:commit")
     return f"play locales={done} failed={len(failed)} {failed[:3]}"
 

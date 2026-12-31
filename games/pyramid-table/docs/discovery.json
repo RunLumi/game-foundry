@@ -81,7 +81,7 @@
       "test_evidence": "games/pyramid-table/tests/test_go_back.gd"
     },
     {
-      "claim": "Game text in 76 languages, machine translations, native review pending",
+      "claim": "Game text in 75 languages, machine translations, native review pending",
       "build_evidence": "games/pyramid-table/i18n/ui",
       "test_evidence": "games/pyramid-table/tests/test_locales.gd"
     }

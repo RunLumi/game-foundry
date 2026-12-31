@@ -342,7 +342,7 @@ when made == verified == count. The default run (no `--fresh`) still writes the 
 
 ## Languages (2026-12-25)
 
-- **47 languages:** English and 46 machine drafts, every one marked **native review pending**. They cover the App Store's listing languages. The player's choice (button "Language", above the switches) applies at once and keeps the open board, its Undo steps and a waiting corner; "Device language" is the default.
+- **46 languages:** English and 45 machine drafts, every one marked **native review pending**. They cover the App Store's listing languages. The player's choice (button "Language", above the switches) applies at once and keeps the open board, its Undo steps and a waiting corner; "Device language" is the default.
 - **The garden never turns round.** Arabic, Hebrew and Urdu pages run right to left, but column 1 of every board stays on the left, because hints and screen readers name rows and columns.
 - **No word breaks in the middle.** A button is never narrower than its longest word; rows wrap, and the garden map drops from four columns to three or two. This also fixed "Previous" in English with Larger text.
 - **Garden names** ("Hedge corner") stay English word pictures and are left out of the heading in other languages. Chapter names are translated.

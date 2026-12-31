@@ -60,7 +60,7 @@
     },
     {
       "q": "Which languages are the menus and help in?",
-      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
     }
   ],
   "sources": [
@@ -77,7 +77,7 @@
       "file": "games/persimmon-go/scripts/problems.gd"
     },
     {
-      "claim": "breaths before placing, head start, two players, undo, offline, no ads, no timer, no account, 37 languages as machine drafts",
+      "claim": "breaths before placing, head start, two players, undo, offline, no ads, no timer, no account, 36 languages as machine drafts",
       "file": "games/persimmon-go/README.md"
     }
   ]

@@ -88,7 +88,7 @@
       "test_evidence": "games/four-in-a-row-table/tests/test_players.gd"
     },
     {
-      "claim": "39 languages in the game (machine translations, native review pending)",
+      "claim": "38 languages in the game (machine translations, native review pending)",
       "build_evidence": "games/four-in-a-row-table/i18n/src",
       "test_evidence": "games/four-in-a-row-table/tests/test_locale.gd, test_font_cover.gd"
     }

@@ -51,7 +51,7 @@
     },
     {
       "q": "Which languages are the menus and help in?",
-      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
     },
     {
       "q": "Can I change how the game looks?",
@@ -60,7 +60,7 @@
   ],
   "sources": [
     {
-      "claim": "boards of 4x4 to 7x7 fields, closing a field gives another turn, one hedge can close two fields, you never have to close, even boards can tie, sides take turns starting, Undo until the game ends, offline, no ads, no timer, no account, 37 languages as machine drafts",
+      "claim": "boards of 4x4 to 7x7 fields, closing a field gives another turn, one hedge can close two fields, you never have to close, even boards can tie, sides take turns starting, Undo until the game ends, offline, no ads, no timer, no account, 36 languages as machine drafts",
       "file": "games/long-acre/README.md"
     },
     {
