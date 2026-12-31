@@ -123,6 +123,26 @@ class ResearchTests(unittest.TestCase):
             for col in count_cols:
                 self.assertTrue(r[col].strip().isdigit(), f"line {idx} ({slug}): non-digit {col}={r[col]!r}")
 
+    def test_niche_and_mau_comparables_csvs_are_valid(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        niche_path = root / "docs/research/ten-niche-games-10k-mau-2026-12-01.csv"
+        with niche_path.open("r", encoding="utf-8", newline="") as handle:
+            niche_rows = list(csv.DictReader(handle))
+        self.assertGreaterEqual(len(niche_rows), 10)
+        self.assertEqual([int(r["rank"]) for r in niche_rows], list(range(1, len(niche_rows) + 1)))
+        for idx, r in enumerate(niche_rows, start=2):
+            self.assertTrue(r["genre"].strip(), f"ten-niche line {idx}: blank genre")
+            self.assertTrue(r["source_url"].strip().startswith("https://"), f"ten-niche line {idx}: non-https source_url")
+
+        mau_path = root / "docs/research/game-studio-mau-comparables-2026-12-01.csv"
+        with mau_path.open("r", encoding="utf-8", newline="") as handle:
+            mau_rows = list(csv.DictReader(handle))
+        self.assertGreaterEqual(len(mau_rows), 8)
+        for idx, r in enumerate(mau_rows, start=2):
+            self.assertTrue(r["company"].strip(), f"mau line {idx}: blank company")
+            self.assertTrue(r["value_source"].strip().startswith("https://"), f"mau line {idx}: non-https value_source")
+            self.assertTrue(r["mau_source"].strip().startswith("https://"), f"mau line {idx}: non-https mau_source")
+
 
 if __name__ == "__main__":
     unittest.main()
