@@ -1274,6 +1274,22 @@
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "لعبة هوكي هواء مجانية تعمل دون إنترنت على رصيف خشبي."
   },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "رامي بالقطع"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "لعبة رامي بالقطع مجانية تعمل بلا إنترنت، لشخص واحد ضد لاعب إلى ثلاثة لاعبين من الحاسوب."
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "أحجية الصور المقطعة"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "لعبة أحجية صور مجانية تعمل بلا إنترنت، على غرار الأحاجي الخشبية المنشورة يدويًا نحو عام 1910."
+  },
   "game.this-big.type": {
    "en": "Liar's dice",
    "text": "نرد الخداع"

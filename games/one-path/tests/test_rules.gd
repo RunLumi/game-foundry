@@ -1,130 +1,135 @@
-extends SceneTree
-## Verify all eight authored Euler-trail graphs and illegal edge moves.
-
-const Factory = preload("res://scripts/graph_factory.gd")
-const Rules = preload("res://scripts/trail_rules.gd")
-var checks: int = 0
-var failures: int = 0
-
-func expect(ok: bool, what: String) -> void:
-    checks += 1
-    if not ok:
-        failures += 1
-        push_error("FAIL: " + what)
-
-func _crossing(a: Vector2, b: Vector2, c: Vector2, d: Vector2) -> bool:
-    var left: Vector2 = b - a
-    var right: Vector2 = d - c
-    var det: float = left.cross(right)
-    if absf(det) < 0.00001:
-        return false
-    var u: float = (c - a).cross(right) / det
-    var v: float = (c - a).cross(left) / det
-    return u > 0.01 and u < 0.99 and v > 0.01 and v < 0.99
+extends "res://tests/base.gd"
+## The rules, the exact "can it still be finished", and the hints, without a screen.
 
 
-## First pair of lines that cross in the drawing without sharing a dot, as [a, b, c, d].
-func _first_crossing(level: Dictionary) -> Array:
-    var nodes: PackedVector2Array = level["nodes"]
-    var edges: Array = level["edges"]
-    for i in range(edges.size()):
-        for j in range(i + 1, edges.size()):
-            var a: int = int(edges[i][0])
-            var b: int = int(edges[i][1])
-            var c: int = int(edges[j][0])
-            var d: int = int(edges[j][1])
-            if a == c or a == d or b == c or b == d:
-                continue
-            if _crossing(nodes[a], nodes[b], nodes[c], nodes[d]):
-                return [a, b, c, d]
-    return []
+func run() -> void:
+	_steps()
+	_exact()
+	_hints()
+	_true_sentences()
 
 
-func _adjacent(level: Dictionary, a: int, b: int) -> bool:
-    for edge in level["edges"]:
-        if (int(edge[0]) == a and int(edge[1]) == b) or (int(edge[0]) == b and int(edge[1]) == a):
-            return true
-    return false
+func _steps() -> void:
+	var level := {"points": [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)],
+		"edges": [[0, 1, 0, 0.0], [1, 2, 1, 0.0], [2, 3, 2, 0.0], [3, 0, 0, 0.0]],
+		"near": [[[0, 1], [3, 3]], [[0, 0], [1, 2]], [[2, 3]], [[2, 2], [3, 0]]]}
+	expect(Rules.total(level) == 5, "a double line counts twice")
+	expect(Rules.barred(level, Rules.left(level, [0]), 0, 1) == "", "a free line can be taken")
+	expect(Rules.barred(level, Rules.left(level, [0]), 0, 2) == "none", "no line, no step")
+	expect(Rules.barred(level, Rules.left(level, [0]), 2, 1) == "against", "not against the arrow")
+	expect(Rules.barred(level, Rules.left(level, [0, 1]), 1, 0) == "lit", "not along a line that is lit")
+	expect(Rules.barred(level, Rules.left(level, [2, 3]), 3, 2) == "", "a double line may be taken back at once")
+	expect(Rules.barred(level, Rules.left(level, [2, 3, 2]), 2, 3) == "lit", "but not three times")
+	expect(not Rules.valid_path(level, [2, 1]) and not Rules.valid_path(level, [0, 1, 0]) and not Rules.valid_path(level, [9]), "wrong paths are refused")
+	expect(not Rules.valid_path(level, null) and not Rules.valid_path(level, [0.5]) and not Rules.valid_path(level, ["a"]) and Rules.valid_path(level, [0.0, 1.0]), "and paths that are none")
 
 
-func _initialize() -> void:
-    var keys: Dictionary = {}
-    var revisits: int = 0
-    for index in range(Factory.COUNT):
-        var level: Dictionary = Factory.make(index)
-        expect(Rules.graph_valid(level), "authored graph %d connected and Eulerian" % index)
-        var trail: Array = Factory.reference_trail(index)
-        var path: Array = []
-        for node in trail:
-            var move: Dictionary = Rules.attempt(level, path, int(node))
-            expect(move["ok"], "graph %d correct edge %d accepted" % [index, int(node)])
-        expect(Rules.complete(level, path), "graph %d reference trail completes every edge" % index)
-        expect(Rules.valid_walk(level, path), "graph %d valid trail accepted by save validator" % index)
-        expect(not Rules.attempt(level, path, path[path.size() - 2])["ok"],
-            "graph %d completed paths cannot add more edges" % index)
-        expect(Rules.odd_vertices(level).size() in [0, 2], "graph %d has 0 or 2 odd nodes" % index)
-        var key: String = str(level["nodes"]) + str(level["edges"])
-        expect(not keys.has(key), "graph %d layout is distinct" % index)
-        keys[key] = true
-        if trail.size() > level["nodes"].size():
-            revisits += 1
-    expect(revisits >= 4, "several puzzles genuinely require node revisits")
+## can_finish against trying everything out, on small boards and on random places of larger ones.
+func _exact() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var answers := {true: 0, false: 0}
+	for round in 500:
+		var level := Boards.make(rng.randi_range(0, ALL - 1))
+		var path := [rng.randi_range(0, level["points"].size() - 1)]
+		var goal := maxi(0, Rules.total(level) - rng.randi_range(0, 11))
+		while path.size() <= goal:
+			var ways := Rules.ways(level, Rules.left(level, path), path[-1])
+			if ways.is_empty():
+				break
+			path.append(ways[rng.randi_range(0, ways.size() - 1)][1])
+		if Rules.total(level) - path.size() + 1 > 13:
+			continue
+		var truth := _search(level, Rules.left(level, path), path[-1], Rules.total(level) - path.size() + 1)
+		answers[truth] += 1
+		expect(Rules.can_finish(level, path) == truth, "can_finish is right after %s" % str(path))
+	print("  compared with a full search: %d can be finished, %d cannot" % [answers[true], answers[false]])
+	expect(answers[true] >= 60 and answers[false] >= 60, "both answers came up often")
 
-    # Board 1 is the closed square 0-1-2-3-0.
-    var square: Dictionary = Factory.make(0)
-    var walk: Array = []
-    expect(Rules.attempt(square, walk, 0)["ok"], "valid square start")
-    expect(Rules.attempt(square, walk, 1)["ok"], "adjacent square edge")
-    expect(not Rules.attempt(square, walk, 0)["ok"], "already used edge rejected")
-    expect(not Rules.attempt(square, walk, 3)["ok"], "jump to disconnected node rejected")
-    expect(walk == [0, 1], "invalid moves do not mutate path")
-    expect(Rules.undo(walk) and walk == [0], "undo removes last step")
-    expect(Rules.undo(walk) and walk.is_empty(), "undo removes starting node")
-    expect(not Rules.undo(walk), "cannot undo below zero")
 
-    # Board 2 is an open trail: only its two odd dots can start it.
-    var open_index: int = 1
-    var open: Dictionary = Factory.make(open_index)
-    var open_trail: Array = Factory.reference_trail(open_index)
-    var odd: Array = Rules.odd_vertices(open)
-    var wrong_start: int = -1
-    for i in range(open["nodes"].size()):
-        if not odd.has(i):
-            wrong_start = i
-            break
-    expect(wrong_start >= 0, "open board has a dot that cannot start the trail")
-    walk = []
-    expect(not Rules.attempt(open, walk, wrong_start)["ok"], "open trail forbids wrong starting dot")
-    expect(walk.is_empty(), "invalid start has no side effect")
-    var t0: int = int(open_trail[0])
-    var t1: int = int(open_trail[1])
-    expect(Rules.valid_walk(open, [t0, t1]), "valid partial walk can be resumed")
-    expect(not Rules.valid_walk(open, [t0, t1, t0]), "reused edge rejected in saved walk")
-    expect(not Rules.valid_walk(open, [t0, 1.5]), "fractional node ID rejected")
-    expect(not Rules.valid_walk(open, [999]), "out-of-bounds node ID rejected")
+func _search(level: Dictionary, rest: PackedInt32Array, at: int, count: int) -> bool:
+	if count == 0:
+		return true
+	for way in Rules.ways(level, rest, at):
+		rest[way[0]] -= 1
+		var good := _search(level, rest, way[1], count - 1)
+		rest[way[0]] += 1
+		if good:
+			return true
+	return false
 
-    # A board whose drawing has two lines crossing where no dot sits. The crossing
-    # point is NOT a node and therefore cannot be a legal turn.
-    var crossing_index: int = -1
-    for index in range(Factory.COUNT):
-        if not _first_crossing(Factory.make(index)).is_empty():
-            crossing_index = index
-            break
-    expect(crossing_index >= 0, "some board has a real non-junction edge crossing")
-    if crossing_index >= 0:
-        var crossings: Dictionary = Factory.make(crossing_index)
-        var start: int = int(Factory.reference_trail(crossing_index)[0])
-        walk = []
-        expect(Rules.attempt(crossings, walk, start)["ok"], "crossing board start is allowed")
-        var far: int = -1
-        for i in range(crossings["nodes"].size()):
-            if i != start and not _adjacent(crossings, start, i):
-                far = i
-                break
-        expect(far >= 0 and not Rules.attempt(crossings, walk, far)["ok"], "cannot teleport at crossing")
 
-    var broken: Dictionary = Factory.make(0)
-    broken["edges"].append(broken["edges"][0].duplicate())
-    expect(not Rules.graph_valid(broken), "duplicate graph edge rejected")
-    print("One Path graph rules: %d checks, %d failures" % [checks, failures])
-    quit(0 if failures == 0 else 1)
+## Hints alone finish every kind of board, from any start they allow, and lead back from any mistake.
+func _hints() -> void:
+	var texts := {}
+	for index in range(0, ALL, 5):
+		var level := Boards.make(index)
+		var path: Array = []
+		for guard in 200:
+			var hint := Hints.next_hint(level, path)
+			if hint["kind"] == "none":
+				break
+			expect(hint["kind"] == "reveal" and hint["text"] != "" and hint["reveal_text"] != "", "board %d: a hint has a reason" % index)
+			texts[hint["text"]] = true
+			path = path + hint["cells"]
+		expect(Rules.complete(level, path), "board %d is finished by hints alone" % index)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 9
+	for round in 400:
+		var level := Boards.make(rng.randi_range(0, ALL - 1))
+		var path := [rng.randi_range(0, level["points"].size() - 1)]
+		for k in rng.randi_range(0, 25):
+			var ways := Rules.ways(level, Rules.left(level, path), path[-1])
+			if ways.is_empty():
+				break
+			path.append(ways[rng.randi_range(0, ways.size() - 1)][1])
+		var hint := Hints.next_hint(level, path)
+		texts[hint["text"]] = true
+		if hint["kind"] == "mistake":
+			expect(not Rules.can_finish(level, path), "only a lost path is sent back")
+			var kept := path.slice(0, hint["keep"])
+			expect(Rules.can_finish(level, kept) and not Rules.can_finish(level, path.slice(0, int(hint["keep"]) + 1)), "back to the last good place, no further")
+			expect(kept.is_empty() or hint["cells"] == [kept[-1]], "the ring is on that place")
+		elif hint["kind"] == "reveal":
+			expect(Rules.can_finish(level, path + hint["cells"]), "a step never leads astray")
+	expect(texts.size() >= 9, "all kinds of reasons were given (%d)" % texts.size())
+
+
+## Each sentence is checked against the board it was said about.
+func _true_sentences() -> void:
+	var said := {}
+	for index in range(0, ALL, 3):
+		var level := Boards.make(index)
+		for size in range(0, level["path"].size() - 1):
+			var path: Array = level["path"].slice(0, size)
+			var hint := Hints.next_hint(level, path)
+			said[hint["text"]] = int(said.get(hint["text"], 0)) + 1
+			var rest := Rules.left(level, path)
+			var ways: Array = [] if path.is_empty() else Rules.ways(level, rest, path[-1])
+			var ok := true
+			match hint["text"]:
+				Hints.START_ANY:
+					ok = Rules.odd_dots(level).is_empty() and range(level["points"].size()).all(func(v: int) -> bool: return Rules.can_finish(level, [v]))
+				Hints.START_ODD:
+					ok = Rules.odd_dots(level).size() == 2 and hint["cells"][0] in Rules.odd_dots(level)
+				Hints.START_THIS:
+					ok = Rules.can_finish(level, hint["cells"])
+				Hints.ONLY:
+					ok = ways.size() == 1
+				Hints.FREE:
+					ok = ways.size() > 1 and ways.all(func(way: Array) -> bool: return Rules.can_finish(level, path + [way[1]]))
+				Hints.CUT:
+					ok = not hint["crossed"].is_empty()
+					for way in ways:
+						if way[0] in hint["crossed"]:
+							var after := Rules.left(level, path + [way[1]])
+							var seen := Rules.reached(level, after, way[1])
+							ok = ok and range(after.size()).any(func(i: int) -> bool: return after[i] > 0 and not seen.has(level["edges"][i][0]))
+				Hints.WAIT:
+					ok = not hint["crossed"].is_empty()
+					for way in ways:
+						ok = ok and Rules.can_finish(level, path + [way[1]]) != (way[0] in hint["crossed"])
+				_:
+					ok = false
+			expect(ok, "board %d after %d dots: \"%s\" is true" % [index, size, hint["text"]])
+	print("  sentences said: ", said)

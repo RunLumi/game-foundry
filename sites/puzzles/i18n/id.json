@@ -1318,6 +1318,22 @@
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Permainan hoki udara gratis dan offline di atas dermaga kayu."
   },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "Remi keping"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "Permainan remi keping gratis dan offline untuk satu orang melawan satu sampai tiga pemain komputer."
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "Puzzle gambar"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "Permainan puzzle gambar gratis dan offline, meniru puzzle kayu gergajian tangan sekitar tahun 1910."
+  },
   "game.this-big.type": {
    "en": "Liar's dice",
    "text": "Dadu bohong"

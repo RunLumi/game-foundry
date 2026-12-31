@@ -1,16 +1,16 @@
 {
   "license": "CC0-1.0",
   "author": "Kenney (kenney.nl)",
-  "family": "wood",
+  "family": "glass",
   "clips": {
-    "tap": "interface/back_004",
-    "place": "interface/drop_003",
-    "error": "interface/error_006",
-    "chime": "interface/confirmation_001",
+    "tap": "interface/select_001",
+    "place": "interface/glass_003",
+    "error": "interface/error_008",
+    "chime": "interface/glass_001",
     "solve": [
-      "interface/confirmation_004",
-      "interface/drop_004"
+      "interface/confirmation_002",
+      "interface/glass_001"
     ],
-    "page": "interface/switch_007"
+    "page": "interface/scroll_005"
   }
 }

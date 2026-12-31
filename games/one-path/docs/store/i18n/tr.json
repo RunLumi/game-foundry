@@ -1,8 +1,10 @@
 {
  "lang": "tr",
  "status": "machine translation — native review pending",
- "subtitle": "Her bağlantıyı bir kez kullan",
- "keywords": "çizge,kenar bulmacası,noktaları birleştir,euler,mantık",
- "short_description": "Her bağlantıyı bir kez kullanan bir rota planla.",
- "description": "Görünür her bağlantıyı tam olarak bir kez kullan. Noktaların üzerinden tekrar geçebilirsin; noktası olmayan kesişimler düğüm sayılmaz. 190 özgün çizge tahtasını rotayı izleyerek ya da büyük nokta düğmelerine dokunarak çöz. Geri al, yeniden başlat, önceki tahtalara dön ve yerel rotanı ile açılmış ilerlemeni sürdür."
+ "subtitle": "Tek çizgiyle neon tabela yak",
+ "keywords": "tek çizgi,noktaları birleştir,zeka oyunu,mantık bulmacası,offline,neon,çizgi bulmacası",
+ "short_description": "Neon tabelayı tek seferde yak. 630 pano, ipucu, çevrimdışı, reklamsız.",
+ "description": "Tek çizgiyle bir neon tabelayı yak. Parmağını bir noktaya koy ve cam tüpler boyunca kaydır: her çizgi bir kez, tek seferde. Son tüp yandığında tüm tabela açılır.\n\n630 PANO, HİÇBİRİ AYNI DEĞİL\n• Tek seferde çizilebilen 40 tabela: kedi, yelkenli, bisiklet, çaydanlık ve daha fazlası\n• Kolay, Orta ve Zor; her kitap bir öncekinden zor, pano pano ölçülmüş\n• Tek yön: oklu tüpler ve iki kez yanan çift tüpler\n• Hiçbir pano döndürülmüş ya da aynalanmış olarak geri gelmez\n• Her pano baştan açık. İstersen doğrudan Zor'a geç\n\nAÇIKLAYAN İPUÇLARI\n• Ampul simgesi bir sonraki çizgiyi gösterir ve nedenini söyler. Tekrar dokunursan çizgiyi yakar\n• Beklemesi gereken çizgiler üstü çizili görünür\n• Yanlış mı gittin? İpucu ne kadar geri dönmen gerektiğini gösterir\n\nELE KOLAY\n• Bir çizgi boyunca geri kaydırarak söndür ya da Geri Al'a bas. Baştan başlamak bile geri alınabilir\n• Çizmek yerine istersen noktalara dokunabilirsin\n• Tüpün yanındaki parmak da sayılır\n\nHER GÜN YENİ PANO\n• Pazartesi kolay, Pazar zor\n\nBüyük yazı, Yüksek kontrast, Hareketi azalt ve ses ile titreşim için anahtarlar.\n\nZamanlayıcı yok, can yok, jeton yok, satın alma yok.\n\nÇevrimdışı oynanır. Reklam yok, hesap gerekmez. Ayarlar'dan kapatabileceğin anonim kullanım istatistikleri gönderir.",
+ "promotional_text": "Tek çizgiyle neon tabelayı yak. 630 farklı pano, nedenini açıklayan ipuçları ve her gün yeni bir pano. Süre sınırı ve reklam yok.",
+ "release_notes": "• Yeni görünüm: her pano tuğla duvardaki bir neon tabela ve son çizgi yandığında açılıyor.\n• 440 yeni pano, toplam 630: Tabelalar, Kolay, Orta, Zor ve oklu ile çift çizgili Tek yön.\n• Her gün yeni bir pano.\n• İpuçları artık nedenini veriyor ve ne kadar geri dönmen gerektiğini gösteriyor.\n• Bir çizgi boyunca geri kaydırarak söndürebilirsin.\n• Her pano baştan açık. Daha önce tamamladıkların korunur.\n• Oyun artık 75 dili destekliyor."
 }

@@ -1752,6 +1752,20 @@ Why can some dots start the trail and others not? A route that uses every line o
 
 Can I use the same line twice? No. Each connection is one line, and the route may use it once. Revisiting a dot is allowed, and the rules do not limit how often you return to one.
 
+Features:
+- 40 signs to draw in one go: a cat, a sailboat, a bicycle, a teapot and more
+- Easy, Medium and Hard, each book harder than the one before, measured board by board
+- One way: tubes with arrows, and double tubes that are lit twice
+- Not one board comes back turned round or mirrored
+- Every board is open from the start. Go straight to Hard if you like
+- The light bulb shows the next line and says why. Press again and it lights it
+- Lines that have to wait are crossed out
+- Gone wrong? The hint shows how far to go back
+- Slide back along a line to put it out, or press Undo. Even starting again can be undone
+- Tap the dots instead of drawing, if you prefer
+- A finger beside the tube still counts
+- Easy on Monday, Hard on Sunday
+
 Tips:
 - Count the lines at each dot before you move. A dot with an odd number of lines must be the start or the end of the route.
 - Do not enter a dot that has only one unused line left, unless it is your last stop, because you cannot leave it again.
@@ -2644,6 +2658,43 @@ Questions:
 - Is a game saved when I close the app? Yes, in the middle of a rally if need be.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Lemon Court (Tile rummy)
+
+URL: https://runlumi.app/games/lemon-court/
+Available: not available to download yet
+
+Lemon Court is a free, offline tile rummy game for one person against one to three computer players. You lay runs and sets of numbered tiles and may rebuild the whole table. There is no clock, and every step of a turn can be taken back. Before you take a tile, the game checks every possible play and tells you if one of your tiles could go. After a round you can play the same bag from the winner's seat. No ads, coins or accounts.
+
+How to play:
+1. Lay groups of three or more: one number in different colors, or numbers in a row in one color.
+2. Your first play must add up to 30 from your own tiles.
+3. After that you may take groups apart and build new ones, as long as every group is whole at the end of your turn.
+4. If nothing fits, take a tile.
+5. The first player with an empty hand wins the round.
+
+What does the joker do? The joker is a lemon. It stands for any tile and shows which one. Left in your hand, it costs 30 points.
+
+What if the bag is empty? Players pass when they cannot lay a tile. When everybody has passed in a row, the lowest hand wins.
+
+Can the 30 points be switched off? Yes, in the menu, from the next round.
+
+Tips:
+- Before you take a tile, look for runs of four or more: an end tile can be borrowed for a set.
+- A second 5 opens a run from 3 to 7 into two runs.
+- Do not keep a lemon too long: it costs 30.
+
+Questions:
+- Is Lemon Court free? Lemon Court will be free. There are no ads, no in-app purchases and no subscription.
+- Does Lemon Court work offline? Yes. Lemon Court plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Lemon Court on? Lemon Court is not available to download yet.
+- Does Lemon Court collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Lemon Court has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Lemon Court? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can I play against other people? No. Lemon Court is for one person against computer players.
+- Do the computer players see my tiles? No. Each is given the table and its own hand only.
+- Is there a time limit? No. Your turn waits, also when you close the game.
+- Are there ads, coins or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Reversi Table (Reversi)
 
 URL: https://runlumi.app/games/reversi-table/
@@ -2814,6 +2865,44 @@ Questions:
 ## Shape and picture puzzles
 
 Puzzles you solve with your eyes as much as with logic: fitting shapes, sliding tiles, connecting pipes and spotting the one thing that is different.
+
+### Whimwood (Jigsaw puzzle)
+
+URL: https://runlumi.app/games/whimwood/
+Available: not available to download yet
+
+Whimwood is a free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910. It has 24 original paintings in three sizes: 23, 40 and 54 pieces. Some pieces are figures, such as a cat, a key or a snail. A picture is sawn anew each time you start it. Loose pieces are sorted into five drawers, so none lies on top of another. There are no ads, no accounts and no clock.
+
+How to play:
+1. Open a drawer: rim pieces, figures, or the rest from light to dark.
+2. Tap a piece, then tap its place on the board, or drag it there.
+3. A piece that does not belong goes back to its drawer.
+4. Press Hint to mark a place, and again to set the piece.
+5. When the last piece is in, saw the picture anew or choose the next one.
+
+What are the figure pieces? Old wooden jigsaws often had pieces sawn as birds, animals or tools. Whimwood has 22 such figures; each picture uses three to six of them.
+
+Is the cut always the same? No. Starting a picture again saws it along other lines. An unfinished picture keeps its cut.
+
+Can a piece go in the wrong place? No. A piece is only set in its own place.
+
+Tips:
+- Start with the figures: the hole they fit has the same shape.
+- Then set the rim, and work from the light drawer to the dark one.
+- Hide the lid in the menu if you want to work from the title alone.
+
+Questions:
+- Is Whimwood free? Whimwood will be free. There are no ads, no in-app purchases and no subscription.
+- Does Whimwood work offline? Yes. Whimwood plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Whimwood on? Whimwood is not available to download yet.
+- Does Whimwood collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Whimwood has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Whimwood? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- How many pieces are there? 23, 40 or 54, chosen on the shelf for each picture.
+- Are the pieces large? The board uses the width or height of the phone, and there is no size with more than 54 pieces. How large that is depends on your phone.
+- Can I use my own photos? No.
+- Are there ads or purchases? No. There are no ads, purchases or accounts.
+- Is an unfinished picture saved? Yes, each one with its own cut.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Tangram Atelier (Tangram)
 

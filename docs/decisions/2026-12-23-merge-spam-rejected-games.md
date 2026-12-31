@@ -87,3 +87,14 @@ The owner's view is that 4.3(a) is mostly a false positive of Apple's automated 
 - **Order:** Quiet Shot first, because it has no close sibling.
 - **Risk to raise with the owner before resubmitting:** Apple said Kropki Pairs duplicates another app of ours and Word Ladder Lane resembles our other apps. Killer Sudoku Table 1.1.0, now in review, also contains Dots and Operators boards, so Kropki Pairs and Cage Hearth overlap with it. New art does not change that.
 - **Not decided:** steps 3 to 5 of the merge plan (Ledger, Nonogram Canvas and Word Square Studio).
+
+## Apple's answer to step 1, 2026-12-31
+
+Apple **rejected Killer Sudoku Table 1.1.0 (3)** on 2026-12-31 at 21:18 (UTC+7) under **Guideline 4.3(a), spam**: "similar binary, metadata, and/or concept as apps submitted to the App Store by other developers". Read in App Store Connect on 2027-01-01. Version 1.0.1 stays live. The message names shared source code and a repackaged app template among possible factors, and repeats the warning about removal from the Developer Program.
+
+By the owner's decision of 2026-12-23 this goes back to the owner. The ASO run of 2027-01-01 therefore built One Path 1.1.0 but did not send it to Apple. **Open for the owner:**
+
+1. Should updates of other live games still be sent while this is open? About 40 versions already wait for review.
+2. What happens to Killer Sudoku 1.1.0: a reply to App Review, a changed build, or withdrawal?
+
+**A number that may help:** 72% of One Path's own script lines also stand in Star Atlas and 63% in Akari Evening (boards, statistics and the shared kit left out). Whether shared code is what Apple's check reacts to is not known.

@@ -1274,6 +1274,22 @@
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "一款免费的离线桌上冰球游戏，场景是一座木栈桥。"
   },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "数字牌拉米"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "一款免费的离线数字牌拉米游戏，一个人对战一到三名电脑玩家。"
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "拼图"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "一款免费的离线拼图游戏，仿照1910年前后的手工锯制木拼图。"
+  },
   "game.this-big.type": {
    "en": "Liar's dice",
    "text": "吹牛骰子"

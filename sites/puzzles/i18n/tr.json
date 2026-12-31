@@ -1304,6 +1304,22 @@
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Ahşap bir iskelede geçen ücretsiz, çevrimdışı hava hokeyi oyunu."
   },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "Taşlı remi"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "Tek kişinin bir ila üç bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı taşlı remi oyunu."
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "Yapboz"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "1910 dolaylarında elle kesilen ahşap yapbozlardan esinlenen ücretsiz, çevrimdışı bir yapboz oyunu."
+  },
   "game.this-big.type": {
    "en": "Liar's dice",
    "text": "Yalancı zarı"

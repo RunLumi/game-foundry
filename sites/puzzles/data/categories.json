@@ -140,6 +140,7 @@
         "millpond",
         "persimmon-go",
         "puffin-pier",
+        "lemon-court",
         "reversi-table",
         "sixgate",
         "this-big",
@@ -158,6 +159,7 @@
       ],
       "accent": "shape",
       "games": [
+        "whimwood",
         "tangram-atelier",
         "sliding-tiles",
         "mind-the-piano",

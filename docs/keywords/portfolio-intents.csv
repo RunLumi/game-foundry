@@ -42,7 +42,7 @@ number-pyramid,number,number pyramid puzzles,US,en-US,hypothesis,backlog
 numberlink-paths,logic,numberlink puzzles,US,en-US,hypothesis,backlog
 nurikabe-bay,logic,nurikabe puzzles,US,en-US,hypothesis,backlog
 odd-bloom,visual,spot the odd one out puzzles,US,en-US,hypothesis,backlog
-one-path,logic,one stroke path puzzles,US,en-US,hypothesis,backlog
+one-path,logic,one line puzzle,US,en-US,researched,active
 orbit-decay,experimental,,,,unassigned,separate-experiment
 phrasebridge,word,phrase puzzles,US,en-US,hypothesis,backlog
 phraseframe,word,phrase guessing puzzles,US,en-US,hypothesis,backlog
@@ -108,4 +108,5 @@ mind-the-piano,puzzle,klotski,US,en-US,researched,active
 sixgate,board,ludo offline no ads,US,en-US,researched,active
 puffin-pier,arcade,air hockey 2 player offline,US,en-US,researched,active
 whimwood,puzzle,wooden jigsaw puzzle,US,en-US,researched,active
+lemon-court,board,rummy tiles,US,en-US,researched,active
 this-big,board,liars dice,US,en-US,researched,active
