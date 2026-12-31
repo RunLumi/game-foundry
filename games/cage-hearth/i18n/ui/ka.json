@@ -61,7 +61,7 @@
  "In this row only one square can still take %d.": "ამ სტრიქონში %d მხოლოდ ერთ უჯრაში ჩაიწერება.",
  "In this column only one square can still take %d.": "ამ სვეტში %d მხოლოდ ერთ უჯრაში ჩაიწერება.",
  "With the clue %s, this square can never be %s.": "მინიშნება %s-ის გამო ეს უჯრა ვერასდროს იქნება %s.",
- "With the numbers around it, the clue %s leaves no room for %s here.": "გარშემო რიცხვების გამო მინიშნება %s აქ %s-ს ადგილს არ ტოვებს.",
+ "With the numbers around it, the clue %s leaves no room for %s here.": "გარშემო რიცხვების გამო %s აქ %s-ს ადგილს არ ტოვებს.",
  "This cage needs %d in this row. No other square of the row can have it.": "ამ გალიას ამ სტრიქონში %d სჭირდება. სტრიქონის სხვა უჯრაში ვერ იქნება.",
  "This cage needs %d in this column. No other square of the column can have it.": "ამ გალიას ამ სვეტში %d სჭირდება. სვეტის სხვა უჯრაში ვერ იქნება.",
  "These squares share %s. No other square of the row can have them.": "ეს უჯრები %s-ს ინაწილებს. სტრიქონის სხვა უჯრებში ისინი ვერ იქნება.",

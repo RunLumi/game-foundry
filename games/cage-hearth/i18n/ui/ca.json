@@ -61,7 +61,7 @@
  "In this row only one square can still take %d.": "En aquesta fila només una casella pot tenir encara el %d.",
  "In this column only one square can still take %d.": "En aquesta columna només una casella pot tenir encara el %d.",
  "With the clue %s, this square can never be %s.": "Amb l’objectiu %s, aquesta casella no pot ser mai %s.",
- "With the numbers around it, the clue %s leaves no room for %s here.": "Amb els números del voltant, l’objectiu %s no deixa lloc per a %s aquí.",
+ "With the numbers around it, the clue %s leaves no room for %s here.": "Pels números del voltant, %s no deixa lloc per a %s aquí.",
  "This cage needs %d in this row. No other square of the row can have it.": "Aquesta gàbia necessita el %d en aquesta fila. Cap altra casella de la fila el pot tenir.",
  "This cage needs %d in this column. No other square of the column can have it.": "Aquesta gàbia necessita el %d en aquesta columna. Cap altra casella de la columna el pot tenir.",
  "These squares share %s. No other square of the row can have them.": "Aquestes caselles es reparteixen %s. Cap altra casella de la fila els pot tenir.",

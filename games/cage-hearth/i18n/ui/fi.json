@@ -61,7 +61,7 @@
  "In this row only one square can still take %d.": "Tällä rivillä vain yksi ruutu voi enää saada numeron %d.",
  "In this column only one square can still take %d.": "Tässä sarakkeessa vain yksi ruutu voi enää saada numeron %d.",
  "With the clue %s, this square can never be %s.": "Tavoiteluvulla %s tässä ruudussa ei voi koskaan olla %s.",
- "With the numbers around it, the clue %s leaves no room for %s here.": "Ympäröivien numeroiden takia tavoiteluku %s ei salli tähän numeroa %s.",
+ "With the numbers around it, the clue %s leaves no room for %s here.": "Ympäröivien numeroiden takia %s ei salli tähän numeroa %s.",
  "This cage needs %d in this row. No other square of the row can have it.": "Häkki tarvitsee numeron %d tällä rivillä. Mikään muu rivin ruutu ei voi saada sitä.",
  "This cage needs %d in this column. No other square of the column can have it.": "Häkki tarvitsee numeron %d tässä sarakkeessa. Mikään muu sarakkeen ruutu ei voi saada sitä.",
  "These squares share %s. No other square of the row can have them.": "Nämä ruudut jakavat numerot %s. Mikään muu rivin ruutu ei voi saada niitä.",

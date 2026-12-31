@@ -668,12 +668,13 @@ func _say(text: String) -> void:
 
 
 ## Never more than two rows, so the board never moves. What is too long first loses the extra size
-## of Larger text, then everything after its first sentence: the board shows the rest with rings,
-## and the "?" sheet has it all. A screen reader always gets the whole line.
+## of Larger text, then everything after its first sentence, last the count of a hint: the board
+## shows the rest with rings, and the "?" sheet has it all. A screen reader always gets the whole line.
 func _fit_line() -> void:
 	status_label.accessibility_name = _line
 	var whole := _line
-	for words in [whole, Says.first_sentence(whole)]:
+	var first := Says.first_sentence(whole)
+	for words in [whole, first, first.trim_prefix("%d/%d · " % [_thought + 1, _thoughts.size()])]:
 		status_label.text = words
 		for px in range(roundi(LINE_PX * (Display.LARGE_SCALE if Display.large_text else 1.0)), LINE_PX - 1, -1):
 			if status_label.get_theme_font_size("font_size") != px:

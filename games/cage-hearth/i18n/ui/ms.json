@@ -61,7 +61,7 @@
  "In this row only one square can still take %d.": "Dalam baris ini hanya satu petak masih boleh diisi %d.",
  "In this column only one square can still take %d.": "Dalam lajur ini hanya satu petak masih boleh diisi %d.",
  "With the clue %s, this square can never be %s.": "Dengan petunjuk %s, petak ini tidak mungkin %s.",
- "With the numbers around it, the clue %s leaves no room for %s here.": "Dengan nombor di sekelilingnya, petunjuk %s tidak memberi ruang untuk %s di sini.",
+ "With the numbers around it, the clue %s leaves no room for %s here.": "Dengan nombor di sekelilingnya, %s tidak memberi ruang untuk %s.",
  "This cage needs %d in this row. No other square of the row can have it.": "Sangkar ini perlu %d dalam baris ini. Petak lain dalam baris itu tidak boleh memilikinya.",
  "This cage needs %d in this column. No other square of the column can have it.": "Sangkar ini perlu %d dalam lajur ini. Petak lain dalam lajur itu tidak boleh memilikinya.",
  "These squares share %s. No other square of the row can have them.": "Petak-petak ini berkongsi %s. Petak lain dalam baris itu tidak boleh memilikinya.",

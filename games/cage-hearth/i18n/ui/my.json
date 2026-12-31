@@ -61,7 +61,7 @@
  "In this row only one square can still take %d.": "ဤအတန်းတွင် %d ထည့်နိုင်သည့်အကွက် တစ်ခုသာရှိသည်။",
  "In this column only one square can still take %d.": "ဤဒေါင်လိုက်တန်းတွင် %d ထည့်နိုင်သည့်အကွက် တစ်ခုသာရှိသည်။",
  "With the clue %s, this square can never be %s.": "အဖြေညွှန်း %s ကြောင့် ဤအကွက်သည် %s မဖြစ်နိုင်ပါ။",
- "With the numbers around it, the clue %s leaves no room for %s here.": "ပတ်လည်ဂဏန်းများအရ အဖြေညွှန်း %s ကြောင့် ဤနေရာတွင် %s ထည့်၍မရပါ။",
+ "With the numbers around it, the clue %s leaves no room for %s here.": "ပတ်လည်ဂဏန်းများအရ %s ကြောင့် ဤနေရာတွင် %s ထည့်၍မရပါ။",
  "This cage needs %d in this row. No other square of the row can have it.": "ဤအကွက်စုသည် ဤအတန်းတွင် %d လိုသည်။ အတန်း၏ အခြားအကွက်တွင် မရှိနိုင်ပါ။",
  "This cage needs %d in this column. No other square of the column can have it.": "ဤအကွက်စုသည် ဤဒေါင်လိုက်တန်းတွင် %d လိုသည်။ အခြားအကွက်တွင် မရှိနိုင်ပါ။",
  "These squares share %s. No other square of the row can have them.": "ဤအကွက်များက %s ကို ခွဲယူထားသည်။ အတန်း၏ အခြားအကွက်တွင် မရှိနိုင်ပါ။",

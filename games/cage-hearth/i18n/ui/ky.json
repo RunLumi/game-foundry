@@ -61,7 +61,7 @@
  "In this row only one square can still take %d.": "Бул сапта %d саны бир гана уячага батат.",
  "In this column only one square can still take %d.": "Бул мамычада %d саны бир гана уячага батат.",
  "With the clue %s, this square can never be %s.": "%s максаты менен бул уячада %s эч качан боло албайт.",
- "With the numbers around it, the clue %s leaves no room for %s here.": "Айланадагы сандар менен %s максаты бул жерге %s санын койдурбайт.",
+ "With the numbers around it, the clue %s leaves no room for %s here.": "Айланадагы сандар менен %s бул жерге %s санын койдурбайт.",
  "This cage needs %d in this row. No other square of the row can have it.": "Бул блокко ушул сапта %d керек. Саптын башка уячасында ал боло албайт.",
  "This cage needs %d in this column. No other square of the column can have it.": "Бул блокко ушул мамычада %d керек. Мамычанын башка уячасында ал боло албайт.",
  "These squares share %s. No other square of the row can have them.": "Бул уячалар %s сандарын бөлүшөт. Саптын башка уячасында алар боло албайт.",

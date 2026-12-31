@@ -45,12 +45,23 @@ func run() -> void:
 			for whole in _sentences():
 				g._say(whole)
 				var shown: String = g.status_label.text
-				expect(whole.begins_with(shown) and g.status_label.accessibility_name == whole, "%s: the line is the sentence or its first part" % lang)
+				expect(whole.contains(shown) and g.status_label.accessibility_name == whole, "%s: the line is the sentence or its first part" % lang)
 				if shown != whole:
 					cut[lang] = int(cut.get(lang, 0)) + 1
 				var rows: int = g.status_label.get_line_count()
 				var px: int = g.status_label.get_theme_font_size("font_size")
 				expect(rows <= 2 and px >= NORMAL, "%s%s: %d rows at %d px: %s" % [lang, " large" if large else "", rows, px, whole])
+	# the last resort: a very long hint loses its count, never its words
+	g.set_language("en")
+	g.relocalize()
+	await settle(3)
+	var long := "word ".repeat(30).strip_edges()
+	for steps in [1, 3]:
+		g._thoughts = range(steps)
+		g._thought = 0
+		g._say(long if steps == 1 else "1/3 · " + long)
+		expect(say(g) == long, "a long hint of %d thoughts keeps its words: %s" % [steps, say(g)])
+	g._forget_hint()
 	print("  cut after the first sentence, by language: %s" % cut)
 	expect(not cut.has("en"), "nothing is cut in English")
 	Display.set_large_text(false)

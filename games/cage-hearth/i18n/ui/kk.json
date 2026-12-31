@@ -61,7 +61,7 @@
  "In this row only one square can still take %d.": "Бұл жолда %d саны тек бір ұяшыққа сыяды.",
  "In this column only one square can still take %d.": "Бұл бағанда %d саны тек бір ұяшыққа сыяды.",
  "With the clue %s, this square can never be %s.": "%s мақсатымен бұл ұяшықта %s ешқашан тұра алмайды.",
- "With the numbers around it, the clue %s leaves no room for %s here.": "Айналадағы сандармен %s мақсаты мұнда %s санына орын бермейді.",
+ "With the numbers around it, the clue %s leaves no room for %s here.": "Айналадағы сандармен %s мұнда %s санына орын бермейді.",
  "This cage needs %d in this row. No other square of the row can have it.": "Бұл блокқа осы жолда %d керек. Жолдың басқа ұяшығында ол бола алмайды.",
  "This cage needs %d in this column. No other square of the column can have it.": "Бұл блокқа осы бағанда %d керек. Бағанның басқа ұяшығында ол бола алмайды.",
  "These squares share %s. No other square of the row can have them.": "Бұл ұяшықтар %s сандарын бөліседі. Жолдың басқа ұяшығында олар бола алмайды.",

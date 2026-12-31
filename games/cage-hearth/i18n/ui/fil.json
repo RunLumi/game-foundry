@@ -61,7 +61,7 @@
  "In this row only one square can still take %d.": "Sa hilerang ito, isang parisukat na lang ang puwede sa %d.",
  "In this column only one square can still take %d.": "Sa kolum na ito, isang parisukat na lang ang puwede sa %d.",
  "With the clue %s, this square can never be %s.": "Sa clue na %s, hindi puwedeng maging %s ang parisukat na ito.",
- "With the numbers around it, the clue %s leaves no room for %s here.": "Dahil sa mga numero sa paligid, sa clue na %s ay hindi puwede ang %s dito.",
+ "With the numbers around it, the clue %s leaves no room for %s here.": "Dahil sa mga numero sa paligid, sa %s hindi puwede ang %s dito.",
  "This cage needs %d in this row. No other square of the row can have it.": "Kailangan ng cage na ito ang %d sa hilerang ito. Wala nang ibang puwede sa hilera.",
  "This cage needs %d in this column. No other square of the column can have it.": "Kailangan ng cage na ito ang %d sa kolum na ito. Wala nang ibang puwede sa kolum.",
  "These squares share %s. No other square of the row can have them.": "Hati ang mga parisukat na ito sa %s. Bawal na ang mga ito sa iba pa sa hilera.",
