@@ -1,8 +1,10 @@
 {
  "lang": "da",
  "status": "machine translation — native review pending",
- "subtitle": "Brug hver linje én gang",
- "keywords": "graf,rute,kantgåde,forbind prikker,eulersti,logik",
- "short_description": "Planlæg en rute, der bruger hver forbindelse præcis én gang.",
- "description": "Brug hver synlige forbindelse præcis én gang. Du må besøge prikker flere gange; krydsninger uden prik er ikke knudepunkter. Løs 190 originale grafbræt ved at spore ruten eller trykke på store prikknapper. Fortryd, start forfra, gense tidligere bræt og genoptag din lokale rute og dine oplåste fremskridt."
+ "subtitle": "Ét strøg, uden reklamer",
+ "keywords": "forbind prikker,tegnespil,hjernetræning,logik,gåde,offline,neon,Euler,ét strøg,puslespil",
+ "short_description": "Få et neonskilt til at lyse med ét strøg. 630 gåder og hints, offline.",
+ "description": "Tænd et neonskilt med én linje. Sæt fingeren på en prik og tegn langs glasrørene: hver linje én gang, i ét strøg. Når det sidste rør lyser, tænder hele skiltet.\n\n630 GÅDER, INGEN ER ENS\n• 40 skilte at tegne i ét strøg: en kat, en sejlbåd, en cykel, en tekande og flere\n• Let, Mellem og Svær, hver bog sværere end den forrige, målt gåde for gåde\n• Envejs: rør med pile og dobbelte rør, der lyser to gange\n• Ingen gåde kommer tilbage vendt eller spejlvendt\n• Hver gåde er åben fra start. Gå direkte til Svær, hvis du vil\n\nHINTS DER FORKLARER\n• Pæren viser næste linje og siger hvorfor. Tryk igen, så tænder den\n• Linjer der må vente, er overstreget\n• Gik det galt? Hintet viser, hvor langt tilbage du skal gå\n\nLET FOR HÅNDEN\n• Glid tilbage ad en linje for at slukke den, eller tryk på Fortryd. Selv en ny start kan fortrydes\n• Tryk på prikkerne i stedet for at tegne, hvis du foretrækker det\n• En finger ved siden af røret tæller også\n\nEN NY GÅDE HVER DAG\n• Let mandag, svær søndag\n\nStørre tekst, Høj kontrast, Reducer bevægelse, og kontakter for lyd og vibration.\n\nIngen timer, ingen liv, ingen mønter, ingen køb.\n\nVirker offline. Ingen reklamer, ingen konto. Sender anonym brugsstatistik, som du kan slå fra under Indstillinger.",
+ "promotional_text": "Tænd et neonskilt med én linje. 630 forskellige gåder, hints der forklarer hvorfor, og en ny hver dag. Ingen timer, ingen reklamer.",
+ "release_notes": "• Nyt look: hver gåde er nu et neonskilt på en murstensvæg, og det tænder, når den sidste linje lyser.\n• 440 nye gåder, 630 i alt: skilte, Let, Mellem, Svær og Envejs med pile og dobbelte linjer.\n• En ny gåde hver dag.\n• Hints giver nu begrundelsen og viser, hvor langt tilbage du skal gå.\n• Glid tilbage ad en linje for at slukke den.\n• Hver gåde er åben fra start. Det du allerede har gjort, bliver ved med at gælde.\n• Spillet taler nu 75 sprog."
 }

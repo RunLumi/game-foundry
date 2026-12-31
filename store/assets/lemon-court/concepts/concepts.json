@@ -1,0 +1,50 @@
+{
+ "rules": "No words, letters, logo, watermark, border, phone or hands. No numerals anywhere: the tiles carry only painted pictures. No transparency. Original composition. Tactile, sunlit, rich color, premium craft.",
+ "images": [
+  {
+   "id": "icon-a",
+   "size": "square 1024x1024, full bleed app icon, square corners",
+   "brief": "One thick upright rectangular ceramic game tile with softly rounded corners, cream glaze, slightly tilted, seen from the front and a little above, filling 70 percent of the picture. On it one big glossy hand-painted majolica lemon with two green leaves and a cobalt outline. Behind it deep cobalt blue glazed wall with a soft shadow of leaves. Strong simple silhouette, bright yellow against blue, reads at 60 pixels."
+  },
+  {
+   "id": "icon-b",
+   "size": "square 1024x1024, full bleed app icon, square corners",
+   "brief": "Three thick cream ceramic game tiles with rounded corners standing side by side like a small fan, the middle one in front and larger with a hand-painted glossy lemon, the left one with a cobalt blue fish and the right one with a terracotta sun. Warm terracotta background with soft sunlight. Bold shapes that read at 60 pixels."
+  },
+  {
+   "id": "header-a",
+   "size": "extra-wide cinematic landscape, about 2.4 to 1, largest size available",
+   "brief": "A sunlit Mediterranean lemon courtyard seen from a low angle just above a long pale stone table. In the exact middle of the table, inside the central 40 percent of the picture, a proud row of five thick cream ceramic tiles stands upright, hand-painted in majolica style: a cobalt fish, a terracotta sun, a glossy lemon in the middle, an olive leaf, a plum star. Lemon branches heavy with fruit frame the far left and right, arches and a blue door blurred behind, golden morning light, long soft shadows, some fallen lemons. The outer parts are only atmosphere."
+  },
+  {
+   "id": "search-a",
+   "size": "landscape 1536x1024, largest size available",
+   "brief": "Seen from above and very close: a row of four thick cream ceramic game tiles lies on pale sunlit limestone in the exact middle of the picture, together no wider than half of it, painted in majolica style with a cobalt fish, a terracotta sun, an olive leaf and a plum star, with one empty gap between the second and the third. A fifth tile with a big glossy lemon hovers just above the gap, about to drop in, with a soft shadow. Around them dappled leaf shadows, lemon leaves and two lemons at the corners. At one glance: the last tile that fits."
+  },
+  {
+   "id": "search-b",
+   "size": "landscape 1536x1024, largest size available",
+   "brief": "Three majolica-painted animals, a speckled hen, a white goat with a beard and a black cat with yellow eyes, sit round the far side of a sunny stone table and look with great interest at a short row of cream ceramic tiles in the exact middle, one of them with a big lemon. Humorous, warm, painterly, lemon trees and blue sky behind. All faces and tiles lie within the central half of the picture."
+  },
+  {
+   "id": "play-a",
+   "size": "landscape, about 2 to 1, largest size available",
+   "brief": "A sunlit pale stone table under lemon branches. On the right half a short row of thick cream ceramic tiles painted in majolica style with a cobalt fish, a glossy lemon and a terracotta sun, standing at a slight angle with long soft shadows. The left half is calm plain stone and blurred blue wall, darker and quiet, with room for a title to be added later."
+  },
+  {
+   "id": "header-c",
+   "size": "extra-wide cinematic landscape, about 2.4 to 1, largest size available",
+   "brief": "Close and low over a sunlit pale stone table in a Mediterranean lemon courtyard. In the exact middle, filling the central 40 percent of the width and half of the height, three large thick cream ceramic game tiles stand upright side by side, slightly turned: a cobalt blue fish, a big glossy lemon with two leaves in front, a terracotta sun with a friendly face, all hand painted in majolica style. Long soft shadows. Left and right only atmosphere: lemon branches with fruit in soft focus, a blue wall and a stone arch far behind, golden morning light. Sharp, tactile, rich color."
+  },
+  {
+   "id": "search-c",
+   "size": "landscape 1536x1024, largest size available",
+   "brief": "Three majolica ceramic animals, a speckled hen, a white goat with a short beard and curved horns, and a black cat with yellow eyes, lean over the far edge of a pale stone table and look with great curiosity at three large cream ceramic game tiles lying in the exact middle: a cobalt fish, a big glossy lemon, a terracotta sun. Animals and tiles together fill the central 56 percent of the width and 40 percent of the height; around them calm: lemon trees, blue sky, stone with dappled shade. Humorous, warm, glossy glaze, sharp."
+  },
+  {
+   "id": "header-d",
+   "size": "extra-wide cinematic landscape, about 2.4 to 1, largest size available",
+   "brief": "A sunlit pale stone table in a Mediterranean lemon courtyard, seen from a little further away. In the exact middle, together filling only the central 38 percent of the picture's width and 36 percent of its height, three thick cream ceramic game tiles stand upright side by side: a cobalt blue fish, a big glossy lemon with two leaves in the middle and slightly larger, a terracotta sun with a friendly face, all hand painted in majolica style with a glossy glaze. Everything left and right of them is only atmosphere: the long empty table with dappled leaf shadows, a cobalt blue wall, lemon branches with fruit at the left and right edges, bougainvillea and a stone arch in soft focus. Golden morning light, long soft shadows, sharp tiles, rich color."
+  }
+ ]
+}

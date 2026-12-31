@@ -122,7 +122,7 @@ THEME: dict[str, str] = {
     "hanafuda-garden": "cards", "daily-logic-mystery": "glass",
     "hitori-grove": "wood", "renzoku-meadow": "wood", "shikaku-garden": "wood",
     "pipe-garden": "wood", "vowel-garden": "wood", "quiet-camp": "wood",
-    "cage-hearth": "wood", "odd-bloom": "wood", "hidato-walk": "wood", "one-path": "wood",
+    "cage-hearth": "wood", "odd-bloom": "wood", "hidato-walk": "wood", "one-path": "glass",
     "twin-frames": "glass",
     "akari-evening": "glass", "star-atlas": "glass", "loop-lantern": "glass", "kuromasu-windows": "glass",
     "thermometer-studio": "glass", "good-eye": "glass", "quiet-shot": "glass",

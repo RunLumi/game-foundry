@@ -904,5 +904,42 @@
       "path": "games/whimwood/fonts/Commissioner-Variable.ttf",
       "weight": 700
     }
+  },
+ "lemon-court": {
+  "name": "Lemon Court",
+  "tagline": "Rummy tiles, no clock",
+  "icon": "icon-a.png",
+  "bg": "#12366E",
+  "bg2": "#1C4A8C",
+  "ink": "#FFFAEE",
+  "muted": "#DCE6F5",
+  "accent": "#F3C623",
+  "photo": "store/assets/lemon-court/concepts/play-a.png",
+  "display": {
+   "path": "games/lemon-court/fonts/YesevaOne-Regular.ttf",
+   "weight": 400
+  },
+  "text": {
+   "path": "games/lemon-court/fonts/SofiaSans-Variable.ttf",
+   "weight": 700
+  }
+ },
+  "one-path": {
+   "name": "One Path",
+   "tagline": "Light the sign with one line",
+   "icon": "icon-live.png",
+   "apply_to_game": false,
+   "bg": "#0C2226",
+   "bg2": "#1F5058",
+   "ink": "#FFF6E3",
+   "muted": "#B9D2D3",
+   "accent": "#FFC45E",
+   "display": {
+    "path": "games/one-path/fonts/Comfortaa-Variable.ttf",
+    "weight": 700
+   },
+   "text": {
+    "path": "games/one-path/fonts/Manrope-Variable.ttf"
+   }
   }
 }

@@ -1308,6 +1308,22 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Un air hockey gratuito e offline su un molo di legno."
+  },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "Ramino con le tessere"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "Un ramino con le tessere gratuito e offline, per una persona contro uno, due o tre giocatori del computer."
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "Puzzle"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "Un puzzle gratuito e offline ispirato ai puzzle di legno segati a mano intorno al 1910."
   }
  }
 }

@@ -1305,6 +1305,22 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Trò khúc côn cầu bàn miễn phí, chơi ngoại tuyến trên một cầu tàu gỗ."
+  },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "Rummy xếp quân"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "Trò rummy xếp quân miễn phí, chơi ngoại tuyến, cho một người đấu với một đến ba người chơi máy."
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "Xếp hình"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "Trò xếp hình miễn phí, chơi ngoại tuyến, phỏng theo tranh ghép gỗ cưa tay khoảng năm 1910."
   }
  }
 }

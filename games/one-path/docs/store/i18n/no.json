@@ -1,8 +1,10 @@
 {
  "lang": "no",
  "status": "machine translation — native review pending",
- "subtitle": "Bruk hver linje én gang",
- "keywords": "graf,rute,kantgåte,koble prikker,eulersti,logikk",
- "short_description": "Planlegg en rute som bruker hver forbindelse nøyaktig én gang.",
- "description": "Bruk hver synlige forbindelse nøyaktig én gang. Du kan besøke prikker flere ganger; kryssinger uten prikk er ikke knutepunkter. Løs 190 originale grafbrett ved å følge ruten eller trykke på store prikkknapper. Angre, start på nytt, besøk tidligere brett igjen og gjenoppta den lokale ruten og den opplåste fremgangen din."
+ "subtitle": "Ett strøk, uten annonser",
+ "keywords": "koble prikker,tegnespill,hjernetrim,logikk,gåte,offline,neon,Euler,ett strøk,avslapping,knoter",
+ "short_description": "La et neonskilt lyse opp i ett strøk. 630 gåter, hint, offline, ingen annonser.",
+ "description": "La et neonskilt lyse opp med én linje. Legg fingeren på en prikk og tegn langs glassrørene: hver linje én gang, i ett strøk. Når det siste røret lyser, tennes hele skiltet.\n\n630 GÅTER, INGEN ER LIK\n• 40 skilt å tegne i ett strøk: en katt, en seilbåt, en sykkel, en tekanne og flere\n• Lett, Middels og Vanskelig, hver bok vanskeligere enn den forrige, målt gåte for gåte\n• Enveis: rør med piler og doble rør som lyser to ganger\n• Ingen gåte kommer tilbake snudd eller speilvendt\n• Hver gåte er åpen fra start. Gå rett til Vanskelig hvis du vil\n\nHINT SOM FORKLARER\n• Pæren viser neste linje og sier hvorfor. Trykk igjen, så tennes den\n• Linjer som må vente, er strøket over\n• Gikk det galt? Hintet viser hvor langt tilbake du må gå\n\nLETT FOR HÅNDEN\n• Skli tilbake langs en linje for å slukke den, eller trykk Angre. Selv å starte på nytt kan angres\n• Trykk på prikkene i stedet for å tegne, hvis du foretrekker det\n• En finger ved siden av røret teller også\n\nEN NY GÅTE HVER DAG\n• Lett på mandag, vanskelig på søndag\n\nStørre tekst, Høy kontrast, Redusert bevegelse, og brytere for lyd og vibrasjon.\n\nIngen tidtaker, ingen liv, ingen mynter, ingen kjøp.\n\nFungerer offline. Ingen annonser, ingen konto. Sender anonym bruksstatistikk, som du kan slå av under Innstillinger.",
+ "promotional_text": "Tenn et neonskilt med én linje. 630 forskjellige gåter, hint som forklarer hvorfor, og en ny hver dag. Ingen tidtaker, ingen annonser.",
+ "release_notes": "• Nytt utseende: hver gåte er nå et neonskilt på en murvegg, og det tennes når den siste linjen lyser.\n• 440 nye gåter, 630 totalt: skilt, Lett, Middels, Vanskelig og Enveis med piler og doble linjer.\n• En ny gåte for hver dag.\n• Hint gir nå grunnen og viser hvor langt tilbake du må gå.\n• Skli tilbake langs en linje for å slukke den.\n• Hver gåte er åpen fra start. Det du allerede har gjort, står fast.\n• Spillet snakker nå 75 språk."
 }

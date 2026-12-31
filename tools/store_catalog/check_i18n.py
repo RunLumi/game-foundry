@@ -10,6 +10,9 @@ LIMITS = {"subtitle": 30, "keywords": 100, "short_description": 80, "description
 OPTIONAL = {"promotional_text": 170, "release_notes": 4000}  # checked when present
 
 
+KNOWN = set(json.load(open("store/metadata/store-locales.json", encoding="utf-8"))) - {"_note"}
+
+
 def main(argv):
     langs = set(argv)
     bad, n = [], 0
@@ -18,6 +21,8 @@ def main(argv):
         if langs and lang not in langs:
             continue
         n += 1
+        if lang not in KNOWN:  # i18n_store.py would pass over it without a word
+            bad.append(f"{p}: {lang} is not a language of store/metadata/store-locales.json")
         try:
             d = json.load(open(p, encoding="utf-8"))
         except ValueError as e:

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "category": "board-and-dice-games",
+  "game_type": "Tile rummy",
+  "also_called": [
+    "Rummy tiles",
+    "Tile rummy"
+  ],
+  "seo_title": "Rummy Tiles Offline, No Ads, No Clock | Lemon Court",
+  "meta_description": "Lemon Court is a free, offline tile rummy game against one to three computer players. No clock, no coins, no ads. It warns you before you miss a play.",
+  "answer": "Lemon Court is a free, offline tile rummy game for one person against one to three computer players. You lay runs and sets of numbered tiles and may rebuild the whole table. There is no clock, and every step of a turn can be taken back. Before you take a tile, the game checks every possible play and tells you if one of your tiles could go. After a round you can play the same bag from the winner's seat. No ads, coins or accounts.",
+  "how_to_play": [
+    "Lay groups of three or more: one number in different colors, or numbers in a row in one color.",
+    "Your first play must add up to 30 from your own tiles.",
+    "After that you may take groups apart and build new ones, as long as every group is whole at the end of your turn.",
+    "If nothing fits, take a tile.",
+    "The first player with an empty hand wins the round."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What does the joker do?",
+      "text": "The joker is a lemon. It stands for any tile and shows which one. Left in your hand, it costs 30 points."
+    },
+    {
+      "heading": "What if the bag is empty?",
+      "text": "Players pass when they cannot lay a tile. When everybody has passed in a row, the lowest hand wins."
+    },
+    {
+      "heading": "Can the 30 points be switched off?",
+      "text": "Yes, in the menu, from the next round."
+    }
+  ],
+  "tips": [
+    "Before you take a tile, look for runs of four or more: an end tile can be borrowed for a set.",
+    "A second 5 opens a run from 3 to 7 into two runs.",
+    "Do not keep a lemon too long: it costs 30."
+  ],
+  "faq": [
+    {
+      "q": "Can I play against other people?",
+      "a": "No. Lemon Court is for one person against computer players."
+    },
+    {
+      "q": "Do the computer players see my tiles?",
+      "a": "No. Each is given the table and its own hand only."
+    },
+    {
+      "q": "Is there a time limit?",
+      "a": "No. Your turn waits, also when you close the game."
+    },
+    {
+      "q": "Are there ads, coins or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/lemon-court/scripts/round.gd"
+    },
+    {
+      "claim": "every possible play is checked",
+      "file": "games/lemon-court/scripts/solver.gd"
+    },
+    {
+      "claim": "computer players see the table and their own hand only",
+      "file": "games/lemon-court/scripts/seat.gd"
+    },
+    {
+      "claim": "undo, warning, same bag",
+      "file": "games/lemon-court/scripts/main.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/lemon-court/README.md"
+    }
+  ]
+}

@@ -1277,6 +1277,22 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "木の桟橋が舞台の、無料のオフライン・エアホッケーです。"
+  },
+  "game.lemon-court.type": {
+   "en": "Tile rummy",
+   "text": "タイルラミー"
+  },
+  "game.lemon-court.blurb": {
+   "en": "A free, offline tile rummy game for one person against one to three computer players.",
+   "text": "1人でコンピューター1〜3人と対戦する、無料でオフラインのタイルラミーゲーム。"
+  },
+  "game.whimwood.type": {
+   "en": "Jigsaw puzzle",
+   "text": "ジグソーパズル"
+  },
+  "game.whimwood.blurb": {
+   "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
+   "text": "1910年ごろの手びき木製ジグソーを手本にした、無料でオフラインのジグソーパズル。"
   }
  }
 }

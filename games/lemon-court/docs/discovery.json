@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "game_slug": "lemon-court",
+  "stage": "draft",
+  "player_job": "Play a round of tile rummy alone on a phone, offline, without a clock, coins or advertisements, and be told when a play is about to be missed.",
+  "distinctness": "Our only tile rummy and the only game here in which the player rebuilds a shared table. Gin Rummy Table is a two-hand card game of drawing and discarding. Exact solver behind warning and hints, replay of a bag from the winner's seat, marks beside colors. Risk: shared menu, saving and language code, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "rummy tiles",
+      "secondary_queries": [
+        "tile rummy offline",
+        "rummy no ads"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB, CA, AU), up to three pages per app and country",
+        "observed_on": "2027-01-01",
+        "metric": "'rummy tiles': eight of the first ten results under 1,000 ratings; Rummikub 14,410 at 4.35 first, Rummy Club! 2,126 at 4.84, Rummy World 591 at 4.24, Rummy Offline 65 at 2.18. 'tile rummy offline': two of ten under 1,000, mostly card games. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Seven rivals, 1,137 reviews read by a script, 629 with 1 to 3 stars; the newest 28 or fewer of each read by the agent. They repeat: freezing in mid-round, ads and coins, 'rigged' tiles and no play for many turns, a clock that wipes moves, tiles that do not stay put.",
+        "gap": "Hypothesis, untested: an exact check before a tile is taken, a bag replayed from the winner's seat, no clock, full undo, marks beside colors, no ads. Behind: play against people, iPad, ratings, any player evidence, the name people know."
+      },
+      "metadata_file": "games/lemon-court/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "No clock; every step can be taken back",
+      "build_evidence": "scripts/main.gd on_undo()",
+      "test_evidence": "tests/test_flow.gd first_launch(), fingers()"
+    },
+    {
+      "claim": "Every color has its own mark",
+      "build_evidence": "scripts/tile_art.gd mark()",
+      "test_evidence": "tests/test_looks.gd; captures"
+    },
+    {
+      "claim": "A run opens by itself where the tile belongs",
+      "build_evidence": "scripts/lay.gd tidy()",
+      "test_evidence": "tests/test_flow.gd taking_apart()"
+    },
+    {
+      "claim": "Looks at every play before a tile is taken",
+      "build_evidence": "scripts/solver.gd; scripts/main.gd on_go()",
+      "test_evidence": "tests/test_solver.gd brute(); tests/test_flow.gd warning()"
+    },
+    {
+      "claim": "Mixed once; the others never see the bag or your tiles",
+      "build_evidence": "scripts/tiles.gd mixed(); scripts/seat.gd",
+      "test_evidence": "tests/test_flow.gd fair_play()"
+    },
+    {
+      "claim": "The same bag from the winner's seat",
+      "build_evidence": "scripts/main.gd same_bag()",
+      "test_evidence": "tests/test_flow.gd end_of_round(); tests/test_round.gd rules()"
+    },
+    {
+      "claim": "The round is saved",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd coming_back(); tests/test_save.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}
