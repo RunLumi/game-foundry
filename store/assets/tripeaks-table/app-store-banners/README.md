@@ -1,6 +1,6 @@
 # TriPeaks Table: App Store banners
 
-Made on 2026-12-31 for the live app (App Store ID 6846724131) under the workspace rule "App Store banners and screenshots must be superb". Not uploaded to App Store Connect yet.
+Made on 2026-12-31 for the live app (App Store ID 6846724131) under the workspace rule "App Store banners and screenshots must be superb". Uploaded and submitted to App Review on 2026-12-31 (submission `287d0696-8892-4da9-8646-17fb19f29161`, both images WAITING_FOR_REVIEW when checked). Not approved and not on the product page yet.
 
 | File | Placement | Size |
 | --- | --- | --- |

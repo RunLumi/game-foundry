@@ -1,6 +1,6 @@
 # Yatzy Veranda: App Store banners
 
-Made on 2026-12-31 for the live app (App Store ID 6842456089) under the workspace rule "App Store banners and screenshots must be superb". Not uploaded to App Store Connect yet.
+Made on 2026-12-31 for the live app (App Store ID 6842456089) under the workspace rule "App Store banners and screenshots must be superb". Uploaded and submitted to App Review on 2026-12-31 (submission `0178abee-9347-4f64-b6f9-81da31f57714`, both images WAITING_FOR_REVIEW when checked). Not approved and not on the product page yet.
 
 | File | Placement | Size |
 | --- | --- | --- |
