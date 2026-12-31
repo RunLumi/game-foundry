@@ -528,9 +528,12 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/one-path/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/one-path/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/one-path/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/one-path/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/one-path/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/one-path/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/word-search-shores/</loc>
@@ -744,6 +747,15 @@
     <image:image><image:loc>https://runlumi.app/games/sixgate/shot-2.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/sixgate/shot-3.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/sixgate/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://runlumi.app/games/this-big/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/this-big/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/this-big/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/this-big/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/this-big/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/this-big/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/turncoat-shogi/</loc>

@@ -1320,6 +1320,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Um quebra-cabeça grátis e offline inspirado nos de madeira serrados à mão por volta de 1910."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Dados mentirosos"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Um jogo gratuito de dados mentirosos, offline, para uma pessoa contra um a três jogadores do computador."
   }
  }
 }

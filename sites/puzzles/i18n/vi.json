@@ -1321,6 +1321,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Trò xếp hình miễn phí, chơi ngoại tuyến, phỏng theo tranh ghép gỗ cưa tay khoảng năm 1910."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Xúc xắc nói dối"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Trò xúc xắc nói dối miễn phí, chơi ngoại tuyến, cho một người đấu với một đến ba người chơi máy."
   }
  }
 }

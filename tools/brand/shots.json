@@ -1383,5 +1383,15 @@
     "Larger text, high contrast"
    ]
   ],
+  "this-big": [
+    ["day+tale", "Somebody is exaggerating"],
+    ["day+opened", "Doubt it, and count the dice"],
+    ["day+hint", "A hint in plain numbers"],
+    ["day+full", "Three faces to read"],
+    ["day+log", "See whose fish were too big"],
+    ["day+exact", "Or call it to the die"],
+    ["dusk+full", "No coins, no ads, offline"],
+    ["day+mid+bigtext", "Larger text built in"]
+  ],
   "cage-hearth": [["mid400", "Calcudoku, never a guess"], ["solved300", "Right cages shine in their glaze"], ["hint450", "Hints that tell you why"], ["books", "480 boards, all open"], ["notes330", "Notes that tidy themselves"], ["sets250", "See which numbers can fit"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]]
 }
