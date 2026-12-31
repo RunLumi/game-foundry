@@ -1,92 +1,45 @@
-extends SceneTree
-## Undo returns the exact state (QA checklist G4) on the real scene: 1,000 random
-## taps, each one undone through the Undo button, with the full game state compared
-## after every undo. Boards are random, starting positions vary (some correct stars
-## committed, never enough to finish the board), so no tap here can complete a board.
-## A completing tap also unlocks the next board, and Undo does not re-lock it; that
-## case is outside this test (see "Known gap (G4)" in DESIGN.md).
-const Factory = preload("res://scripts/level_factory.gd")
-const Progress = preload("res://scripts/progress.gd")
-const HintLog = preload("res://scripts/hint_log.gd")
+extends "res://tests/base.gd"
+## Undo returns the exact state (QA checklist G4) on the real scene: 1,000 random taps, hints and
+## restarts on random boards of all books, each undone through the Undo button, with the full game
+## state compared after every undo.
 const MOVES := 1000
 const MOVES_PER_BOARD := 40
-var checks: int = 0
-var failures: int = 0
 
 
-func expect(ok: bool, message: String) -> void:
-    checks += 1
-    if not ok:
-        failures += 1
-        push_error("FAIL: " + message)
+func _snapshot(g: Node) -> String:
+	return JSON.stringify({"state": g.state, "history": g.history.size()})
 
 
-func _initialize() -> void:
-    var watchdog := create_timer(120.0)
-    watchdog.timeout.connect(func() -> void:
-        push_error("undo fuzz watchdog")
-        quit(1))
-    call_deferred("_run")
-
-
-func _clean() -> void:
-    HintLog.clear_all()
-    if FileAccess.file_exists(Progress.FILE_PATH):
-        DirAccess.remove_absolute(ProjectSettings.globalize_path(Progress.FILE_PATH))
-
-
-## Everything a tap can change: the saved state and the undo depth.
-func _snapshot(scene: Node) -> String:
-    return JSON.stringify({"state": scene.state, "history": scene.history.size()})
-
-
-func _run() -> void:
-    _clean()
-    var rng := RandomNumberGenerator.new()
-    rng.seed = 20261129
-    var scene: Node = load("res://scenes/main.tscn").instantiate()
-    root.add_child(scene)
-    for i in range(4):
-        await process_frame
-
-    var cells: int = int(scene.level["size"]) * int(scene.level["size"])
-    var moves := 0
-    var changed := 0
-    var mismatches := 0
-    while moves < MOVES:
-        # New board and a random starting position, reached through the real moves.
-        var board: int = rng.randi_range(0, Factory.COUNT - 1)
-        Progress.set_level(scene.state, board)
-        scene._load_level()
-        var solution: Array = Factory.reference_stars(board)
-        var commit: int = rng.randi_range(0, solution.size() - 2)
-        scene._restart()
-        for k in range(commit):
-            scene._set_entry(int(solution[k]), 1)
-
-        for step in range(MOVES_PER_BOARD):
-            var index: int = rng.randi_range(0, cells - 1)
-            var before: String = _snapshot(scene)
-            scene._tap(index)
-            if _snapshot(scene) != before:
-                changed += 1
-            scene.undo_button.pressed.emit()
-            if _snapshot(scene) != before:
-                mismatches += 1
-                if mismatches <= 5:
-                    push_error("FAIL: undo did not restore board %d after a tap on cell %d" % [board + 1, index])
-            moves += 1
-            if moves % 10 == 0:
-                await process_frame
-            if moves >= MOVES:
-                break
-
-    expect(moves == MOVES, "%d random taps were made and undone" % moves)
-    expect(changed == MOVES, "every random tap changed the board (%d of %d)" % [changed, MOVES])
-    expect(mismatches == 0, "undo restored the exact state every time (%d mismatches)" % mismatches)
-
-    scene.queue_free()
-    await process_frame
-    _clean()
-    print("Star Atlas undo fuzz: %d checks, %d failures, %d moves" % [checks, failures, moves])
-    quit(1 if failures > 0 else 0)
+func run() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261129
+	var g := await open_game()
+	var moves := 0
+	var changed := 0
+	var mismatches := 0
+	while moves < MOVES:
+		g.open_board(rng.randi_range(0, Boards.COUNT - 1))
+		g._restart()
+		for k in rng.randi_range(0, g.solution.size() - 2):
+			g._set_entry(g.solution[k], 1)
+		for step in MOVES_PER_BOARD:
+			var before := _snapshot(g)
+			var kind := rng.randi_range(0, 9)
+			if kind == 0 and not g.is_solved():
+				g._hint()
+				g._hint()
+			elif kind == 1 and g.state["entries"] != Rules.blank(g.level):
+				g._restart()
+			else:
+				g._tap(rng.randi_range(0, g.cells.size() - 1))
+			if _snapshot(g) != before:
+				changed += 1
+			g.undo_button.pressed.emit()
+			if _snapshot(g) != before:
+				mismatches += 1
+			moves += 1
+			if moves % 20 == 0:
+				await process_frame
+	expect(moves == MOVES and changed == MOVES, "every one of %d moves changed the board (%d)" % [moves, changed])
+	expect(mismatches == 0, "Undo restored the exact state every time (%d misses)" % mismatches)
+	await close_game(g)

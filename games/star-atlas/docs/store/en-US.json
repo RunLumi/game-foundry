@@ -1,32 +1,39 @@
 {
   "schema_version": 1,
   "game_slug": "star-atlas",
-  "source_commit": "5dc8efa8",
-  "source_note": "Listing master drafted from the current build's README, design notes and scripts; describes only implemented behavior.",
+  "source_commit": "pending",
+  "source_note": "Describes only behavior in version 1.1.0 (10).",
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Star Atlas: Star Placement",
-    "subtitle": "Star placement puzzles",
-    "description": "Place stars on the grid so that every row, every column and every labelled region holds exactly one star, and no two stars touch, even diagonally.\n\nTap a square to cycle star, dot and blank; dots are notes for squares you have ruled out.\n\n100 original boards, from 5×5 up to 8×8, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "stars,regions,rows,columns,logic,grid,constellation,puzzle",
+    "name": "Star Atlas: Queens Puzzle",
+    "subtitle": "No Ads, Offline, No Guessing",
+    "description": "The Queens puzzle on a hand-colored star chart. Put one queen in every row, every column and every color. Queens never touch, not even at a corner. Finish the board and night falls: every queen becomes a star, and a line joins them into a constellation.\n\nNEVER A GUESS\n• 500 boards in five books: Mixed, Easy, Medium, Hard and Expert, from 5×5 to 9×9\n• Every board has exactly one solution, and logic alone finds it\n• Every board is open from the start. Go straight to Hard if you like\n• Play as many as you want. There is no daily limit\n\nHINTS THAT EXPLAIN\n• The light bulb shows where to look and says why. Press again and it makes the step\n• Undo takes back every change, even starting again\n\nA BOARD FOR EVERY DAY\n• Easy on Monday, a little harder through the week, Expert on Sunday\n\nEASY ON THE HAND AND THE EYE\n• Tap once for a cross, twice for a queen, or draw a finger across squares to cross out several\n• \"Cross out for me\" marks every square that a queen rules out\n• High contrast adds a pattern to the colors. Larger text, Reduce motion, and switches for sound and vibration\n• Two queens that clash are joined by a jagged line, and one sentence says why\n\nNo timer, no lives, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "crown,game,star battle,logic,region,color,grid,brain,daily,sudoku,adults,wifi,relax,teaser",
     "support_url": "https://runlumi.app/games/star-atlas/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "New players are shown how to begin with three short tips on the first board. When two stars clash, both are ringed and the message says exactly why: the same row, column or region, or touching. A Hint now names a real reason when the rules force a star. Each solved board draws its own constellation, joining its stars in gold. The new Atlas lists every round by chapter, so you can open any round you have reached in one tap."
+    "release_notes": "• New look: a hand-colored star chart with crowns. When a board is solved, night falls and the queens become stars.\n• 400 new boards, 500 in all, up to 9×9, and a new board for every day.\n• No board needs a guess any more. Ten older boards that did were replaced.\n• Hints now give the reason for every step.\n• Every board is open from the start.\n• Draw a finger across squares to cross out several.\n• The game now speaks 76 languages.",
+    "promotional_text": "One queen in every row, column and color. 500 boards that never need a guess, hints that tell you why, and a new board every day. No timer, no ads.",
+    "review_items": {
+      "purpose": "Star Atlas is an original, offline logic puzzle for adults with the classic one-star Star Battle rules, also known as the Queens puzzle. The player puts one queen in every row, column and colored region; queens never touch. 500 original boards in five books and 371 boards for the days, all with one solution that logic alone finds. What sets it apart: every hint explains the reasoning and lights only the squares it is about, every board is open from the start, and a solved board turns into a night sky in which the queens become the stars of a constellation. No ads, purchases or timers.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready. Tap a square for a cross (a note), tap again for a queen, and again to clear it, or draw a finger across squares to cross out several. The light bulb gives a hint and its reason, ? explains every sign. The row of stars above the board opens the five books. The menu has Today's board, settings and 76 languages. Progress is saved on the device only.",
+      "material": "not applicable. All boards and art are original to this app; Star Battle / Queens is a generic puzzle type."
+    }
   },
   "google_play": {
-    "title": "Star Atlas",
-    "short_description": "Place one star per row, column and region, never touching.",
-    "full_description": "Place stars on the grid so that every row, every column and every labelled region holds exactly one star, and no two stars touch, even diagonally.\n\nTap a square to cycle star, dot and blank; dots are notes for squares you have ruled out.\n\n100 original boards, from 5×5 up to 8×8, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Star Atlas: Queens Puzzle",
+    "short_description": "One queen per row, column and color. 500 boards, no guessing, offline, no ads.",
+    "full_description": "The Queens puzzle on a hand-colored star chart. Put one queen in every row, every column and every color. Queens never touch, not even at a corner. Finish the board and night falls: every queen becomes a star, and a line joins them into a constellation.\n\nNEVER A GUESS\n• 500 boards in five books: Mixed, Easy, Medium, Hard and Expert, from 5×5 to 9×9\n• Every board has exactly one solution, and logic alone finds it\n• Every board is open from the start. Go straight to Hard if you like\n• Play as many as you want. There is no daily limit\n\nHINTS THAT EXPLAIN\n• The light bulb shows where to look and says why. Press again and it makes the step\n• Undo takes back every change, even starting again\n\nA BOARD FOR EVERY DAY\n• Easy on Monday, a little harder through the week, Expert on Sunday\n\nEASY ON THE HAND AND THE EYE\n• Tap once for a cross, twice for a queen, or draw a finger across squares to cross out several\n• \"Cross out for me\" marks every square that a queen rules out\n• High contrast adds a pattern to the colors. Larger text, Reduce motion, and switches for sound and vibration\n• Two queens that clash are joined by a jagged line, and one sentence says why\n\nNo timer, no lives, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/star-atlas/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "support_email": "hi@mosselora.com",
+    "release_notes": "• New look: a hand-colored star chart with crowns. When a board is solved, night falls and the queens become stars.\n• 400 new boards, 500 in all, up to 9×9, and a new board for every day.\n• No board needs a guess any more. Ten older boards that did were replaced.\n• Hints now give the reason for every step.\n• Every board is open from the start.\n• Draw a finger across squares to cross out several.\n• The game now speaks 76 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.staratlas",
     "package_id": "com.streamentry.staratlas",
-    "version_name": "1.0.2",
-    "version_code": 9,
+    "version_name": "1.1.0",
+    "version_code": 10,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",

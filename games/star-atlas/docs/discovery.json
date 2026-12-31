@@ -2,29 +2,30 @@
   "schema_version": 1,
   "game_slug": "star-atlas",
   "stage": "draft",
-  "player_job": "Place one star per row, column and labelled region with no stars touching even diagonally across 100 original 5x5-8x8 boards, offline with no ads or timer.",
-  "distinctness": "Our standalone Star Battle placement logic puzzle; differs from Quiet Camp (tents beside trees) and Nurikabe Bay (islands and sea). Draws a gold constellation joining solved stars, rings clashes with plain-word explanations, provides reason-giving hints and includes a chapter Atlas; no competitor names or assets used.",
-  "stop_test": "If 28 days after the next store update is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'star battle puzzles' in the iTunes Search API, stop investing in this intent and revisit.",
+  "player_job": "Solve Queens puzzles (one queen per row, column and color, never touching) of a chosen difficulty without ever having to guess, offline, without ads.",
+  "distinctness": "Our only Queens / Star Battle game. Every hint gives its reason and lights only what it is about; every board is proven solvable by five named reasons; every board is open; a solved board turns into a night sky. No competitor names or assets used.",
+  "stop_test": "Outside the U.S. App Store top 20 for 'queens puzzle no ads' and the top 50 for 'queens puzzle' (iTunes Search API) 30 days after 1.1.0 is live: stop investing in this intent.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "star battle puzzles",
+      "primary_query": "queens puzzle",
       "secondary_queries": [
-        "star placement logic",
-        "star battle offline",
-        "constellation grid puzzle"
+        "queens puzzle no ads",
+        "queens game",
+        "star battle",
+        "queens puzzle offline"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "status": "observed",
+        "source": "https://itunes.apple.com/search?term=queens%20puzzle&entity=software&country=us&limit=200",
+        "observed_on": "2026-12-31",
+        "metric": "U.S. results; rating counts of the top ten (competition, not demand)",
+        "value": 188,
+        "coverage": "iTunes Search API approximates App Store order; Apple search hints suggest 'queens puzzle' and 'queens puzzle game'; no search volume",
+        "competitor_audit": "docs/research/aso-daily/20261231b.md",
+        "gap": "several solutions, hints without reasons, daily limits, ads"
       },
       "metadata_file": "games/star-atlas/docs/store/en-US.json",
       "native_review": {
@@ -37,20 +38,22 @@
       "platform": "google_play",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "star battle puzzles",
+      "primary_query": "queens puzzle",
       "secondary_queries": [
-        "star placement logic",
-        "star battle offline"
+        "queens puzzle no ads",
+        "queens game",
+        "star battle",
+        "queens puzzle offline"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "status": "observed",
+        "source": "https://play.google.com/store/search?q=queens%20puzzle&c=apps&hl=en_US&gl=US",
+        "observed_on": "2026-12-31",
+        "metric": "first results page",
+        "value": 30,
+        "coverage": "not signed in; order only",
+        "competitor_audit": "docs/research/aso-daily/20261231b.md",
+        "gap": "we have no Google Play app yet"
       },
       "metadata_file": "games/star-atlas/docs/store/en-US.json",
       "native_review": {
@@ -67,9 +70,9 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py"
     },
     {
-      "claim": "100 original Star Battle boards with clash rings, deduction hints, constellation finish, chapter Atlas, high contrast and safe-area layout",
+      "claim": "500 boards in five books, one solution each, never a guess; hints with reasons; a board for every day; every board open; strokes; small crosses; 76 languages",
       "build_evidence": "games/star-atlas/scripts/",
-      "test_evidence": "games/star-atlas/tests/test_rules.gd, test_levels.gd, test_clash.gd, test_deduce.gd, test_constellation.gd, test_atlas.gd, test_region_letters.gd, test_contrast.gd, test_text_size.gd, test_safe_area.gd"
+      "test_evidence": "games/star-atlas/tests/test_logic.gd, test_rules.gd, test_hint_flow.gd, test_daily.gd, test_books.gd, test_scene.gd, test_long_lines.gd, test_locales.gd"
     }
   ],
   "web": {
