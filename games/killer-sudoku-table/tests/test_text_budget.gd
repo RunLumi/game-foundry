@@ -1,10 +1,10 @@
 extends SceneTree
 ## Play-first text budget at 414 x 896 with sheets closed: the play screen shows
-## the title, one board label, one status line of at most 10 words, and button labels.
+## the name of the book, one board label, one status line of at most 10 words, and button labels.
 ## No other instruction text. Checked on the first launch (with the coach), mid-board,
 ## with a hint, in notes mode, with a wrong number flagged, and after solving.
 const STATUS_MAX := 10
-const ALLOWED := ["Killer Sudoku Table"]
+const ALLOWED := ["Cages", "Expert", "Dots", "Operators"]
 var checks := 0
 var failures := 0
 
@@ -65,7 +65,7 @@ func _run() -> void:
 	for i in 5:
 		await process_frame
 	_audit(scene, "first board (coach)")
-	for mode in ["mid", "hint", "notes", "wrong", "win"]:
+	for mode in ["mid", "hint", "notes", "wrong", "win", "expert_start", "expert_hint", "expert_ruler", "expert_sets"]:
 		scene.qa_mode(mode)
 		for i in 3:
 			await process_frame

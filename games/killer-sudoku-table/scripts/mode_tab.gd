@@ -32,7 +32,7 @@ func fit() -> void:
 
 
 func _draw() -> void:
-	var ink := P.ON_VIOLET if open else P.INK
+	var ink := P.ON_PEN if open else P.INK
 	if signed:
 		var x := (size.x - _text_width() - SIDE - 7.0) / 2.0
 		Icons.draw(self, "tab_" + kind, Rect2(Vector2(x, (size.y - SIDE) / 2.0), Vector2(SIDE, SIDE)), icon_font, ink, ink)

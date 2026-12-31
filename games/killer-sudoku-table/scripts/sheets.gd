@@ -9,6 +9,7 @@ const P = preload("res://scripts/palette.gd")
 const M = preload("res://scripts/modes.gd")
 const Look = preload("res://scripts/kit/skin.gd")
 const Feedback = preload("res://scripts/kit/feedback.gd")
+const Display = preload("res://scripts/kit/display.gd")
 const Icons = preload("res://scripts/icons.gd")
 const Daily = preload("res://scripts/daily.gd")
 const Milestones = preload("res://scripts/milestones.gd")
@@ -25,7 +26,7 @@ class Art extends Control:
 	var font: Font = null
 
 	func _draw() -> void:
-		Icons.draw(self, kind, Rect2(Vector2.ZERO, size), font, P.INK, P.VIOLET)
+		Icons.draw(self, kind, Rect2(Vector2.ZERO, size), font, P.INK, P.PEN)
 
 
 ## A journey button: the board number, a tick when solved, a heavier frame on the open board.
@@ -35,9 +36,9 @@ class BoardBtn extends Button:
 
 	func _draw() -> void:
 		if done:
-			Icons.draw(self, "done", Rect2(Vector2(size.x - 20, 2), Vector2(18, 18)), null, P.INK, P.VIOLET)
+			Icons.draw(self, "done", Rect2(Vector2(size.x - 20, 2), Vector2(18, 18)), null, P.INK, P.PEN)
 		if current:
-			draw_rect(Rect2(Vector2(3, 3), size - Vector2(6, 6)), P.VIOLET_DEEP, false, 2.5)
+			draw_rect(Rect2(Vector2(3, 3), size - Vector2(6, 6)), P.PEN_DEEP, false, 2.5)
 
 
 func _init(h) -> void:
@@ -102,9 +103,9 @@ func _button(parent: Node, text: String, cb: Callable, primary: bool = false) ->
 		# Long translations wrap onto a second line instead of widening the sheet.
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		Look.dress(b, {"normal": Look.key(P.PAPER_DEEP, 12, P.INK_SOFT, 3),
-			"hover": Look.key(P.CELL, 12, P.INK, 3), "pressed": Look.box(P.VIOLET, 12, P.VIOLET_DEEP, 1),
+			"hover": Look.key(P.CELL, 12, P.INK, 3), "pressed": Look.box(P.PEN, 12, P.PEN_DEEP, 1),
 			"focus": Look.focus_ring(P.INK, 12), "ink": P.INK}, host.f_ui_bold, 18)
-		b.add_theme_color_override("font_pressed_color", P.ON_VIOLET)
+		b.add_theme_color_override("font_pressed_color", P.ON_PEN)
 	b.pressed.connect(func() -> void:
 		host.motion.press(b)
 		cb.call())
@@ -166,10 +167,12 @@ func open_help() -> void:
 			_text(v, I18n.t("No dot means neither is true. That is a clue too."))
 			_text(v, I18n.t("1 and 2 can have either dot, because both rules are true."))
 		"ops":
-			_step(v, 2, I18n.t("Each dashed group makes its corner number with the sign beside it. No repeats inside a group."), _art("step_ops", Vector2(230, 64)))
+			_step(v, 2, I18n.t("Each piece of wood makes its corner number with the sign beside it. No repeats inside a piece."), _art("step_ops", Vector2(230, 64)))
 			_text(v, I18n.t("Groups with − or ÷ have two squares, in either order."))
 		_:
-			_step(v, 2, I18n.t("Each dashed group adds up to the small number in its corner. No repeats inside a group."), _art("step_cage", Vector2(220, 88)))
+			_step(v, 2, I18n.t("Each piece of wood is a cage. Its squares add up to the small number in its corner, with no repeats."), _art("step_cage", Vector2(220, 88)))
+			if host.mode == "expert":
+				_text(v, I18n.t("Every row, column and box adds up to 45. Draw along one: whole cages are taken away, and what is left belongs to the framed squares."))
 	_step(v, 3, I18n.t("Tap a square, then a number. Notes lets you pencil in maybes."), _art("step_tap", Vector2(220, 70)))
 	_heading(v, I18n.t("Key"))
 	match host.mode:
@@ -178,18 +181,22 @@ func open_help() -> void:
 			_key(v, _art("black_dot", Vector2(56, 56)), I18n.t("Black dot: one number is double the other"))
 			_key(v, _art("given", Vector2(56, 56)), I18n.t("Shaded square: a number you start with"))
 		"ops":
-			_key(v, _art("op_cage", Vector2(56, 56)), I18n.t("Dashed outline: a group, its number and its sign"))
+			_key(v, _art("op_cage", Vector2(56, 56)), I18n.t("Piece of wood: a cage, its number and its sign"))
 		_:
-			_key(v, _art("cage", Vector2(56, 56)), I18n.t("Dashed outline with a number: a group and its total"))
+			_key(v, _art("cage", Vector2(56, 56)), I18n.t("Piece of wood with a number: a cage and its total"))
 	_key(v, _art("selected", Vector2(56, 56)), I18n.t("Yellow square with a heavy frame: the one you are on"))
 	_key(v, _art("peers", Vector2(56, 56)), I18n.t("Tinted row, column and box of that square"))
 	_key(v, _art("same", Vector2(56, 56)), I18n.t("Ring: another square with the same number"))
 	_key(v, _art("notes", Vector2(56, 56)), I18n.t("Small numbers: your pencil notes"))
 	_key(v, _art("wrong", Vector2(56, 56)), I18n.t("Slash and red: a number that does not fit (Check as I go)"))
 	_key(v, _art("hint", Vector2(56, 56)), I18n.t("Double frame with lit squares: where the hint points"))
+	if host.mode == "expert":
+		_key(v, _art("crossed", Vector2(56, 56)), I18n.t("Red crossed numbers: a hint shows they cannot go there"))
 	_key(v, _art("bulb", Vector2(56, 56)), I18n.t("Hint: lights the next square. Tap again to fill it"))
 	if host.mode != "dots":
-		_key(v, _art("cage", Vector2(56, 56)), I18n.t("Cage sums: the number sets that still fit the cage you are on"))
+		_key(v, _art("sets", Vector2(56, 56)), I18n.t("Number sets that fit the cage you are on. Tap one to cross it out"))
+		_key(v, _art("key_out", Vector2(56, 56)), I18n.t("Short stroke on a key: that number is in no open set"))
+		_key(v, _art("polished", Vector2(56, 56)), I18n.t("Brass edge: the cage is full and adds up"))
 	_key(v, _art("pencil", Vector2(56, 56)), I18n.t("Notes: numbers go in as pencil notes while it is on"))
 	_key(v, _art("undo", Vector2(56, 56)), I18n.t("Undo and Redo: step back and forward through your moves"))
 	_key(v, _art("erase", Vector2(56, 56)), I18n.t("Erase: clears the number and notes in the square"))
@@ -206,7 +213,7 @@ func _step(v: VBoxContainer, n: int, text: String, art: Control) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	v.add_child(row)
-	var num := Look.label(row, str(n), host.f_num, 30, P.VIOLET)
+	var num := Look.label(row, str(n), host.f_num, 30, P.PEN)
 	num.custom_minimum_size.x = 22
 	num.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	num.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -280,7 +287,7 @@ func _spoken_names(v: Control) -> void:
 func _journey_solved(m: String) -> int:
 	var n := 0
 	for k in host.solved_in(m):
-		if int(k) <= M.COUNT:
+		if int(k) <= M.count_of(m):
 			n += 1
 	return n
 
@@ -304,7 +311,7 @@ func _switch(node_name: String, text: String, on: bool, cb: Callable) -> CheckBu
 	b.custom_minimum_size.y = 48
 	# Long labels wrap instead of pushing the sheet off screen; the kit's switches wrap too.
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	Look.dress_switch(b, P.VIOLET, Color("#8F8C84"), P.CELL)
+	Look.dress_switch(b, P.PEN, Color("#8F8C84"), P.CELL)
 	b.toggled.connect(cb)
 	return b
 
@@ -320,7 +327,7 @@ func _language_label() -> String:
 ## Picking one rebuilds the screen in that language and reopens the menu.
 func open_languages() -> void:
 	help_return = host.menu_btn
-	I18n.attach_fallbacks([host.f_ui, host.f_ui_bold, host.f_title, host.f_num], true)
+	I18n.attach_fallbacks([host.f_ui, host.f_ui_bold, host.f_title], true)
 	var v := _sheet(true, 0.8, 760.0)
 	v.name = "LanguageSheet"
 	_heading(v, I18n.t("Language"), 28)
@@ -346,10 +353,10 @@ func _choice(v: Control, text: String, on: bool, code: String) -> Button:
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	var fill := P.HILITE_SOFT if on else P.PAPER_DEEP
-	Look.dress(b, {"normal": Look.key(fill, 12, P.VIOLET_DEEP if on else P.INK_SOFT, 3),
-		"hover": Look.key(fill.lightened(0.08), 12, P.INK, 3), "pressed": Look.box(P.VIOLET, 12, P.VIOLET_DEEP, 1),
+	Look.dress(b, {"normal": Look.key(fill, 12, P.PEN_DEEP if on else P.INK_SOFT, 3),
+		"hover": Look.key(fill.lightened(0.08), 12, P.INK, 3), "pressed": Look.box(P.PEN, 12, P.PEN_DEEP, 1),
 		"focus": Look.focus_ring(P.INK, 12), "ink": P.INK}, host.f_ui_bold, 18)
-	b.add_theme_color_override("font_pressed_color", P.ON_VIOLET)
+	b.add_theme_color_override("font_pressed_color", P.ON_PEN)
 	b.pressed.connect(func() -> void:
 		host.motion.press(b)
 		if on:
@@ -362,10 +369,10 @@ func _choice(v: Control, text: String, on: bool, code: String) -> Button:
 
 
 # ── journey picker ──────────────────────────────────────────────────────────
-func open_boards(m: String = "") -> void:
+func open_boards(m: String = "", tier: int = -1) -> void:
 	if m == "":
 		m = host.mode
-	help_return = host.menu_btn
+	help_return = host.books_btn
 	var v := _sheet(true, 0.86, 720.0)
 	_heading(v, I18n.t("Journey"), 28)
 	var tabs := {}
@@ -375,16 +382,23 @@ func open_boards(m: String = "") -> void:
 		_today_button(v)
 	# Straight back to where the player stopped in this mode.
 	_button(v, M.label(m, host.board_in(m)), func() -> void: host.open_mode(m), m != "cages")
-	Look.label(v, I18n.t("Solved %d of %d") % [_journey_solved(m), M.COUNT], host.f_ui_bold, 18, P.INK_SOFT)
+	Look.label(v, I18n.t("Solved %d of %d") % [_journey_solved(m), M.count_of(m)], host.f_ui_bold, 18, P.INK_SOFT)
 	var badges := Milestones.badges_text(M.TOTAL)
 	if badges != "":
 		_text(v, badges, 18, P.INK_SOFT)
 	var goal := Milestones.next_text(M.TOTAL)
 	if goal != "":
 		_text(v, goal, 18, P.INK_SOFT)
-	var ends: Array = [12, 24, 36, J.COUNT] if m == "cages" else M.TIER_ENDS
+	var ends := M.ends_of(m)
 	var from := 1
+	if tier < 0:
+		tier = M.diff_of(m, host.board_in(m))
 	for t in ends.size():
+		if m == "expert" and t != tier:
+			# A hundred boards to a part: only the open part is laid out.
+			_button(v, "%s · %d–%d" % [I18n.t(R.DIFFS[t]), from, ends[t]], func() -> void: open_boards(m, t))
+			from = ends[t] + 1
+			continue
 		_heading(v, I18n.t(R.DIFFS[t]) if t < 3 else I18n.t("More boards"), 20)
 		_board_grid(v, range(from, ends[t] + 1), m)
 		from = ends[t] + 1
@@ -402,7 +416,7 @@ func _today_button(v: VBoxContainer) -> void:
 	b.accessibility_description = I18n.t("Plays the same board as everyone today. Does not change your journey.")
 	if done:
 		b.draw.connect(func() -> void:
-			Icons.draw(b, "done", Rect2(Vector2(b.size.x - 30, 8), Vector2(18, 18)), null, P.ON_VIOLET, P.ON_VIOLET))
+			Icons.draw(b, "done", Rect2(Vector2(b.size.x - 30, 8), Vector2(18, 18)), null, P.ON_PEN, P.ON_PEN))
 	b.pressed.connect(func() -> void:
 		host.motion.press(b)
 		host.open_daily())
@@ -412,7 +426,8 @@ func _today_button(v: VBoxContainer) -> void:
 
 func _board_grid(v: VBoxContainer, numbers: Array, m: String) -> void:
 	var grid := GridContainer.new()
-	grid.columns = 6
+	# Three figures need more room with Larger text.
+	grid.columns = 6 if numbers[-1] <= 99 else (4 if Display.large_text else 5)
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
 	v.add_child(grid)
@@ -427,10 +442,10 @@ func _board_grid(v: VBoxContainer, numbers: Array, m: String) -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.done = solved_board
 		b.current = m == host.mode and n == host.board_no and not host.daily_mode
-		Look.dress(b, {"normal": Look.key(P.CELL if not b.done else P.VIOLET_TINT, 10, P.INK_SOFT, 3),
-			"hover": Look.key(P.HILITE_SOFT, 10, P.INK, 3), "pressed": Look.box(P.VIOLET, 10, P.VIOLET_DEEP, 1),
+		Look.dress(b, {"normal": Look.key(P.CELL if not b.done else P.PEN_TINT, 10, P.INK_SOFT, 3),
+			"hover": Look.key(P.HILITE_SOFT, 10, P.INK, 3), "pressed": Look.box(P.PEN, 10, P.PEN_DEEP, 1),
 			"focus": Look.focus_ring(P.INK, 10), "ink": P.INK}, host.f_num, 20)
-		b.add_theme_color_override("font_pressed_color", P.ON_VIOLET)
+		b.add_theme_color_override("font_pressed_color", P.ON_PEN)
 		b.pressed.connect(func() -> void:
 			host.motion.press(b)
 			# The board already on screen just comes back, with its undo.
@@ -455,7 +470,7 @@ func show_solved() -> void:
 	var title := Look.label(v, heading, host.f_title, 28, P.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
 	title.accessibility_name = title.text
 	var sub_text := (I18n.t("Today · %s") % I18n.t(R.DIFFS[1])) if daily \
-		else I18n.t("%s · %d of %d solved") % [M.diff_name(host.mode, host.board_no), _journey_solved(host.mode), M.COUNT]
+		else I18n.t("%s · %d of %d solved") % [M.diff_name(host.mode, host.board_no), _journey_solved(host.mode), M.count_of(host.mode)]
 	var sub := Look.label(v, sub_text, host.f_ui_bold, 18, P.INK_SOFT, HORIZONTAL_ALIGNMENT_CENTER, true)
 	sub.accessibility_name = sub.text
 	if host.solve_note != "":
@@ -473,5 +488,5 @@ func show_solved() -> void:
 	_button(v, I18n.t("Boards"), func() -> void: open_boards())
 	_button(v, I18n.t("View the board"), _close_and_return)
 	if not host.motion.reduced_motion:
-		host.motion.celebrate(host.fx_layer, host.board.get_global_rect().get_center(), [P.VIOLET, P.HILITE, P.INK, P.CELL])
+		host.motion.celebrate(host.fx_layer, host.board.get_global_rect().get_center(), [P.PEN, P.HILITE, P.INK, P.CELL])
 	Feedback.play("solve", host)
