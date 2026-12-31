@@ -8,7 +8,7 @@ Two-player six-card cribbage against a local computer. Race to 121. Choose two c
 ## Code
 - `scripts/main.gd` state and flow · `rules.gd` pegging and counting · `thinking.gd` how the computer throws and plays, also the hint · `count_lines.gd` a hand's points as lines · `last_hand.gd` and `last_hand_sheet.gd` your throw among the 15 possible ones · `saves.gd` the save file and its checks · `talk.gd` the status line and the reasons.
 - `table.gd` places of the cards · `board.gd` the peg board · `hud.gd` everything around them · `sheets.gd` "?", menu, languages, end of a match · `marks.gd` icons drawn as shapes.
-- `i18n.gd`, `language.gd`, `i18n/ui/*.json`: 76 languages. After a text change: `python3 tools/i18n_build.py`, then `tools/make_cjk_fonts.py`.
+- `i18n.gd`, `language.gd`, `i18n/ui/*.json`: 75 languages. After a text change: `python3 tools/i18n_build.py`, then `tools/make_cjk_fonts.py`.
 - `tools/crib_table.py` works out what two cards are worth in the crib. `tools/make_header.py` makes the store header.
 - `scripts/kit/`, `scripts/foundry/`, `scripts/telemetry/`, `addons/`: vendored; edit in `shared/`.
 - QA states: see `scripts/qa_hooks.gd`.

@@ -8,7 +8,7 @@ Air hockey on a wooden pier. The mallets are puffins seen from above. For one pl
 - Put a finger on the table and your puffin follows it. Lift it and everything waits, in the middle of a rally if need be; an unfinished game is there after a restart.
 - Every goal leaves a chalk line; Replay shows the last seconds slowly.
 - Three puck speeds, games to 3, 5 or 7 goals, a helping hand for either side.
-- Larger text, high contrast, reduce motion, day and dusk, backup as text. 37 languages in the game; all but English are machine drafts, native review pending.
+- Larger text, high contrast, reduce motion, day and dusk, backup as text. 36 languages in the game; all but English are machine drafts, native review pending.
 
 ## Rules in short
 Knock the puck into the far goal and guard your own. The side that conceded gets the puck. Nobody leaves their own half. First to the chosen number of goals wins.

@@ -5,7 +5,7 @@ A calm puzzle about sums, for adults 40+ (Godot 4.7.2). Every stone is the sum o
 - **Journey:** 200 pyramids with four stones along the bottom, in 20 chapters. You fill the bottom row and the stones above add up as you go.
 - **Big pyramids:** 60 pyramids, five or six stones wide, where you write on every stone. Three sure steps finish each of them.
 - **Quarry map:** each chapter is a pyramid built from the puzzles you have solved.
-- **Today's board**, hints with a reason, undo, 37 languages, Larger text, High contrast, Reduce motion.
+- **Today's board**, hints with a reason, undo, 36 languages, Larger text, High contrast, Reduce motion.
 - Plays offline. No ads, purchases or account. First-party anonymous usage statistics with a switch in the Menu.
 
 Demand, age fit and the translations are **not validated**. See [DESIGN.md](DESIGN.md) and [docs/store/STORE.md](docs/store/STORE.md).

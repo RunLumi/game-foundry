@@ -61,7 +61,7 @@
       "test_evidence": "tests/test_scene.gd"
     },
     {
-      "claim": "37 languages",
+      "claim": "36 languages",
       "build_evidence": "scripts/i18n.gd, i18n/ui",
       "test_evidence": "tests/test_locales.gd and test_locales_b.gd; native review pending"
     }

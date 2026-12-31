@@ -184,4 +184,4 @@ No game event is sent. The shared statistics count opens, sessions and active da
 Timers, energy, coins, advertisements, purchases, grades, rankings, shapes with holes or notches (the outline proof assumes convex papers), cutting on the swipe itself. Return reminders are not built. The share key of 1.0.2 is gone: a phone had no way to open a shared number. A web page with `?seed=N` still opens that shape.
 
 ## Not verified
-Real phones and tablets, VoiceOver and TalkBack, play by anyone aged 40+, native review of 75 languages.
+Real phones and tablets, VoiceOver and TalkBack, play by anyone aged 40+, native review of 74 languages.

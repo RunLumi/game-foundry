@@ -75,7 +75,7 @@
       "test_evidence": "games/codeword-press/tests/test_puzzles.gd, tests/test_hints.gd, tests/test_rules.gd"
     },
     {
-      "claim": "Menus in 76 languages; puzzles in English",
+      "claim": "Menus in 75 languages; puzzles in English",
       "build_evidence": "games/codeword-press/i18n/",
       "test_evidence": "games/codeword-press/tests/test_locales.gd"
     }

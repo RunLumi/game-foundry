@@ -88,7 +88,7 @@
       "test_evidence": "tests/test_count_out.gd"
     },
     {
-      "claim": "Game text in 76 languages (machine translations)",
+      "claim": "Game text in 75 languages (machine translations)",
       "build_evidence": "games/cribbage-table/i18n",
       "test_evidence": "tests/test_locales*.gd"
     }

@@ -1,6 +1,6 @@
 # Chess Puzzles Table
 
-Offline Godot 4.7.2 (GDScript) chess puzzles for adults 40+: 100 original puzzles (mate in one, mate in two, forks, king and pawn endings), 39 languages. Bundle `com.streamentry.chesspuzzlestable`. See DESIGN.md.
+Offline Godot 4.7.2 (GDScript) chess puzzles for adults 40+: 100 original puzzles (mate in one, mate in two, forks, king and pawn endings), 38 languages. Bundle `com.streamentry.chesspuzzlestable`. See DESIGN.md.
 
 ## Run and test
 ```
@@ -17,4 +17,4 @@ Standard chess rules for move generation (castling, en passant, promotion includ
 
 ## Tools
 - `python3 tools/kpk_table.py` rebuilds the ending table; `python3 tools/pick_endings.py` prints the 40 endings.
-- `python3 tools/i18n_extract.py`, `python3 tools/i18n_build.py` and `python3 tools/make_cjk_fonts.py` keep the 39 languages in step.
+- `python3 tools/i18n_extract.py`, `python3 tools/i18n_build.py` and `python3 tools/make_cjk_fonts.py` keep the 38 languages in step.

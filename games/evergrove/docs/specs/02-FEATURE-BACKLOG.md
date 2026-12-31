@@ -160,7 +160,7 @@
 
 ### EG-010 — Native-certified launch locale subset
 
-**State:** 30 complete draft catalogs; no native/device sign-off. **Type:** Release quality. **Risk:** Fewer initial markets; QA cost. **Evidence:** R3,U1,P2. **R/I/C/E:** 4/4/5/3; **illustrative score:** 26.7.
+**State:** 29 complete draft catalogs; no native/device sign-off. **Type:** Release quality. **Risk:** Fewer initial markets; QA cost. **Evidence:** R3,U1,P2. **R/I/C/E:** 4/4/5/3; **illustrative score:** 26.7.
 
 **Execution:** `Proposed`; **M5**; owner role **Localization Lead**; verification **`LOC-001`, `LOC-002`, `LOC-003`, `LOC-004`**; expected evidence `games/evergrove/docs/evidence/<SOURCE_SHA>/EG-010/verification.md` (**NOT COLLECTED**); **rollback/stop:** An enabled locale lacks native/technical/store signoff.
 
@@ -511,7 +511,7 @@
 | Forced ads, battle pass, loot boxes, subscriptions, hint currencies, lives/energy | Adds friction or coercion to the calm/respect promise. |
 | Daily streak loss, mandatory notifications, real-time crop waiting, expiring rewards | Artificial retention; penalizes absence and invites repetitive chores. |
 | Unsupervised procedural puzzle shipping | Mathematical validity and human fun are not interchangeable; require solver + human approval. |
-| Unvalidated 30-language launch or unverified 'AI/brain training' claims | Damages trust; localization needs native/device certification and medical claims need stronger evidence. |
+| Unvalidated 29-language launch or unverified 'AI/brain training' claims | Damages trust; localization needs native/device certification and medical claims need stronger evidence. |
 
 ## Definition of done for any feature
 

@@ -56,7 +56,7 @@ One person may hold several roles, but **native-language QA and matched human ob
 | **M2 — Physical device alpha** | One compact Android and one iPhone complete 12 streams; suspend/resume; recoverable save corruption/interruption matrix; safe areas and tap geometry; controlled network audit; zero open S0/S1 | P1 and P2 work |
 | **M3 — Core comprehension** | First-minute/visible-consequence UX tested with 8–12 **uncoached** representative participants; failures fixed or documented; puzzle calibration and hints reviewed | Replay, daily streams, social, paid expansions or retention systems |
 | **M4 — Matched-value experiment** | Preregistered puzzle-identical Living World vs Puzzle Only study; raw preference/recall/continuation and uncertainty; explicit continue/simplify/stop decision | Expanded ecological world, large content production or recurring live features |
-| **M5 — Launch architecture** | 2D vs 2.5D decision backed by device/player costs; Unicode shaping, text-size and accessibility review; **certified** launch-locale subset; final privacy/SDK audit | Claims about 30 production-ready languages |
+| **M5 — Launch architecture** | 2D vs 2.5D decision backed by device/player costs; Unicode shaping, text-size and accessibility review; **certified** launch-locale subset; final privacy/SDK audit | Claims about 29 production-ready languages |
 | **M6 — Commercial release slice** | Release candidate without research UI; signed distribution route, app-name review, store assets/disclosures, real price experiment and final S0/S1 audit | PC/tablet port, monetized content expansions without evidence |
 
 The gates are **sequential evidence requirements**, not calendar milestones. M1/M2 have not been independently verified. M3/M4/M5/M6 must not be marked complete by a successful .NET test.
@@ -165,7 +165,7 @@ The 8–12-person initial study is **formative**. Do not interpret 8/10 as a pre
 ## Region and script-specific shipping truth
 
 - Thirty draft locales are in the source; **zero per-locale native/editor/device certification records have been provided**. Use `Draft → Technical QA → Native QA → Store QA → Certified`.
-- A production locale is visible **only if Certified**; the raw catalog count is not permission to claim 30 high-quality launch languages.
+- A production locale is visible **only if Certified**; the raw catalog count is not permission to claim 29 high-quality launch languages.
 - `pt-PT` currently routes to `pt-BR`. This is **a documented fallback, not European Portuguese**. Require a sign-off decision to certify that fallback for PT users, add `pt-PT` translation, or explicitly avoid advertising it as supported.
 - The first puzzle now identifies endpoints by **blue waves and green sprout drawn from geometry**, rather than Latin S/G markers. This is a code change requiring actual Unity touch/contrast checks, not proof of full screen-reader support.
 - Correct RTL/Indic shaping still requires text-stack/font architecture, device screenshot matrix and native review.

@@ -56,7 +56,7 @@ Throw 2 → starter → play in turn (the computer's card turns up after 0.6 s) 
 
 **Layout until 1.0.2:** title row + Menu; **peg board** — a horizontal maple strip with two tracks of holes (render 121 as 4 visible segments of 30 + home, drawn in `_draw`), pegs as colored circles with white outline, current scores 40 pt beside each track; **opponent hand** (face-down `card_face`, fanned, small); **play area** — running count "Count 21" in a large maple disc, played cards overlapping left→right; crib pile and starter card; **your hand** — 4–6 `card_face` cards, 70×100 min, fanned with slight rotation; selected = lifted; **action key** (Discard to crib / Play / Go / Next count) brass-gold, 58 px; narration line.
 
-**Languages (1.1.0):** 76, machine drafts, native review pending; English is the reference. Lora and Nunito draw Latin, Cyrillic and Vietnamese; a bundled Lato Bold subset draws Greek and the rest of Latin Extended; Noto Sans SC/TC subsets draw Chinese; other scripts use device fonts. The menus mirror in Arabic, Hebrew, Persian and Urdu; the table keeps its sides.
+**Languages (1.1.0):** 75, machine drafts, native review pending; English is the reference. Lora and Nunito draw Latin, Cyrillic and Vietnamese; a bundled Lato Bold subset draws Greek and the rest of Latin Extended; Noto Sans SC/TC subsets draw Chinese; other scripts use device fonts. The menus mirror in Arabic, Hebrew, Persian and Urdu; the table keeps its sides.
 
 **Cards:** `card_face.gd` with `four_color` from the settings sheet ("Four-colour suits" switch, default off), CREAM paper, INK, red `#B3261E`.
 

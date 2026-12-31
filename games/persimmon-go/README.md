@@ -14,7 +14,7 @@ Go (Baduk, Weiqi) on a 9x9 board of persimmon lacquer, for adults who are curiou
 - `scripts/problems.gd`: the 60 positions and the solver that answers them. `tools/verify_problems.py` proves all 60 again with a separate full-board search in C (2 seconds). `tools/make_problems.py` made them; chapters 2 and 3 were then picked by hand from its output, so **do not run it with `--write`**: that would replace them.
 - `scripts/main.gd` flow; `screen.gd` builds the screen; `board.gd`, `board_art.gd`, `point.gd` the board; `tray.gd`, `bowl.gd`, `pip.gd` the tray; `game_flow.gd`, `count_flow.gd`, `position_play.gd` the three kinds of play; `sheets.gd`, `help_sheet.gd`, `position_shelf.gd` the sheets; `words.gd` every sentence; `save.gd` saved data and backup; `fit.gd` sizes.
 - `scripts/kit`, `scripts/foundry`, `scripts/telemetry`, `addons`: vendored. Do not edit here.
-- `i18n/ui/*.json`: 37 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_extract.py`, then `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …`.
+- `i18n/ui/*.json`: 36 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_extract.py`, then `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …`.
 
 ## Test
 ```bash

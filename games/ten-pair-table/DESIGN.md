@@ -107,4 +107,4 @@ Short, plain, adult. The status line holds at most 10 words ("Tiles left: 18", "
 - The live icon is unchanged: a live icon is replaced only by the owner. Seen at 1024 px it has thin white outlines at the foot of both tiles, which is worth a decision.
 
 ## Languages
-Game text in 76 languages (`scripts/i18n.gd`, `i18n/ui/*.json`, built by `tools/i18n_build.py`). All 75 translations are machine drafts, **native review pending**. Lora and Atkinson Hyperlegible draw Latin; the bundled Lato Bold subset adds the rest of Latin, Greek and Cyrillic; Noto Sans SC/TC subsets draw Chinese; other scripts use the device's own fonts. Arabic, Hebrew, Persian and Urdu mirror the page; the grid and sums stay left to right.
+Game text in 75 languages (`scripts/i18n.gd`, `i18n/ui/*.json`, built by `tools/i18n_build.py`). All 74 translations are machine drafts, **native review pending**. Lora and Atkinson Hyperlegible draw Latin; the bundled Lato Bold subset adds the rest of Latin, Greek and Cyrillic; Noto Sans SC/TC subsets draw Chinese; other scripts use the device's own fonts. Arabic, Hebrew, Persian and Urdu mirror the page; the grid and sums stay left to right.

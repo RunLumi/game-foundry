@@ -165,7 +165,7 @@ func _fonts() -> void:
 	# must come from one font, so these languages get others.
 	var lang := TranslationServer.get_locale().left(2)
 	var display := "res://fonts/GFSDidot-Greek.ttf" if lang == "el" else "res://fonts/PlayfairDisplay-Variable.ttf"
-	var plain := "res://fonts/Commissioner-Wide.ttf" if lang in ["el", "vi", "uk"] else "res://fonts/Jost-Variable.ttf"
+	var plain := "res://fonts/Commissioner-Wide.ttf" if lang in ["el", "uk"] else "res://fonts/Jost-Variable.ttf"
 	f_title = Look.font(display, 700, {}, {"lnum": 1})
 	f_num = Look.font("res://fonts/PlayfairDisplay-Variable.ttf", 700, {}, {"lnum": 1, "tnum": 1})
 	f_ui = Look.font(plain, 500)

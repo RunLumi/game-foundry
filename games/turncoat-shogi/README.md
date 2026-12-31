@@ -9,7 +9,7 @@ Shogi (Japanese chess) for people who like chess and do not read Japanese. Store
 - Two tables: 5x5 (minishogi) and 9x9 (standard shogi). Four computer players, or two people on one phone, with a head start of a bishop, a rook or both.
 - 60 small knots on 5x5: checkmate in one, two or three moves, exactly one first move works, each of your moves gives check.
 - Check is drawn as a line; at checkmate every escape square shows what covers it. Refused moves say why. Hint, undo, resume, backup as text.
-- 37 languages in the game; all but English are machine drafts, native review pending.
+- 36 languages in the game; all but English are machine drafts, native review pending.
 
 ## Rules in short
 Standard shogi and minishogi, with drops, promotion, no second unpromoted pawn on a file, no pawn drop that gives checkmate. Fourfold repetition is a draw, or a loss for a side that gave check with every move. 500 moves is a draw. No entering-king rule.

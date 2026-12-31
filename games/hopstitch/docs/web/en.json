@@ -55,12 +55,12 @@
     },
     {
       "q": "Which languages are the menus and help in?",
-      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
     }
   ],
   "sources": [
     {
-      "claim": "121 holes, ten buttons a side, two, three, four or six sides, hops chain, nothing captured, buttons stay in the far point, trading places late, short game after eight rounds, Undo until the game ends, offline, no ads, no timer, no account, 37 languages as machine drafts",
+      "claim": "121 holes, ten buttons a side, two, three, four or six sides, hops chain, nothing captured, buttons stay in the far point, trading places late, short game after eight rounds, Undo until the game ends, offline, no ads, no timer, no account, 36 languages as machine drafts",
       "file": "games/hopstitch/README.md"
     },
     {

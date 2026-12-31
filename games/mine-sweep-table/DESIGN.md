@@ -85,7 +85,7 @@ Short, plain, adult. The status line holds at most 10 words and usually fewer ("
 - Competitor comparison (taps to first move, words on screen, mistake handling) has not been done against a named competitor and no claim is made.
 
 ## In-game languages
-- Roster: the 76 Godot locales in `scripts/i18n.gd` (`LANGS`, the same roster as Killer Sudoku Table). All 76 ship a table in `i18n/ui/<locale>.json` and are offered in the picker.
+- Roster: the 75 Godot locales in `scripts/i18n.gd` (`LANGS`, the same roster as Killer Sudoku Table). All 75 ship a table in `i18n/ui/<locale>.json` and are offered in the picker.
 - Picker: Menu, then the "Language" row. It lists "Device language" and every shipped language, each in its own script. The choice is saved as an optional `lang` key; older saves follow the device language. Choosing one rebuilds the screen in place and keeps the board in progress.
 - Every player-visible string is an `I18n.t("English text")` key. Count-dependent text is whole sentences per count, never glued grammar. The product name stays in Latin script.
 - Fonts: Figtree and Literata cover Latin; `fonts/Lato-Mine-Bold.ttf` covers Cyrillic, Greek and Vietnamese; Chinese uses `fonts/NotoSansSC-Mine.ttf` and `fonts/NotoSansTC-Mine.ttf` (subsets built by `tools/make_cjk_fonts.py`); other scripts use the platform fonts that `I18n.attach_fallbacks` finds.

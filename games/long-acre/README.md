@@ -15,7 +15,7 @@ Dots and Boxes as a map of fields. You plant hedges between posts; close the fou
 - `scripts/ai.gd`: the computer and the hint. It sees only the planted hedges.
 - `scripts/main.gd` flow, `field.gd` + `fence.gd` board, `sheets.gd` help/menu/result, `look_back.gd` the costly hedge (pure), `walk.gd` the row for looking back, `save.gd` saved data and backup, `nudges.gd` reminder triggers and lines.
 - `scripts/kit`, `scripts/foundry`, `scripts/telemetry`: vendored. Do not edit here.
-- `i18n/ui/*.json`: 37 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …`.
+- `i18n/ui/*.json`: 36 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …`.
 
 ## Test
 The positions an independent review broke the game with are kept in `tests/test_regressions.gd`.

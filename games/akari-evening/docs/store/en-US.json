@@ -12,11 +12,11 @@
     "keywords": "light up,lamp,bulb,logic,grid,puzzle,offline,wifi,adults,daily,relax,lantern,brain teaser,night",
     "support_url": "https://runlumi.app/games/akari-evening/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "• New look: a lane at night, with light that runs out from every lamp and houses whose windows light up.\n• 50 new boards, 150 in all. Some houses now carry no number.\n• Hints now give the reason for every step.\n• A map of all boards, and a \"?\" page for every sign. Unfinished boards keep their lamps.\n• Everything fits on small phones.\n• The game now speaks 76 languages.",
+    "release_notes": "• New look: a lane at night, with light that runs out from every lamp and houses whose windows light up.\n• 50 new boards, 150 in all. Some houses now carry no number.\n• Hints now give the reason for every step.\n• A map of all boards, and a \"?\" page for every sign. Unfinished boards keep their lamps.\n• Everything fits on small phones.\n• The game now speaks 75 languages.",
     "promotional_text": "Hang lamps until the whole lane is lit. 150 logic boards with one solution each, hints that tell you why, and one new board a day. No timer, no ads.",
     "review_items": {
       "purpose": "Akari Evening is an original, offline logic puzzle for adults with the classic Akari (Light Up) rules. The board is a lane at night: the player hangs lamps until every square is lit, no two lamps shine on each other, and each numbered house has that many lamps beside it. 150 original boards, all with one solution that can be reached without guessing, and one shared board a day. What sets it apart: light runs out from each lamp square by square, a house lights its window when its number is met, two clashing lamps are joined by a jagged line, and every hint explains the reasoning. No ads, purchases or timers.",
-      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready. Tap a dark square to hang a lamp, tap again for a cross (a note), and again to clear it. When every square is lit, press Next. The light bulb gives a hint and its reason, ? explains every sign. The menu has the map of the boards, Today's board, settings and 76 languages. Progress is saved on the device only.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready. Tap a dark square to hang a lamp, tap again for a cross (a note), and again to clear it. When every square is lit, press Next. The light bulb gives a hint and its reason, ? explains every sign. The menu has the map of the boards, Today's board, settings and 75 languages. Progress is saved on the device only.",
       "material": "not applicable. All boards and art are original to this app; Akari / Light Up is a generic puzzle type."
     }
   },
@@ -27,7 +27,7 @@
     "support_url": "https://runlumi.app/games/akari-evening/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "• New look: a lane at night, with light that runs out from every lamp and houses whose windows light up.\n• 50 new boards, 150 in all. Some houses now carry no number.\n• Hints now give the reason for every step.\n• A map of all boards, and a \"?\" page for every sign. Unfinished boards keep their lamps.\n• Everything fits on small phones.\n• The game now speaks 76 languages."
+    "release_notes": "• New look: a lane at night, with light that runs out from every lamp and houses whose windows light up.\n• 50 new boards, 150 in all. Some houses now carry no number.\n• Hints now give the reason for every step.\n• A map of all boards, and a \"?\" page for every sign. Unfinished boards keep their lamps.\n• Everything fits on small phones.\n• The game now speaks 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.akarievening",

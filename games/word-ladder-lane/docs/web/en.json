@@ -46,12 +46,12 @@
     },
     {
       "q": "Can I play it in my language?",
-      "a": "Menus, help and hints come in 37 languages. The puzzle words are English."
+      "a": "Menus, help and hints come in 36 languages. The puzzle words are English."
     }
   ],
   "sources": [
     {
-      "claim": "offline, no ads, no timer, no account, 200 ladders, letter wheel, any route, 37 languages",
+      "claim": "offline, no ads, no timer, no account, 200 ladders, letter wheel, any route, 36 languages",
       "file": "games/word-ladder-lane/docs/store/en-US.json"
     },
     {

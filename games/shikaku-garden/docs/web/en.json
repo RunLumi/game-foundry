@@ -49,7 +49,7 @@
     },
     {
       "q": "Which languages does the game speak?",
-      "a": "47, chosen in the game or taken from your device. All except English are drafts that native speakers have not reviewed yet."
+      "a": "46, chosen in the game or taken from your device. All except English are drafts that native speakers have not reviewed yet."
     }
   ],
   "sources": [
@@ -94,7 +94,7 @@
       "file": "games/shikaku-garden/scripts/big_gardens.gd"
     },
     {
-      "claim": "47 languages, chosen in the game or by the device",
+      "claim": "46 languages, chosen in the game or by the device",
       "file": "games/shikaku-garden/scripts/i18n.gd"
     }
   ]

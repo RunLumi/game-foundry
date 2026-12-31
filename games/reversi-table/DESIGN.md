@@ -91,7 +91,7 @@ Each cell is a Button with `accessibility_name` like "Row 3, column 4, ink disc"
 `user://playtest_v1.json`, `{"version":1,"state":{...}}`, atomic write, every field validated in `save.gd parse()`. Saves of the first draft load. A damaged board or history starts a fresh game and keeps settings and records. Every finished game is counted once, also when the app was closed before the count. The backup is the same state as one line of JSON; the review request's own limits are kept in a separate file.
 
 ## Languages
-37, listed in `scripts/i18n.gd`; English is the source (`i18n/ui/en.json`), the rest are machine drafts, **native review pending**. Build: `tools/i18n_extract.py`, `tools/i18n_build.py`, `tools/make_cjk_fonts.py`. Changing the language rebuilds the screen and keeps the game.
+36, listed in `scripts/i18n.gd`; English is the source (`i18n/ui/en.json`), the rest are machine drafts, **native review pending**. Build: `tools/i18n_extract.py`, `tools/i18n_build.py`, `tools/make_cjk_fonts.py`. Changing the language rebuilds the screen and keeps the game.
 
 ## Extra QA modes
 `scripts/qa_stage.gd`: coach, mid, hint, why, pass, again, corner, two, win, lose, board, menu, help; options after "+": `large`, `contrast`, a language code (`again+large`, `menu+de`).

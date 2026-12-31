@@ -9,11 +9,11 @@
 1. Open `games/good-eye/project.godot` in **Godot 4.7.2 stable** and press **F5**.
 2. Draw a line across the paper. A tap slides it, a handle turns it, the keys step it, Undo takes changes back.
 3. Press **Cut**. Both pieces show their share; inside the target the next board opens and the slice you missed appears beside the true half.
-4. The menu has the map of the 200 boards, **Daily five**, **Practice**, **Your eye**, settings and 76 languages. "?" explains every sign. Keyboard: arrows, Enter, Backspace (undo), Escape.
+4. The menu has the map of the 200 boards, **Daily five**, **Practice**, **Your eye**, settings and 75 languages. "?" explains every sign. Keyboard: arrows, Enter, Backspace (undo), Escape.
 
 Progress is saved on the device (`user://good_eye_progress_v1.json`, the same file as before 1.1.0). A web build accepts `?seed=12345` and opens that shape in Practice.
 
-Languages: edit `i18n/ui/<locale>.json`, then `python3 tools/i18n_build.py` (`--check` only validates) and, after Chinese changes, `tools/make_cjk_fonts.py`. All 75 translations are machine drafts, native review pending.
+Languages: edit `i18n/ui/<locale>.json`, then `python3 tools/i18n_build.py` (`--check` only validates) and, after Chinese changes, `tools/make_cjk_fonts.py`. All 74 translations are machine drafts, native review pending.
 
 Captures: `tools/qa_shot.gd` with a mode from `scripts/qa.gd`, for example `pass23`, `de+map47`, `large+aim128`.
 

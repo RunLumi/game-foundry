@@ -10,7 +10,7 @@ Xiangqi (Chinese chess) for people who like chess and may not read Chinese. Stor
 - Taken pieces drift in the river. Check is drawn as a line; at checkmate every escape point shows what covers it.
 - Four computer players, or two people on one phone, with a head start of a horse, a rook or both.
 - 60 crossings: small endings with checkmate in one, two or three moves; exactly one first move works; each of your moves gives check.
-- Hint, undo, resume, backup as text. 37 languages in the game; all but English are machine drafts, native review pending.
+- Hint, undo, resume, backup as text. 36 languages in the game; all but English are machine drafts, native review pending.
 
 ## Rules in short
 Standard xiangqi, with facing generals. No legal move loses. The same position three times is a draw, or a loss for the only side that gave check with every move. 60 moves by each side without a capture, or 400 moves in all, is a draw. Chasing a piece for ever is not judged.
