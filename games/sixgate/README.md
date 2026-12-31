@@ -24,7 +24,7 @@ Ludo in a walled garden courtyard. Roll the die, leave your yard on a six, send 
 ## Layout
 - `scripts/rules.gd`: pure rules and the dice (`die_at(seed, i)`). A game is its set-up and its log; `replay()` rebuilds everything.
 - `scripts/ai.gd`: Easy, Steady, Sharp and the hint.
-- `scripts/main.gd` flow, `board.gd` + `spot.gd` the courtyard and its marks, `die.gd` and `card.gd` the tray, `chip.gd` the sides, `sheets.gd` help/menu/players/result, `help_art.gd` drawn examples and the dice record, `save.gd` saved data and backup, `nudges.gd` reminder triggers and lines (inert), `fit.gd` sizes for short windows and Larger text, `words.gd` the sentences, `qa_stage.gd` staged moments.
+- `scripts/main.gd` flow, `ground.gd` the courtyard, `board.gd` + `spot.gd` its marks and tokens, `die.gd`, `card.gd` and `rolls.gd` the tray, `chip.gd` the sides, `sheets.gd` help/menu/players/result, `help_art.gd` drawn examples and the dice record, `save.gd` saved data and backup, `nudges.gd` reminder triggers and lines (inert), `fit.gd` sizes for short windows and Larger text, `words.gd` the sentences, `qa_stage.gd` staged moments.
 - `scripts/kit`, `scripts/foundry`, `scripts/telemetry`, `addons/foundry_apple_net`, `addons/foundry_review`: vendored. Do not edit here.
 - `i18n/ui/*.json`: 37 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_extract.py` (lists strings missing from `en.json`), then `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …` (needs fonttools).
 - Icon and store art: `art/README.md`.
@@ -34,12 +34,11 @@ Ludo in a walled garden courtyard. Roll the die, leave your yard on a six, send 
 bash tools/run_game_tests.sh games/sixgate      # one after another, as CI does
 games/sixgate/tests/run_parallel.sh             # the same tests at once
 ```
-QA screens for `tools/qa_shot.gd`: `launch, roll, choose, capture, captured, six, blocks, hint, why, two, win, lose, menu, players, help`, with options after `+` (`day`, `dusk`, `large`, `contrast`, a language code), for example `choose+dusk+large`.
+QA screens for `tools/qa_shot.gd`: `launch, roll, choose, capture, captured, six, blocks, hint, why, whycapture, two, win, lose, menu, players, help, dice`, with options after `+` (`day`, `dusk`, `large`, `contrast`, a language code), for example `choose+dusk+large`.
 
 ## Not in the build
 - The native local-notification plugin. The rules are wired and tested; without the plugin nothing is asked or sent and the two reminder switches stay hidden. The reminder lines have not been read by a person.
 - Online play, teams, a second die, bonus rolls for captures, playing on for second place, themes.
-- An App Store profile id in `export_presets.cfg` (empty until release), a signed build, App Store banners.
 
 ## Not checked
 Any phone, tablet or simulator; Android; VoiceOver and TalkBack; airplane mode on a device; players of any age; the rivals (read from listings only); native review of 36 translations; a trademark register for the name; the review dialog.

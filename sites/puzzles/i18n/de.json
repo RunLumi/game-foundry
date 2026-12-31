@@ -1295,6 +1295,15 @@
   "game.mind-the-piano.blurb": {
    "en": "A free, offline sliding block puzzle of the Klotski kind.",
    "text": "Ein kostenloses Schiebepuzzle nach Art von Klotski, spielbar ohne Netz."
+  },
+  "game.sixgate.type": {
+   "en": "Ludo",
+   "text": "Ludo",
+   "keep": true
+  },
+  "game.sixgate.blurb": {
+   "en": "A free, offline Ludo game set in a walled garden courtyard.",
+   "text": "Ein kostenloses Offline-Ludo in einem ummauerten Gartenhof."
   }
  }
 }

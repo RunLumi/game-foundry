@@ -7,6 +7,7 @@ extends Control
 const R = preload("res://scripts/rules.gd")
 const Spot = preload("res://scripts/spot.gd")
 const Palette = preload("res://scripts/palette.gd")
+const Ground = preload("res://scripts/ground.gd")
 
 signal chosen(token: int)
 
@@ -30,13 +31,16 @@ var gate_goal := [0.0, 0.0, 0.0, 0.0]
 var fx := {}  # the token in motion: {"side", "token", "pts", "t"}
 var seq: Tween = null
 var gate_tween: Tween = null
-var _tile := StyleBoxFlat.new()
+var ground: Ground  # the courtyard, drawn once behind everything else
 
 
 func setup(h) -> void:
 	host = h
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(0, GRID * MIN_CELL)
+	ground = Ground.new()
+	ground.board = self
+	add_child(ground)
 	for s in R.SIDES:
 		var row: Array = []
 		for t in 4:
@@ -50,6 +54,7 @@ func setup(h) -> void:
 			row.append(b)
 		spots.append(row)
 	resized.connect(_place)
+	item_rect_changed.connect(func() -> void: ground.refresh.call_deferred())
 	_place()
 
 
@@ -68,6 +73,15 @@ func px(v: Vector2) -> Vector2:
 
 func cell_rect(c: Vector2i, w: int = 1, h: int = 1) -> Rect2:
 	return Rect2(origin + Vector2(c.y, GRID - c.x - w) * cell, Vector2(h, w) * cell)
+
+
+## A yard with its wall, and the lawn inside it.
+func yard_rect(s: int) -> Rect2:
+	return cell_rect(R.YARD_CORNER[s], 6, 6).grow(-cell * 0.12)
+
+
+func lawn_rect(s: int) -> Rect2:
+	return yard_rect(s).grow(-cell * 0.5)
 
 
 ## The middle of a token's place, in grid units.
@@ -273,25 +287,15 @@ func _fx_point() -> Vector2:
 
 
 # ── drawing ─────────────────────────────────────────────────────────────────
-func _box(rect: Rect2, fill: Color, radius: float, edge: Color = Color(0, 0, 0, 0), w: int = 0) -> void:
-	_tile.bg_color = fill
-	_tile.set_corner_radius_all(int(radius))
-	_tile.border_color = edge
-	_tile.set_border_width_all(w)
-	_tile.anti_aliasing = true
-	draw_style_box(_tile, rect)
-
-
 func _draw() -> void:
 	if host == null or host.st.is_empty():
 		return
 	var pal: Dictionary = host.pal
 	var st: Dictionary = host.st
-	_box(Rect2(origin, Vector2(GRID, GRID) * cell), pal["court"], cell * 0.5, pal["tile_edge"], 2)
-	_tiles(pal, st)
+	ground.refresh()
 	for s in R.SIDES:
-		_yard(pal, st, s)
-	_middle(pal, st)
+		if st["active"][s]:
+			_gate(pal, s)
 	_trails(pal)
 	_previews(pal, st)
 	_tokens(pal, st)
@@ -299,73 +303,29 @@ func _draw() -> void:
 	_hint(pal, st)
 
 
-func _tiles(pal: Dictionary, st: Dictionary) -> void:
-	var inset := Vector2(1, 1)
-	var radius := cell * 0.16
-	for i in R.TRACK:
-		var r := cell_rect(R.TRACK_CELLS[i]).grow(-1.0)
-		var whose := R.STARTS.find(i)
-		if whose >= 0 and st["active"][whose]:
-			_box(r, side_colour(pal, whose).lerp(pal["tile"], 0.12), radius, pal["rim"], 1)
-			paint_mark(self, r.get_center(), cell * 0.3, whose, pal["mark%d" % whose])
-		else:
-			_box(r, pal["tile"], radius, pal["tile_edge"], 1)
-			if R.is_safe(i):
-				paint_star(self, r.get_center(), cell * 0.36, pal["star"])
-	for s in R.SIDES:
-		for p in range(R.LAST + 1, R.HOME):
-			var r := Rect2(px(place(s, p, 0)) - Vector2(cell, cell) / 2.0 + inset, Vector2(cell, cell) - inset * 2.0)
-			var fill: Color = side_colour(pal, s).lerp(pal["tile"], 0.45) if st["active"][s] else pal["tile"]
-			_box(r, fill, radius, pal["tile_edge"], 1)
-
-
-func _yard(pal: Dictionary, st: Dictionary, s: int) -> void:
-	var on: bool = st["active"][s]
-	var r := cell_rect(R.YARD_CORNER[s], 6, 6).grow(-cell * 0.12)
-	var wall: Color = side_colour(pal, s) if on else pal["guide"]
-	_box(r, wall, cell * 0.7, pal["rim"], 1)
-	var lawn := r.grow(-cell * 0.5)
-	_box(lawn, pal["lawn"] if on else pal["court"], cell * 0.45, pal["rim"], 1)
-	if not on:
-		return
-	# Shrubs in the corners of the lawn.
-	for c in [Vector2(0.14, 0.14), Vector2(0.86, 0.14), Vector2(0.14, 0.86), Vector2(0.86, 0.86)]:
-		var at: Vector2 = lawn.position + lawn.size * c
-		draw_circle(at, cell * 0.3, pal["lawn_deep"], true, -1.0, true)
-		draw_circle(at - Vector2(cell, cell) * 0.07, cell * 0.14, pal["lawn"].lerp(pal["lawn_deep"], 0.45), true, -1.0, true)
-	for slot in 4:
-		var bed := px(Vector2(R.YARD_CORNER[s]) + YARD_AT[slot])
-		draw_circle(bed, cell * 0.58, pal["tile"], true, -1.0, true)
-		draw_arc(bed, cell * 0.58, 0.0, TAU, 40, pal["tile_edge"], 1.5, true)
-	# The gate: a gap in the wall, two posts and a leaf that swings into the yard.
+## The gate: a gap in the wall, two posts and a wooden leaf that swings into the yard.
+func _gate(pal: Dictionary, s: int) -> void:
 	var hinge := px(GATES[s][0])
 	var latch := px(GATES[s][1])
-	var inward := (lawn.get_center() - (hinge + latch) / 2.0)
+	var inward := lawn_rect(s).get_center() - (hinge + latch) / 2.0
 	inward = Vector2(signf(inward.x), 0.0) if absf((latch - hinge).x) < 1.0 else Vector2(0.0, signf(inward.y))
 	var depth := cell * 0.66
-	var gap := PackedVector2Array([hinge - inward * 2.0, latch - inward * 2.0, latch + inward * depth, hinge + inward * depth])
-	draw_colored_polygon(gap, pal["tile"])
+	for i in 26 if pal["glow"].a > 0.0 else 0:  # Dusk: a lantern by each gate
+		draw_circle((hinge + latch) / 2.0 + inward * depth * 0.5, cell * (0.4 + 0.085 * i), pal["glow"], true, -1.0, true)
+	draw_colored_polygon(PackedVector2Array([hinge - inward * 2.0, latch - inward * 2.0, latch + inward * depth, hinge + inward * depth]), pal["tile"])
 	var across := latch - hinge
 	var swing: float = across.angle_to(inward) * 0.9 * float(gate[s])
-	var tip := hinge + inward * depth * 0.5 + across.rotated(swing) * 0.94
-	draw_line(hinge + inward * depth * 0.5, tip, pal["rim"], maxf(3.0, cell * 0.17), true)
-	draw_line(hinge + inward * depth * 0.5, tip, wall.lerp(pal["tile"], 0.25), maxf(1.5, cell * 0.08), true)
-	for post in [hinge, latch]:
-		draw_circle(post + inward * depth * 0.5, maxf(3.0, cell * 0.16), pal["rim"], true, -1.0, true)
-
-
-func _middle(pal: Dictionary, st: Dictionary) -> void:
-	var c := px(Vector2(7.5, 7.5))
-	var corners := [px(Vector2(6, 6)), px(Vector2(6, 9)), px(Vector2(9, 9)), px(Vector2(9, 6))]
-	for s in R.SIDES:
-		var mid := px(Vector2(R.HOME_CELLS[s]) + Vector2(0.5, 0.5))
-		# The two corners of the middle square nearest this side's home column.
-		var near: Array = corners.duplicate()
-		near.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.distance_squared_to(mid) < b.distance_squared_to(mid))
-		var fill: Color = side_colour(pal, s).lerp(pal["tile"], 0.2) if st["active"][s] else pal["tile"]
-		draw_colored_polygon(PackedVector2Array([near[0], near[1], c]), fill)
-		draw_polyline(PackedVector2Array([near[0], c, near[1]]), pal["rim"], 1.0, true)
-	draw_polyline(PackedVector2Array([corners[0], corners[1], corners[2], corners[3], corners[0]]), pal["rim"], 1.5, true)
+	var foot := hinge + inward * depth * 0.5
+	var tip := foot + across.rotated(swing) * 0.94
+	var wood: Color = side_colour(pal, s).lerp(pal["tile"], 0.25)
+	draw_line(foot + Vector2(cell, cell * 1.3) * 0.08, tip + Vector2(cell, cell * 1.3) * 0.08, pal["cast"], maxf(3.0, cell * 0.2), true)
+	draw_line(foot, tip, pal["rim"], maxf(3.0, cell * 0.2), true)
+	draw_line(foot, tip, wood, maxf(1.5, cell * 0.11), true)
+	for post in [foot, latch + inward * depth * 0.5]:
+		var r := maxf(3.0, cell * 0.17)
+		draw_circle(post + Vector2(r, r * 1.3) * 0.35, r, pal["cast"], true, -1.0, true)
+		draw_circle(post, r, pal["rim"], true, -1.0, true)
+		draw_circle(post - Vector2(r, r) * 0.25, r * 0.4, pal["shine"], true, -1.0, true)
 
 
 func _tokens(pal: Dictionary, st: Dictionary) -> void:
@@ -454,15 +414,18 @@ static func side_colour(pal: Dictionary, side: int) -> Color:
 	return pal["side%d" % side]
 
 
-## A turned wooden pawn seen from above: a dark foot, the coloured body with a lathe groove,
-## and the side's own mark on its head. Two sides never differ by colour alone.
+## A turned wooden pawn seen from above: its shadow, a dark foot, a shoulder lit from the top
+## left, a groove, and a flat head with the side's own mark. No two sides differ by colour alone.
 static func paint_token(ci: CanvasItem, c: Vector2, r: float, side: int, pal: Dictionary, alpha: float = 1.0) -> void:
 	var body: Color = side_colour(pal, side)
-	ci.draw_circle(c + Vector2(0, r * 0.2), r, Color(0, 0, 0, 0.3 * alpha), true, -1.0, true)
+	var inner := r - maxf(1.5, r * 0.12)
+	ci.draw_circle(c + Vector2(r * 0.16, r * 0.28), r, Color(pal["cast"], minf(1.0, pal["cast"].a * 1.5) * alpha), true, -1.0, true)
 	ci.draw_circle(c, r, Color(pal["rim"], alpha), true, -1.0, true)
-	ci.draw_circle(c, r - maxf(1.5, r * 0.12), Color(body, alpha), true, -1.0, true)
-	ci.draw_arc(c, r * 0.68, 0.0, TAU, 32, Color(body.darkened(0.28), alpha), maxf(1.0, r * 0.1), true)
-	ci.draw_arc(c, r * 0.8, deg_to_rad(200.0), deg_to_rad(255.0), 10, Color(1, 1, 1, 0.45 * alpha), maxf(1.0, r * 0.1), true)
+	ci.draw_circle(c, inner, Color(body.darkened(0.22), alpha), true, -1.0, true)
+	ci.draw_circle(c - Vector2(r, r) * 0.055, inner * 0.92, Color(body, alpha), true, -1.0, true)
+	ci.draw_arc(c, r * 0.79, deg_to_rad(188.0), deg_to_rad(262.0), 14, Color(1, 1, 1, 0.5 * alpha), maxf(1.0, r * 0.11), true)
+	ci.draw_arc(c, r * 0.66, 0.0, TAU, 32, Color(body.darkened(0.34), alpha), maxf(1.0, r * 0.1), true)
+	ci.draw_circle(c, r * 0.6, Color(body, alpha), true, -1.0, true)
 	paint_mark(ci, c, r * 0.5, side, Color(pal["mark%d" % side], alpha))
 
 

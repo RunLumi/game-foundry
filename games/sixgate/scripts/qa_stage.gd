@@ -98,9 +98,9 @@ static func enter(h, mode: String) -> void:
 			"auto": h.data["auto"], "game_no": h.data["game_no"], "cfg": R.config(h.st), "log": h.st["log"].duplicate(),
 			"note": h.note, "trails": h.trails.duplicate(true)}
 	match mode:
-		"hint", "why":
+		"hint", "why", "whycapture":
 			h.hint()
-			if mode == "why":
+			if mode != "hint":
 				h.sheets.open_help()
 		"menu":
 			h.sheets.open_menu()
@@ -108,8 +108,23 @@ static func enter(h, mode: String) -> void:
 			h.sheets.open_players()
 		"help":
 			h.sheets.open_help()
+		"dice":
+			h.sheets.open_help()
+			_scroll_to_record.call_deferred(h)
 	h.instant = DisplayServer.get_name() == "headless"
 	h.render()
+
+
+## The help sheet at the dice record, for a picture.
+static func _scroll_to_record(h) -> void:
+	for _i in 4:
+		await h.get_tree().process_frame
+	var title: Control = h.sheets.help_root.get_node("DiceRecord")
+	title = title.get_parent().get_child(title.get_index() - 2)
+	var sc: Node = title.get_parent()
+	while not sc is ScrollContainer:
+		sc = sc.get_parent()
+	sc.scroll_vertical = int(title.position.y)
 
 
 static func _kinds(h) -> Array:
@@ -122,7 +137,7 @@ static func _stage(h, mode: String) -> void:
 		"launch":
 			reset(h, 11, four, true)
 			h.data["coach"] = 0
-		"roll", "menu", "help", "players":
+		"roll", "menu", "help", "players", "dice":
 			# Mid-game, your roll, with the computers' moves still drawn.
 			find(h, func() -> bool: return h.can_roll() and h.st["rolls"] >= 40 and h.trails.size() >= 2, four, false, "steady", 3)
 		"choose", "hint", "why":
@@ -130,7 +145,7 @@ static func _stage(h, mode: String) -> void:
 			find(h, func() -> bool:
 				var k := _kinds(h)
 				return h.can_choose() and k.size() >= 3 and h.st["rolls"] >= 30 and ("safe" in k or "enter" in k) and "move" in k, four, false, "steady", 3)
-		"capture":
+		"capture", "whycapture":
 			# A capture is on offer among the choices.
 			find(h, func() -> bool:
 				var k := _kinds(h)

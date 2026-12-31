@@ -6,7 +6,7 @@
     "Ludo board game"
   ],
   "seo_title": "Ludo Offline, No Ads | Sixgate",
-  "meta_description": "Sixgate is free, offline Ludo. After each roll every token shows where it would land and what happens there. Computer players, pass-and-play, a dice record. No ads.",
+  "meta_description": "Sixgate is free, offline Ludo. After each roll every token shows where it would land. Computer players, pass-and-play and a dice record. No ads.",
   "answer": "Sixgate is a free, offline Ludo game set in a walled garden courtyard. After each roll, every token that may move shows the square where it would land and a badge for what happens there, and one large card per choice sits under the board. A dice record shows how often each face has come up for each side. You play one to three computer players or pass one phone between two to four people. There are no ads, coins, timers or accounts.",
   "how_to_play": [
     "Roll the die. A six lets a token leave your yard through the gate, and you roll again.",
@@ -46,15 +46,11 @@
   "faq": [
     {
       "q": "Are the dice fair?",
-      "a": "Each die comes from a generator that is given only the game's number and the count of rolls so far. It is not told who is rolling. Tap ? during a game to see how often each face has come up for each side."
-    },
-    {
-      "q": "Can I check the dice myself?",
-      "a": "Yes. The dice record behind the ? button counts every roll of the game you are playing, side by side."
+      "a": "Each die comes from a generator that is given only the game's number and the count of rolls so far. It is not told who is rolling. Tap ? during a game to see how often each face has come up for each side. The latest rolls also stand beside the die while it is your turn to roll."
     },
     {
       "q": "How strong are the computer players?",
-      "a": "Easy moves at random. Steady captures when it can, then leaves the yard, then looks for a safe square. Sharp also weighs how many tokens could reach the square it lands on. In our own test of 200 two-sided games Sharp beat Easy 184 times. It has not been measured against people."
+      "a": "Easy moves at random. Steady captures when it can, then leaves the yard, then looks for a safe square. Sharp weighs the whole position: how far its tokens have come and how likely each one is to be sent back. None of them has been measured against people."
     },
     {
       "q": "Can several people play?",

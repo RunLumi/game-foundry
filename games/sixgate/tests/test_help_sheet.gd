@@ -2,9 +2,12 @@ extends SceneTree
 ## The "?" button, the key for every board mark, "Why?", the dice record and focus return;
 ## and the text budget of the play screen with sheets closed.
 const R = preload("res://scripts/rules.gd")
-const KEY_TEXTS := ["Ring, bar, dot, diamond", "Star: a safe", "Marked square", "Halo", "Line and ring", "Cross", "Star badge", "House", "Gate badge", "Two bars", "Arrow head", "Number", "Dashed arrow", "Dashed ring", "Pips"]
+const HelpArt = preload("res://scripts/help_art.gd")
+const KEY_TEXTS := ["Ring, bar, dot, diamond", "Star: a safe", "Marked square", "Halo", "Line and ring", "Cross", "Star badge", "House", "Gate badge", "Two bars", "Arrow head", "Number", "Dashed arrow", "Dashed ring", "Pips", "Coloured tiles", "Middle square", "Heavy border", "Ring round the die", "Small dice"]
 ## Every badge the board can draw (rules.gd preview kinds) and the key line that explains it.
 const BADGE_KEYS := {"capture": "Cross", "safe": "Star badge", "home": "House", "enter": "Gate badge", "block": "Two bars", "move": "Arrow head"}
+## The four marks the key must draw, by the kind of drawn example each one uses (help_art.gd).
+const NEW_KINDS := {"tiles": "Coloured tiles", "middle": "Middle square", "border": "Heavy border", "ring": "Ring round the die", "rolls": "Small dice"}
 const STATUS_MAX := 10
 const NAMES := ["Sixgate", "Ludo", "You", "Aloe", "Bay", "Cress", "Dill", "Ring", "Bar", "Dot", "Diamond"]
 var checks := 0
@@ -80,6 +83,12 @@ func _run() -> void:
 	for k in get_nodes_in_group("help_key"):
 		pictures += 1 if sheet.is_ancestor_of(k) and k.get_child(0) is Control and not k.get_child(0) is Label else 0
 	expect(pictures == KEY_TEXTS.size(), "every key line has its drawn mark (%d)" % pictures)
+	var kinds: Array = []
+	for k in get_nodes_in_group("help_key"):
+		if sheet.is_ancestor_of(k) and k.get_child_count() > 0 and k.get_child(0) is HelpArt:
+			kinds.append(k.get_child(0).kind)
+	for kind in NEW_KINDS:
+		expect(kinds.has(kind), "the key draws the %s mark (%s)" % [NEW_KINDS[kind], kind])
 	var steps := 0
 	for l in sheet.find_children("*", "Label", true, false):
 		steps += 1 if (l as Label).text.left(3) in ["1. ", "2. ", "3. "] else 0

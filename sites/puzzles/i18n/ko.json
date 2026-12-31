@@ -1257,6 +1257,14 @@
   "game.mind-the-piano.blurb": {
    "en": "A free, offline sliding block puzzle of the Klotski kind.",
    "text": "클로츠키 방식의 무료 오프라인 슬라이딩 블록 퍼즐."
+  },
+  "game.sixgate.type": {
+   "en": "Ludo",
+   "text": "루도"
+  },
+  "game.sixgate.blurb": {
+   "en": "A free, offline Ludo game set in a walled garden courtyard.",
+   "text": "담으로 둘러싸인 정원 마당에서 즐기는 무료 오프라인 루도 게임입니다."
   }
  }
 }

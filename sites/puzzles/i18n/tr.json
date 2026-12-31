@@ -1287,6 +1287,14 @@
   "game.mind-the-piano.blurb": {
    "en": "A free, offline sliding block puzzle of the Klotski kind.",
    "text": "Klotski türünde, çevrimdışı oynanan ücretsiz bir kayan blok bulmacası."
+  },
+  "game.sixgate.type": {
+   "en": "Ludo",
+   "text": "Kızma birader (Ludo)"
+  },
+  "game.sixgate.blurb": {
+   "en": "A free, offline Ludo game set in a walled garden courtyard.",
+   "text": "Duvarlarla çevrili bir bahçede geçen, ücretsiz ve çevrimdışı bir Ludo oyunu."
   }
  }
 }

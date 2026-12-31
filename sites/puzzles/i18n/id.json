@@ -1300,6 +1300,15 @@
   "game.mind-the-piano.blurb": {
    "en": "A free, offline sliding block puzzle of the Klotski kind.",
    "text": "Teka-teki balok geser gratis sejenis Klotski yang bisa dimainkan offline."
+  },
+  "game.sixgate.type": {
+   "en": "Ludo",
+   "text": "Ludo",
+   "keep": true
+  },
+  "game.sixgate.blurb": {
+   "en": "A free, offline Ludo game set in a walled garden courtyard.",
+   "text": "Game Ludo gratis dan offline di halaman taman bertembok."
   }
  }
 }

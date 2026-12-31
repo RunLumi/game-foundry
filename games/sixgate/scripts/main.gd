@@ -10,6 +10,7 @@ const Board = preload("res://scripts/board.gd")
 const Chip = preload("res://scripts/chip.gd")
 const Die = preload("res://scripts/die.gd")
 const Card = preload("res://scripts/card.gd")
+const Rolls = preload("res://scripts/rolls.gd")
 const QaStage = preload("res://scripts/qa_stage.gd")
 const Words = preload("res://scripts/words.gd")
 const Sheets = preload("res://scripts/sheets.gd")
@@ -28,6 +29,7 @@ const SUBTITLE_MIN_HEIGHT := 760.0
 const TAKE_BACK_BEAT := 0.9  # seconds a chosen move can still be taken back before a computer rolls
 const AUTO_BEAT := 0.55  # seconds a single choice is shown before it plays itself
 const MAX_TRAILS := 6
+const HANDOVER := 0.6  # seconds after the turn passes from one person to another in which a die tap is ignored
 
 var data: Dictionary = {}  # saved settings and records, see save.gd
 var st: Dictionary = {}  # the current game, see rules.gd
@@ -47,6 +49,9 @@ var why_text: String:
 		return hint_why
 var instant := false
 var qa_seed := -1  # QA hooks fix the next game's dice
+var clock: Callable = Time.get_ticks_msec  # milliseconds; tests replace it to drive HANDOVER
+var handover_at := -1  # when the turn last passed from one person to another; -1 for none
+var turn_seen := -1  # the person whose turn _continue saw last; -1 for a computer or none
 
 var pal: Dictionary = {}
 var f_title: Font
@@ -76,6 +81,7 @@ var hint_btn: Button
 var die_btn: Die
 var tray: HBoxContainer
 var cards: Array = []
+var rolls: Rolls  # the latest rolls, in the tray while there is nothing to choose
 
 
 func _ready() -> void:
@@ -194,8 +200,10 @@ func _drop_children() -> void:
 func _fonts() -> void:
 	f_title = Look.font("res://fonts/Piazzolla-Variable.ttf", 700, {"opsz": 30})
 	f_num = Look.font("res://fonts/Piazzolla-Variable.ttf", 700, {"opsz": 14}, {"lnum": 1, "tnum": 1})
-	f_ui = Look.font("res://fonts/SofiaSans-Variable.ttf", 500)
-	f_ui_bold = Look.font("res://fonts/SofiaSans-Variable.ttf", 700)
+	# Sofia Sans lacks letters Vietnamese needs; a word must not come from two fonts.
+	var ui := "res://fonts/%s.ttf" % ("Commissioner-Vietnamese" if TranslationServer.get_locale().begins_with("vi") else "SofiaSans-Variable")
+	f_ui = Look.font(ui, 500)
+	f_ui_bold = Look.font(ui, 700)
 	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_title, f_num]):
 		push_warning("No readable font for %s; showing English" % TranslationServer.get_locale())
 		TranslationServer.set_locale("en")
@@ -310,7 +318,8 @@ func _build_chips() -> void:
 			chips.append(c)
 
 
-## The die and, once it is rolled, one large card for each choice.
+## The die, which never changes place, and beside it one large card for each choice or, with
+## nothing to choose, the latest rolls.
 func _build_tray() -> void:
 	tray = HBoxContainer.new()
 	tray.add_theme_constant_override("separation", 8)
@@ -322,6 +331,8 @@ func _build_tray() -> void:
 		motion.press(die_btn)
 		roll_die())
 	tray.add_child(die_btn)
+	rolls = Rolls.new()
+	tray.add_child(rolls)
 
 
 func _build_actions() -> void:
@@ -396,12 +407,12 @@ func can_choose() -> bool:
 	return my_turn() and st["die"] > 0
 
 
-## A game a person has rolled in and that is not over: replacing it asks first.
+## A game that someone (a person or a computer) has rolled in and that is not over: replacing it asks first.
 func in_play() -> bool:
 	if R.is_over(st):
 		return false
 	for s in R.SIDES:
-		if is_person(s) and st["counts"][s] != [0, 0, 0, 0, 0, 0]:
+		if st["counts"][s] != [0, 0, 0, 0, 0, 0]:
 			return true
 	return false
 
@@ -422,6 +433,8 @@ func _new_epoch() -> void:
 	if board != null:
 		board.stop()
 	busy = ""
+	handover_at = -1  # a new game, a restart or a move taken back starts without a handover
+	turn_seen = -1
 
 
 # ── starting a game ─────────────────────────────────────────────────────────
@@ -490,6 +503,10 @@ func _continue() -> void:
 		_finish()
 		return
 	var side: int = st["turn"]
+	# The turn passed from one person to another: a tap on the die that comes at once is not theirs (HANDOVER).
+	if is_person(side) and turn_seen >= 0 and turn_seen != side:
+		handover_at = clock.call()
+	turn_seen = side if is_person(side) else -1
 	if is_person(side):
 		if st["die"] > 0 and data["auto"] and R.choices(st).size() == 1:
 			_wait(AUTO_BEAT, func() -> void: _play(R.choices(st)[0]))
@@ -548,6 +565,8 @@ func roll_die() -> void:
 	if st["die"] > 0:
 		_refuse(tr("Already rolled. Move a token with a halo."))
 		return
+	if not instant and handover_at >= 0 and float(clock.call() - handover_at) < HANDOVER * 1000.0:
+		return  # the other person's double tap: ignored, with no sound and no change
 	trails = []
 	_roll()
 
@@ -644,6 +663,7 @@ func undo() -> void:
 		return
 	_new_epoch()
 	st = R.take_back(st)
+	turn_seen = st["turn"]  # the next move may hand the phone on again
 	_clear_marks()
 	note = ""
 	if not trails.is_empty() and persons() > 1:
@@ -752,6 +772,7 @@ func _render_tray() -> void:
 	else:
 		die_btn.accessibility_name = tr("The die. %s is playing.") % side_name(st["turn"])
 	die_btn.queue_redraw()
+	rolls.show_game(st, pal)
 	var want: Array = R.choices(st) if can_choose() else []
 	var have: Array = cards.map(func(c: Card) -> int: return c.token)
 	if want != have or cards.any(func(c: Card) -> bool: return c.side != st["turn"]):
@@ -776,6 +797,7 @@ func _render_tray() -> void:
 			c.pointed.connect(func(on: bool) -> void: board.point_at(t if on else -1))
 			tray.add_child(c)
 			cards.append(c)
+		rolls.visible = cards.is_empty()
 		if focus_at >= 0 and not cards.is_empty():
 			cards[mini(focus_at, cards.size() - 1)].grab_focus(not using_keys)
 	for c in cards:

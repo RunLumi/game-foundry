@@ -202,5 +202,14 @@ static func translated_sample() -> String:
 	return "" if table == null else "".join(table.get_translated_message_list())
 
 
+## Its words, one by one.
+static func translated_sample_words() -> Array:
+	var table := TranslationServer.get_translation_object(TranslationServer.get_locale())
+	var out: Array = []
+	for message in [] if table == null else table.get_translated_message_list():
+		out.append_array(message.split(" ", false))
+	return out
+
+
 static func names_sample() -> String:
 	return "".join(LANGS.map(func(p: Array) -> String: return p[1]))
