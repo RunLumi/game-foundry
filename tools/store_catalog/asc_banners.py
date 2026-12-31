@@ -38,12 +38,14 @@ def check_file(png: Path) -> None:
 
 def upload(app_id: str, png: Path) -> dict:
     check_file(png)
-    if any(i["attributes"]["fileName"] == png.name for i in library_images(app_id)):
+    lib_id = library_id(app_id)
+    existing = asc.get(f"/v1/appAssetLibraries/{lib_id}/images?filter[category]=CREATIVE_ASSETS&limit=50")["data"]
+    if any(i["attributes"]["fileName"] == png.name for i in existing):
         raise SystemExit(f"{png.name} is already in the Asset Library; run status")
     data = png.read_bytes()
     made = asc.post("appAssetLibraryImages", IMAGES,
                     {"fileName": png.name, "fileSize": len(data), "category": "CREATIVE_ASSETS", "referenceName": png.stem},
-                    {"assetLibrary": asc.rel("appAssetLibraries", library_id(app_id))})["data"]
+                    {"assetLibrary": asc.rel("appAssetLibraries", lib_id)})["data"]
     for op in made["attributes"]["uploadOperations"]:
         chunk = data[op["offset"]:op["offset"] + op["length"]]
         headers = {h["name"]: h["value"] for h in op["requestHeaders"]}
@@ -70,6 +72,10 @@ def describe(image: dict) -> str:
 
 
 def submit(app_id: str, image_ids: list[str]) -> str:
+    if not image_ids:
+        raise SystemExit("submit requires at least one image id")
+    if len(image_ids) != len(set(image_ids)):
+        raise SystemExit(f"duplicate image ids passed to submit: {image_ids}")
     for image_id in image_ids:
         state = asc.get(f"{IMAGES}/{image_id}")["data"]["attributes"]["state"]
         if state != "PREPARE_FOR_SUBMISSION":
@@ -89,9 +95,13 @@ def main(argv: list[str]) -> None:
         raise SystemExit(__doc__)
     command, app_id, rest = argv[0], argv[1], argv[2:]
     if command == "upload":
+        if not rest:
+            raise SystemExit(__doc__)
         for made in [upload(app_id, Path(p)) for p in rest]:
             print(describe(wait_processed(made["id"])))
-    elif command == "submit" and rest:
+    elif command == "submit":
+        if not rest:
+            raise SystemExit(__doc__)
         print(submit(app_id, rest))
     for image in library_images(app_id):
         print("library:", describe(image))
