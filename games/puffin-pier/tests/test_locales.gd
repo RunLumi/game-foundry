@@ -167,7 +167,10 @@ func _check_text(c: Control, code: String, tag: String) -> void:
 			if not code in ["ja", "ko", "th", "zh_Hans", "zh_Hant"]:
 				var w := font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 				expect(w <= room + 1.0, "%s: the word %s fits (%d of %d)" % [tag, word, w, room])
-	if code.begins_with("zh") or OS.get_name() == "macOS":
+	# Chinese comes from the bundled fonts, so it must be drawn on every system. The other languages' own
+	# names in the language list come from the device; a CI machine has no Korean or Hindi font.
+	var others_name := I18n.LANGS.any(func(p: Array) -> bool: return p[1] == text and p[0] != code)
+	if OS.get_name() == "macOS" or (code.begins_with("zh") and not others_name):
 		for i in text.length():
 			var ch := text.unicode_at(i)
 			if ch > 0x20 and not font.has_char(ch) and not font.fallbacks.any(func(f: Font) -> bool: return f.has_char(ch)):
