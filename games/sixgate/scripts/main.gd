@@ -51,7 +51,7 @@ var instant := false
 var qa_seed := -1  # QA hooks fix the next game's dice
 var clock: Callable = Time.get_ticks_msec  # milliseconds; tests replace it to drive HANDOVER
 var handover_at := -1  # when the turn last passed from one person to another; -1 for none
-var turn_seen := -1  # the person whose turn _continue saw last; -1 for a computer or none
+var turn_seen := -1  # the person who had the turn last, also while a computer plays; -1 for none
 
 var pal: Dictionary = {}
 var f_title: Font
@@ -506,7 +506,8 @@ func _continue() -> void:
 	# The turn passed from one person to another: a tap on the die that comes at once is not theirs (HANDOVER).
 	if is_person(side) and turn_seen >= 0 and turn_seen != side:
 		handover_at = clock.call()
-	turn_seen = side if is_person(side) else -1
+	if is_person(side):
+		turn_seen = side
 	if is_person(side):
 		if st["die"] > 0 and data["auto"] and R.choices(st).size() == 1:
 			_wait(AUTO_BEAT, func() -> void: _play(R.choices(st)[0]))
@@ -772,7 +773,7 @@ func _render_tray() -> void:
 	else:
 		die_btn.accessibility_name = tr("The die. %s is playing.") % side_name(st["turn"])
 	die_btn.queue_redraw()
-	rolls.show_game(st, pal)
+	rolls.show_game(st, pal, side_name)
 	var want: Array = R.choices(st) if can_choose() else []
 	var have: Array = cards.map(func(c: Card) -> int: return c.token)
 	if want != have or cards.any(func(c: Card) -> bool: return c.side != st["turn"]):

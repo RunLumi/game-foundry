@@ -33,7 +33,8 @@ static func all(game: Dictionary) -> Array:
 	return out
 
 
-func show_game(game: Dictionary, palette: Dictionary) -> void:
+## `side_name` says a side's name; the rolls are also there for a screen reader.
+func show_game(game: Dictionary, palette: Dictionary, side_name: Callable) -> void:
 	st = game
 	pal = palette
 	var key := [R.config(game), int(game["rolls"])]
@@ -43,6 +44,10 @@ func show_game(game: Dictionary, palette: Dictionary) -> void:
 		else:
 			_seen = all(game)
 		_of = key
+	var spoken: Array = []
+	for i in range(_seen.size() - 1, maxi(-1, _seen.size() - 1 - MOST), -1):
+		spoken.append("%s %d" % [side_name.call(_seen[i][0]), _seen[i][1]])
+	accessibility_name = "" if spoken.is_empty() else "%s. %s" % [tr("Small dice: the latest rolls, newest first"), ", ".join(spoken)]
 	queue_redraw()
 
 

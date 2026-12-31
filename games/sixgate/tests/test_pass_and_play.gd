@@ -46,7 +46,7 @@ func _run() -> void:
 	s.set("clock", func() -> int: return now)  # the guard reads this, so the test owns the time
 	_double_tap_right_after_handover(s)
 	_tap_after_the_window_rolls(s)
-	_computer_handing_on_is_not_held_up(s)
+	_computer_between_people(s)
 	_same_person_after_a_six(s)
 	_new_game_and_undo_clear_the_guard(s)
 	await _computer_opened_game_is_in_play(s)
@@ -98,16 +98,34 @@ func _tap_after_the_window_rolls(s: Node) -> void:
 	expect(s.st["rolls"] == rolls + 1, "a tap 0.8 s after the handover rolls the other person's die")
 
 
-## A computer hands the turn on to a person: nothing to guard against.
-func _computer_handing_on_is_not_held_up(s: Node) -> void:
+## A computer between two people: a fast one has played before the second tap of a double tap.
+## With one person at the table a computer's turn never holds that person up.
+func _computer_between_people(s: Node) -> void:
 	QaStage.reset(s, 72, ["person", "steady", "person", "off"], false)  # instant: the computer plays on
 	now = 2000
 	_pass_turn(s)
 	expect(s.st["turn"] == 2 and s.is_person(2), "the computer played on to the other person")
 	_real_taps(s)
 	var rolls: int = s.st["rolls"]
+	now += 300
 	s.roll_die()
-	expect(s.st["rolls"] == rolls + 1, "a person whose turn a computer passed to rolls at once")
+	expect(s.st["rolls"] == rolls, "a double tap is ignored although a computer played in between")
+	now += 400
+	s.roll_die()
+	expect(s.st["rolls"] == rolls + 1, "0.7 s after the turn came the other person rolls")
+	QaStage.reset(s, 72, ["person", "steady", "off", "off"], false)
+	for _i in 40:  # until the computer has had a turn
+		if s.st["counts"][1] != [0, 0, 0, 0, 0, 0] and s.can_roll():
+			break
+		if s.can_roll():
+			s.roll_die()
+		else:
+			s.choose(R.choices(s.st)[0])
+	expect(s.st["turn"] == 0 and s.can_roll(), "alone against the computer: your turn again")
+	_real_taps(s)
+	rolls = s.st["rolls"]
+	s.roll_die()
+	expect(s.st["rolls"] == rolls + 1, "and you roll at once")
 
 
 ## A six keeps the turn with the same person: a second tap in that moment is not a handover.

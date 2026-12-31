@@ -52,7 +52,7 @@ Tested in `tests/test_rules.gd`, written before `scripts/rules.gd`.
 - **The end.** The first side with every token home wins and the game stops.
 - **Start with one token out** (switch, on by default): each side begins with one token on its start square, so the first roll is a move. Off is the strict rule.
 - **Blocks** (switch, off by default): two tokens of one side on a plain square cannot be landed on or passed by the others. Off: they are captured together. Two tokens on a safe square are never a block.
-- **Passing the phone.** For 0.6 s after the turn goes from one person to another the die ignores taps, so a double tap never rolls the next person's die (`tests/test_pass_and_play.gd`). A computer's turn, a second roll after a six, Undo and a new game are not held up.
+- **Passing the phone.** For 0.6 s after the turn goes from one person to another the die ignores taps, also when a computer played in between, so a double tap never rolls the next person's die (`tests/test_pass_and_play.gd`). One person against computers, a second roll after a six, Undo and a new game are not held up.
 - Who starts moves on by one seat each game; a person starts the first.
 
 ## The dice

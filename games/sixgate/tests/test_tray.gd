@@ -95,6 +95,8 @@ func _run() -> void:
 	expect(shown.size() >= 5 and shown.size() <= Rolls.MOST, "several rolls are shown (%d)" % shown.size())
 	for i in shown.size():
 		expect(shown[i] == all[all.size() - 1 - i], "roll %d from the end is right" % i)
+	var spoken: String = s.rolls.accessibility_name
+	expect(spoken.contains(s.side_name(shown[0][0])) and spoken.contains(str(shown[0][1])), "a screen reader hears the latest rolls: %s" % spoken)
 	s.persist()
 	s._adopt(Save.read())
 	await _settle()
