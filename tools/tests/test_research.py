@@ -143,6 +143,17 @@ class ResearchTests(unittest.TestCase):
             self.assertTrue(r["value_source"].strip().startswith("https://"), f"mau line {idx}: non-https value_source")
             self.assertTrue(r["mau_source"].strip().startswith("https://"), f"mau line {idx}: non-https mau_source")
 
+    def test_offline_aso_keyword_scan_csv_is_valid(self) -> None:
+        root = Path(__file__).resolve().parents[2]
+        path = root / "docs/research/offline-aso-keyword-scan-2026-12-13.csv"
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertGreaterEqual(len(rows), 119)
+        for idx, r in enumerate(rows, start=2):
+            self.assertTrue(r["term"].strip(), f"line {idx}: blank term")
+            self.assertRegex(r["read_on"].strip(), r"^\d{4}-\d{2}-\d{2}$", f"line {idx}: bad read_on")
+            self.assertTrue(r["store"].strip(), f"line {idx}: blank store")
+
 
 if __name__ == "__main__":
     unittest.main()
