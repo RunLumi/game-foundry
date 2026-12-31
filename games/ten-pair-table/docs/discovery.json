@@ -86,7 +86,7 @@
    "test_evidence": "games/ten-pair-table/tests/test_daily.gd, test_daily_flow.gd"
   },
   {
-   "claim": "76 languages, machine drafts",
+   "claim": "75 languages, machine drafts",
    "build_evidence": "games/ten-pair-table/i18n/ui",
    "test_evidence": "games/ten-pair-table/tests/test_locales.gd and parts b to d"
   }

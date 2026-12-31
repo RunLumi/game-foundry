@@ -79,7 +79,7 @@ def main() -> int:
         fail("World snapshot version changed; update save handbook and migration QA")
     if "int turns = variant;" not in branch or "AnchoredTile" not in pipe:
         fail("Branch implementation changed; audit gameplay handbook")
-    if locale.count("new GameLanguage(") != 30:
+    if locale.count("new GameLanguage(") != 29:
         fail("Language registry changed; update handbook language count")
     keys = re.search(
         r"private static readonly string\[\] Ids = \{([\s\S]*?)\};", locale
@@ -103,7 +103,7 @@ def main() -> int:
     print(
         f"Evergrove documentation contract: {len(target_docs)} documents, "
         f"{checked_links} verified local links, 12 puzzles, "
-        "v4 saves, 30 language choices, 147 keys."
+        "v4 saves, 29 language choices, 147 keys."
     )
     return 0
 

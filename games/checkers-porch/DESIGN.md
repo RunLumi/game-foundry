@@ -100,4 +100,4 @@ No online play, ads, coins, timers, streaks, leaderboards. Never use the names o
 Age fit not validated; demand unproven (desk screen only).
 
 ## Languages
-76 in the game (`i18n/ui/*.json`, built by `tools/i18n_build.py`), machine drafts, `native review pending`. Alegreya and Nunito draw Latin, Cyrillic and Vietnamese; a Lato subset adds Greek; Chinese is bundled (`tools/make_cjk_fonts.py`); other scripts use the device's fonts. The board is never mirrored.
+75 in the game (`i18n/ui/*.json`, built by `tools/i18n_build.py`), machine drafts, `native review pending`. Alegreya and Nunito draw Latin, Cyrillic and Vietnamese; a Lato subset adds Greek; Chinese is bundled (`tools/make_cjk_fonts.py`); other scripts use the device's fonts. The board is never mirrored.

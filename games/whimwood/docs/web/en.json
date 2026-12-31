@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "category": "shape-and-picture-puzzles",
+  "game_type": "Jigsaw puzzle",
+  "also_called": [
+    "Wooden jigsaw",
+    "Whimsy jigsaw"
+  ],
+  "seo_title": "Wooden Jigsaw Puzzles, Offline, No Ads | Whimwood",
+  "meta_description": "Whimwood is a free, offline jigsaw game with 24 paintings, pieces shaped like birds, keys and teapots, and drawers that keep every piece in sight. No ads.",
+  "answer": "Whimwood is a free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910. It has 24 original paintings in three sizes: 23, 40 and 54 pieces. Some pieces are figures, such as a cat, a key or a snail. A picture is sawn anew each time you start it. Loose pieces are sorted into five drawers, so none lies on top of another. There are no ads, no accounts and no clock.",
+  "how_to_play": [
+    "Open a drawer: rim pieces, figures, or the rest from light to dark.",
+    "Tap a piece, then tap its place on the board, or drag it there.",
+    "A piece that does not belong goes back to its drawer.",
+    "Press Hint to mark a place, and again to set the piece.",
+    "When the last piece is in, saw the picture anew or choose the next one."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What are the figure pieces?",
+      "text": "Old wooden jigsaws often had pieces sawn as birds, animals or tools. Whimwood has 22 such figures; each picture uses three to six of them."
+    },
+    {
+      "heading": "Is the cut always the same?",
+      "text": "No. Starting a picture again saws it along other lines. An unfinished picture keeps its cut."
+    },
+    {
+      "heading": "Can a piece go in the wrong place?",
+      "text": "No. A piece is only set in its own place."
+    }
+  ],
+  "tips": [
+    "Start with the figures: the hole they fit has the same shape.",
+    "Then set the rim, and work from the light drawer to the dark one.",
+    "Hide the lid in the menu if you want to work from the title alone."
+  ],
+  "faq": [
+    {
+      "q": "How many pieces are there?",
+      "a": "23, 40 or 54, chosen on the shelf for each picture."
+    },
+    {
+      "q": "Are the pieces large?",
+      "a": "The board uses the width or height of the phone, and there is no size with more than 54 pieces. How large that is depends on your phone."
+    },
+    {
+      "q": "Can I use my own photos?",
+      "a": "No."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No. There are no ads, purchases or accounts."
+    },
+    {
+      "q": "Is an unfinished picture saved?",
+      "a": "Yes, each one with its own cut."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "cut, figures, sizes",
+      "file": "games/whimwood/scripts/cut.gd"
+    },
+    {
+      "claim": "24 pictures",
+      "file": "games/whimwood/scripts/gallery.gd"
+    },
+    {
+      "claim": "drawers",
+      "file": "games/whimwood/scripts/sorting.gd"
+    },
+    {
+      "claim": "placing, hint, saving, lid",
+      "file": "games/whimwood/scripts/main.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/whimwood/README.md"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ Four events, nothing else by default: `first_open`, `session_start`, `active_day
 | `telemetry_core.gd` | All rules (policy, consent, allowlists, queue, retry). No nodes or network; testable headless. |
 | `telemetry_store.gd` | One JSON file in `user://`, atomic replace. |
 | `telemetry.gd` | The autoload `FoundryTelemetry`: config loading, `HTTPRequest`, timers, app lifecycle, the Settings switch, the privacy policy link. |
-| `i18n/strings.json` | The switch label, its description, "Privacy policy" and the privacy footer lines in 79 locales (machine drafts, native review pending). Not vendored; the sync tool merges them into each game's string tables. |
+| `i18n/strings.json` | The switch label, its description, "Privacy policy" and the privacy footer lines in 78 locales (machine drafts, native review pending). Not vendored; the sync tool merges them into each game's string tables. |
 | `tests/`, `test-vectors/` | Not vendored. `gcm.json` is OpenSSL output; `wire.json` is the cross-SDK vector from the telemetry repo. |
 
 ## Wiring a game

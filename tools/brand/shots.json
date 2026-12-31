@@ -170,19 +170,15 @@
   ]
  ],
  "bridge-isles": [
-  [
-   "launch",
-   "Link every island"
+    ["begun500", "Real Hashi, never a guess"],
+    ["solved325", "Join them all, then take a walk"],
+    ["hint360", "Hints that tell you why"],
+    ["books", "580 boards, all open"],
+    ["daily", "A new board every day"],
+    ["buoy400", "Leave a buoy as a note"],
+    ["over330", "See at once what is wrong"],
+    ["large+contrast+begun271", "Larger text, high contrast"]
   ],
-  [
-   "mid",
-   "Bridges you can read at a glance"
-  ],
-  [
-   "solved",
-   "180 calm harbors"
-  ]
- ],
  "kakuro-compass": [
   [
    "launch",
@@ -1365,5 +1361,15 @@
     ["daily", "A new board every day"],
     ["clash316", "See at once what clashes"],
     ["large+contrast+begun271", "Larger text, high contrast"]
+  ],
+  "whimwood": [
+    ["day+mid", "Pieces shaped like birds and keys"],
+    ["day+chosen", "Five drawers. Nothing gets lost."],
+    ["day+win", "24 paintings to put together"],
+    ["day+shelf", "Everything is open from the start"],
+    ["day+large", "23, 40 or 54 pieces"],
+    ["day+hint", "A hint whenever you want one"],
+    ["dusk+lid", "Look at the lid, or hide it"],
+    ["day+greenmid+bigtext", "Larger text, no clock, no ads"]
   ]
 }

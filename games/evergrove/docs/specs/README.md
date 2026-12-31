@@ -14,7 +14,7 @@ These specifications translate the supplied *Evergrove: evidence-backed product 
 | [02 — Full feature backlog](02-FEATURE-BACKLOG.md) | **37 individually specified features**: 13 P0, 16 P1, 8 P2; implementation status, player-visible behavior, acceptance, dependencies, risk, metrics, illustrative scoring; explicit rejections |
 | [03 — Puzzle and content system](03-PUZZLES-AND-CONTENT.md) | Solver metadata, fair difficulty, progressive hints, authored ecology constraints, recombination, generator-as-tool, replay |
 | [04 — Living world and narrative](04-WORLD-AND-NARRATIVE.md) | Choice → consequence → memory → next puzzle, NPC identities, state contract, causal journal, endings |
-| [05 — Accessibility and localization](05-ACCESSIBILITY-AND-LOCALIZATION.md) | Touch/vision/motor/audio/screen-reader gates, 30 draft locales, shaping and native review, device matrix |
+| [05 — Accessibility and localization](05-ACCESSIBILITY-AND-LOCALIZATION.md) | Touch/vision/motor/audio/screen-reader gates, 29 draft locales, shaping and native review, device matrix |
 | [06 — Engineering and release QA](06-ENGINEERING-AND-RELEASE.md) | Existing code boundaries, save/privacy/device test plan, performance, build and shipping gates |
 | [07 — Validation and go-to-market](07-VALIDATION-AND-GTM.md) | Seven-day experiment, six-week sequence, matched controls, thresholds, ASO, ethical pricing, naming check |
 | [08 — Evidence and decisions](08-EVIDENCE-AND-DECISIONS.md) | Repo-source map, external evidence, confidence levels, strongest opposing case, load-bearing assumptions, decision log |

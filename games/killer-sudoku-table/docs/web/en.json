@@ -48,7 +48,7 @@
     },
     {
       "q": "Is the game in my language?",
-      "a": "The menus, rules and hints are in 76 languages. Most of those translations are machine drafts still waiting for a native reviewer. The digits and cage sums work the same in every language."
+      "a": "The menus, rules and hints are in 75 languages. Most of those translations are machine drafts still waiting for a native reviewer. The digits and cage sums work the same in every language."
     }
   ],
   "sources": [
@@ -93,7 +93,7 @@
       "file": "games/killer-sudoku-table/scripts/daily.gd"
     },
     {
-      "claim": "no ads, no timer, no account, 60 boards, 76 languages, cage sums, Today's board",
+      "claim": "no ads, no timer, no account, 60 boards, 75 languages, cage sums, Today's board",
       "file": "games/killer-sudoku-table/docs/store/en-US.json"
     },
     {
@@ -101,7 +101,7 @@
       "file": "games/killer-sudoku-table/README.md"
     },
     {
-      "claim": "76 languages are machine drafts pending native review",
+      "claim": "75 languages are machine drafts pending native review",
       "file": "games/killer-sudoku-table/i18n/README.md"
     }
   ]

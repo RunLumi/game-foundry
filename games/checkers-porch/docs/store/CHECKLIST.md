@@ -5,7 +5,7 @@ Generated 2026-12-03 by `tools/brand/publish_checklist.py` from files on disk. A
 ## Automatic (from the repo)
 
 - [x] English store master `docs/store/en-US.json`
-- [ ] Store translations: 0 languages (target ≥ 60 of 76 mapped)
+- [ ] Store translations: 0 languages (target ≥ 60 of 75 mapped)
 - [x] App icon 1024 wired in project.godot
 - [x] Android adaptive icon layers
 - [ ] Google Play feature graphic 1024×500
@@ -35,7 +35,7 @@ Run the test suite yourself before trusting this list: `tools/run_game_tests.sh 
 
 ## Next actions
 
-1. Store translations: 0 languages (target ≥ 60 of 76 mapped)
+1. Store translations: 0 languages (target ≥ 60 of 75 mapped)
 2. Google Play feature graphic 1024×500
 3. App Store Connect record
 4. Google Play Console record

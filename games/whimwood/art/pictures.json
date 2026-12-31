@@ -1,0 +1,341 @@
+{
+ "style": "A painting made for a 1910s hand-cut wooden jigsaw puzzle: opaque gouache with confident visible brushwork, warm afternoon-paint palette of milk-paint green, brick red, ochre, ink blue and cream, slightly naive perspective, dry gentle humour. Every part of the picture is full of its own recognisable things and its own colour, because it will be cut into 50 small pieces: no large empty sky, water, wall or floor, no blur, no vignette. Portrait format, 1024x1536. Fill the whole canvas edge to edge; keep heads and key objects out of the top and bottom 7 percent. No words, letters, numerals, signature, logo, frame, border, puzzle pieces or cut lines. No famous character, no copied artwork.",
+ "pictures": [
+  {
+   "id": "umbrellas",
+   "title": "Fourteen Umbrellas",
+   "line": "Thirteen people were on time.",
+   "shapes": [
+    "umbrella",
+    "snail",
+    "key",
+    "bird",
+    "bell",
+    "heart"
+   ],
+   "brief": "A steep cobbled market street in the rain seen from an upper window: fourteen umbrellas of different colours and patterns, stalls with fish, lemons and flowers, a dog under a table, wet reflections, painted shop fronts, a tram bell pole."
+  },
+  {
+   "id": "lock",
+   "title": "The Lock Keeper's Tea",
+   "line": "The kettle boils at four. Boats may wait.",
+   "shapes": [
+    "teapot",
+    "fish",
+    "key",
+    "duck",
+    "leaf",
+    "cup"
+   ],
+   "brief": "An English canal lock on a bright day: white cottage with climbing roses, a red and green narrowboat waiting between the gates, a blue enamel teapot and two cups on the balance beam, a heron pretending not to look, ducks, foxgloves, a brick bridge behind, washing on a line."
+  },
+  {
+   "id": "bookcat",
+   "title": "The Bookshop Cat",
+   "line": "Nothing is for sale before noon.",
+   "shapes": [
+    "cat",
+    "key",
+    "cup",
+    "moon",
+    "mushroom",
+    "bell"
+   ],
+   "brief": "Inside a crooked bookshop: a large grey cat asleep on the till, shelves of coloured book spines without any lettering, a ladder, a globe, a green lamp, a spiral stair, a cup of tea on a pile of books, a window with rooftops, a patterned rug."
+  },
+  {
+   "id": "harbour",
+   "title": "Harbor Before Breakfast",
+   "line": "The cat has already eaten.",
+   "shapes": [
+    "boat",
+    "fish",
+    "anchor",
+    "bird",
+    "star",
+    "key"
+   ],
+   "brief": "A small fishing harbour at sunrise seen from above: red, blue and yellow boats, nets, crab pots, stacked houses in many colours, gulls, a man carrying a basket, rope coils, a stone pier with a small light."
+  },
+  {
+   "id": "pears",
+   "title": "The Pear Thief",
+   "line": "He leaves the stalks. The hare says nothing.",
+   "shapes": [
+    "pear",
+    "leaf",
+    "hare",
+    "snail",
+    "butterfly",
+    "acorn"
+   ],
+   "brief": "An orchard in September: a badger on a ladder filling a hat with golden pears, a hare keeping watch, baskets, bees, a wheelbarrow, a scarecrow in a good coat, blackberries, patchwork fields and a red farmhouse behind."
+  },
+  {
+   "id": "viaduct",
+   "title": "The Night Train",
+   "line": "Third carriage: someone is still reading.",
+   "shapes": [
+    "moon",
+    "star",
+    "bell",
+    "hare",
+    "house",
+    "fish"
+   ],
+   "brief": "A small steam train with lit yellow windows crosses a tall brick viaduct at night; below it a village with lit windows, a river with a rowing boat, a fox on a wall, allotments, a church tower; a big moon and patterned clouds fill the sky."
+  },
+  {
+   "id": "greenhouse",
+   "title": "Greenhouse in Snow",
+   "line": "Outside, minus nine. Inside, lemons.",
+   "shapes": [
+    "leaf",
+    "butterfly",
+    "pear",
+    "bird",
+    "snail",
+    "cup"
+   ],
+   "brief": "A Victorian greenhouse glowing in deep snow, cut open so that we see inside: lemon trees, ferns, orchids, a woman in a cardigan drinking tea, a watering can, a stove, a robin on the snowy roof, tracks of small animals, dark fir trees, sledges."
+  },
+  {
+   "id": "clocks",
+   "title": "The Clock Mender's Window",
+   "line": "He is still looking for the hands.",
+   "shapes": [
+    "bell",
+    "key",
+    "moon",
+    "bird",
+    "star",
+    "cat"
+   ],
+   "brief": "A workshop window crowded with clocks of all shapes whose faces have plain strokes and no numerals: cuckoo clocks, a ship's clock, a sunburst clock, pendulums, brass gears, a magnifier, an old man asleep in his chair, a cat watching a pendulum, tools on hooks."
+  },
+  {
+   "id": "bees",
+   "title": "The Bee Village",
+   "line": "One of them has asked for a sea view.",
+   "shapes": [
+    "house",
+    "butterfly",
+    "leaf",
+    "heart",
+    "hare",
+    "bell"
+   ],
+   "brief": "A steep flowering hillside with eleven beehives each painted like a tiny house, a beekeeper in a veil carrying a smoker, poppies, lavender rows, clover, a goat, stone walls, a patchwork valley, a blue lorry."
+  },
+  {
+   "id": "kites",
+   "title": "Kite Day",
+   "line": "Nobody looked at the sea all day.",
+   "shapes": [
+    "fish",
+    "star",
+    "bird",
+    "heart",
+    "anchor",
+    "umbrella"
+   ],
+   "brief": "A busy windy beach from above: a sky filled with kites shaped like fish, birds, stars and dragons, striped windbreaks, deck chairs, a donkey, sandcastles, a lost hat, children and grandparents holding strings, breakwaters, a bright small pier."
+  },
+  {
+   "id": "mushrooms",
+   "title": "Mushroom Weather",
+   "line": "It rained on Tuesday. This is Thursday.",
+   "shapes": [
+    "mushroom",
+    "snail",
+    "acorn",
+    "leaf",
+    "hare",
+    "cat"
+   ],
+   "brief": "A forest floor in October, close to the ground: red, orange, violet and cream mushrooms of every shape, a snail, a beetle, ferns, acorns, a hedgehog with a leaf on it, tree roots, a tiny pond, a person with a basket small in the distance between golden trees."
+  },
+  {
+   "id": "balloon",
+   "title": "The Balloon Mender",
+   "line": "One stitch at a time. The band is resting.",
+   "shapes": [
+    "heart",
+    "bird",
+    "key",
+    "house",
+    "cup",
+    "star"
+   ],
+   "brief": "A huge patchwork hot air balloon lies half filled across a village green; a woman on a ladder sews a patch with a giant needle; spools of coloured thread, a basket with a picnic, geese, a brass band resting, thatched houses, bunting without letters."
+  },
+  {
+   "id": "bluekitchen",
+   "title": "The Blue Kitchen",
+   "line": "The soup needs an hour. So do you.",
+   "shapes": [
+    "teapot",
+    "pear",
+    "fish",
+    "cup",
+    "cat",
+    "leaf"
+   ],
+   "brief": "A farmhouse kitchen with blue and white patterned tiles, copper pans, a green range with a soup pot, a table with pears, bread, a fish on a plate and a jug of tulips, a cat under the chair, strings of onions, an open door to a sunny garden."
+  },
+  {
+   "id": "washday",
+   "title": "Wash Day at the Lighthouse",
+   "line": "Dry in ten minutes, if you can catch it.",
+   "shapes": [
+    "anchor",
+    "boat",
+    "bird",
+    "umbrella",
+    "bell",
+    "duck"
+   ],
+   "brief": "A red and white lighthouse on a rock on a very windy day; long lines of colourful washing fly like flags, the keeper chases a shirt, puffins look on, waves with patterned foam, a rowing boat, a vegetable patch, a goat on the roof."
+  },
+  {
+   "id": "allotment",
+   "title": "The Prize Squash",
+   "line": "The neighbor has measured it twice.",
+   "shapes": [
+    "snail",
+    "butterfly",
+    "pear",
+    "house",
+    "duck",
+    "mushroom"
+   ],
+   "brief": "A row of allotments on show day: a proud gardener with a gigantic striped marrow in a pram, sheds painted different colours, sunflowers, cabbages, bean poles, a scarecrow, a tortoise, a tea table with an urn, a jealous neighbour behind a hedge."
+  },
+  {
+   "id": "owls",
+   "title": "Owls at the Observatory",
+   "line": "They were here first and know most of it.",
+   "shapes": [
+    "moon",
+    "star",
+    "bird",
+    "key",
+    "cat",
+    "acorn"
+   ],
+   "brief": "An old hilltop observatory at night with an open dome and a big brass telescope; owls of many kinds sit on the roof, the rail, the telescope; an astronomer in slippers with a flask; star charts without lettering, a swirling patterned starry sky, a town far below."
+  },
+  {
+   "id": "river",
+   "title": "Sunday on the River",
+   "line": "Nobody rowed very far.",
+   "shapes": [
+    "boat",
+    "duck",
+    "umbrella",
+    "cup",
+    "fish",
+    "heart"
+   ],
+   "brief": "A crowded summer river from above: rowing boats with parasols, a boat with a piano in it, swans, ducks, willow trees, picnic blankets with cakes, a man fallen in still holding his hat, a green footbridge, a boathouse, reeds and yellow irises."
+  },
+  {
+   "id": "quilts",
+   "title": "The Quilt Shop",
+   "line": "She only came in for thread.",
+   "shapes": [
+    "heart",
+    "cat",
+    "butterfly",
+    "house",
+    "bird",
+    "teapot"
+   ],
+   "brief": "Inside a quilt shop: patterned quilts hung from the ceiling and stacked on shelves, jars of buttons, a treadle sewing machine, two old friends measuring cloth, a dachshund wrapped in fabric, spools, a dress form, a window with autumn trees."
+  },
+  {
+   "id": "doors",
+   "title": "The Painted Doors",
+   "line": "One of them is still wet.",
+   "shapes": [
+    "key",
+    "house",
+    "cat",
+    "bell",
+    "umbrella",
+    "leaf"
+   ],
+   "brief": "A sunny narrow southern street with doors in every colour and carved pattern, no numbers, balconies with geraniums and washing, cats on steps, a bicycle with lemons, a woman painting her door turquoise, tiled roofs, swallows, a fountain."
+  },
+  {
+   "id": "skaters",
+   "title": "The Pond Holds",
+   "line": "Somebody had to go first.",
+   "shapes": [
+    "bell",
+    "star",
+    "hare",
+    "mushroom",
+    "anchor",
+    "moon"
+   ],
+   "brief": "A frozen village pond at dusk seen from above: skaters in bright scarves, one lying flat laughing, a grandmother pushing a chair, a dog sliding, a stove with chestnuts, lanterns, bare trees with crows, snowy cottages, a mill, a sleigh."
+  },
+  {
+   "id": "picnic",
+   "title": "Ants Not Pictured",
+   "line": "There were four hundred.",
+   "shapes": [
+    "cup",
+    "pear",
+    "butterfly",
+    "teapot",
+    "hare",
+    "mushroom"
+   ],
+   "brief": "A picnic blanket seen from straight above in long grass: checked and flowered cloth, plates of pie, strawberries, cheese, a melon, a guitar, straw hats, bare feet, playing pieces, a sleeping spaniel, daisies, poppies, a butterfly, an open umbrella."
+  },
+  {
+   "id": "lanterns",
+   "title": "Lantern Night",
+   "line": "The last one was lit by the first to arrive.",
+   "shapes": [
+    "star",
+    "moon",
+    "boat",
+    "leaf",
+    "duck",
+    "heart"
+   ],
+   "brief": "A lake at late dusk with many round and star-shaped paper lanterns in warm colours, on boats, in trees, on a jetty, carried by families; reflections broken into brush strokes; frogs, reeds, a small bandstand, hills with lit windows."
+  },
+  {
+   "id": "seeds",
+   "title": "The Seed Merchant",
+   "line": "Four hundred drawers, and he knows them all.",
+   "shapes": [
+    "acorn",
+    "leaf",
+    "key",
+    "snail",
+    "pear",
+    "bird"
+   ],
+   "brief": "A seed shop with a wall of small wooden drawers, each with a painted flower or vegetable instead of a label, scales, sacks of beans, bulbs in bowls, a merchant on a rolling ladder, a finch stealing a seed, a counter with paper bags, a cat, hanging herbs."
+  },
+  {
+   "id": "ducks",
+   "title": "Right of Way",
+   "line": "They looked both ways. They just didn't care.",
+   "shapes": [
+    "duck",
+    "umbrella",
+    "bell",
+    "fish",
+    "acorn",
+    "boat"
+   ],
+   "brief": "A duck leads eleven ducklings over a busy little town crossing; a stopped red bus, a baker's van, a bicycle with a stack of hats, a policeman bowing, a delivery horse, a fruit stall, shop awnings in stripes, a park with a pond, no lettering anywhere."
+  }
+ ]
+}

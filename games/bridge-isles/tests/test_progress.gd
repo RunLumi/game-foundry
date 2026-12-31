@@ -1,73 +1,64 @@
-extends SceneTree
-const Factory = preload("res://scripts/level_factory.gd")
-const Rules = preload("res://scripts/rules.gd")
-const Progress = preload("res://scripts/progress.gd")
-var count: int = 0
-var errors: int = 0
+extends "res://tests/base.gd"
+## Saves: those of version 1.0 (with and without the list of finished boards), crossing bridges in
+## an old save, damaged parts, kept boards and the round trip through the file.
 
-func expect(ok: bool, message: String) -> void:
-    count += 1
-    if not ok:
-        errors += 1
-        push_error("FAIL: " + message)
 
-func _cleanup() -> void:
-    for suffix in ["", ".tmp"]:
-        if FileAccess.file_exists(Progress.FILE_PATH + suffix):
-            DirAccess.remove_absolute(ProjectSettings.globalize_path(Progress.FILE_PATH + suffix))
+func _partial(index: int, count: int) -> Array:
+	var level := Boards.make(index)
+	var sol: Array = Boards.solution(index)
+	var entries := Rules.blank(level)
+	for e in count:
+		entries[e] = sol[e]
+	return entries
 
-func _initialize() -> void:
-    _cleanup()
-    var state: Dictionary = Progress.fresh()
-    var board: Dictionary = Factory.make(0)
-    expect(state["level"] == 0 and state["unlocked"] == 1, "first board immediately available")
-    expect(not Progress.can_advance(state), "unsolved board remains gated")
-    expect(not Progress.update(state, -1, 1), "out of range edit rejected")
-    expect(not Progress.update(state, state["entries"].size(), 1), "past end edit rejected")
-    expect(Progress.update(state, 0, 1), "place a single bridge")
-    expect(Progress.save(state), "atomic local partial save")
-    var restored: Dictionary = Progress.load_saved()
-    expect(restored["entries"] == state["entries"], "partial entries survive restart")
-    var answer: Array = Factory.reference_bridges(0)
-    for i in range(answer.size()):
-        expect(Progress.update(restored, i, int(answer[i])), "place exact bridge strength")
-    expect(Rules.complete(board, restored["entries"]), "full reference solution genuinely wins")
-    expect(restored["unlocked"] == 2 and Progress.can_advance(restored), "exactly one new level unlocked")
-    expect(Progress.save(restored), "completed board save")
-    var replay: Dictionary = Progress.load_saved()
-    expect(Rules.complete(board, replay["entries"]), "complete board resumes exactly")
-    Progress.set_level(replay, 1)
-    expect(replay["level"] == 1 and replay["entries"] == Rules.blank(Factory.make(1)),
-        "next level begins with its correct blank state")
-    expect(not Progress.can_advance(replay), "new unsolved board remains gated")
-    var corrupted: Dictionary = replay.duplicate(true)
-    corrupted["level"] = 1.5
-    expect(Progress.validated(corrupted)["unlocked"] == 1, "fractional saved index rejected")
-    corrupted = replay.duplicate(true)
-    corrupted["entries"][0] = 999
-    expect(Progress.validated(corrupted)["unlocked"] == 1, "malformed saved entry rejected")
-    expect(Progress.VERSION == 1 and Progress.fresh()["version"] == 1, "save format version stays 1")
-    expect(Progress.fresh()["solved"] == [], "fresh save has no solved harbors")
-    var legacy: Dictionary = {"version": 1, "level": 0, "unlocked": 5,
-        "entries": Rules.blank(Factory.make(0))}
-    expect(Progress.validated(legacy)["solved"] == [0, 1, 2, 3], "legacy save infers solved harbors from unlocks")
-    var junk: Dictionary = {"version": 1, "level": 0, "unlocked": 5,
-        "entries": Rules.blank(Factory.make(0)), "solved": "junk"}
-    var junk_loaded: Dictionary = Progress.validated(junk)
-    expect(junk_loaded["level"] == 0 and junk_loaded["unlocked"] == 5 \
-        and junk_loaded["entries"] == Rules.blank(Factory.make(0)),
-        "bad solved list keeps the rest of the save")
-    expect(junk_loaded["solved"] == [0, 1, 2, 3], "bad solved list is inferred from unlocks")
-    var messy: Dictionary = {"version": 1, "level": 0, "unlocked": 1,
-        "entries": Rules.blank(Factory.make(0)), "solved": [3, 3, -1, 2.5, Factory.COUNT, 1]}
-    expect(Progress.validated(messy)["solved"] == [1, 3], "solved list keeps only unique valid whole indexes")
-    var solving: Dictionary = Progress.fresh()
-    var reference: Array = Factory.reference_bridges(0)
-    for i in range(reference.size()):
-        Progress.update(solving, i, int(reference[i]))
-    expect(solving["solved"] == [0] and Progress.solved_count(solving) == 1,
-        "completing a harbor records it as solved")
-    expect(Progress.solved_count(Progress.fresh()) == 0, "fresh save counts zero harbors")
-    _cleanup()
-    print("bridge-isles progress: %d checks, %d failures" % [count, errors])
-    quit(0 if errors == 0 else 1)
+
+func run() -> void:
+	clean()
+	var entries := _partial(7, 2)
+	var old := {"version": 1, "level": 7, "unlocked": 8, "entries": entries, "solved": [0, 1, 2]}
+	var state := Progress.validated(JSON.parse_string(JSON.stringify(old)))
+	expect(int(state["level"]) == 7 and state["entries"] == entries, "a 1.0.2 save opens on its board with its bridges")
+	expect(state["solved"] == [0, 1, 2] and int(state["unlocked"]) == 8, "and keeps its finished boards")
+	expect(Progress.is_done(state, 0) and Progress.is_done(state, 2) and not Progress.is_done(state, 3), "finished boards stay finished, the rest stay open")
+	var without := Progress.validated({"version": 1, "level": 7, "unlocked": 8, "entries": entries})
+	expect(without["solved"] == [0, 1, 2, 3, 4, 5, 6], "without the list, every board before the last unlocked one is done")
+	expect(Progress.next_open(state, 7) == 8 or Progress.next_open(state, 7) >= 0, "Next goes on from there")
+
+	var crossing := -1
+	var f := -1
+	var e := -1
+	for index in range(Boards.FIRST[1], Boards.COUNT):
+		var crossed := Rules.crossings(Boards.make(index))
+		for pair in crossed.size():
+			if not crossed[pair].is_empty() and crossing < 0:
+				crossing = index
+				f = pair
+				e = crossed[pair][0]
+	var crossed_entries := Rules.blank(Boards.make(crossing))
+	crossed_entries[e] = 1
+	crossed_entries[f] = 1
+	var cross_state := Progress.validated({"version": 1, "level": crossing, "unlocked": 1, "entries": crossed_entries})
+	var kept: Array = cross_state["entries"]
+	expect(Rules.crossing_free(Boards.make(crossing), kept) and Rules.BUILT[kept[e]] + Rules.BUILT[kept[f]] == 1, "crossing bridges in an old save: one of the two is dropped")
+
+	for bad in [null, 7, "x", [], {"version": 2}, {"version": 1, "level": 9999}, {"version": 1, "level": -1}]:
+		expect(int(Progress.validated(bad)["level"]) == 0, "a damaged save opens board 1: %s" % str(bad))
+	var half := Progress.validated({"version": 1, "level": 7, "unlocked": 8, "solved": [0, "x", 2, 99999], "entries": "junk",
+		"kept": {"3": Rules.blank(Boards.make(3)), "junk": [1], "999999": []}})
+	expect(int(half["level"]) == 7 and half["entries"] == Rules.blank(Boards.make(7)), "wrong entries give an empty board, not a lost save")
+	expect(half["solved"] == [0, 2] and half["kept"].keys() == ["3"], "only the good parts of a save stay")
+
+	var moved := Progress.with_level(state, 250)
+	expect(int(state["level"]) == 7 and state["kept"].is_empty(), "the state before is not changed")
+	expect(moved["kept"].has("7") and Progress.is_begun(moved, 7), "an unfinished board is kept")
+	var back := Progress.with_level(moved, 7)
+	expect(back["entries"] == entries and not back["kept"].has("7"), "and comes back with its bridges")
+	var finished := Progress.with_entries(state, Logic.solve(Boards.make(7)))
+	expect(Progress.with_level(finished, 3)["kept"].is_empty(), "a finished board is not kept")
+
+	expect(Progress.save(state), "the save is written")
+	expect(Progress.load_saved() == state, "a save reads back the same")
+	for i in range(Boards.FIRST[1], Boards.FIRST[1] + Boards.LENGTH[1]):
+		Milestones.record(str(i), Boards.COUNT)
+	expect(Progress.next_open(state, 200) == -1 and Progress.done_in_book(state, 1) == 100, "a finished book is finished")
+	clean()

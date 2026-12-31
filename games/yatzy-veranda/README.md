@@ -23,4 +23,4 @@ Launcher art: `python3 games/yatzy-veranda/art/make_icon.py` (Pillow) writes `ic
 
 Languages: edit `i18n/ui/<locale>.json`, then `python3 tools/i18n_build.py` (add `--check` to validate only) and, after Chinese changes, `tools/make_cjk_fonts.py`.
 
-Not done: real-device testing, feedback from adults 40+, native review of 75 languages.
+Not done: real-device testing, feedback from adults 40+, native review of 74 languages.

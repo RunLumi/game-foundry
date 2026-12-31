@@ -18,6 +18,7 @@ from pathlib import Path
 import play_client as play
 from catalog import Game, select
 from i18n_store import LOCALES, translations
+from unsupported_locales import play_edit as remove_unsupported
 
 LANG = "en-US"
 NOTES_LIMIT = 500
@@ -55,6 +56,7 @@ def fill_edit(game: Game, base: str, aab: Path, version: str, code: int, notes: 
     texts = listings(game)
     for locale, body in texts.items():
         play.call("PUT", f"{play.BASE}/{base}/listings/{locale}", body)
+    remove_unsupported(f"{play.BASE}/{base}")
     sent = play.call("POST", f"{play.UPLOAD}/{base}/bundles?uploadType=media", raw=aab.read_bytes(),
                      content_type="application/octet-stream")
     if sent["versionCode"] != code:

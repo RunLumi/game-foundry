@@ -1,0 +1,45 @@
+{
+ "rules": "No words, letters, numerals, logo, watermark, border, phone or hands. No transparency. Original composition. Tactile, richly painted, warm light, premium craft, slightly humorous.",
+ "images": [
+  {
+   "id": "icon-a",
+   "size": "square 1024x1024, full bleed app icon, square corners",
+   "brief": "Seen from straight above: one big hand-cut wooden jigsaw piece in the shape of a plump little bird in profile, filling about 66 percent of the picture, lying in a shallow birch tray. The bird's painted face is a tiny lush picture that runs across its whole body: red umbrellas, a green shop front, geraniums, wet cobbles, in opaque gouache. Thick honey-colored plywood edge, crisp saw kerf, one soft shadow. Behind it, pale birch bed with only two cropped ordinary jigsaw pieces at the lower left and upper right corners. Bold silhouette that reads at 60 pixels."
+  },
+  {
+   "id": "icon-b",
+   "size": "square 1024x1024, full bleed app icon, square corners",
+   "brief": "Seen from straight above: a finished painted wooden jigsaw fills the whole picture (deep milk-paint green garden with a few red poppies, simple large shapes), with exactly one hole in the middle in the shape of a sitting cat, showing pale birch below; the matching cat-shaped wooden piece, painted brick red and ochre with a green eye, hovers slightly above and to the right of its hole with a soft shadow. The cat piece fills about 55 percent of the height. Bold shapes that read at 60 pixels."
+  },
+  {
+   "id": "header-a",
+   "size": "extra-wide cinematic landscape, about 2.4 to 1, largest size available",
+   "brief": "A long old workshop table seen from high above, covered from edge to edge with one enormous painted wooden jigsaw of a whole countryside: canal with a red narrowboat, village, lighthouse, orchards, a night train, a beach with kites, all in opaque gouache, laid out as visible interlocking hand-cut pieces. EXACTLY IN THE CENTER and fairly small, about 38 percent as tall as the picture: one gap in the shape of a flying bird showing pale birch, and just beside it the bird-shaped wooden piece casting a soft shadow, painted with the missing bit of the landscape. Towards the far left and right the jigsaw dissolves into loose pieces, some shaped like a key, a snail, a teapot, a fish, on the dark walnut table."
+  },
+  {
+   "id": "header-b",
+   "size": "extra-wide cinematic landscape, about 2.4 to 1, largest size available",
+   "brief": "A low, wide view across a walnut table by a rainy window at dusk: painted wooden jigsaw pieces stand up like a tiny stage set. EXACTLY IN THE CENTER, about 40 percent as tall as the picture, a cat-shaped, a teapot-shaped and an umbrella-shaped wooden piece stand upright on a half finished colorful jigsaw, each painted with bits of a garden and a market street, lit by one warm lamp. Left and right, out of focus: small open drawers of a birch cabinet full of pieces, milk-paint green wall, a cup of tea."
+  },
+  {
+   "id": "search-a",
+   "size": "landscape 3:2, largest size available",
+   "brief": "Seen from straight above: IN THE CENTER, large and unmistakable, a colorful painted wooden jigsaw of a rainy market street with umbrellas, almost finished, with interlocking hand-cut pieces; three gaps shaped like a bird, a key and a snail, and the three matching figure-shaped wooden pieces lie right beside them, thick plywood edges, soft shadows. Around it calm milk-paint green tabletop with only a few loose pieces. Bold shapes that read at thumbnail size."
+  },
+  {
+   "id": "search-b",
+   "size": "landscape 3:2, largest size available",
+   "brief": "Close three-quarter view: IN THE CENTER a hand-cut wooden jigsaw piece in the shape of a sitting cat, painted with a miniature flower garden, is just dropping into its cat-shaped hole in a rich painted jigsaw of a garden and red-roofed cottages. Honey-colored plywood edges, fine sawdust in warm sunlight, crisp saw lines between the neighboring interlocking pieces. Bold shapes that read at thumbnail size."
+  },
+  {
+   "id": "play-a",
+   "size": "wide landscape 1536x1024",
+   "brief": "On the RIGHT half, seen from above: part of a painted wooden jigsaw of a canal, a cottage and flowers with a bird-shaped gap and the bird-shaped wooden piece beside it, a teapot-shaped and a snail-shaped piece near by, soft shadows. The LEFT 45 percent is calm: only plain milk-paint sage green painted wood with a faint grain, nothing else, because a title will be set there."
+  },
+  {
+   "id": "search-c",
+   "size": "landscape 3:2, largest size available",
+   "brief": "Seen from straight above and from far away: one big painted wooden jigsaw of a cottage garden, a canal and red-roofed houses fills the whole picture edge to edge, cut into visible interlocking hand-sawn pieces, rich opaque gouache colors. EXACTLY IN THE CENTER and small, together only about 34 percent as tall and 48 percent as wide as the picture: on the left a hole in the shape of a sitting cat showing pale birch, and right beside it the matching cat-shaped wooden piece, painted brick red and ochre with sunflowers, lifted a little above the board with a thick honey-colored plywood edge and a soft shadow. The jigsaw is calmer and darker green right around the two cats so that they stand out at thumbnail size. All details near the edges are just more of the jigsaw."
+  }
+ ]
+}

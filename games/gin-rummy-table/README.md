@@ -25,7 +25,7 @@ Offline Godot 4.7.2 / GDScript Gin Rummy for one player against a computer oppon
 Measured on the same deals from both seats (`tests/test_levels.gd`, `test_levels_sharp.gd`): Steady beats Gentle by 6.2 points a hand (400 deals, standard error 0.7), Sharp beats Steady by 2.0 (600 deals, 0.5). Gin is a game of luck: Sharp wins only about 51% of hands against Steady, by more points. New players start at Gentle; saves of 1.0 continue at Steady, the closest to the old computer.
 
 ## Languages
-76, chosen in the menu. `i18n/ui/en.json` is the source; after a change run `python3 tools/i18n_build.py`, then `tools/make_cjk_fonts.py` for Chinese. All translations are machine drafts, native review pending.
+75, chosen in the menu. `i18n/ui/en.json` is the source; after a change run `python3 tools/i18n_build.py`, then `tools/make_cjk_fonts.py` for Chinese. All translations are machine drafts, native review pending.
 
 ## Copy voice
 Short, plain and adult. The status line holds at most 10 words. No exclamation marks and no praise for routine moves.

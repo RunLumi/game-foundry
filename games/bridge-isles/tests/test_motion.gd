@@ -1,82 +1,39 @@
-extends SceneTree
-const Motion = preload("res://scripts/motion.gd")
-const Progress = preload("res://scripts/progress.gd")
-const SETTINGS_PATH: String = "user://settings.json"
-var count: int = 0
-var errors: int = 0
+extends "res://tests/base.gd"
+## Reduced motion: read from the settings, saved by its switch, and with it every bridge, every green
+## island and the walk at the end are shown at once. Without it they move and then come to rest.
 
-func expect(ok: bool, message: String) -> void:
-    count += 1
-    if not ok:
-        errors += 1
-        push_error("FAIL: " + message)
 
-func _cleanup() -> void:
-    for path in [Progress.FILE_PATH, Progress.FILE_PATH + ".tmp", SETTINGS_PATH, SETTINGS_PATH + ".tmp"]:
-        if FileAccess.file_exists(path):
-            DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+func _moving(g: Node) -> bool:
+	return not g.sea._at_rest()
 
-func _wait_ms(ms: int) -> void:
-    var start: int = Time.get_ticks_msec()
-    while Time.get_ticks_msec() - start < ms:
-        await process_frame
 
-func _initialize() -> void:
-    call_deferred("_run")
+func run() -> void:
+	var file := FileAccess.open("user://settings.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify({"reduced_motion": true}))
+	file.close()
+	var g := await open_game()
+	expect(g.motion.reduced_motion and g.sea.still, "the setting is read before the first board")
+	expect(not _moving(g), "the pointer of board 1 stands still")
+	var edge: int = g.solution.find(1)
+	g._join(edge)
+	expect(g.sea._planks[edge] == 1.0 and not _moving(g), "a bridge is there at once")
+	solve_by_drawing(g)
+	expect(g.is_solved() and not _moving(g), "so is the walk at the end")
 
-func _run() -> void:
-    _cleanup()
-    # Reduced motion is persisted; write it before the scene loads so the first
-    # intro never starts a tween on the cell under test.
-    var file := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
-    file.store_string(JSON.stringify({"reduced_motion": true}))
-    file.close()
+	g.sheets.open_menu()
+	var toggle := sheet_node(g, "ReduceMotionToggle") as BaseButton
+	expect(toggle != null and toggle.button_pressed, "the switch shows the setting")
+	toggle.button_pressed = false
+	expect(not g.motion.reduced_motion and not g.sea.still, "the switch turns it off")
+	expect(JSON.parse_string(FileAccess.get_file_as_string("user://settings.json"))["reduced_motion"] == false, "and that is saved")
+	g.sheets.close_all()
 
-    var packed: PackedScene = load("res://scenes/main.tscn")
-    expect(packed != null, "main scene can load")
-    if packed == null:
-        quit(1)
-        return
-    var app = packed.instantiate()
-    root.add_child(app)
-    await process_frame
-    expect(app.motion.reduced_motion, "reduce motion loads from settings")
-    expect(app.reduced_check.button_pressed, "reduce motion toggle reflects the setting")
-
-    var cell: Control = app.island_buttons[0]
-    var edge: Array = app.level["edges"][0]
-    var a: int = int(edge[0])
-    var b: int = int(edge[1])
-    app._select_island(a)
-    app._select_island(b)
-    expect(app.state["entries"][0] == 1, "reduced motion still places the bridge")
-    expect(Motion.running(cell) == 0, "reduced motion starts no tween on the cell")
-    expect(cell.offset_transform_scale == Vector2.ONE, "reduced motion leaves cell at rest scale")
-
-    app.reduced_check.button_pressed = false
-    expect(not app.motion.reduced_motion, "toggle turns reduce motion off")
-    expect(_read_setting() == false, "toggle saves reduce motion off")
-    app._select_island(a)
-    app._select_island(b)
-    expect(app.state["entries"][0] == 2, "second pair tap cycles to two bridges")
-    expect(Motion.running(cell) > 0 or cell.offset_transform_scale != Vector2.ONE,
-        "full motion animates the placed island")
-    await _wait_ms(600)
-    expect(Motion.running(cell) == 0, "full motion tween finishes")
-    expect(cell.offset_transform_scale == Vector2.ONE, "full motion returns cell to rest scale")
-    expect(cell.offset_transform_position == Vector2.ZERO, "full motion returns cell to rest position")
-
-    app.queue_free()
-    await process_frame
-    _cleanup()
-    print("MOTION: %d checks, %d failures" % [count, errors])
-    quit(0 if errors == 0 else 1)
-
-func _read_setting() -> bool:
-    var file := FileAccess.open(SETTINGS_PATH, FileAccess.READ)
-    if file == null:
-        return true
-    var parser := JSON.new()
-    if parser.parse(file.get_as_text()) != OK:
-        return true
-    return bool((parser.data as Dictionary).get("reduced_motion", true))
+	g.open_board(1)
+	edge = g.solution.find(1)
+	g._join(edge)
+	expect(g.sea._planks[edge] < 1.0 and _moving(g), "now a bridge grows")
+	var start := Time.get_ticks_msec()
+	while _moving(g) and Time.get_ticks_msec() - start < 5000:
+		await process_frame
+	expect(g.sea._planks[edge] == 1.0 and not _moving(g), "and comes to rest")
+	await close_game(g)

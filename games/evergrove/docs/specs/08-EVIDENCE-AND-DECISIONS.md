@@ -15,7 +15,7 @@ The original audit SHA is a **historical reference**, not today's Unity build. N
 | 12 authored puzzles and 33 transformed variants exist in C# | Verified-source, **not device** | Pure C# solver output; human difficulty separately measured | Puzzle/branch source changes |
 | Unity 6.3 imports and builds Evergrove | **Unverified** | Licensed Unity Editor compile, log, build-run URL and artifact hash (`BLD-001..003`) | Relevant Unity dependency/source changes |
 | Full Android and iPhone campaign playable | **Unverified** | Physical sessions of all 12 streams (`BLD-004/005`) | Tested build change |
-| 30 draft translation catalogs exist | Verified-source (catalog parity only) | UTF-8 81-key registry/CI; device/native signoff is separate | Translation registry or assets change |
+| 29 draft translation catalogs exist | Verified-source (catalog parity only) | UTF-8 81-key registry/CI; device/native signoff is separate | Translation registry or assets change |
 | Thirty production-ready languages | **Unsupported** | Per-locale technical, native, device and store certification (`LOC-002/003/004`) | Any release/language change |
 | Offline save survives interruption | **Unverified beyond source-level backup strategy** | `SAVE-001/002/003` on device and exact backup/migration logs | Save/build/platform change |
 | No unexpected data transmission | **Unverified** | Production binary packet capture and SDK inventory (`PRIV-001`) | Any binary/package change |
@@ -32,7 +32,7 @@ The original audit SHA is a **historical reference**, not today's Unity build. N
 | --- | --- | --- |
 | **R1** | [Evergrove README](../../README.md), [design](../../DESIGN-SYSTEM.md), [core puzzle rules](../../Assets/Scripts/Core/PipeRules.cs), [reactive boards](../../Assets/Scripts/Core/ReactiveWatercourses.cs), [world state](../../Assets/Scripts/Core/WorldModel.cs), [domain tests](../../Tests/Program.cs) | **Repository-verified implementation intent/code**; does not establish Unity/device success or user preference |
 | **R2** | [Build/QA](../../BUILD_QA.md), [WorldStore](../../Assets/Scripts/Unity/WorldStore.cs), [local opt-in study](../../Assets/Scripts/Core/LocalPlaytest.cs) | **Repository-verified** scaffolding and limitations; actual crash/privacy/device outcomes unknown |
-| **R3** | [Localization inventory](../../LOCALIZATION.md), [LocaleRuntime](../../Assets/Scripts/Unity/LocaleRuntime.cs), [LocalizedVillage](../../Assets/Scripts/Core/LocalizedVillage.cs) | **Repository-verified** 30 draft catalogs and known rendering blockers; no native certification |
+| **R3** | [Localization inventory](../../LOCALIZATION.md), [LocaleRuntime](../../Assets/Scripts/Unity/LocaleRuntime.cs), [LocalizedVillage](../../Assets/Scripts/Core/LocalizedVillage.cs) | **Repository-verified** 29 draft catalogs and known rendering blockers; no native certification |
 | **R4** | [Visual comparison protocol](../../../../docs/research/evergrove-visual-comparison-protocol-2026-11-22.md), [2.5D ADR](../../../../docs/decisions/2026-11-22-evergrove-visual-direction-2p5d.md) | **Existing hypothesis/experiment design**; not an observed preference |
 | **P1** | [Apple Human Interface Guidelines: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Android accessibility](https://developer.android.com/guide/topics/ui/accessibility), [Material accessibility](https://m3.material.io/foundations/accessible-design/accessibility-basics) | **Official platform design guidance**; individual app/device compliance must be tested |
 | **P2** | [Apple App Store product page](https://developer.apple.com/app-store/product-page/), [Apple App Store search](https://developer.apple.com/app-store/search/), [Apple App Privacy](https://developer.apple.com/app-store/app-privacy-details/), [Google Play Data Safety](https://support.google.com/googleplay/android-developer/answer/10787469) | **Official policy/marketing guidance**; recheck current field limits and disclosure rules at submission |
@@ -73,7 +73,7 @@ Evergrove could be **two weak experiences joined together**: familiar pipe rotat
 | Persistent village improves return | Story, journal and choices implemented; **no matched preference/D1/D7 data** | Controlled matched-board preference and manual voluntary follow-up |
 | Older/casual players can operate 4×4 | Accessible intent and platform guidance; **no real-device cohort** | Target-device mis-taps, hints, solve times, qualitative comfort |
 | 2.5D earns cost | Opt-in prototype; **no cost/benefit study** | Counterbalanced 2D/2.5D comparison plus device metrics |
-| 30 languages increase accessible reach | 30 draft catalogs; **shaping/native QA blockers** | Certified smaller locale subset and conversion evidence |
+| 29 languages increase accessible reach | 29 draft catalogs; **shaping/native QA blockers** | Certified smaller locale subset and conversion evidence |
 | Premium economics and ASO work | Category revenue forecasts only; **no pricing or channel proof** | Real price intent and affordable qualified acquisition |
 
 ## Decision log template — required before committing major scope
@@ -111,7 +111,7 @@ Evergrove could be **two weak experiences joined together**: familiar pipe rotat
 | Unity 6.3/C# for Evergrove only | Provisional engine decision | Licensed Editor compile + actual iOS/Android build |
 | 2D default, 2.5D opt-in | Existing experiment; no commercial art commitment | Same-state, counterbalanced player/device comparison |
 | Offline/no account/no ads | Product principle; code intent | Production binary/dependency/network audit |
-| 30 draft language choices | Catalog infrastructure exists | Advanced shaping + native QA; certify only passing locales |
+| 29 draft language choices | Catalog infrastructure exists | Advanced shaping + native QA; certify only passing locales |
 | 12 authored boards and deterministic ecology | Existing prototype | Human difficulty and matched-world preference study |
 | Runtime LLM, backend, multiplayer, daily lockout | **Not authorized** | Separate proof of incremental player value and cost |
 

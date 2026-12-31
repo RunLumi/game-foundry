@@ -15,7 +15,7 @@ rank,roster_language,apple_locale,google_play_locale,translation_group,mapping_n
 14,Nigerian Pidgin,unsupported,unsupported,,No distinct store locale; English metadata is not a Pidgin translation,not translated — no direct locale
 15,Egyptian Arabic,ar-SA,ar,ar,No separate Egyptian Arabic store locale; share the Arabic draft and request Egyptian native review,draft — regional review pending
 16,Marathi,mr-IN,mr-IN,mr,Marathi,draft — native review pending
-17,Vietnamese,vi,vi,vi,Vietnamese,draft — native review pending
+17,Vietnamese,unsupported,unsupported,,Not supported in games or store listings (owner 2026-12-31),not translated — owner decision
 18,Telugu,te-IN,te-IN,te,Telugu,draft — native review pending
 19,Swahili,unsupported,sw,sw,Google Play Swahili only; no Apple metadata localization in current official list,draft — native review pending
 20,Hausa,unsupported,unsupported,,No direct Apple or Google Play store-listing locale found,not translated — no direct locale

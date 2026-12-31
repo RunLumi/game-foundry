@@ -82,7 +82,7 @@
       "test_evidence": "games/checkers-porch/tests/test_look_back.gd, test_go_back.gd"
     },
     {
-      "claim": "76 languages",
+      "claim": "75 languages",
       "build_evidence": "games/checkers-porch/i18n/strings.csv",
       "test_evidence": "games/checkers-porch/tests/test_locales.gd and parts b to d; native review pending"
     }

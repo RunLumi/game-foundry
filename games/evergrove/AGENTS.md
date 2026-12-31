@@ -25,7 +25,7 @@ Follow the root [Game Foundry nudge contract](../../AGENTS.md#clever-return-nudg
 - `Assets/Scripts/Core/WorldModel.cs`: authoritative progress and save schema; maintain v1/v2/v3 → v4 migration.
 - `Assets/Scripts/Core/VillageChoicePreview.cs`: detached result evaluated through the real `Choose` transition. Inspection, comparison and dismissal must never mutate or save the live world; only explicit confirmation commits.
 - `Assets/Scripts/Core/VillageScenePlan.cs`: derived read-only world illustration.
-- `Assets/Scripts/Core/VillageStory.cs`: longer English manuscript; `LocalizedVillage.cs` and `GameLocalization.cs`: compact 30-language runtime copy.
+- `Assets/Scripts/Core/VillageStory.cs`: longer English manuscript; `LocalizedVillage.cs` and `GameLocalization.cs`: compact 29-language runtime copy.
 - `Assets/Scripts/Unity/EvergroveApp.cs`: Unity UI, not another world authority.
 - `Assets/Scripts/Core/SaveJournal.cs` + `Assets/Scripts/Unity/WorldStore.cs`: validated primary/backup/staged recovery, safe backup rotation, and explicit write block when all slots fail. The UI warns and requires a confirmed reset; **physical interruption and recovery remain unverified**.
 - `Assets/Scripts/Unity/PaintedVillage.cs` / `VillageIllustration.cs` / `VillageDiorama.cs`: painted 2D, procedural fallback and development-only experimental 2.5D.
@@ -46,7 +46,7 @@ Follow the root [Game Foundry nudge contract](../../AGENTS.md#clever-return-nudg
 - That 90°/180°/270° variants are 33 independent authored ecosystem simulations.
 - That NPCs have agent goals or learned conversational memory.
 - That Living World vs PuzzleOnly isolates narrative after chapter 1; the puzzle differs. Only Living vs **PuzzleMatched** (same variant schedule) is puzzle-identical. Its facilitator UI is wired in development builds; no human comparison result is recorded.
-- That 30 locale catalogs mean 30 native-reviewed, RTL/Indic-safe releases.
+- That 29 locale catalogs mean 29 native-reviewed, RTL/Indic-safe releases.
 - That .NET tests prove Unity Editor, iOS or Android works.
 - That Evergrove as a public app name is cleared, or that global market demand is established.
 - That Mosselora reduces loneliness, improves wellbeing or helps memory, or that families play it together, until a co-play feature exists and evidence supports the wording. Store copy describes only what the game lets people do.

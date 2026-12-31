@@ -68,7 +68,7 @@ The approved **brand direction** is an illustrated golden, moss-covered ornament
 
 **Display:** a warm, slightly eccentric storybook serif for the Mosselora wordmark and occasional chapter titles; verify license, font rendering and all target scripts before embedding. Avoid using an ornamental serif for game instructions.
 
-**Functional:** legible platform/system sans, familiar numerals, generous spacing. Use native fallback for Vietnamese diacritics, CJK, Arabic and other supported locales. Do not assume English wordmark lettering can become body text in 30 languages.
+**Functional:** legible platform/system sans, familiar numerals, generous spacing. Use native fallback for CJK, Arabic and other supported locales. Do not assume English wordmark lettering can become body text in 29 languages.
 
 | Role | Starting mobile size | Rule |
 | --- | --- | --- |

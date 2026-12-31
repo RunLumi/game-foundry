@@ -6,7 +6,7 @@
 
 Hang lamps in a lane at night until every square is lit, no two lamps shine on each other, and every numbered house has its lamps.
 
-**Interaction:** tap a dark square to hang a lamp, again for a cross note, again to clear it. **Content:** 150 original boards from 4×4 to 7×7, each with exactly one solution that can be reached without guessing; from board 102 on some houses carry no number. One shared board a day, hints with reasons, a map, 76 languages. Plays offline, no ads, no account; anonymous usage statistics that can be switched off.
+**Interaction:** tap a dark square to hang a lamp, again for a cross note, again to clear it. **Content:** 150 original boards from 4×4 to 7×7, each with exactly one solution that can be reached without guessing; from board 102 on some houses carry no number. One shared board a day, hints with reasons, a map, 75 languages. Plays offline, no ads, no account; anonymous usage statistics that can be switched off.
 
 ## Build and test locally
 

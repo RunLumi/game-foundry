@@ -10,9 +10,9 @@ static func insets(viewport: Viewport) -> Dictionary:
 	var out := {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
 	if viewport == null or DisplayServer.get_name() == "headless":
 		return out
-	# Only the OS window has device insets; an offscreen SubViewport (store/QA
-	# capture, previews) must not inherit the desktop window's numbers.
-	if viewport is SubViewport:
+	# Only a real window can sit under a notch. Offscreen captures render the scene in a
+	# SubViewport, where the desktop display's safe area does not apply.
+	if not (viewport is Window):
 		return out
 	var safe: Rect2i = DisplayServer.get_display_safe_area()
 	var win: Vector2i = DisplayServer.window_get_size()

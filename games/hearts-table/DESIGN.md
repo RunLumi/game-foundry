@@ -83,7 +83,7 @@ Short, plain and adult. The status line holds at most 10 words. No exclamation m
 `tools/qa_shot.gd` modes: `launch`, `pass`, `mid`, `hand`, `review`, `review_deal`, `practice`, `moon`, `last`, `win`, `help`, `menu`. Add `@<locale>` to capture a mode in one language, for example `mid@ja`.
 
 ## Languages
-- 76 in-game languages: English (master) and 75 machine drafts, all `native review pending` until a reviewer signs them off. No language is claimed as reviewed.
+- 75 in-game languages: English (master) and 74 machine drafts, all `native review pending` until a reviewer signs them off. No language is claimed as reviewed.
 - Every player-visible string, including card names, seat names, hint reasons and accessibility names, goes through `i18n/ui/*.json` → `tools/i18n_build.py` → `i18n/strings.csv`. Placeholders must keep the English order. Suits are drawn, never typed. In sentences a card is named in words ("queen of spades"). The game title "Hearts Table" stays in English.
 - Menu → Language lists "Device language" first, then every language by its own name. Picking one rebuilds the screen in place and keeps the hand.
 - Fonts: Figtree and Fraunces draw Latin. A bundled Lato Bold subset (OFL) draws Cyrillic, Greek, Vietnamese and Azerbaijani ə (added 2026-12-19), because the macOS device fallback drew them with wide gaps. `tests/test_font_cover.gd` checks that bundled fonts draw every letter of the Latin, Cyrillic, Greek and Vietnamese tables. Bundled Noto Sans SC/TC subsets draw Chinese. Other scripts use device fonts, checked on macOS only. Missing text falls back to English.

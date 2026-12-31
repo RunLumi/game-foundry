@@ -1,121 +1,76 @@
-extends SceneTree
-const Factory = preload("res://scripts/level_factory.gd")
-const Rules = preload("res://scripts/rules.gd")
-const Progress = preload("res://scripts/progress.gd")
-const Hints = preload("res://scripts/hints.gd")
-var count: int = 0
-var errors: int = 0
+extends "res://tests/base.gd"
+## Playing on the real scene: the first board and its pointer, drawing, Undo, Start again, moving
+## between boards, the page after a restart, and a finished book.
 
-func expect(ok: bool, message: String) -> void:
-    count += 1
-    if not ok:
-        errors += 1
-        push_error("FAIL: " + message)
 
-func _initialize() -> void:
-    call_deferred("_run")
+func run() -> void:
+	clean()
+	var g := await open_game()
+	expect(int(g.state["level"]) == 0 and g.sea.isles.size() == 5, "a new player is on board 1 at once")
+	expect(not g.sheets.is_open() and not g.next_button.visible, "with nothing in the way")
+	expect(g.sea.coach_edge >= 0 and say(g) == "Draw a finger from one island to the next.", "a pointer rests on a bridge of the solution")
+	var coach: int = g.sea.coach_edge
+	var a := int(g.level["edges"][coach][0])
+	g._join(coach)
+	expect(int(g.state["entries"][coach]) == 1 and say(g) == "The number says how many bridges an island gets.", "the first bridge brings the next sentence")
+	g._undo()
+	expect(int(g.state["entries"][coach]) == 0 and g.undo_button.disabled, "Undo takes it back")
+	var want := 2 if mini(int(g.level["clues"][a]), int(g.level["clues"][int(g.level["edges"][coach][1])])) > 1 else 0
+	g._join(coach)
+	g._join(coach)
+	expect(int(g.state["entries"][coach]) == want, "the second tap gives two bridges, or none where an island shows 1")
+	if want == 2:
+		g._restart()
+		expect(g.state["entries"] == Rules.blank(g.level) and g.restart_button.disabled, "Start again empties the board")
+		g._undo()
+		expect(int(g.state["entries"][coach]) == want, "Undo takes even that back")
+		g._undo()
+		expect(int(g.state["entries"][coach]) == 1, "and every step before it")
+		g._undo()
+		expect(g.state["entries"] == Rules.blank(g.level) and g.undo_button.disabled, "and the first press is taken back too")
+		expect(a >= 0, "the pointer names an island")
+	solve_by_drawing(g)
+	await settle(2)
+	expect(g.is_solved() and g.next_button.visible and not g.hint_button.visible, "a solved board offers Next")
+	expect(g.progress_label.text == "Every island is joined", "and says so")
+	expect(Progress.is_done(g.state, 0) and Milestones.solved_count() == 1, "it counts once")
+	var rounds: int = g._review.completions()
+	g._undo()
+	expect(not g.is_solved() and g.hint_button.visible, "Undo brings the board back")
+	solve_by_drawing(g)
+	expect(Milestones.solved_count() == 1 and g._review.completions() == rounds, "solving it again counts no second time")
+	g._next()
+	await settle(2)
+	expect(int(g.state["level"]) == 1 and say(g) == "", "Next opens board 2, without lessons")
 
-func _run() -> void:
-    if FileAccess.file_exists(Progress.FILE_PATH):
-        DirAccess.remove_absolute(ProjectSettings.globalize_path(Progress.FILE_PATH))
-    var packed: PackedScene = load("res://scenes/main.tscn")
-    expect(packed != null, "main scene can load")
-    if packed == null:
-        quit(1)
-        return
-    var app = packed.instantiate()
-    root.add_child(app)
-    await process_frame
-    expect(app.state["level"] == 0 and app.level["size"] > 0, "first puzzle opens")
-    expect(app.next_button.disabled, "unsolved puzzle cannot advance")
-    expect(app.level["nodes"].size() >= 5 and app.board.custom_minimum_size.y >= 300,
-        "original bridge chart and island buttons are visible")
-    expect(app.island_buttons[0].custom_minimum_size.y >= 48, "nonprecision button alternative")
-    var edge: Array = app.level["edges"][0]
-    app._select_island(int(edge[0]))
-    app._select_island(int(edge[1]))
-    expect(app.state["entries"][0] == 1, "pair of islands creates a bridge")
-    app._undo()
-    expect(app.state["entries"][0] == 0, "undo removes bridge")
-    expect(app.hint_button.custom_minimum_size.y >= 48, "hint button is large enough")
-    var hint_before: Array = app.state["entries"].duplicate()
-    var expected_hint: Dictionary = Hints.next_hint(app.level, app.state["entries"], Factory.reference_bridges(0))
-    app._hint()
-    expect(app.state["entries"] == hint_before, "first hint press leaves bridges unchanged")
-    expect(not str(expected_hint["text"]).is_empty() and app.feedback.text == str(expected_hint["text"]),
-        "first hint press shows the counting hint's own text")
-    var marked: Array = expected_hint["cells"]
-    expect(app.board.hint_edge == (int(marked[0]) if not marked.is_empty() else -1),
-        "hint draws its dotted line on the pair it names")
-    app._select_island(0)
-    expect(app.board.hint_edge == -1, "choosing an island clears the hint")
-    app._select_island(0)
-    app._restart()
-    expect(app.board.states.count("open") == app.level["nodes"].size(), "restart marks every island open")
-    expect(app.board.LETTER_PX >= 16, "island letters are at least 16 px")
-    var answer: Array = Factory.reference_bridges(0)
-    for edge_id in range(app.level["edges"].size()):
-        var pair: Array = app.level["edges"][edge_id]
-        for strength in range(int(answer[edge_id])):
-            app._select_island(int(pair[0]))
-            app._select_island(int(pair[1]))
-    expect(Rules.complete(app.level, app.state["entries"]), "island buttons solve the bridge puzzle")
-    expect(app.board.states.count("done") == app.level["nodes"].size(), "solved islands are all marked done")
-    expect(str(app.island_buttons[0].accessibility_description).contains("finished"),
-        "solved island button announces finished")
-    expect(not app.next_button.disabled, "connected solution unlocks next")
-    expect(app.journey_label.text == "Harbors charted: 1 of %d" % Factory.COUNT, "journey line counts the solved harbor")
+	# Moving between boards, and what the page remembers.
+	for index in [479, 0, 250]:
+		g.open_board(index)
+		expect(int(g.state["level"]) == index, "board %d opens although nothing before it is done" % (index + 1))
+	var free := free_edge(g.level, g.state["entries"])
+	g._join(free)
+	g.open_board(251)
+	expect(g.mark_of(250) == "begun" and g.mark_of(251) == "here_open", "the row of stars shows what was begun")
+	g.open_board(250)
+	expect(int(g.state["entries"][free]) == 1, "its mark is still there")
+	var entries: Array = g.state["entries"].duplicate()
+	await close_game(g)
+	g = await open_game()
+	expect(int(g.state["level"]) == 250 and g.state["entries"] == entries, "after a restart everything is as it was")
+	g.open_board(0)
+	g._restart()
+	g.open_board(250)
+	await close_game(g)
 
-    app._next()
-    await process_frame
-    expect(app.state["level"] == 1, "next puzzle loads after a verified win")
-    app._previous()
-    await process_frame
-    expect(app.state["level"] == 0, "previous navigation works")
-
-    # Restart can be undone
-    for edge_id in range(2):
-        var pair: Array = app.level["edges"][edge_id]
-        for _attempt in range(3):
-            if int(app.state["entries"][edge_id]) == 1:
-                break
-            app._select_island(int(pair[0]))
-            app._select_island(int(pair[1]))
-    var before: Array = app.state["entries"].duplicate()
-    expect(before.count(0) < before.size(), "bridges exist before restart")
-    app._restart()
-    expect(app.state["entries"].count(0) == app.state["entries"].size(), "restart clears every bridge")
-    app._undo()
-    expect(app.state["entries"] == before, "Undo brings back bridges cleared by Restart")
-
-    app._restart()
-    var blank_history: int = app.history.size()
-    app._restart()
-    expect(app.history.size() == blank_history, "restart on a blank board adds no history")
-
-    # Stress: random single moves must each undo exactly
-    app.history.clear()
-    var rng := RandomNumberGenerator.new()
-    rng.seed = 1603
-    var node_count: int = app.level["nodes"].size()
-    var mismatches: int = 0
-    for _iteration in range(1000):
-        var snapshot: Array = app.state["entries"].duplicate()
-        var hist: int = app.history.size()
-        var a: int = rng.randi_range(0, node_count - 1)
-        var b: int = rng.randi_range(0, node_count - 1)
-        app.selected_node = -1
-        app._select_island(a)
-        app._select_island(b)
-        if app.history.size() > hist:
-            app._undo()
-        if app.state["entries"] != snapshot:
-            mismatches += 1
-    expect(mismatches == 0, "1000 random moves each undo exactly")
-
-    app.queue_free()
-    await process_frame
-    if FileAccess.file_exists(Progress.FILE_PATH):
-        DirAccess.remove_absolute(ProjectSettings.globalize_path(Progress.FILE_PATH))
-    print("SCENE: %d checks, %d failures" % [count, errors])
-    quit(0 if errors == 0 else 1)
+	# The last board of a book leads to the books.
+	g = await open_game()
+	for i in range(0, Boards.FIRST[1]):
+		if i != 0:
+			Milestones.record(str(i), Boards.COUNT)
+	g.open_board(0)
+	g._restart()
+	solve_by_drawing(g)
+	expect(g.next_button.text == "Books", "a finished book leads to the books")
+	g._next()
+	expect(g.sheets.page == "books", "and opens them")
+	await close_game(g)

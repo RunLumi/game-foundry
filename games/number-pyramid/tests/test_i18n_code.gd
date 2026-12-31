@@ -28,7 +28,7 @@ func _run() -> void:
 		var got: String = I18n.best_match(os_locale)
 		expect(got == matches[os_locale], "best_match(%s) is %s, got %s" % [os_locale, matches[os_locale], got])
 
-	expect(I18n.LANGS.size() == 37, "37 languages (got %d)" % I18n.LANGS.size())
+	expect(I18n.LANGS.size() == 36, "36 languages (got %d)" % I18n.LANGS.size())
 	var seen := {}
 	for entry in I18n.LANGS:
 		var code: String = entry[0]

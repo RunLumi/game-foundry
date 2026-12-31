@@ -28,7 +28,6 @@ PRICE_SUBTITLE_PATTERNS = {
     "no": re.compile(r"\bfritt\b|\bfri[e]?\b|\bgratis\b", re.I),
     "id": re.compile(r"\bgratis\b|\bbebas\b", re.I),
     "ms": re.compile(r"\bpercuma\b|\bbebas\b", re.I),
-    "vi": re.compile(r"\bmiễn phí\b", re.I),
 }
 
 

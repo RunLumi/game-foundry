@@ -12,11 +12,11 @@
     "keywords": "crown,game,star battle,logic,region,color,grid,brain,daily,sudoku,adults,wifi,relax,teaser",
     "support_url": "https://runlumi.app/games/star-atlas/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "• New look: a hand-colored star chart with crowns. When a board is solved, night falls and the queens become stars.\n• 400 new boards, 500 in all, up to 9×9, and a new board for every day.\n• No board needs a guess any more. Ten older boards that did were replaced.\n• Hints now give the reason for every step.\n• Every board is open from the start.\n• Draw a finger across squares to cross out several.\n• The game now speaks 76 languages.",
+    "release_notes": "• New look: a hand-colored star chart with crowns. When a board is solved, night falls and the queens become stars.\n• 400 new boards, 500 in all, up to 9×9, and a new board for every day.\n• No board needs a guess any more. Ten older boards that did were replaced.\n• Hints now give the reason for every step.\n• Every board is open from the start.\n• Draw a finger across squares to cross out several.\n• The game now speaks 75 languages.",
     "promotional_text": "One queen in every row, column and color. 500 boards that never need a guess, hints that tell you why, and a new board every day. No timer, no ads.",
     "review_items": {
       "purpose": "Star Atlas is an original, offline logic puzzle for adults with the classic one-star Star Battle rules, also known as the Queens puzzle. The player puts one queen in every row, column and colored region; queens never touch. 500 original boards in five books and 371 boards for the days, all with one solution that logic alone finds. What sets it apart: every hint explains the reasoning and lights only the squares it is about, every board is open from the start, and a solved board turns into a night sky in which the queens become the stars of a constellation. No ads, purchases or timers.",
-      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready. Tap a square for a cross (a note), tap again for a queen, and again to clear it, or draw a finger across squares to cross out several. The light bulb gives a hint and its reason, ? explains every sign. The row of stars above the board opens the five books. The menu has Today's board, settings and 76 languages. Progress is saved on the device only.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready. Tap a square for a cross (a note), tap again for a queen, and again to clear it, or draw a finger across squares to cross out several. The light bulb gives a hint and its reason, ? explains every sign. The row of stars above the board opens the five books. The menu has Today's board, settings and 75 languages. Progress is saved on the device only.",
       "material": "not applicable. All boards and art are original to this app; Star Battle / Queens is a generic puzzle type."
     }
   },
@@ -27,7 +27,7 @@
     "support_url": "https://runlumi.app/games/star-atlas/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "• New look: a hand-colored star chart with crowns. When a board is solved, night falls and the queens become stars.\n• 400 new boards, 500 in all, up to 9×9, and a new board for every day.\n• No board needs a guess any more. Ten older boards that did were replaced.\n• Hints now give the reason for every step.\n• Every board is open from the start.\n• Draw a finger across squares to cross out several.\n• The game now speaks 76 languages."
+    "release_notes": "• New look: a hand-colored star chart with crowns. When a board is solved, night falls and the queens become stars.\n• 400 new boards, 500 in all, up to 9×9, and a new board for every day.\n• No board needs a guess any more. Ten older boards that did were replaced.\n• Hints now give the reason for every step.\n• Every board is open from the start.\n• Draw a finger across squares to cross out several.\n• The game now speaks 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.staratlas",

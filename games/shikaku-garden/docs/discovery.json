@@ -77,7 +77,7 @@
       "test_evidence": "games/shikaku-garden/tests/test_big_gardens.gd, test_big_screen.gd"
     },
     {
-      "claim": "Playable in 47 languages (46 machine drafts, native review pending)",
+      "claim": "Playable in 46 languages (45 machine drafts, native review pending)",
       "build_evidence": "games/shikaku-garden/i18n/ui/",
       "test_evidence": "games/shikaku-garden/tests/test_languages.gd, tools/tests/test_shikaku_listing.py"
     }

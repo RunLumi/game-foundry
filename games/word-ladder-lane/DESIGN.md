@@ -129,7 +129,7 @@ Chapters: `scripts/chapters.gd`, 20 chapters of ten, "Cart Track" to "Dawn Ridge
 
 ## 8b. Languages
 
-Everything but the puzzle words comes in 37 languages: 36 machine drafts, **native review pending**. The device's language is used until the player picks one. The ladder and the wheel read left to right in every language; the pages, the title and the buttons in the header mirror. Letters missing from Nunito and IBM Plex Serif come from Manrope (Greek), bundled Noto Sans SC/TC subsets (Chinese) or the device. When a new string is added: `tools/i18n_extract.py --write`, translate `i18n/ui/*.json`, `tools/i18n_build.py`, `tools/make_cjk_fonts.py`.
+Everything but the puzzle words comes in 36 languages: 35 machine drafts, **native review pending**. The device's language is used until the player picks one. The ladder and the wheel read left to right in every language; the pages, the title and the buttons in the header mirror. Letters missing from Nunito and IBM Plex Serif come from Manrope (Greek), bundled Noto Sans SC/TC subsets (Chinese) or the device. When a new string is added: `tools/i18n_extract.py --write`, translate `i18n/ui/*.json`, `tools/i18n_build.py`, `tools/make_cjk_fonts.py`.
 
 ## 9. Saves
 

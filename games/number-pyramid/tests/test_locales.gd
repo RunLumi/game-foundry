@@ -41,7 +41,7 @@ func _marks(text: String) -> Array:
 
 func _tables() -> void:
 	english = JSON.parse_string(FileAccess.get_file_as_string("res://i18n/ui/en.json"))
-	expect(I18n.LANGS.size() == 37 and I18n.offered().size() == 37, "37 languages are offered (%d)" % I18n.offered().size())
+	expect(I18n.LANGS.size() == 36 and I18n.offered().size() == 36, "36 languages are offered (%d)" % I18n.offered().size())
 	for p in I18n.LANGS:
 		var t := TranslationServer.get_translation_object(p[0])
 		expect(t != null and t.locale == p[0], "%s has a table" % p[0])

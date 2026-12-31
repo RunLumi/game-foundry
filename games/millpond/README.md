@@ -17,7 +17,7 @@ Nine Men's Morris (Mill, Mühle) on a slab of slate by a mill pond. Place nine s
 - `scripts/main.gd` flow, `board.gd` + `point.gd` the slate and its marks, `plaque.gd` the two sides, `sheets.gd` help/menu/result, `save.gd` saved data and backup, `nudges.gd` reminder triggers and lines (inert), `fit.gd` sizes for short windows and Larger text.
 - `scripts/problems.gd`: the problem positions and their solver, pure; `problem_play.gd` playing one, `problem_shelf.gd` the list. `python3 tools/make_problems.py --write` makes the positions again (same seed, same list).
 - `scripts/kit`, `scripts/foundry`, `scripts/telemetry`, `addons/foundry_apple_net`, `addons/foundry_review`: vendored. Do not edit here.
-- `i18n/ui/*.json`: 37 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_extract.py` (lists strings missing from `en.json`), then `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …`.
+- `i18n/ui/*.json`: 36 languages, English master plus machine drafts, **native review pending** for all of them. After editing: `python3 tools/i18n_extract.py` (lists strings missing from `en.json`), then `python3 tools/i18n_build.py`; after editing Chinese: `python3 tools/make_cjk_fonts.py --sc … --tc …`.
 - Icon, header and store pictures: `art/README.md`.
 
 ## Test
