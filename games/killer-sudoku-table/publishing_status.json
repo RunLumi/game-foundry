@@ -2,34 +2,34 @@
   "product": "Killer Sudoku Table",
   "type": "game",
   "bundle_id": "com.streamentry.killersudokutable",
-  "version": "1.1.0",
-  "build": "3",
-  "commit": "16015af166c61e6505313642d0203f285f329b14",
+  "version": "1.2.0",
+  "build": "4",
+  "commit": "ad6152af3c0bc2b440dfe8c6d3e97c7c263f7e91",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-24T00:45:00+07:00",
+  "updated_at": "2027-01-01T04:20:00+07:00",
   "stores": {
     "app_store": {
-      "status": "submitted",
-      "published": false,
+      "status": "rejected",
+      "published": true,
       "store_id": "6846775022",
-      "reason_code": null,
-      "reason": "1.1.0 (3) is WAITING_FOR_REVIEW, submission 8ec3b330-42bb-4ff1-82ec-ab36ff670772. 1.0.1 (2) stays live meanwhile.",
-      "next_action": "Read Apple's answer. Approved: it goes on sale by itself, then refresh the website data. Rejected under 4.3 or 4.2: stop all merge-plan work and tell the owner.",
-      "owner_action_required": false,
-      "retry_after": null,
-      "checked_at": "2026-12-24T00:40:43+07:00"
-    },
-    "google_play": {
-      "status": "not_started",
-      "published": false,
-      "store_id": "com.streamentry.killersudokutable",
-      "reason_code": "gate_failed",
-      "reason": "1.1.0 was not sent to Google Play: the owner's approval covers Apple only, and no real Android phone has run it. The live state of 1.0.1 was not checked.",
-      "next_action": "Run it on an Android phone installed from a Play test track, including the review prompt, then ask the owner.",
+      "reason_code": "owner_decision",
+      "reason": "1.0.1 (2) is live. Apple rejected 1.1.0 (3) on 2026-12-31 under 4.3(a). 1.2.0 (4) is a changed game, built and signed, not uploaded. Not checked: any device, players, native review.",
+      "next_action": "Owner decides whether 1.2.0 may be submitted as the answer. Then: upload, App Privacy, both banners, review notes, submit.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-01T03:50:00+07:00"
+    },
+    "google_play": {
+      "status": "in_review",
+      "published": true,
+      "store_id": "com.streamentry.killersudokutable",
+      "reason_code": null,
+      "reason": "1.2.0 (4) sent to production at full rollout with 86 listings, new icon, header and eight pictures; Data safety sent first; read back through the API. Not run on a phone.",
+      "next_action": "Read the public page after Google's review, then refresh the games site.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-01T04:20:00+07:00"
     }
   }
 }

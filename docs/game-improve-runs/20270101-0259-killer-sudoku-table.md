@@ -56,9 +56,9 @@ One Sonnet reviewer, read only, with own scripts: 1 high, 3 medium, 5 low, 2 sus
 L1 to L3 and L5, L6 (`test_expert.gd`, `pick_expert.py --verify`), G3 and G8 (hint reasons, `test_expert.gd`), G4 (`test_expert_play.gd`: undo of sets and crossed numbers), A2 and X1 (woods never touch, contrast on the darkest grain), U3 to U5 (`test_modes.gd`, language gates at two sizes).
 
 ## Stores
-Written before the release: see `store/release-status.csv` for the state afterwards.
+[RunLumi/game-foundry#775](https://github.com/RunLumi/game-foundry/pull/775) merged as 7fde20b64 with 38 of 38 checks green. Both packages were built from ad6152af3 (same game folder on main) and read back: ID, 1.2.0 (4), signature, statistics configured, no tests or tools inside; on Android also no advertising ID permission.
 - **Apple: nothing sent.** For the owner to decide: may 1.2.0 be submitted as the answer to the 4.3(a) rejection? It is a changed build with changed store information, but 25 other live games share parts of our code, and whether Apple reacts to that is unknown.
-- **Google Play:** 1.2.0 (4) after the merge.
+- **Google Play: sent, not confirmed live.** 1.2.0 (4) at full rollout, 86 listings, new icon, header and eight pictures; Data safety sent first; read back through the API.
 
 ## Next
 1. The owner decides about Apple. If yes: upload build 4, App Privacy (same answers as 1.1.0), both banners, review notes that say what is new, submit.
