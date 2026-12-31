@@ -1,0 +1,35 @@
+{
+  "product": "Wake the Cat: Mirror Puzzle",
+  "type": "game",
+  "bundle_id": "com.streamentry.wakethecat",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "",
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2027-01-01T05:05:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Not submitted yet: CI on the commit, the signed build and both App Store banners are open. Codex answered at 04:29 on 2027-01-01: \"Your workspace is out of credits.\"",
+      "next_action": "Make both banners when Codex has credits again, build from the commit with green CI, create the record and submit.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "Not tried and Play Console not checked in this run. Google last refused a new app on 2026-12-30 (weekly limit), and older finished games come first. The signed bundle is ready.",
+      "next_action": "Create the app after the older waiting games, then listing, content forms and first release.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": null
+    }
+  }
+}

@@ -1333,6 +1333,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Permainan puzzle gambar gratis dan offline, meniru puzzle kayu gergajian tangan sekitar tahun 1910."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Teka-teki cermin dan sinar cahaya"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Teka-teki cermin gratis yang bisa dimainkan offline."
   }
  }
 }

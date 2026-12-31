@@ -1290,6 +1290,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Бесплатный пазл без интернета по образцу деревянных пазлов, которые выпиливали вручную около 1910 года."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Головоломка с зеркалами и лучом света"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Бесплатная офлайн-головоломка с зеркалами."
   }
  }
 }

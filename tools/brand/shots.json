@@ -1382,5 +1382,15 @@
     "large+contrast+mid224",
     "Larger text, high contrast"
    ]
+  ],
+  "wake-the-cat": [
+    ["day+room118done", "Wake the cat with sunlight"],
+    ["day+room149m2", "Bend the light with mirrors"],
+    ["day+woken", "But do not wake the baby"],
+    ["day+row", "Hints that leave you the fun"],
+    ["day+room177done", "Two windows, two cats"],
+    ["day+mid+rooms", "Every room is open"],
+    ["dusk+room89done", "No ads, no timer, offline"],
+    ["day+room148m3+bigtext", "Larger text built in"]
   ]
 }

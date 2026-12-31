@@ -1320,6 +1320,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Um quebra-cabeça grátis e offline inspirado nos de madeira serrados à mão por volta de 1910."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Quebra-cabeça de espelhos e luz"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Um quebra-cabeça de espelhos grátis e offline."
   }
  }
 }

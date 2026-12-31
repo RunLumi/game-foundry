@@ -1289,6 +1289,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "一款免费的离线拼图游戏，仿照1910年前后的手工锯制木拼图。"
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "镜子与光线谜题"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "免费的离线镜子谜题。"
   }
  }
 }

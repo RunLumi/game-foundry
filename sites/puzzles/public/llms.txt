@@ -1,6 +1,6 @@
 # Streamentry Puzzles
 
-> 88 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
+> 89 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
 
 Facts that apply to every game on this site:
 - Price: free. No ads, no in-app purchases, no subscriptions.
@@ -120,6 +120,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Tangram Atelier](https://runlumi.app/games/tangram-atelier/): Tangram. Tangram Atelier is a free, offline tangram puzzle game for one player. Available: App Store (https://apps.apple.com/us/app/id6842456618); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.tangramatelier).
 - [Sliding Tiles](https://runlumi.app/games/sliding-tiles/): Sliding Puzzle. Sliding Tiles is a free, offline sliding puzzle for one player. Available: App Store (https://apps.apple.com/us/app/id6840301246).
 - [Mind the Piano](https://runlumi.app/games/mind-the-piano/): Sliding block puzzle. Mind the Piano is a free, offline sliding block puzzle of the Klotski kind. Available: not available to download yet.
+- [Wake the Cat](https://runlumi.app/games/wake-the-cat/): Mirror and light beam puzzle. Wake the Cat is a free, offline mirror puzzle. Available: not available to download yet.
 - [Pipe Garden](https://runlumi.app/games/pipe-garden/): Pipe Puzzle. Pipe Garden is a free, offline pipe puzzle for one player. Available: App Store (https://apps.apple.com/us/app/id6840300307).
 - [Quiet Shot](https://runlumi.app/games/quiet-shot/): Mirror Puzzle. Quiet Shot is a free, offline mirror puzzle for one player. Available: not available to download yet.
 - [Good Eye](https://runlumi.app/games/good-eye/): Shape Splitting Puzzle. Good Eye is a free, offline shape splitting puzzle for one player. Available: App Store (https://apps.apple.com/us/app/id6840299682); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.goodeye).

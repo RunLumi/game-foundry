@@ -1321,6 +1321,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "Un rompecabezas gratis y sin conexión, inspirado en los de madera cortados a mano hacia 1910."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Rompecabezas de espejos y luz"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Un rompecabezas de espejos gratis y sin conexión."
   }
  }
 }

@@ -1289,6 +1289,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "لعبة أحجية صور مجانية تعمل بلا إنترنت، على غرار الأحاجي الخشبية المنشورة يدويًا نحو عام 1910."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "أحجية مرايا وشعاع ضوء"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "أحجية مرايا مجانية تعمل دون اتصال."
   }
  }
 }

@@ -941,5 +941,23 @@
    "text": {
     "path": "games/one-path/fonts/Manrope-Variable.ttf"
    }
+  },
+  "wake-the-cat": {
+    "name": "Wake the Cat",
+    "tagline": "Mirrors and sunlight",
+    "icon": "icon-a.png",
+    "bg": "#F7DCC4",
+    "bg2": "#FFC98A",
+    "ink": "#3A2236",
+    "muted": "#6A4A5C",
+    "accent": "#A93A22",
+    "display": {
+      "path": "games/wake-the-cat/fonts/Vollkorn-Variable.ttf",
+      "weight": 900
+    },
+    "text": {
+      "path": "games/wake-the-cat/fonts/SofiaSans-Variable.ttf",
+      "weight": 700
+    }
   }
 }

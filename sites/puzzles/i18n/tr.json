@@ -1319,6 +1319,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "1910 dolaylarında elle kesilen ahşap yapbozlardan esinlenen ücretsiz, çevrimdışı bir yapboz oyunu."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Ayna ve ışık bulmacası"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Ücretsiz, çevrimdışı bir ayna bulmacası."
   }
  }
 }

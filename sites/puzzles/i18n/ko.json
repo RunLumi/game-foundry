@@ -1289,6 +1289,14 @@
   "game.whimwood.blurb": {
    "en": "A free, offline jigsaw puzzle game modeled on the hand-sawn wooden jigsaws of about 1910.",
    "text": "1910년 무렵 손으로 켠 나무 퍼즐을 본뜬 무료 오프라인 직소 퍼즐 게임."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "거울과 빛줄기 퍼즐"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "무료 오프라인 거울 퍼즐."
   }
  }
 }
