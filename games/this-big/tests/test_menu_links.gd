@@ -98,7 +98,7 @@ func _run() -> void:
 	expect(opened == [Palette.PRIVACY_URL, Palette.SUPPORT_URL], "the store links open the privacy policy and support")
 	test_browser_guard()
 	expect(Palette.PRIVACY_URL == "https://runlumi.app/games/privacy/", "the privacy policy is the games' page")
-	expect(Palette.SUPPORT_URL == "https://runlumi.app/games/this-big/", "support is This Big's page")
+	expect(Palette.SUPPORT_URL == "https://runlumi.app/games/about/", "support is the page with our address")
 	await test_choices(scene)
 	await test_restart(scene)
 	await test_look_keeps_game(scene)

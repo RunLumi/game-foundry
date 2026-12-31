@@ -22,7 +22,7 @@ const ENAMEL := Color("#F7F3E8")
 const RIM := Color("#1B4A42")
 const LOOKS := ["auto", "day", "dusk"]
 const PRIVACY_URL := "https://runlumi.app/games/privacy/"
-const SUPPORT_URL := "https://runlumi.app/games/this-big/"
+const SUPPORT_URL := "https://runlumi.app/games/about/"  # has the address; the page of this game goes live only after its first release
 
 
 ## Each look's tokens. "auto" follows the device's dark mode.
