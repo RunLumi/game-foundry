@@ -1,0 +1,35 @@
+{
+  "product": "Whimwood: Wooden Jigsaws",
+  "type": "game",
+  "bundle_id": "com.streamentry.whimwood",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2026-12-31T20:45:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No App Store record and no signed build yet: the commit needs green CI first. Bundle ID and App Store profile are registered.",
+      "next_action": "After green CI: build and sign that commit, create the record, upload, set App Privacy, add both banners, submit.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "Not tried. Play Console refused a new app for the weekly limit on 2026-12-30, and Persimmon Go, Turncoat Shogi, Ten Pair, Lacquer River, Mind the Piano, Sixgate and Puffin Pier are ahead.",
+      "next_action": "After those seven: create the app, then play_listing.py, play_bundle.py (STORE_VERSION=1.0.0), play_data_safety.py, the declarations and Send for review.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": null
+    }
+  }
+}
