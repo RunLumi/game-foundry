@@ -1303,6 +1303,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Ahşap bir iskelede geçen ücretsiz, çevrimdışı hava hokeyi oyunu."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Yalancı zarı"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Bir kişinin bir ila üç bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı yalancı zarı oyunu."
   }
  }
 }

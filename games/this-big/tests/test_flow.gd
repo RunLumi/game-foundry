@@ -112,7 +112,7 @@ func choosing() -> void:
 func calls() -> void:
 	QaStage.enter(app, "opened")
 	expect(app.game.is_open() and app.game.left == [5, 5, 4], "Rita's fish was too big")
-	expect(app.sentence.text.contains("only") and app.sentence.text.contains("Rita loses"), app.sentence.text)
+	expect(app.sentence.text.contains("only 4\u00A0×\u00A02") and app.table_view.accessibility_name.contains("Rita: 1, 2, 2, 3, 6") and app.sentence.text.contains("Rita loses"), app.sentence.text)
 	expect(app.go_btn.text == "Next roll" and not app.doubt_btn.visible and not app.spot_btn.visible, "one button is left")
 	expect(is_equal_approx(app.table_view.length, float(app.game.result["actual"])) and app.table_view.lift == 1.0, "the fish has its true size")
 	app.on_go()
@@ -134,10 +134,10 @@ func calls() -> void:
 
 func hints() -> void:
 	QaStage.enter(app, "hint")
-	expect(app.said.begins_with("doubt") and int(app.said.get_slice(" ", 1)) <= 5, "a tall story: %s" % app.sentence.text)
+	expect(app.said.begins_with("doubt") and int(app.said.get_slice(" ", 1)) <= 10, "a tall story: %s" % app.sentence.text)
 	var c: Array = app.game.claim()
-	var p := Odds.holds(c[0], c[1], app.game.dice(0), app.game.total() - app.game.dice(0).size(), true)
-	expect(int(app.said.get_slice(" ", 1)) == app.percent(p), "the hint says the exact chance")
+	var p := Seat.chance(Seat.view(app.game), c[0], c[1])
+	expect(int(app.said.get_slice(" ", 1)) == app.percent(p), "the hint says the chance it was made with")
 	expect(app.percent(0.0) == 0 and app.percent(1.0) == 100 and app.percent(0.999) == 99 and app.percent(0.0001) == 1, "0 and 100 only for what is certain")
 	app.on_count(1)
 	expect(app.said == "", "it goes when something else is chosen")
@@ -235,6 +235,29 @@ func two_quick_taps() -> void:
 	app._guarded = 0
 	app.on_go()
 	expect(not app.game.is_open(), "a slow one does")
+	# Two quick taps on Next game must not claim anything in the new one.
+	app.instant = true
+	QaStage.enter(app, "win")
+	app.sheets.close_sheets()
+	app.data["who"] = ["maud"]
+	app.data["played"] = 12
+	app.instant = false
+	app._guarded = 0
+	app.on_go()
+	app.on_go()
+	expect(not app.game.is_over() and app.game.claims.all(func(x: Array) -> bool: return x[0] != 0), "a second quick tap on Next game claims nothing (%s, %d)" % [str(app.game.claims), app.game.turn])
+	# The result opens once: looked at and closed, it stays closed.
+	app.instant = true
+	QaStage.enter(app, "win")
+	app.sheets.close_sheets()
+	app.instant = false
+	expect(app.data["seen"], "a result that was opened counts as seen")
+	app._finish()
+	await create_timer(0.1).timeout
+	Engine.time_scale = 50.0
+	await create_timer(6.0).timeout
+	Engine.time_scale = 1.0
+	expect(app.sheet_layer.get_child_count() == 0, "and does not open again by itself")
 	# Leaving while somebody thinks.
 	for k in 4:
 		app.instant = false

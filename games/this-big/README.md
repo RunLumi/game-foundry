@@ -7,7 +7,7 @@ Liar's dice in a fishing hut, against Maud, Olaf and Rita. Store name **This Big
 ## What it is
 - Claim, doubt or call it exactly; the claim is a fish on a ruler as long as all dice on the table. One person, one to three computer players.
 - The others know their own dice and what was said, nothing else. All dice are rolled before anybody speaks.
-- A hint gives the exact chance from the player's side. A log book counts whose claims were too big, and every die.
+- A hint gives the chance of a claim, from the player's dice and what was said. A log book counts whose claims were too big, and every die.
 - No clock, no coins, no betting; the game is saved after everything that is said.
 - Larger text, high contrast, reduce motion, day and night, backup as text. 36 languages in the game; all but English are machine drafts, native review pending.
 

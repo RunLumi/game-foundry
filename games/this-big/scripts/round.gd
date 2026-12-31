@@ -144,7 +144,8 @@ func _settle(kind: String, caller: int) -> Dictionary:
 func next_roll() -> bool:
 	if not is_open() or is_over():
 		return false
-	var first: int = result["losers"][0] if (result["losers"] as Array).size() == 1 else result["caller"]
+	var exact: bool = result["kind"] == "spot" and result["actual"] == claim()[0]
+	var first: int = result["caller"] if exact else result["losers"][0]
 	turn = first if left[first] > 0 else after(first)
 	roll += 1
 	rolled = left.duplicate()

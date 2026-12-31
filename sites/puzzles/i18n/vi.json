@@ -1305,6 +1305,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Trò khúc côn cầu bàn miễn phí, chơi ngoại tuyến trên một cầu tàu gỗ."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Xúc xắc nói dối"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Trò xúc xắc nói dối miễn phí, chơi ngoại tuyến, cho một người đấu với một đến ba người chơi máy."
   }
  }
 }

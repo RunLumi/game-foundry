@@ -37,7 +37,7 @@ Features:
 - Rules in three short steps behind ?, with a list of everything that scores
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every card
-- Game text in 76 languages (machine translations, native review pending); English is the reference
+- Game text in 75 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Keep cards that work together for fifteens: fives with tens and face cards, and sevens with eights.
@@ -89,7 +89,7 @@ Features:
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every card
-- Game text in 76 languages (machine translations, native review pending); English is the reference
+- Game text in 75 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Before you call, count your trumps and check whether you hold either jack. Holding both bowers gives you two tricks that no other card can beat.
@@ -108,7 +108,7 @@ Questions:
 - What do the rings under each name mean? The rings under each name fill as that player wins tricks, five in a hand. A suit in front of the rings marks the player who named trump, and an amber disc on the table shows the trump suit.
 - Why did my partner play that card? When the hand is over, choose See how it was played. It shows the four hands as they were dealt and then each trick, with a short reason for every card the computer players chose. The reasons wait until the end of the hand because they could give cards away.
 - Can I play the same deal again? Yes. After a hand, choose Play this deal again. You get the same cards and the same dealer as practice: the score, the record and the list of hands do not change.
-- Which languages does the game speak? 76 languages. English is the reference; the other 75 are machine translations that native speakers have not reviewed yet.
+- Which languages does the game speak? 75 languages. English is the reference; the other 74 are machine translations that native speakers have not reviewed yet.
 
 ### Spades Table (Spades)
 
@@ -144,7 +144,7 @@ Features:
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every card
-- Game text in 76 languages (machine translations, native review pending); English is the reference
+- Game text in 75 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Before you bid, count your sure tricks: the top spades and any ace in a side suit. Bid what the hand can take, not what you hope to take.
@@ -197,7 +197,7 @@ Features:
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every card
-- Game text in 76 languages (machine translations, native review pending); English is the reference
+- Game text in 75 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - When you pass, send away the queen of spades if you hold it, and high spades if you hold few of them.
@@ -214,7 +214,7 @@ Questions:
 - Who do I play against in Hearts Table? Three computer players, West, North and East, each playing for itself. There are no teams, so the lowest score alone wins.
 - What do the marks on the table mean? The hearts you have taken show under your name. A Q♠ pill means that player took the queen of spades, which is 13 points. A gold border marks the lowest score, and a hollow heart means hearts are not broken yet.
 - What happens if two players share the lowest score? The game does not end on a tie for lowest. Play goes on until one player has the lowest score alone.
-- Is the game in my language? The menus and help are offered in 76 languages. Every language other than English is a machine draft that a native speaker has not yet checked.
+- Is the game in my language? The menus and help are offered in 75 languages. Every language other than English is a machine draft that a native speaker has not yet checked.
 
 ### Gin Rummy Table (Gin Rummy)
 
@@ -247,7 +247,7 @@ Features:
 - A brass frame around your deadwood count shows when a discard lets you knock
 - Larger text, High contrast, Reduce motion, four-colour suits, and Sound and Vibration switches
 - The game saves after every move
-- Game text in 76 languages (machine translations, native review pending); English is the reference
+- Game text in 75 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Keep pairs of one rank, and two cards one apart in the same suit. A pair can become a set, and a sequence can become a run with one more card.
@@ -487,7 +487,7 @@ Features:
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every move
-- Game text in 39 languages (machine translations, native review pending); English is the reference
+- Game text in 38 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Empty a column when you can. An empty column gives you room to move runs and to park cards.
@@ -503,7 +503,7 @@ Questions:
 - Where is my progress saved in FreeCell Table? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Can I play a numbered deal again? Yes. Each numbered deal always gives the same layout, so a deal number returns the same cards. A daily deal does not lose your place in the numbered deals.
 - What do the outlines on the table mean? Soft outlines show every place the card you picked up can go, and a lit outline shows where the hint puts the card. You can turn the soft outlines off in the menu.
-- Is the game in my language? The game follows your phone's language, or you can choose one under Menu, Language. Game text is in 39 languages. English is the reference, and every language other than English is a machine translation that a native speaker has not yet checked.
+- Is the game in my language? The game follows your phone's language, or you can choose one under Menu, Language. Game text is in 38 languages. English is the reference, and every language other than English is a machine translation that a native speaker has not yet checked.
 - Is there a timer? No. There is no timer.
 
 ### Pyramid Table (Pyramid Solitaire)
@@ -541,7 +541,7 @@ Features:
 - Rules in three short steps behind ?
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every move
-- Game text in 76 languages (machine translations, native review pending); English is the reference
+- Game text in 75 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - Work up from the bottom of the pyramid. A card is free only after the two cards below it are gone, so clearing low cards opens the rest.
@@ -559,7 +559,7 @@ Questions:
 - Is every deal winnable? With Only winnable deals on, which is the default, every deal has a way to win that was checked in advance. The deal of the day can always be won too. With the switch off, some deals cannot be cleared.
 - Can I play a numbered deal again? Yes. A deal number always gives the same layout, so the same deal comes back when you open it again.
 - What do the seals mark? Calm seals mark your first, 10th, 25th, 50th and 100th deals won.
-- Is the game in my language? Game text is in 76 languages from version 1.1.0, and English is the reference. Every other language is a machine translation that a native speaker has not yet checked.
+- Is the game in my language? Game text is in 75 languages from version 1.1.0, and English is the reference. Every other language is a machine translation that a native speaker has not yet checked.
 - What is new in version 1.1.0? Version 1.1.0 adds the Go back button, the deal of the day, more winnable deals and more languages. It also fixes card suits that could be blank on some devices. Stores approve updates separately, so one store may still offer the earlier version for a while.
 
 ### TriPeaks Table (TriPeaks Solitaire)
@@ -597,7 +597,7 @@ Features:
 - Clear cards with optional four-colour suits
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - The game saves after every move
-- Game text in 76 languages (machine translations, native review pending); English is the reference
+- Game text in 75 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - TriPeaks: work from the bottom row up. Each card you clear there may turn a card above it face up.
@@ -695,7 +695,7 @@ Features:
 - Pencil notes, unlimited undo and redo, and an optional check as you go
 - Badges at 10, 25, 50, 100 and 150 boards, and for finishing all 180
 - Large numbers, Larger text, High contrast, Reduce motion, and Sound and Vibration switches
-- Menus, rules and hints in 76 languages
+- Menus, rules and hints in 75 languages
 
 Tips:
 - Start with the small cages. A two-square cage that totals 3 or 17 has only one set of digits, so you know both digits as soon as you see it.
@@ -712,7 +712,7 @@ Questions:
 - Who do I play against in Killer Sudoku Table? No one. It is a single-player puzzle. You solve each board at your own pace, and there is no countdown or opponent.
 - How many boards are there? There are 60 numbered journey boards. Boards 1 to 36 are Easy, Medium and Hard, 12 each, getting harder as you go. Boards 37 to 60 alternate Medium and Hard. After board 60, the game keeps generating new boards.
 - Are the boards checked? Yes. Every journey board is checked by a solver to have exactly one solution, and it can be finished by logic alone without guessing.
-- Is the game in my language? The menus, rules and hints are in 76 languages. Most of those translations are machine drafts still waiting for a native reviewer. The digits and cage sums work the same in every language.
+- Is the game in my language? The menus, rules and hints are in 75 languages. Most of those translations are machine drafts still waiting for a native reviewer. The digits and cage sums work the same in every language.
 
 ### Futoshiki Terrace (Futoshiki)
 
@@ -984,7 +984,7 @@ Features:
 - Undo and Restart at any time, and no timer
 - One shared pyramid each day
 - Larger text, High contrast and Reduce motion
-- 37 languages in the game
+- 36 languages in the game
 - Plays offline, with progress saved on your device
 
 Tips:
@@ -1084,7 +1084,7 @@ Features:
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - Rules in four short steps behind ?
 - The game saves after every move
-- Game text in 76 languages (machine translations, native review pending); English is the reference
+- Game text in 75 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - The pairs that add to ten are 1 with 9, 2 with 8, 3 with 7, 4 with 6, and 5 with 5. Look for those before matching equal digits.
@@ -1201,6 +1201,19 @@ What does an island's number mean? The number is the exact count of bridges that
 
 Can bridges cross each other? No. A bridge cannot cross another bridge. Bridges that meet at the same island share that island and do not count as crossing.
 
+Features:
+- 580 boards in five books: Small, Easy, Medium, Hard and Expert, from 5×5 to 9×11 with up to 31 islands
+- Every board has exactly one solution, and logic alone finds it
+- Every board is open from the start. Go straight to Hard if you like
+- The light bulb shows where to look and says why. Press again and it makes the step
+- Undo takes back every change, even starting again
+- Draw a finger from island to island, tap the water between them, or tap one island and then the other
+- Hold a finger on the water to set a buoy: your note that no bridge goes there
+- Dots show where a bridge can still go. Switch them off if you want to find out yourself
+- A finished island turns green and gets a house, so you see at a glance what is left
+- Easy on Monday, a little harder through the week, Expert on Sunday
+- Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration
+
 Tips:
 - Start with islands whose number equals the bridges they could still take. Every possible bridge to such an island must be used.
 - Look at the islands along the edges and in the corners first. They have fewer routes, so their numbers are easier to pin down.
@@ -1282,7 +1295,7 @@ Features:
 - Unlimited undo while you play, and one undo after a mine
 - Numbers carry dots as well as colour; large squares, high contrast and larger text are built in
 - An optional timer, off unless you turn it on
-- Menus, rules and hints in 76 languages
+- Menus, rules and hints in 75 languages
 
 Tips:
 - When a number has exactly as many hidden neighbours as mines it still needs, every one of those hidden squares is a mine. Flag them, and the squares beside them may open up.
@@ -1316,6 +1329,21 @@ How to play:
 What do the numbers on the walls mean? A numbered wall counts the lamps on its four neighbouring squares, and the count must match exactly. A 0 wall means no lamp may touch it. A 4 wall needs lamps on every open square beside it.
 
 Do walls block the light? Yes. A lamp lights only the open squares it can reach along its row and column before a wall or the edge of the board. Cross notes do not change the rules, but Hint flags a cross placed on a square that needs a lamp.
+
+Features:
+- Light runs across and down until a house stops it
+- Lamps must not shine on each other
+- A number on a house says how many lamps stand right beside it
+- From 4×4 to 7×7, each with exactly one solution
+- No guessing: every board can be solved step by step
+- From board 102 on, some houses carry no number, and that changes how you think
+- Today's board: one a day, the same for everyone
+- A map opens any board you have reached, and an unfinished board keeps its lamps
+- The light bulb shows where to look and gives the reason. Press again and it makes that step
+- Undo takes back every change, even starting again
+- Lit and dark squares differ strongly in brightness. When a house has all its lamps, a window lights up behind the number
+- Two lamps that shine on each other are joined by a jagged line
+- Larger text, High contrast, Reduce motion, and switches for sound and vibration
 
 Tips:
 - Start with walls whose number equals the open squares beside them. Their lamps are forced, so place them and then check which cells they light.
@@ -1393,7 +1421,7 @@ Features:
 - Hints that show where to look and, in Big gardens, give the reason
 - Undo and Restart whenever you like, and no timer
 - Larger text, high contrast and reduced motion
-- Playable in 47 languages
+- Playable in 46 languages
 
 Tips:
 - Start with the 5s and 7s. They can only be a straight strip, one square wide, so few places can hold them.
@@ -1410,7 +1438,7 @@ Questions:
 - How many gardens are there? There are 100 original gardens from 4×4 to 7×7, arranged in chapters of ten. Each garden unlocks the next once its rules are satisfied. Big gardens add an endless supply of 8×8, 8×10 and 9×12 puzzles, made on your device and open from the start.
 - Does Shikaku Garden have a timer? No. There is no timer and no time penalty, and Undo and Restart work on every garden.
 - Which shapes can I place? Only rectangles that stay inside the board, hold exactly one number, and have an area equal to that number.
-- Which languages does the game speak? 47, chosen in the game or taken from your device. All except English are drafts that native speakers have not reviewed yet.
+- Which languages does the game speak? 46, chosen in the game or taken from your device. All except English are drafts that native speakers have not reviewed yet.
 
 ### Star Atlas (Star Battle)
 
@@ -1428,6 +1456,19 @@ How to play:
 What do the region letters mean? Each labelled region is a group of connected squares that carries its own letter, such as A or B. Letters are given in reading order, so the region you meet first from the top left is A.
 
 Do dots count as mistakes? A dot on its own is only a note. Hint flags a dot placed on a square that belongs to the solution, and it flags a star placed where the solution has none.
+
+Features:
+- 500 boards in five books: Mixed, Easy, Medium, Hard and Expert, from 5×5 to 9×9
+- Every board has exactly one solution, and logic alone finds it
+- Every board is open from the start. Go straight to Hard if you like
+- Play as many as you want. There is no daily limit
+- The light bulb shows where to look and says why. Press again and it makes the step
+- Undo takes back every change, even starting again
+- Easy on Monday, a little harder through the week, Expert on Sunday
+- Tap once for a cross, twice for a queen, or draw a finger across squares to cross out several
+- "Cross out for me" marks every square that a queen rules out
+- High contrast adds a pattern to the colors. Larger text, Reduce motion, and switches for sound and vibration
+- Two queens that clash are joined by a jagged line, and one sentence says why
 
 Tips:
 - Check the smallest regions first. A region with few open squares has fewer places for its star, so it is often the quickest to settle.
@@ -1809,7 +1850,7 @@ Questions:
 URL: https://runlumi.app/games/codeword-press/
 Available: App Store (https://apps.apple.com/us/app/id6841287037); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.codewordpress)
 
-Codeword Press is a free codeword puzzle that plays fully offline, with no ads, no timer and no account. Every number stands for one letter, and the same number is always the same letter. It holds two games: 64 codewords, which are crosswords with numbers in place of clues, and 100 cryptograms, original sayings written in numbers. Each of the 164 puzzles can be reasoned out from the letters given at the start. The puzzles are in English; the menus come in 76 languages.
+Codeword Press is a free codeword puzzle that plays fully offline, with no ads, no timer and no account. Every number stands for one letter, and the same number is always the same letter. It holds two games: 64 codewords, which are crosswords with numbers in place of clues, and 100 cryptograms, original sayings written in numbers. Each of the 164 puzzles can be reasoned out from the letters given at the start. The puzzles are in English; the menus come in 75 languages.
 
 How to play:
 1. Every number stands for one letter, the same everywhere. Some letters are given at the start.
@@ -1913,7 +1954,7 @@ Features:
 - One shared ladder each day
 - Undo at any time, and no timer
 - Large letters, Larger text, High contrast and Reduce motion
-- Menus and help in 37 languages; the puzzle words are English
+- Menus and help in 36 languages; the puzzle words are English
 - Plays offline, with progress saved on your device
 
 Tips:
@@ -1931,7 +1972,7 @@ Questions:
 - How many ladders are in Word Ladder Lane? 200 ladders in twenty named chapters, from two steps to six, plus one shared ladder each day. Each ladder opens the next, and the map lets you go back to any ladder you have opened.
 - What does the star on the map mean? You climbed that ladder in the fewest steps possible. It is only there for people who enjoy looking for a shorter way.
 - What happens if I run out of rungs? Nothing is lost. Undo takes back a step at a time, and Hint says how many steps to go back to reach the goal again.
-- Can I play it in my language? Menus, help and hints come in 37 languages. The puzzle words are English.
+- Can I play it in my language? Menus, help and hints come in 36 languages. The puzzle words are English.
 
 ### Word Square Studio (Word Square)
 
@@ -2075,7 +2116,7 @@ Features:
 - Marks for your pieces that could be jumped next
 - A warning before a position comes up a third time and the game is drawn
 - Larger text, high contrast and reduced motion
-- 76 languages
+- 75 languages
 
 Tips:
 - Keep your back-row pieces where they are for as long as you can. A man still on the back row stops the other side from crowning there.
@@ -2128,7 +2169,7 @@ Questions:
 - Can I play Mexican Train without internet? Yes. All four games play offline against the computer, and the game is saved on your device.
 - Do the computers cheat? No. They read their own tiles, the table and nothing else, and everyone draws from the same shuffle. In 600 simulated deals with three equal computers, the seats won 196, 200 and 198 rounds.
 - Which domino set does Mexican Train use here? Double-nine, 55 tiles. Two players get 12 tiles each, three get 11 and four get 10, so a hand fits on a phone.
-- Is the game in my language? The menus, rules and hints are in 76 languages, and the game follows your device language. Most of those translations are machine drafts that are still waiting for a native reviewer.
+- Is the game in my language? The menus, rules and hints are in 75 languages, and the game follows your device language. Most of those translations are machine drafts that are still waiting for a native reviewer.
 
 ### Mancala Shore (Mancala)
 
@@ -2201,7 +2242,7 @@ Features:
 - Your wins at each level, shown in the menu
 - Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - Your game saves on your device after every move
-- 39 languages in the game (machine translations, native review pending)
+- 38 languages in the game (machine translations, native review pending)
 
 Tips:
 - Look for a column that makes two winning squares at once. Your opponent can only block one of them.
@@ -2250,7 +2291,7 @@ Features:
 - Play as White or as Black
 - Large squares, larger text, high contrast, reduced motion, and switches for sound and vibration
 - Your place is saved after every move
-- Game text in 39 languages (machine translations, native review pending); English is the reference
+- Game text in 38 languages (machine translations, native review pending); English is the reference
 
 Tips:
 - For a mate in one, look at checks first. A check that leaves the king nowhere to go is the mate.
@@ -2407,7 +2448,7 @@ Questions:
 - Can I look back at a finished game? Yes. Look back goes through your own turns. Your move is drawn as a pearl thread, and where another hop would have come at least three rows closer, that hop is drawn in gold. Play from here goes on from any turn as a practice game that is not counted.
 - Can I undo a move? Yes, as far back as your first move, until the game ends.
 - Are the players told apart only by colour? No. Every player has a button with its own outline and its own marking: round, hexagon, scalloped, square, five petals and triangle.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Lacquer River (Xiangqi)
 
@@ -2445,7 +2486,7 @@ Questions:
 - Is it for beginners? Yes. The first opponent, Pearl, overlooks things on purpose, and you can ask the other side to start without a horse, a rook or both.
 - How strong are the opponents? Pearl plays like a beginner, Walter knows the moves, Nora looks two moves ahead and Viktor looks further. None of them is a match for a strong club player.
 - Can two people play? Yes, on one phone, taking turns. There is no online play.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Long Acre (Dots and Boxes)
 
@@ -2482,7 +2523,7 @@ Questions:
 - Can two people play on one phone? Yes. Choose Two players, one phone in the menu, then pass the phone between turns.
 - Can I undo a move or replay a game? Undo goes back to just before your last hedge, as far as your first one, until the game ends. After that, Look back steps through every hedge and points at one that gave fields away while a safe hedge was open, if there was one. Play from here goes on from any point as a practice game that is not counted.
 - Why did the computer not close a field it could have closed? Maud sometimes leaves fields open to keep control of the lanes. The game rings those fields, says so, and explains why when you tap ?.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 - Can I change how the game looks? Yes. The menu has Larger text, High contrast, Reduce motion and a choice of day or dusk colours, or colours that follow your device.
 
 ### Millpond (Nine Men's Morris)
@@ -2524,7 +2565,7 @@ Questions:
 - Can two people play? Yes, on one phone, taking turns. There is no online play.
 - Can I undo a move? Yes. Against the computer, Undo takes back your last turn and the reply, until the game ends.
 - Can I tell the stones apart without colour? Yes. Pale stones have a band and dark stones have a ring.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Persimmon Go (Go)
 
@@ -2563,7 +2604,7 @@ Questions:
 - Does it have 13x13 or 19x19 boards? No. Every game is on the 9x9 board.
 - Can two people play? Yes, on one phone, taking turns. There is no online play.
 - What are the small positions? There are 60 in six chapters. You are black and move first, and one first move works. After any other move the other side shows on the board how it answers, and you can take your move back.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Puffin Pier (Air hockey)
 
@@ -2601,7 +2642,7 @@ Questions:
 - Can I make it slower? Yes. There are three puck speeds, and a helping hand that makes your goal smaller and your puffin bigger.
 - Are there ads or purchases? No. There are no ads, purchases or accounts.
 - Is a game saved when I close the app? Yes, in the middle of a rally if need be.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Reversi Table (Reversi)
 
@@ -2648,7 +2689,7 @@ Questions:
 - Who do I play against? Iris is gentle, Marek is steady and Odile is sharp. A neighbour never changes strength during a game. You can also choose two players on one phone.
 - Can I undo a move? Yes. Undo takes back your move and the reply, as far as your first move, until the game is over.
 - Does it need the internet? No. The whole game plays offline. Anonymous usage statistics are sent when a connection is available, and you can switch them off in the Menu.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 - Can I make it easier to read? Yes. The Menu has Larger text, High contrast and Reduce motion. The two kinds of disc differ by shape as well as colour.
 
 ### Sixgate (Ludo)
@@ -2694,6 +2735,43 @@ Questions:
 - Can I tell the sides apart without colour? Yes. Each side's tokens carry their own mark: a ring, a bar, a dot or a diamond.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### This Big (Liar's dice)
+
+URL: https://runlumi.app/games/this-big/
+Available: not available to download yet
+
+This Big is a free, offline game of liar's dice for one person against one to three computer players. Everybody rolls five dice under a mug and claims how many dice of one number are on the whole table. The claim is drawn as a fish on a ruler as long as all the dice. A hint gives the odds, and a log book counts whose claims were too big. No coins, betting, ads or account.
+
+How to play:
+1. Everybody rolls under a mug. You see only your own dice.
+2. Claim how many dice of one number are on the whole table.
+3. The next claim must be bigger: more dice, or as many of a higher number.
+4. If you do not believe a claim, doubt it. The mugs go up and the dice are counted.
+5. Too few dice: whoever claimed loses one. Enough: whoever doubted does. The last one with dice wins.
+
+What do ones do? Ones count as every number, and then cannot be claimed for themselves. You can switch this off in the menu.
+
+What does Exactly mean? You say the claim is right to the die. If it is, all others lose a die. If not, you lose one. You can switch this call off.
+
+What happens when I am out of dice? The game is over. You do not have to watch the others finish.
+
+Tips:
+- With ones wild, about a third of the dice you cannot see count for any number from two to six.
+- Look at the log book: Rita's claims are too big more often than Maud's.
+- A claim just past the tinted part of the board is a fair one to doubt.
+
+Questions:
+- Is This Big free? This Big will be free. There are no ads, no in-app purchases and no subscription.
+- Does This Big work offline? Yes. This Big plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play This Big on? This Big is not available to download yet.
+- Does This Big collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. This Big has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in This Big? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can I play against other people? No. This Big is for one person against computer players.
+- Do the computer players see my dice? No. Each is given its own dice, the number of dice everybody has, and what was claimed.
+- Is there betting or money in the game? No. Players lose dice, nothing else. There are no coins and no prizes.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Turncoat Shogi (Shogi)
 
 URL: https://runlumi.app/games/turncoat-shogi/
@@ -2731,7 +2809,7 @@ Questions:
 - How strong are the opponents? Mabel plays like a beginner, Hugo knows the moves, Arlo looks two moves ahead and Freya looks further. None of them is a match for a strong club player.
 - What is the 5x5 table? It is a small form of shogi called minishogi. Each side has a king, a gold, a silver, a bishop, a rook and a pawn.
 - Can two people play? Yes, on one phone, taking turns. There is no online play.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ## Shape and picture puzzles
 
@@ -2764,7 +2842,7 @@ Features:
 - Undo takes back your last move, even Reset pieces.
 - Tap ? for the rules in three drawn steps and a key to every mark on the card.
 - Paper seals mark 1, 10, 25, 50 and all 99 figures made.
-- Menus, help and figure names in 39 languages; follows your phone or pick one in the Menu.
+- Menus, help and figure names in 38 languages; follows your phone or pick one in the Menu.
 - Your progress is saved on the device. Larger text, High contrast, Reduce motion, Sound and Vibration are in the Menu.
 
 Tips:
@@ -2849,7 +2927,7 @@ Questions:
 - Is the hint always right? Yes. The fewest moves from every position that can be reached were worked out beforehand and are stored in the game.
 - What music is it? Short arrangements of Ode to Joy, the Minuet in G, Brahms's Cradle Song, Für Elise, the first Gymnopédie and the Turkish March. The compositions are in the public domain; the recordings were made for the game.
 - Can I play without sound? Yes. The notes are printed on the page either way.
-- Which languages are the menus and help in? Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Pipe Garden (Pipe Puzzle)
 

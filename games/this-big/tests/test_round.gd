@@ -28,6 +28,7 @@ func _initialize() -> void:
 	fair_dice()
 	saved()
 	others()
+	advice()
 	games(int(OS.get_environment("GAMES")) if OS.get_environment("GAMES") != "" else 120)
 	print("checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures > 0 else 0)
@@ -72,6 +73,11 @@ func settling() -> void:
 	expect(r.result["losers"] == [0, 2] and r.left == [4, 5, 4], "exactly: everybody else loses a die")
 	r.next_roll()
 	expect(r.turn == 1, "and whoever said so begins")
+	r = _with(2, func(x) -> bool: return x.actual(5) == 3)
+	r.say(3, 5)
+	r.call_it("spot")
+	r.next_roll()
+	expect(r.left == [4, 5] and r.turn == 1, "also when only one other is there to lose a die")
 	r = _with(3, func(x) -> bool: return x.actual(5) == 4)
 	r.say(3, 5)
 	r.call_it("spot")
@@ -193,6 +199,31 @@ func others() -> void:
 					expect(not r.claims.is_empty(), "%s doubts only what was said" % who)
 
 
+## The hint never advises a move that is right less often than another one, with the chances it shows.
+func advice() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8
+	for s in 1500:
+		var r = Round.start(s, 2 + s % 3, 1, s % 2 == 0, s % 3 != 0)
+		for _k in 1 + s % 5:
+			var c := Seat.choose(["rita", "maud", "olaf"][s % 3], Seat.view(r), rng.randf())
+			if c["do"] != "claim" or not r.say(c["count"], c["face"]):
+				break
+		if r.claims.is_empty():
+			continue
+		var v := Seat.view(r)
+		var now: Array = r.claim()
+		var wrong := 1.0 - Seat.chance(v, now[0], now[1])
+		var got := Seat.advise(v)
+		if got["do"] == "claim":
+			expect(is_equal_approx(got["p"], Seat.chance(v, got["count"], got["face"])) and got["p"] >= wrong and r.may_claim(got["count"], got["face"]), "advises %s when doubting is right %.2f" % [str(got), wrong])
+		elif got["do"] == "doubt":
+			expect(is_equal_approx(got["p"], 1.0 - wrong), "says the chance of the claim it doubts")
+			for f in range(1, 7):
+				if r.least(f) > 0:
+					expect(Seat.chance(v, r.least(f), f) <= wrong + 0.000001, "advises doubt although a claim is right more often")
+
+
 ## Whole games: they end, somebody wins, and the three are different people.
 func games(n: int) -> void:
 	var told := {"maud": [0, 0], "olaf": [0, 0], "rita": [0, 0]}
@@ -229,7 +260,7 @@ func games(n: int) -> void:
 
 ## Seat 0 is out, which ends a game for a player at the phone; here the others go on.
 func _go_on(r):
-	var first: int = r.result["losers"][0] if (r.result["losers"] as Array).size() == 1 else r.result["caller"]
+	var first: int = r.result["caller"] if r.result["kind"] == "spot" and r.result["actual"] == r.claim()[0] else r.result["losers"][0]
 	r.turn = first if r.left[first] > 0 else r.after(first)
 	r.roll += 1
 	r.rolled = r.left.duplicate()

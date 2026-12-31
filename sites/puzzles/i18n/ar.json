@@ -1273,6 +1273,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "لعبة هوكي هواء مجانية تعمل دون إنترنت على رصيف خشبي."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "نرد الخداع"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "لعبة نرد الخداع مجانية وبلا إنترنت، لشخص واحد ضد لاعب إلى ثلاثة لاعبين يديرهم الحاسوب."
   }
  }
 }

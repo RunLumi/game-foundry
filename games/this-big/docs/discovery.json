@@ -61,8 +61,8 @@
     },
     {
       "claim": "The hint says how many times in 100 a claim is right",
-      "build_evidence": "scripts/main.gd on_hint(); scripts/odds.gd",
-      "test_evidence": "tests/test_round.gd odds(); tests/test_flow.gd hints()"
+      "build_evidence": "scripts/main.gd on_hint(); scripts/seat.gd advise(); scripts/odds.gd",
+      "test_evidence": "tests/test_round.gd odds(), advice(); tests/test_flow.gd hints()"
     },
     {
       "claim": "Ones and Exactly can be switched off",

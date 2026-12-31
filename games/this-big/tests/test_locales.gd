@@ -190,7 +190,7 @@ func _check_text(c: Control, code: String, tag: String) -> void:
 	if OS.get_name() == "macOS" or (code.begins_with("zh") and not others_name):
 		for i in text.length():
 			var ch := text.unicode_at(i)
-			if ch > 0x20 and not font.has_char(ch) and not font.fallbacks.any(func(f: Font) -> bool: return f.has_char(ch)):
+			if ch > 0x20 and not (ch >= 0x2066 and ch <= 0x2069) and not font.has_char(ch) and not font.fallbacks.any(func(f: Font) -> bool: return f.has_char(ch)):
 				expect(false, "%s: no font draws U+%04X" % [tag, ch])
 				return
 

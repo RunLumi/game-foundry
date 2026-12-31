@@ -50,7 +50,7 @@ static func mug(ci: CanvasItem, r: Rect2, up: float, edge: Color) -> void:
 
 ## How high a fish of this length is.
 static func height(length: float, tall: float) -> float:
-	return minf(tall, length * 0.56)
+	return minf(tall, length * 0.47)
 
 
 ## A fish from its nose at the right to its tail at the left end `at`, `length` long and at most `tall` high.

@@ -4,12 +4,32 @@
   "bundle_id": "com.streamentry.thisbig",
   "version": "1.0.0",
   "build": "1",
-  "commit": "",
-  "stage": "building",
+  "commit": null,
+  "stage": "built",
   "demand_validated": false,
-  "updated_at": "2027-01-01T03:45:00+07:00",
+  "updated_at": "2027-01-01T03:30:00+07:00",
   "stores": {
-    "app_store": {"status": "not_started", "published": false, "store_id": null, "reason_code": "gate_failed", "reason": "In review before the first signed build; both App Store banners are missing because Codex image generation is out of credits.", "next_action": "Make the two banners, then build and submit.", "owner_action_required": false, "retry_after": null, "checked_at": null},
-    "google_play": {"status": "not_started", "published": false, "store_id": null, "reason_code": "quota", "reason": "Not checked. Google's weekly limit for new apps was last hit on 2026-12-30; older games come first.", "next_action": "Create the app after the older waiting games.", "owner_action_required": false, "retry_after": "2027-01-02", "checked_at": null}
+    "app_store": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "No signed build yet: CI has to pass on the commit first.",
+      "next_action": "Green CI, signed build, store record, submit.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "Not checked. Google's weekly limit for new apps was last hit on 2026-12-30; older games come first.",
+      "next_action": "Create the app after the older waiting games.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": null
+    }
   }
 }

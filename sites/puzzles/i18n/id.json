@@ -1317,6 +1317,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Permainan hoki udara gratis dan offline di atas dermaga kayu."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Dadu bohong"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Permainan dadu bohong gratis dan luring untuk satu orang melawan satu hingga tiga pemain komputer."
   }
  }
 }

@@ -197,6 +197,7 @@ func _set_table(r) -> void:
 ## Fresh dice for everybody, with whoever is chosen in the menu. The seat that begins moves on.
 func new_game() -> void:
 	at_rest()
+	_guard()  # the second tap of two must not already claim something
 	who = data["who"].duplicate()
 	_set_table(Round.start(_chance(), who.size() + 1, int(data["played"]), data["wild"], data["spot"]))
 	persist()
@@ -252,6 +253,7 @@ func _others() -> void:
 		else:
 			_open("spot" if does["do"] == "spot" else "doubt")
 	if not game.is_open():
+		_guard()
 		_begin_turn()
 	persist()
 	render()
@@ -283,27 +285,20 @@ func on_count(by: int) -> void:
 	render()
 
 
-## Says what the odds are for somebody who sees only the player's dice, and what a careful player would do: the
-## same rules Maud follows, with the same knowledge the player has.
+## Says how often a claim is right, going by the player's dice and what the others have claimed, and which move is
+## right most often. The number said is the one the advice was made with.
 func on_hint() -> void:
 	if not is_mine():
 		return
 	Feedback.play("tap", self)
-	var mine: Array = game.dice(0)
-	var unseen: int = game.total() - mine.size()
-	var advice := Seat.choose("maud", Seat.view(game), 1.0)
-	if advice["do"] == "claim":
+	var view := Seat.view(game)
+	var advice := Seat.advise(view)
+	var kind: String = advice["do"]
+	if kind == "claim":
 		pick = [advice["count"], advice["face"]]
-		var p := percent(Odds.holds(pick[0], pick[1], mine, unseen, game.wild))
-		var c0: Array = game.claim()
-		said = ("steal %d" if not c0.is_empty() and Odds.holds(c0[0], c0[1], mine, unseen, game.wild) >= 0.5 else "raise %d") % p
-		render()
-		return
-	var c: Array = game.claim()
-	if advice["do"] == "spot":
-		said = "spot %d" % percent(Odds.exactly(Odds.spread(Odds.hidden(unseen, c[1], game.wild)), c[0] - Odds.own(mine, c[1], game.wild)))
-	else:
-		said = "doubt %d" % percent(Odds.holds(c[0], c[1], mine, unseen, game.wild))
+		var c: Array = game.claim()
+		kind = "steal" if not c.is_empty() and Seat.chance(view, c[0], c[1]) >= 0.5 else "raise"
+	said = "%s %d" % [kind, percent(advice["p"])]
 	render()
 
 
@@ -380,13 +375,13 @@ func _finish() -> void:
 		return
 	var run := _run
 	await get_tree().create_timer(3.4).timeout  # first the dice, then the result
-	if run != _run or not is_inside_tree() or not game.is_over() or sheet_layer.get_child_count() > 0:
+	if run != _run or not is_inside_tree() or not game.is_over() or data["seen"] or sheet_layer.get_child_count() > 0:
 		return
 	if game.has_won():
 		Feedback.play("solve", self)
 		motion.celebrate(fx_layer, table_view.get_global_rect().get_center(), [pal["fish"], pal["main"], pal["sea"]])
 		await get_tree().create_timer(1.2).timeout
-		if run != _run or not is_inside_tree() or sheet_layer.get_child_count() > 0:
+		if run != _run or not is_inside_tree() or data["seen"] or sheet_layer.get_child_count() > 0:
 			return
 	sheets.open_result()
 

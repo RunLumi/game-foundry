@@ -1273,6 +1273,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "나무 부두에서 즐기는 무료 오프라인 에어하키 게임입니다."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "블러프 주사위"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "한 사람이 컴퓨터 플레이어 1~3명과 겨루는 무료 오프라인 블러프 주사위 게임입니다."
   }
  }
 }

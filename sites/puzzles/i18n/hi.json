@@ -1273,6 +1273,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "लकड़ी के घाट पर खेला जाने वाला मुफ़्त, ऑफ़लाइन एयर हॉकी गेम।"
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "ब्लफ़ वाला पासा खेल"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "एक व्यक्ति के लिए मुफ़्त, ऑफ़लाइन ब्लफ़ वाला पासा खेल, एक से तीन कंप्यूटर खिलाड़ियों के ख़िलाफ़।"
   }
  }
 }

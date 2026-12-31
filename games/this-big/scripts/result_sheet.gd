@@ -103,8 +103,8 @@ func _dice(v: Control, log: Dictionary) -> void:
 		d.draw.connect(func() -> void: Art.die(d, Rect2(d.size.x / 2.0 - 14.0, 1, 28, 28), f, false))
 		grid.add_child(d)
 	for row in [["You", log["mine"]], ["Others", log["theirs"]]]:
-		_cell(grid, I18n.t(row[0]))
 		var sum: int = row[1].reduce(func(a: int, b: int) -> int: return a + b, 0)
+		_cell(grid, "%s\n%d" % [I18n.t(row[0]), sum])  # so few dice prove little: say how many there were
 		for n in row[1]:
 			_cell(grid, "–" if sum == 0 else str(roundi(100.0 * n / sum)))
 

@@ -1304,6 +1304,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Darmowy cymbergaj offline na drewnianym molo."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Kości kłamcy"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Darmowa gra w kości kłamcy, offline, dla jednej osoby przeciw jednemu do trzech graczy komputerowych."
   }
  }
 }

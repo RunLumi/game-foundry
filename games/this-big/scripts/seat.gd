@@ -31,7 +31,8 @@ static func _hidden(v: Dictionary, face: int, trust: float) -> Array:
 	for s in v["counts"].size():
 		if s != v["seat"]:
 			for _k in int(v["counts"][s]):
-				out.append(Odds.per_die(face, v["wild"]) + (trust if said.has(s) else 0.0))
+				# `trust` is given for wild dice (one in three); without them there is less to believe in.
+				out.append(Odds.per_die(face, v["wild"]) * (1.0 + (3.0 * trust if said.has(s) else 0.0)))
 	return out
 
 
@@ -60,6 +61,30 @@ static func choose(who: String, v: Dictionary, dream: float) -> Dictionary:
 	if holds < t["nerve"] and 1.0 - holds > best["p"] * 0.9:
 		return {"do": "doubt"}
 	return _as_claim(best) if best["p"] >= 0.22 or holds > 0.75 else {"do": "doubt"}
+
+
+## The chance that a claim is right, for somebody with this view who believes the others a little, as Maud does.
+static func chance(v: Dictionary, count: int, face: int) -> float:
+	return Odds.at_least(Odds.spread(_hidden(v, face, TEMPER["maud"]["trust"])), count - Odds.own(v["dice"], face, v["wild"]))
+
+
+## For the hint: the move that is right most often, with that chance as "p". For a doubt, "p" is the chance of the claim.
+static func advise(v: Dictionary) -> Dictionary:
+	if v["claims"].is_empty():
+		var first := choose("maud", v, 1.0)
+		return first.merged({"p": chance(v, first["count"], first["face"])})
+	var total: int = v["counts"].reduce(func(a: int, b: int) -> int: return a + b, 0)
+	var now: Array = [v["claims"][-1][1], v["claims"][-1][2]]
+	var trust: float = TEMPER["maud"]["trust"]
+	var holds := chance(v, now[0], now[1])
+	var exact := Odds.exactly(Odds.spread(_hidden(v, now[1], trust)), now[0] - Odds.own(v["dice"], now[1], v["wild"])) if v["spot"] else 0.0
+	var best := {"p": 0.0}
+	for c in _raises(v, now, total, trust):
+		if c["p"] > best["p"]:
+			best = c
+	if exact > 0.34 and exact > 1.0 - holds and exact > best["p"]:
+		return {"do": "spot", "p": exact}
+	return _as_claim(best).merged({"p": best["p"]}) if best["p"] > 1.0 - holds else {"do": "doubt", "p": holds}
 
 
 ## Every claim one or two dice over the smallest allowed one, with its chance.

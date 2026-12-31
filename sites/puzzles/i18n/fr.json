@@ -1306,6 +1306,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "Un jeu d’air hockey gratuit et hors ligne, sur une jetée en bois."
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "Dés du menteur"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "Un jeu de dés du menteur gratuit et hors ligne, pour une personne contre un à trois joueurs gérés par l’ordinateur."
   }
  }
 }

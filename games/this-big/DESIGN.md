@@ -50,10 +50,10 @@ Each gets its own dice, how many dice everybody has and what was said (`scripts/
 - **Olaf** believes nobody, doubts early, makes something up now and then.
 - **Rita** makes something up more than a third of the time.
 
-1,200 games among themselves (`GAMES=1200`): Maud won 516, Rita 426, Olaf 258; claims too big 26, 38 and 28 of 100. How they feel to a person: unknown.
+1,200 games among themselves (`GAMES=1200`): Maud won 535, Rita 364, Olaf 301; claims too big 24, 40 and 27 of 100. How they feel to a person: unknown.
 
 ## The hint
-Says how often the claim is right for somebody who sees only the player's dice (exact, tested against every throw of up to five dice), and what Maud would do in this seat. Following it won 27 of 60 test games against one, two and three others.
+Says how often a claim is right and advises the move that is right most often. It knows the player's dice and what was claimed: the chances of dice are exact (tested against every throw of up to five), and somebody who has claimed a number is thought a little more likely to hold it, as Maud thinks. The number shown is the one the advice was made with. Followed blindly it won 46, 36 and 34 of 100 of 500 test games each against one, two and three others. Going by the player's dice alone it won 30, 27 and 14.
 
 ## First 30 seconds
 Straight to the table with Maud and Rita. "How many dice of one number are on the whole table?" Three fives are set ready, and the player holds them: one tap on Claim, and the game is going.

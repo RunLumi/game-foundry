@@ -76,7 +76,19 @@ static func fit_sentence(host, width: float) -> void:
 	while shown(px - 1) >= 16 and host.f_ui.get_multiline_string_size(host.sentence.text, HORIZONTAL_ALIGNMENT_LEFT, room, shown(px)).y > host.f_ui.get_height(shown(px)) * 2.2:
 		px -= 1
 	font_px(host.sentence, px)
+	_balance(host, room, shown(px))
 	host.sentence.custom_minimum_size.y = maxf(2.0 * host.f_ui.get_height(shown(17)), room_for(host.f_ui, host.sentence.text, room, shown(px), 0)) + 2.0
+
+
+## Two lines of about the same length instead of a last word on its own.
+static func _balance(host, room: float, px: int) -> void:
+	var tall: float = room_for(host.f_ui, host.sentence.text, room, px, 0)
+	var w := room
+	while w > room * 0.55 and room_for(host.f_ui, host.sentence.text, w - 8.0, px, 0) <= tall and host.f_ui.get_multiline_string_size(host.sentence.text, HORIZONTAL_ALIGNMENT_LEFT, w - 8.0, px).y <= tall:
+		w -= 8.0
+	var box: StyleBox = host.sentence.get_parent().get_theme_stylebox("panel")
+	for side in [SIDE_LEFT, SIDE_RIGHT]:
+		box.set_content_margin(side, PLATE / 2.0 + floorf((room - w) / 2.0))
 
 
 ## What a label needs for all lines of a text. A label counts every line at the font's full height, which is

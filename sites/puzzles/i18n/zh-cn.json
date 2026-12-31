@@ -1273,6 +1273,14 @@
   "game.puffin-pier.blurb": {
    "en": "A free, offline air hockey game set on a wooden pier.",
    "text": "一款免费的离线桌上冰球游戏，场景是一座木栈桥。"
+  },
+  "game.this-big.type": {
+   "en": "Liar's dice",
+   "text": "吹牛骰子"
+  },
+  "game.this-big.blurb": {
+   "en": "A free, offline game of liar's dice for one person against one to three computer players.",
+   "text": "一款免费的离线吹牛骰子游戏，一人对战一到三名电脑玩家。"
   }
  }
 }
