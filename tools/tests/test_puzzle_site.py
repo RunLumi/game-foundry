@@ -464,6 +464,33 @@ class PuzzleSiteTest(unittest.TestCase):
             self.assertRegex(digest, r"^[0-9a-f]{16,64}$", f"bad digest for {rel}")
             self.assertTrue((PUBLIC / rel).is_file(), f"missing asset file {rel}")
 
+    def test_categories_json_and_site_i18n_parity(self) -> None:
+        cats = json.loads((DATA / "categories.json").read_text(encoding="utf-8"))
+        self.assertEqual(cats.get("schema_version"), 1)
+        order = cats.get("order", [])
+        mapping = cats.get("categories", {})
+        self.assertGreaterEqual(len(order), 7)
+        self.assertEqual(len(order), len(set(order)), "duplicate category in order")
+        self.assertEqual(set(order), set(mapping.keys()), "categories.json order/keys mismatch")
+
+        i18n_dir = ROOT / "sites" / "puzzles" / "i18n"
+        files = sorted(i18n_dir.glob("*.json"))
+        self.assertGreaterEqual(len(files), 15)
+        expected_keys: set[str] | None = None
+        for path in files:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(set(data.keys()), {"entries", "lang", "review"}, path.name)
+            entries = data["entries"]
+            self.assertGreaterEqual(len(entries), 314, path.name)
+            if expected_keys is None:
+                expected_keys = set(entries.keys())
+            else:
+                self.assertEqual(set(entries.keys()), expected_keys, f"entry key drift in {path.name}")
+            for key, val in entries.items():
+                self.assertIsInstance(val, dict, f"{path.name}:{key}")
+                self.assertTrue(isinstance(val.get("en"), str) and val["en"].strip(), f"{path.name}:{key}: blank en")
+                self.assertTrue(isinstance(val.get("text"), str) and val["text"].strip(), f"{path.name}:{key}: blank text")
+
 
 if __name__ == "__main__":
     unittest.main()
