@@ -1,13 +1,16 @@
 extends Control
-## Killer Sudoku Table: flow, state and persistence. Rules live in rules.gd, the solver and
-## hint logic in solver.gd / logic.gd, the board drawing in board.gd, sheets in sheets.gd.
-## Identity: graph paper, graphite ink, a violet pen and a yellow highlighter. See ../DESIGN.md.
+## Killer Sudoku Table: flow, state and persistence. Rules live in rules.gd, hint reasons in
+## logic.gd, clue_logic.gd and expert.gd, the board drawing in board.gd, sheets in sheets.gd.
+## Identity: a table of inlaid wood on a dusty blue workshop bench. See ../DESIGN.md.
 
 const R = preload("res://scripts/rules.gd")
 const L = preload("res://scripts/logic.gd")
 const J = preload("res://scripts/journey.gd")
 const C = preload("res://scripts/clues.gd")
 const M = preload("res://scripts/modes.gd")
+const Ruler = preload("res://scripts/ruler.gd")
+const Wood = preload("res://scripts/wood.gd")
+const SetTray = preload("res://scripts/set_tray.gd")
 const ModeTab = preload("res://scripts/mode_tab.gd")
 const P = preload("res://scripts/palette.gd")
 const Motion = preload("res://scripts/kit/motion.gd")
@@ -32,12 +35,16 @@ const COACH := [
 	"Groups add up to their corner number.",
 ]
 const UNDO_CAP := 400
-## Raise with every store release (1.0.0 was 1, 1.1.0 is 3, as the build number): the review request is
+## Raise with every store release (1.0.0 was 1, 1.1.0 was 3, 1.2.0 is 4, as the build number): the review request is
 ## limited to one per release.
-const RELEASE := 3
-## The page is laid out 896 or more units tall and scaled down on short phones (0.71 at 360x640),
+const RELEASE := 4
+## The page is laid out 736 or more units tall and scaled down on short phones (0.87 at 360x640),
 ## so a tab needs this much to stay 44 pt there.
-const TAB_HEIGHT := 62.0
+const TAB_HEIGHT := 54.0
+const KEY_HEIGHT := 52.0
+## Undo entries are [square, number, notes]; from these numbers on they stand for something else.
+const UNDO_SET := 100    # [100 + cage, set, 0]: a set was crossed out or brought back
+const UNDO_RULED := 200  # [200 + square, numbers ruled out before, 0]: a hint crossed numbers out
 ## The player's language ("" follows the device). Saved as an optional key: older saves lack it.
 var lang := ""
 
@@ -55,6 +62,15 @@ var vals: Array = []
 var notes: Array = []
 var sel := -1
 var hint: Dictionary = {}
+## Expert boards: numbers per square that accepted hints crossed out (a mask), see expert.gd.
+var ruled: Array = []
+## Sets the player crossed out in the tray: cage -> masks.
+var struck := {}
+## The row, column or box being measured (ruler.gd), {} when none.
+var measure := {}
+## How the cages are cut from the veneers (wood.gd), and which of them are finished.
+var cuts: Array = []
+var oiled := {}
 var why_text := ""
 var note := ""
 var notes_mode := false
@@ -96,8 +112,10 @@ var page: VBoxContainer
 var fx_layer: Control
 var sheet_layer: Control
 var title_sub: Label
-var tabs_row: HBoxContainer
-var tabs := {}
+var title_top: Label
+var tray: SetTray
+var info: VBoxContainer
+var books_btn: Button
 var status: Label
 var help_btn: Button
 var menu_btn: Button
@@ -140,7 +158,12 @@ func _fonts() -> void:
 	f_num = Look.font("res://fonts/Literata-Variable.ttf", 700, {"opsz": 24}, {"lnum": 1, "tnum": 1})
 	f_ui = Look.font("res://fonts/Manrope-Variable.ttf", 500)
 	f_ui_bold = Look.font("res://fonts/Manrope-Variable.ttf", 800)
-	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_title, f_num]):
+	# Burmese and Khmer lines stand very tall; the short labels of the play screen take less air.
+	var air: int = {"my": 5, "km": 3}.get(TranslationServer.get_locale(), 0)
+	for f in [f_title, f_ui_bold]:
+		(f as FontVariation).spacing_top = -air
+		(f as FontVariation).spacing_bottom = -air
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_title]):  # f_num draws digits only
 		push_warning("No readable font for locale %s; showing English" % TranslationServer.get_locale())
 		TranslationServer.set_locale("en")
 
@@ -215,12 +238,42 @@ func _read_slot(s: Dictionary) -> Dictionary:
 				var v := _clean_array(e.get("v"), 9)
 				var nt := _clean_array(e.get("n"), 511)
 				if not v.is_empty() and not nt.is_empty():
-					out["progress"][int(k)] = {"v": v, "n": nt}
+					var kept := {"v": v, "n": nt}
+					var gone := _clean_array(e.get("r"), 511)
+					if not gone.is_empty():
+						kept["r"] = gone
+					var sets := _read_struck(e.get("x"))
+					if not sets.is_empty():
+						kept["x"] = sets
+					out["progress"][int(k)] = kept
 	var g: Variant = s.get("game")
 	if g is Dictionary:
 		out["undo"] = _unpack(g.get("undo"))
 		out["redo"] = _unpack(g.get("redo"))
 	return out
+
+
+func _read_struck(v: Variant) -> Dictionary:
+	var out := {}
+	if v is Dictionary:
+		for k in v:
+			if str(k).is_valid_int() and int(k) >= 0 and int(k) < R.CELLS and v[k] is Array:
+				var masks: Array = []
+				for m in v[k]:
+					if _is_num(m):
+						masks.append(clampi(int(m), 0, 511))
+				out[int(k)] = masks
+	return out
+
+
+## What is kept of the board on screen.
+func _board_state() -> Dictionary:
+	var e := {"v": vals.duplicate(), "n": notes.duplicate()}
+	if ruled != _zeros():
+		e["r"] = ruled.duplicate()
+	if struck.values().any(func(a: Array) -> bool: return not a.is_empty()):
+		e["x"] = struck.duplicate(true)
+	return e
 
 
 func _take_slot(m: String) -> void:
@@ -246,7 +299,7 @@ func _write_slot(m: String) -> Dictionary:
 	var prog := {}
 	for k in s["progress"]:
 		var e: Dictionary = s["progress"][k]
-		if e["v"] != _zeros() or e["n"] != _zeros():
+		if e["v"] != _zeros() or e["n"] != _zeros() or e.has("r") or e.has("x"):
 			prog[str(k)] = e
 	return {"board_no": s["board_no"], "solved": s["solved"].keys(), "progress": prog,
 		"game": {"undo": _pack(s["undo"]), "redo": _pack(s["redo"])}}
@@ -267,7 +320,7 @@ func set_mode(m: String) -> void:
 	if daily_mode:
 		_close_daily()
 	else:
-		progress[board_no] = {"v": vals.duplicate(), "n": notes.duplicate()}
+		progress[board_no] = _board_state()
 	slots[mode] = _state_of(mode)
 	_take_slot(m)
 	why_text = ""
@@ -287,8 +340,8 @@ func _unpack(v: Variant) -> Array:
 			var changes: Array = []
 			if entry is Array:
 				for t in entry:
-					if t is Array and t.size() == 3 and _is_num(t[0]) and _is_num(t[1]) and _is_num(t[2]):
-						changes.append([clampi(int(t[0]), 0, 80), clampi(int(t[1]), 0, 9), clampi(int(t[2]), 0, 511)])
+					if t is Array and t.size() == 3 and _is_num(t[0]) and _is_num(t[1]) and _is_num(t[2]) and int(t[0]) >= 0 and int(t[0]) % 100 < R.CELLS and int(t[0]) < 300:
+						changes.append([int(t[0]), clampi(int(t[1]), 0, 511 if int(t[0]) > 80 else 9), clampi(int(t[2]), 0, 511)])
 			if not changes.is_empty():
 				out.append(changes)
 	return out
@@ -306,11 +359,11 @@ func persist() -> void:
 	if daily_mode:
 		DailyBoard.save(daily_date, true, _daily_state())
 	else:
-		progress[board_no] = {"v": vals.duplicate(), "n": notes.duplicate()}
+		progress[board_no] = _board_state()
 	var data := _write_slot("cages")
 	data.merge({"reduced_motion": reduced_motion, "check_go": check_go, "cage_help": cage_help, "notes_mode": notes_mode,
 		"coach": coach_step, "lang": lang, "mode": daily_from if daily_mode else mode, "tips_done": tips_done, "finished": finished,
-		"modes": {"dots": _write_slot("dots"), "ops": _write_slot("ops")}})
+		"modes": {"expert": _write_slot("expert"), "dots": _write_slot("dots"), "ops": _write_slot("ops")}})
 	save_data(data)
 
 
@@ -328,7 +381,7 @@ func read_data() -> Dictionary:
 	if not FileAccess.file_exists(SAVE):
 		return {}
 	var f := FileAccess.open(SAVE, FileAccess.READ)
-	if f == null or f.get_length() > 900000:
+	if f == null or f.get_length() > 8000000:
 		return {}
 	var v: Variant = JSON.parse_string(f.get_as_text())
 	if v is Dictionary and v.get("version") == 1 and v.get("state") is Dictionary:
@@ -352,6 +405,7 @@ func set_language(code: String) -> void:
 	# Lines already on screen were written in the old language; the next move writes new ones.
 	note = ""
 	why_text = ""
+	hint = {}
 	var gone: Array[Node] = []
 	for c in get_children():
 		if c.name != "FeedbackAudio":
@@ -388,11 +442,11 @@ func _ghost(text: String, a11y: String, w: float) -> Button:
 	var pad_v := Vector4(8, 6, 8, 6)
 	Look.dress(b, {"normal": Look.box(Color(0, 0, 0, 0), 24, P.INK_SOFT, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
 		"hover": Look.box(P.PAPER_DEEP, 24, P.INK, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
-		"pressed": Look.box(P.VIOLET, 24, P.VIOLET_DEEP, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
+		"pressed": Look.box(P.PEN, 24, P.PEN_DEEP, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
 		"disabled": Look.box(Color(0, 0, 0, 0), 24, P.LINE, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
-		"focus": Look.focus_ring(P.VIOLET_DEEP, 24), "ink": P.INK, "ink_disabled": P.INK_SOFT}, f_ui_bold, 18)
-	b.add_theme_color_override("font_pressed_color", P.ON_VIOLET)
-	b.add_theme_color_override("font_hover_pressed_color", P.ON_VIOLET)
+		"focus": Look.focus_ring(P.PEN_DEEP, 24), "ink": P.INK, "ink_disabled": P.INK_SOFT}, f_ui_bold, 18)
+	b.add_theme_color_override("font_pressed_color", P.ON_PEN)
+	b.add_theme_color_override("font_hover_pressed_color", P.ON_PEN)
 	return b
 
 
@@ -403,7 +457,7 @@ func _tool(kind: String, text: String, a11y: String, toggle: bool = false) -> Bu
 	b.text = text
 	b.accessibility_name = a11y
 	b.toggle_mode = toggle
-	b.custom_minimum_size = Vector2(60, 60)
+	b.custom_minimum_size = Vector2(60, 54)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var pad_v := Vector4(2, 28, 2, 2)
 	var normal := Look.key(P.PAPER_DEEP, 14, P.INK_SOFT, 3)
@@ -413,12 +467,12 @@ func _tool(kind: String, text: String, a11y: String, toggle: bool = false) -> Bu
 		(sb as StyleBoxFlat).content_margin_right = pad_v.z
 		(sb as StyleBoxFlat).content_margin_top = pad_v.y
 		(sb as StyleBoxFlat).content_margin_bottom = pad_v.w
-	var pressed := Look.box(P.VIOLET, 14, P.VIOLET_DEEP, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v)
+	var pressed := Look.box(P.PEN, 14, P.PEN_DEEP, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v)
 	Look.dress(b, {"normal": normal, "hover": hover, "pressed": pressed,
 		"disabled": Look.box(P.PAPER, 14, P.LINE, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
-		"focus": Look.focus_ring(P.VIOLET_DEEP, 14), "ink": P.INK, "ink_disabled": P.INK_SOFT}, f_ui_bold, 16)
-	b.add_theme_color_override("font_pressed_color", P.ON_VIOLET)
-	b.add_theme_color_override("font_hover_pressed_color", P.ON_VIOLET)
+		"focus": Look.focus_ring(P.PEN_DEEP, 14), "ink": P.INK, "ink_disabled": P.INK_SOFT}, f_ui_bold, 16)
+	b.add_theme_color_override("font_pressed_color", P.ON_PEN)
+	b.add_theme_color_override("font_hover_pressed_color", P.ON_PEN)
 	return b
 
 
@@ -428,18 +482,20 @@ func _num_key(text: String, a11y: String) -> Button:
 	b.accessibility_name = a11y
 	b.custom_minimum_size = Vector2(52, 52)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var pad_v := Vector4(6, 4, 6, 4)
+	var pad_v := Vector4(6, 1, 6, 3)
 	var normal := Look.key(P.CELL, 12, P.INK_SOFT, 3)
 	var hover := Look.key(P.HILITE_SOFT, 12, P.INK, 3)
 	for sb in [normal, hover]:
 		(sb as StyleBoxFlat).content_margin_left = pad_v.x
 		(sb as StyleBoxFlat).content_margin_right = pad_v.z
+		(sb as StyleBoxFlat).content_margin_top = pad_v.y
+		(sb as StyleBoxFlat).content_margin_bottom = pad_v.w
 	Look.dress(b, {"normal": normal, "hover": hover,
-		"pressed": Look.box(P.VIOLET, 12, P.VIOLET_DEEP, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
+		"pressed": Look.box(P.PEN, 12, P.PEN_DEEP, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
 		"disabled": Look.box(P.PAPER, 12, P.LINE, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
-		"focus": Look.focus_ring(P.VIOLET_DEEP, 12), "ink": P.INK, "ink_disabled": P.INK_SOFT}, f_num, 26)
-	b.add_theme_color_override("font_pressed_color", P.ON_VIOLET)
-	b.add_theme_color_override("font_hover_pressed_color", P.ON_VIOLET)
+		"focus": Look.focus_ring(P.PEN_DEEP, 12), "ink": P.INK, "ink_disabled": P.INK_SOFT}, f_num, 26)
+	b.add_theme_color_override("font_pressed_color", P.ON_PEN)
+	b.add_theme_color_override("font_hover_pressed_color", P.ON_PEN)
 	return b
 
 
@@ -451,19 +507,21 @@ func primary_button(text: String, a11y: String) -> Button:
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var pad_v := Vector4(12, 6, 12, 6)
-	var normal := Look.key(P.VIOLET, 14, P.VIOLET_DEEP, 4)
+	var normal := Look.key(P.PEN, 14, P.PEN_DEEP, 4)
 	normal.content_margin_left = pad_v.x
 	normal.content_margin_right = pad_v.z
-	Look.dress(b, {"normal": normal, "hover": Look.key(P.VIOLET.lightened(0.1), 14, P.VIOLET_DEEP, 4),
-		"pressed": Look.box(P.VIOLET_DEEP, 14, P.VIOLET_DEEP, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
-		"focus": Look.focus_ring(P.INK, 14), "ink": P.ON_VIOLET}, f_ui_bold, 19)
+	Look.dress(b, {"normal": normal, "hover": Look.key(P.PEN.lightened(0.1), 14, P.PEN_DEEP, 4),
+		"pressed": Look.box(P.PEN_DEEP, 14, P.PEN_DEEP, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
+		"focus": Look.focus_ring(P.INK, 14), "ink": P.ON_PEN}, f_ui_bold, 19)
 	return b
 
 
-## A row of the three mode tabs. `into` receives mode -> tab.
-func mode_tabs(cb: Callable, into: Dictionary) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
+## The tabs of the four books, two by two. `into` receives mode -> tab.
+func mode_tabs(cb: Callable, into: Dictionary) -> GridContainer:
+	var row := GridContainer.new()
+	row.columns = 2
+	row.add_theme_constant_override("h_separation", 6)
+	row.add_theme_constant_override("v_separation", 6)
 	for m in M.IDS:
 		var b: Button = ModeTab.new()
 		b.kind = m
@@ -486,11 +544,11 @@ func dress_tab(b: Button, on: bool) -> void:
 	# Keep the size Larger text gave a tab that is already on screen.
 	var size_px := b.get_theme_font_size("font_size") if b.is_inside_tree() else 16
 	var pad_v := Vector4(4, 4, 4, 6)
-	var fill := P.VIOLET if on else P.PAPER_DEEP
-	var normal := Look.box(fill, 12, P.VIOLET_DEEP if on else P.INK_SOFT, 2 if on else 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v)
-	Look.dress(b, {"normal": normal, "hover": normal, "pressed": Look.box(P.VIOLET_DEEP, 12, P.VIOLET_DEEP, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
-		"focus": Look.focus_ring(P.INK if on else P.VIOLET_DEEP, 12), "ink": P.ON_VIOLET if on else P.INK}, f_ui_bold, size_px)
-	b.add_theme_color_override("font_pressed_color", P.ON_VIOLET)
+	var fill := P.PEN if on else P.PAPER_DEEP
+	var normal := Look.box(fill, 12, P.PEN_DEEP if on else P.INK_SOFT, 2 if on else 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v)
+	Look.dress(b, {"normal": normal, "hover": normal, "pressed": Look.box(P.PEN_DEEP, 12, P.PEN_DEEP, 1, Color(0, 0, 0, 0), 0, Vector2.ZERO, pad_v),
+		"focus": Look.focus_ring(P.INK if on else P.PEN_DEEP, 12), "ink": P.ON_PEN if on else P.INK}, f_ui_bold, size_px)
+	b.add_theme_color_override("font_pressed_color", P.ON_PEN)
 	b.accessibility_name = (I18n.t("%s, selected") if on else "%s") % b.text
 	(b as ModeTab).fit()
 
@@ -511,10 +569,10 @@ func _build() -> void:
 	for side in ["left", "right"]:
 		margin.add_theme_constant_override("margin_" + side, 8)
 	margin.add_theme_constant_override("margin_top", 6)
-	margin.add_theme_constant_override("margin_bottom", 10)
+	margin.add_theme_constant_override("margin_bottom", 6)
 	scroll.add_child(margin)
 	page = VBoxContainer.new()
-	page.add_theme_constant_override("separation", 6)
+	page.add_theme_constant_override("separation", 4)
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	margin.add_child(page)
 	SafeArea.attach(scroll)
@@ -525,9 +583,18 @@ func _build() -> void:
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titles.add_theme_constant_override("separation", -2)
 	row.add_child(titles)
-	var title := Look.label(titles, I18n.t("Killer Sudoku Table"), f_title, 20, P.INK, HORIZONTAL_ALIGNMENT_LEFT, true)
-	title.accessibility_name = I18n.t("Killer Sudoku Table")
+	title_top = Look.label(titles, "", f_title, 22, P.INK, HORIZONTAL_ALIGNMENT_LEFT, false)
+	title_top.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title_sub = Look.label(titles, "", f_ui_bold, 16, P.INK_SOFT, HORIZONTAL_ALIGNMENT_LEFT, true)
+	books_btn = _ghost("", I18n.t("Boards"), 50)
+	books_btn.name = "BooksButton"
+	books_btn.pressed.connect(func() -> void:
+		motion.press(books_btn)
+		sheets.open_boards())
+	books_btn.draw.connect(func() -> void:
+		var Icons := preload("res://scripts/icons.gd")
+		Icons.draw(books_btn, "books", Rect2(books_btn.size / 2.0 - Vector2(13, 13), Vector2(26, 26)), f_num, P.INK, P.PEN))
+	row.add_child(books_btn)
 	help_btn = _ghost("?", I18n.t("Help"), 50)
 	help_btn.add_theme_font_override("font", f_title)
 	help_btn.add_theme_font_size_override("font_size", 24)
@@ -540,9 +607,6 @@ func _build() -> void:
 		motion.press(menu_btn)
 		sheets.open_menu())
 	row.add_child(menu_btn)
-	tabs = {}
-	tabs_row = mode_tabs(func(m: String) -> void: set_mode(m), tabs)
-	page.add_child(tabs_row)
 	var lift := Control.new()
 	lift.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	lift.size_flags_stretch_ratio = 0.35
@@ -554,10 +618,22 @@ func _build() -> void:
 	board.custom_minimum_size = Vector2(300, 300)
 	board.cell_pressed.connect(select)
 	board.move_requested.connect(_move_sel)
+	board.swept.connect(sweep)
+	board.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	page.add_child(board)
-	status = Look.label(page, "", f_ui_bold, 18, P.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
-	status.custom_minimum_size.y = 28
+	# One strip for the status line and the set tray. A long line takes the tray's room while the
+	# tray is empty, so the board never moves.
+	info = VBoxContainer.new()
+	info.add_theme_constant_override("separation", 4)
+	info.custom_minimum_size.y = 24.0 + 4.0 + SetTray.HEIGHT
+	page.add_child(info)
+	status = Look.label(info, "", f_ui_bold, 18, P.INK, HORIZONTAL_ALIGNMENT_CENTER, true)
+	status.custom_minimum_size.y = 24
 	status.accessibility_name = I18n.t("Status")
+	status.resized.connect(func() -> void: _fit_again.call_deferred())
+	tray = SetTray.new()
+	tray.set_tapped.connect(strike_set)
+	info.add_child(tray)
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	spacer.size_flags_stretch_ratio = 0.65
@@ -587,7 +663,7 @@ func _build() -> void:
 	pad = GridContainer.new()
 	pad.columns = 5
 	pad.add_theme_constant_override("h_separation", 6)
-	pad.add_theme_constant_override("v_separation", 6)
+	pad.add_theme_constant_override("v_separation", 5)
 	page.add_child(pad)
 	for d in range(1, 10):
 		var k := _num_key(str(d), I18n.t("Number %d") % d)
@@ -603,7 +679,7 @@ func _build() -> void:
 	erase_key.draw.connect(func() -> void:
 		var Icons := preload("res://scripts/icons.gd")
 		var u := minf(erase_key.size.x, erase_key.size.y) * 0.62
-		Icons.draw(erase_key, "erase", Rect2((erase_key.size - Vector2(u, u)) / 2.0, Vector2(u, u)), f_num, P.INK if not erase_key.disabled else P.INK_SOFT, P.VIOLET))
+		Icons.draw(erase_key, "erase", Rect2((erase_key.size - Vector2(u, u)) / 2.0, Vector2(u, u)), f_num, P.INK if not erase_key.disabled else P.INK_SOFT, P.PEN))
 	pad.add_child(erase_key)
 	solved_bar = HBoxContainer.new()
 	solved_bar.add_theme_constant_override("separation", 8)
@@ -640,6 +716,28 @@ func _layout() -> void:
 	render()
 
 
+## A board label stays on one line when 16 px or more allows it.
+func _fit_label(l: Label) -> void:
+	var base := int(l.get_meta(&"_display_px", 16))
+	var px := int(round(base * Display.LARGE_SCALE)) if Display.large_text else base
+	while px > 16 and l.size.x > 0.0 and l.get_theme_font("font").get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > l.size.x:
+		px -= 1
+	if px != l.get_theme_font_size("font_size"):
+		l.add_theme_font_size_override("font_size", px)
+
+
+## A long translation steps down toward 16 px until it fits the strip it shares with the tray.
+func _fit_status() -> void:
+	var base := int(status.get_meta(&"_display_px", 18))
+	var px := int(round(base * Display.LARGE_SCALE)) if Display.large_text else base
+	var room := maxf(100.0, page.size.x)
+	var tall := info.custom_minimum_size.y - (tray.HEIGHT + 4.0 if tray.visible else 0.0)
+	while px > 16 and f_ui_bold.get_multiline_string_size(status.text, HORIZONTAL_ALIGNMENT_CENTER, room, px).y > maxf(tall, f_ui_bold.get_height(px)) + 1.0:
+		px -= 1
+	if px != status.get_theme_font_size("font_size"):
+		status.add_theme_font_size_override("font_size", px)
+
+
 ## Sizes the board to the room left by the header, status line, tools and number pad.
 func _fit_again() -> void:
 	_fit_page()
@@ -648,21 +746,33 @@ func _fit_again() -> void:
 func _fit_page() -> void:
 	if scroll == null or margin == null or board == null:
 		return
+	_fit_label(title_sub)
+	_fit_status()  # Larger text sets the full size again after every change
 	# Measure from this control, not the scroll: the scroll's own size can be held open by
 	# the board's minimum width after the window shrinks.
 	var room_w := size.x - scroll.offset_left + scroll.offset_right
 	var room_h := size.y - scroll.offset_top + scroll.offset_bottom
 	margin.custom_minimum_size.y = maxf(0.0, room_h)
+	# The rim of the table is drawn outside the squares.
 	var avail_w := room_w - 16.0
+	# The least a number key needs, also with Larger text.
+	var key := maxf(KEY_HEIGHT, erase_key.get_minimum_size().y)
+	for k in keys:
+		key = maxf(key, k.get_minimum_size().y)
 	# Everything that is not the board, measured from the live layout.
-	var rest := page.get_combined_minimum_size().y - board.custom_minimum_size.y + 16.0
+	var rest := page.get_combined_minimum_size().y - board.custom_minimum_size.y - pad.get_combined_minimum_size().y + 2.0 * key + 5.0 + 14.0
 	var avail_h := room_h - rest
 	var side := clampf(minf(avail_w, avail_h), 270.0, 640.0)
 	if absf(side - board.custom_minimum_size.x) > 0.5:
 		board.custom_minimum_size = Vector2(side, side)
 		_fit_again.call_deferred()
+	# On a tall screen the number keys take part of the room that is left.
+	var tall := key + clampf((room_h - (page.get_combined_minimum_size().y - pad.get_combined_minimum_size().y) - 2.0 * key - 20.0) * 0.3, 0.0, 14.0)
+	for k in pad.get_children():
+		if absf((k as Control).custom_minimum_size.y - tall) > 0.5:
+			(k as Control).custom_minimum_size.y = tall
 	board.queue_redraw()
-	solved_bar.custom_minimum_size.y = 60.0 + 6.0 + 2.0 * 52.0 + 6.0
+	solved_bar.custom_minimum_size.y = 54.0 + 4.0 + 2.0 * tall + 6.0
 
 
 # ── board lifecycle ─────────────────────────────────────────────────────────
@@ -675,6 +785,8 @@ func _open(n: int) -> bool:
 	p = pz
 	vals = C.start_values(p)
 	notes = _zeros()
+	ruled = _zeros()
+	struck = {}
 	var saved: Variant = progress.get(n)
 	if saved is Dictionary:
 		var v: Array = saved["v"]
@@ -682,6 +794,9 @@ func _open(n: int) -> bool:
 		# Only keep progress that still agrees with the puzzle's cages (no digit outside 1..9).
 		vals = v.duplicate()
 		notes = nt.duplicate()
+		if p.get("book") == "expert" and (saved.get("r", []) as Array).size() == R.CELLS:
+			ruled = saved["r"].duplicate()
+		struck = (saved.get("x", {}) as Dictionary).duplicate(true)
 		for c in p.get("givens", []):
 			vals[c] = int(p["solution"][c])
 			notes[c] = 0
@@ -692,8 +807,11 @@ func _after_open() -> void:
 	_anchors = {}
 	for cells in R.cage_cells(p):
 		_anchors[R.anchor(cells)] = true
+	cuts = Wood.cut(p)
+	_find_finished()
 	sel = -1
 	hint = {}
+	measure = {}
 	note = ""
 	show_errors = false
 	celebrated = R.is_solved(p, vals)
@@ -717,7 +835,7 @@ func next_board() -> void:
 	if daily_mode:
 		leave_daily()
 		return
-	progress[board_no] = {"v": vals.duplicate(), "n": notes.duplicate()}
+	progress[board_no] = _board_state()
 	var n := board_no + 1
 	# Skip ahead to the next board not yet solved, within the journey.
 	var guard := 0
@@ -735,7 +853,7 @@ func goto_board(n: int, m: String = "") -> void:
 	if daily_mode:
 		_close_daily()
 	else:
-		progress[board_no] = {"v": vals.duplicate(), "n": notes.duplicate()}
+		progress[board_no] = _board_state()
 	sheets.close_sheets()
 	start_board(clampi(n, 1, 99999))
 
@@ -753,6 +871,7 @@ func restart_board() -> void:
 		# Today's board starts again; its solved record in Daily stays as it is.
 		vals = _zeros()
 		notes = _zeros()
+		struck = {}
 		undo_stack = []
 		redo_stack = []
 		why_text = ""
@@ -773,7 +892,7 @@ func enter_daily() -> void:
 	var pz := J.daily(today)
 	if pz.is_empty():
 		return
-	progress[board_no] = {"v": vals.duplicate(), "n": notes.duplicate()}
+	progress[board_no] = _board_state()
 	daily_from = mode
 	why_text = ""
 	if mode != "cages":
@@ -786,6 +905,8 @@ func enter_daily() -> void:
 	p = pz
 	vals = _zeros()
 	notes = _zeros()
+	ruled = _zeros()
+	struck = {}
 	undo_stack = []
 	redo_stack = []
 	_restore_daily(DailyBoard.state_for(today))
@@ -819,7 +940,7 @@ func _close_daily() -> void:
 
 
 func _daily_state() -> Dictionary:
-	return {"vals": vals.duplicate(), "notes": notes.duplicate(), "undo": _pack(undo_stack), "redo": _pack(redo_stack)}
+	return {"vals": vals.duplicate(), "notes": notes.duplicate(), "undo": _pack(undo_stack), "redo": _pack(redo_stack), "x": struck.duplicate(true)}
 
 
 func _restore_daily(s: Dictionary) -> void:
@@ -831,6 +952,7 @@ func _restore_daily(s: Dictionary) -> void:
 		return
 	vals = v
 	notes = nt
+	struck = _read_struck(s.get("x"))
 	undo_stack = _unpack(s.get("undo"))
 	redo_stack = _unpack(s.get("redo"))
 
@@ -884,12 +1006,79 @@ func select(i: int) -> void:
 		return
 	sel = i
 	note = ""
-	if hint.get("kind", "") == "coach":
+	measure = {}
+	# Looking at another square puts the hint away; Hint finds it again.
+	if hint.get("kind", "") == "coach" or int(hint.get("cell", i)) != i:
 		hint = {}
 	if coach_step == 0 and mode == "cages":
 		coach_step = 1
 	Feedback.play("tap", self)
 	render()
+
+
+## A finger drawn over the board measures the rows, columns or box it passes (ruler.gd).
+func sweep(from: int, to: int) -> void:
+	if p.is_empty() or is_done() or cuts.is_empty() or p.has("ops"):
+		return
+	var found := Ruler.measure(p, vals, Ruler.units_between(from, to))
+	if measure.get("cells") == found["cells"]:
+		return
+	measure = found
+	hint = {}
+	note = ""
+	if mode == "expert":
+		tips_done["expert"] = M.TIPS["expert"].size()
+	Feedback.play("tap", self)
+	render()
+
+
+## Crosses a set out of the selected cage, or brings it back.
+func strike_set(mask: int) -> void:
+	if sel < 0 or is_done() or cuts.is_empty():
+		return
+	var k := int(p["cage"][sel])
+	_flip_set(k, mask)
+	_record([[UNDO_SET + k, mask, 0]])
+	Feedback.play("tap", self)
+	persist()
+	render()
+
+
+func _flip_set(k: int, mask: int) -> void:
+	var now: Array = struck.get(k, []).duplicate()
+	if mask in now:
+		now.erase(mask)
+	else:
+		now.append(mask)
+	struck[k] = now
+
+
+## Numbers still in play for the selected square's cage, by the sets not crossed out.
+func in_play() -> int:
+	if sel < 0 or not cage_help or cuts.is_empty() or int(vals[sel]) != 0:
+		return R.FULL
+	var k := int(p["cage"][sel])
+	var used := 0
+	for i in R.CELLS:
+		if int(p["cage"][i]) == k and int(vals[i]) != 0:
+			used |= R.bit(int(vals[i]))
+	var open := 0
+	for m in M.sets(p, vals, k):
+		if not m in struck.get(k, []):
+			open |= m
+	return open & ~used if open != 0 else R.FULL
+
+
+## Cages that are full and right by the rules the player can see, never by the solution.
+func _find_finished() -> void:
+	oiled = {}
+	if cuts.is_empty():
+		return
+	var bad := C.conflicts(p, vals) if p.has("mode") else R.conflicts(p, vals)
+	var cells := R.cage_cells(p)
+	for k in cells.size():
+		if cells[k].all(func(c: int) -> bool: return int(vals[c]) != 0 and not c in bad):
+			oiled[k] = true
 
 
 func _move_sel(dr: int, dc: int) -> void:
@@ -946,6 +1135,7 @@ func _toggle_note(cell: int, d: int) -> void:
 	notes[cell] = int(notes[cell]) ^ (1 << (d - 1))
 	_record(before)
 	hint = {}
+	measure = {}
 	note = ""
 	show_errors = false
 	Feedback.play("tap", self)
@@ -970,6 +1160,7 @@ func _place(cell: int, d: int) -> void:
 					notes[q] = int(notes[q]) & ~b
 	_record(before)
 	hint = {}
+	measure = {}
 	note = ""
 	show_errors = false
 	if mode != "cages":
@@ -978,12 +1169,16 @@ func _place(cell: int, d: int) -> void:
 		coach_step = 2
 	elif coach_step == 2:
 		coach_step = COACH.size()
+	var had := oiled.size()
+	_find_finished()
 	var bad := int(p["solution"][cell]) != d
 	if bad and check_go:
 		note = I18n.t("That number does not fit.")
 		Feedback.play("error", self)
 	else:
 		Feedback.play("place", self)
+		if oiled.size() > had and not motion.reduced_motion:
+			board.shine(int(p["cage"][cell]))
 	board.pop(cell)
 	_after_move()
 
@@ -1004,8 +1199,10 @@ func erase() -> void:
 	vals[sel] = 0
 	notes[sel] = 0
 	hint = {}
+	measure = {}
 	note = ""
 	show_errors = false
+	_find_finished()
 	Feedback.play("tap", self)
 	_after_move()
 
@@ -1021,13 +1218,26 @@ func _swap(from: Array, to: Array) -> void:
 	var entry: Array = from.pop_back()
 	var now: Array = []
 	for t in entry:
+		if t[0] >= UNDO_RULED:
+			now.append([t[0], int(ruled[t[0] - UNDO_RULED]), 0])
+			ruled[t[0] - UNDO_RULED] = t[1]
+			continue
+		if t[0] >= UNDO_SET:
+			now.append(t)
+			_flip_set(t[0] - UNDO_SET, t[1])
+			# Show the cage whose set changed.
+			if sel < 0 or int(p["cage"][sel]) != t[0] - UNDO_SET:
+				sel = p["cage"].find(t[0] - UNDO_SET)
+			continue
 		now.append([t[0], int(vals[t[0]]), int(notes[t[0]])])
 		vals[t[0]] = t[1]
 		notes[t[0]] = t[2]
 	to.append(now)
-	if not entry.is_empty():
+	if not entry.is_empty() and entry[0][0] < UNDO_SET:
 		sel = entry[0][0]
+	_find_finished()
 	hint = {}
+	measure = {}
 	note = ""
 	show_errors = false
 	Feedback.play("tap", self)
@@ -1064,7 +1274,7 @@ func _after_move() -> void:
 			Daily.record_solve(daily_date)
 		else:
 			solved[board_no] = true
-			if board_no <= M.COUNT:
+			if board_no <= M.count_of(mode):
 				solve_note = Milestones.record(M.badge_key(mode, board_no), M.TOTAL)
 		if first_time:
 			finished += 1
@@ -1087,8 +1297,16 @@ func at_rest() -> void:
 	review.maybe_request_review(RELEASE, is_done())
 
 
+## The finished table is the reward: light runs over the whole of it before the sheet comes up.
 func _celebrate() -> void:
-	sheets.show_solved()
+	var finished_board := [mode, board_no, daily_mode]
+	if not instant and not motion.reduced_motion and is_inside_tree():
+		board.shine(board.ALL)
+		await get_tree().create_timer(1.3).timeout
+	if finished_board != [mode, board_no, daily_mode]:
+		return
+	if is_done() and sheet_layer.get_child_count() == 0:
+		sheets.show_solved()
 
 
 # ── hints ───────────────────────────────────────────────────────────────────
@@ -1096,6 +1314,9 @@ func give_hint() -> void:
 	if p.is_empty() or is_done():
 		return
 	var kind: String = hint.get("kind", "")
+	if hint.has("drop"):
+		_cross_out(hint["drop"])
+		return
 	if kind != "" and kind != "coach" and kind != "wrong" and hint.has("digit"):
 		# Second tap: fill it in.
 		var c: int = hint["cell"]
@@ -1113,21 +1334,43 @@ func give_hint() -> void:
 		var cell: int = bad[0]
 		hint = {"cell": cell, "marks": [], "kind": "wrong", "text": I18n.t("This %d is wrong. Erase it and try again.") % int(vals[cell])}
 	else:
-		hint = M.step(p, vals)
+		hint = M.step(p, vals, ruled)
 		if hint.is_empty():
 			hint = _fallback_hint()
 	if hint.is_empty():
 		return
 	why_text = hint["text"]
-	sel = hint["cell"]
+	sel = hint["cell"] if not hint.has("drop") else -1
+	measure = {}
 	note = ""
 	Feedback.play("tap", self)
 	render()
 
 
+## Second tap on a hint that rules numbers out: they are gone for later hints, and the squares
+## show what is left as notes. One undo takes both back.
+func _cross_out(drop: Dictionary) -> void:
+	var before: Array = []
+	for c in drop:
+		before.append([c, int(vals[c]), int(notes[c])])
+		before.append([UNDO_RULED + int(c), int(ruled[c]), 0])
+		ruled[c] = int(ruled[c]) | int(drop[c])
+	var left := M.candidates(p, vals, ruled)
+	for c in drop:
+		# Numbers the player already took out of the notes stay out.
+		var own := int(notes[c]) & left[c]
+		notes[c] = own if own != 0 else left[c]
+	_record(before)
+	hint = {}
+	note = ""
+	Feedback.play("place", self)
+	persist()
+	render()
+
+
 ## When no human deduction is found, name the square with the fewest candidates.
 func _fallback_hint() -> Dictionary:
-	var cand := M.candidates(p, vals)
+	var cand := M.candidates(p, vals, ruled)
 	var best := -1
 	var best_n := 10
 	for i in R.CELLS:
@@ -1154,49 +1397,46 @@ func status_text() -> String:
 		return I18n.t("A number is wrong. Erase it.")
 	if kind == "coach":
 		return I18n.t(COACH[0])
+	if hint.has("drop"):
+		return I18n.t("Hint again crosses these numbers out.")
 	if kind != "":
 		return I18n.t("Lit square is next. Hint again fills it.")
+	if not measure.is_empty():
+		return measure["text"]
 	if mode == "cages" and coach_step < COACH.size():
 		return I18n.t(COACH[coach_step])
 	if notes_mode:
 		return I18n.t("Pencil on: numbers go in as notes.")
 	if mode != "cages" and int(tips_done.get(mode, 0)) < M.TIPS[mode].size():
 		return I18n.t(M.TIPS[mode][int(tips_done.get(mode, 0))])
-	var cage := cage_line()
-	if cage != "":
-		return cage
 	return I18n.t("%d of 81 filled.") % filled()
 
 
-## With Cage sums on, the digit sets that still fit the selected square's cage (2+ squares).
-## Empty when the setting is off, nothing is selected, or no set fits what is placed.
-func cage_line() -> String:
-	if not cage_help or sel < 0 or p.is_empty() or mode == "dots":
-		return ""
-	if mode == "ops":
-		return C.sets_line(p, sel, vals)
-	var id := int(p["cage"][sel])
-	var cells: Array = R.cage_cells(p)[id]
-	if cells.size() < 2:
-		return ""
-	var placed: Array = []
-	for c in cells:
-		if int(vals[c]) != 0:
-			placed.append(int(vals[c]))
-	var total := int(p["sums"][id])
-	return R.combos_text(total, cells.size(), R.cage_combos(total, cells.size(), placed))
+## The sets that can fill the selected cage go on the tray: with Cage sums on, for 2+ squares.
+func _show_tray() -> void:
+	var sets: Array = []
+	var out: Array = []
+	var sign := ""
+	if cage_help and sel >= 0 and not cuts.is_empty() and not is_done() and measure.is_empty() and hint.is_empty():
+		var k := int(p["cage"][sel])
+		if p["cage"].count(k) > 1:
+			sets = M.sets(p, vals, k)
+			out = struck.get(k, [])
+			sign = str(C.SIGNS[p["ops"][k]]) if p.has("ops") else ""
+	tray.show_sets(sets, out, f_ui_bold, sign)
+	tray.visible = not sets.is_empty()
 
 
 func render() -> void:
 	if not is_inside_tree() or board == null or status == null or p.is_empty():
 		return
+	title_top.text = M.name_of(mode)
 	title_sub.text = (I18n.t("Today · %s") % I18n.t(R.DIFFS[1])) if daily_mode else M.label(mode, board_no)
-	for m in tabs:
-		if (tabs[m] as ModeTab).open != (m == mode):
-			dress_tab(tabs[m], m == mode)
 	next_btn.text = I18n.t("Back to the journey") if daily_mode else I18n.t("Next board")
 	next_btn.accessibility_name = next_btn.text
 	status.text = status_text()
+	_show_tray()
+	_fit_status()
 	var over := is_done()
 	tools_row.visible = not over
 	pad.visible = not over
@@ -1207,13 +1447,14 @@ func render() -> void:
 	(notes_btn as ToolButton).lit = notes_mode
 	hint_btn.disabled = over
 	_refresh_keys()
-	board.accessibility_name = I18n.t("Killer Sudoku board") if mode == "cages" else M.name_of(mode)
+	board.accessibility_name = I18n.t("Killer Sudoku board") if mode in ["cages", "expert"] else M.name_of(mode)
 	board.accessibility_description = _describe_selection()
 	board.queue_redraw()
 	_fit_again.call_deferred()
 
 
 func _refresh_keys() -> void:
+	var live := in_play()
 	for d in range(1, 10):
 		var k: Button = keys[d - 1]
 		var done := R.count_digit(vals, d) >= 9
@@ -1225,6 +1466,8 @@ func _refresh_keys() -> void:
 			m = "value"
 		elif sel >= 0 and int(vals[sel]) == 0 and (int(notes[sel]) & (1 << (d - 1))) != 0:
 			m = "note"
+		elif live & (1 << (d - 1)) == 0:
+			m = "out"
 		(k as NumKey).mark = m
 		(k as NumKey).mark_ink = P.INK
 		k.accessibility_description = I18n.t("All nine placed") if done else ""
@@ -1235,7 +1478,7 @@ func _describe_selection() -> String:
 		return I18n.t("No square selected.")
 	var row := sel / 9 + 1
 	var col := sel % 9 + 1
-	if mode == "cages":
+	if mode in ["cages", "expert"]:
 		var total := int(p["sums"][int(p["cage"][sel])])
 		if int(vals[sel]) != 0:
 			return I18n.t("Row %d, column %d. Number %d. Cage total %d.") % [row, col, int(vals[sel]), total]
@@ -1276,7 +1519,7 @@ func qa_fill(count: int, seed_no: int = 7) -> void:
 
 ## Pencil marks for the empty squares around `cell`, from the real candidates.
 func qa_notes(max_cells: int) -> void:
-	var cand := M.candidates(p, vals)
+	var cand := M.candidates(p, vals, ruled)
 	var n := 0
 	for i in R.CELLS:
 		if int(vals[i]) == 0 and R.pop(cand[i]) <= 4 and n < max_cells:
@@ -1297,7 +1540,7 @@ func qa_mode(shot: String) -> void:
 	if daily_mode:
 		leave_daily()
 	var kind := "cages"
-	for m in ["dots", "ops"]:
+	for m in ["dots", "ops", "expert"]:
 		if shot.begins_with(m):
 			kind = m
 	set_mode(kind)
@@ -1306,6 +1549,8 @@ func qa_mode(shot: String) -> void:
 	if shot.ends_with("_contrast"):
 		Display.set_high_contrast(true)
 	match shot:
+		"expert", "expert_start", "expert_sets", "expert_ruler", "expert_hint", "expert_help", "expert_boards", "expert_win", "expert_large", "expert_contrast":
+			_qa_expert_shot(shot)
 		"dots", "ops", "dots_hint", "ops_hint", "dots_help", "ops_help", "dots_boards", "ops_boards", "dots_start", "ops_start", "dots_win", "ops_win", "dots_large", "ops_large", "dots_contrast", "ops_contrast":
 			_qa_clue_shot(shot, kind)
 		"launch":
@@ -1397,3 +1642,66 @@ func _qa_clue_shot(shot: String, kind: String) -> void:
 		for n in [1, 2, 3, 5, 19]:
 			solved[n] = true
 		sheets.open_boards()
+
+
+## Positions already played, by numbers filled: the language gate opens them 75 times.
+static var _qa_played := {}
+
+
+## Expert states played forward with hints only, so notes, crossed numbers and finished cages are real.
+func _qa_expert_shot(shot: String) -> void:
+	progress.clear()
+	tips_done["expert"] = 9
+	if shot == "expert_start":
+		tips_done.erase("expert")
+		start_board(1)
+		return
+	start_board(241)
+	if shot == "expert_win":
+		qa_fill(R.CELLS)
+		vals[80] = 0
+		sel = 80
+		enter_digit(int(p["solution"][80]))
+		return
+	var goal: int = {"expert_ruler": 0, "expert_hint": 12, "expert_sets": 18}.get(shot, 38)
+	if _qa_played.has(goal):
+		vals = _qa_played[goal][0].duplicate()
+		notes = _qa_played[goal][1].duplicate()
+		ruled = _qa_played[goal][2].duplicate()
+	while filled() < goal:
+		give_hint()
+	_qa_played[goal] = [vals.duplicate(), notes.duplicate(), ruled.duplicate()]
+	hint = {}
+	_find_finished()
+	match shot:
+		"expert_sets":
+			var best := -1
+			for i in R.CELLS:
+				if int(vals[i]) == 0 and (best < 0 or absi(M.sets(p, vals, p["cage"][i]).size() - 5) < absi(M.sets(p, vals, p["cage"][best]).size() - 5)):
+					best = i
+			select(best)
+			var sets := M.sets(p, vals, p["cage"][best])
+			for m in sets.slice(0, 2):
+				strike_set(m)
+		"expert_ruler":
+			for u in 27:
+				var m := Ruler.measure(p, vals, [u])
+				if m["lit"].size() == 1:
+					measure = m
+					break
+		"expert_hint", "expert_help":
+			for _k in 60:
+				give_hint()
+				if hint.has("drop"):
+					break
+			if shot == "expert_help":
+				sheets.open_help()
+		"expert_boards":
+			for n in range(1, 24):
+				solved[n] = true
+			sheets.open_boards()
+		_:
+			for i in R.CELLS:
+				if int(vals[i]) == 0:
+					sel = i
+					break

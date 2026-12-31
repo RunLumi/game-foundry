@@ -109,9 +109,17 @@ func _check_screen(scene: Node, loc: String, where: String, translated: Dictiona
 		if not loc.begins_with("en"):
 			expect(not english_only.has(text), "%s is translated, not English" % tag)
 		_check_font(ctl, text, tag)
+	# With no sheet open the play screen fits the glass: nothing scrolls, whatever the language.
+	if scene.sheet_layer.get_child_count() == 0:
+		expect(scene.page.get_combined_minimum_size().y + 12.0 <= scene.size.y + 1.0, "%s %s: the play screen fits without scrolling" % [loc, where])
+		# Measured with this Mac's fonts. Burmese lines are the tallest: with Larger text on the
+		# smallest phone the board gives up a little there.
+		expect(OS.get_name() != "macOS" or scene.board.size.x >= (315.0 if loc == "my" and Display.large_text else 330.0), "%s %s: the board keeps its size (%d)" % [loc, where, int(scene.board.size.x)])
 	# Every visible button, switch, sheet and scroll area, text or not, stays on screen.
 	for c in scene.find_children("*", "Control", true, false):
 		var ctl := c as Control
+		if scene.tray.row.is_ancestor_of(ctl):
+			continue  # the set tray scrolls sideways inside its own strip
 		if not (c is BaseButton or c is PanelContainer or c is ScrollContainer) or not ctl.is_visible_in_tree() or ctl.size.x <= 0.0:
 			continue
 		var r := ctl.get_global_rect()

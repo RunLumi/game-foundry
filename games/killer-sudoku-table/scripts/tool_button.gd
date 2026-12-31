@@ -11,7 +11,7 @@ const Display = preload("res://scripts/kit/display.gd")
 var kind := ""
 var icon_font: Font = null
 var icon_ink: Color = P.INK
-var icon_accent: Color = P.VIOLET
+var icon_accent: Color = P.PEN
 var lit := false:
 	set(v):
 		lit = v

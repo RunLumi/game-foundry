@@ -2,8 +2,8 @@
   "schema_version": 1,
   "game_slug": "killer-sudoku-table",
   "stage": "draft",
-  "player_job": "Play Killer Sudoku Table offline in three modes (Cages, Dots and Operators) with unlimited undo and hints that explain themselves, with no ads, account or timer.",
-  "distinctness": "Killer Sudoku Table is a single-player logic puzzle game with its own rules engine, board, palette and layout, distinct from the other games in this catalog.",
+  "player_job": "Play Killer Sudoku offline, from easy cages to 300 Expert boards with no number given, with tools for the rule of 45 and hints that explain themselves, with no ads, account or timer.",
+  "distinctness": "Every cage is a piece of inlaid wood instead of a dashed outline; a finger along a row, column or box adds up its cages; number sets can be crossed out; hints cross numbers out and say why. Its own rules engine and 300 boards that need the rule of 45.",
   "stop_test": "If the app is not in the US App Store top 10 for 'killer sudoku offline' within 30 days of going live, or brings fewer than 300 installs in 60 days, stop investing.",
   "intents": [
     {
@@ -66,14 +66,24 @@
       "test_evidence": "tools/run_game_tests.sh games/killer-sudoku-table"
     },
     {
-      "claim": "Three modes on a 9x9 grid, each with sixty boards that have one answer, then endless new ones",
-      "build_evidence": "games/killer-sudoku-table/scripts/modes.gd, journey.gd, clue_generator.gd",
-      "test_evidence": "games/killer-sudoku-table/tests/test_levels.gd, test_mode_boards.gd"
+      "claim": "480 boards in four books (Cages, Dots and Operators with sixty each, Expert with 300), each with one answer, then more",
+      "build_evidence": "games/killer-sudoku-table/scripts/modes.gd, journey.gd, expert_book.gd, clue_generator.gd",
+      "test_evidence": "games/killer-sudoku-table/tests/test_levels.gd, test_mode_boards.gd, test_expert.gd; dev/pick_expert.py --verify"
     },
     {
       "claim": "Undo, hints and a reason for each hint",
       "build_evidence": "games/killer-sudoku-table/scripts/main.gd, sheets.gd",
       "test_evidence": "games/killer-sudoku-table/tests/test_scene.gd, test_help_sheet.gd"
+    },
+    {
+      "claim": "300 Expert boards with no number given, made for the rule of 45, none needs a guess",
+      "build_evidence": "games/killer-sudoku-table/data/expert.json, dev/expert_gen.c (drops boards that do without the rule of 45)",
+      "test_evidence": "games/killer-sudoku-table/tests/test_expert.gd -- 0 1"
+    },
+    {
+      "claim": "The ruler takes whole cages away from 45; number sets can be crossed out",
+      "build_evidence": "games/killer-sudoku-table/scripts/ruler.gd, set_tray.gd",
+      "test_evidence": "games/killer-sudoku-table/tests/test_expert_play.gd"
     }
   ],
   "web": {
