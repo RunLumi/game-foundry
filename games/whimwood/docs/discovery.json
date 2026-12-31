@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "game_slug": "whimwood",
+  "stage": "draft",
+  "player_job": "Put a painted wooden jigsaw together on a phone, offline, with pieces that can be seen and found and no advertisements.",
+  "distinctness": "Our only jigsaw. No sibling uses paintings, a cutting algorithm or dragged picture pieces. Figure-shaped pieces, a new cut each time, five drawers by rim, figure and tone, a title-only lid. Risk: a very crowded field, one rival with figure-shaped pieces, and Apple rejected some of our games under 4.3(a) on 2026-12-16.",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "wooden jigsaw puzzle",
+      "secondary_queries": [
+        "jigsaw no ads",
+        "jigsaw puzzles for seniors"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB), up to three pages per app and country",
+        "observed_on": "2026-12-31",
+        "metric": "'wooden jigsaw puzzle' order: Wood Block Puzzle Games 429,257 ratings; Jigsaw Puzzles Epic 49,411 at 4.67; Wood Block Puzzle:Logic Master 61,533; Blockscapes 28,491; Jigsaw Puzzle Ultimate 29,075; seven of the first ten are block games. 'jigsaw no ads': Jigsaw Puzzles: No Ads 176 at 4.53 first. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Seven rivals asked, 251 reviews in three feeds (four feeds were empty), 16 with 1 to 3 stars. Eight name ads or interruptions; the rest missing pictures, changed rewards, shrinking pieces. Closest: Whimsy Puzzles (8 ratings, figure-shaped pieces), Large Piece Jigsaw (1 rating, large pieces, no ads).",
+        "gap": "Hypothesis, untested: drawers by rim, figure and tone so that no piece is buried, a new cut each time, title-only lid, unlimited hints, no ads. Behind: number of pictures, largest size, own photos, iPad, ratings, any player evidence. Head terms are closed: leaders have 40,000 to 1,100,000 ratings."
+      },
+      "metadata_file": "games/whimwood/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "24 original paintings",
+      "build_evidence": "scripts/gallery.gd; art/pictures.json",
+      "test_evidence": "tests/test_flow.gd every_picture()"
+    },
+    {
+      "claim": "Figure-shaped pieces among ordinary ones",
+      "build_evidence": "scripts/cut.gd; scripts/figures.gd",
+      "test_evidence": "tests/test_cut.gd"
+    },
+    {
+      "claim": "Sawn anew every time",
+      "build_evidence": "scripts/main.gd _lay_out()",
+      "test_evidence": "tests/test_flow.gd first_launch(); tests/test_cut.gd"
+    },
+    {
+      "claim": "Five drawers, every loose piece in exactly one, none on top of another",
+      "build_evidence": "scripts/sorting.gd; scripts/drawer.gd",
+      "test_evidence": "tests/test_flow.gd sorting()"
+    },
+    {
+      "claim": "A piece that does not belong goes back to its drawer",
+      "build_evidence": "scripts/main.gd _back()",
+      "test_evidence": "tests/test_flow.gd tapping(), dragging()"
+    },
+    {
+      "claim": "Hint marks the place, then sets the piece, without limit",
+      "build_evidence": "scripts/main.gd on_hint()",
+      "test_evidence": "tests/test_flow.gd hints_only()"
+    },
+    {
+      "claim": "Unfinished pictures wait",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd coming_back()"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-03-31",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}
