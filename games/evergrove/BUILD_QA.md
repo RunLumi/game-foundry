@@ -22,7 +22,7 @@ The automated Unity build method creates the otherwise empty bootstrap scene. **
 
 When GameCI **actually succeeds**, the workflow runs `tools/evergrove_build_provenance.py` and uploads `evergrove-build-provenance.json` alongside the APK/WebGL/Xcode output. The manifest lists source commit, run URL, **requested** editor version, relative paths and SHA256 of every exported file plus a stable content-tree hash. Verify actual editor version in GameCI logs and actual device behavior separately; the provenance file does **not** certify `BLD-004/005/006` or `M2`.
 
-The Unity 6.3 uGUI core package pin was corrected from `2.6.0` (Unity 6.6 core line) to `2.0.0`, with a static CI gate. **The shared Unity Editor/build smoke now also requires the exact editor version and checks actual Unity JsonUtility v4 round trips (including branch + hint), all 12 puzzles, and import/registration of 29 locale TextAssets.** This strengthens a *future* real Unity run; no licensed Editor import has yet been executed here.
+The Unity 6.3 uGUI core package pin was corrected from `2.6.0` (Unity 6.6 core line) to `2.0.0`, with a static CI gate. **The shared Unity Editor/build smoke now also requires the exact editor version and checks actual Unity JsonUtility v4 round trips (including branch + hint), all 12 puzzles, and import/registration of 28 locale TextAssets.** This strengthens a *future* real Unity run; no licensed Editor import has yet been executed here.
 
 ## Manual first-play acceptance checklist
 
@@ -48,7 +48,7 @@ The Unity 6.3 uGUI core package pin was corrected from `2.6.0` (Unity 6.6 core l
 - [ ] **Research isolation:** `#if UNITY_EDITOR || DEVELOPMENT_BUILD` encloses comparison/2.5D/report UI; a separate non-development build must prove these are absent. Old Puzzle Only saves need an explicit safe upgrade decision.
 - [ ] **Endpoint icons:** Blue waves = spring, green sprout = garden. No language-dependent S/G labels; review contrast and meaning on real devices, including screen-reader semantics.
 - [ ] **M3/M4:** Uncoached first-minute study followed by a preregistered **puzzle-identical** living-world/control comparison. After Chapter One the current branch boards differ and a naïve A/B test is confounded.
-- [ ] **M5:** Certified locale subset only; 30 draft catalogs are not a 30-language release guarantee. `pt-PT` uses Brazilian Portuguese fallback unless separately approved/translated.
+- [ ] **M5:** Certified locale subset only; 29 draft catalogs are not a 29-language release guarantee. `pt-PT` uses Brazilian Portuguese fallback unless separately approved/translated.
 - [ ] **M6:** Legal/store name, privacy/SDK audit, store screenshots, price experiment and S0/S1 closure before shipping.
 
 [Full execution gates, evidence artifacts and test IDs](docs/specs/09-EXECUTION-CONTROL.md) · [Machine-readable feature ledger](docs/specs/verification-matrix.json).
@@ -59,15 +59,15 @@ This build exists to help people actually experience the game. Compare `Living W
 
 References: [GameCI Unity Builder](https://game.ci/docs/github/builder/), [Unity 6.3 uGUI input setup](https://docs.unity.com/en-us/engine/6000.3/manual/uitoolkits/uielements/uie-support-for-runtime-ui/uie-render-runtime-ui/uie-runtime-event-system).
 
-## 30-language release readiness (new)
+## 29-language release readiness (new)
 
-- [ ] First launch honors device language including `vi-VN`, `ja-JP`, `zh-Hant-TW`, `es-MX`, `pt-BR`.
+- [ ] First launch honors device language including `ja-JP`, `zh-Hant-TW`, `es-MX`, `pt-BR`.
 - [ ] In-game language list shows all 30 **native names** legibly; auto mode and manual override survive restart.
 - [ ] Changing language mid-puzzle, after choosing a tree and at the ending **never changes event history or solved state**.
 - [ ] Translation coverage tests pass for **all canonical runtime keys** across all 29 JSON catalogs, including placeholders (currently 81; the static validator is authoritative).
 - [ ] Validate language width and dynamic text on a compact device; no clipped buttons or title collisions.
-- [ ] Native-script glyph coverage: Chinese, Japanese, Korean, Thai, Vietnamese.
+- [ ] Native-script glyph coverage: Chinese, Japanese, Korean, Thai.
 - [ ] **RTL blocker:** Arabic, Persian, Hebrew and Urdu must be tested with a correct shaping/bidi engine. A right-aligned legacy uGUI Text alone is not enough.
 - [ ] **Indic blocker:** Hindi, Bengali, Tamil and Telugu need proper conjunct/shaping and multi-codepoint font tests.
 - [ ] Native speakers review phrasing, gender, punctuation, numerals and culture, then record sign-off per locale.
-- [ ] Confirm 30-locale shipping build contains all Resources catalogs and remains offline; no per-language network calls.
+- [ ] Confirm 29-locale shipping build contains all Resources catalogs and remains offline; no per-language network calls.

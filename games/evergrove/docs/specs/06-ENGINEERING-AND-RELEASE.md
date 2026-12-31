@@ -17,7 +17,7 @@
 | Language selection and fonts | [LocaleRuntime.cs](../../Assets/Scripts/Unity/LocaleRuntime.cs), [LOCALIZATION.md](../../LOCALIZATION.md) | Locale changes cannot alter world; current shaping is not certified |
 | Consent-first local study counters | [LocalPlaytest.cs](../../Assets/Scripts/Core/LocalPlaytest.cs) | In memory, no identifiers or automatic upload |
 | Domain regression | [Tests/Program.cs](../../Tests/Program.cs) | Pure-C# correctness; **not** Unity/device coverage |
-| Licensed Unity import/serialization smoke | [EvergroveSceneSetup.cs](../../Assets/Editor/EvergroveSceneSetup.cs) | Exact Editor version, real Unity JsonUtility snapshot round trips, all 29 imported locale TextAssets and puzzle invariants; **not** device/UI coverage |
+| Licensed Unity import/serialization smoke | [EvergroveSceneSetup.cs](../../Assets/Editor/EvergroveSceneSetup.cs) | Exact Editor version, real Unity JsonUtility snapshot round trips, all 28 imported locale TextAssets and puzzle invariants; **not** device/UI coverage |
 
 **Architecture rule:** domain model is authoritative. Renderer, language, haptic/sound, test mode and future store entitlement must not rewrite ecology choices or solution history. No backend dependency for core play. Optional Cloudflare preview is not connected to game state.
 
@@ -128,7 +128,7 @@ Required fault-injection plan:
 | Puzzle | 12 fixtures + 33 variants, unique solutions, hint/undo/restart, protected landmarks |
 | World | All choice combinations, deterministic journal/NPC/ending, reconsideration, save/reload |
 | UI | Tap hit zones, scroll conflict, safe areas, Android back, large text, screen reader, 2D fallback |
-| Localization | 30 draft catalogs validated; only certified subset enabled; language change at puzzle/choice/ending |
+| Localization | 29 draft catalogs validated; only certified subset enabled; language change at puzzle/choice/ending |
 | Audio/motion | Silent default, optional chime, haptic off, reduced motion, app resume |
 | Data | Corrupt file, backup, v1/v2 migration, airplane mode, network audit, privacy disclosures |
 | Store | Name/trademark check, honest screenshots, supported device/orientation, signed binaries |

@@ -9,7 +9,7 @@ A sliding-block puzzle of the Klotski kind, drawn as a floor plan: slide the fur
 - A hint knows the exact least number of moves to the door from every position that can be reached (`data/rooms.bin`): first press the number, second press the next move. It never moves anything.
 - Tap (straight there, or choose a dot) or drag, round corners too. Unlimited undo. No dead ends, timer, move limit or stars.
 - Six pieces of music, ten phrases each; the list of rooms is the sheet music.
-- Resume, backup as text, larger text, high contrast, reduce motion, day and dusk. 37 languages in the game; all but English are machine drafts, native review pending.
+- Resume, backup as text, larger text, high contrast, reduce motion, day and dusk. 36 languages in the game; all but English are machine drafts, native review pending.
 
 ## Rules in short
 Pieces slide on whole squares, never turn, never jump. One piece slid any distance is one move. The room is cleared when the piano stands at the door.

@@ -52,12 +52,12 @@
     },
     {
       "q": "Is the game in my language?",
-      "a": "The menus, rules and hints are in 76 languages, and the game follows your device language. Most of those translations are machine drafts that are still waiting for a native reviewer."
+      "a": "The menus, rules and hints are in 75 languages, and the game follows your device language. Most of those translations are machine drafts that are still waiting for a native reviewer."
     }
   ],
   "sources": [
     {
-      "claim": "rules of Draw, Block, offline, no ads, undo, 76 languages with native review pending",
+      "claim": "rules of Draw, Block, offline, no ads, undo, 75 languages with native review pending",
       "file": "games/dominoes-table/README.md"
     },
     {

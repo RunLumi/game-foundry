@@ -55,7 +55,7 @@
     },
     {
       "q": "Which languages are the menus and help in?",
-      "a": "Menus and help come in 37 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
     }
   ],
   "sources": [
@@ -76,7 +76,7 @@
       "file": "games/mind-the-piano/tools/score_source.py"
     },
     {
-      "claim": "tap, drag, undo, offline, no ads, no timer, no account, 37 languages as machine drafts",
+      "claim": "tap, drag, undo, offline, no ads, no timer, no account, 36 languages as machine drafts",
       "file": "games/mind-the-piano/README.md"
     }
   ]

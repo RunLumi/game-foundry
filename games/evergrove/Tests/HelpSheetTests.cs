@@ -99,7 +99,7 @@ internal static class HelpSheetTests
 
         string locales = Path.Combine(root, "Assets", "Resources", "Evergrove", "Locales");
         string[] files = Directory.GetFiles(locales, "*.json").OrderBy(f => f, StringComparer.Ordinal).ToArray();
-        Expect(files.Length >= 29, "at least the 29 reviewed draft catalogs are shipped (found " + files.Length + ")");
+        Expect(files.Length >= 28, "at least the 28 reviewed draft catalogs are shipped (found " + files.Length + ")");
         foreach (string file in files)
         {
             string code = Path.GetFileNameWithoutExtension(file);

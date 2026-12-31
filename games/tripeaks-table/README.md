@@ -30,7 +30,7 @@ Offline Godot 4.7.2 / GDScript card game with two solitaires, TriPeaks and Golf:
 - The "?" sheet's "Why?" explains the last hint in one or two sentences.
 
 ## Languages
-English is the source (`i18n/ui/en.json`); 75 translations are machine drafts, native review pending. After changing a text: `python3 tools/i18n_build.py`, then `tools/make_cjk_fonts.py` for the two Chinese fonts.
+English is the source (`i18n/ui/en.json`); 74 translations are machine drafts, native review pending. After changing a text: `python3 tools/i18n_build.py`, then `tools/make_cjk_fonts.py` for the two Chinese fonts.
 
 ## Copy voice
 Short, plain and adult. The status line holds at most 10 words. No exclamation marks and no praise for routine moves.

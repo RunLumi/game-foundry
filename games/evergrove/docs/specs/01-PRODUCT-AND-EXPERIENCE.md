@@ -20,7 +20,7 @@
 
 ## The current baseline
 
-See [source map](08-EVIDENCE-AND-DECISIONS.md) and [project README](../../README.md). The repository implements 12 authored 3×3/4×4 boards, 33 deterministic choice-conditioned variants, a fixed ecological landmark, authored reactions from Mira/Orin/Fen, journal/endings, 2D and opt-in 2.5D, offline save/backup/migration and 30 draft locale choices. Current consequences are **limited**: rotating existing topology and anchoring a tile is not a new ecological rule. The 2.5D renderer is an experiment, not a production art commitment. Unity and real-device gates are open.
+See [source map](08-EVIDENCE-AND-DECISIONS.md) and [project README](../../README.md). The repository implements 12 authored 3×3/4×4 boards, 33 deterministic choice-conditioned variants, a fixed ecological landmark, authored reactions from Mira/Orin/Fen, journal/endings, 2D and opt-in 2.5D, offline save/backup/migration and 29 draft locale choices. Current consequences are **limited**: rotating existing topology and anchoring a tile is not a new ecological rule. The 2.5D renderer is an experiment, not a production art commitment. Unity and real-device gates are open.
 
 ## Scope freeze until product proof (M1–M4)
 

@@ -49,7 +49,7 @@ Words in a title use Arvo only in languages whose every letter it has; elsewhere
 ## 4. Spacing and layout
 
 - **Play first.** The play screen holds the title, the chapter, the pyramid, one status line, the keys and the tools. Three round buttons in the header lead to the quarry map, the "?" sheet and the Menu. At most 14 words on it (`tests/test_help_sheet.gd`).
-- **First screen:** pyramid, keys and tools fit at iPhone, iPhone SE and iPad shapes with normal text (`tests/test_first_screen.gd`), in all 37 languages (`tests/test_locales.gd`).
+- **First screen:** pyramid, keys and tools fit at iPhone, iPhone SE and iPad shapes with normal text (`tests/test_first_screen.gd`), in all 36 languages (`tests/test_locales.gd`).
 - **Pyramid:** stones touch, so it reads as one stack. Four stones fill a phone's width; height, safe area and Larger text limit them (50–96 px high).
 - **Scene (`scripts/quarry_view.gd`):** anchored at its foot, so the ledge stays under the pyramid at every size.
 - Gutters 16 px; 12 px between blocks on the sheet. Keys 58 px high, tools 54 px, way on 64 px.

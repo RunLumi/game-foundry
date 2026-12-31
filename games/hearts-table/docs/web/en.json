@@ -48,7 +48,7 @@
     },
     {
       "q": "Is the game in my language?",
-      "a": "The menus and help are offered in 76 languages. Every language other than English is a machine draft that a native speaker has not yet checked."
+      "a": "The menus and help are offered in 75 languages. Every language other than English is a machine draft that a native speaker has not yet checked."
     }
   ],
   "sources": [
@@ -69,11 +69,11 @@
       "file": "games/hearts-table/scripts/sheets.gd"
     },
     {
-      "claim": "76 in-game languages, all machine drafts pending native review",
+      "claim": "75 in-game languages, all machine drafts pending native review",
       "file": "games/hearts-table/DESIGN.md"
     },
     {
-      "claim": "offline, no ads, no timer, no wagers, no account, play to 100 or short game to 50, 76 languages, hint, moon crescent, scoring sheet",
+      "claim": "offline, no ads, no timer, no wagers, no account, play to 100 or short game to 50, 75 languages, hint, moon crescent, scoring sheet",
       "file": "games/hearts-table/docs/store/en-US.json"
     }
   ]

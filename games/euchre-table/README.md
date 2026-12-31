@@ -14,7 +14,7 @@ Offline Godot 4.7.2 / GDScript partnership euchre: you and a computer partner ag
 "See how it was played" shows the four hands as dealt and every trick, with the reason for each computer card (`review.gd`, `hand_log.gd`). "Play this deal again" deals the same cards as practice: no score, record or list entry changes.
 
 ## Languages
-`i18n/ui/*.json` (English plus 75 machine drafts, native review pending) -> `python3 tools/i18n_build.py`; after a change to the Chinese text also `tools/make_cjk_fonts.py`.
+`i18n/ui/*.json` (English plus 74 machine drafts, native review pending) -> `python3 tools/i18n_build.py`; after a change to the Chinese text also `tools/make_cjk_fonts.py`.
 
 ## Copy voice
 Short, plain and adult. The status line holds at most 10 words. No exclamation marks and no praise for routine moves.

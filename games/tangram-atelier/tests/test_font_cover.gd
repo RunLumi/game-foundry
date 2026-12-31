@@ -1,5 +1,5 @@
 extends SceneTree
-## Every letter the Latin, Latin Extended (Vietnamese), Cyrillic and Greek text uses is drawn by a bundled
+## Every letter the Latin, Latin Extended, Cyrillic and Greek text uses is drawn by a bundled
 ## font (Manrope for UI, Source Serif 4 for titles and numbers), not by a device fallback. Every filled
 ## translation table is checked too, so a language is covered as soon as its text is added; Chinese
 ## must draw from the bundled Noto Sans SC/TC subsets (iOS gives Godot no readable Chinese font).
@@ -7,7 +7,6 @@ const I18N = preload("res://scripts/i18n.gd")
 const Look = preload("res://scripts/kit/skin.gd")
 const SAMPLES := {
 	"latin": "The quick brown fox jumps over the lazy dog ÀÉÎÕÜ àéîõüç ß ñ ø å æ",
-	"vietnamese": "Tiếng Việt: ạ ả ấ ầ ẩ ẫ ậ ắ ằ ẳ ẵ ặ ẹ ẻ ẽ ế ề ể ễ ệ ỉ ị ọ ỏ ố ồ ổ ỗ ộ ớ ờ ở ỡ ợ ụ ủ ứ ừ ử ữ ự ỳ ỷ ỹ ỵ đ Đ ơ ư",
 	"cyrillic": "Абвгдежзийклмнопрстуфхцчшщъыьэюя АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ ёЁ ґєіїЇЄҐ ђћџј",
 	"greek": "Αα Ββ Γγ Δδ Εε Ζζ Ηη Θθ Ιι Κκ Λλ Μμ Νν Ξξ Οο Ππ Ρρ Σσς Ττ Υυ Φφ Χχ Ψψ Ωω άέήίόύώ ϊϋΐΰ",
 }

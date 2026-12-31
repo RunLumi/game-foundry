@@ -18,6 +18,7 @@ import asc_client as asc
 from asc_listing import COPYRIGHT
 from asc_listing_text import EDITABLE
 from catalog import VERSION_NAME, select
+from unsupported_locales import apple as remove_unsupported
 
 
 def open_version(app_id: str) -> tuple[str, str]:
@@ -49,6 +50,7 @@ def main(argv: list[str]) -> int:
     for game in select(argv[1:]):
         try:
             vid, how = open_version(apps[game.slug]["apple_id"])
+            remove_unsupported(apps[game.slug]["apple_id"])  # Apple copied them from the last version
             set_whats_new(vid, game.metadata()["apple"]["release_notes"])
             print(game.slug, VERSION_NAME, how, vid, flush=True)
         except (asc.AscError, StopIteration) as err:

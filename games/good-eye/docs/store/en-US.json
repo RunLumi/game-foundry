@@ -12,11 +12,11 @@
     "keywords": "cut,half,slice,divide,equal,paper,area,estimate,geometry,offline,wifi,adults,daily,relax,draw,line",
     "support_url": "https://runlumi.app/games/good-eye/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "• Draw the cut with your finger, at any angle, and adjust it before you press Cut.\n• After a finished board you see the slice you missed, beside the true half.\n• A map of all 200 boards, Undo for the line, and a \"?\" page for every sign.\n• Your eye: a page that tells you which way your cuts lean.\n• New look: bold cut paper in five colours. Everything fits on small phones.\n• The game now speaks 76 languages.",
+    "release_notes": "• Draw the cut with your finger, at any angle, and adjust it before you press Cut.\n• After a finished board you see the slice you missed, beside the true half.\n• A map of all 200 boards, Undo for the line, and a \"?\" page for every sign.\n• Your eye: a page that tells you which way your cuts lean.\n• New look: bold cut paper in five colours. Everything fits on small phones.\n• The game now speaks 75 languages.",
     "promotional_text": "Draw a line, press Cut, and see how close to half your eye came. 200 paper shapes, five new ones a day, and a page that shows how your eye leans. No ads.",
     "review_items": {
       "purpose": "Good Eye is an original, offline visual puzzle for adults: a paper shape lies on the page, the player draws a straight line across it and cuts it, and the game shows how close the two pieces are to equal. 200 fixed shapes that open in order, five daily shapes and endless practice. It differs from slicing games: nothing is cut by the swipe itself, the line can be adjusted and undone first, the true half and the missing slice are drawn after the cut, and a page shows which way the player's own cuts lean. No ads, purchases or timers.",
-      "setup": "no account, login, sample file or configuration. Launch the app and the first shape is ready. Draw a line across the paper with one finger; tap to slide it, pull a handle to turn it, or use the keys; then press Cut. If each piece is within the range shown, the next board opens; otherwise press Try again. The light bulb gives a hint and ? explains every sign. The menu has the map of the boards, Daily five, Practice, Your eye, settings and 76 languages. Progress is saved on the device only.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first shape is ready. Draw a line across the paper with one finger; tap to slide it, pull a handle to turn it, or use the keys; then press Cut. If each piece is within the range shown, the next board opens; otherwise press Try again. The light bulb gives a hint and ? explains every sign. The menu has the map of the boards, Daily five, Practice, Your eye, settings and 75 languages. Progress is saved on the device only.",
       "material": "not applicable. All shapes and art are original to this app."
     }
   },
@@ -27,7 +27,7 @@
     "support_url": "https://runlumi.app/games/good-eye/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "• Draw the cut with your finger and adjust it before you press Cut.\n• See the slice you missed beside the true half.\n• A map of all 200 boards, Undo, and a \"?\" page.\n• Your eye: which way do your cuts lean?\n• New look: bold cut paper in five colours.\n• The game now speaks 76 languages."
+    "release_notes": "• Draw the cut with your finger and adjust it before you press Cut.\n• See the slice you missed beside the true half.\n• A map of all 200 boards, Undo, and a \"?\" page.\n• Your eye: which way do your cuts lean?\n• New look: bold cut paper in five colours.\n• The game now speaks 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.goodeye",

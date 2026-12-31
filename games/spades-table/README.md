@@ -26,4 +26,4 @@ godot --path games/spades-table
 ```
 
 ## Validation limits
-See DESIGN.md, Evidence tests, and the latest run log in `docs/game-improve-runs/`. Real-device QA, age fit with adults 40+, search demand, retention and native review of 75 languages are unverified.
+See DESIGN.md, Evidence tests, and the latest run log in `docs/game-improve-runs/`. Real-device QA, age fit with adults 40+, search demand, retention and native review of 74 languages are unverified.

@@ -16,6 +16,7 @@ from pathlib import Path
 import play_client as play
 from catalog import ROOT, Game, select
 from i18n_store import LOCALES, translations
+from unsupported_locales import play_edit as remove_unsupported
 
 LANG = "en-US"
 
@@ -51,6 +52,7 @@ def push(game: Game) -> str:
                 done += 1
             except play.PlayError as err:
                 failed.append(f"{loc}: {str(err)[:160]}")
+    remove_unsupported(f"{play.BASE}/{base}")
     upload = f"{play.UPLOAD}/{base}/listings/{LANG}"
     for image_type, paths in gfx.items():
         play.call("DELETE", f"{play.BASE}/{base}/listings/{LANG}/{image_type}")

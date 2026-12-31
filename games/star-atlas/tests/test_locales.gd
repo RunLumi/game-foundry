@@ -16,7 +16,7 @@ const I18n = preload("res://scripts/i18n.gd")
 const Qa = preload("res://scripts/qa.gd")
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896)]
 const MIN_PT := 44.0
-const REQUIRE_LANGS := 76
+const REQUIRE_LANGS := 75
 const PARTS := 4
 ## The screens each language is checked on, in the order the player meets them.
 const VISITS := ["board", "clash", "hint", "solved", "daily", "menu", "language", "books", "book", "help"]

@@ -67,7 +67,7 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py"
     },
     {
-      "claim": "200 ladders that can all be climbed, any route that fits counts, hints from any position, lane map with stars, shared daily ladder, 37 languages",
+      "claim": "200 ladders that can all be climbed, any route that fits counts, hints from any position, lane map with stars, shared daily ladder, 36 languages",
       "build_evidence": "games/word-ladder-lane/scripts/",
       "test_evidence": "games/word-ladder-lane/tests/test_solver.gd, test_hints.gd, test_rules.gd, test_word_list.gd, test_lane_map.gd, test_best_climbs.gd, test_daily_flow.gd, test_locales.gd, test_contrast.gd, test_text_size.gd, test_fit.gd"
     }

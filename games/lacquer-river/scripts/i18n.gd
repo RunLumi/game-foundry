@@ -15,7 +15,7 @@ const LANGS := [
 	["ja", "日本語"], ["ko", "한국어"], ["ms", "Bahasa Melayu"], ["nb", "Norsk"], ["nl", "Nederlands"],
 	["pl", "Polski"], ["pt", "Português (Portugal)"], ["pt_BR", "Português (Brasil)"],
 	["ro", "Română"], ["ru", "Русский"], ["sk", "Slovenčina"], ["sv", "Svenska"], ["th", "ไทย"],
-	["tr", "Türkçe"], ["uk", "Українська"], ["vi", "Tiếng Việt"], ["zh_Hans", "简体中文"],
+	["tr", "Türkçe"], ["uk", "Українська"], ["zh_Hans", "简体中文"],
 	["zh_Hant", "繁體中文"],
 ]
 

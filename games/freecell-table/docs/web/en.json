@@ -50,7 +50,7 @@
     },
     {
       "q": "Is the game in my language?",
-      "a": "The game follows your phone's language, or you can choose one under Menu, Language. Game text is in 39 languages. English is the reference, and every language other than English is a machine translation that a native speaker has not yet checked."
+      "a": "The game follows your phone's language, or you can choose one under Menu, Language. Game text is in 38 languages. English is the reference, and every language other than English is a machine translation that a native speaker has not yet checked."
     },
     {
       "q": "Is there a timer?",
@@ -75,11 +75,11 @@
       "file": "games/freecell-table/scripts/sheets.gd"
     },
     {
-      "claim": "39 languages: English plus 38 machine drafts, native review pending; English is the reference; no timer; daily deal shared by all players",
+      "claim": "38 languages: English plus 37 machine drafts, native review pending; English is the reference; no timer; daily deal shared by all players",
       "file": "games/freecell-table/DESIGN.md"
     },
     {
-      "claim": "offline, no ads, no account, no timer, no wagers, daily deal, numbered deals, undo, hint explanation, 39 languages",
+      "claim": "offline, no ads, no account, no timer, no wagers, daily deal, numbered deals, undo, hint explanation, 38 languages",
       "file": "games/freecell-table/docs/store/en-US.json"
     }
   ]
