@@ -101,7 +101,7 @@ def locale_of(url: str) -> Locale:
 
 def parse(path: Path) -> Page:
     page = Page()
-    page.feed(path.read_text())
+    page.feed(path.read_text(encoding="utf-8"))
     return page
 
 
@@ -119,14 +119,14 @@ def local_path(url: str) -> Path | None:
 
 
 def sitemap_urls() -> list[str]:
-    return re.findall(r"<loc>([^<]+)</loc>", (PUBLIC / "sitemap.xml").read_text())
+    return re.findall(r"<loc>([^<]+)</loc>", (PUBLIC / "sitemap.xml").read_text(encoding="utf-8"))
 
 
 class PuzzleSiteTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.categories = json.loads((DATA / "categories.json").read_text())
-        cls.live = json.loads((DATA / "store_live.json").read_text())["games"]
+        cls.categories = json.loads((DATA / "categories.json").read_text(encoding="utf-8"))
+        cls.live = json.loads((DATA / "store_live.json").read_text(encoding="utf-8"))["games"]
         cls.slugs = site_content.site_slugs()
         cls.urls = sitemap_urls()
         # The pages that exist in every published language, as paths under a language's home.
@@ -194,7 +194,7 @@ class PuzzleSiteTest(unittest.TestCase):
     def test_machine_translations_say_so_and_link_to_english(self) -> None:
         for loc in published():
             for sub in self.translated:
-                text = local_path(loc.url(sub)).read_text()
+                text = local_path(loc.url(sub)).read_text(encoding="utf-8")
                 with self.subTest(url=loc.url(sub)):
                     self.assertEqual(loc.review == "machine", '<p class="mt-note">' in text)
                     if loc.review == "machine":
@@ -202,8 +202,8 @@ class PuzzleSiteTest(unittest.TestCase):
                         self.assertIn(f'href="{LOCALE_MOUNT}{sub}"', note)
 
     def test_font_ranges_match_the_font_files(self) -> None:
-        css = (PUBLIC / "style.css").read_text()
-        source = (ROOT / "tools" / "store_catalog" / "site_fonts.py").read_text()
+        css = (PUBLIC / "style.css").read_text(encoding="utf-8")
+        source = (ROOT / "tools" / "store_catalog" / "site_fonts.py").read_text(encoding="utf-8")
         source = re.sub(r'"\s*\n\s*"', "", source)
         faces = re.findall(r'src:url\("fonts/([\w-]+\.woff2)"\)[^}]*unicode-range:([^}]+)\}', css)
         self.assertEqual(3, len(faces))
@@ -260,7 +260,7 @@ class PuzzleSiteTest(unittest.TestCase):
                 self.assertIn(BROWSER_GAMES, [a.get("href") for t, a in page.tags if t == "a"])
         for name in ("llms.txt", "llms-full.txt"):
             with self.subTest(file=name):
-                self.assertIn(BROWSER_GAMES, (PUBLIC / name).read_text())
+                self.assertIn(BROWSER_GAMES, (PUBLIC / name).read_text(encoding="utf-8"))
 
     def test_images_have_dimensions_and_alt(self) -> None:
         for url, page in self.pages.items():
@@ -287,7 +287,7 @@ class PuzzleSiteTest(unittest.TestCase):
     def test_every_game_page_shows_both_stores(self) -> None:
         """A button where the listing is live, and "soon" where it is not, so neither platform is left out."""
         for slug in self.slugs:
-            block = re.search(r'<div class="get">.*?</div>', (PUBLIC / slug / "index.html").read_text(), re.S)
+            block = re.search(r'<div class="get">.*?</div>', (PUBLIC / slug / "index.html").read_text(encoding="utf-8"), re.S)
             with self.subTest(slug=slug):
                 self.assertIsNotNone(block)
                 for store, name in (("apple", "App Store"), ("play", "Google Play")):
@@ -312,14 +312,14 @@ class PuzzleSiteTest(unittest.TestCase):
         for url, page_slug in ((f"{BASE}/{slug}/", slug) for slug in self.slugs):
             if self.live[page_slug].get("submitted") is False:
                 card = re.compile(rf'href="/games/{page_slug}/".*?class="where">([^<]*)<')
-                labels = [label for other in self.urls for label in card.findall(local_path(other).read_text())]
+                labels = [label for other in self.urls for label in card.findall(local_path(other).read_text(encoding="utf-8"))]
                 with self.subTest(url=url):
                     self.assertTrue(labels)
                     self.assertFalse({"In store review"} & set(labels))
 
     def test_game_pages_answer_the_basics(self) -> None:
         for slug in self.slugs:
-            text = (PUBLIC / slug / "index.html").read_text()
+            text = (PUBLIC / slug / "index.html").read_text(encoding="utf-8")
             with self.subTest(slug=slug):
                 for anchor in ('id="how-to-play"', 'id="faq"', 'id="facts"', 'id="help"', "mailto:"):
                     self.assertIn(anchor, text)
@@ -328,7 +328,7 @@ class PuzzleSiteTest(unittest.TestCase):
         """Catches an en.json edit that was committed without rebuilding the site."""
         for slug in self.slugs:
             content = site_content.load(slug)
-            text = html.unescape((PUBLIC / slug / "index.html").read_text())
+            text = html.unescape((PUBLIC / slug / "index.html").read_text(encoding="utf-8"))
             with self.subTest(slug=slug):
                 self.assertIn(content["answer"], text)
                 self.assertIn(f"<title>{content['seo_title']}</title>", text)
@@ -338,7 +338,7 @@ class PuzzleSiteTest(unittest.TestCase):
                     self.assertIn(item["a"], text)
 
     def test_sitemap_images_exist(self) -> None:
-        xml = (PUBLIC / "sitemap.xml").read_text()
+        xml = (PUBLIC / "sitemap.xml").read_text(encoding="utf-8")
         images = re.findall(r"<image:loc>([^<]+)</image:loc>", xml)
         self.assertGreater(len(images), len(self.slugs))
         for image in images:
@@ -352,22 +352,22 @@ class PuzzleSiteTest(unittest.TestCase):
         self.assertEqual(1, page.h1)
 
     def test_llms_txt_lists_every_game(self) -> None:
-        llms = (PUBLIC / "llms.txt").read_text()
-        full = (PUBLIC / "llms-full.txt").read_text()
+        llms = (PUBLIC / "llms.txt").read_text(encoding="utf-8")
+        full = (PUBLIC / "llms-full.txt").read_text(encoding="utf-8")
         for slug in self.slugs:
             self.assertIn(f"{BASE}/{slug}/", llms)
             self.assertIn(f"{BASE}/{slug}/", full)
 
     def test_no_insecure_references(self) -> None:
         for url in self.urls:
-            text = local_path(url).read_text()
+            text = local_path(url).read_text(encoding="utf-8")
             with self.subTest(url=url):
                 self.assertNotRegex(text, r'(?:src|href)="http://')
 
     def test_no_inline_styles_or_scripts(self) -> None:
         """Inline styles and event handlers are forbidden; every public page loads the disclosed analytics script."""
         for url in self.urls:
-            text = local_path(url).read_text()
+            text = local_path(url).read_text(encoding="utf-8")
             with self.subTest(url=url):
                 self.assertNotRegex(text, r"<style|\sstyle=|\son[a-z]+=")
                 scripts = re.findall(r"<script[^>]*>", text)
@@ -378,39 +378,39 @@ class PuzzleSiteTest(unittest.TestCase):
     def test_website_analytics_is_disclosed(self) -> None:
         """If the Worker's CSP lets the Cloudflare Web Analytics beacon run, the privacy policy must
         say so, and the home page must not say that nothing is collected without naming the games."""
-        worker = (ROOT / "sites" / "puzzles" / "src" / "worker.js").read_text()
+        worker = (ROOT / "sites" / "puzzles" / "src" / "worker.js").read_text(encoding="utf-8")
         if "cloudflareinsights" not in worker:
             self.skipTest("the CSP does not allow website analytics")
-        privacy = (PUBLIC / "privacy" / "index.html").read_text()
+        privacy = (PUBLIC / "privacy" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Every public page on this website uses Google Analytics", privacy)
         self.assertIn("Cloudflare Web Analytics", privacy)
-        analytics = (PUBLIC / "landing-analytics.js").read_text()
+        analytics = (PUBLIC / "landing-analytics.js").read_text(encoding="utf-8")
         self.assertIn("G-V8Y0WNBFML", analytics)
         self.assertIn("location.pathname", analytics)
         self.assertNotIn("location.search", analytics)
-        css = (PUBLIC / "style.css").read_text()
+        css = (PUBLIC / "style.css").read_text(encoding="utf-8")
         self.assertRegex(css, r"\.analytics-disclosure\{[^}]*max-width:72ch[^}]*margin:1\.25rem auto 0")
         for url in self.urls:
             with self.subTest(url=url):
-                text = local_path(url).read_text()
+                text = local_path(url).read_text(encoding="utf-8")
                 self.assertIn('<script defer src="/games/landing-analytics.js">', text)
                 self.assertIn('class="analytics-disclosure"', text)
-        home = (PUBLIC / "index.html").read_text()
+        home = (PUBLIC / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("<strong>Nothing collected</strong>", home)
-        self.assertIn("Cloudflare Web Analytics", (PUBLIC / "llms.txt").read_text())
+        self.assertIn("Cloudflare Web Analytics", (PUBLIC / "llms.txt").read_text(encoding="utf-8"))
 
     def test_game_statistics_are_disclosed_and_never_denied(self) -> None:
         """Since 2026-12-19 every game sends anonymous usage statistics by default. The privacy policy
         must say what is sent, where, how long it is kept and how to turn it off, and no built page may
         still promise that the games collect or send nothing: that would mislead players and the stores."""
-        privacy = html.unescape((PUBLIC / "privacy" / "index.html").read_text())
+        privacy = html.unescape((PUBLIC / "privacy" / "index.html").read_text(encoding="utf-8"))
         for fact in ("telemetry.runlumi.app", "Share anonymous usage statistics", "random install ID",
                      "90 days", "does not store your IP address"):
             self.assertIn(fact, privacy)
         built = [local_path(url) for url in self.urls] + [PUBLIC / "llms.txt", PUBLIC / "llms-full.txt"]
         for path in built:
             with self.subTest(path=str(path.relative_to(PUBLIC))):
-                hit = site_content.FALSE_PRIVACY.search(html.unescape(path.read_text()))
+                hit = site_content.FALSE_PRIVACY.search(html.unescape(path.read_text(encoding="utf-8")))
                 self.assertIsNone(hit, hit and hit.group(0))
 
     def test_false_privacy_claims_are_caught(self) -> None:

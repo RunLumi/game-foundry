@@ -38,7 +38,7 @@ class TempSite:
     def __init__(self, pages: dict[str, bytes]):
         self.dir = tempfile.TemporaryDirectory()
         root = Path(self.dir.name)
-        (root / "k3y-for-tests.txt").write_text("k3y-for-tests")
+        (root / "k3y-for-tests.txt").write_text("k3y-for-tests", encoding="utf-8")
         for rel, body in pages.items():
             path = root / (rel + "index.html" if rel == "" or rel.endswith("/") else rel)
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -55,7 +55,7 @@ class KeyTests(unittest.TestCase):
                 self.assertTrue(site.key_location.startswith(site.base))
 
     def test_games_key_matches_the_theme_key_the_build_writes(self):
-        theme = (ROOT / "sites" / "puzzles" / "theme" / "indexnow-key.txt").read_text().strip()
+        theme = (ROOT / "sites" / "puzzles" / "theme" / "indexnow-key.txt").read_text(encoding="utf-8").strip()
         self.assertEqual(ix.SITES["games"].key, theme)
 
     def test_sites_use_different_keys(self):

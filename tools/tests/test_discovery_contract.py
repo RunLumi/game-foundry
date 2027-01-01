@@ -12,7 +12,7 @@ spec.loader.exec_module(module)
 
 class DiscoveryContractTests(unittest.TestCase):
     def template(self):
-        data = json.loads((ROOT / "docs/briefs/discovery-template.json").read_text())
+        data = json.loads((ROOT / "docs/briefs/discovery-template.json").read_text(encoding="utf-8"))
         data["game_slug"] = "demo"
         data["intents"][0]["primary_query"] = "logic puzzle"
         return data
@@ -37,13 +37,13 @@ class DiscoveryContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "docs/keywords").mkdir(parents=True)
-            (root / module.REGISTRY).write_text("game_slug,family,seed_query,market,locale,evidence_status,research_queue\none,logic,logic puzzle,US,en-US,hypothesis,backlog\ntwo,logic,logic puzzle,US,en-US,hypothesis,backlog\nlegacy,logic,,US,en-US,unassigned,backlog\n")
+            (root / module.REGISTRY).write_text("game_slug,family,seed_query,market,locale,evidence_status,research_queue\none,logic,logic puzzle,US,en-US,hypothesis,backlog\ntwo,logic,logic puzzle,US,en-US,hypothesis,backlog\nlegacy,logic,,US,en-US,unassigned,backlog\n", encoding="utf-8")
             for slug in ("one", "two", "legacy"):
                 (root / "games" / slug / "docs").mkdir(parents=True)
                 if slug != "legacy":
                     data = self.template()
                     data["game_slug"] = slug
-                    (root / "games" / slug / "docs/discovery.json").write_text(json.dumps(data))
+                    (root / "games" / slug / "docs/discovery.json").write_text(json.dumps(data), encoding="utf-8")
             errors, missing = module.check(root)
             self.assertTrue(any("duplicate primary" in e for e in errors))
             self.assertEqual(missing, ["legacy"])
@@ -70,7 +70,7 @@ class DiscoveryContractTests(unittest.TestCase):
                     "full_description": "Play offline with no timer.",
                 },
             }
-            (root / "games/demo/docs/store/en-US.json").write_text(json.dumps(meta))
+            (root / "games/demo/docs/store/en-US.json").write_text(json.dumps(meta), encoding="utf-8")
             data = self.template()
             data["player_job"] = "Play offline without ads"
             data["distinctness"] = "Original board layout and hints"
@@ -88,7 +88,7 @@ class DiscoveryContractTests(unittest.TestCase):
             self.assertIn("intent[0] demand not measured", gaps)
             # Breaking metadata fails preflight hard
             meta["apple"]["keywords"] = "界" * 34
-            (root / "games/demo/docs/store/en-US.json").write_text(json.dumps(meta))
+            (root / "games/demo/docs/store/en-US.json").write_text(json.dumps(meta), encoding="utf-8")
             pf_errs = module.validate_manifest(data, "demo", root, release=False, preflight=True)
             self.assertTrue(any("100 UTF-8 bytes" in e for e in pf_errs))
 
