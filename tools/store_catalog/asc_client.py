@@ -23,7 +23,8 @@ class AscError(RuntimeError):
 
 def _token() -> str:
     now = int(time.time())
-    key = open(os.environ["ASC_KEY_PATH"]).read()
+    with open(os.environ["ASC_KEY_PATH"], encoding="utf-8") as fh:
+        key = fh.read()
     return jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 1100,
                        "aud": "appstoreconnect-v1"}, key, algorithm="ES256",
                       headers={"kid": os.environ["ASC_KEY_ID"]})

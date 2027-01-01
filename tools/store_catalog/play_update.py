@@ -80,7 +80,10 @@ def update(game: Game, out: Path) -> str:
         count = fill_edit(game, f"{game.app_id}/edits/{edit}", aab, version, code, notes)
         play.call("POST", f"{edits}/{edit}:commit")
     except Exception:
-        play.call("DELETE", f"{edits}/{edit}")
+        try:
+            play.call("DELETE", f"{edits}/{edit}")
+        except play.PlayError:
+            pass
         raise
     return f"{version} ({code}) sent to production with {count} listings"
 
