@@ -1305,6 +1305,14 @@
   "game.wake-the-cat.blurb": {
    "en": "A free, offline mirror puzzle.",
    "text": "免费的离线镜子谜题。"
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "单人惠斯特"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "一款免费的离线单人惠斯特纸牌游戏，一名玩家对三名电脑玩家。"
   }
  }
 }

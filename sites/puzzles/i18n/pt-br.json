@@ -1336,6 +1336,15 @@
   "game.wake-the-cat.blurb": {
    "en": "A free, offline mirror puzzle.",
    "text": "Um quebra-cabeça de espelhos grátis e offline."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Solo whist",
+   "keep": true
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Um jogo de solo whist grátis e offline, para uma pessoa contra três jogadores do computador."
   }
  }
 }
