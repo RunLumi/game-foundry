@@ -37,29 +37,36 @@ def push(game: Game) -> str:
     pkg = game.app_id
     edit = play.call("POST", f"{play.BASE}/{pkg}/edits", {})["id"]
     base = f"{pkg}/edits/{edit}"
-    play.call("PUT", f"{play.BASE}/{base}/details",
-              {"defaultLanguage": LANG, "contactEmail": meta["support_email"], "contactWebsite": meta["support_url"]})
-    play.call("PUT", f"{play.BASE}/{base}/listings/{LANG}",
-              {"language": LANG, "title": meta["title"], "shortDescription": meta["short_description"],
-               "fullDescription": meta["full_description"]})
-    done, failed = 1, []
-    for lang, t in translations(game).items():
-        for loc in LOCALES[lang]["play"]:
-            try:
-                play.call("PUT", f"{play.BASE}/{base}/listings/{loc}",
-                          {"language": loc, "title": meta["title"], "shortDescription": t["short_description"],
-                           "fullDescription": t["description"]})
-                done += 1
-            except play.PlayError as err:
-                failed.append(f"{loc}: {str(err)[:160]}")
-    remove_unsupported(f"{play.BASE}/{base}")
-    upload = f"{play.UPLOAD}/{base}/listings/{LANG}"
-    for image_type, paths in gfx.items():
-        play.call("DELETE", f"{play.BASE}/{base}/listings/{LANG}/{image_type}")
-        for png in paths:
-            play.call("POST", f"{upload}/{image_type}?uploadType=media", raw=png.read_bytes(),
-                      content_type="image/png")
-    play.call("POST", f"{play.BASE}/{base}:commit")
+    try:
+        play.call("PUT", f"{play.BASE}/{base}/details",
+                  {"defaultLanguage": LANG, "contactEmail": meta["support_email"], "contactWebsite": meta["support_url"]})
+        play.call("PUT", f"{play.BASE}/{base}/listings/{LANG}",
+                  {"language": LANG, "title": meta["title"], "shortDescription": meta["short_description"],
+                   "fullDescription": meta["full_description"]})
+        done, failed = 1, []
+        for lang, t in translations(game).items():
+            for loc in LOCALES[lang]["play"]:
+                try:
+                    play.call("PUT", f"{play.BASE}/{base}/listings/{loc}",
+                              {"language": loc, "title": meta["title"], "shortDescription": t["short_description"],
+                               "fullDescription": t["description"]})
+                    done += 1
+                except play.PlayError as err:
+                    failed.append(f"{loc}: {str(err)[:160]}")
+        remove_unsupported(f"{play.BASE}/{base}")
+        upload = f"{play.UPLOAD}/{base}/listings/{LANG}"
+        for image_type, paths in gfx.items():
+            play.call("DELETE", f"{play.BASE}/{base}/listings/{LANG}/{image_type}")
+            for png in paths:
+                play.call("POST", f"{upload}/{image_type}?uploadType=media", raw=png.read_bytes(),
+                          content_type="image/png")
+        play.call("POST", f"{play.BASE}/{base}:commit")
+    except Exception:
+        try:
+            play.call("DELETE", f"{play.BASE}/{base}")
+        except play.PlayError:
+            pass
+        raise
     shots = len(gfx["phoneScreenshots"])
     return f"committed listings={done} failed={len(failed)} {failed[:3]} screenshots={shots}"
 
