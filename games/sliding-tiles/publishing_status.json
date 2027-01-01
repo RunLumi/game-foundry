@@ -1,0 +1,35 @@
+{
+  "product": "Sliding Tiles: 15 Puzzle",
+  "type": "game",
+  "bundle_id": "com.streamentry.slidingtiles",
+  "version": "1.1.0",
+  "build": "10",
+  "commit": "de295b88f",
+  "stage": "live",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T01:55:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "live",
+      "published": true,
+      "store_id": "6840301246",
+      "reason_code": null,
+      "reason": "1.0.0 (4) is live (App Store Connect API, 2027-01-02). 1.1.0 (10) is signed and not uploaded: updates of existing games are held at Apple since the 4.3(a) rejection of Killer Sudoku Table 1.1.0 (2026-12-31).",
+      "next_action": "Owner decides whether 1.1.0 may go to Apple. If yes: upload, App Privacy, both banners, review notes, submit.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2027-01-02T01:55:00+07:00"
+    },
+    "google_play": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "com.streamentry.slidingtiles",
+      "reason_code": null,
+      "reason": "First release 1.1.0 (10) sent for review 2027-01-02, about 01:51 (UTC+7), as 98 changes. Not checked: any device, players, native review of translations.",
+      "next_action": "Read Google's answer.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T01:55:00+07:00"
+    }
+  }
+}
