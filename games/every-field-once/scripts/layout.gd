@@ -301,4 +301,5 @@ static func survey(host) -> void:
 		return
 	var land: Rect2 = Rect2(m.global_position + m.origin, Vector2(m.board.w, m.board.h) * m.cell).grow(m.cell * m.RIM)
 	var foot: Control = host.frame.find_child("Foot", true, false)
-	host.country.show_round(land, foot.global_position.y, host.index / 30, host.index)
+	var strip: Control = host.frame.find_child("Strip", true, false)
+	host.country.show_round(land, strip.get_global_rect().end.y, foot.global_position.y, host.index / 30, host.index)

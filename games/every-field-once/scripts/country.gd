@@ -1,7 +1,8 @@
 extends Control
 ## The open country round the map that is being played: paler fields that run on from its outer hedge to the edges
 ## of the screen, and what the parish is known by. Only a picture: it is pale and has neither posts nor milestones,
-## so it is never taken for part of the puzzle. With High contrast there is none.
+## so it is never taken for part of the puzzle; only the landmark has its full colours. With High contrast there is
+## none. Under the title block it is paper, down to the lower edge of the screen.
 
 const Display = preload("res://scripts/kit/display.gd")
 const Landmark = preload("res://scripts/landmark.gd")
@@ -13,13 +14,18 @@ var pal: Dictionary = {}
 var parish := 0
 var salt := 0
 var land := Rect2()  # the played map with its hedge, in this control's coordinates
+var start := 0.0  # where the bar at the top ends
 var end := 0.0  # where the title block begins
+var plain := false  # High contrast
 
 
-func show_round(r: Rect2, title_top: float, which: int, map: int) -> void:
-	if r == land and title_top == end and which == parish and map == salt:
+func show_round(r: Rect2, bar_end: float, title_top: float, which: int, map: int) -> void:
+	var hc := Display.high_contrast
+	if r == land and hc == plain and bar_end == start and title_top == end and which == parish and map == salt:
 		return
 	land = r
+	plain = hc
+	start = bar_end
 	end = title_top
 	parish = which
 	salt = map
@@ -31,18 +37,33 @@ func _chance(k: int) -> float:
 	return fposmod(sin(float(salt * 37 + k * 101 + 7)) * 4375.85, 1.0)
 
 
+func paper() -> Rect2:
+	return Rect2(0.0, end, size.x, maxf(0.0, size.y - end))
+
+
+## Where the landmark stands: in the higher of the two strips of free land. Without area when there is no room.
+func mark() -> Rect2:
+	var above := land.position.y - start
+	var below := end - land.end.y
+	var high := maxf(above, below)
+	if plain or high < 46.0:
+		return Rect2()
+	var side := minf(high * 0.8, 74.0)
+	var y := start + above * 0.5 if above >= below else land.end.y + below * 0.5
+	return Rect2(Vector2(size.x * (0.24 + 0.52 * _chance(91)), y) - Vector2(side, side) * 0.5, Vector2(side, side))
+
+
 func _draw() -> void:
-	if pal.is_empty() or Display.high_contrast or land.size.x <= 0.0:
+	if pal.is_empty() or land.size.x <= 0.0:
+		return
+	draw_rect(paper(), pal["panel"])
+	if plain:
 		return
 	_band(0.0, land.position.y, true)
 	_band(land.end.y, end, false)
-	var above := land.position.y - 58.0  # under the bar at the top
-	var below := end - land.end.y
-	var high := maxf(above, below)
-	if high >= 46.0:
-		var y := 58.0 + above * 0.5 if above >= below else land.end.y + below * 0.5
-		var x := size.x * (0.24 + 0.52 * _chance(91))
-		Landmark.paint(self, parish, Vector2(x, y), minf(high * 0.72, 74.0) / 56.0, pal)
+	var at := mark()
+	if at.size.y > 0.0:
+		Landmark.paint(self, parish, at.get_center(), at.size.y / 56.0, pal)
 
 
 ## The land between two heights, cut by slanting hedges into fields.

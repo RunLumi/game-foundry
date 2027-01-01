@@ -2,7 +2,7 @@
  "schema_version": 1,
  "game_slug": "every-field-once",
  "source_commit": "",
- "source_note": "Drafted from DESIGN.md while the screens were still being built; states only what DESIGN.md states. Check every sentence against the build before submission.",
+ "source_note": "Checked against the build of 2027-01-02 by an independent reviewer; the sentence on switching off statistics holds for builds with the statistics configuration, which the store builds have.",
  "status": "draft — owner review pending",
  "source_locale": "en-US",
  "apple": {
@@ -18,7 +18,7 @@
   "review_items": {
    "purpose": "Every Field Once is an original offline logic puzzle with the Country Road rules. A board is a grid cut into fields by hedges; the player draws one closed road that enters and leaves every field exactly once, passes through as many squares of a field as its number says, and never leaves two squares empty on both sides of a hedge. There are 180 boards in six parishes.",
    "setup": "no account, login, sample file or configuration. Every board is open from the start. The parish name and board number at the lower left open the map of all boards; the ? at the top right opens the rules, and its third tab the settings.",
-   "material": "the 180 boards are made by our own program (tools/make_fields.py); the fonts are SIL OFL; the short interface sounds are the shared kit's. To be confirmed against the store build before submission."
+   "material": "the 180 boards are made by our own program (tools/make_fields.py); the fonts are SIL OFL; the short interface sounds are the shared kit's."
   }
  },
  "google_play": {

@@ -198,7 +198,7 @@ func test_parish(scene: Node) -> void:
 		for k in Parish.EACH:
 			done_here += 1 if scene.data["done"].has(str(p * Parish.EACH + k)) else 0
 		var first = Parish.board(p * Parish.EACH)
-		expect(head != null and head.text == "%s · %d × %d · %d / %d" % [Parish.PARISHES[p], first.w, first.h, done_here, Parish.EACH], "parish %d has its name, its size and how many roads are finished: %s" % [p, head.text if head != null else ""])
+		expect(head != null and head.text == "%s · %d\u00a0×\u00a0%d · %d\u00a0/\u00a0%d" % [Parish.PARISHES[p], first.w, first.h, done_here, Parish.EACH], "parish %d has its name, its size and how many roads are finished: %s" % [p, head.text if head != null else ""])
 		expect(head != null and (_find(scene, "Plot_%d" % (p * Parish.EACH)) as Control).get_parent().get_child_count() == Parish.EACH, "parish %d has thirty plots" % p)
 		_check_lane(_find(scene, "Strip_%d" % p))
 		expect(_find(scene, "Strip_%d" % p) != null, "parish %d is a strip of land" % p)

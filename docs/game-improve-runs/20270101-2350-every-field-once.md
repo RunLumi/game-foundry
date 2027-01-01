@@ -51,3 +51,26 @@ Any phone, tablet or simulator; iOS and Android builds of any kind; sound and ha
 
 ## Next
 The owner decides on distinctness: this game and Goodnight Row, one of them, or this one with its own menu, list and help first. If yes, on the Mac: merge after CI, take the store pictures again, sign, make both banners with Codex, submit with automatic release; Google Play after the older games; after a 4.3(a) rejection stop and tell the owner. Next open queue entries: 65 (Truco, needs card art), 67 (Poker Squares, a suite candidate), 68 (Shuffleboard, needs a phone), 70 (American Mahjong: the yearly card is licensed content, so not for this task).
+
+# Run 20270102-0224 (launch-factory, on the Mac): screens of its own, then signing
+
+**Demand not validated. Age fit not validated. Nobody in the audience has played it.** What the sections above say about distinctness, build, banners and records is the state before this run.
+
+**What was open.** The first review held that a store reviewer would read this game and Goodnight Row as one template, and named the parts: top strip, foot, menu, list of thumbnails, help page. The log gave three ways on; this run took the third one, a plan of its own. It did not ask the owner whether to ship the old version, and that version is not shipped.
+
+**Built.**
+- **Play screen:** country runs on round the map to the edges of the screen, with one landmark per parish (`country.gd`, `landmark.gd`); a survey map's scale bar shows the fields called at (`scale_bar.gd`); the name of the map and one ruler of three tools stand in a title block at the lower edge (`layout.gd`).
+- **No menu.** Three sheets with tabs: all field maps, how to play, settings (`pages.gd`).
+- **All field maps** is a lane past thirty plots per parish; finishing a map lays the piece of lane that leads to it (`parish_lane.gd`, `plot_thumb.gd`).
+- **How to play** is one piece of land with five numbered steps, and a board of seventeen signs that are named when pressed (`guide_page.gd`).
+- **Settings** is a ledger with boxes to tick and three pictures of light (`light_view.gd`).
+- Rules, boards, hint, save file and the text in 36 languages are unchanged, except that the unused word "Menu" left the tables.
+
+**Independent review** (fresh context, told that a wrong pass costs the owner an account warning): **distinctness PASS**, clear against Still House, Half Turn and Wake the Cat, a little less clear against Goodnight Row. Its own script lines equal to a sibling's: 33 % Goodnight Row, 27 % each of the other three (its method is probably not that of the first review, so this is not a measured drop). Its strongest argument against: the frame of the product is the same (180 boards in six groups of thirty, undo, a two-press hint, the same settings in the same order), and `pages.gd` still shares 68 % of its lines. About 116,000 random actions without a script error; 23,400 plot checks of the lane. 0 critical, 0 high, 2 medium, 5 low.
+- **Fixed, with a new test (`test_country.gd`):** High contrast switched in the settings did not reach the country (medium); under a notch the landmark slid beneath the scale bar (medium); the title block's paper now reaches the lower edge under a home indicator; a parish heading no longer breaks inside its count.
+- **Not fixed:** the lane on the list runs from the left in Arabic and Hebrew too; the smallest text is 16 px on the canvas, 13.7 points on a phone 320 points wide. The fixes were not reviewed again.
+- **For the other games:** the reviewer finds Still House, Half Turn and Wake the Cat alike enough to be one template. Two of them are in review at Apple.
+
+**Still open, and not a gate under the rule of 2026-12-25:** not shown to be better than the strongest loop puzzle (Conceptis has far more and larger boards). For the Country Road rules themselves no rival was found.
+
+**Learned.** A drawing that skips work when nothing moved must compare everything it depends on, also a setting. Headless tests have no notch: a test has to make one.

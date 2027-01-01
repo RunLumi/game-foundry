@@ -57,7 +57,7 @@ func _parish(v: Control, p: int) -> Button:
 	row.add_child(sign_)
 	var first = Parish.board(p * Parish.EACH)
 	var head: Label = pages.heading(row, Parish.PARISHES[p])
-	head.text = "%s · %d × %d · %d / %d" % [I18n.t(Parish.PARISHES[p]), first.w, first.h, lane.finished.count(true), Parish.EACH]
+	head.text = "%s · %d\u00a0×\u00a0%d · %d\u00a0/\u00a0%d" % [I18n.t(Parish.PARISHES[p]), first.w, first.h, lane.finished.count(true), Parish.EACH]
 	head.name = "Parish_%d" % p
 	head.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.size_flags_vertical = Control.SIZE_SHRINK_CENTER

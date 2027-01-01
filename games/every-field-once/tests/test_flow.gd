@@ -554,7 +554,7 @@ func test_kept() -> void:
 			spoken += 1 if pl.accessibility_name.ends_with("road finished") else 0
 			expect(pl.finished == app.data["done"].has(str(p * Parish.EACH + k)), "plot %d: its tick is what the saved game says" % (p * Parish.EACH + k))
 		var head: Label = app.page_layer.find_child("Parish_%d" % p, true, false)
-		expect(head.text.ends_with("· %d / 30" % ticks) and spoken == ticks, "parish %d: the heading counts its ticks (%s, %d ticks, %d spoken)" % [p, head.text, ticks, spoken])
+		expect(head.text.ends_with("· %d\u00a0/\u00a030" % ticks) and spoken == ticks, "parish %d: the heading counts its ticks (%s, %d ticks, %d spoken)" % [p, head.text, ticks, spoken])
 	expect(not app.page_layer.find_child("Plot_0", true, false).finished and not app.data["done"].has("0") and int(app.data["finished"]) > app.data["done"].size(), "the first map was started again after it was finished: no tick, and not counted")
 	app.pages.close()
 
