@@ -29,7 +29,6 @@ Other languages: the home page, the game-type pages and the about page are also 
 - Deutsch (de-DE): https://runlumi.app/games/de/
 - 한국어 (ko-KR): https://runlumi.app/games/ko/
 - Türkçe (tr-TR): https://runlumi.app/games/tr/
-- Tiếng Việt (vi-VN): https://runlumi.app/games/vi/
 - Italiano (it-IT): https://runlumi.app/games/it/
 - Polski (pl-PL): https://runlumi.app/games/pl/
 

@@ -192,7 +192,6 @@ p{margin:0 0 var(--space-2)}
 :is(:lang(zh),:lang(ja),:lang(ko)) :is(h1,h2,h3){line-height:1.25}
 :lang(ja) :is(h1,h2,h3){word-break:auto-phrase}
 :is(:lang(ar),:lang(hi)) :is(h1,h2,h3,.promise strong){line-height:1.4}
-:lang(vi) :is(h1,h2,h3,.promise strong){line-height:1.25}
 
 @media (max-width:36rem){.masthead{position:relative;top:auto}.masthead .wrap{flex-wrap:wrap;row-gap:0}.masthead nav a{white-space:nowrap}}
 @media (max-width:23rem){.masthead .wrap{flex-wrap:wrap;row-gap:0;padding-block:.25rem}.masthead nav{margin-inline-start:-.45rem}}

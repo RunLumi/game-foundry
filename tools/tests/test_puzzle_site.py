@@ -451,7 +451,7 @@ class PuzzleSiteTest(unittest.TestCase):
 
     def test_site_data_lastmod_and_assets_are_valid(self) -> None:
         lastmod = json.loads((DATA / "lastmod.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(lastmod), 230)
+        self.assertGreaterEqual(len(lastmod), 221)
         for url, entry in lastmod.items():
             self.assertTrue(url.startswith("https://runlumi.app/games/"), f"unexpected URL {url!r}")
             self.assertIsInstance(entry, dict, f"bad entry for {url}")
@@ -475,7 +475,7 @@ class PuzzleSiteTest(unittest.TestCase):
 
         i18n_dir = ROOT / "sites" / "puzzles" / "i18n"
         files = sorted(i18n_dir.glob("*.json"))
-        self.assertGreaterEqual(len(files), 15)
+        self.assertGreaterEqual(len(files), 14)
         expected_keys: set[str] | None = None
         for path in files:
             data = json.loads(path.read_text(encoding="utf-8"))

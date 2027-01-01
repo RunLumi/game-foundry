@@ -135,3 +135,13 @@ test("not-found pages keep their status and still get security headers", async (
   assert.equal(response.headers.get("X-Frame-Options"), "DENY");
   assert.equal(response.headers.get("Cache-Control"), null);
 });
+
+test("old Vietnamese addresses redirect to the same English page", async () => {
+  for (const [from, to] of [["/vi", "/"], ["/vi/", "/"], ["/vi/card-games/", "/card-games/"],
+    ["/vi/about/?a=1", "/about/?a=1"]]) {
+    const r = await get(`/games${from}`);
+    assert.equal(r.status, 301);
+    assert.equal(r.location, `https://runlumi.app/games${to}`);
+  }
+  assert.equal((await get("/games/video-game/")).status, 200);
+});

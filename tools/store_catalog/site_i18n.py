@@ -274,7 +274,6 @@ BANNED_LOCAL = {
     "de": r"\bbeste|\bbesten|nummer eins|preisgekr|gehirn|\bsenioren|\bältere menschen",
     "ko": r"최고|최상|1위|수상|두뇌|뇌|노인|어르신|시니어",
     "tr": r"en iyi|bir numara|ödüllü|beyin|yaşlı",
-    "vi": r"tốt nhất|số một|đoạt giải|\bnão\b|người cao tuổi|người già",
     "it": r"\bmiglior[ei]?\b|numero uno|premiat|cervello|anzian|terza età",
     "pl": r"najlepsz|numer jeden|nagradzan|\bmózg|senior|starsz[a-z]* osób|osób starszych",
 }
