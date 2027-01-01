@@ -1,7 +1,7 @@
 extends SceneTree
 ## Sound and haptic feedback: the game's own sounds load, every event has a haptic
 ## pattern, settings persist, motion.gd fires each event, and the real scene shows
-## Sound and Vibration switches beside "Reduce motion".
+## Sound and Vibration switches in the Menu beside "Reduce motion".
 const Feedback = preload("res://scripts/feedback.gd")
 var checks: int = 0
 var failures: int = 0
@@ -61,6 +61,9 @@ func _run() -> void:
 	root.add_child(scene)
 	for i in range(4):
 		await process_frame
+	scene.sheets.open_menu()
+	for i in range(2):
+		await process_frame
 	var sound := scene.find_child("FeedbackSoundToggle", true, false) as BaseButton
 	var vibration := scene.find_child("FeedbackVibrationToggle", true, false) as BaseButton
 	expect(sound != null, "Sound switch is in the scene")
@@ -83,5 +86,5 @@ func _run() -> void:
 	scene.queue_free()
 	await process_frame
 	_clean()
-	print("feedback checks=%d failures=%d" % [checks, failures])
+	print("test_feedback.gd checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures > 0 else 0)

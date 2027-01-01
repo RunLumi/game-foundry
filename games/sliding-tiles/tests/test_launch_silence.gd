@@ -85,7 +85,7 @@ func _run() -> void:
 	app.queue_free()
 	await process_frame
 	_restore()
-	print("launch silence: %d checks, %d failures" % [checks, failures])
+	print("test_launch_silence.gd checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures > 0 else 0)
 
 

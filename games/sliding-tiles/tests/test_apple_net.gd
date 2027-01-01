@@ -38,10 +38,12 @@ class Native extends Object:
 		return ""
 
 var failures := 0
+var checks := 0
 var clock := 1797163200000
 
 
 func check(ok: bool, label: String) -> void:
+	checks += 1
 	if not ok:
 		push_error("FAIL: " + label)
 		failures += 1
@@ -135,5 +137,5 @@ func _run() -> void:
 	a.free()
 	t.free()
 	native.free()
-	print("test_apple_net failures = ", failures)
+	print("test_apple_net.gd checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures else 0)
