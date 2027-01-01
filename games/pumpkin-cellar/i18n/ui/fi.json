@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Raahaa kurpitsa haluamaasi paikkaan. Tai napauta sitä ja sitten pistettä.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Mäyrä kiertää sen ympäri itse. Se voi vain työntää, ei vetää, ja yhtä kerrallaan.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Vieritä kaikki kurpitsat kuoppiin. Sillä ei ole väliä, mikä menee mihinkin.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "Nurkassa kurpitsa jää jumiin. Voit kumota niin usein kuin haluat.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "Kuopattomassa nurkassa kurpitsa jää jumiin. Voit kumota niin usein kuin haluat.",
  "A pumpkin that is still outside.": "Kurpitsa, joka on vielä ulkona.",
  "A pumpkin in the cellar. It can be rolled out again.": "Kurpitsa kellarissa. Sen voi vierittää takaisin ulos.",
  "A hole. There is one for every pumpkin.": "Kuoppa. Jokaiselle kurpitsalle on omansa.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Antaa kevyen värinän napautuksille, virheille ja ratkaistuille tehtäville.",
  "Share anonymous usage statistics": "Jaa nimettömiä käyttötilastoja",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Lähettää palvelimellemme nimettömät avauskerrat ja peliajan. Poista käytöstä, niin lähetys loppuu ja tiedot poistuvat laitteelta.",
- "Settings, language, backup.": "Asetukset, kieli, varmuuskopio."
+ "Settings, language, backup.": "Asetukset, kieli, varmuuskopio.",
+ "stuck": "jumissa"
 }

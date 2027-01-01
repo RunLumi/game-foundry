@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Arrasta uma abóbora para onde a queres. Ou toca nela e depois num ponto.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "O texugo dá a volta sozinho. Só pode empurrar, nunca puxar, e uma abóbora de cada vez.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Faz rolar cada abóbora para um buraco. Não importa qual vai para onde.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "Num canto, a abóbora fica presa. Anula as vezes que quiseres.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "Num canto sem buraco, a abóbora fica presa. Anula as vezes que quiseres.",
  "A pumpkin that is still outside.": "Uma abóbora que ainda está de fora.",
  "A pumpkin in the cellar. It can be rolled out again.": "Uma abóbora na cave. Pode voltar a sair.",
  "A hole. There is one for every pumpkin.": "Um buraco. Há um para cada abóbora.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Dá uma vibração leve para toques, erros e níveis resolvidos.",
  "Share anonymous usage statistics": "Partilhar estatísticas de utilização anónimas",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia ao nosso servidor contagens anónimas de aberturas e tempo de jogo. Desliga para parar o envio e apagá-las deste dispositivo.",
- "Settings, language, backup.": "Definições, idioma, cópia de segurança."
+ "Settings, language, backup.": "Definições, idioma, cópia de segurança.",
+ "stuck": "presa"
 }

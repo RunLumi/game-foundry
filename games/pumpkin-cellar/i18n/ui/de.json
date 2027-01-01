@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Führ einen Kürbis mit dem Finger ans Ziel. Oder tipp ihn an und dann einen Punkt.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Der Dachs geht selbst außen herum. Er kann nur schieben, nie ziehen, und nur einen Kürbis auf einmal.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Roll jeden Kürbis in ein Loch. Welcher wo landet, ist egal.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "In einer Ecke steckt ein Kürbis fest. Nimm Züge zurück, so oft du willst.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "In einer Ecke ohne Loch steckt ein Kürbis fest. Nimm Züge zurück, so oft du willst.",
  "A pumpkin that is still outside.": "Ein Kürbis, der noch draußen ist.",
  "A pumpkin in the cellar. It can be rolled out again.": "Ein Kürbis im Keller. Er kann wieder herausgerollt werden.",
  "A hole. There is one for every pumpkin.": "Ein Loch. Für jeden Kürbis gibt es eins.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Leichte Vibration bei Tippen, Fehlern und gelösten Rätseln.",
  "Share anonymous usage statistics": "Anonyme Nutzungsstatistik teilen",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sendet anonym, wie oft und wie lange gespielt wird, an unseren eigenen Server. Ausschalten stoppt das Senden und löscht die Daten von diesem Gerät.",
- "Settings, language, backup.": "Einstellungen, Sprache, Sicherung."
+ "Settings, language, backup.": "Einstellungen, Sprache, Sicherung.",
+ "stuck": "steckt fest"
 }

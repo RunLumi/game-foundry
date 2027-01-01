@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "호박을 원하는 곳으로 드래그하세요. 또는 호박을 누르고 점을 누르세요.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "오소리가 알아서 돌아갑니다. 밀기만 하고 당기지 못하며, 한 번에 하나만 밀어요.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "모든 호박을 구멍에 굴려 넣으세요. 어느 구멍이든 괜찮아요.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "구석에 간 호박은 꼼짝 못 해요. 얼마든지 되돌리세요.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "구멍 없는 구석에 간 호박은 꼼짝 못 해요. 얼마든지 되돌리세요.",
  "A pumpkin that is still outside.": "아직 밖에 있는 호박.",
  "A pumpkin in the cellar. It can be rolled out again.": "지하실에 든 호박. 다시 굴려 낼 수 있어요.",
  "A hole. There is one for every pumpkin.": "구멍. 호박마다 하나씩 있어요.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "탭, 실수, 퍼즐을 풀었을 때 가벼운 진동을 줍니다.",
  "Share anonymous usage statistics": "익명 사용 통계 공유",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "앱 실행 횟수와 플레이 시간을 익명으로 자체 서버에 보냅니다. 끄면 전송을 멈추고 이 기기에서 삭제합니다.",
- "Settings, language, backup.": "설정, 언어, 백업."
+ "Settings, language, backup.": "설정, 언어, 백업.",
+ "stuck": "꼼짝 못 함"
 }

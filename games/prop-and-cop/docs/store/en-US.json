@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "game_slug": "prop-and-cop",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Solo Whist: Prop & Cop",
+  "subtitle": "Offline card game, no ads",
+  "promotional_text": "Take a ticket: prop, solo, misère or abundance. Then win the tricks you promised, against Winnie, Arthur and Ted, who cannot see your cards.",
+  "description": "Four people, one travelling rug, and a pack of cards. Say how many tricks you will win, then win them.\n\nProp & Cop is solo whist for one person: the old British card game of proposals, solos and misères, played in a railway carriage against Winnie, Arthur and Ted.\n\nHow it goes. Everybody gets thirteen cards, and the last one shows the trumps. Each player bids in turn: a prop with a partner, a solo of five tricks, a misère without a single one, an abundance of nine, an open misère, or all thirteen. The highest bid is played, usually alone against three.\n\nBids are railway tickets. Each shows how many tricks it needs and for how many travellers, so you can choose without knowing the old names by heart.\n\nEvery card lies under its own player. Four names side by side, and below each the card they played. You never have to work out whose card is whose.\n\nThe others cannot see your cards. They know what you know: their own hand, the bids and what has been played. The score sheet also counts the cards of the turned-up suit, and the aces and kings, dealt to you and to them, so you can check that the deal is fair.\n\nA hint whenever you want one. It plays your hand out in many possible deals, names the move that did best and tells you why. You can also take back a card or a bid, or look at the last trick again.\n\nLarge cards in two rows, with big numbers and the full pattern of pips. Twelve court cards made for this game: guards and porters, queens in travelling hats, kings with lanterns. Two colors or four.\n\nA journey is four, eight or twelve hands. Three strengths of players. No clock, no coins, no betting, no ads, no purchases, no account. Plays offline. Larger text, high contrast, reduced motion and a night look are built in. Menus and help are in 36 languages.\n\nYour game is saved after every card, on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.\n\nPlaying against other people, online or on one phone, is not in the game.",
+  "keywords": "misere,abundance,trumps,tricks,bid,trick taking,partner,seniors,classic,pub,british,no wifi,boston",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/prop-and-cop/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_CARD",
+  "review_items": {
+   "purpose": "Prop & Cop is an original offline version of the traditional public-domain card game solo whist, for one person against three computer players. Bids are drawn as railway tickets and each card lies under the name of its player. Points are only counted: there is no betting, no currency, no prize and nothing to buy. No ads and no sign-in.",
+   "setup": "no account, login, sample file or configuration. The first launch begins a hand: tap the ticket Solo, then tap a card to play it. The lamp button gives a hint, and the wide button at the right then plays the advised card.",
+   "material": "the twelve court figures and the icon were made for this app with image generation and chosen by us; cards, pips, tickets and the landscape are drawn by our code; the short interface sounds are CC0 and the fonts are SIL OFL. No real money, wagering or prizes."
+  }
+ },
+ "google_play": {
+  "title": "Solo Whist: Prop & Cop",
+  "short_description": "Solo whist against three who never see your cards. Hints, no ads. Offline.",
+  "full_description": "Four people, one travelling rug, and a pack of cards. Say how many tricks you will win, then win them.\n\nProp & Cop is solo whist for one person: the old British card game of proposals, solos and misères, played in a railway carriage against Winnie, Arthur and Ted.\n\nHow it goes. Everybody gets thirteen cards, and the last one shows the trumps. Each player bids in turn: a prop with a partner, a solo of five tricks, a misère without a single one, an abundance of nine, an open misère, or all thirteen. The highest bid is played, usually alone against three.\n\nBids are railway tickets. Each shows how many tricks it needs and for how many travellers, so you can choose without knowing the old names by heart.\n\nEvery card lies under its own player. Four names side by side, and below each the card they played. You never have to work out whose card is whose.\n\nThe others cannot see your cards. They know what you know: their own hand, the bids and what has been played. The score sheet also counts the cards of the turned-up suit, and the aces and kings, dealt to you and to them, so you can check that the deal is fair.\n\nA hint whenever you want one. It plays your hand out in many possible deals, names the move that did best and tells you why. You can also take back a card or a bid, or look at the last trick again.\n\nLarge cards in two rows, with big numbers and the full pattern of pips. Twelve court cards made for this game: guards and porters, queens in travelling hats, kings with lanterns. Two colors or four.\n\nA journey is four, eight or twelve hands. Three strengths of players. No clock, no coins, no betting, no ads, no purchases, no account. Plays offline. Larger text, high contrast, reduced motion and a night look are built in. Menus and help are in 36 languages.\n\nYour game is saved after every card, on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.\n\nPlaying against other people, online or on one phone, is not in the game.",
+  "support_url": "https://runlumi.app/games/prop-and-cop/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.propandcop",
+  "package_id": "com.streamentry.propandcop",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (card game without betting, currency or prizes; no simulated gambling: nothing is staked or won)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Card (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown",
+  "apple_id": "6854955651"
+ },
+ "keyword_status": "targets 'solo whist' (GB) and 'solo whist offline'; rival listings and low reviews read 2027-01-01; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "גררו דלעת לאן שתרצו. או הקישו עליה, ואז על נקודה.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "הגירית מקיפה אותה לבד. היא רק דוחפת, אף פעם לא מושכת, ורק דלעת אחת בכל פעם.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "גלגלו כל דלעת לתוך בור. לא משנה איזו דלעת לאיזה בור.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "בפינה הדלעת תקועה. אפשר לבטל כמה פעמים שרוצים.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "בפינה בלי בור הדלעת תקועה. אפשר לבטל כמה פעמים שרוצים.",
  "A pumpkin that is still outside.": "דלעת שעדיין בחוץ.",
  "A pumpkin in the cellar. It can be rolled out again.": "דלעת במרתף. אפשר לגלגל אותה שוב החוצה.",
  "A hole. There is one for every pumpkin.": "בור. יש אחד לכל דלעת.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "מפעיל רטט קל לנגיעות, לטעויות וללוחות שנפתרו.",
  "Share anonymous usage statistics": "שיתוף נתוני שימוש אנונימיים",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "שולח לשרת שלנו ספירה אנונימית של פתיחות האפליקציה וזמן המשחק. כבו כדי להפסיק את השליחה ולמחוק את הנתונים מהמכשיר.",
- "Settings, language, backup.": "הגדרות, שפה, גיבוי."
+ "Settings, language, backup.": "הגדרות, שפה, גיבוי.",
+ "stuck": "תקועה"
 }

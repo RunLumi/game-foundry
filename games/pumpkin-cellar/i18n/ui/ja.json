@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "かぼちゃを好きな場所へドラッグ。またはタップしてから、点をタップ。",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "アナグマは自分で回り込みます。押すだけで引けず、一度に一個です。",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "かぼちゃをすべて穴へ転がします。どれをどの穴に入れてもかまいません。",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "角に入ったかぼちゃは動かせません。何回でも元に戻せます。",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "穴のない角に入ったかぼちゃは動かせません。何回でも元に戻せます。",
  "A pumpkin that is still outside.": "まだ外にあるかぼちゃ。",
  "A pumpkin in the cellar. It can be rolled out again.": "地下室のかぼちゃ。また外へ転がせます。",
  "A hole. There is one for every pumpkin.": "穴。かぼちゃの数だけあります。",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "タップ、ミス、問題が解けたときに、軽く振動します。",
  "Share anonymous usage statistics": "匿名の利用統計を共有",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "アプリの起動回数とプレイ時間を匿名で当社サーバーに送ります。オフにすると送信を止め、この端末の分を削除します。",
- "Settings, language, backup.": "設定、言語、バックアップ。"
+ "Settings, language, backup.": "設定、言語、バックアップ。",
+ "stuck": "動けない"
 }

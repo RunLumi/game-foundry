@@ -216,6 +216,43 @@ Questions:
 - What happens if two players share the lowest score? The game does not end on a tie for lowest. Play goes on until one player has the lowest score alone.
 - Is the game in my language? The menus and help are offered in 75 languages. Every language other than English is a machine draft that a native speaker has not yet checked.
 
+### Prop & Cop (Solo whist)
+
+URL: https://runlumi.app/games/prop-and-cop/
+Available: not available to download yet
+
+Prop & Cop is a free, offline game of solo whist for one person against three computer players. Each bid is a railway ticket that shows how many tricks it needs: prop and cop, solo, misère, abundance, open misère or all thirteen. The others know only their own cards, the bids and what was played. A hint names a move and says why. No ads, betting, clock or account.
+
+How to play:
+1. Everybody gets thirteen cards. The last one dealt is turned up and shows the trumps.
+2. Bid in turn or pass. The highest bid is played, usually by one player against three.
+3. Play a card of the suit that is led if you have one.
+4. The highest card takes the trick, but any trump beats the other suits.
+5. Win the tricks you promised. In a misère, win none.
+
+What are prop and cop? A prop is a proposal to win eight tricks with a partner. Whoever says cop accepts and becomes the partner for that hand.
+
+What is a misère? A promise to win no trick at all, without trumps. In an open misère your cards are laid on the table after the first trick.
+
+How is it scored? Each of the three others pays or gets 1 point for a solo, 2 for a misère, 3 for an abundance, 4 for an open misère and 6 for all thirteen. With a partner each of you wins or loses 1. Overtricks do not count.
+
+Tips:
+- For a solo, count sure tricks: high trumps, aces, and kings that are guarded.
+- Low cards in every suit make a misère. One lone high card can lose it.
+- When you defend, lead through the soloist's weak suits rather than trumps.
+
+Questions:
+- Is Prop & Cop free? Prop & Cop will be free. There are no ads, no in-app purchases and no subscription.
+- Does Prop & Cop work offline? Yes. Prop & Cop plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Prop & Cop on? Prop & Cop is not available to download yet.
+- Does Prop & Cop collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Prop & Cop has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Prop & Cop? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can I play against other people? No. Prop & Cop is for one person against three computer players.
+- Do the computer players see my cards? No. Each is given its own cards, the bids and what was played. In an open misère everybody sees the cards that lie open.
+- Is there betting or money in the game? No. Points are counted, nothing else.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Gin Rummy Table (Gin Rummy)
 
 URL: https://runlumi.app/games/gin-rummy-table/
@@ -3095,6 +3132,50 @@ Questions:
 - Where is my progress saved in Wake the Cat? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Do I have to finish the easy rooms first? No. All 180 rooms are open from the start.
 - How does the hint work? It shows the row or column to look at, then the square, and on the next tap it puts the mirror there. A mirror in a wrong place is pointed out first. Hints are free.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
+### Pumpkin Cellar (Box-pushing puzzle)
+
+URL: https://runlumi.app/games/pumpkin-cellar/
+Available: not available to download yet
+
+Pumpkin Cellar is a free, offline box-pushing puzzle. You drag a pumpkin to where you want it, and a badger walks round it and pushes. It can push but never pull, so a pumpkin in a corner stays there. A garden is done when every hole has a pumpkin. There are 180 gardens, each solved by two separate programs, and a hint works from any position. There are no ads, no timer and no account.
+
+How to play:
+1. Drag a pumpkin to where you want it, or tap it and then one of the dots.
+2. The badger walks round it by itself and pushes one pumpkin at a time.
+3. Roll a pumpkin into every hole. It does not matter which one goes where.
+4. Keep pumpkins out of corners: the badger can never pull.
+
+Can a pumpkin come out of a hole again? Yes. It can be rolled on, and sometimes it has to be.
+
+What does the small cross mean? This pumpkin can no longer reach any hole. Undo takes back one trip at a time, as far as the beginning.
+
+Can every garden be solved? Yes. One program made the gardens by searching backwards from the end, and a second one, written differently, solved all 180 again.
+
+Features:
+- Kitchen Garden
+- Orchard
+- Stone Yard
+- Potting Yard
+- Barn
+- Old Cellar
+
+Tips:
+- Look at the holes first: from which side can a pumpkin come in at all?
+- Fill the hole that is hardest to reach first.
+- Along a wall a pumpkin can only follow the wall. Is there a hole on it?
+- Before a push ask where the badger will stand afterwards.
+
+Questions:
+- Is Pumpkin Cellar free? Pumpkin Cellar will be free. There are no ads, no in-app purchases and no subscription.
+- Does Pumpkin Cellar work offline? Yes. Pumpkin Cellar plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Pumpkin Cellar on? Pumpkin Cellar is not available to download yet.
+- Does Pumpkin Cellar collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Pumpkin Cellar has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Pumpkin Cellar? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to steer the badger? No. It finds the way itself. Tap a free square if you want it to walk somewhere.
+- How does the hint work? It shows which pumpkin is next, then where to, and on the next tap the badger does it. If the garden cannot be finished any more, it says so and goes back to where it could. Hints are free.
 - Are there ads or purchases? No.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 

@@ -50,7 +50,7 @@ func _valid() -> Dictionary:
 	var d := Save.defaults()
 	d["garden"] = 40
 	d["boards"] = {"40": _after(40, 2), "7": _after(7, 99)}
-	d["past"] = [_after(40, 0), _after(40, 1)]
+	d["past"] = {"40": [_after(40, 0), _after(40, 1)], "7": [_after(7, 0)]}
 	d["done"] = {"7": 2, "8": 1}
 	d["helped"] = {"40": true}
 	d["finished"] = 5
@@ -84,7 +84,7 @@ func test_thirty_kinds_of_junk() -> void:
 		for field in Save.defaults():
 			raw[field] = v
 		expect(Save.clean(raw) == Save.defaults(), "junk in every field is the defaults: %s" % str(v))
-		for field in ["boards", "done", "helped"]:
+		for field in ["boards", "past", "done", "helped"]:
 			raw = _valid()
 			raw[field] = v
 			var out := Save.clean(raw)
@@ -111,14 +111,21 @@ func test_positions() -> void:
 	for bad in [good.slice(1), good + [1], [good[0], good[0]] + good.slice(2), [99] + good.slice(1), "x", null, 5]:
 		expect(Save.clean({"boards": {"40": bad}})["boards"].is_empty(), "no position from %s" % str(bad))
 	var raw := _valid()
-	raw["past"] = [good, "x", [1, 2, 3, 4, 5, 6, 7], _after(40, 1)]
-	expect(Save.clean(raw)["past"] == [good, _after(40, 1)], "what is no position is left out of the way back")
-	raw["past"] = []
+	raw["past"] = {"40": [good, "x", [1, 2, 3, 4, 5, 6, 7], _after(40, 1)], "64": "x", "65": [[1]]}
+	expect(Save.clean(raw)["past"] == {"40": [good, _after(40, 1)]}, "what is no position is left out of the way back")
+	raw["past"] = {"40": []}
 	for _k in Save.PAST + 50:
-		raw["past"].append(good)
-	expect(Save.clean(raw)["past"].size() == Save.PAST, "the way back has an end")
-	raw["garden"] = 64
-	expect(Save.clean(raw)["past"].is_empty() or Garden.count(Gardens.open(64)["goals"]) == good.size() - 1, "and belongs to the open garden")
+		raw["past"]["40"].append(good)
+	expect(Save.clean(raw)["past"]["40"].size() == Save.PAST, "the way back has an end")
+	var all := Save.defaults()
+	for i in Gardens.count():
+		all["boards"][str(i)] = _after(i, 0)
+		all["past"][str(i)] = range(Save.PAST).map(func(_k: int) -> Array: return _after_start(i))
+	expect(Save.backup(all).length() < Save.MAX_BYTES, "even the largest save can be read again (%d)" % Save.backup(all).length())
+
+
+func _after_start(i: int) -> Array:
+	return Garden.pack(Gardens.open(i)["start"], Gardens.open(i)["man"])
 
 
 func test_round_trip() -> void:

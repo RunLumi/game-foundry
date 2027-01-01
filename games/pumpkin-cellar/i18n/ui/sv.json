@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Dra en pumpa dit du vill ha den. Eller tryck på den och sedan på en prick.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Grävlingen går runt den själv. Den kan bara putta, aldrig dra, en pumpa i taget.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Rulla ner varje pumpa i ett hål. Det spelar ingen roll vilken som hamnar var.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "I ett hörn sitter en pumpa fast. Ångra så ofta du vill.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "I ett hörn utan hål sitter en pumpa fast. Ångra så ofta du vill.",
  "A pumpkin that is still outside.": "En pumpa som fortfarande är ute.",
  "A pumpkin in the cellar. It can be rolled out again.": "En pumpa i källaren. Den kan rullas upp igen.",
  "A hole. There is one for every pumpkin.": "Ett hål. Det finns ett för varje pumpa.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Ger lätt vibration för tryck, misstag och avslutade spel.",
  "Share anonymous usage statistics": "Dela anonym användningsstatistik",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Skickar anonyma siffror om appöppningar och speltid till vår egen server. Stäng av för att sluta skicka och radera dem från enheten.",
- "Settings, language, backup.": "Inställningar, språk, säkerhetskopia."
+ "Settings, language, backup.": "Inställningar, språk, säkerhetskopia.",
+ "stuck": "sitter fast"
 }

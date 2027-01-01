@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Faites glisser une citrouille où vous voulez. Ou touchez-la, puis un point.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Le blaireau la contourne tout seul. Il peut seulement pousser, jamais tirer, et une seule à la fois.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Roulez chaque citrouille dans un trou. Peu importe laquelle va où.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "Dans un coin, une citrouille est coincée. Annulez autant que vous voulez.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "Dans un coin sans trou, une citrouille est coincée. Annulez autant que vous voulez.",
  "A pumpkin that is still outside.": "Une citrouille encore dehors.",
  "A pumpkin in the cellar. It can be rolled out again.": "Une citrouille dans la cave. On peut la ressortir.",
  "A hole. There is one for every pumpkin.": "Un trou. Il y en a un pour chaque citrouille.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Donne une légère vibration pour les touches, les erreurs et les niveaux terminés.",
  "Share anonymous usage statistics": "Partager des statistiques anonymes",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envoie à notre serveur le nombre anonyme d’ouvertures et le temps de jeu. Désactivez pour arrêter l’envoi et les effacer de cet appareil.",
- "Settings, language, backup.": "Réglages, langue, sauvegarde."
+ "Settings, language, backup.": "Réglages, langue, sauvegarde.",
+ "stuck": "coincée"
 }

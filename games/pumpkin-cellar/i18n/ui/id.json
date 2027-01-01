@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Seret labu ke tempat yang kamu mau. Atau ketuk, lalu ketuk sebuah titik.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Luak memutarinya sendiri. Ia hanya bisa mendorong, tidak bisa menarik, dan satu labu saja.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Gulingkan semua labu ke lubang. Labu mana ke lubang mana tidak masalah.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "Di sudut, labu akan macet. Urungkan sesering yang kamu mau.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "Di sudut tanpa lubang, labu akan macet. Urungkan sesering yang kamu mau.",
  "A pumpkin that is still outside.": "Labu yang masih di luar.",
  "A pumpkin in the cellar. It can be rolled out again.": "Labu di dalam gudang. Bisa digulingkan keluar lagi.",
  "A hole. There is one for every pumpkin.": "Lubang. Ada satu untuk setiap labu.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Memberi getaran ringan untuk ketukan, kesalahan, dan ronde yang selesai.",
  "Share anonymous usage statistics": "Bagikan statistik penggunaan anonim",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Mengirim hitungan anonim buka aplikasi dan waktu main ke server kami. Matikan untuk berhenti dan menghapusnya dari perangkat ini.",
- "Settings, language, backup.": "Setelan, bahasa, cadangan."
+ "Settings, language, backup.": "Setelan, bahasa, cadangan.",
+ "stuck": "macet"
 }

@@ -59,6 +59,7 @@ func _garden(grid: Control, i: int) -> void:
 		b.accessibility_name = n + ", " + (I18n.t("done alone") if how == 2 else I18n.t("done"))
 		b.draw.connect(_mark.bind(b, how, sheets.pal["on_main"] if i == host.index else sheets.pal["ink"]))
 	if i == host.index:
+		b.draw.connect(func() -> void: b.draw_rect(Rect2(Vector2(5, 5), b.size - Vector2(10, 13)), sheets.pal["on_main"], false, 2.0))  # not by color alone
 		b.accessibility_name = I18n.t("%s, selected") % b.accessibility_name
 	b.pressed.connect(func() -> void:
 		host.motion.press(b)

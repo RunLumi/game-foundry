@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Przesuń dynię tam, gdzie ma być. Albo stuknij ją, a potem kropkę.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Borsuk sam ją obchodzi. Może tylko pchać, nigdy ciągnąć, i tylko jedną dynię naraz.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Wtocz każdą dynię do dołka. Nieważne, która gdzie trafi.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "W rogu dynia utyka. Cofaj, ile razy chcesz.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "W rogu bez dołka dynia utyka. Cofaj, ile razy chcesz.",
  "A pumpkin that is still outside.": "Dynia, która jest jeszcze na zewnątrz.",
  "A pumpkin in the cellar. It can be rolled out again.": "Dynia w piwnicy. Można ją wytoczyć z powrotem.",
  "A hole. There is one for every pumpkin.": "Dołek. Na każdą dynię przypada jeden.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Daje lekką wibrację przy dotknięciach, błędach i rozwiązanych planszach.",
  "Share anonymous usage statistics": "Udostępniaj anonimowe statystyki użycia",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Wysyła na nasz serwer anonimowe liczby uruchomień i czas gry. Wyłącz, aby przestać je wysyłać i usunąć je z tego urządzenia.",
- "Settings, language, backup.": "Ustawienia, język, kopia zapasowa."
+ "Settings, language, backup.": "Ustawienia, język, kopia zapasowa.",
+ "stuck": "zablokowana"
 }

@@ -69,7 +69,12 @@ static func _way(where: PackedInt64Array, from: PackedInt32Array, ways: PackedIn
 static func advise(g: Dictionary, boxes: int, man: int, past: Array) -> Dictionary:
 	var now := solve(g, boxes, man)
 	if not now["found"]:
+		# After Start over the history begins anew, so look only behind the latest beginning: from there on a garden
+		# that is lost stays lost.
 		var lo := 0
+		for k in past.size():
+			if past[k][0] == g["start"] and Garden.reach(g, past[k][0], past[k][1]) & g["man"]:
+				lo = k
 		var hi := past.size()  # past[lo] can be finished, `hi` cannot
 		while hi - lo > 1:
 			var mid := (lo + hi) / 2

@@ -1337,6 +1337,23 @@
   "game.wake-the-cat.blurb": {
    "en": "A free, offline mirror puzzle.",
    "text": "Câu đố gương miễn phí, chơi ngoại tuyến."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Solo whist",
+   "keep": true
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Trò chơi bài solo whist miễn phí, chơi ngoại tuyến, một người đấu với ba người chơi máy."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "Câu đố đẩy hộp"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "Câu đố đẩy hộp miễn phí, chơi ngoại tuyến."
   }
  }
 }

@@ -1344,6 +1344,22 @@
   "game.wake-the-cat.blurb": {
    "en": "A free, offline mirror puzzle.",
    "text": "Ein kostenloses Spiegelrätsel, das offline läuft."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Solo Whist"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Ein kostenloses Solo-Whist-Spiel, das offline läuft, für eine Person gegen drei Computerspieler."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "Kistenschieber-Rätsel"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "Ein kostenloses Kistenschieber-Rätsel, das offline läuft."
   }
  }
 }

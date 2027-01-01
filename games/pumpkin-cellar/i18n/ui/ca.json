@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Arrossega una carbassa on la vulguis. O toca-la i després toca un punt.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "El teixó la volta tot sol. Només pot empènyer, mai estirar, i una carbassa cada cop.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Fes rodar cada carbassa fins a un forat. Tant és quina va a cada lloc.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "En un racó, la carbassa queda encallada. Desfés tant com vulguis.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "En un racó sense forat, la carbassa queda encallada. Desfés tant com vulguis.",
  "A pumpkin that is still outside.": "Una carbassa que encara és fora.",
  "A pumpkin in the cellar. It can be rolled out again.": "Una carbassa al celler. Es pot fer sortir una altra vegada.",
  "A hole. There is one for every pumpkin.": "Un forat. N'hi ha un per a cada carbassa.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Dona una vibració lleu per als tocs, els errors i els nivells resolts.",
  "Share anonymous usage statistics": "Comparteix estadístiques d'ús anònimes",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envia al nostre servidor recomptes anònims d'obertures i temps de joc. Desactiva-ho per deixar d'enviar-los i esborrar-los d'aquest dispositiu.",
- "Settings, language, backup.": "Configuració, llengua, còpia de seguretat."
+ "Settings, language, backup.": "Configuració, llengua, còpia de seguretat.",
+ "stuck": "encallada"
 }

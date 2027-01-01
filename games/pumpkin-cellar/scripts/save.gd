@@ -12,15 +12,15 @@ const Display = preload("res://scripts/kit/display.gd")
 const PATH := "user://pumpkin_cellar_v1.json"
 const NAME := "Pumpkin Cellar"
 const VERSION := 1
-const MAX_BYTES := 200000
-const PAST := 120  # steps that can be undone
+const MAX_BYTES := 2000000
+const PAST := 80  # steps that can be undone in one garden; the longest solution has 32
 
 
-## `garden`: the open one; `boards`: garden -> where badger and pumpkins stand, see Garden.pack(); `past`: the same
-## for earlier positions of the open garden; `done`: garden -> 2 when done alone, 1 when the hint rolled a pumpkin;
-## `helped`: gardens in which it has; `finished`: how often a garden was done.
+## `garden`: the open one; `boards`: garden -> where badger and pumpkins stand, see Garden.pack(); `past`:
+## garden -> the earlier positions, for Undo; `done`: garden -> 2 when done alone, 1 with a hint;
+## `helped`: gardens in which a hint was shown since the beginning; `finished`: how often a garden was done.
 static func defaults() -> Dictionary:
-	return {"garden": 0, "boards": {}, "past": [], "done": {}, "helped": {}, "finished": 0, "reduced_motion": false, "look": "auto", "lang": ""}
+	return {"garden": 0, "boards": {}, "past": {}, "done": {}, "helped": {}, "finished": 0, "reduced_motion": false, "look": "auto", "lang": ""}
 
 
 static func _whole(v: Variant, lo: int, hi: int, fallback: int) -> int:
@@ -51,11 +51,11 @@ static func clean(raw: Variant) -> Dictionary:
 		return out
 	out["garden"] = _whole(raw.get("garden"), 0, Gardens.count() - 1, 0)
 	out["boards"] = _by_garden(raw.get("boards"), func(v: Variant, i: int) -> Variant: return _position(Gardens.open(i), v))
-	if raw.get("past") is Array:
-		for v in raw["past"].slice(-PAST):
-			var then: Variant = _position(Gardens.open(out["garden"]), v)
-			if then != null:
-				out["past"].append(then)
+	out["past"] = _by_garden(raw.get("past"), func(v: Variant, i: int) -> Variant:
+		if not v is Array:
+			return null
+		var way: Array = v.slice(-PAST).map(func(p: Variant) -> Variant: return _position(Gardens.open(i), p)).filter(func(p: Variant) -> bool: return p != null)
+		return null if way.is_empty() else way)
 	out["done"] = _by_garden(raw.get("done"), func(v: Variant, _i: int) -> Variant:
 		var how := _whole(v, 1, 2, 0)
 		return how if how > 0 else null)

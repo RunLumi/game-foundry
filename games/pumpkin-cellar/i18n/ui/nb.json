@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Flytt et gresskar dit du vil ha det. Eller trykk på det, og så på en prikk.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Grevlingen går rundt av seg selv. Den kan bare dytte, aldri dra, og bare ett gresskar om gangen.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Rull hvert gresskar ned i et hull. Det er det samme hvilket som havner hvor.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "I et hjørne står gresskaret fast. Angre så ofte du vil.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "I et hjørne uten hull står gresskaret fast. Angre så ofte du vil.",
  "A pumpkin that is still outside.": "Et gresskar som ennå er ute.",
  "A pumpkin in the cellar. It can be rolled out again.": "Et gresskar i kjelleren. Det kan rulles ut igjen.",
  "A hole. There is one for every pumpkin.": "Et hull. Det er ett for hvert gresskar.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Gir en lett vibrasjon for trykk, feil og fullførte spill.",
  "Share anonymous usage statistics": "Del anonym bruksstatistikk",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sender anonyme tall for åpninger og spilletid til vår egen server. Slå av for å slutte å sende og slette tallene fra denne enheten.",
- "Settings, language, backup.": "Innstillinger, språk, sikkerhetskopi."
+ "Settings, language, backup.": "Innstillinger, språk, sikkerhetskopi.",
+ "stuck": "står fast"
 }

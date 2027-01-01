@@ -73,6 +73,7 @@ var _guarded := 0  # until when Next garden is deaf, in ms
 var _task := -1  # the search in the worker thread
 var _asked := []  # the position it was asked about
 var _answer := {}
+var _want := false  # a hint was asked for while an older search was still running
 
 
 func _ready() -> void:
@@ -114,7 +115,10 @@ func persist() -> void:
 		data["boards"].erase(str(index))
 	else:
 		data["boards"][str(index)] = Garden.pack(boxes, man)
-	data["past"] = past.slice(-Save.PAST).map(func(p: Array) -> Array: return Garden.pack(p[0], p[1]))
+	if past.is_empty() or solved:
+		data["past"].erase(str(index))
+	else:
+		data["past"][str(index)] = past.map(func(p: Array) -> Array: return Garden.pack(p[0], p[1]))
 	Save.write(data)
 
 
@@ -183,19 +187,18 @@ func _fit_page() -> void:
 # ── a garden ────────────────────────────────────────────────────────────────
 ## Loads a garden as it was left.
 func _enter(i: int) -> void:
-	var same: bool = int(data["garden"]) == i
 	index = clampi(i, 0, Gardens.count() - 1)
 	garden = Gardens.open(index)
 	var left := Garden.unpack(garden, data["boards"].get(str(index)))
 	boxes = left[0] if not left.is_empty() else garden["start"]
 	man = left[1] if not left.is_empty() else garden["man"]
 	past = []
-	if same and not left.is_empty():
-		for p in data["past"]:
+	if not left.is_empty():
+		for p in data["past"].get(str(index), []):
 			var then := Garden.unpack(garden, p)
 			if not then.is_empty():
 				past.append(then)
-	if not left.is_empty() and (past.is_empty() or past[0] != [garden["start"], garden["man"]]):
+	if boxes != garden["start"] and (past.is_empty() or past[0] != [garden["start"], garden["man"]]):
 		past.push_front([garden["start"], garden["man"]])  # the way back to the beginning is never lost
 	_quiet()
 	solved = Garden.is_done(garden, boxes)
@@ -207,6 +210,7 @@ func _quiet() -> void:
 	hint = {}
 	said = ""
 	_asked = []
+	_want = false
 
 
 func open_garden(i: int) -> void:
@@ -259,7 +263,9 @@ func on_square(bit: int) -> void:
 func pick(bit: int) -> void:
 	if solved or not bit & boxes:
 		return
+	var advice := hint if hint.get("from") == bit else {}
 	_quiet()
+	hint = advice  # who takes the pumpkin of the hint still sees where it goes
 	trips = Garden.trips(garden, boxes, man, bit)
 	if trips.is_empty():
 		Feedback.play("error", self)
@@ -267,10 +273,11 @@ func pick(bit: int) -> void:
 		return
 	picked = bit
 	Feedback.play("tap", self)
-	_say("picked")
+	_say("where" if hint.get("level", 0) > 0 else "picked")
 
 
-## A pumpkin was pulled and let go. `bit` is 0 when it was let go where it cannot go.
+## A pumpkin was pulled and let go. `bit` is 0 when it was let go where it cannot go, and its own square when it was
+## put back.
 func on_pull(box: int, bit: int) -> void:
 	if solved or box != picked:
 		return
@@ -278,7 +285,7 @@ func on_pull(box: int, bit: int) -> void:
 		_roll(trips[bit])
 	else:
 		_quiet()
-		_say("no" if bit == 0 else "")
+		_say("" if bit == box else "no")
 
 
 func _say(what: String) -> void:
@@ -352,6 +359,7 @@ func on_over() -> void:
 			past.remove_at(1)
 	elif man == garden["man"]:
 		return
+	data["helped"].erase(str(index))
 	_stand([garden["start"], garden["man"]])
 
 
@@ -359,7 +367,13 @@ func on_over() -> void:
 ## First which pumpkin, then where to, then the badger does it. When the garden cannot be finished any more: first
 ## that it is so, then back to where it still could.
 func on_hint() -> void:
-	if solved or _task >= 0:
+	if solved:
+		return
+	if _task >= 0:
+		if _asked != [boxes, man]:
+			_quiet()
+			_want = true
+			_say("think")
 		return
 	if not hint.is_empty():
 		_more()
@@ -383,6 +397,8 @@ func _collect() -> void:
 	_task = -1
 	if _asked == [boxes, man] and not solved:
 		_advice()
+	elif _want:
+		on_hint()
 	elif said == "think":
 		_say("")
 
@@ -390,6 +406,8 @@ func _collect() -> void:
 func _advice() -> void:
 	hint = _answer
 	hint["level"] = 0
+	data["helped"][str(index)] = true
+	persist()
 	Feedback.play("tap", self)
 	_say("back" if hint["do"] == "back" else "which")
 
@@ -405,7 +423,6 @@ func _more() -> void:
 		Feedback.play("tap", self)
 		_say("where")
 	else:
-		data["helped"][str(index)] = true
 		_roll(hint["pushes"])
 
 

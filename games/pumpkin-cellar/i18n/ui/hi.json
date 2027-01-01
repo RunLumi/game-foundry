@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "कद्दू को जहाँ चाहें सरकाएँ। या उसे टैप करें, फिर एक बिंदु को।",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "बिज्जू खुद घूमकर पहुँचता है। वह सिर्फ़ धकेलता है, खींचता नहीं, और एक बार में एक ही कद्दू।",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "हर कद्दू को किसी गड्ढे में लुढ़काएँ। कौन-सा किसमें जाए, इससे फ़र्क नहीं पड़ता।",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "कोने में कद्दू फँस जाता है। जितनी बार चाहें, पूर्ववत करें।",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "बिना गड्ढे वाले कोने में कद्दू फँस जाता है। जितनी बार चाहें, पूर्ववत करें।",
  "A pumpkin that is still outside.": "एक कद्दू जो अभी बाहर है।",
  "A pumpkin in the cellar. It can be rolled out again.": "तहखाने में एक कद्दू। इसे फिर बाहर लुढ़काया जा सकता है।",
  "A hole. There is one for every pumpkin.": "एक गड्ढा। हर कद्दू के लिए एक है।",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "टैप, गलतियों और हल हुए बोर्ड पर हल्का कंपन देता है।",
  "Share anonymous usage statistics": "गुमनाम उपयोग आँकड़े साझा करें",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ऐप खुलने की गिनती और खेलने का समय गुमनाम रूप से हमारे सर्वर पर भेजता है। भेजना रोकने और इस डिवाइस से मिटाने के लिए इसे बंद करें।",
- "Settings, language, backup.": "सेटिंग, भाषा, बैकअप।"
+ "Settings, language, backup.": "सेटिंग, भाषा, बैकअप।",
+ "stuck": "फँसा हुआ"
 }

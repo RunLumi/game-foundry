@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Sleep een pompoen naar waar je hem wilt. Of tik erop en dan op een stip.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "De das loopt er zelf omheen. Hij kan alleen duwen, nooit trekken, en maar één pompoen tegelijk.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Rol elke pompoen in een gat. Het maakt niet uit welke waar terechtkomt.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "In een hoek zit een pompoen vast. Maak zo vaak ongedaan als je wilt.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "In een hoek zonder gat zit een pompoen vast. Maak zo vaak ongedaan als je wilt.",
  "A pumpkin that is still outside.": "Een pompoen die nog buiten ligt.",
  "A pumpkin in the cellar. It can be rolled out again.": "Een pompoen in de kelder. Je kunt hem er weer uit rollen.",
  "A hole. There is one for every pumpkin.": "Een gat. Er is er een voor elke pompoen.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Geeft een lichte trilling bij tikken, fouten en opgeloste puzzels.",
  "Share anonymous usage statistics": "Anonieme gebruiksstatistieken delen",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Stuurt anoniem het aantal keren openen en de speeltijd naar onze eigen server. Zet uit om te stoppen en ze van dit apparaat te wissen.",
- "Settings, language, backup.": "Instellingen, taal, back-up."
+ "Settings, language, backup.": "Instellingen, taal, back-up.",
+ "stuck": "zit vast"
 }

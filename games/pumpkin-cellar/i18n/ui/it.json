@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Trascina una zucca dove vuoi. Oppure toccala, poi tocca un punto.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Il tasso le gira intorno da solo. Può solo spingere, mai tirare, e una zucca alla volta.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Fai rotolare ogni zucca in una buca. Non importa quale va dove.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "In un angolo la zucca resta bloccata. Annulla quante volte vuoi.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "In un angolo senza buca la zucca resta bloccata. Annulla quante volte vuoi.",
  "A pumpkin that is still outside.": "Una zucca ancora fuori.",
  "A pumpkin in the cellar. It can be rolled out again.": "Una zucca in cantina. Si può far rotolare di nuovo fuori.",
  "A hole. There is one for every pumpkin.": "Una buca. Ce n'è una per ogni zucca.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Dà una leggera vibrazione per tocchi, errori e livelli risolti.",
  "Share anonymous usage statistics": "Condividi statistiche d'uso anonime",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Invia al nostro server conteggi anonimi di aperture e tempo di gioco. Disattiva per smettere di inviarli e cancellarli da questo dispositivo.",
- "Settings, language, backup.": "Impostazioni, lingua, backup."
+ "Settings, language, backup.": "Impostazioni, lingua, backup.",
+ "stuck": "bloccata"
 }

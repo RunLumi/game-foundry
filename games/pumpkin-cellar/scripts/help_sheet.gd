@@ -9,7 +9,7 @@ const STEPS := [
 	["step_pull", "Drag a pumpkin to where you want it. Or tap it, then tap a dot."],
 	["step_push", "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time."],
 	["step_hole", "Roll every pumpkin into a hole. It does not matter which one goes where."],
-	["step_stuck", "In a corner a pumpkin is stuck. Undo as often as you like."],
+	["step_stuck", "In a corner without a hole a pumpkin is stuck. Undo as often as you like."],
 ]
 const KEY := [
 	["pumpkin", "A pumpkin that is still outside."],

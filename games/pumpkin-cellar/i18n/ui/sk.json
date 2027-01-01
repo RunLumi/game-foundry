@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Potiahni tekvicu tam, kam ju chceš. Alebo na ňu ťukni a potom na bodku.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Jazvec ju obíde sám. Vie len tlačiť, nikdy ťahať, a vždy iba jednu tekvicu.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Dokotúľaj každú tekvicu do diery. Je jedno, ktorá skončí v ktorej.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "V rohu tekvica uviazne. Späť môžeš ísť, koľkokrát chceš.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "V rohu bez diery tekvica uviazne. Späť môžeš ísť, koľkokrát chceš.",
  "A pumpkin that is still outside.": "Tekvica, ktorá je ešte vonku.",
  "A pumpkin in the cellar. It can be rolled out again.": "Tekvica v pivnici. Dá sa znova vykotúľať von.",
  "A hole. There is one for every pumpkin.": "Diera. Pre každú tekvicu je jedna.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Pri klepnutí, chybách a vyriešených hlavolamoch jemne vibruje.",
  "Share anonymous usage statistics": "Zdieľať anonymné štatistiky používania",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Posiela na náš server anonymné počty spustení a čas hrania. Vypnutím sa odosielanie zastaví a štatistiky sa z tohto zariadenia vymažú.",
- "Settings, language, backup.": "Nastavenia, jazyk, záloha."
+ "Settings, language, backup.": "Nastavenia, jazyk, záloha.",
+ "stuck": "uviaznutá"
 }

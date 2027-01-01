@@ -57,6 +57,10 @@ static func square(h, bit: int) -> String:
 		out.append(I18n.t("badger"))
 	elif not bit & h.boxes and not hole:
 		out.append(I18n.t("empty"))
+	if bit in h.ring():
+		out.append(I18n.t("Hint"))
+	if bit & h.boxes & Garden.stuck(h.garden, h.boxes):
+		out.append(I18n.t("stuck"))
 	if h.picked and h.trips.has(bit):
 		out.append(I18n.t("can be reached"))
 	return ", ".join(out)

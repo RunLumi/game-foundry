@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "حرّك يقطينة بإصبعك إلى حيث تريد. أو المسها ثم المس نقطة.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "يدور الغرير حولها بنفسه. يستطيع الدفع فقط، لا السحب أبدًا، ويقطينة واحدة كل مرة.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "دحرج كل يقطينة إلى حفرة. لا يهم أيها تذهب إلى أين.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "اليقطينة في الزاوية تعلق. تراجع كما تشاء.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "اليقطينة في زاوية بلا حفرة تعلق. تراجع كما تشاء.",
  "A pumpkin that is still outside.": "يقطينة ما زالت في الخارج.",
  "A pumpkin in the cellar. It can be rolled out again.": "يقطينة في القبو. يمكن دحرجتها خارجه من جديد.",
  "A hole. There is one for every pumpkin.": "حفرة. لكل يقطينة واحدة.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "يمنح اهتزازًا خفيفًا عند النقر والأخطاء واللوحات المحلولة.",
  "Share anonymous usage statistics": "مشاركة إحصاءات استخدام مجهولة",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ترسل إلى خادمنا أعدادًا مجهولة لمرات فتح التطبيق ووقت اللعب. أوقفها لوقف الإرسال وحذفها من هذا الجهاز.",
- "Settings, language, backup.": "الإعدادات واللغة والنسخ الاحتياطي."
+ "Settings, language, backup.": "الإعدادات واللغة والنسخ الاحتياطي.",
+ "stuck": "عالقة"
 }

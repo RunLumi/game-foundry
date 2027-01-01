@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Перетягни гарбуз, куди хочеш. Або торкнися його, а потім крапки.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Борсук обходить сам. Він лише штовхає, ніколи не тягне, і тільки по одному.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Закоти кожен гарбуз у ямку. Байдуже, котрий куди потрапить.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "У кутку гарбуз застрягає. Повертай ходи скільки завгодно.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "У кутку без ямки гарбуз застрягає. Повертай ходи скільки завгодно.",
  "A pumpkin that is still outside.": "Гарбуз, який ще надворі.",
  "A pumpkin in the cellar. It can be rolled out again.": "Гарбуз у льоху. Його можна викотити назад.",
  "A hole. There is one for every pumpkin.": "Ямка. Для кожного гарбуза є своя.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Легка вібрація для дотиків, помилок і розв’язаних головоломок.",
  "Share anonymous usage statistics": "Анонімна статистика використання",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Надсилає на наш сервер анонімні дані про запуски та час гри. Вимкніть, щоб припинити надсилання й видалити їх із пристрою.",
- "Settings, language, backup.": "Налаштування, мова, резервна копія."
+ "Settings, language, backup.": "Налаштування, мова, резервна копія.",
+ "stuck": "застряг"
 }

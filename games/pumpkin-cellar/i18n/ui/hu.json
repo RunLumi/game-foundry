@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Húzd a tököt oda, ahová szeretnéd. Vagy koppints rá, aztán egy pöttyre.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "A borz magától megkerüli. Csak tolni tud, húzni nem, és egyszerre csak egy tököt.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Gurítsd az összes tököt lyukba. Mindegy, melyik hová kerül.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "A sarokban a tök elakad. Annyiszor vonhatsz vissza, ahányszor akarsz.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "A lyuk nélküli sarokban a tök elakad. Annyiszor vonhatsz vissza, ahányszor akarsz.",
  "A pumpkin that is still outside.": "Egy tök, amely még kint van.",
  "A pumpkin in the cellar. It can be rolled out again.": "Egy tök a pincében. Újra ki lehet gurítani.",
  "A hole. There is one for every pumpkin.": "Egy lyuk. Minden tökre jut egy.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Enyhe rezgést ad érintésekre, hibákra és megoldott feladványokra.",
  "Share anonymous usage statistics": "Névtelen használati statisztika küldése",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Névtelenül elküldi szerverünkre a megnyitások számát és a játékidőt. Kikapcsolva nem küld többet, és törli őket az eszközről.",
- "Settings, language, backup.": "Beállítások, nyelv, biztonsági mentés."
+ "Settings, language, backup.": "Beállítások, nyelv, biztonsági mentés.",
+ "stuck": "elakadt"
 }

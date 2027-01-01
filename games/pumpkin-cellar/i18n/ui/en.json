@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Drag a pumpkin to where you want it. Or tap it, then tap a dot.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Roll every pumpkin into a hole. It does not matter which one goes where.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "In a corner a pumpkin is stuck. Undo as often as you like.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "In a corner without a hole a pumpkin is stuck. Undo as often as you like.",
  "A pumpkin that is still outside.": "A pumpkin that is still outside.",
  "A pumpkin in the cellar. It can be rolled out again.": "A pumpkin in the cellar. It can be rolled out again.",
  "A hole. There is one for every pumpkin.": "A hole. There is one for every pumpkin.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Gives a light vibration for taps, mistakes and solved boards.",
  "Share anonymous usage statistics": "Share anonymous usage statistics",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.",
- "Settings, language, backup.": "Settings, language, backup."
+ "Settings, language, backup.": "Settings, language, backup.",
+ "stuck": "stuck"
 }

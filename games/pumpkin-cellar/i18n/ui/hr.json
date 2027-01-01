@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Prevuci tikvu kamo želiš. Ili je dodirni, pa dodirni točku.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Jazavac je sam zaobiđe. Može samo gurati, nikad vući, i samo jednu tikvu odjednom.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Otkotrljaj svaku tikvu u rupu. Nije važno koja ide u koju.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "U kutu tikva zapne. Poništavaj koliko god želiš.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "U kutu bez rupe tikva zapne. Poništavaj koliko god želiš.",
  "A pumpkin that is still outside.": "Tikva koja je još vani.",
  "A pumpkin in the cellar. It can be rolled out again.": "Tikva u podrumu. Može se ponovno otkotrljati van.",
  "A hole. There is one for every pumpkin.": "Rupa. Za svaku tikvu postoji jedna.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Daje laganu vibraciju za dodire, greške i riješene zagonetke.",
  "Share anonymous usage statistics": "Dijeli anonimnu statistiku korištenja",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Šalje anonimne podatke o otvaranjima i vremenu igre na naš poslužitelj. Isključivanjem slanje prestaje i podaci se brišu s uređaja.",
- "Settings, language, backup.": "Postavke, jezik, sigurnosna kopija."
+ "Settings, language, backup.": "Postavke, jezik, sigurnosna kopija.",
+ "stuck": "zapela"
 }

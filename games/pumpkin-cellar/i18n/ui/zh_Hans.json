@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "把南瓜拖到你想放的地方。或者先点南瓜，再点一个圆点。",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "獾会自己绕过去。它只能推，不能拉，一次只推一个南瓜。",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "把每个南瓜都滚进洞里。哪个进哪个洞都行。",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "南瓜进了墙角就卡住了。撤销多少次都可以。",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "南瓜进了没有洞的墙角就卡住了。撤销多少次都可以。",
  "A pumpkin that is still outside.": "还在外面的南瓜。",
  "A pumpkin in the cellar. It can be rolled out again.": "地窖里的南瓜。还可以再滚出来。",
  "A hole. There is one for every pumpkin.": "一个洞。每个南瓜都有一个。",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "点按、出错和完成棋局时轻微振动。",
  "Share anonymous usage statistics": "分享匿名使用统计",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "将打开应用次数和游玩时长匿名发送到我们的服务器。关闭后停止发送，并从本设备删除。",
- "Settings, language, backup.": "设置、语言、备份。"
+ "Settings, language, backup.": "设置、语言、备份。",
+ "stuck": "卡住了"
 }

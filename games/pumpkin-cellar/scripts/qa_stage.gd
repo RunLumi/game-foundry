@@ -99,6 +99,10 @@ static func _state(h, mode: String) -> void:
 			_state(h, "pick")
 		"pick":
 			pick_best(h)
+		"spoil":
+			spoil(h)
+		"ask":
+			ask(h, 2)
 		"held":
 			for i in range(30, Gardens.count()):
 				stage(h, i, 0)

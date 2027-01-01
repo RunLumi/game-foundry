@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Balkabağını istediğin yere sürükle. Ya da ona dokun, sonra bir noktaya dokun.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Porsuk etrafından kendi dolaşır. Yalnızca iter, asla çekmez, hem de tek tek.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Her balkabağını bir deliğe yuvarla. Hangisinin nereye girdiği fark etmez.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "Köşedeki balkabağı sıkışır. İstediğin kadar geri alabilirsin.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "Deliği olmayan köşedeki balkabağı sıkışır. İstediğin kadar geri alabilirsin.",
  "A pumpkin that is still outside.": "Hâlâ dışarıda olan bir balkabağı.",
  "A pumpkin in the cellar. It can be rolled out again.": "Kilerde bir balkabağı. Tekrar dışarı yuvarlanabilir.",
  "A hole. There is one for every pumpkin.": "Bir delik. Her balkabağı için bir tane var.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Dokunuşlar, hatalar ve çözülen tahtalar için hafif titreşim verir.",
  "Share anonymous usage statistics": "Anonim kullanım istatistiklerini paylaş",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Anonim açılış sayılarını ve oynama süresini sunucumuza gönderir. Kapatınca gönderim durur ve veriler bu cihazdan silinir.",
- "Settings, language, backup.": "Ayarlar, dil, yedek."
+ "Settings, language, backup.": "Ayarlar, dil, yedek.",
+ "stuck": "sıkışmış"
 }

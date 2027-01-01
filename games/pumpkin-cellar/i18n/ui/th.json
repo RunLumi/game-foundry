@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "ลากฟักทองไปยังที่ที่ต้องการ หรือแตะลูกฟักทอง แล้วแตะจุด",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "แบดเจอร์เดินอ้อมไปเอง มันดันได้อย่างเดียว ดึงไม่ได้ และดันได้ทีละลูก",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "กลิ้งฟักทองทุกลูกลงหลุม ลูกไหนจะลงหลุมไหนก็ได้",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "ฟักทองที่เข้ามุมแล้วจะติด ย้อนกลับได้บ่อยเท่าที่ต้องการ",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "ฟักทองที่เข้ามุมที่ไม่มีหลุมจะติด ย้อนกลับได้บ่อยเท่าที่ต้องการ",
  "A pumpkin that is still outside.": "ฟักทองที่ยังอยู่ข้างนอก",
  "A pumpkin in the cellar. It can be rolled out again.": "ฟักทองในห้องใต้ดิน กลิ้งกลับขึ้นมาได้",
  "A hole. There is one for every pumpkin.": "หลุม มีหนึ่งหลุมสำหรับฟักทองแต่ละลูก",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "สั่นเบา ๆ เมื่อแตะ เมื่อพลาด และเมื่อผ่านด่าน",
  "Share anonymous usage statistics": "แบ่งปันสถิติการใช้งานแบบไม่ระบุตัวตน",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "ส่งจำนวนครั้งที่เปิดแอปและเวลาเล่นแบบไม่ระบุตัวตนไปยังเซิร์ฟเวอร์ของเรา ปิดเพื่อหยุดส่งและลบออกจากอุปกรณ์นี้",
- "Settings, language, backup.": "การตั้งค่า ภาษา และข้อมูลสำรอง"
+ "Settings, language, backup.": "การตั้งค่า ภาษา และข้อมูลสำรอง",
+ "stuck": "ติดอยู่"
 }

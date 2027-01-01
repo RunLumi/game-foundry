@@ -1305,6 +1305,22 @@
   "game.wake-the-cat.blurb": {
    "en": "A free, offline mirror puzzle.",
    "text": "무료 오프라인 거울 퍼즐."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "솔로 휘스트"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "컴퓨터 세 명을 상대로 혼자 즐기는 무료 오프라인 솔로 휘스트 게임."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "상자 밀기 퍼즐"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "무료 오프라인 상자 밀기 퍼즐."
   }
  }
 }

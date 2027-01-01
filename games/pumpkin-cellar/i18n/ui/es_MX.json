@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Arrastra una calabaza a donde quieras. O tócala y luego toca un punto.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "El tejón la rodea él solo. Solo puede empujar, nunca jalar, y una calabaza a la vez.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Mete todas las calabazas en los hoyos. No importa cuál va en cuál.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "En una esquina la calabaza se atora. Deshaz las veces que quieras.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "En una esquina sin hoyo la calabaza se atora. Deshaz las veces que quieras.",
  "A pumpkin that is still outside.": "Una calabaza que sigue afuera.",
  "A pumpkin in the cellar. It can be rolled out again.": "Una calabaza en el sótano. Se puede volver a sacar.",
  "A hole. There is one for every pumpkin.": "Un hoyo. Hay uno para cada calabaza.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Da una vibración leve al tocar, al equivocarse y al resolver.",
  "Share anonymous usage statistics": "Compartir estadísticas de uso anónimas",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Envía a nuestro servidor conteos anónimos de aperturas y tiempo de juego. Apágalo para dejar de enviarlos y borrarlos de este equipo.",
- "Settings, language, backup.": "Ajustes, idioma, copia de seguridad."
+ "Settings, language, backup.": "Ajustes, idioma, copia de seguridad.",
+ "stuck": "atorada"
 }

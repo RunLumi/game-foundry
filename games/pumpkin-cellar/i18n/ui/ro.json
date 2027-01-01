@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Glisează un dovleac unde îl vrei. Sau atinge-l, apoi atinge un punct.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Bursucul îl ocolește singur. Poate doar să împingă, niciodată să tragă, și doar un dovleac o dată.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Rostogolește fiecare dovleac într-o groapă. Nu contează care unde ajunge.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "Într-un colț, dovleacul rămâne blocat. Anulează de câte ori vrei.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "Într-un colț fără groapă, dovleacul rămâne blocat. Anulează de câte ori vrei.",
  "A pumpkin that is still outside.": "Un dovleac care e încă afară.",
  "A pumpkin in the cellar. It can be rolled out again.": "Un dovleac în pivniță. Poate fi scos iar.",
  "A hole. There is one for every pumpkin.": "O groapă. Câte una pentru fiecare dovleac.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Oferă o vibrație ușoară pentru atingeri, greșeli și niveluri rezolvate.",
  "Share anonymous usage statistics": "Partajează statistici anonime de utilizare",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Trimite la serverul nostru numărători anonime de deschideri și timp de joc. Oprește ca să nu mai fie trimise și să fie șterse de pe dispozitiv.",
- "Settings, language, backup.": "Setări, limbă, copie de rezervă."
+ "Settings, language, backup.": "Setări, limbă, copie de rezervă.",
+ "stuck": "blocat"
 }

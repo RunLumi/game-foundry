@@ -116,7 +116,10 @@ func _on_finger(e: InputEvent, b: Button, bit: int) -> void:
 		var p: Vector2 = b.position + e.position
 		if _finger == Vector2(-1, -1) and p.distance_to(_down) > side() * 0.30:
 			picked_up.emit(_from)
-			_finger = p
+			if picked == _from:
+				_finger = p
+			else:
+				_from = 0  # it cannot move, so it does not leave the ground
 		elif _finger != Vector2(-1, -1):
 			_finger = p
 		queue_redraw()
@@ -127,7 +130,8 @@ func _forget_finger() -> void:
 	queue_redraw()
 
 
-## The square a pulled pumpkin would go to: the one under the finger, or the nearest it can reach.
+## The square a pulled pumpkin would go to: the one under the finger, or the nearest it can reach; its own when it
+## is put back, 0 when none is near.
 func target_at(p: Vector2) -> int:
 	var best := 0
 	var near := side() * 0.85
@@ -137,7 +141,7 @@ func target_at(p: Vector2) -> int:
 			near = d
 			best = to
 	if _from and p.distance_to(middle(_from)) < near:
-		return 0
+		return _from
 	return best
 
 
@@ -391,7 +395,7 @@ func _draw_marks(s: float) -> void:
 		_circle(middle(bit), s * 0.49, Color("#FFD45E"))
 	if _from and _finger != Vector2(-1, -1):
 		var to := target_at(_finger)
-		if to:
+		if to and to != _from:
 			_circle(middle(to), s * 0.47, Color.WHITE)
 		Pictures.draw(self, "rollx_0", _finger - Vector2(0, s * 0.35), s, Color(1, 1, 1, 0.95), 1.08)
 

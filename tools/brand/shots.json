@@ -1404,6 +1404,17 @@
     ["day+room148m3+bigtext", "Larger text built in"]
   ],
   "cage-hearth": [["mid400", "Calcudoku, never a guess"], ["solved300", "Right cages shine in their glaze"], ["hint450", "Hints that tell you why"], ["books", "480 boards, all open"], ["notes330", "Notes that tidy themselves"], ["sets250", "See which numbers can fit"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]],
+  "prop-and-cop": [
+    ["day+court", "Solo whist, with cards you can read"],
+    ["day+bid", "Your bid is a railway ticket"],
+    ["day+hint", "A hint that tells you why"],
+    ["day+made", "Keep your promise, win the hand"],
+    ["day+open", "Misère: win nothing at all"],
+    ["day+score", "See that the deal is fair"],
+    ["night+misere", "No ads, no timer, offline"],
+    ["day+hintbid+bigtext", "Larger text built in"]
+  ],
   "kropki-pairs": [["most330", "Swap beads until the light comes through"], ["solved100", "Right beads turn clear"], ["pick260", "Two taps. No keypad."], ["hint390", "Hints that tell you why"], ["books", "450 boards, all open"], ["most430", "Up to 7 × 7, never a guess"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]],
-  "pumpkin-cellar": [["day+garden130m3+pick", "Drag a pumpkin, the badger rolls it"], ["day+garden177done", "The last one in lights the cellar"], ["day+garden40m2", "180 gardens, all of them solvable"], ["day+garden170m5+where", "Stuck? The hint always knows"], ["day+garden70m3", "No ads, no timer, offline"], ["day+stuck", "It tells you when to go back"], ["dusk+garden95m2", "By day or by lantern light"], ["day+garden100m2+bigtext", "Larger text built in"]]
+  "kropki-pairs": [["most330", "Swap beads until the light comes through"], ["solved100", "Right beads turn clear"], ["pick260", "Two taps. No keypad."], ["hint390", "Hints that tell you why"], ["books", "450 boards, all open"], ["most430", "Up to 7 × 7, never a guess"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]],
+  "pumpkin-cellar": [["day+garden91+pick", "Drag a pumpkin, the badger rolls it"], ["day+garden165done", "The last one in lights the cellar"], ["day+garden40m2", "180 gardens, all of them solvable"], ["day+garden68m2+ask", "Stuck? The hint always knows"], ["day+garden121m3", "No ads, no timer, offline"], ["day+garden20+spoil", "It tells you when to go back"], ["dusk+garden171m3", "By day or by lantern light"], ["day+garden55m1+bigtext", "Larger text built in"]]
 }

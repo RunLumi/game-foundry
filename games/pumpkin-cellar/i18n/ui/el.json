@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Σύρε μια κολοκύθα όπου θέλεις. Ή άγγιξέ την και μετά μια κουκκίδα.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Ο ασβός κάνει μόνος του τον γύρο. Μόνο σπρώχνει, ποτέ δεν τραβά, και μία κολοκύθα τη φορά.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Κύλησε κάθε κολοκύθα σε μια τρύπα. Δεν έχει σημασία ποια πάει πού.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "Σε μια γωνία η κολοκύθα κολλάει. Κάνε αναίρεση όσες φορές θέλεις.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "Σε μια γωνία χωρίς τρύπα η κολοκύθα κολλάει. Κάνε αναίρεση όσες φορές θέλεις.",
  "A pumpkin that is still outside.": "Μια κολοκύθα που είναι ακόμα έξω.",
  "A pumpkin in the cellar. It can be rolled out again.": "Μια κολοκύθα στο κελάρι. Μπορεί να κυλήσει πάλι έξω.",
  "A hole. There is one for every pumpkin.": "Μια τρύπα. Υπάρχει μία για κάθε κολοκύθα.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Δίνει ελαφριά δόνηση για αγγίγματα, λάθη και λυμένα παζλ.",
  "Share anonymous usage statistics": "Κοινοποίηση ανώνυμων στατιστικών",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Στέλνει στον δικό μας διακομιστή ανώνυμα πόσες φορές ανοίγει η εφαρμογή και πόσο παίζεις. Κλείσε το για να σταματήσει η αποστολή και να διαγραφούν από τη συσκευή.",
- "Settings, language, backup.": "Ρυθμίσεις, γλώσσα, αντίγραφο ασφαλείας."
+ "Settings, language, backup.": "Ρυθμίσεις, γλώσσα, αντίγραφο ασφαλείας.",
+ "stuck": "κολλημένη"
 }

@@ -16,7 +16,7 @@
  "Drag a pumpkin to where you want it. Or tap it, then tap a dot.": "Передвиньте тыкву куда нужно. Или коснитесь её, а потом точки.",
  "The badger walks round it by itself. It can only push, never pull, and only one pumpkin at a time.": "Барсук сам обходит вокруг. Он может только толкать, не тянуть, и лишь по одной тыкве.",
  "Roll every pumpkin into a hole. It does not matter which one goes where.": "Закатите каждую тыкву в лунку. Неважно, какая куда попадёт.",
- "In a corner a pumpkin is stuck. Undo as often as you like.": "В углу тыква застревает. Отменяйте сколько угодно.",
+ "In a corner without a hole a pumpkin is stuck. Undo as often as you like.": "В углу без лунки тыква застревает. Отменяйте сколько угодно.",
  "A pumpkin that is still outside.": "Тыква, которая ещё снаружи.",
  "A pumpkin in the cellar. It can be rolled out again.": "Тыква в погребе. Её можно выкатить обратно.",
  "A hole. There is one for every pumpkin.": "Лунка. По одной на каждую тыкву.",
@@ -91,5 +91,6 @@
  "Gives a light vibration for taps, mistakes and solved boards.": "Лёгкая вибрация при нажатиях, ошибках и решённых головоломках.",
  "Share anonymous usage statistics": "Анонимная статистика использования",
  "Sends anonymous counts of app opens and play time to our own server. Turn it off to stop sending and delete them from this device.": "Отправляет на наш сервер анонимные данные о запусках и времени игры. Выключите, чтобы прекратить отправку и удалить их с устройства.",
- "Settings, language, backup.": "Настройки, язык, резервная копия."
+ "Settings, language, backup.": "Настройки, язык, резервная копия.",
+ "stuck": "застряла"
 }
