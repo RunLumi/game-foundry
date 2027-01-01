@@ -24,7 +24,8 @@ class PlayError(RuntimeError):
 def token() -> str:
     if _token.get("exp", 0) > time.time() + 60:
         return _token["value"]
-    sa = json.load(open(os.environ["GOOGLE_PLAY_SA"]))
+    with open(os.environ["GOOGLE_PLAY_SA"], encoding="utf-8") as fh:
+        sa = json.load(fh)
     now = int(time.time())
     assertion = jwt.encode({"iss": sa["client_email"], "scope": "https://www.googleapis.com/auth/androidpublisher",
                             "aud": "https://oauth2.googleapis.com/token", "iat": now, "exp": now + 3600},
