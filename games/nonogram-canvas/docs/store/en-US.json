@@ -27,7 +27,7 @@
     "support_url": "https://runlumi.app/games/nonogram-canvas/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "• New look: every board is now a small painting. When it is right, its real colors run in.\n• 228 new pictures, 358 in all: Medium (10x10), Large (15x15) and six murals painted panel by panel.\n• A new tile every day for your wall. Earlier days stay open.\n• Close-up for large squares on small phones.\n• Draw with your finger to paint several squares at once.\n• Hints now explain why the squares are certain.\n• Every board is open. What you solved before stays solved.\n• The game now speaks 75 languages."
+    "release_notes": "• New look: every board becomes a small painting when it is right.\n• 228 new pictures, 358 in all: 10x10, 15x15 and six murals painted panel by panel.\n• A new tile every day for your wall. Earlier days stay open.\n• Close-up for small phones. Paint several squares with one stroke.\n• Hints now explain why.\n• Every board is open. What you solved before stays solved.\n• 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.nonogramcanvas",
