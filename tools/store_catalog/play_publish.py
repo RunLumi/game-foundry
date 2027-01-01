@@ -30,32 +30,45 @@ def publish(game, out: Path, status: str, version_code: int, name: str = "1.0.0"
     meta = game.metadata()["google_play"]
     edit = play.call("POST", f"{play.BASE}/{pkg}/edits", {})["id"]
     base = f"{pkg}/edits/{edit}"
-    play.call("PUT", f"{play.BASE}/{base}/details",
-              {"defaultLanguage": LANG, "contactEmail": meta["support_email"], "contactWebsite": meta["support_url"]})
-    play.call("PUT", f"{play.BASE}/{base}/listings/{LANG}",
-              {"language": LANG, "title": meta["title"], "shortDescription": meta["short_description"],
-               "fullDescription": meta["full_description"]})
-    gfx = out / game.slug / "play"
-    for image_type in ("icon", "featureGraphic", "phoneScreenshots"):
-        play.call("DELETE", f"{play.BASE}/{base}/listings/{LANG}/{image_type}")
-    upload_image(base, "icon", gfx / "icon512.png")
-    upload_image(base, "featureGraphic", gfx / "feature.png")
-    for png in sorted((out / game.slug / "shots" / "play").glob("*.png")):
-        upload_image(base, "phoneScreenshots", png)
-    aab = out / game.slug / f"{game.slug}.aab"
-    existing = play.call("GET", f"{play.BASE}/{base}/bundles").get("bundles", [])
-    if version_code not in [b["versionCode"] for b in existing]:
-        bundle = play.call("POST", f"{play.UPLOAD}/{base}/bundles?uploadType=media", raw=aab.read_bytes(),
-                           content_type="application/octet-stream")
-        if bundle["versionCode"] != version_code:
-            raise play.PlayError(f"uploaded versionCode {bundle['versionCode']} != expected {version_code}")
-    codes = [version_code]
-    release = {"name": name, "versionCodes": [str(c) for c in codes], "status": status,
-               "releaseNotes": [{"language": LANG, "text": notes}]}
-    play.call("PUT", f"{play.BASE}/{base}/tracks/production", {"track": "production", "releases": [release]})
-    play.call("POST", f"{play.BASE}/{base}:commit")
-    track = play.call("GET", f"{play.BASE}/{pkg}/edits/{play.call('POST', f'{play.BASE}/{pkg}/edits', {})['id']}"
-                      "/tracks/production")
+    try:
+        play.call("PUT", f"{play.BASE}/{base}/details",
+                  {"defaultLanguage": LANG, "contactEmail": meta["support_email"], "contactWebsite": meta["support_url"]})
+        play.call("PUT", f"{play.BASE}/{base}/listings/{LANG}",
+                  {"language": LANG, "title": meta["title"], "shortDescription": meta["short_description"],
+                   "fullDescription": meta["full_description"]})
+        gfx = out / game.slug / "play"
+        for image_type in ("icon", "featureGraphic", "phoneScreenshots"):
+            play.call("DELETE", f"{play.BASE}/{base}/listings/{LANG}/{image_type}")
+        upload_image(base, "icon", gfx / "icon512.png")
+        upload_image(base, "featureGraphic", gfx / "feature.png")
+        for png in sorted((out / game.slug / "shots" / "play").glob("*.png")):
+            upload_image(base, "phoneScreenshots", png)
+        aab = out / game.slug / f"{game.slug}.aab"
+        existing = play.call("GET", f"{play.BASE}/{base}/bundles").get("bundles", [])
+        if version_code not in [b["versionCode"] for b in existing]:
+            bundle = play.call("POST", f"{play.UPLOAD}/{base}/bundles?uploadType=media", raw=aab.read_bytes(),
+                               content_type="application/octet-stream")
+            if bundle["versionCode"] != version_code:
+                raise play.PlayError(f"uploaded versionCode {bundle['versionCode']} != expected {version_code}")
+        codes = [version_code]
+        release = {"name": name, "versionCodes": [str(c) for c in codes], "status": status,
+                   "releaseNotes": [{"language": LANG, "text": notes}]}
+        play.call("PUT", f"{play.BASE}/{base}/tracks/production", {"track": "production", "releases": [release]})
+        play.call("POST", f"{play.BASE}/{base}:commit")
+    except Exception:
+        try:
+            play.call("DELETE", f"{play.BASE}/{base}")
+        except play.PlayError:
+            pass
+        raise
+    read_edit = play.call("POST", f"{play.BASE}/{pkg}/edits", {})["id"]
+    try:
+        track = play.call("GET", f"{play.BASE}/{pkg}/edits/{read_edit}/tracks/production")
+    finally:
+        try:
+            play.call("DELETE", f"{play.BASE}/{pkg}/edits/{read_edit}")
+        except play.PlayError:
+            pass
     return f"committed versionCodes={codes} track={[(r.get('status'), r.get('versionCodes')) for r in track.get('releases', [])]}"
 
 
@@ -68,12 +81,14 @@ def main(argv: list[str]) -> int:
     ap.add_argument("slugs", nargs="*")
     args = ap.parse_args(argv)
     out = Path(os.environ["STORE_OUT"])
+    failed = 0
     for game in select(args.slugs):
         try:
             print(game.slug, publish(game, out, args.status, args.version_code, args.release_name, args.notes), flush=True)
         except play.PlayError as err:
+            failed += 1
             print(game.slug, "FAIL", str(err)[:500], flush=True)
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

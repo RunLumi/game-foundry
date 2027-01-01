@@ -1,8 +1,10 @@
 {
  "lang": "cs",
  "status": "machine translation — native review pending",
- "subtitle": "Aritmetické hádanky s klecemi",
- "keywords": "kenken,calcudoku,klece,aritmetika,matematika,latinský čtverec,čísla,logika",
- "short_description": "Vyplňte mřížku 4×4 tak, aby každá klec dosáhla svého aritmetického cíle.",
- "description": "Vyplňte mřížku 4×4 číslicemi 1 až 4 tak, aby se žádná číslice neopakovala v řádku ani sloupci. Každá barevná klec ukazuje cíl vytvořený součtem, součinem, rozdílem, podílem nebo jednou hodnotou a číslice v ní musí cíle dosáhnout.\n\nKlepněte na buňku a pak zadejte číslici na velké klávesnici. Vymazat smaže buňku.\n\n130 původních hracích plánů; každý odemkne další po vyřešení. Zpět a Začít znovu jsou vždy k dispozici, časovač není a váš postup se ukládá v tomto zařízení. Funguje offline. Bez reklam, bez účtu. Odesílá anonymní statistiky používání, které lze vypnout v Nastavení."
+ "subtitle": "Úlohy s bloky, bez reklam",
+ "keywords": "mathdoku,sudoku,killer,logika,čísla,offline,matematika,hlavolam,velké písmo,senioři",
+ "short_description": "Calcudoku: 480 číselných hlavolamů do 7×7. Bez hádání a reklam, i offline.",
+ "description": "Calcudoku je číselný hlavolam s počítáním v blocích, na kachlích staré pece. Vyplňte plochu tak, aby se číslo v řádku ani sloupci neopakovalo a čísla v každém bloku dala jeho cíl: 12× je 3 a 4 nebo 2 a 6. Správný blok se vypálí jako hlína a zazáří v glazuře.\n\nNIKDY NEHÁDEJTE\n• 480 úloh ve čtyřech knihách: lehké 4×4, střední 5×5, těžké 6×6 a expertní 7×7\n• Každá úloha má jedno řešení a vede k němu pouhé uvažování\n• Všechny úlohy jsou otevřené od začátku. Chcete-li, jděte rovnou na expertní\n\nRADY, KTERÉ VYSVĚTLUJÍ\n• Žárovka ukáže, kam se podívat, a řekne proč, úvahu po úvaze. Sami rozhodnete, kolik chcete slyšet\n• Okno „?“ uchovává celý postup úvahy\n\nPOMŮCKY K PŘEMÝŠLENÍ\n• Poznámky tužkou se samy uklidí, když zapíšete číslo\n• Klepněte na blok a přečtěte si, které sady čísel ho mohou vyplnit. Chcete-li počítat sami, vypněte to\n• Krok zpět vrátí každou změnu, i začátek od znova\n\nÚLOHA NA KAŽDÝ DEN\n• 5×5 v pondělí a úterý, 6×6 uprostřed týdne, 7×7 o víkendu\n\nPŘÍJEMNÉ PRO OČI\n• Velká čísla a tlačítka, větší text, vysoký kontrast, méně pohybu a přepínače zvuku a vibrací\n• Hotové bloky mají kromě barvy i vzor\n\nBez časovače, bez životů, bez mincí, nic ke koupi.\n\nFunguje offline. Bez reklam a bez účtu. Odesílá anonymní statistiky používání, které můžete vypnout v nastavení.",
+ "promotional_text": "480 úloh calcudoku od 4×4 do 7×7, všechny otevřené a bez hádání. Rady vysvětlují proč. Bez časovače, bez reklam, nic ke koupi.",
+ "release_notes": "• 350 nových úloh: 5×5, 6×6 a 7×7. Žádná nevyžaduje hádání.\n• Rady teď uvádějí důvody, úvahu po úvaze.\n• Poznámky tužkou a sady čísel, které vyplní blok.\n• Nový vzhled: hotové bloky jsou vypálené a glazované.\n• Všechny úlohy jsou otevřené a každý den je nová. Váš postup zůstává.\n• 75 jazyků."
 }

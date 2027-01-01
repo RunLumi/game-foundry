@@ -64,13 +64,17 @@ def main(argv: list[str]) -> int:
     replace = "--replace" in argv
     brand = "--brand" in argv
     argv = [a for a in argv if a not in ("--replace", "--brand")]
+    if not argv:
+        raise SystemExit(__doc__)
     apps = json.loads(Path(argv[0]).read_text())
     display = BRAND_DISPLAY_TYPE if brand else DISPLAY_TYPE
+    failed = 0
     for game in select(argv[1:]):
         src = (ROOT / "store" / "assets" / game.slug / "v1" / "screenshots" / "framed" if brand
                else Path(os.environ["STORE_OUT"]) / game.slug / "shots" / "apple")
         shots = sorted(src.glob("*.png"))
         if not shots:
+            failed += 1
             print(game.slug, "FAIL no screenshots in", src, flush=True)
             continue
         try:
@@ -85,8 +89,9 @@ def main(argv: list[str]) -> int:
                 upload(set_id, png)
             print(game.slug, "uploaded", len(shots) - existing, flush=True)
         except (asc.AscError, OSError) as err:
+            failed += 1
             print(game.slug, "FAIL", str(err)[:300], flush=True)
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

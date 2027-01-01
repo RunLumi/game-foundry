@@ -1,748 +1,793 @@
 extends Control
-## Cage Hearth: standalone Godot 4.7.2 player scene; no account or timer.
+## Cage Hearth: fill the grid so that no number repeats in a row or column and every cage makes its
+## clue. One screen: ten tiles for the ten boards around this one, the board, two lines of text, the
+## numbers, the tools. Rules live in rules.gd and logic.gd, the boards in boards.gd, the drawing in
+## kiln.gd and glaze.gd, sheets in sheets.gd.
+
 const SafeArea = preload("res://scripts/safe_area.gd")
+const SafeFile = preload("res://scripts/safe_file.gd")
 const Feedback = preload("res://scripts/feedback.gd")
-const Factory = preload("res://scripts/level_factory.gd")
+const Display = preload("res://scripts/display.gd")
+const Boards = preload("res://scripts/boards.gd")
 const Rules = preload("res://scripts/rules.gd")
 const Progress = preload("res://scripts/progress.gd")
 const Motion = preload("res://scripts/motion.gd")
+const Says = preload("res://scripts/says.gd")
 const Hints = preload("res://scripts/hints.gd")
 const HintLog = preload("res://scripts/hint_log.gd")
 const Daily = preload("res://scripts/daily.gd")
-const Milestones = preload("res://scripts/milestones.gd")
 const DailyBoard = preload("res://scripts/daily_board.gd")
-const Chapters = preload("res://scripts/chapters.gd")
-const CageArt = preload("res://scripts/cage_art.gd")
-const HearthWall = preload("res://scripts/hearth_wall.gd")
-const SETTINGS_PATH: String = "user://settings.json"
-const PAPER = Color("#FBF5EC")
-const CAGE_EMBER = Color("#F3CDB0")
-const CAGE_TERRACOTTA = Color("#E6A886")
-const CAGE_SANDSTONE = Color("#C0956A")
-const INK = Color("#4A1E14")
-const INK_MUTED = Color("#7A5246")
-const ACCENT = Color("#A8401E")
-const PALE = Color("#F3E4D6")
-const FIXED = Color("#E8D2BE")
-const WHITE = Color("#FFFFFF")
-const SUCCESS = Color("#2E6B45")
-const ERROR = Color("#A31F1F")
-const FOCUS = Color("#4A1E14")
-const BORDER = Color("#C9B3A4")
-const SELECTED = Color("#FFF6DC")
-const SEAL_GLOW = Color("#FFEBB0")
+const Milestones = preload("res://scripts/milestones.gd")
+const I18n = preload("res://scripts/i18n.gd")
+const Keys = preload("res://scripts/keys.gd")
+const Trail = preload("res://scripts/trail.gd")
+const Kiln = preload("res://scripts/kiln.gd")
+const Sheets = preload("res://scripts/sheets.gd")
+const Look = preload("res://scripts/fonts.gd")
+const P = preload("res://scripts/palette.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
+const Qa = preload("res://scripts/qa.gd")
 
+const TITLE := "Cage Hearth"
+const SETTINGS_PATH := "user://settings.json"
+const MAX_WIDTH := 600.0
+const LINE_PX := 17  # the lines under the board, before Larger text
+const LEAST_SQUARE := 44.0
+const HISTORY_LIMIT := 400
+const RELEASE := 10  # the build number in export_presets.cfg
+const REST_S := 2.0  # quiet seconds after a finished board before a review may be asked for
+
+## The board on the screen: one of the books, or today's board in a state of its own.
 var state: Dictionary = {}
-var level: Dictionary = {}
-var selected: int = -1
-## Undo steps, newest last: each is {"entries": squares, "selected": square index}.
-var history: Array = []
-var cells: Array = []
-var arts: Array = []
-## The saved journey while today's board is open (empty otherwise). The journey is
-## never written while a daily board is open, so the daily board cannot move it.
+## The books while today's board is open, otherwise empty. Today's board never changes them.
 var journey_state: Dictionary = {}
-## Milestone line for the latest journey solve, added to the solve message once.
-var solve_note: String = ""
-var grid: GridContainer
-var heading: Label
-var chapter_label: Label
-var progress_label: Label
-var feedback: Label
-var undo_button: Button
-var prev_button: Button
-var next_button: Button
-var daily_button: Button
-var daily_label: Label
-var wall_label: Label
-var wall: Control
-var reduce_toggle: CheckButton
-var hint_button: Button
+var daily_date := ""  # the day of the open daily board; it stays that day when midnight passes
+var level: Dictionary = {}
+var solution: Array = []
+var history: Array = []  # steps back: [numbers, notes, chosen square]
+var kiln: Kiln
+var page_scroll: ScrollContainer
 var motion := Motion.new()
+var sheets: Sheets
+var lang := ""
+var show_sets := true
+var noting := false
+var f_display: Font
+var f_ui: Font
+var f_ui_bold: Font
+
+var title_label: Label
+var round_label: Label
+var trail: Trail
+var status_label: Label
+var undo_button: Keys.IconKey
+var notes_button: Keys.IconKey
+var erase_button: Keys.IconKey
+var hint_button: Keys.IconKey
+var help_button: Button
+var menu_button: Keys.IconKey
+var next_button: Button
+var number_row: HBoxContainer
+var number_keys: Array[Button] = []
+
+var _margin: MarginContainer
+var _line := ""  # what the lines under the board have to say, whole
+var _thoughts: Array = []  # the hint being shown, thought by thought
+var _thought := -1
+var _why := PackedStringArray()
+var _solve_note := ""
+var _notes_said: Dictionary = {}  # badge lines of this session, by board
+var _histories: Dictionary = {}  # steps back for every board of this session
+var _counted := false  # this solve of the open board was already counted
+var _review := ReviewBridge.new()
+
 
 func _ready() -> void:
-    motion.watch_buttons(self)
-    state = Progress.load_saved()
-    motion.reduced_motion = _load_reduced_motion()
-    var link: int = _linked_level()
-    if link >= 0:
-        Progress.set_level(state, link)
-    _build_ui()
-    _load_level()
-    if DailyBoard.was_open(Daily.today()):
-        _enter_daily()
+	motion.watch_buttons(self)
+	Display.load_settings()
+	state = Progress.load_saved()
+	_read_settings()
+	I18n.apply(lang)
+	_review.load_state()
+	_build_view()
+	_load_board()
+	if DailyBoard.was_open(Daily.today()):
+		open_daily()
 
-func _linked_level() -> int:
-    if not OS.has_feature("web"):
-        return -1
-    var value: Variant = JavaScriptBridge.eval("window.location.search", true)
-    if typeof(value) != TYPE_STRING:
-        return -1
-    for part in str(value).trim_prefix("?").split("&"):
-        var pair: PackedStringArray = part.split("=")
-        if pair.size() == 2 and pair[0] == "level" and pair[1].is_valid_int():
-            var result: int = int(pair[1]) - 1
-            if result >= 0 and result < Factory.COUNT:
-                return result
-    return -1
 
-func _load_reduced_motion() -> bool:
-    if not FileAccess.file_exists(SETTINGS_PATH):
-        return false
-    var file := FileAccess.open(SETTINGS_PATH, FileAccess.READ)
-    if file == null:
-        return false
-    var parser := JSON.new()
-    if parser.parse(file.get_as_text()) != OK or typeof(parser.data) != TYPE_DICTIONARY:
-        return false
-    var value: Variant = parser.data.get("reduced_motion", false)
-    return typeof(value) == TYPE_BOOL and value
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if sheets != null and sheets.is_open():
+			sheets.back()
+		elif in_daily():
+			close_daily()
+		else:
+			get_tree().quit()
 
-func _set_reduced_motion(on: bool) -> void:
-    motion.reduced_motion = on
-    if reduce_toggle != null:
-        reduce_toggle.set_pressed_no_signal(on)
-    var file := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
-    if file == null:
-        push_warning("Cage Hearth could not save the motion setting.")
-        return
-    file.store_string(JSON.stringify({"reduced_motion": on}))
-    file.close()
 
-func _label(value: String, size_px: int, color: Color = INK, centered: bool = false) -> Label:
-    var item := Label.new()
-    item.text = value
-    item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-    item.add_theme_color_override("font_color", color)
-    item.add_theme_color_override("font_focus_color", color)
-    item.add_theme_color_override("font_hover_pressed_color", color)
-    item.add_theme_font_size_override("font_size", size_px)
-    if centered:
-        item.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-        item.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-    return item
+# ── settings ────────────────────────────────────────────────────────────────
+## user://settings.json {"reduced_motion", "show_sets": bool, "lang": String}, apart from the progress.
+func _read_settings() -> void:
+	if not FileAccess.file_exists(SETTINGS_PATH):
+		return
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(SETTINGS_PATH)) != OK or typeof(json.data) != TYPE_DICTIONARY:
+		return
+	var data: Dictionary = json.data
+	motion.reduced_motion = typeof(data.get("reduced_motion")) == TYPE_BOOL and data["reduced_motion"]
+	show_sets = data["show_sets"] if typeof(data.get("show_sets")) == TYPE_BOOL else true
+	lang = I18n.saved(data.get("lang", ""))
 
-func _box(fill: Color, border: Color, border_width: int, raised: bool) -> StyleBoxFlat:
-    var box := StyleBoxFlat.new()
-    box.bg_color = fill
-    box.border_color = border
-    box.set_border_width_all(border_width)
-    box.set_corner_radius_all(12)
-    if raised:
-        box.shadow_color = Color(INK, 0.14)
-        box.shadow_size = 2
-        box.shadow_offset = Vector2(0, 1)
-    return box
 
-func _focus_box() -> StyleBoxFlat:
-    var box := StyleBoxFlat.new()
-    box.bg_color = Color.TRANSPARENT
-    box.border_color = FOCUS
-    box.set_border_width_all(3)
-    box.set_corner_radius_all(12)
-    return box
+func _write_settings() -> void:
+	if not SafeFile.write_text(SETTINGS_PATH, JSON.stringify({"reduced_motion": motion.reduced_motion,
+			"show_sets": show_sets, "lang": lang})):
+		push_warning(TITLE + ": settings could not be saved.")
 
-func _set_font_colors(item: Control, normal: Color, muted: Color) -> void:
-    for mode in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color",
-            "font_hover_pressed_color"]:
-        item.add_theme_color_override(mode, normal)
-    item.add_theme_color_override("font_disabled_color", muted)
 
-func _style_button(item: Button, background: Color, foreground: Color, primary: bool = false) -> void:
-    var border: Color = ACCENT if primary else BORDER
-    var hover: Color = ACCENT.lightened(0.06) if primary else background.darkened(0.05)
-    var pressed: Color = ACCENT.darkened(0.08) if primary else background.darkened(0.10)
-    var disabled_fill: Color = PALE if primary else PAPER
-    item.add_theme_stylebox_override("normal", _box(background, border, 1, true))
-    item.add_theme_stylebox_override("hover", _box(hover, border, 1, true))
-    item.add_theme_stylebox_override("pressed", _box(pressed, border, 1, false))
-    item.add_theme_stylebox_override("disabled", _box(disabled_fill, BORDER, 1, false))
-    item.add_theme_stylebox_override("focus", _focus_box())
-    _set_font_colors(item, foreground, INK_MUTED)
+func set_reduced_motion(value: bool) -> void:
+	motion.reduced_motion = value
+	kiln.still = value
+	_write_settings()
 
-## Quiet controls: no fill at rest, so the keypad stays the only primary action. The
-## action row keeps a thin outline so each control still reads as a button; the
-## navigation row is text only.
-func _style_quiet(item: Button, bordered: bool) -> void:
-    var edge: Color = INK if bordered else Color(0, 0, 0, 0)
-    var width: int = 1 if bordered else 0
-    item.add_theme_stylebox_override("normal", _box(Color(0, 0, 0, 0), edge, width, false))
-    item.add_theme_stylebox_override("hover", _box(Color(INK, 0.06), edge, width, false))
-    item.add_theme_stylebox_override("pressed", _box(Color(INK, 0.12), edge, width, false))
-    item.add_theme_stylebox_override("disabled", _box(Color(0, 0, 0, 0), edge, width, false))
-    item.add_theme_stylebox_override("focus", _focus_box())
-    _set_font_colors(item, INK, INK_MUTED)
 
-## Undo is the one tonal utility button: a soft fill, the same 1 px ink edge as the
-## outlines, so it reads as the heavier of the four in grayscale too.
-func _style_tonal(item: Button) -> void:
-    item.add_theme_stylebox_override("normal", _box(FIXED, INK, 1, false))
-    item.add_theme_stylebox_override("hover", _box(FIXED.darkened(0.05), INK, 1, false))
-    item.add_theme_stylebox_override("pressed", _box(FIXED.darkened(0.10), INK, 1, false))
-    item.add_theme_stylebox_override("disabled", _box(Color(0, 0, 0, 0), INK, 1, false))
-    item.add_theme_stylebox_override("focus", _focus_box())
-    _set_font_colors(item, INK, INK_MUTED)
+func set_show_sets(value: bool) -> void:
+	show_sets = value
+	_refresh()
+	_write_settings()
 
-## Headline face: a serif with character, falling back to the system serif.
-func _make_headline_face() -> SystemFont:
-    var face := SystemFont.new()
-    face.font_names = PackedStringArray(["Georgia", "Noto Serif", "serif"]) # z4: not ui
-    face.font_weight = 600
-    return face
 
-func _flat_box(fill: Color) -> StyleBoxFlat:
-    var box := StyleBoxFlat.new()
-    box.bg_color = fill
-    box.set_corner_radius_all(0)
-    return box
+func set_language(code: String) -> void:
+	lang = code
+	I18n.apply(lang)
+	_notes_said = {}  # sentences in the old language
+	_write_settings()
 
-func _cell_box(fill: Color, border: Color, width: int) -> StyleBoxFlat:
-    var box := _flat_box(fill)
-    box.border_color = border
-    box.set_border_width_all(width)
-    return box
 
-## The cage outline is drawn by cage_art.gd on the cage's edge only. The cell's own box
-## records its state in its border colour: full ink for the selected square and its cage
-## mates, muted ink otherwise. A clashing square gets a 3 px error frame, a shape the
-## cage outline never makes, and is announced as clashing.
-func _style_cell(cell: Button, background: Color, border: Color, clashing: bool) -> void:
-    var width: int = 3 if clashing else 0
-    var color: Color = ERROR if clashing else border
-    cell.add_theme_stylebox_override("normal", _cell_box(background, color, width))
-    cell.add_theme_stylebox_override("hover", _cell_box(background.darkened(0.05), color, width))
-    cell.add_theme_stylebox_override("pressed", _cell_box(background.darkened(0.10), color, width))
-    cell.add_theme_stylebox_override("disabled", _cell_box(background, color, width))
-    cell.add_theme_stylebox_override("focus", _focus_box())
-    _set_font_colors(cell, INK, INK)
+## Builds the page again in the present language; the board and its history stay.
+func relocalize() -> void:
+	sheets.close_all()
+	for child in page_scroll.get_children():
+		page_scroll.remove_child(child)
+		child.queue_free()
+	_build_view()
+	_load_board()
 
-## Top, right, bottom, left: true where the neighbour is another cage or off the board.
-func _cage_edges(id: int, owners: Array) -> Array:
-    var row: int = int(id / 4)
-    var col: int = id % 4
-    var sides: Array = []
-    for near in [[row - 1, col], [row, col + 1], [row + 1, col], [row, col - 1]]:
-        var r: int = int(near[0])
-        var c: int = int(near[1])
-        var same: bool = r >= 0 and r < 4 and c >= 0 and c < 4 and owners[r * 4 + c] == owners[id]
-        sides.append(not same)
-    return sides
 
-func _cage_owners() -> Array:
-    var owners: Array = []
-    for id in range(16):
-        owners.append(level["cages"].find(_cage_at(id)))
-    return owners
+## Fonts for the present language; `with_names` adds every language's own name for the list.
+func font_fallbacks(with_names: bool = false) -> void:
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_display], with_names):
+		TranslationServer.set_locale("en")  # no font on this device draws the language: never blank text
+		I18n.attach_fallbacks([f_ui, f_ui_bold, f_display], with_names)
 
-func _button(text_value: String, callback: Callable, primary: bool = false) -> Button:
-    var button := Button.new()
-    button.text = text_value
-    button.accessibility_name = tr(text_value)
-    button.custom_minimum_size = Vector2(0, 54)
-    button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    button.add_theme_font_size_override("font_size", 17)
-    _style_button(button, ACCENT if primary else PALE, WHITE if primary else INK, primary)
-    button.pressed.connect(callback)
-    return button
 
-func _quiet_button(text_value: String, callback: Callable, bordered: bool) -> Button:
-    var button := Button.new()
-    button.text = text_value
-    button.accessibility_name = tr(text_value)
-    button.custom_minimum_size = Vector2(56, 48)
-    button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    button.add_theme_font_size_override("font_size", 17)
-    _style_quiet(button, bordered)
-    button.pressed.connect(callback)
-    return button
+## The game's name stays the same in every language.
+func localization_exempt() -> Array:
+	return [TITLE]
 
-func _row() -> HBoxContainer:
-    var row := HBoxContainer.new()
-    row.add_theme_constant_override("separation", 8)
-    return row
 
-func _flow() -> HFlowContainer:
-    var flow := HFlowContainer.new()
-    flow.add_theme_constant_override("h_separation", 18)
-    flow.add_theme_constant_override("v_separation", 4)
-    return flow
+# ── view ────────────────────────────────────────────────────────────────────
+func _build_view() -> void:
+	f_display = Look.display()
+	f_ui = Look.ui(500)
+	f_ui_bold = Look.ui(700)
+	font_fallbacks()
+	theme = Theme.new()
+	theme.default_font = f_ui_bold
+	theme.default_font_size = 17
+	var track := Keys.box(P.CLEAR)
+	track.content_margin_left = 4.0
+	track.content_margin_right = 4.0
+	theme.set_stylebox("scroll", "VScrollBar", track)
+	for item in ["grabber", "grabber_highlight", "grabber_pressed"]:
+		var grabber := Keys.box(P.EDGE, P.CLEAR, 0, 4)
+		grabber.content_margin_left = 4.0
+		grabber.content_margin_right = 4.0
+		theme.set_stylebox(item, "VScrollBar", grabber)
+	layout_direction = I18n.direction()
+	if page_scroll == null:
+		_build_frame()
+	var column := _build_column()
+	_build_header(column)
+	_build_board(column)
+	_build_keys(column)
+	Display.watch(self)
 
-func _build_ui() -> void:
-    var background := ColorRect.new()
-    background.color = PAPER
-    background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-    add_child(background)
-    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    var scroll := ScrollContainer.new()
-    scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER  # scrolls by touch; no permanent bar
-    add_child(scroll)
-    scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    SafeArea.attach(scroll)
-    (func() -> void: Feedback.attach_toggles(self)).call_deferred()
-    scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-    var margin := MarginContainer.new()
-    scroll.add_child(margin)
-    margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    for token in [["margin_left", 17], ["margin_right", 17], ["margin_top", 21], ["margin_bottom", 22]]:
-        margin.add_theme_constant_override(token[0], token[1])
-    var column := VBoxContainer.new()
-    column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    column.add_theme_constant_override("separation", 12)
-    margin.add_child(column)
-    column.add_child(_label("CAGE HEARTH / QUIET ARITHMETIC", 16, ACCENT))
-    var headline := _label("Numbers that belong together.", 27)
-    headline.add_theme_font_override("font", _make_headline_face())
-    column.add_child(headline)
-    column.add_child(_label("Fill 1–4 once per row and column. Each outlined cage must meet its addition, multiplication, subtraction or division clue.", 16))
-    heading = _label("", 16)
-    column.add_child(heading)
-    chapter_label = _label("", 16, INK_MUTED)
-    column.add_child(chapter_label)
-    var centered := CenterContainer.new()
-    centered.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    column.add_child(centered)
-    grid = GridContainer.new()
-    grid.columns = 4
-    grid.add_theme_constant_override("h_separation", 0)
-    grid.add_theme_constant_override("v_separation", 0)
-    centered.add_child(grid)
-    progress_label = _label("", 16)
-    column.add_child(progress_label)
-    feedback = _label("", 16)
-    column.add_child(feedback)
-    var pad := GridContainer.new()
-    pad.columns = 4
-    pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    pad.add_theme_constant_override("h_separation", 7)
-    pad.add_theme_constant_override("v_separation", 7)
-    column.add_child(pad)
-    for digit in range(1, 5):
-        pad.add_child(_button(str(digit), _enter.bind(digit), true))
-    # Four equal outlined buttons across the width, under the keypad's four columns.
-    var actions := GridContainer.new()
-    actions.columns = 4
-    actions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    actions.add_theme_constant_override("h_separation", 7)
-    actions.add_theme_constant_override("v_separation", 7)
-    undo_button = _quiet_button("Undo", _undo, true)
-    _style_tonal(undo_button)
-    var erase_button := _quiet_button("Erase", _enter.bind(0), true)
-    hint_button = _quiet_button("Hint", _hint, true)
-    hint_button.accessibility_description = tr("First press shows where to look. Press again to fill in one square.")
-    var restart_button := _quiet_button("Restart", _restart, true)
-    for item in [undo_button, erase_button, hint_button, restart_button]:
-        item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        actions.add_child(item)
-    column.add_child(actions)
-    var navigation := _flow()
-    prev_button = _quiet_button("Previous", _previous, false)
-    next_button = _quiet_button("Next puzzle", _next, false)
-    daily_button = _quiet_button("Today's board", _toggle_daily, false)
-    daily_button.accessibility_description = tr("Plays the same board as everyone today. Does not change your progress.")
-    for item in [prev_button, next_button, daily_button]:
-        item.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-        navigation.add_child(item)
-    column.add_child(navigation)
-    daily_label = _label("", 16, INK_MUTED)
-    column.add_child(daily_label)
-    wall_label = _label("", 16, INK_MUTED)
-    column.add_child(wall_label)
-    wall = HearthWall.new()
-    column.add_child(wall)
-    reduce_toggle = CheckButton.new()
-    reduce_toggle.text = "Reduce motion"
-    reduce_toggle.accessibility_name = tr("Reduce motion")
-    reduce_toggle.custom_minimum_size = Vector2(0, 48)
-    reduce_toggle.add_theme_font_size_override("font_size", 16)
-    _set_font_colors(reduce_toggle, INK, INK_MUTED)
-    reduce_toggle.add_theme_stylebox_override("focus", _focus_box())
-    reduce_toggle.set_pressed_no_signal(motion.reduced_motion)
-    reduce_toggle.toggled.connect(_set_reduced_motion)
-    column.add_child(reduce_toggle)
-    column.add_child(_button("Copy this challenge", _share))
-    column.add_child(_label("Outlined cages are groups. A target such as 6× means multiply the values; 2÷ means divide the larger by the smaller. No timer or forced assistance.", 16, INK_MUTED))
 
-func _clue(label: String) -> Label:
-    var item := _label(label, 18, INK, true)
-    item.custom_minimum_size = Vector2(75, 75)
-    return item
+## What stays for the life of the scene: the page color, the scrolling frame and the sheet layer.
+func _build_frame() -> void:
+	var page := ColorRect.new()
+	page.color = P.PAGE
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(page)
+	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	page_scroll = ScrollContainer.new()
+	page_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	page_scroll.resized.connect(_fit_column)
+	sheets = Sheets.new(self)
+	sheets.sheet_layer = Control.new()
+	sheets.sheet_layer.name = "SheetLayer"
+	sheets.sheet_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for layer in [page_scroll, sheets.sheet_layer]:
+		add_child(layer)
+		layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		SafeArea.attach(layer)
 
-func _add_cell(index: int) -> void:
-    var cell := Button.new()
-    cell.custom_minimum_size = Vector2(75, 75)
-    cell.focus_mode = Control.FOCUS_ALL
-    cell.add_theme_font_size_override("font_size", 22)
-    cell.pressed.connect(_select.bind(index))
-    cell.draw.connect(_draw_blank.bind(cell))
-    var art := CageArt.new()
-    art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    cell.add_child(art)
-    arts.append(art)
-    grid.add_child(cell)
-    cells.append(cell)
-    if selected < 0 and int(Rules.blank(level)[index]) == 0:
-        selected = index
 
-func _load_level() -> void:
-    level = Factory.make(int(state["level"]))
-    selected = -1
-    solve_note = ""
-    history.clear()
-    HintLog.reset_pending()
-    for child in grid.get_children():
-        grid.remove_child(child)
-        child.queue_free()
-    cells.clear()
-    arts.clear()
-    for index in range(16):
-        _add_cell(index)
+## A column that fills the safe area, at most MAX_WIDTH wide. It scrolls only when a small window
+## with larger text leaves no room.
+func _build_column() -> VBoxContainer:
+	_margin = MarginContainer.new()
+	_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_margin.add_theme_constant_override("margin_top", 8)
+	_margin.add_theme_constant_override("margin_bottom", 10)
+	page_scroll.add_child(_margin)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 6)
+	_margin.add_child(column)
+	_fit_column()
+	return column
 
-    _refresh()
-    motion.stagger_in(cells)
 
-func _select(index: int) -> void:
-    if int(Rules.blank(level)[index]) != 0:
-        return
-    selected = index
-    motion.press(cells[index])
-    _refresh()
+func _fit_column() -> void:
+	if not is_instance_valid(_margin):
+		return
+	var side := int(maxf(10.0, (page_scroll.size.x - MAX_WIDTH) * 0.5))
+	_margin.add_theme_constant_override("margin_left", side)
+	_margin.add_theme_constant_override("margin_right", side)
+	fit_board.call_deferred()
 
-func _enter(digit: int) -> void:
-    if selected < 0:
-        return
-    _set_entry(selected, digit)
 
-## One place for every change to a square, so a tap and a hint reveal share undo and feedback.
-func _set_entry(index: int, digit: int) -> void:
-    if int(state["entries"][index]) == digit:
-        return
-    var conflict_before: bool = Rules.has_conflict(level, state["entries"])
-    var solved_before: bool = Rules.complete(level, state["entries"])
-    var done_before: Array = _done_cages()
-    _push_history()
-    if not Progress.update(state, index, digit):
-        history.pop_back()
-        return
-    if _in_daily():
-        state["unlocked"] = journey_state["unlocked"]   # a daily board never unlocks journey boards
-    if not solved_before and Rules.complete(level, state["entries"]):
-        _on_solved()
-    _save()
-    _refresh()
-    motion.pop(cells[index])
-    _entry_motion(index, conflict_before, solved_before, done_before)
+## The board is as large as the width and the free height allow, never with squares below 44.
+func fit_board() -> void:
+	if not is_instance_valid(kiln) or kiln.level.is_empty() or not kiln.is_inside_tree():
+		return
+	_fit_line()
+	var px := roundi(LINE_PX * (Display.LARGE_SCALE if Display.large_text else 1.0))
+	# Two lines of text always have their place, so a message never moves the board.
+	status_label.custom_minimum_size.y = ceilf(minf(status_label.get_theme_font("font").get_height(px) * 2.0 + 3.0, px * 3.0))
+	# In a tall script on a small phone the row of ten gives its place to the board and the keys.
+	trail.visible = true
+	if _margin.get_combined_minimum_size().y - kiln.custom_minimum_size.y + LEAST_SQUARE * float(level["size"]) + 8.0 > page_scroll.size.y:
+		trail.visible = false
+	var others := _margin.get_combined_minimum_size().y - kiln.custom_minimum_size.y
+	var width := minf(page_scroll.size.x - 20.0, MAX_WIDTH)
+	var least := LEAST_SQUARE * float(level["size"]) + 8.0
+	kiln.custom_minimum_size.y = maxf(minf(least, width), floorf(minf(width, page_scroll.size.y - others)))
 
-## Records a solve once: a daily board counts toward the streak, a journey board
-## toward the badges. Neither changes the other or the journey's unlocked boards.
-func _on_solved() -> void:
-    solve_note = ""
-    if _in_daily():
-        Daily.record_solve(Daily.today())
-    else:
-        var board_number: int = int(state["level"]) + 1
-        var line: String = Milestones.record(str(int(state["level"])), Factory.COUNT)
-        if Chapters.is_last_in_chapter(board_number, Factory.COUNT):
-            var done: String = tr("Chapter complete: %s.") % Chapters.name_of(board_number)
-            line = done if line == "" else line + " " + done
-        solve_note = line
 
-## Visual feedback only: runs after the state has already changed.
-func _entry_motion(index: int, conflict_before: bool, solved_before: bool, done_before: Array) -> void:
-    var entries: Array = state["entries"]
-    if Rules.complete(level, entries):
-        if not solved_before:
-            motion.sweep(cells)
-            motion.celebrate(self, grid.get_global_rect().get_center(), [ACCENT, SUCCESS, PAPER])
-        return
-    for i in range(level["cages"].size()):
-        if not done_before.has(i) and Rules.cage_done(level["cages"][i], entries):
-            motion.sweep(_cage_cells(level["cages"][i]), SEAL_GLOW)
-    if not conflict_before and Rules.has_conflict(level, entries):
-        motion.shake(cells[index])
+func _build_header(column: VBoxContainer) -> void:
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 8)
+	column.add_child(header)
+	title_label = Keys.label(header, TITLE, f_display, 27, P.EMBER)
+	title_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var help := Keys.icon("help", I18n.t("Help"), func() -> void: sheets.open_help(help_button))
+	help.text = "?"
+	help.add_theme_font_size_override("font_size", 24)
+	help_button = help
+	menu_button = Keys.icon("menu", I18n.t("Menu"), func() -> void: sheets.open_menu())
+	for key in [help_button, menu_button]:
+		key.custom_minimum_size = Vector2(48, 48)
+		key.add_theme_font_override("font", Look.ui(700))  # without the tall fallback fonts
+		key.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		header.add_child(key)
+	round_label = Keys.label(column, "", f_ui_bold, 17, P.MUTED)
+	trail = Trail.new()
+	trail.name = "Trail"
+	trail.custom_minimum_size = Vector2(0, 44)
+	trail.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	for item in ["normal", "hover", "pressed", "disabled"]:
+		trail.add_theme_stylebox_override(item, StyleBoxEmpty.new())
+	trail.add_theme_stylebox_override("focus", Keys.box(P.CLEAR, P.INK, 3))
+	trail.pressed.connect(func() -> void: sheets.open_books(trail))
+	column.add_child(trail)
 
-func _done_cages() -> Array:
-    var done: Array = []
-    for i in range(level["cages"].size()):
-        if Rules.cage_done(level["cages"][i], state["entries"]):
-            done.append(i)
-    return done
 
-func _cage_cells(cage: Dictionary) -> Array:
-    var out: Array = []
-    for id in cage["cells"]:
-        out.append(cells[int(id)])
-    return out
+func _build_board(column: VBoxContainer) -> void:
+	kiln = Kiln.new()
+	kiln.name = "Kiln"
+	kiln.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	kiln.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	kiln.font = Look.figures()
+	kiln.still = motion.reduced_motion
+	kiln.chosen.connect(_choose)
+	column.add_child(kiln)
+	status_label = Keys.label(column, "", f_ui, LINE_PX, P.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	status_label.name = "Status"
+	status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	status_label.accessibility_live = AccessibilityServer.LIVE_POLITE  # hints and warnings are read aloud
 
-## Nudge first (highlight the cage, or point at a wrong digit); a second press on the
-## same board fills in one square through _set_entry, so Undo works on it.
-func _hint() -> void:
-    var index: int = int(state["level"])
-    var hint: Dictionary = Hints.next_hint(level, state["entries"], Factory.reference_solution(index))
-    var action: String = HintLog.step(_level_key(), str(state["entries"]), hint)
-    if action == "reveal":
-        var cell_index: int = int(hint["cells"][0])
-        selected = cell_index
-        _set_entry(cell_index, int(hint["value"]))
-        if not Rules.complete(level, state["entries"]):
-            feedback.text = str(hint["reveal_text"])
-            feedback.add_theme_color_override("font_color", INK)
-            feedback.add_theme_color_override("font_focus_color", INK)
-            feedback.add_theme_color_override("font_hover_pressed_color", INK)
-        cells[cell_index].grab_focus()
-        return
-    if action == "mistake":
-        selected = int(hint["cells"][0])
-        _refresh()
-        motion.pulse(cells[selected], 0.08)
-        cells[selected].grab_focus()
-    elif action == "nudge":
-        for i in hint["area"]:
-            motion.pulse(cells[int(i)], 0.08)
-    Feedback.play("tap", self)
-    feedback.text = str(hint["text"])
-    feedback.add_theme_color_override("font_color", INK)
-    feedback.add_theme_color_override("font_focus_color", INK)
-    feedback.add_theme_color_override("font_hover_pressed_color", INK)
 
-## One undo step: the squares and the selected square before the change.
-func _push_history() -> void:
-    history.append({"entries": state["entries"].duplicate(), "selected": selected})
-    if history.size() > 50:
-        history.pop_front()
+func _build_keys(column: VBoxContainer) -> void:
+	number_row = HBoxContainer.new()
+	number_row.name = "NumberRow"
+	number_row.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	number_row.add_theme_constant_override("separation", 6)
+	column.add_child(number_row)
+	number_keys = []
+	for d in range(1, Rules.LARGEST + 1):
+		var key := Keys.wide(str(d), enter.bind(d), "plain", false, 26)
+		key.name = "Number%d" % d
+		key.autowrap_mode = TextServer.AUTOWRAP_OFF
+		key.custom_minimum_size = Vector2(44, 56)
+		key.add_theme_font_override("font", Look.ui(700))
+		for item in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+			var box: StyleBoxFlat = key.get_theme_stylebox(item).duplicate()
+			box.content_margin_left = 2.0
+			box.content_margin_right = 2.0
+			if item != "disabled":
+				box.border_width_bottom = 4
+			key.add_theme_stylebox_override(item, box)
+		number_row.add_child(key)
+		number_keys.append(key)
+	var row := HBoxContainer.new()
+	row.name = "ToolRow"
+	row.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	row.add_theme_constant_override("separation", 8)
+	column.add_child(row)
+	undo_button = Keys.icon("undo", I18n.t("Undo"), _undo)
+	notes_button = Keys.icon("notes", I18n.t("Notes"), _toggle_notes)
+	erase_button = Keys.icon("erase", I18n.t("Erase"), func() -> void: enter(0))
+	hint_button = Keys.icon("hint", I18n.t("Hint"), _hint)
+	hint_button.accessibility_description = I18n.t("Shows where to look and why. Press again for the next thought; the last one fills in the number.")
+	next_button = Keys.wide("", _next, "primary", false, 22)
+	next_button.custom_minimum_size.y = 56
+	next_button.size_flags_stretch_ratio = 3.0
+	for key in [undo_button, notes_button, erase_button, hint_button, next_button]:
+		key.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(key)
 
-func _has_entries() -> bool:
-    for value in state["entries"]:
-        if int(value) != 0:
-            return true
-    return false
+
+# ── the board ───────────────────────────────────────────────────────────────
+func _load_board() -> void:
+	level = Boards.make(int(state["level"]))
+	solution = Boards.solution(int(state["level"]))
+	history = _histories.get_or_add(_level_key(), [])
+	if history.is_empty() and not can_restart():
+		_set_hints(0)  # a new round
+	_counted = is_solved()
+	_solve_note = str(_notes_said.get(_level_key(), ""))
+	_forget_hint()
+	kiln.solved = is_solved()
+	kiln.open(level, state["entries"], state["notes"])
+	_refresh()
+	fit_board.call_deferred()
+
+
+func is_solved() -> bool:
+	return Rules.complete(level, state["entries"])
+
+
+func can_restart() -> bool:
+	var blank := Rules.blank(level)
+	return state["entries"] != blank or state["notes"] != blank
+
+
+func _choose(cell: int) -> void:
+	if is_solved():
+		return
+	kiln.selected = cell
+	var why := _why
+	_forget_hint()
+	_why = why  # the "?" sheet keeps it until the board changes
+	Feedback.play("tap", self)
+	_refresh()
+
+
+## A number key: the number goes into the chosen square, a second press takes it out; with notes on
+## it is pencilled in small. 0 clears the square.
+func enter(value: int) -> void:
+	var cell := kiln.selected
+	if is_solved():
+		return
+	if cell < 0:
+		_say(I18n.t("Tap a square first."))
+		return
+	var entries: Array = state["entries"].duplicate()
+	var notes: Array = state["notes"].duplicate()
+	if value == 0:
+		entries[cell] = 0
+		notes[cell] = 0
+	elif noting:
+		if int(entries[cell]) > 0:
+			return
+		notes[cell] = int(notes[cell]) ^ (1 << (value - 1))
+	else:
+		entries[cell] = 0 if int(entries[cell]) == value else value
+		if entries[cell]:
+			notes = _tidy(notes, cell, value)
+	change(entries, notes)
+
+
+## The notes after a number went down: none left in its square, the number gone from its lines.
+func _tidy(notes: Array, cell: int, value: int) -> Array:
+	var n: int = level["size"]
+	var out := notes.duplicate()
+	out[cell] = 0
+	for other in out.size():
+		if Rules.same_line(other, cell, n):
+			out[other] = int(out[other]) & ~(1 << (value - 1))
+	return out
+
+
+## One change that can be undone.
+func change(entries: Array, notes: Array) -> void:
+	if entries == state["entries"] and notes == state["notes"]:
+		return
+	var before: Array = state["entries"]
+	var was_solved := is_solved()
+	_forget_hint()
+	_remember()
+	state = Progress.with_board(state, entries, notes)
+	var solved := is_solved()
+	if solved and not was_solved:
+		_record_solve()
+	_save()
+	kiln.solved = solved
+	var had_faults := kiln.has_faults()
+	var fired := kiln.show_entries(entries, notes)
+	_refresh()
+	if solved and not was_solved:
+		motion.celebrate(self, kiln.get_global_rect().get_center(), P.GLAZES)
+		next_button.grab_focus(true)  # for the keyboard; no ring until a key is used
+		get_tree().create_timer(REST_S).timeout.connect(_at_rest)
+	elif kiln.has_faults() and not had_faults:
+		Feedback.play("error", self)
+	elif fired > 0:
+		Feedback.play("chime", self)
+	else:
+		Feedback.play("tap" if entries == before else "place", self)
+
+
+func _remember() -> void:
+	history.append([state["entries"], state["notes"], kiln.selected, HintLog.used(_level_key())])
+	if history.size() > HISTORY_LIMIT:
+		history.pop_front()
+
+
+## Today's board counts for its day, a board of the books for the badges.
+func _record_solve() -> void:
+	if not _counted:  # taking back the last number and setting it again is no second round
+		_review.record_completion(_review.completions() + 1)
+	_counted = true
+	if in_daily():
+		Daily.record_solve(daily_date)
+		return
+	var note := Milestones.record(str(int(state["level"])), Boards.COUNT)
+	if note != "":
+		_notes_said[_level_key()] = note
+	_solve_note = str(_notes_said.get(_level_key(), ""))
+
+
+## Asks only while a finished, saved board is on the page and nothing else is open.
+func _at_rest() -> void:
+	_review.maybe_request_review(RELEASE, is_solved() and not sheets.is_open())
+
 
 func _undo() -> void:
-    if history.is_empty():
-        return
-    var item: Dictionary = history.pop_back()
-    state["entries"] = item["entries"]
-    selected = int(item["selected"])
-    HintLog.reset_pending()
-    _save()
-    _refresh()
+	if history.is_empty():
+		return
+	var step: Array = history.pop_back()
+	if not can_restart():
+		_set_hints(step[3])  # back in the round before "Start again"
+	_replace(step[0], step[1], step[2])
 
-## Clearing the board is one undoable step, so an accidental Restart can be undone.
-## A board that is already empty has nothing to clear and adds no step.
+
+## Starting again can itself be undone.
 func _restart() -> void:
-    if not _has_entries():
-        return
-    _push_history()
-    HintLog.reset_pending()
-    state["entries"] = Rules.blank(level)
-    _save()
-    _refresh()
-    motion.stagger_in(cells)
+	if not can_restart():
+		return
+	_remember()
+	_counted = false
+	_set_hints(0)
+	_replace(Rules.blank(level), Rules.blank(level), -1)
 
-func _next() -> void:
-    if _in_daily() or not Progress.can_advance(state):
-        return
-    Progress.set_level(state, int(state["level"]) + 1)
-    _save()
-    _load_level()
-    motion.slide_swap(grid, 1)
 
-func _previous() -> void:
-    if _in_daily() or int(state["level"]) <= 0:
-        return
-    Progress.set_level(state, int(state["level"]) - 1)
-    _save()
-    _load_level()
-    motion.slide_swap(grid, -1)
+func _replace(entries: Array, notes: Array, chosen: int) -> void:
+	_forget_hint()
+	state = Progress.with_board(state, entries, notes)
+	_save()
+	kiln.solved = is_solved()
+	kiln.selected = chosen
+	kiln.show_entries(entries, notes)
+	Feedback.play("tap", self)
+	_refresh()
 
-## Board content on screen that is not UI text: the board name in the heading.
-func localization_exempt() -> Array:
-    var board_name: String = str(level.get("name", ""))
-    return [] if board_name == "" else [board_name]
 
-func _cage_at(id: int) -> Dictionary:
-    for cage in level.get("cages", []):
-        if cage["cells"].has(id):
-            return cage
-    return {}
+## "Solved with 2 hints" counts this round only.
+func _set_hints(number: int) -> void:
+	if HintLog.used(_level_key()) != number:
+		HintLog._counts[_level_key()] = number
+		HintLog._save()
 
-func _refresh() -> void:
-    if _in_daily():
-        heading.text = tr("TODAY'S BOARD  •  %s") % str(level["name"])
-    else:
-        heading.text = tr("PUZZLE %d OF %d  •  %s") % [
-            int(state["level"]) + 1, Factory.COUNT, str(level["name"])]
-    var owners: Array = _cage_owners()
-    var clash: Dictionary = {}
-    for found in Rules.problems(level, state["entries"]):
-        for id in found["cells"]:
-            # Only squares holding a number are marked; an empty square is never "wrong".
-            if int(state["entries"][int(id)]) != 0:
-                clash[int(id)] = true
-    # Squares of the selected square's cage, which the other squares of that cage mark.
-    var focus_cells: Array = _cage_at(selected).get("cells", []) if selected >= 0 else []
-    var filled: int = 0
-    for id in range(16):
-        var cell: Button = cells[id]
-        var digit: int = int(state["entries"][id])
-        var fixed: bool = int(Rules.blank(level)[id]) != 0
-        if digit > 0:
-            filled += 1
-        cell.disabled = fixed
-        var background: Color = PALE if fixed else WHITE
-        var caption: String = ""
-        var cage: Dictionary = _cage_at(id)
-        var anchor: int = 16
-        for member in cage["cells"]:
-            anchor = mini(anchor, int(member))
-        var palette: Array = [CAGE_EMBER, CAGE_TERRACOTTA, CAGE_SANDSTONE]
-        var serial: int = level["cages"].find(cage)
-        background = palette[serial % palette.size()]
-        if id == anchor:
-            caption = "%d%s" % [int(cage["target"]), str(cage["op"])]
 
-        if id == selected:
-            background = SELECTED if not fixed else FIXED
-        cell.text = str(digit) if digit > 0 else ""
-        cell.set_meta(&"blank", digit == 0)
-        cell.queue_redraw()
-        var clashing: bool = clash.has(id)
-        cell.accessibility_name = tr("Row %d, column %d, %s%s%s") % [
-            int(id / 4) + 1, id % 4 + 1,
-            str(digit) if digit > 0 else tr("empty"),
-            tr(", fixed clue") if fixed else "",
-            tr(", selected") if id == selected else ""] + (tr(", clashes") if clashing else "")
-        var cage_mate: bool = id != selected and focus_cells.has(id)
-        var description: String = tr("Cage target %d %s, %d cells") % [
-            int(cage["target"]), str(cage["op"]), cage["cells"].size()]
-        if Rules.cage_done(cage, state["entries"]):
-            description += tr(", met")
-        if cage_mate:
-            description += tr(", in the selected cage")
-        cell.accessibility_description = description
-        var in_focus: bool = id == selected or cage_mate
-        var line: Color = INK if in_focus else INK_MUTED
-        _style_cell(cell, background, line, clashing)
-        arts[id].show_cell(_cage_edges(id, owners), id == selected, caption, line, INK)
-    progress_label.text = tr("%d of 16 squares filled") % filled
-    feedback.text = Rules.status(level, state["entries"])
-    var solved: bool = Rules.complete(level, state["entries"])
-    if solved and HintLog.used(_level_key()) > 0:
-        feedback.text += " " + HintLog.solved_note(_level_key())
-    if solved and solve_note != "":
-        feedback.text += " " + solve_note
-    hint_button.disabled = solved
-    var status_color: Color = INK
-    if Rules.complete(level, state["entries"]):
-        status_color = SUCCESS
-    elif Rules.has_conflict(level, state["entries"]):
-        status_color = ERROR
-    feedback.add_theme_color_override("font_color", status_color)
-    feedback.add_theme_color_override("font_focus_color", status_color)
-    feedback.add_theme_color_override("font_hover_pressed_color", status_color)
-    undo_button.disabled = history.is_empty()
-    prev_button.disabled = _in_daily() or int(state["level"]) == 0
-    next_button.disabled = _in_daily() or not Progress.can_advance(state)
-    _refresh_meta()
-    _refresh_daily()
-    _refresh_wall()
+func _toggle_notes() -> void:
+	noting = not noting
+	_refresh()
 
-## Hearth wall: one tile per journey board. Daily boards are not journey tiles, so no tile is current then.
-func _refresh_wall() -> void:
-    var count: int = Factory.COUNT
-    var keys: Dictionary = HearthWall.solved_keys()
-    var current: int = -1 if _in_daily() else int(state["level"])
-    wall.set_tiles(HearthWall.tiles(keys, current, count))
-    wall_label.text = tr("Hearth wall: %d of %d tiles laid") % [mini(keys.size(), count), count]
-    wall.accessibility_name = wall_label.text
-    # The grid appears with the first laid tile; until then the count line alone is shown.
-    wall.visible = not keys.is_empty()
 
-## One muted meta line under the heading: the chapter (journey boards only), then the badges
-## earned and the next goal, joined by "  •  ".
-func _refresh_meta() -> void:
-    var parts: Array[String] = []
-    if not _in_daily():
-        parts.append(Chapters.line(int(state["level"]) + 1, Factory.COUNT))
-    for line in [Milestones.badges_text(Factory.COUNT), Milestones.next_text(Factory.COUNT)]:
-        if line != "":
-            parts.append(line)
-    chapter_label.text = "  •  ".join(parts)
+# ── hint ────────────────────────────────────────────────────────────────────
+## Each press shows the next thought; the press after the last one fills in the number.
+func _hint() -> void:
+	if is_solved():
+		return
+	if _thought < 0:
+		_thoughts = Hints.thoughts(level, state["entries"], solution)
+		_why = PackedStringArray()
+		if _thoughts.is_empty():
+			return
+	elif _thought == _thoughts.size() - 1:
+		_fill_in(_thoughts[-1])
+		return
+	_thought += 1
+	var thought: Dictionary = _thoughts[_thought]
+	_why.append(thought["text"])
+	kiln.selected = -1
+	kiln.hint_cells = thought["cells"]
+	kiln.hint_area = thought["area"]
+	Feedback.play("tap", self)
+	_refresh()
 
-func _refresh_daily() -> void:
-    var caption := "Back to my boards" if _in_daily() else "Today's board"
-    daily_button.text = caption
-    daily_button.accessibility_name = tr(caption)
-    daily_label.text = Daily.status_text(Daily.today())
 
-func _in_daily() -> bool:
-    return not journey_state.is_empty()
+func _fill_in(thought: Dictionary) -> void:
+	var why := _why
+	var cell: int = thought["cell"]
+	var value: int = thought["value"]
+	var entries: Array = state["entries"].duplicate()
+	entries[cell] = value
+	if value > 0:
+		HintLog.add(_level_key())
+	change(entries, _tidy(state["notes"], cell, value) if value > 0 else state["notes"])
+	if not is_solved():
+		kiln.selected = cell
+		_refresh()
+	_why = why
 
-## Hint bookkeeping key: the journey board number, or today's daily key.
+
+func _forget_hint() -> void:
+	_thoughts = []
+	_thought = -1
+	_why = PackedStringArray()
+	kiln.hint_cells = []
+	kiln.hint_area = []
+
+
+## The thoughts of the last hint, for the "?" sheet; "" when there was none.
+func why_text() -> String:
+	return "\n".join(_why)
+
+
+## Key for the hint count: the board of the books, or today's date.
 func _level_key() -> String:
-    if _in_daily():
-        return Daily.level_key(Daily.today())
-    return str(int(state["level"]))
+	return Daily.level_key(daily_date) if in_daily() else str(int(state["level"]))
 
-## Today's board: remember the journey, then play the shared daily board in a copy
-## of the state. Pressing the same button again returns to the journey board.
-func _toggle_daily() -> void:
-    if _in_daily():
-        _leave_daily()
-    else:
-        _enter_daily()
 
-func _enter_daily() -> void:
-    journey_state = state.duplicate(true)
-    state = state.duplicate(true)
-    var index: int = Daily.index_for(Daily.today(), Factory.COUNT)
-    Progress.set_level(state, index)
-    _resume_daily_entries(index)
-    DailyBoard.save(Daily.today(), true, state)
-    _load_level()
+# ── moving between boards ───────────────────────────────────────────────────
+func _next() -> void:
+	if in_daily():
+		close_daily()
+		return
+	var index := Progress.next_open(state, int(state["level"]))
+	if index < 0:
+		sheets.open_books(next_button)
+	else:
+		open_board(index)
 
-## Restores today's saved entries when they belong to today's board and pass validation.
-## The journey's unlocked count stays as it is.
-func _resume_daily_entries(index: int) -> void:
-    var saved: Dictionary = DailyBoard.state_for(Daily.today())
-    if saved.is_empty():
-        return
-    var checked: Dictionary = Progress.validated(saved)
-    if int(saved.get("level", -1)) != index or int(checked["level"]) != index:
-        return
-    state["entries"] = checked["entries"]
 
-func _leave_daily() -> void:
-    DailyBoard.save(Daily.today(), false, state)
-    state = journey_state
-    journey_state = {}
-    _load_level()
+## Opens any board of the books; an unfinished one keeps its numbers and notes.
+func open_board(index: int) -> void:
+	if in_daily():
+		close_daily()
+	if index < 0 or index >= Boards.COUNT or index == int(state["level"]):
+		return  # the board one is on keeps its numbers and its history
+	if is_solved():
+		_histories.erase(_level_key())  # opened again it is a new round, without the steps of the last one
+	var way := 1 if index >= int(state["level"]) else -1
+	state = Progress.with_level(state, index)
+	_save()
+	_load_board()
+	kiln.squares[0].grab_focus(true)  # for the keyboard: the Next key is gone
+	motion.slide_swap(kiln, way)
+
+
+func in_daily() -> bool:
+	return not journey_state.is_empty()
+
+
+func open_daily() -> void:
+	if in_daily():
+		return
+	journey_state = state
+	daily_date = Daily.today()
+	var index := Boards.day_index(daily_date)
+	state = Progress.open_at(index)
+	var saved: Dictionary = DailyBoard.state_for(daily_date)
+	if int(saved.get("level", -1)) == index:
+		var old := Progress.validated(saved, Boards.COUNT + Boards.DAY_COUNT - 1)
+		state = Progress.with_board(state, old["entries"], old["notes"])
+	_save()
+	_load_board()
+
+
+func close_daily() -> void:
+	if not in_daily():
+		return
+	DailyBoard.save(daily_date, false, state)
+	state = journey_state
+	journey_state = {}
+	_load_board()
+
 
 func _save() -> void:
-    var saved: Dictionary = journey_state if _in_daily() else state
-    if not Progress.save(saved):
-        push_warning("Cage Hearth could not save locally.")
-    if _in_daily():
-        DailyBoard.save(Daily.today(), true, state)
+	if in_daily():
+		if not DailyBoard.save(daily_date, true, state):
+			push_warning(TITLE + ": today's board could not be saved.")
+	elif not Progress.save(state):
+		push_warning(TITLE + ": progress could not be saved.")
 
-func _share() -> void:
-    var message: String = tr("Cage Hearth: can you solve puzzle %d?") % (int(state["level"]) + 1)
-    if OS.has_feature("web"):
-        var base: Variant = JavaScriptBridge.eval("window.location.origin + window.location.pathname", true)
-        if typeof(base) == TYPE_STRING and str(base).begins_with("http"):
-            message += "\n" + str(base) + "?level=" + str(int(state["level"]) + 1)
-    DisplayServer.clipboard_set(message)
-    feedback.text = tr("Challenge text prepared where browser clipboard access is allowed.")
 
-## An empty square shows a faint dot grid: blank paper, not unrendered text.
-func _draw_blank(cell: Button) -> void:
-    if not bool(cell.get_meta(&"blank", false)):
-        return
-    var tone := Color(INK.r, INK.g, INK.b, 0.3)
-    var step: float = 9.0
-    var y: float = step * 0.5
-    while y < cell.size.y:
-        var x: float = step * 0.5
-        while x < cell.size.x:
-            cell.draw_circle(Vector2(x, y), 1.0, tone)
-            x += step
-        y += step
+# ── what the page says ──────────────────────────────────────────────────────
+func _refresh() -> void:
+	var index := int(state["level"])
+	var solved := is_solved()
+	round_label.text = "%s · %s" % [I18n.t("Today's board"), day_kind(daily_date)] if in_daily() \
+		else "%s · %s" % [Boards.book_name(Boards.book_of(index)), I18n.t("Board %d") % Boards.number_of(index)]
+	trail.show_marks([] if in_daily() else _ten_marks(index), _first_of_ten(index), I18n.t("Books"))
+	trail.disabled = in_daily()
+	trail.focus_mode = Control.FOCUS_NONE if in_daily() else Control.FOCUS_ALL
+	if solved:
+		kiln.selected = -1
+	kiln.queue_redraw()
+	_say(_status_line(solved))
+	undo_button.disabled = history.is_empty()
+	hint_button.disabled = solved
+	erase_button.disabled = kiln.selected < 0 or int(state["entries"][kiln.selected]) + int(state["notes"][kiln.selected]) == 0
+	if notes_button.on != noting:
+		Keys.switch(notes_button, noting)
+	notes_button.accessibility_name = "%s: %s" % [I18n.t("Notes"), I18n.t("on") if noting else I18n.t("off")]
+	for key in [notes_button, erase_button, hint_button]:
+		key.visible = not solved
+	next_button.visible = solved
+	next_button.disabled = not solved
+	next_button.text = _next_text()
+	next_button.accessibility_name = next_button.text
+	for d in number_keys.size():
+		number_keys[d].visible = d < int(level["size"])
+		number_keys[d].disabled = solved
+	for key in [undo_button, notes_button, erase_button, hint_button]:
+		key.queue_redraw()
+	Says.name_squares(self)
+
+
+func _say(text: String) -> void:
+	_line = text
+	_fit_line()
+
+
+## Never more than two rows, so the board never moves. What is too long first loses the extra size
+## of Larger text, then everything after its first sentence, last the count of a hint: the board
+## shows the rest with rings, and the "?" sheet has it all. A screen reader always gets the whole line.
+func _fit_line() -> void:
+	status_label.accessibility_name = _line
+	var whole := _line
+	var first := Says.first_sentence(whole)
+	for words in [whole, first, first.trim_prefix("%d/%d · " % [_thought + 1, _thoughts.size()])]:
+		status_label.text = words
+		for px in range(roundi(LINE_PX * (Display.LARGE_SCALE if Display.large_text else 1.0)), LINE_PX - 1, -1):
+			if status_label.get_theme_font_size("font_size") != px:
+				status_label.add_theme_font_size_override("font_size", px)
+			if status_label.size.x < 60.0 or status_label.get_line_count() <= 2:
+				return
+
+
+## "Medium" to "Expert": how hard the board of a date is.
+func day_kind(date_key: String) -> String:
+	return Boards.book_name(Boards.DAY_BOOKS[Boards.weekday(date_key)])
+
+
+func _status_line(solved: bool) -> String:
+	if solved:
+		return _solved_line()
+	if _thought >= 0:
+		var text: String = _thoughts[_thought]["text"]
+		return text if _thoughts.size() == 1 else "%d/%d · %s" % [_thought + 1, _thoughts.size(), text]
+	var faults := Rules.problems(level, state["entries"])
+	if not faults.is_empty():
+		match faults[0]["kind"]:
+			"row":
+				return I18n.t("The number %d is twice in one row.") % faults[0]["digit"]
+			"column":
+				return I18n.t("The number %d is twice in one column.") % faults[0]["digit"]
+		return I18n.t("These numbers do not make %s.") % I18n.clue(faults[0]["label"])
+	var coach := _coach_line()
+	return coach if coach != "" else Says.sets(self)
+
+
+func _solved_line() -> String:
+	var hints := HintLog.solved_note(_level_key())
+	var first := Daily.status_text(daily_date) if in_daily() else (_solve_note if _solve_note != "" else I18n.t("Every cage is glazed."))
+	return " ".join(PackedStringArray([first, hints])).strip_edges()
+
+
+## On board 1 the page teaches while the hands play: each number brings the next sentence.
+func _coach_line() -> String:
+	if in_daily() or int(state["level"]) != 0 or Progress.is_done(state, 0):
+		return ""
+	match state["entries"].filter(func(v: int) -> bool: return v > 0).size():
+		0:
+			if kiln.selected < 0:
+				return I18n.t("Tap a square.")
+			return I18n.t("The clue %s: the numbers in this cage add up to %d.") % [I18n.clue(Rules.label(_chosen_cage())), int(_chosen_cage()["target"])]
+		1, 2, 3:
+			return I18n.t("No number may repeat in a row or a column.")
+		4, 5, 6:
+			return I18n.t("A cage that makes its clue is fired and shines.")
+	return ""
+
+
+func _chosen_cage() -> Dictionary:
+	return level["cages"][kiln.cage_at(kiln.selected)]
+
+
+func _next_text() -> String:
+	if in_daily():
+		return I18n.t("Back to the boards")
+	return I18n.t("Next") if Progress.next_open(state, int(state["level"])) >= 0 else I18n.t("Books")
+
+
+## "done", "begun" or "open", with "here_" in front of the board of the books one is on.
+func mark_of(index: int) -> String:
+	var journey: Dictionary = journey_state if in_daily() else state
+	var mark := "done" if Progress.is_done(journey, index) else ("begun" if Progress.is_begun(journey, index) else "open")
+	return "here_" + mark if index == int(journey["level"]) else mark
+
+
+func _first_of_ten(index: int) -> int:
+	var book: int = Boards.FIRST[Boards.book_of(index)]
+	return book + (index - book) / Boards.PER_PAGE * Boards.PER_PAGE
+
+
+func _ten_marks(index: int) -> Array:
+	return range(_first_of_ten(index), _first_of_ten(index) + Boards.PER_PAGE).map(mark_of)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if sheets.is_open():
+		if event.keycode == KEY_ESCAPE:
+			sheets.back()
+			get_viewport().set_input_as_handled()
+		return
+	var digit: int = event.keycode - KEY_0 if event.keycode >= KEY_1 and event.keycode <= KEY_7 else event.keycode - KEY_KP_0
+	if digit >= 1 and digit <= int(level["size"]):
+		_choose_focused()
+		enter(digit)
+	else:
+		match event.keycode:
+			KEY_BACKSPACE, KEY_DELETE:
+				_choose_focused()
+				enter(0)
+			KEY_Z:
+				_undo()
+			KEY_N:
+				_toggle_notes()
+			KEY_H:
+				_hint()
+			_:
+				return
+	get_viewport().set_input_as_handled()
+
+
+func _choose_focused() -> void:
+	var cell := kiln.squares.find(get_viewport().gui_get_focus_owner() as Button)
+	if cell >= 0 and not is_solved():
+		kiln.selected = cell
+
+
+## States for store pictures and checks (tools/qa_shot.gd); never called by the game.
+func qa_mode(mode: String) -> void:
+	Qa.show(self, mode)

@@ -65,19 +65,24 @@ def submit(app_id: str) -> str:
 def main(argv: list[str]) -> int:
     cancel = "--cancel" in argv
     argv = [a for a in argv if a != "--cancel"]
+    if not argv:
+        raise SystemExit(__doc__)
     apps = json.loads(Path(argv[0]).read_text())
+    failed = 0
     for game in select(argv[1:]):
         if cancel:
             try:
                 print(game.slug, cancel_pending(apps[game.slug]["apple_id"]), flush=True)
             except asc.AscError as err:
+                failed += 1
                 print(game.slug, "CANCEL FAIL", str(err)[:400], flush=True)
             continue
         try:
             print(game.slug, submit(apps[game.slug]["apple_id"]), flush=True)
         except asc.AscError as err:
+            failed += 1
             print(game.slug, "FAIL", str(err)[:600], flush=True)
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

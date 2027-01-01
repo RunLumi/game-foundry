@@ -1402,5 +1402,6 @@
     ["day+mid+rooms", "Every room is open"],
     ["dusk+room89done", "No ads, no timer, offline"],
     ["day+room148m3+bigtext", "Larger text built in"]
-  ]
+  ],
+  "cage-hearth": [["mid400", "Calcudoku, never a guess"], ["solved300", "Right cages shine in their glaze"], ["hint450", "Hints that tell you why"], ["books", "480 boards, all open"], ["notes330", "Notes that tidy themselves"], ["sets250", "See which numbers can fit"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]]
 }
