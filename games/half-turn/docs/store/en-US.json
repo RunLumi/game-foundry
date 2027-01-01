@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "game_slug": "half-turn",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Half Turn: Galaxies Puzzle",
+  "subtitle": "Spiral galaxies logic, no ads",
+  "promotional_text": "Every pin holds one paper, and every paper looks the same after half a turn. Tap a square and its twin fills in by itself. 180 boards, one answer each, no ads.",
+  "description": "Pin up paper until the cork is covered.\n\nHalf Turn is the logic puzzle known as Galaxies, Spiral Galaxies or Tentai Show, played on a pin board. Every pin holds one piece of paper, and every paper must look the same after half a turn round its pin. Cover the whole board and it is done.\n\nYou never draw a line. Tap a pin, then tap an empty square: the paper grows there, and its twin square on the other side of the pin fills in by itself. Pull your finger across several squares to lay them in one go. Because every square arrives with its twin, a paper can never be lopsided, and you can give your attention to the puzzle.\n\n180 boards in six sizes, from 5 by 5 to 7 by 9:\n• Tickets, Postcards, Letters, Posters, Maps and Plans, thirty of each\n• pins in squares, on lines and on corners\n• every board has exactly one answer, checked by computer\n• all boards are open from the start\n\nA hint that explains itself. It first shows a square to think about, then the pin it belongs to, and only when you ask again does it lay the paper. When only one pin has room for a square, it says so. A square on the wrong paper is pointed out first. Hints are free and there is no limit.\n\nWhen a board is covered, every paper makes its half turn and lands exactly as it was.\n\nNo ads, none anywhere. No coins, no lives, no clock, no purchases, no account. Plays offline.\n\nDaylight or lamplight. Larger text, high contrast and reduced motion are built in. Papers are told apart by dark edges as well as by color. Menus and help are in 36 languages.\n\nEvery board stays as you leave it. Your progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+  "keywords": "tentai show,symmetry,spiral,logic,grid,offline,no wifi,brain,teaser,relaxing,calm,region,pin",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/half-turn/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_PUZZLE",
+  "review_items": {
+   "purpose": "Half Turn is an original offline logic puzzle of the public-domain type known as Galaxies or Tentai Show. A grid is divided into regions; each region has one given centre point and must be unchanged by a half turn about it. The player assigns squares to centre points; the game always adds the mirrored square as well. 180 boards made by our own generator, each with exactly one answer. No ads, no purchases, no sign-in.",
+   "setup": "no account, login, sample file or configuration. The first launch opens the first board: tap a red pin, then tap an empty square next to its paper. The lamp button gives a hint. The button with two sheets opens any of the 180 boards.",
+   "material": "all pictures inside the game are drawn by our own code; the short interface sounds are CC0 and the fonts are SIL OFL."
+  }
+ },
+ "google_play": {
+  "title": "Half Turn: Galaxies Puzzle",
+  "short_description": "Galaxies logic puzzle on a pin board. 180 boards, one answer each. No ads.",
+  "full_description": "Pin up paper until the cork is covered.\n\nHalf Turn is the logic puzzle known as Galaxies, Spiral Galaxies or Tentai Show, played on a pin board. Every pin holds one piece of paper, and every paper must look the same after half a turn round its pin. Cover the whole board and it is done.\n\nYou never draw a line. Tap a pin, then tap an empty square: the paper grows there, and its twin square on the other side of the pin fills in by itself. Pull your finger across several squares to lay them in one go. Because every square arrives with its twin, a paper can never be lopsided, and you can give your attention to the puzzle.\n\n180 boards in six sizes, from 5 by 5 to 7 by 9:\n• Tickets, Postcards, Letters, Posters, Maps and Plans, thirty of each\n• pins in squares, on lines and on corners\n• every board has exactly one answer, checked by computer\n• all boards are open from the start\n\nA hint that explains itself. It first shows a square to think about, then the pin it belongs to, and only when you ask again does it lay the paper. When only one pin has room for a square, it says so. A square on the wrong paper is pointed out first. Hints are free and there is no limit.\n\nWhen a board is covered, every paper makes its half turn and lands exactly as it was.\n\nNo ads, none anywhere. No coins, no lives, no clock, no purchases, no account. Plays offline.\n\nDaylight or lamplight. Larger text, high contrast and reduced motion are built in. Papers are told apart by dark edges as well as by color. Menus and help are in 36 languages.\n\nEvery board stays as you leave it. Your progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+  "support_url": "https://runlumi.app/games/half-turn/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.halfturn",
+  "package_id": "com.streamentry.halfturn",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Puzzle (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'galaxies puzzle' and 'spiral galaxies puzzle'; first ten US results read 2027-01-01 (all direct rivals have 0 to 12 ratings); no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

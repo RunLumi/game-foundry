@@ -7,15 +7,15 @@
   "commit": null,
   "stage": "building",
   "demand_validated": false,
-  "updated_at": "2027-01-01T16:05:00+07:00",
+  "updated_at": "2027-01-01T17:08:00+07:00",
   "stores": {
     "app_store": {
       "status": "not_started",
       "published": false,
       "store_id": null,
       "reason_code": "technical",
-      "reason": "The game is being built on the Windows PC (launch-factory run 20270101-152823-393). That machine has no macOS, Xcode or store keys, so it cannot sign, upload or submit: needs a Mac. Store state not checked.",
-      "next_action": "Finish the build on this branch, then sign and submit from the Mac.",
+      "reason": "IN PROGRESS on the Windows PC (launch-factory run 20270101-152823-393, started 15:28): game code, boards and screens exist, tests and 35 languages are being finished there until about 19:30 (UTC+7). Another run must not take this branch over before that run's final commit says stage \"built\". The Windows PC has no macOS or Xcode, so signing, banners, upload and submission need a Mac. Store state not checked.",
+      "next_action": "Wait for the Windows run's final commit (stage built), then sign and submit from the Mac.",
       "owner_action_required": false,
       "retry_after": null,
       "checked_at": null
