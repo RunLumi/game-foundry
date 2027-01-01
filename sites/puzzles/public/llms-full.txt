@@ -1177,7 +1177,9 @@ How to play:
 
 How do Add rows and the spare add work? Add rows copies every remaining tile, in order, onto the end of the board. A board allows four add-row presses. After those, one free spare add is offered when no pair is left.
 
-What does Hint show? Hint shows a pair and says why it works. The question mark button opens the rules in three steps, a key to every mark on the board, and a Why? sentence for the last hint you used.
+What does Hint show? Hint shows the next move of a way to clear the board and draws the line between the two tiles. If the game finds no way on from where you are, one button takes you back to the last place that has one. The question mark button opens the rules in four steps and a key to every mark.
+
+What is the board of the day? One extra board each day, the same for everyone. Your numbered board waits where you left it. There is no streak to lose: a calm row shows the week, and a missed day costs nothing.
 
 Features:
 - Every board can be cleared: each one was solved before it was dealt
@@ -1196,7 +1198,8 @@ Tips:
 - The pairs that add to ten are 1 with 9, 2 with 8, 3 with 7, 4 with 6, and 5 with 5. Look for those before matching equal digits.
 - Cleared tiles are see-through, so clearing one tile can open a new pair between the tiles on either side of it. Clear the tiles that block a view first.
 - Use Undo when a clear leaves you stuck. It steps back one move, so you can try the other pair.
-- If you are stuck, press Hint to see a pair and its reason, then decide for yourself whether to add rows.
+- If you are stuck, press Hint for the next move of a way to clear the board, or go back to the last place where it could still be cleared.
+- If a pair is refused, look at the tile the game marks: it is the one in the way.
 
 Questions:
 - Is Ten Pair Table free? Yes. Ten Pair Table is free to download and play. There are no ads, no in-app purchases and no subscription.
