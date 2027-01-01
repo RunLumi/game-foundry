@@ -1395,6 +1395,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Darmowa wersja offline łamigłówki logicznej Heyawake."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Łamigłówka z pętlą Country Road"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Łamigłówka logiczna z pętlą, offline, z zasadami Country Road."
   }
  }
 }

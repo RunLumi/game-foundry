@@ -1365,6 +1365,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "「へやわけ」と呼ばれるロジックパズルの、無料・オフライン版です。"
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "カントリーロード(ループパズル)"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "「カントリーロード」のルールで遊ぶ、オフラインのループ型ロジックパズルです。"
   }
  }
 }

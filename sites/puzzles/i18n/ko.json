@@ -1361,6 +1361,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "헤야와케라는 논리 퍼즐의 무료 오프라인 버전입니다."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "컨트리 로드 루프 퍼즐"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "컨트리 로드 규칙을 따르는 오프라인 루프 논리 퍼즐입니다."
   }
  }
 }

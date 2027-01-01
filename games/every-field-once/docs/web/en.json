@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "category": "logic-puzzles",
+  "game_type": "Country Road loop puzzle",
+  "also_called": [
+    "Country Road",
+    "Loop logic puzzle",
+    "Road puzzle"
+  ],
+  "seo_title": "Loop Logic Puzzle Offline, No Ads | Every Field Once",
+  "meta_description": "Every Field Once is an offline loop logic puzzle with the Country Road rules: 180 boards, each with exactly one road. No ads, no timer, no mistake limit.",
+  "answer": "Every Field Once is an offline loop logic puzzle with the Country Road rules. You drag one closed road across a map of fields so that it enters and leaves every field exactly once, passes through as many squares of a field as its number says, and never leaves two squares empty on both sides of a hedge. It has 180 boards from 4 by 4 to 7 by 8, and each has exactly one road. No ads, no timer.",
+  "how_to_play": [
+    "Drag from a square to the next to lay a stretch of road, and drag on. Tap a laid stretch to lift it.",
+    "Bring the road into every field and out again exactly once. It must end as one closed loop that never forks or crosses itself.",
+    "Read the milestones: a number says how many squares of that field the road passes through. A field without a number takes any count, at least one.",
+    "Mind the hedges: two squares that face each other across a hedge may not both be left empty.",
+    "When the road keeps all the rules, the board is done. It is checked against the rules, not against a stored answer."
+  ],
+  "rules_notes": [
+    {
+      "heading": "Does the road have to pass through every square?",
+      "text": "No. Squares may be left empty, but never two that face each other across a hedge."
+    },
+    {
+      "heading": "Can a field be left out?",
+      "text": "No. The road enters and leaves every field exactly once, so every field has at least one square on the road, with or without a number."
+    },
+    {
+      "heading": "Is there more than one answer?",
+      "text": "No. Every board has exactly one road; the program that makes the boards checks this for each of them."
+    },
+    {
+      "heading": "Do I ever have to guess?",
+      "text": "Every board can be reasoned out. The first two parishes need direct steps. Most later ones ask you to suppose a stretch, follow it to a contradiction and conclude the opposite."
+    },
+    {
+      "heading": "What happens when I break a rule?",
+      "text": "Nothing is refused. A fork, a field entered twice, a number passed or a ring closed too early is shown on the board and said in the status line. An unfinished road is not a mistake."
+    }
+  ],
+  "tips": [
+    "A field with one square is on the road for certain: the road has to call at every field.",
+    "When a field's number equals its number of squares, the road passes through all of them.",
+    "When a square beside a hedge is certainly empty, the square facing it across the hedge is on the road.",
+    "A square on the road has exactly two stretches. In a corner of the board those two can only run along the two edges."
+  ],
+  "faq": [
+    {
+      "q": "Do I have to finish one parish before the next?",
+      "a": "No. All 180 boards are open from the start."
+    },
+    {
+      "q": "How does the hint work?",
+      "a": "The first press outlines the next stretch, and the status line says why it must be there. Press again and the stretch is laid; the board then counts as done with help. A stretch of yours that is not part of the road is pointed at first."
+    },
+    {
+      "q": "Does the hint give a reason every time?",
+      "a": "No. If your road is one the reasoning cannot go on from, the hint gives a stretch and claims no reason."
+    },
+    {
+      "q": "Is there a timer or a limit on mistakes?",
+      "a": "No. There is no timer and no mistake limit, and undo takes steps back one at a time."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages is the game in?",
+      "a": "The game's text comes in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed. The puzzles themselves have no words."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules, what counts as done, hint reasoning",
+      "file": "games/every-field-once/scripts/rules.gd"
+    },
+    {
+      "claim": "180 boards, exactly one road each, reached by reasoning",
+      "file": "games/every-field-once/tools/make_fields.py"
+    },
+    {
+      "claim": "parishes and board sizes",
+      "file": "games/every-field-once/data/fields.json"
+    },
+    {
+      "claim": "drag and tap, hint presses, undo, all boards open, no ads, no timer, offline, 36 languages as machine drafts",
+      "file": "games/every-field-once/DESIGN.md"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "product": "Every Field Once: Road Puzzle",
+  "type": "game",
+  "bundle_id": "com.streamentry.everyfieldonce",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T01:30:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Three causes. (1) Distinctness gate not passed: the independent review measured 39 % of this game's own script lines as identical to Goodnight Row (68 % with the shared kits; the pages file 92 %, saving 74 %) and 32 % to Still House, Half Turn and Wake the Cat. The map, colours, type and icon are its own, but the top strip, the foot with three buttons, the menu, the list of thirty thumbnails per group and the help page follow the same plan as Goodnight Row, and the reviewer judged that a store reviewer would read the two as one template. Apple cited guideline 4.3(a) for Killer Sudoku Table 1.1.0 on 2026-12-31. (2) Not shown to be better than the strongest rival: Conceptis' Slitherlink has far more and larger boards; this game is, as far as 18 searches of the US App Store on 2027-01-02 show, the only app with the Country Road rules, and nobody has been seen looking for them. Nobody has played it. (3) Needs a Mac: built and tested on the Windows PC (launch-factory run 20270101-232645-34046), which has no macOS, Xcode, store keys or Codex, so no signed build exists (\"commit\" is null for that reason), both App Store banners are missing, no record was created and nothing was uploaded. Store state not checked. Not run on a phone, tablet or simulator.",
+      "next_action": "Owner decides whether this game is submitted beside Goodnight Row, only one of the two, or after its menu, list and help have a plan of their own. Only then, on the Mac: merge after CI, sign a build of that commit, make both banners, create the record, submit with release type AFTER_APPROVAL.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "technical",
+      "reason": "Needs a Mac: no signed bundle, because the Windows PC has no Android SDK or upload keystore. Play Console not checked. Older finished games come first for new-app slots. The distinctness question recorded for the App Store applies here too (Google's repetitive content policy).",
+      "next_action": "After the owner's decision on distinctness: build the signed bundle on the Mac, then create the app after the older waiting games.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
