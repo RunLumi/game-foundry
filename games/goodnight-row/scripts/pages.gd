@@ -1,0 +1,333 @@
+extends RefCounted
+## The pages that cover the street: menu, languages, the question before a restore; help is help_page.gd and the
+## row with all houses street_page.gd. A page fills the screen, has its name and a close button at the top, and
+## scrolls under them. One at a time; opening moves focus into it and closing gives focus back.
+
+const Palette = preload("res://scripts/palette.gd")
+const Save = preload("res://scripts/save.gd")
+const Nudges = preload("res://scripts/nudges.gd")
+const HelpPage = preload("res://scripts/help_page.gd")
+const StreetPage = preload("res://scripts/street_page.gd")
+const Screen = preload("res://scripts/screen.gd")
+const Look = preload("res://scripts/kit/skin.gd")
+const Feedback = preload("res://scripts/kit/feedback.gd")
+const SafeArea = preload("res://scripts/kit/safe_area.gd")
+const I18n = preload("res://scripts/i18n.gd")
+
+const LOOK_TEXT := {"auto": "Automatic", "day": "Early evening", "dusk": "Midnight"}
+const WIDEST := 560.0
+## The least height of the link to the policy: what the telemetry kit gives its own link.
+const PRIVACY_HEIGHT := 48.0
+
+var host = null
+var pal: Dictionary = {}
+var help_root: Control = null
+var came_from: Control = null
+var open_name := ""  # the node name of the open page, for Back
+## Opens a link (the privacy policy, support). Tests replace it to capture the address.
+var open_url: Callable = _open_in_browser
+
+
+func _init(h) -> void:
+	host = h
+	pal = h.pal
+
+
+func is_open() -> bool:
+	return host.page_layer.get_child_count() > 0
+
+
+func close() -> void:
+	var layer: Control = host.page_layer
+	for c in layer.get_children():
+		layer.remove_child(c)
+		c.queue_free()
+	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	host.frame.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
+	help_root = null
+	open_name = ""
+	host.render(false)
+
+
+func close_and_return() -> void:
+	var back_to := came_from
+	came_from = null
+	close()
+	if back_to != null and is_instance_valid(back_to) and back_to.is_inside_tree():
+		back_to.grab_focus(not host.using_keys)
+
+
+## A page: its controls go in the returned column.
+func page(node_name: String, title: String, from: Control, leave: Callable = Callable()) -> VBoxContainer:
+	close()
+	came_from = from
+	open_name = node_name
+	var layer: Control = host.page_layer
+	layer.mouse_filter = Control.MOUSE_FILTER_STOP
+	host.frame.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED  # keyboard focus stays on the page
+	var ground := ColorRect.new()
+	ground.color = pal["ground"]
+	ground.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(ground)
+	var safe := MarginContainer.new()
+	safe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(safe)
+	SafeArea.attach(safe)
+	var all := VBoxContainer.new()
+	all.add_theme_constant_override("separation", 6)
+	safe.add_child(all)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 8)
+	all.add_child(top)
+	var name_label := Look.label(top, I18n.t(title), host.f_title, 26, pal["ink"])
+	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var x: Button = Screen.icon(host, "close", "Close", 52)
+	x.name = "CloseButton"
+	x.pressed.connect(func() -> void:
+		host.motion.press(x)
+		if leave.is_valid():
+			leave.call()
+		else:
+			close_and_return())
+	top.add_child(x)
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.follow_focus = true
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	all.add_child(sc)
+	var v := VBoxContainer.new()
+	v.name = node_name
+	v.add_theme_constant_override("separation", 12)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var inset := MarginContainer.new()  # keeps the scroll bar off the buttons
+	inset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inset.add_theme_constant_override("margin_left" if host.is_layout_rtl() else "margin_right", 12)
+	inset.add_theme_constant_override("margin_bottom", 16)
+	inset.add_child(v)
+	sc.add_child(inset)
+	# Not wider than is comfortable to read.
+	var fit := func() -> void:
+		if not is_instance_valid(safe) or not safe.is_inside_tree():
+			return
+		var side := maxf(14.0, (layer.size.x - WIDEST) / 2.0)
+		safe.add_theme_constant_override("margin_left", int(side))
+		safe.add_theme_constant_override("margin_right", int(side))
+		safe.add_theme_constant_override("margin_top", 8)
+	layer.resized.connect(fit)
+	safe.tree_exiting.connect(func() -> void:
+		if layer.resized.is_connected(fit):
+			layer.resized.disconnect(fit))
+	fit.call()
+	if not host.motion.reduced_motion and not host.instant:
+		safe.modulate.a = 0.0
+		host.create_tween().tween_property(safe, "modulate:a", 1.0, 0.14)
+	return v
+
+
+# ── parts (shared with help_page.gd and street_page.gd) ────────────────────
+## Headings are translated here; text() takes a string that is already translated.
+func heading(v: Control, value: String, px: int = 20) -> Label:
+	return Look.label(v, I18n.t(value), host.f_title, px, pal["ink"])
+
+
+func text(v: Control, value: String, px: int = 18) -> Label:
+	return Look.label(v, value, host.f_ui, px, pal["ink"] if px >= 18 else pal["soft"])
+
+
+func button(parent: Node, label: String, action: Callable, primary: bool = false, chosen: bool = false) -> Button:
+	var b: Button = Screen.button(host, label, label, 56)
+	if chosen:
+		b.accessibility_name = I18n.t("%s, selected") % label
+	b.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	# Side by side, whole words decide the width and the row wraps; alone, the text wraps.
+	if not parent is HFlowContainer and not parent is HBoxContainer:
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if primary or chosen:
+		Screen.dress(host, b, true)
+	b.pressed.connect(func() -> void:
+		host.motion.press(b)
+		action.call())
+	parent.add_child(b)
+	return b
+
+
+func flow(v: Control) -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.add_theme_constant_override("h_separation", 8)
+	row.add_theme_constant_override("v_separation", 8)
+	v.add_child(row)
+	return row
+
+
+func switch_row(v: Control, node_name: String, label: String, is_on: bool, action: Callable) -> CheckButton:
+	var b := CheckButton.new()
+	b.name = node_name
+	b.text = label
+	b.accessibility_name = I18n.t(label)
+	b.button_pressed = is_on
+	b.add_theme_font_override("font", host.f_ui_bold)
+	b.add_theme_font_size_override("font_size", 18)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(c, pal["ink"])
+	var clear := Look.box(Color(0, 0, 0, 0), 8, Color(0, 0, 0, 0), 0, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(4, 4, 4, 4))
+	for k in ["normal", "hover", "pressed", "hover_pressed"]:
+		b.add_theme_stylebox_override(k, clear)
+	b.add_theme_stylebox_override("focus", Look.focus_ring(pal["ink"], 8))
+	b.custom_minimum_size.y = 48
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Look.dress_switch(b, pal["main"], pal["soft"], pal["ground"])
+	b.toggled.connect(action)
+	v.add_child(b)
+	return b
+
+
+## Focus a page's control once the page has its size. A page to read (`top`) stays at its first line.
+func focus_later(b: Control, top: bool = false) -> void:
+	for _i in 2:
+		await host.get_tree().process_frame
+	if not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	b.grab_focus(not host.using_keys)
+	await host.get_tree().process_frame
+	if not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	var sc: Node = b.get_parent()
+	while sc != null and not sc is ScrollContainer:
+		sc = sc.get_parent()
+	if sc != null:
+		(sc as ScrollContainer).scroll_vertical = 0
+		if not top:
+			(sc as ScrollContainer).ensure_control_visible(b)
+
+
+func open_help() -> void:
+	HelpPage.new(self).open()
+
+
+func open_houses() -> void:
+	StreetPage.new(self).open()
+
+
+# ── menu ────────────────────────────────────────────────────────────────────
+func open_menu(refocus: String = "") -> void:
+	var v := page("MenuPage", "Goodnight Row", host.menu_btn)
+	button(v, I18n.t("All houses"), open_houses).name = "HousesButton"
+	heading(v, "Settings")
+	switch_row(v, "ReduceMotionToggle", "Reduce motion", host.motion.reduced_motion, func(is_on: bool) -> void:
+		host.motion.reduced_motion = is_on
+		host.persist())
+	Feedback.attach_toggles(host)
+	for n in ["FeedbackSoundToggle", "FeedbackVibrationToggle", "DisplayLargeTextToggle", "DisplayHighContrastToggle"]:
+		var tb := v.find_child(n, true, false) as BaseButton
+		if tb != null:
+			tb.accessibility_name = I18n.t(tb.text)
+			tb.accessibility_description = I18n.t(tb.accessibility_description)
+	if Nudges.available():  # only when the build can really send a local notification
+		switch_row(v, "NudgeToggle", "Remind me about a house with its lights on", host.nudges.scheduler.consented, func(is_on: bool) -> void:
+			host.nudges.scheduler.set_consent(is_on))
+	heading(v, "Time of night")
+	var looks := flow(v)
+	for look in Palette.LOOKS:
+		button(looks, I18n.t(LOOK_TEXT[look]), func() -> void: _set_look(look), false, host.data["look"] == look).name = "Look_" + look
+	heading(v, "Language")
+	button(v, _language_label(), open_languages).name = "LanguageButton"
+	heading(v, "Backup")
+	var line := text(v, I18n.t("Copy your houses and settings as text, or bring them back."), 16)
+	line.name = "BackupLine"
+	var row := flow(v)
+	button(row, I18n.t("Copy"), func() -> void:
+		if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+			return
+		DisplayServer.clipboard_set(Save.backup(host.data))
+		line.text = I18n.t("Copied. Paste it somewhere safe.")).name = "BackupCopy"
+	button(row, I18n.t("Restore"), func() -> void: confirm_restore(_clipboard())).name = "BackupRestore"
+	# Said only by builds that can send anonymous statistics; the switch appears in the same builds.
+	var stats: Node = host.get_node_or_null("/root/FoundryTelemetry")
+	if stats != null and stats.available():
+		text(v, I18n.t("No ads, no account. Plays offline. Sends anonymous usage statistics (you can switch this off)."), 16)
+	var policy := button(v, I18n.t("Privacy policy"), _open_link.bind(Palette.PRIVACY_URL))
+	policy.name = "PrivacyButton"
+	policy.custom_minimum_size.y = PRIVACY_HEIGHT
+	button(v, I18n.t("Support"), _open_link.bind(Palette.SUPPORT_URL)).name = "SupportButton"
+	var target := v.find_child(refocus, true, false) if refocus != "" else null
+	focus_later(target if target != null else v.find_child("HousesButton", true, false), refocus == "")
+
+
+func _set_look(look: String) -> void:
+	host.data["look"] = look
+	host.persist()
+	host.rebuild()
+	host.pages.open_menu("Look_" + look)
+
+
+func _clipboard() -> String:
+	return DisplayServer.clipboard_get() if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD) else ""
+
+
+## Replacing a saved game cannot be undone, so say what will happen first.
+func confirm_restore(value: String) -> void:
+	if Save.restore(value).is_empty():
+		var line := host.page_layer.find_child("BackupLine", true, false) as Label
+		if line != null:
+			line.text = I18n.t("No Goodnight Row backup on the clipboard.")
+		return
+	var back_to_menu := func() -> void: open_menu("BackupRestore")
+	var v := page("RestorePage", "Restore this backup?", host.menu_btn, back_to_menu)
+	text(v, I18n.t("It replaces your houses and your settings."))
+	button(v, I18n.t("Restore"), func() -> void:
+		close()
+		host.adopt_backup(value)).name = "RestoreYes"
+	var keep := button(v, I18n.t("Keep playing"), back_to_menu, true)
+	focus_later(keep)
+
+
+## Android's Back: the open page goes back the way its own close button does. False when none is open.
+func back() -> bool:
+	if not is_open():
+		return false
+	match open_name:
+		"LanguagePage":
+			open_menu("LanguageButton")
+		"RestorePage":
+			open_menu("BackupRestore")
+		_:
+			close_and_return()
+	return true
+
+
+func _open_link(address: String) -> void:
+	open_url.call(address)
+
+
+## Never from a test run: the UI sweep presses every button, and each press would open a real browser tab.
+static func _open_in_browser(address: String) -> void:
+	if DisplayServer.get_name() != "headless":
+		OS.shell_open(address)
+
+
+# ── language ────────────────────────────────────────────────────────────────
+func _language_label() -> String:
+	if host.data["lang"] == "":
+		return I18n.t("Device language") + " · " + I18n.name_of(TranslationServer.get_locale())
+	return I18n.name_of(host.data["lang"])
+
+
+func open_languages() -> void:
+	I18n.attach_fallbacks([host.f_ui, host.f_ui_bold, host.f_title], true)
+	var v := page("LanguagePage", "Language", host.menu_btn, func() -> void: open_menu("LanguageButton"))
+	var chosen := button(v, I18n.t("Device language"), func() -> void: _set_language(""), false, host.data["lang"] == "")
+	for p in I18n.LANGS:
+		var is_on: bool = host.data["lang"] == p[0]
+		var b := button(v, p[1], func() -> void: _set_language(p[0]), false, is_on)
+		b.name = "Lang_" + p[0]
+		if is_on:
+			chosen = b
+	focus_later(chosen)
+
+
+func _set_language(code: String) -> void:
+	host.data["lang"] = code
+	host.persist()
+	host.rebuild()
+	host.pages.open_menu("LanguageButton")
