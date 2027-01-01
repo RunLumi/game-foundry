@@ -75,7 +75,7 @@ def set_version(app_id: str, meta: dict) -> None:
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
         raise SystemExit(__doc__)
-    apps = json.loads(Path(argv[0]).read_text())
+    apps = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     failed = 0
     for game in select(argv[1:]):
         meta: dict = game.metadata()

@@ -18,7 +18,7 @@
   "review_items": {
    "purpose": "Half Turn is an original offline logic puzzle of the public-domain type known as Galaxies or Tentai Show. A grid is divided into regions; each region has one given centre point and must be unchanged by a half turn about it. The player assigns squares to centre points; the game always adds the mirrored square as well. 180 boards made by our own generator, each with exactly one answer. No ads, no purchases, no sign-in.",
    "setup": "no account, login, sample file or configuration. The first launch opens the first board: tap a red pin, then tap an empty square next to its paper. The lamp button gives a hint. The button with two sheets opens any of the 180 boards.",
-   "material": "all pictures inside the game are drawn by our own code; the short interface sounds are CC0 and the fonts are SIL OFL."
+   "material": "all pictures inside the game are drawn by our own code; the icon was drawn by our code and painted over with an image tool; the short interface sounds are CC0 and the fonts are SIL OFL."
   }
  },
  "google_play": {

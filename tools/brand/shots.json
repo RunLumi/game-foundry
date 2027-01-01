@@ -1,24 +1,28 @@
 {
  "daily-fill-in": [
   [
-   "launch",
-   "The quiet crossword room"
+   "medium",
+   "Every word is given. Find its place."
   ],
   [
-   "mid",
-   "Tap a word. Watch it fit."
+   "number",
+   "Or play with numbers."
+  ],
+  [
+   "hint1",
+   "Hints say where, and why."
+  ],
+  [
+   "large",
+   "Real puzzle size, up to 11 x 11."
   ],
   [
    "solved",
-   "Today's paper, filed"
+   "Done. Here is your stamp."
   ],
   [
-   "archive",
-   "70 puzzles, every one saved"
-  ],
-  [
-   "menu",
-   "Larger text. High contrast. Calm."
+   "papers",
+   "1,200 papers, and a new one every day."
   ]
  ],
  "farkle-table": [
@@ -1438,5 +1442,5 @@
   ["night+onedie", "One die or two? By day or night"]
  ],
   "rooftop-two": [["day+five", "Every play builds another storey"], ["day+pair", "Go higher, or pass"], ["day+hintfree", "A hint that tells you why"], ["day+hand", "Cards or skill? Look and see"], ["night+hintfive", "No ads, no timer, offline"], ["day+lead", "Nobody higher? The flag is yours"], ["day+helphouse", "Hong Kong or Manila rules"], ["day+bell+bigtext", "Larger text built in"]],
-  "half-turn": [["day+mid", "Pin up paper, cover the cork"], ["day+chosen", "Tap a square, its twin follows"], ["day+why", "A hint that tells you why"], ["day+done", "Half a turn, and it still fits"], ["day+mid+boards", "180 boards, all open"], ["dusk+big", "No ads, no timer, offline"], ["day+help", "The rules in four pictures"], ["day+mid+bigtext", "Larger text built in"]]
+  "half-turn": [["day+board149m6", "Pin up paper, cover the cork"], ["day+chosen", "Tap a square, its twin follows"], ["day+why", "A hint that tells you why"], ["day+board129done", "Half a turn, and it still fits"], ["day+mid+boards", "180 boards, all open"], ["dusk+board176m9", "No ads, no timer, offline"], ["day+help", "The rules in four pictures"], ["day+board133m8+bigtext", "Larger text built in"]]
 }

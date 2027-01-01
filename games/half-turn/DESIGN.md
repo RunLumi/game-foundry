@@ -84,10 +84,10 @@ Four drawn steps, a key of every mark and button, "Why?" for the last hint, thre
 Rules and 40 lines in `scripts/nudges.gd`; no native bridge, so nothing is asked or sent and the switch stays hidden. What is unusual: they speak for the board that was left, as if the pins had opinions. The lines have not been read by a person.
 
 ## Icon direction
-One S-shaped paper on cork with its pin, caught a little way into its half turn. Painted by the game's own code (`art/`).
+One S-shaped paper on cork with its pin, caught a little way into its half turn. Drawn first by the game's own code (`art/`, `store/assets/half-turn/concepts/icon-a.png`), then painted over as real card and cork by Codex (`icon-d.png`, the icon in use).
 
 ## Screenshot story
-1 a board half covered, a pin chosen 2 the twin 3 the hint with its reason 4 a finished board 5 180 boards 6 the largest board by lamplight 7 help 8 larger text.
+1 a board half covered, with an S-shaped paper in the middle 2 the twin 3 the hint with its reason 4 a finished board 5 180 boards 6 a board of the largest size by lamplight 7 help 8 larger text. Pictures 1, 4, 6 and 8 show boards with papers that are not rectangles, because those show what the puzzle is.
 
 ## Data
 No account, ads or purchases. Paper, finished boards and settings stay on the device; copy and restore as text. Builds with configuration send the shared anonymous usage statistics (switch in the Menu).

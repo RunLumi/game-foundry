@@ -66,7 +66,7 @@ def main(argv: list[str]) -> int:
     argv = [a for a in argv if a not in ("--replace", "--brand")]
     if not argv:
         raise SystemExit(__doc__)
-    apps = json.loads(Path(argv[0]).read_text())
+    apps = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     display = BRAND_DISPLAY_TYPE if brand else DISPLAY_TYPE
     failed = 0
     for game in select(argv[1:]):

@@ -36,7 +36,7 @@ class Game:
         return self.path / "docs" / "store"
 
     def metadata(self) -> dict:
-        return json.loads((self.store_dir / "en-US.json").read_text())
+        return json.loads((self.store_dir / "en-US.json").read_text(encoding="utf-8"))
 
 
 def games() -> list[Game]:
@@ -45,7 +45,7 @@ def games() -> list[Game]:
         slug = project.parent.name
         if slug in EXCLUDED:
             continue
-        name = re.search(r'^config/name="(.*)"', project.read_text(), re.M).group(1)
+        name = re.search(r'^config/name="(.*)"', project.read_text(encoding="utf-8"), re.M).group(1)
         out.append(Game(slug, name))
     return out
 

@@ -96,11 +96,11 @@ permissions/internet=true
 
 def write(game: Game, profile_uuid: str) -> None:
     cfg = game.path / "export_presets.cfg"
-    text = cfg.read_text()
+    text = cfg.read_text(encoding="utf-8")
     web = re.split(r"\n(?=\[preset\.1\])", text)[0].rstrip() + "\n"
-    cfg.write_text(web + "\n" + ios_preset(game, profile_uuid) + "\n" + android_preset(game))
+    cfg.write_text(web + "\n" + ios_preset(game, profile_uuid) + "\n" + android_preset(game), encoding="utf-8")
     proj = game.path / "project.godot"
-    ptext = proj.read_text()
+    ptext = proj.read_text(encoding="utf-8")
     if "config/icon=" not in ptext:
         ptext = ptext.replace("[application]\n", '[application]\n\nconfig/icon="res://icon.png"\n', 1)
         ptext = re.sub(r"\[application\]\n\n", "[application]\n", ptext, count=1)
@@ -111,12 +111,12 @@ def write(game: Game, profile_uuid: str) -> None:
             ptext = ptext.replace("[rendering]\n", "[rendering]\ntextures/vram_compression/import_etc2_astc=true\n", 1)
         else:
             ptext = ptext.rstrip() + "\n\n[rendering]\ntextures/vram_compression/import_etc2_astc=true\n"
-    proj.write_text(ptext)
+    proj.write_text(ptext, encoding="utf-8")
 
 
 def main(argv: list[str]) -> int:
     uuids = {}
-    for line in Path(argv[0]).read_text().splitlines():
+    for line in Path(argv[0]).read_text(encoding="utf-8").splitlines():
         slug, _app_id, _pk, uuid = line.split("\t")
         uuids[slug] = uuid
     for game in select(argv[1:]):

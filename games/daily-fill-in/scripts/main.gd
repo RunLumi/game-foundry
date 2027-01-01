@@ -1,1101 +1,595 @@
 extends Control
-## Daily Fill-In — The Crossword Room. Presentation + flow; rules live in rules.gd.
-## Identity: letterpress newsprint, pencil-and-highlighter. See ../DESIGN.md.
+## Daily Fill-In: the state of the open paper and what the player does. Rules and reasons are in rules.gd, the papers in
+## papers.gd; page_view.gd draws the page, word_list.gd the list, screen.gd builds and fit.gd sizes the screen, every
+## sentence is in words.gd, the sheets in sheets.gd and the files it names. See ../DESIGN.md.
 
-const R = preload("res://scripts/rules.gd")
+const Rules = preload("res://scripts/rules.gd")
+const Papers = preload("res://scripts/papers.gd")
+const Palette = preload("res://scripts/palette.gd")
+const Save = preload("res://scripts/save.gd")
+const Words = preload("res://scripts/words.gd")
+const Sheets = preload("res://scripts/sheets.gd")
+const Screen = preload("res://scripts/screen.gd")
+const Fit = preload("res://scripts/fit.gd")
+const QaStage = preload("res://scripts/qa_stage.gd")
+const I18n = preload("res://scripts/i18n.gd")
 const Motion = preload("res://scripts/kit/motion.gd")
+const SafeArea = preload("res://scripts/kit/safe_area.gd")
 const Feedback = preload("res://scripts/kit/feedback.gd")
 const Display = preload("res://scripts/kit/display.gd")
-const SafeArea = preload("res://scripts/kit/safe_area.gd")
 const Look = preload("res://scripts/kit/skin.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 
-# ── tokens (DESIGN.md §Color) ───────────────────────────────────────────────
-const NEWSPRINT := Color("#F4EFE4")
-const PAPER := Color("#FCFAF5")
-const INK := Color("#1C2628")
-const GRAPHITE := Color("#55595C")
-const RULE := Color("#CFC5B3")
-const HIGHLIGHT := Color("#F7DE93")
-const HIGHLIGHT_EDGE := Color("#C99A2E")
-const VERMILION := Color("#B23F2B")
-const SHADOW := Color(0.11, 0.15, 0.16, 0.14)
+const RELEASE := 10  # the store build number; raise with every store release (review request limit)
 
-const SAVE := "user://playtest_v1.json"
-const PACK_START := 24
-const DAILY_START := 70  # 24 warm-ups + 46 classic editions, then one daily edition per day
-const MILESTONES := [10, 25, 50, 100, 200, 300]  # filed-puzzle counts that earn one quiet line on the FILED sheet
-const EPOCH := {"year": 2026, "month": 12, "day": 1}  # first daily edition
-const WEEKDAYS := ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-const MONTHS := ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-const COACH := [
-	"Tap a word below to write it into the highlighted row.",
-	"Crossing squares share one letter. Tap any square to choose its row or column.",
-	"Stuck? Hint shows which words still fit — it never fills them in for you.",
-]
-
-# ── state ───────────────────────────────────────────────────────────────────
-var index := 0
-var selected := 0
-var placed: Array = R.blank()
-var undo_stack: Array = []
-var solved: Array = []
-var boards: Dictionary = {}
-var assisted: Array = []
-var fit_only := false
-var coach_step := 0
-var reduced_motion := false
-var note := ""
-var hint_stage := 0  # 0 = next hint points at a slot; 1 = next hint lists its words
-var hint_board: Array = []  # [placed snapshot, slot] captured when step 1 was given
-var just_filed := false  # true only from the solve that newly filed this puzzle, until its FILED sheet is shown
-var today_offer := false  # launch-only: a back issue is open and today's paper is unsolved; cleared by any move or puzzle switch
-
-# ── nodes ───────────────────────────────────────────────────────────────────
-var motion := Motion.new()
-var page: VBoxContainer
-var scroll: ScrollContainer
-var f_display: Font
+var data: Dictionary = {}  # see save.gd
+var paper: Dictionary = {}  # see rules.gd
+var placed: Array = []  # the word in every place, or -1
+var letters: Array = []
+var chosen := 0  # the place under the marker
+var length := 5  # the letters of the words in the list
+var over := false
+var numbers := false
+var hint := {}  # the advice on the screen: kind, slot, word, level
+var said := ""  # what words.gd says instead of the usual
+var clash: Array = []  # [word, letter] of a word that did not fit
+var history: Array = []  # steps back, see save.gd
+var instant := false  # no waiting for animation (headless tests and captures)
+var using_keys := false
+var pal: Dictionary = {}
+var f_name: Font
+var f_title: Font
 var f_letter: Font
-var f_chip: Font
+var f_word: Font
+var f_pen: Font
+var f_digit: Font
 var f_ui: Font
 var f_ui_bold: Font
-var dateline: Label
-var count_label: Label
-var board_frame: PanelContainer
-var board_grid: GridContainer
-var cells: Array = []
-var numbers: Array = []
-var slot_label: Label
-var bank: GridContainer
-var chips: Array = []
-var strikes: Array = []
-var coach_ok: Button
-var coach_card: PanelContainer
-var coach_label: Label
-var hint_btn: Button
-var clear_btn: Button
-var undo_btn: Button
-var fit_btn: Button
-var sheet_layer: Control
+var motion := Motion.new()
+var review := ReviewBridge.new()
+var view
+var list
+var title: Label
+var place: Label
+var sentence: Label
+var after: Label
+var header_row: Control
+var sentence_row: Control
+var list_row: Control
+var end_row: Control
+var tool_row: Control
+var scroll: ScrollContainer
+var margin: MarginContainer
+var page: VBoxContainer
 var fx_layer: Control
-var cell_px := 58.0
-
-
-func puzzle() -> Dictionary:
-	return R.catalog()[index]
+var sheet_layer: Control
+var papers_btn: Button
+var help_btn: Button
+var menu_btn: Button
+var back_btn: Button
+var on_btn: Button
+var hint_btn: Button
+var rubber_btn: Button
+var undo_btn: Button
+var fits_btn: Button
+var next_btn: Button
+var sheets: Sheets
+var quit_app: Callable  # replaced by tests, so no test really quits
+var _fitted := 0  # what the page was last laid out for, see _fit_page()
+var _settling := 0  # frames in which it is laid out once more
 
 
 func _ready() -> void:
+	instant = DisplayServer.get_name() == "headless"
 	motion.owner = self
-	_fonts()
-	_load()
-	motion.reduced_motion = reduced_motion
-	_build()
-	_open_puzzle(false)
-	today_offer = should_offer_today()
-	render()
+	review.load_state()
 	Display.watch(self)
-	get_viewport().size_changed.connect(_layout)
-	_layout()
+	get_viewport().size_changed.connect(_resized)
+	get_tree().quit_on_go_back = false  # Back closes a sheet first, see _notification
+	quit_app = get_tree().quit
+	var d := Save.read()
+	_adopt(first_start() if d.is_empty() else d)
 
 
-func _fonts() -> void:
-	f_display = Look.font("res://fonts/Fraunces-Variable.ttf", 760, {"opsz": 144, "SOFT": 30, "WONK": 1})
-	f_letter = Look.font("res://fonts/Fraunces-Variable.ttf", 620, {"opsz": 72, "SOFT": 0})
-	f_chip = Look.font("res://fonts/Fraunces-Variable.ttf", 560, {"opsz": 36, "SOFT": 20})
-	(f_chip as FontVariation).spacing_glyph = 2
-	f_ui = load("res://fonts/AtkinsonHyperlegible-Regular.ttf")
-	f_ui_bold = load("res://fonts/AtkinsonHyperlegible-Bold.ttf")
+func _process(_delta: float) -> void:
+	_fit_page()  # the window can settle to its real size after the page was built
 
 
-# ── persistence ─────────────────────────────────────────────────────────────
-func _load() -> void:
-	var s := read_data()
-	var n_levels := R.catalog().size()
-	var i: Variant = s.get("level", -1)
-	if (i is int or i is float) and i == int(i) and i >= 0 and i < n_levels:
-		index = int(i)
-	if s.get("boards") is Dictionary:
-		for k in s["boards"]:
-			if String(k).is_valid_int():
-				var n := int(k)
-				var a: Variant = s["boards"][k]
-				if n >= 0 and n < n_levels and a is Array and not R.board(R.catalog()[n], a).is_empty():
-					boards[str(n)] = _ints(a)
-	if s.get("placed") is Array and not R.board(puzzle(), s["placed"]).is_empty() and not boards.has(str(index)):
-		boards[str(index)] = _ints(s["placed"])
-	for key in ["solved", "assisted"]:
-		if s.get(key) is Array:
-			for n in s[key]:
-				if (n is int or n is float) and n == int(n) and n >= 0 and n < n_levels:
-					var arr: Array = solved if key == "solved" else assisted
-					if not int(n) in arr:
-						arr.append(int(n))
-	fit_only = s.get("fit_only", false) == true
-	reduced_motion = s.get("reduced_motion", false) == true
-	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH.size())
-	coach_step = clampi(int(c), 0, COACH.size()) if (c is int or c is float) else COACH.size()
+# ── data ────────────────────────────────────────────────────────────────────
+## The papers begin in the player's language, or with numbers when there are no words in it.
+static func first_start(locale: String = "") -> Dictionary:
+	var d := Save.defaults()
+	var code := (I18n.device_locale() if locale == "" else locale).split("_")[0]
+	d["set"] = code if Papers.is_set(code) else "num"
+	d["open"] = Papers.book(d["set"], 5)[0]
+	return d
 
 
-## JSON numbers load as floats; board cells must be ints so `-1 in placed` and
-## `i in placed` work (otherwise a half-filled board reads as complete).
-static func _ints(a: Array) -> Array:
-	var out: Array = []
-	for x in a:
-		out.append(int(x))
-	return out
+## Takes over saved data (at launch, or from a restored backup) and shows its paper.
+func _adopt(d: Dictionary) -> void:
+	data = d
+	motion.reduced_motion = bool(data["reduced_motion"])
+	_enter()
+	if not over and placed != Rules.blank(paper):
+		said = "back"
+	rebuild()
 
 
 func persist() -> void:
-	boards[str(index)] = placed.duplicate()
-	if R.complete(puzzle(), placed) and not index in solved:
-		solved.append(index)
-		just_filed = true
-	save_data({"level": index, "placed": placed, "boards": boards, "solved": solved,
-		"assisted": assisted, "fit_only": fit_only, "coach": coach_step, "reduced_motion": reduced_motion})
+	var id: String = paper["id"]
+	data["open"] = id
+	if history.is_empty():
+		data["steps"].erase(id)
+	else:
+		data["steps"][id] = history
+	if over or placed == Rules.blank(paper):
+		data["pages"].erase(id)
+	else:
+		data["pages"][id] = placed.duplicate()
+	data["reduced_motion"] = motion.reduced_motion
+	Save.write(data)
 
 
-func save_data(v: Dictionary) -> bool:
-	var f := FileAccess.open(SAVE + ".tmp", FileAccess.WRITE)
-	if f == null:
-		push_warning("Save failed: %s" % FileAccess.get_open_error())
+## Replaces the saved data with a backup's, and shows its paper.
+func adopt_backup(text: String) -> bool:
+	var d := Save.restore(text)
+	if d.is_empty():
 		return false
-	f.store_string(JSON.stringify({"version": 1, "state": v}))
-	f.close()
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE + ".tmp"), ProjectSettings.globalize_path(SAVE)) == OK
+	Save.apply_display(text)
+	_adopt(d)
+	persist()
+	return true
 
 
-func read_data() -> Dictionary:
-	if not FileAccess.file_exists(SAVE):
-		return {}
-	var f := FileAccess.open(SAVE, FileAccess.READ)
-	if f == null or f.get_length() > 131072:
-		return {}
-	var v: Variant = JSON.parse_string(f.get_as_text())
-	if v is Dictionary and v.get("version") == 1 and v.get("state") is Dictionary:
-		return v["state"]
-	return {}
+## Lays the paper of the saved data on the table: as it was left, finished, or clean.
+func _enter() -> void:
+	var id: String = data["open"]
+	paper = Papers.open(id)
+	numbers = Papers.is_numbers(id)
+	history = data["steps"].get(id, []).duplicate()
+	over = data["done"].has(id) and not data["pages"].has(id) and history.is_empty()
+	placed = paper["answer"].duplicate() if over else data["pages"].get(id, Rules.blank(paper)).duplicate()
+	letters = Rules.letters(paper, placed)
+	_quiet()
+	_choose(_first_open(paper["start"]) if not over else 0)
 
 
-# ── layout ──────────────────────────────────────────────────────────────────
-func _build() -> void:
-	var bg := ColorRect.new()
-	bg.color = NEWSPRINT
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
-	Look.texture_layer(self, Look.grain(INK, 0.045, 128, 11))
-	scroll = ScrollContainer.new()
-	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
-	var margin := MarginContainer.new()
-	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + side, 18)
-	margin.add_theme_constant_override("margin_top", 10)
-	margin.add_theme_constant_override("margin_bottom", 18)
-	scroll.add_child(margin)
-	page = VBoxContainer.new()
-	page.add_theme_constant_override("separation", 10)
-	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin.add_child(page)
+func _quiet() -> void:
+	hint = {}
+	said = ""
+	clash = []
+
+
+# ── build ───────────────────────────────────────────────────────────────────
+## Builds the whole screen again, for a new language or look. The paper stays as it is.
+func rebuild() -> void:
+	I18n.apply(str(data["lang"]))
+	pal = Palette.tokens(str(data["look"]))
+	Screen.clear(self)
+	_fonts()
+	sheets = Sheets.new(self)
+	Screen.build(self)
+	view.cell_tapped.connect(tap_cell)
+	view.stepped.connect(step)
+	list.word_pressed.connect(put)
+	list.length_pressed.connect(choose_length)
+	_fitted = 0
 	SafeArea.attach(scroll)
-	_build_masthead()
-	_build_board()
-	_build_bank()
-	_build_actions()
-	fx_layer = _layer()
-	sheet_layer = _layer()
+	Display.apply(self)
+	_show_paper()
+	_fit_page()
 
 
-func _layer() -> Control:
-	var c := Control.new()
-	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(c)
-	return c
+func _fonts() -> void:
+	f_name = Look.font("res://fonts/Fraunces-Variable.ttf", 760, {"opsz": 144, "SOFT": 30, "WONK": 1})
+	f_letter = Look.font("res://fonts/Fraunces-Variable.ttf", 640, {"opsz": 36, "SOFT": 0})
+	f_word = Look.font("res://fonts/Fraunces-Variable.ttf", 560, {"opsz": 24, "SOFT": 0})
+	(f_word as FontVariation).spacing_glyph = 1
+	f_pen = load("res://fonts/PatrickHand-Letters.ttf")
+	f_digit = Look.font("res://fonts/AtkinsonHyperlegible-Bold.ttf", 700)
+	# One family for a whole language: Atkinson where it has every letter, otherwise Commissioner, which also has
+	# the rest of Latin, Greek and Cyrillic. Other scripts come from the bundled Chinese fonts or the device.
+	var sample := I18n.translated_sample()
+	var latin: Font = load("res://fonts/AtkinsonHyperlegible-Regular.ttf")
+	if range(sample.length()).all(func(i: int) -> bool: return sample.unicode_at(i) <= 0x20 or latin.has_char(sample.unicode_at(i))):
+		f_ui = Look.font("res://fonts/AtkinsonHyperlegible-Regular.ttf", 400)
+		f_ui_bold = Look.font("res://fonts/AtkinsonHyperlegible-Bold.ttf", 700)
+		f_title = Look.font("res://fonts/Fraunces-Variable.ttf", 700, {"opsz": 72, "SOFT": 20})
+	else:
+		f_ui = Look.font("res://fonts/Commissioner-Variable.ttf", 450)
+		f_ui_bold = Look.font("res://fonts/Commissioner-Variable.ttf", 680)
+		f_title = Look.font("res://fonts/Commissioner-Variable.ttf", 760)
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_title]):
+		push_warning("No readable font for %s; showing English" % TranslationServer.get_locale())
+		TranslationServer.set_locale("en")
 
 
-func _build_masthead() -> void:
-	var title := Look.label(page, "Daily Fill-In", f_display, 36, INK, HORIZONTAL_ALIGNMENT_CENTER)
-	title.accessibility_name = "Daily Fill-In, The Crossword Room"
-	page.add_child(_double_rule())
-	var ears := HBoxContainer.new()
-	ears.add_theme_constant_override("separation", 4)
-	page.add_child(ears)
-	_text_button(ears, "Archive", _open_archive).custom_minimum_size.x = 0
-	dateline = Look.label(ears, "", f_ui_bold, 16, GRAPHITE, HORIZONTAL_ALIGNMENT_CENTER)
-	dateline.uppercase = true
-	dateline.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_text_button(ears, "Menu", _open_menu).custom_minimum_size.x = 0
+func _resized() -> void:
+	_fit_page.call_deferred()
 
 
-func _double_rule() -> Control:
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 2)
-	for h in [3, 1]:
-		var r := ColorRect.new()
-		r.color = INK
-		r.custom_minimum_size = Vector2(0, h)
-		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		v.add_child(r)
-	return v
+## Called every frame, because the window and the fonts settle late; works only when something changed.
+func _fit_page() -> void:
+	if scroll == null or margin == null or tool_row == null or end_row == null:
+		return
+	var now := hash([get_viewport_rect().size, scroll.offset_top, scroll.offset_bottom, scroll.offset_left, scroll.offset_right,
+		Display.large_text, sentence.text, place.text, over, paper["id"], length, f_ui.fallbacks])
+	if now != _fitted:
+		_fitted = now
+		_settling = 3
+	if _settling > 0:
+		_settling -= 1
+		Fit.apply(self)
 
 
-func _build_board() -> void:
-	var center := CenterContainer.new()
-	page.add_child(center)
-	board_frame = PanelContainer.new()
-	board_frame.add_theme_stylebox_override("panel", Look.box(INK, 6, INK, 0, SHADOW, 14, Vector2(0, 6), Vector4(3, 3, 3, 3)))
-	center.add_child(board_frame)
-	board_grid = GridContainer.new()
-	board_grid.columns = 5
-	board_grid.add_theme_constant_override("h_separation", 2)
-	board_grid.add_theme_constant_override("v_separation", 2)
-	board_frame.add_child(board_grid)
-	for p in 25:
-		var b := Button.new()
-		b.focus_mode = Control.FOCUS_ALL
-		b.add_theme_font_override("font", f_letter)
-		b.pressed.connect(tap_cell.bind(p))
-		board_grid.add_child(b)
-		cells.append(b)
-		var num := Label.new()
-		num.add_theme_font_override("font", f_ui_bold)
-		num.add_theme_color_override("font_color", GRAPHITE)
-		num.position = Vector2(3, -1)
-		num.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(num)
-		numbers.append(num)
-	slot_label = Look.label(page, "", f_ui_bold, 20, INK, HORIZONTAL_ALIGNMENT_CENTER)
-	coach_card = PanelContainer.new()
-	page.add_child(coach_card)
-	var crow := HBoxContainer.new()
-	coach_card.add_child(crow)
-	coach_label = Look.label(crow, "", f_ui, 18, INK)
-	coach_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	coach_ok = _text_button(crow, "Got it", _tip_button)
-	coach_ok.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+# ── choosing a place ────────────────────────────────────────────────────────
+func _choose(slot: int) -> void:
+	chosen = slot
+	length = paper["slots"][slot].size()
 
 
-func _build_bank() -> void:
-	var head := HBoxContainer.new()
-	page.add_child(head)
-	count_label = Look.label(head, "WORD LIST", f_ui_bold, 16, GRAPHITE)
-	count_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	fit_btn = _text_button(head, "Show fits only", toggle_fit)
-	fit_btn.toggle_mode = true
-	bank = GridContainer.new()
-	bank.add_theme_constant_override("h_separation", 8)
-	bank.add_theme_constant_override("v_separation", 8)
-	page.add_child(bank)
-
-
-func _build_actions() -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	page.add_child(row)
-	hint_btn = _action(row, "Hint", hint)
-	clear_btn = _action(row, "Clear", erase)
-	undo_btn = _action(row, "Undo", undo)
-
-
-func _action(parent: Node, text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(0, 54)
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	Look.dress(b, {
-		"normal": Look.key(PAPER, 12, RULE, 3), "hover": Look.key(Color.WHITE, 12, GRAPHITE, 3),
-		"pressed": Look.box(HIGHLIGHT, 12, HIGHLIGHT_EDGE, 1), "disabled": Look.box(NEWSPRINT, 12, RULE, 1),
-		"focus": Look.focus_ring(INK, 12), "ink": INK, "ink_disabled": GRAPHITE.lightened(0.25)}, f_ui_bold, 19)
-	b.pressed.connect(func() -> void:
-		motion.press(b)
-		cb.call())
-	parent.add_child(b)
-	return b
-
-
-func _text_button(parent: Node, text: String, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.flat = false
-	b.custom_minimum_size = Vector2(76, 48)
-	var clear := Look.box(Color(0, 0, 0, 0), 10, Color(0, 0, 0, 0), 0)
-	Look.dress(b, {"normal": clear, "hover": Look.box(PAPER, 10, RULE, 1), "pressed": Look.box(HIGHLIGHT, 10, HIGHLIGHT_EDGE, 1),
-		"disabled": clear, "focus": Look.focus_ring(INK, 10), "ink": INK, "ink_disabled": GRAPHITE}, f_ui_bold, 17)
-	b.pressed.connect(cb)
-	parent.add_child(b)
-	return b
-
-
-func _layout() -> void:
-	var w := get_viewport_rect().size.x
-	var h := get_viewport_rect().size.y
-	var rows := 2 if placed.size() <= 6 else 3
-	var chrome := 400.0 + rows * 66.0 + 60.0  # masthead, labels, tip, bank, actions, safe area
-	cell_px = clampf(minf((minf(w, 560.0) - 50.0) / 5.0, (h - chrome) / 5.0), 46.0, 84.0)
-	for b in cells:
-		(b as Button).custom_minimum_size = Vector2(cell_px, cell_px)
-		(b as Button).add_theme_font_size_override("font_size", int(cell_px * 0.56))
-	for n in numbers:
-		(n as Label).add_theme_font_size_override("font_size", 16)
-	var chip_pt := int(clampf(w / 17.5, 19.0, 24.0))
-	for c in chips:
-		(c as Button).add_theme_font_size_override("font_size", chip_pt)
-	_fit_bank()
-
-
-## Use the preferred column count unless the widest word chip (at the current text
-## size) would push the bank past the screen edge; then drop a column.
-func _fit_bank() -> void:
-	var w := get_viewport_rect().size.x
-	var cols := 3 if placed.size() == 6 and w >= 360 else 2
-	var widest := 0.0
-	for c in chips:
-		widest = maxf(widest, (c as Control).get_combined_minimum_size().x)
-	var inset: Dictionary = SafeArea.insets(get_viewport())
-	var avail: float = w - 36.0 - float(inset["left"]) - float(inset["right"])  # 18 px page margins each side
-	var gap := float(bank.get_theme_constant("h_separation"))
-	while cols > 1 and cols * widest + (cols - 1) * gap > avail:
-		cols -= 1
-	if bank.columns != cols:
-		bank.columns = cols
-
-
-# ── puzzle flow ─────────────────────────────────────────────────────────────
-func _open_puzzle(animate: bool) -> void:
-	placed = boards.get(str(index), R.blank(puzzle())).duplicate()
-	hint_stage = 0
-	just_filed = false
-	undo_stack.clear()
-	_pick_next_slot(-1)
-	_build_chips()
-	_layout()
-	if note == "":
-		note = "Welcome back. Your pencil marks are where you left them." if placed != R.blank(puzzle()) else "Every word belongs somewhere. Start where letters cross."
-	render()
-	if animate:
-		motion.slide_swap(board_frame, 1)
-		motion.stagger_in(chips)
-	elif is_inside_tree():
-		motion.stagger_in(cells)
-
-
-func level(i: int) -> void:
-	persist()
-	_close_sheets()
-	today_offer = false
-	index = posmod(i, R.catalog().size())
-	note = ""
-	_open_puzzle(true)
-	persist()
-
-
-## Days since the first daily edition, by the player's local calendar (never negative).
-func days_released() -> int:
-	var d := Time.get_date_dict_from_system()
-	var today := Time.get_unix_time_from_datetime_dict({"year": d["year"], "month": d["month"], "day": d["day"]})
-	return maxi(0, int((today - Time.get_unix_time_from_datetime_dict(EPOCH)) / 86400))
-
-
-func today_index() -> int:
-	return DAILY_START + posmod(days_released(), R.DAILY.size())
-
-
-## Released daily editions, newest first (the archive never shows future papers).
-func released_daily() -> Array:
-	var out: Array = []
-	var n := mini(days_released(), R.DAILY.size() - 1)
-	for k in range(n, -1, -1):
-		out.append(DAILY_START + posmod(k, R.DAILY.size()))
-	return out
-
-
-func edition_date(i: int) -> String:
-	if i < DAILY_START:
-		return ""
-	var k := i - DAILY_START
-	var cycles := days_released() / R.DAILY.size()
-	var day_offset := cycles * R.DAILY.size() + k
-	if day_offset > days_released():
-		day_offset -= R.DAILY.size()
-	var t := Time.get_unix_time_from_datetime_dict(EPOCH) + day_offset * 86400
-	var dd := Time.get_date_dict_from_unix_time(t)
-	return "%s %d" % [MONTHS[dd["month"] - 1].substr(0, 3), dd["day"]]
-
-
-func daily() -> void:
-	level(today_index())
-
-
-## True at launch when the coach is done, the board is a back issue, and today's paper is unsolved.
-func should_offer_today() -> bool:
-	return coach_step >= COACH.size() and index != today_index() and not today_index() in solved
-
-
-## Next unsolved puzzle that is available today: today's paper, then back issues,
-## then warm-ups and classics in order. Never opens a future daily paper.
-func next() -> void:
-	var order: Array = released_daily()
-	order.append_array(range(0, DAILY_START))
-	for n in order:
-		if n != index and not n in solved:
-			level(n)
-			return
-	level(today_index())
-
-
-func restart_puzzle() -> void:
-	today_offer = false
-	undo_stack.append(placed.duplicate())
-	placed = R.blank(puzzle())
-	hint_stage = 0
-	_pick_next_slot(-1)
-	note = "Fresh page. Undo brings your words back."
-	persist()
-	render()
-	motion.stagger_in(cells)
-
-
-func select_slot(i: int) -> void:
-	if i >= 0 and i < placed.size():
-		selected = i
-		render()
-
-
-func tap_cell(p: int) -> void:
-	var sl := R.slots(puzzle())
-	var hits: Array = []
-	for k in sl.size():
-		if p in sl[k]:
-			hits.append(k)
+## A tap on a square chooses its place; a second tap, or a tap where the other place is still open, the one that crosses.
+func tap_cell(cell: int) -> void:
+	if over:
+		return
+	var hits := range(paper["slots"].size()).filter(func(i: int) -> bool: return cell in paper["slots"][i])
 	if hits.is_empty():
 		return
 	var pick: int = hits[0]
-	if selected in hits and hits.size() > 1:
-		pick = hits[(hits.find(selected) + 1) % hits.size()]
-	elif hits.size() > 1 and placed[pick] != -1 and placed[hits[1]] == -1:
-		pick = hits[1]
-	motion.press(cells[p])
-	select_slot(pick)
-	if coach_step == 1:
-		_advance_coach()
-	for q in sl[selected]:
-		motion.pulse(cells[q], 0.04)
-
-
-func put(i: int) -> void:
-	var a := placed.duplicate()
-	a[selected] = i
-	var word: String = puzzle()["words"][i]
-	if i in placed and placed[selected] != i:
-		var where := placed.find(i)
-		note = "%s is already in %s. Clear it there to move it." % [word, slot_name(where)]
-		select_slot(where)
-		return
-	if R.board(puzzle(), a).is_empty():
-		_show_clash(i)
-		return
-	if a == placed:
-		return
-	undo_stack.append(placed.duplicate())
-	placed = a
-	today_offer = false
-	hint_stage = 0
-	var filled := selected
-	if R.complete(puzzle(), placed):
-		note = "Every crossing agrees."
+	if hits.size() == 2:
+		if chosen in hits:
+			pick = hits[1 - hits.find(chosen)]
+		elif placed[hits[0]] >= 0 and placed[hits[1]] < 0:
+			pick = hits[1]
+	_quiet()
+	_choose(pick)
+	if data["coach"] == 1:
+		data["coach"] = 2
 		persist()
-		render()
-		_ink_slot(filled)
-		_celebrate()
-		return
-	note = "%s fits %s." % [word.capitalize(), slot_name(filled)]
-	_pick_next_slot(filled)
-	if coach_step == 0:
-		_advance_coach()
-	persist()
+	Feedback.play("tap", self)
 	render()
-	_ink_slot(filled)
 
 
-func erase() -> void:
-	if placed[selected] != -1:
-		undo_stack.append(placed.duplicate())
-		placed[selected] = -1
-		today_offer = false
-		hint_stage = 0
-		note = "Cleared %s." % slot_name(selected)
-		persist()
+## The place before or after, in reading order.
+func step(by: int) -> void:
+	if over:
+		return
+	_quiet()
+	_choose(posmod(chosen + by, placed.size()))
+	render()
+
+
+## A tab of the list: words of this length, and an open place for them.
+func choose_length(n: int) -> void:
+	if over:
+		return
+	_quiet()
+	var size := placed.size()
+	var found := -1
+	for k in range(1, size + 1):
+		var i := (chosen + k) % size
+		if paper["slots"][i].size() == n and (found < 0 or (placed[found] >= 0 and placed[i] < 0)):
+			found = i
+	_choose(found)
+	Feedback.play("tap", self)
+	render()
+
+
+## The next open place: one that crosses `from` if there is one, otherwise the next in reading order.
+func _first_open(from: int) -> int:
+	if from >= 0:
+		for x in Rules.crossings(paper, from):
+			if placed[x[0]] < 0:
+				return x[0]
+	for k in placed.size():
+		var i := (maxi(from, 0) + k) % placed.size()
+		if placed[i] < 0:
+			return i
+	return maxi(from, 0)
+
+
+func fitting() -> Array:
+	return Rules.fits(paper, placed, chosen)
+
+
+func say_length(n: int) -> String:
+	return Words.length(numbers, n)
+
+
+# ── play ────────────────────────────────────────────────────────────────────
+## A tap on a word writes it where the marker is. A used word shows where it stands.
+func put(w: int) -> void:
+	if over:
+		return
+	_quiet()
+	if w in placed:
+		_choose(placed.find(w))
+		Feedback.play("tap", self)
 		render()
+		return
+	if chosen == paper["start"]:
+		said = "printed"
+		Feedback.play("error", self)
+		render()
+		return
+	var word: String = paper["words"][w]
+	var around := Rules.around(paper, placed, chosen)
+	if not Rules.agrees(word, around):
+		for k in around.size():
+			if around[k] != "" and around[k] != word[k]:
+				said = "clash"
+				clash = [word, around[k]]
+				view.refuse(paper["slots"][chosen][k])
+				break
+		Feedback.play("error", self)
+		render()
+		return
+	var before := placed.duplicate()
+	placed[chosen] = w
+	_remember(before)
+	data["coach"] = mini(int(data["coach"]) + 1, Save.COACH_STEPS)
+	var wrote: Array = paper["slots"][chosen]
+	letters = Rules.letters(paper, placed)
+	if Rules.complete(paper, placed):
+		_finish(wrote)
+		return
+	_choose(_first_open(chosen))
+	Feedback.play("place", self)
+	persist()
+	view.show_letters(letters, wrote)
+	render()
+
+
+func rub_out() -> void:
+	if over or placed[chosen] < 0:
+		return
+	_quiet()
+	if chosen == paper["start"]:
+		said = "printed"
+		Feedback.play("error", self)
+	else:
+		var before := placed.duplicate()
+		placed[chosen] = -1
+		_remember(before)
+		letters = Rules.letters(paper, placed)
+		Feedback.play("tap", self)
+		persist()
+	render()
+
+
+## Keeps what the last change replaced.
+func _remember(before: Array) -> void:
+	var changes: Array = []
+	for i in before.size():
+		if before[i] != placed[i]:
+			changes.append([i, before[i]])
+	history.append([chosen, changes])
+	if history.size() > Save.STEPS:
+		history.pop_front()
 
 
 func undo() -> void:
-	if not undo_stack.is_empty():
-		placed = undo_stack.pop_back()
-		today_offer = false
-		hint_stage = 0
-		if placed[selected] != -1:
-			_pick_next_slot(-1)
-		note = "Undone."
+	if over or history.is_empty():
+		return
+	var last: Array = history.pop_back()
+	var back := placed.duplicate()
+	for change in last[1]:
+		back[change[0]] = change[1]
+	if Rules.letters(paper, back).is_empty():  # only from a save somebody has changed
+		history = []
 		persist()
 		render()
-
-
-func hint() -> void:
-	today_offer = false
-	var h := R.hint(puzzle(), placed)
-	if coach_step == 2:
-		_advance_coach()
-	var pulse := 0.07
-	if h["kind"] == "solved":
-		hint_stage = 0
-		note = "This edition is complete."
-	elif h["kind"] == "dead_end":
-		hint_stage = 0
-		note = "These words can't all stay. Undo or clear one, and the rest will open up."
-		for c in cells:
-			motion.pulse(c, 0.03)
-	else:
-		var slot: int = h["slot"]
-		selected = slot
-		if hint_stage == 1 and hint_board.size() == 2 and hint_board[0] == placed and hint_board[1] == slot:
-			# Step 2: list the words that still fit the slot.
-			hint_stage = 0
-			var options: Array[String] = []
-			for k in h["options"]:
-				options.append(puzzle()["words"][k])
-			if h["kind"] == "forced":
-				note = "Look at %s: only one word fits its letters." % slot_name(slot)
-			else:
-				note = "%s: %d words still fit — %s. Compare the crossings." % [slot_name(slot), options.size(), ", ".join(options)]
-		else:
-			# Step 1: point at the most constrained slot without listing words.
-			hint_stage = 1
-			hint_board = [placed.duplicate(), slot]
-			pulse = 0.05
-			note = "Start with %s: it has the fewest words that fit. Press Hint again to see them." % slot_name(slot)
-		if not index in assisted:
-			assisted.append(index)
+		return
+	placed = back
+	letters = Rules.letters(paper, placed)
+	_quiet()
+	_choose(last[0])
+	Feedback.play("tap", self)
+	if Rules.complete(paper, placed):  # back to a finished paper that was begun again
+		history = []
+		over = true
 		persist()
-	render()
-	if h["kind"] in ["forced", "inspect"]:
-		for q in R.slots(puzzle())[selected]:
-			motion.pulse(cells[q], pulse)
-
-
-func toggle_fit() -> void:
-	fit_only = not fit_only
+		_show_paper()
+		return
 	persist()
 	render()
 
 
-func _pick_next_slot(after: int) -> void:
-	var n := placed.size()
-	for off in range(1, n + 1):
-		var k := posmod(after + off, n)
-		if placed[k] == -1:
-			selected = k
-			return
-	selected = clampi(selected, 0, n - 1)
+func toggle_fits() -> void:
+	data["fits"] = not data["fits"]
+	_quiet()
+	Feedback.play("tap", self)
+	persist()
+	if data["fits"] and placed[chosen] < 0 and fitting().is_empty():
+		said = "none"
+	render()
 
 
-# ── naming ──────────────────────────────────────────────────────────────────
-func _clue_numbers() -> Dictionary:
-	var starts: Array = []
-	for s in R.slots(puzzle()):
-		if not s[0] in starts:
-			starts.append(s[0])
-	starts.sort()
-	var out := {}
-	for k in starts.size():
-		out[starts[k]] = k + 1
-	return out
+func can_begin_again() -> bool:
+	return over or placed != Rules.blank(paper)
 
 
-func slot_name(i: int) -> String:
-	var s: Array = R.slots(puzzle())[i]
-	return "%d %s" % [_clue_numbers()[s[0]], "Across" if s[1] - s[0] == 1 else "Down"]
+func begin_again() -> void:
+	if not can_begin_again():
+		return
+	var before := placed.duplicate()
+	over = false
+	placed = Rules.blank(paper)
+	_remember(before)
+	letters = Rules.letters(paper, placed)
+	_quiet()
+	said = "cleared"
+	_choose(_first_open(paper["start"]))
+	persist()
+	_show_paper()
+
+
+## First where to look and why, then which word. The player still writes it.
+func on_hint() -> void:
+	if over:
+		return
+	var level := 0
+	if not hint.is_empty():
+		level = 1
+	else:
+		hint = Rules.advice(paper, placed, chosen)
+	hint["level"] = level
+	said = ""
+	_choose(hint["slot"])
+	data["helped"][paper["id"]] = true
+	if data["coach"] == 2:
+		data["coach"] = 3
+	Feedback.play("tap", self)
+	persist()
+	render()
+
+
+func _finish(wrote: Array) -> void:
+	var id: String = paper["id"]
+	over = true
+	history = []
+	data["done"][id] = maxi(1 if data["helped"].has(id) else 2, int(data["done"].get(id, 0)))
+	data["helped"].erase(id)
+	data["when"][id] = Papers.today()
+	data["finished"] = maxi(int(data["finished"]), review.completions()) + 1  # goes on when the save was lost
+	review.record_completion(int(data["finished"]))
+	Feedback.play("solve", self)
+	persist()
+	view.show_letters(letters, wrote)
+	view.finish(Words.day_name(Papers.today()), true)
+	render()
+	next_btn.grab_focus(not using_keys)
+
+
+## After a daily paper: today's, then the last one not finished. In a book: the next one not finished, then the next size.
+func next_id() -> String:
+	var a := Papers.about(paper["id"])
+	var todo := func(id: String) -> bool: return id != paper["id"] and not data["done"].has(id)
+	if a["day"] > 0:
+		for id in Papers.recent(a["set"], Papers.today(), 60):
+			if todo.call(id):
+				return id
+	for size in Papers.SIZES:
+		if size < a["size"]:
+			continue
+		var all := Papers.book(a["set"], size)
+		var from := all.find(paper["id"])
+		for k in all.size():
+			var id: String = all[(from + 1 + k) % all.size()]
+			if todo.call(id):
+				return id
+	return ""
+
+
+func next_paper() -> void:
+	at_rest()
+	var id := next_id()
+	if id == "":
+		sheets.open_papers()
+	else:
+		open_paper(id)
+
+
+## Lays another paper on the table. The one that lies there stays as it is for the next time.
+func open_paper(id: String) -> void:
+	persist()
+	data["open"] = id
+	data["set"] = Papers.about(id)["set"]
+	_enter()
+	persist()
+	Feedback.play("page", self)
+	_show_paper()
+	motion.slide_swap(view, 1)
+
+
+## A paper is finished and the player goes on: the one pause where the system review request may appear.
+func at_rest() -> void:
+	review.maybe_request_review(RELEASE, over)
+
+
+## sheets.gd calls this before it opens.
+func let_go() -> void:
+	said = ""
 
 
 # ── render ──────────────────────────────────────────────────────────────────
-func _build_chips() -> void:
-	for c in bank.get_children():
-		bank.remove_child(c)
-		c.queue_free()
-	chips.clear()
-	strikes.clear()
-	var words: Array = puzzle()["words"]
-	for i in words.size():
-		var b := Button.new()
-		b.text = words[i]
-		b.custom_minimum_size = Vector2(0, 58)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_override("font", f_chip)
-		b.pressed.connect(func() -> void: _chip_pressed(i))
-		bank.add_child(b)
-		chips.append(b)
-		b.minimum_size_changed.connect(_fit_bank, CONNECT_DEFERRED)
-		var strike := ColorRect.new()
-		strike.color = GRAPHITE
-		strike.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		strike.set_anchors_preset(Control.PRESET_CENTER)
-		strike.anchor_left = 0.2
-		strike.anchor_right = 0.8
-		strike.offset_left = 0
-		strike.offset_right = 0
-		strike.offset_top = 0
-		strike.offset_bottom = 2
-		strike.rotation_degrees = -2.5
-		b.add_child(strike)
-		strikes.append(strike)
-
-
-func _chip_pressed(i: int) -> void:
-	motion.press(chips[i])
-	put(i)
+func _show_paper() -> void:
+	view.still = instant or motion.reduced_motion
+	view.show_paper(paper, numbers)
+	if over:
+		view.finish(Words.day_name(data["when"][paper["id"]]) if data["when"].has(paper["id"]) else "", false)
+	render()
 
 
 func render() -> void:
-	var d := puzzle()
-	var sl := R.slots(d)
-	var b := R.board(d, placed)
-	var given := {}
-	for g in R.given_cells(d):
-		given[int(g[0])] = true
-	var nums := _clue_numbers()
-	var active: Array = sl[selected]
-	var done := R.complete(d, placed)
-	var kind := "Warm-up" if index < PACK_START else ("Classic edition" if index < DAILY_START else "Back issue · " + edition_date(index))
-	var today_mark := "Today's paper" if index == today_index() else kind
-	var d0 := Time.get_datetime_dict_from_system()
-	var day_part := "%s %d" % [MONTHS[d0["month"] - 1], d0["day"]]
-	var issue := today_mark if index >= DAILY_START else "%s No. %d" % [today_mark, index + 1]
-	dateline.text = "%s\n%s" % [day_part, issue]
-	count_label.text = "WORD LIST · %d OF %d" % [placed.size() - placed.count(-1), placed.size()]
-	for p in 25:
-		var cell: Button = cells[p]
-		var open := false
-		for s in sl:
-			if p in s:
-				open = true
-				break
-		var letter: String = b[p] if p < b.size() else ""
-		cell.text = letter
-		cell.disabled = not open
-		numbers[p].text = str(nums[p]) if nums.has(p) else ""
-		if not open:
-			var block := Look.box(INK, 2, INK, 0, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4.ZERO)
-			Look.dress(cell, {"normal": block, "disabled": block, "hover": block, "pressed": block, "focus": block})
-			cell.accessibility_name = "Black square"
-			continue
-		var on := p in active
-		var fill := HIGHLIGHT if on else PAPER
-		var ink := GRAPHITE if given.has(p) else INK
-		var lift := Vector4(0, cell_px * 0.16, 0, 0)
-		var sb := Look.box(fill, 2, fill, 0, Color(0, 0, 0, 0), 0, Vector2.ZERO, lift)
-		var sb_hover := Look.box(fill.darkened(0.03), 2, HIGHLIGHT_EDGE, 2, Color(0, 0, 0, 0), 0, Vector2.ZERO, lift)
-		Look.dress(cell, {"normal": sb, "hover": sb_hover, "pressed": sb_hover, "disabled": sb,
-			"focus": Look.focus_ring(VERMILION, 2), "ink": ink, "ink_disabled": ink})
-		cell.accessibility_name = "%s, %s%s" % [slot_name(_slot_of(p, sl)), ("given letter " if given.has(p) else "") + (letter if letter != "" else "empty"), ", selected" if on else ""]
-	slot_label.text = "Complete" if done else "Now filling: %s · %d letters" % [slot_name(selected), active.size()]
-	slot_label.add_theme_color_override("font_color", VERMILION if done else INK)
-	var fits := R.fits(d, placed, selected)
-	for i in chips.size():
-		var chip: Button = chips[i]
-		var used: bool = i in placed
-		var here: bool = placed[selected] == i
-		var fit := i in fits
-		chip.visible = not (fit_only and not fit and not used)
-		strikes[i].visible = used and not here
-		var st: Dictionary
-		if here:
-			st = {"normal": Look.key(HIGHLIGHT, 12, HIGHLIGHT_EDGE, 3), "ink": INK}
-		elif used:
-			st = {"normal": Look.box(NEWSPRINT.darkened(0.035), 12, RULE, 1), "ink": GRAPHITE}
-		else:
-			st = {"normal": Look.key(PAPER, 12, RULE, 3), "ink": INK}
-		st["hover"] = Look.key(Color.WHITE, 12, GRAPHITE, 3) if not used else st["normal"]
-		st["pressed"] = Look.box(HIGHLIGHT, 12, HIGHLIGHT_EDGE, 1)
-		st["focus"] = Look.focus_ring(VERMILION, 12)
-		Look.dress(chip, st)
-		chip.accessibility_name = puzzle()["words"][i] + (", placed in " + slot_name(placed.find(i)) if used else "")
-		chip.disabled = done
-	fit_btn.set_pressed_no_signal(fit_only)
-	fit_btn.text = "Showing fits" if fit_only else "Show fits only"
-	_render_tip(done)
-	hint_btn.disabled = done
-	clear_btn.disabled = placed[selected] < 0 or done
-	undo_btn.disabled = undo_stack.is_empty()
-
-
-func _slot_of(p: int, sl: Array) -> int:
-	if p in sl[selected]:
-		return selected
-	for k in sl.size():
-		if p in sl[k]:
-			return k
-	return 0
-
-
-func _ink_slot(k: int) -> void:
-	var group: Array = []
-	for q in R.slots(puzzle())[k]:
-		group.append(cells[q])
-	for n in group.size():
-		var c: Control = group[n]
-		if motion.reduced_motion or not c.is_inside_tree():
-			continue
-		var tw := create_tween()
-		tw.tween_interval(n * 0.045)
-		tw.tween_callback(motion.pop.bind(c, 1.0))
-	Feedback.play("chime", self)
-
-
-func _show_clash(i: int) -> void:
-	var word: String = puzzle()["words"][i]
-	var b := R.board(puzzle(), placed)
-	var sl: Array = R.slots(puzzle())[selected]
-	var clash := ""
-	for j in sl.size():
-		var p: int = sl[j]
-		if j < word.length() and b[p] != "" and b[p] != word[j]:
-			clash = b[p]
-			motion.shake(cells[p], 5.0)
-			_flash(cells[p])
-	motion.shake(chips[i], 7.0)
-	note = "%s won't fit %s — a crossing square already reads %s." % [word.capitalize(), slot_name(selected), clash] if clash != "" else "%s is a different length." % word.capitalize()
-	_render_tip(false)
-
-
-func _flash(c: Button) -> void:
-	var ring := Look.box(Color(0, 0, 0, 0), 2, VERMILION, 3)
-	ring.draw_center = false
-	var p := Panel.new()
-	p.add_theme_stylebox_override("panel", ring)
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	c.add_child(p)
-	var tw := create_tween()
-	tw.tween_property(p, "modulate:a", 0.0, 0.9 if not motion.reduced_motion else 0.01).set_delay(0.5)
-	tw.tween_callback(p.queue_free)
-
-
-# ── coach / tip strip ───────────────────────────────────────────────────────
-func _render_tip(done: bool) -> void:
-	var coaching := coach_step < COACH.size() and not done
-	var offering := not coaching and not done and today_offer
-	var card_on := coaching or offering
-	coach_ok.visible = card_on
-	coach_ok.text = "Got it" if coaching else "Open it"
-	coach_label.text = COACH[coach_step] if coaching else ("Today's paper is in. Your place here is saved." if offering else note)
-	coach_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if card_on else HORIZONTAL_ALIGNMENT_CENTER
-	coach_label.add_theme_color_override("font_color", INK if card_on else GRAPHITE)
-	var sb := Look.box(PAPER, 10, HIGHLIGHT_EDGE, 2, SHADOW, 8, Vector2(0, 3), Vector4(14, 8, 8, 8)) if card_on \
-		else Look.box(Color(0, 0, 0, 0), 10, Color(0, 0, 0, 0), 0, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(8, 4, 8, 4))
-	coach_card.add_theme_stylebox_override("panel", sb)
-	coach_card.custom_minimum_size.y = 52
-
-
-
-func _advance_coach() -> void:
-	if coach_step >= COACH.size():
+	if view == null or not is_inside_tree():
 		return
-	coach_step += 1
-	persist()
-	render()
-	if coach_card.visible:
-		motion.pulse(coach_card, 0.03)
-
-
-## The tip-strip button: "Got it" while coaching, "Open it" for the launch offer of today's paper.
-func _tip_button() -> void:
-	if coach_step < COACH.size():
-		_advance_coach()
-	elif today_offer:
-		today_offer = false
-		daily()
-
-
-# ── completion ceremony ─────────────────────────────────────────────────────
-func _celebrate() -> void:
-	var all: Array = []
-	for p in 25:
-		if not (cells[p] as Button).disabled:
-			all.append(cells[p])
-	motion.sweep(all, Color(1.0, 0.93, 0.7))
-	var center := board_frame.get_global_rect().get_center() if board_frame.is_inside_tree() else Vector2.ZERO
-	motion.celebrate(fx_layer, center, [HIGHLIGHT, VERMILION, PAPER, RULE])
-	var t := get_tree().create_timer(0.0 if motion.reduced_motion else 0.75) if is_inside_tree() else null
-	if t != null:
-		t.timeout.connect(_show_filed)
+	place.text = Words.title(self)
+	sentence.text = Words.sentence(self)
+	view.still = instant or motion.reduced_motion
+	view.chosen = [] if over else paper["slots"][chosen]
+	view.circled = paper["slots"][hint["slot"]] if not hint.is_empty() and not over else []
+	view.show_letters(letters)
+	view.accessibility_name = sentence.text if over else Words.spoken(self)
+	list_row.visible = not over
+	end_row.visible = over
+	if over:
+		after.text = Words.after(self)
 	else:
-		_show_filed()
+		list.show_list()
+	var today := Papers.of_day(data["set"], Papers.today())
+	papers_btn.fresh = today != "" and not data["done"].has(today) and today != paper["id"]
+	papers_btn.accessibility_name = I18n.t("All papers") + (", " + I18n.t("Today's paper") if papers_btn.fresh else "")
+	papers_btn.queue_redraw()
+	for b in [back_btn, on_btn]:
+		b.visible = not over
+	for b in [hint_btn, fits_btn]:
+		b.disabled = over
+	rubber_btn.disabled = over or placed[chosen] < 0 or chosen == paper["start"]
+	undo_btn.disabled = over or history.is_empty()
+	hint_btn.on = not hint.is_empty()
+	fits_btn.on = data["fits"]
+	fits_btn.accessibility_name = I18n.t("%s, selected") % I18n.t("Only words that fit") if data["fits"] else I18n.t("Only words that fit")
+	for b in [hint_btn, fits_btn, rubber_btn, undo_btn]:
+		b.queue_redraw()
+	_fitted = 0
+	_fit_page()
 
 
-## Quiet milestone line for the FILED sheet; empty unless n is a milestone count.
-static func milestone_text(n: int) -> String:
-	if not n in MILESTONES:
-		return ""
-	return "Your %s puzzle in the archive." % ordinal(n)
+func _input(e: InputEvent) -> void:
+	if e is InputEventKey:
+		using_keys = true
+	elif e is InputEventMouseButton or e is InputEventScreenTouch:
+		using_keys = false
 
 
-static func ordinal(n: int) -> String:
-	var tens := n % 100
-	if tens >= 11 and tens <= 13:
-		return "%dth" % n
-	match n % 10:
-		1:
-			return "%dst" % n
-		2:
-			return "%dnd" % n
-		3:
-			return "%drd" % n
-	return "%dth" % n
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
+			if not is_node_ready() or data.is_empty():
+				return
+			if data["look"] == "auto" and pal != Palette.tokens("auto") and sheet_layer.get_child_count() == 0:
+				rebuild()
+			else:
+				render()  # midnight may have passed
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			# Android's Back closes the sheet on top first, then saves and leaves.
+			if is_node_ready() and not sheets.back():
+				persist()
+				quit_app.call()
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
+			if is_node_ready() and not paper.is_empty():
+				persist()
 
 
-func _show_filed() -> void:
-	if not R.complete(puzzle(), placed):
-		return
-	var ms := milestone_text(solved.size()) if just_filed else ""
-	just_filed = false
-	var card := _sheet(false)
-	var stamp := PanelContainer.new()
-	var sb := Look.box(Color(0, 0, 0, 0), 8, VERMILION, 4, Color(0, 0, 0, 0), 0, Vector2.ZERO, Vector4(18, 6, 18, 6))
-	sb.draw_center = false
-	stamp.add_theme_stylebox_override("panel", sb)
-	stamp.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var st := Look.label(stamp, "FILED", f_display, 46, VERMILION, HORIZONTAL_ALIGNMENT_CENTER, false)
-	st.accessibility_name = "Edition filed"
-	card.add_child(stamp)
-	var how := "Solved with a hint" if index in assisted else "Solved on your own"
-	var title := "Today's paper" if index == today_index() else ("Warm-up No. %d" % (index + 1) if index < PACK_START else ("Classic No. %d" % (index + 1) if index < DAILY_START else "Paper of " + edition_date(index)))
-	Look.label(card, "%s · %s" % [title, how], f_ui_bold, 19, INK, HORIZONTAL_ALIGNMENT_CENTER)
-	if ms != "":
-		var rule := ColorRect.new()
-		rule.name = "MilestoneRule"
-		rule.color = VERMILION
-		rule.custom_minimum_size = Vector2(120, 2)
-		rule.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		card.add_child(rule)
-		var line := Look.label(card, ms, f_ui_bold, 18, VERMILION, HORIZONTAL_ALIGNMENT_CENTER)
-		line.name = "MilestoneLine"
-	var count := solved.size()
-	var tail := "Tomorrow's paper arrives at midnight." if index == today_index() else "%d puzzles filed in your archive." % count
-	Look.label(card, tail, f_ui, 18, GRAPHITE, HORIZONTAL_ALIGNMENT_CENTER)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	card.add_child(row)
-	_action(row, "Archive", _open_archive)
-	var nx := _action(row, "Next puzzle", next)
-	Look.dress(nx, {"normal": Look.key(INK, 12, Color("#0B1112"), 3), "hover": Look.key(INK.lightened(0.1), 12, Color("#0B1112"), 3), "ink": PAPER})
-	nx.grab_focus.call_deferred()
-	if not motion.reduced_motion:
-		stamp.pivot_offset = Vector2(90, 34)
-		stamp.scale = Vector2(1.9, 1.9)
-		stamp.rotation_degrees = -14
-		stamp.modulate.a = 0.0
-		var tw := create_tween().set_parallel(true)
-		tw.tween_property(stamp, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(0.12)
-		tw.tween_property(stamp, "rotation_degrees", -7.0, 0.32).set_delay(0.12)
-		tw.tween_property(stamp, "modulate:a", 1.0, 0.12).set_delay(0.12)
-		tw.chain().tween_callback(Feedback.play.bind("place", self))
-	else:
-		stamp.rotation_degrees = -7
-
-
-# ── sheets ──────────────────────────────────────────────────────────────────
-func _close_sheets() -> void:
-	for c in sheet_layer.get_children():
-		sheet_layer.remove_child(c)
-		c.queue_free()
-	sheet_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-
-func _sheet(bottom: bool) -> VBoxContainer:
-	_close_sheets()
-	sheet_layer.mouse_filter = Control.MOUSE_FILTER_STOP
-	var dim := ColorRect.new()
-	dim.color = Color(INK, 0.42)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.gui_input.connect(func(e: InputEvent) -> void:
-		if e is InputEventMouseButton and e.pressed:
-			_close_sheets())
-	sheet_layer.add_child(dim)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", Look.box(PAPER, 18, RULE, 1, Color(0, 0, 0, 0.25), 24, Vector2(0, 8), Vector4(20, 20, 20, 20)))
-	if bottom:
-		panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-		panel.offset_left = 10
-		panel.offset_right = -10
-		panel.offset_bottom = -10
-	else:
-		panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-		panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-		panel.grow_vertical = Control.GROW_DIRECTION_BOTH
-		panel.custom_minimum_size = Vector2(minf(get_viewport_rect().size.x - 32, 420), 0)
-	sheet_layer.add_child(panel)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 12)
-	panel.add_child(v)
-	if not motion.reduced_motion and is_inside_tree():
-		panel.modulate.a = 0.0
-		var tw := create_tween()
-		tw.tween_property(panel, "modulate:a", 1.0, 0.18)
-	return v
-
-
-func _open_archive() -> void:
-	var v := _sheet(true)
-	Look.label(v, "The Archive", f_display, 30, INK)
-	Look.label(v, "%d filed · a new paper every day" % solved.size(), f_ui, 17, GRAPHITE)
-	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(0, minf(get_viewport_rect().size.y * 0.55, 520))
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(sc)
-	var inner := VBoxContainer.new()
-	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inner.add_theme_constant_override("separation", 10)
-	sc.add_child(inner)
-	var t := _action(inner, "Open today's paper", daily)
-	Look.dress(t, {"normal": Look.key(INK, 12, Color("#0B1112"), 3), "ink": PAPER})
-	var daily_ids := released_daily()
-	for section in [["DAILY PAPERS · newest first", daily_ids], ["WARM-UPS · four words", range(0, PACK_START)], ["CLASSIC EDITIONS · six words", range(PACK_START, DAILY_START)]]:
-		var filed_count := 0
-		for n in section[1]:
-			if n in solved:
-				filed_count += 1
-		Look.label(inner, "%s · %d of %d filed" % [section[0], filed_count, section[1].size()], f_ui_bold, 16, GRAPHITE)
-		var g := GridContainer.new()
-		g.columns = 4 if section[1] == daily_ids else 5
-		g.add_theme_constant_override("h_separation", 6)
-		g.add_theme_constant_override("v_separation", 6)
-		inner.add_child(g)
-		for i in section[1]:
-			var b := Button.new()
-			var filed: bool = i in solved
-			b.text = edition_date(i) if i >= DAILY_START else str(i + 1)
-			b.custom_minimum_size = Vector2(0, 52)
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			var fill := INK if filed else (HIGHLIGHT if i == index else PAPER)
-			Look.dress(b, {"normal": Look.key(fill, 10, RULE if not filed else INK, 2), "hover": Look.key(HIGHLIGHT, 10, HIGHLIGHT_EDGE, 2),
-				"focus": Look.focus_ring(VERMILION, 10), "ink": PAPER if filed else INK}, f_ui_bold, 18)
-			var progress := not filed and in_progress(i)
-			b.accessibility_name = "Puzzle %d%s" % [i + 1, ", filed" if filed else (", in progress" if progress else "")]
-			if filed:
-				b.add_child(_filed_mark())
-			if progress:
-				b.add_child(_progress_mark())
-			b.pressed.connect(func() -> void: level(i))
-			g.add_child(b)
-	_action(v, "Close", _close_sheets)
-
-
-## Saved work that differs from a blank page (not necessarily filed yet).
-func in_progress(i: int) -> bool:
-	return boards.has(str(i)) and boards[str(i)] != R.blank(R.catalog()[i])
-
-
-## Tick in the top-right corner of a filed archive tile, drawn so it does not depend on a font glyph.
-func _filed_mark() -> Control:
-	var mark := Control.new()
-	mark.name = "FiledMark"
-	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	mark.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	mark.offset_left = -19
-	mark.offset_right = -5
-	mark.offset_top = 5
-	mark.offset_bottom = 17
-	mark.draw.connect(func() -> void:
-		mark.draw_polyline(PackedVector2Array([Vector2(1, 6), Vector2(5, 10), Vector2(13, 1)]), HIGHLIGHT, 2.5, true))
-	return mark
-
-
-## Short pencil underline near the bottom of an in-progress archive tile.
-func _progress_mark() -> ColorRect:
-	var mark := ColorRect.new()
-	mark.name = "ProgressMark"
-	mark.color = GRAPHITE
-	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	mark.anchor_left = 0.3
-	mark.anchor_right = 0.7
-	mark.anchor_top = 1.0
-	mark.anchor_bottom = 1.0
-	mark.offset_top = -9
-	mark.offset_bottom = -7
-	return mark
-
-
-func _open_menu() -> void:
-	var v := _sheet(true)
-	Look.label(v, "The Crossword Room", f_display, 30, INK)
-	Look.label(v, "Fit every word into the grid, once each. Where a row and a column cross, both words share that square's letter. Choose a row or column, then a word. Hint explains what still fits; it never fills a word in for you.", f_ui, 18, INK)
-	var rm := CheckButton.new()
-	rm.text = "Reduce motion"
-	rm.name = "ReduceMotionToggle"
-	rm.button_pressed = reduced_motion
-	rm.add_theme_font_override("font", f_ui_bold)
-	rm.add_theme_font_size_override("font_size", 18)
-	rm.add_theme_color_override("font_color", INK)
-	rm.custom_minimum_size.y = 48
-	Look.dress_switch(rm, INK, RULE.darkened(0.15), PAPER)
-	rm.toggled.connect(func(on: bool) -> void:
-		reduced_motion = on
-		motion.reduced_motion = on
-		persist())
-	v.add_child(rm)
-	Feedback.attach_toggles(self)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	v.add_child(row)
-	_action(row, "Restart puzzle", func() -> void:
-		_close_sheets()
-		restart_puzzle())
-	_action(row, "Replay tips", func() -> void:
-		coach_step = 0
-		_close_sheets()
-		persist()
-		render())
-	Look.label(v, "No ads, no account. Plays offline. Sends anonymous usage statistics (you can switch this off).", f_ui, 16, GRAPHITE)
-	_action(v, "Close", _close_sheets)
-
-
-# ── QA hooks (tools/qa_capture.gd, store capture) ───────────────────────────
-func qa_reset(_seed: int) -> void:
-	boards.clear()
-	solved.clear()
-	assisted.clear()
-	coach_step = COACH.size()
-	today_offer = false
-	index = PACK_START
-	note = ""
-	_open_puzzle(false)
+# ── QA hooks (tests, tools/qa_shot.gd, store capture): see qa_stage.gd ──────
+func qa_reset(seed_value: int) -> void:
+	QaStage.reset(self, seed_value)
 
 
 func qa_play_moves(n: int) -> void:
-	var d := puzzle()
-	for k in mini(n, placed.size() - 1):
-		select_slot(k)
-		put(d["words"].find(d["answer"][k]))
+	QaStage.play(self, n)
 
 
-## Screenshot states for capture tools (no effect on play).
-func qa_mode(mode: String) -> void:
-	match mode:
-		"mid":
-			qa_reset(0)
-			qa_play_moves(3)
-		"solved":
-			qa_reset(0)
-			var d := puzzle()
-			for k in placed.size():
-				select_slot(k)
-				put(d["words"].find(d["answer"][k]))
-		"archive":
-			_open_archive()
-		"menu":
-			_open_menu()
+func qa_mode(what: String) -> void:
+	QaStage.enter(self, what)

@@ -24,7 +24,7 @@ def main() -> int:
     rows, total, answered, clean = [], 0, 0, 0
     for g in select([]):
         log = base / f"{g.slug}.log"
-        m = TAP.search(log.read_text()) if log.exists() else None
+        m = TAP.search(log.read_text(encoding="utf-8")) if log.exists() else None
         if not m:
             rows.append(f"| {g.slug} | — | — | — | — | no run |")
             continue
@@ -47,7 +47,7 @@ def main() -> int:
              f"**{clean}/{len(rows)} games: every control answered. {answered} of {total} controls in all.**", "",
              "| Game | Controls tapped | Answered within 100 ms | Silent | Still animating without input | Pass |",
              "|---|---|---|---|---|---|", *rows]
-    (ROOT / "docs" / "qa" / f"tap-response-{today}.md").write_text("\n".join(lines) + "\n")
+    (ROOT / "docs" / "qa" / f"tap-response-{today}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{clean}/{len(rows)} games; {answered}/{total} controls")
     return 0 if clean == len(rows) else 1
 

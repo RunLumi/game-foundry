@@ -73,7 +73,7 @@ def main(argv: list[str]) -> int:
         print(f"{'PASS' if r['ok'] else 'FAIL'} {r['slug']} " +
               " ".join(f"{n}={rc}" for n, rc, _ in r["rows"] if rc != 0), flush=True)
     report.parent.mkdir(parents=True, exist_ok=True)
-    report.write_text("\n".join(lines) + "\n")
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{passed}/{total} test files pass; report {report}")
     return 0 if all(r["ok"] for r in results) else 1
 
