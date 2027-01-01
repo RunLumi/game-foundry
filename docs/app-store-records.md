@@ -94,6 +94,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `pneuma`                 | Pneuma: Paper Kite             | `com.streamentry.pneuma`             | 6842235142 | `pneuma`                         |
 | `pocket-atlas` (new)     | Pocket Atlas: Offline Puzzles  | `com.streamentry.pocketatlas`        | 6854800355 | `pocket-atlas`                   |
 | `porcelain-studio` (new) | Porcelain Studio               | `com.streamentry.porcelainstudio`    | 6854798026 | `porcelain-studio`               |
+| `prop-and-cop`           | Solo Whist: Prop & Cop         | `com.streamentry.propandcop`         | 6854955651 | `prop-and-cop`                   |
 | `puffin-pier`            | Puffin Pier: Air Hockey        | `com.streamentry.puffinpier`         | 6854577346 | `puffin-pier`                    |
 | `pyramid-table`          | Pyramid Table: Solitaire       | `com.streamentry.pyramidtable`       | 6846721044 | `pyramid-table`                  |
 | `quiet-camp`             | Quiet Camp                     | `com.streamentry.quietcamp`          | 6840300702 | `streamentry-quiet-camp`         |
@@ -125,6 +126,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `twin-target` (new)      | Twin Target: Number Puzzle     | `com.streamentry.twintarget`         | 6854802602 | `twin-target`                    |
 | `unfollow`               | UNFOLLOW: Let Them Go          | `com.streamentry.unfollow`           | 6840959152 | `unfollow`                       |
 | `vowel-garden`           | Vowel Garden                   | `com.streamentry.vowelgarden`        | 6840301785 | `streamentry-vowel-garden`       |
+| `wake-the-cat`           | Wake the Cat: Mirror Puzzle    | `com.streamentry.wakethecat`         | 6854855551 | `wake-the-cat`                   |
 | `whimwood` (new)         | Whimwood: Wooden Jigsaws       | `com.streamentry.whimwood`           | 6854802708 | `whimwood`                       |
 | `word-ladder-lane`       | Word Ladder Lane               | `com.streamentry.wordladderlane`     | 6840301964 | `streamentry-word-ladder-lane`   |
 | `word-search-shores`     | Large Print Word Search Shores | `com.streamentry.wordsearchshores`   | 6840302076 | `streamentry-word-search-shores` |

@@ -1298,6 +1298,14 @@
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "한 사람이 컴퓨터 플레이어 1~3명과 겨루는 무료 오프라인 블러프 주사위 게임입니다."
   },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "거울과 빛줄기 퍼즐"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "무료 오프라인 거울 퍼즐."
+  },
   "game.prop-and-cop.type": {
    "en": "Solo whist",
    "text": "솔로 휘스트"

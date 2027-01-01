@@ -1298,6 +1298,14 @@
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "एक व्यक्ति के लिए मुफ़्त, ऑफ़लाइन ब्लफ़ वाला पासा खेल, एक से तीन कंप्यूटर खिलाड़ियों के ख़िलाफ़।"
   },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "दर्पण और प्रकाश किरण पहेली"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "एक मुफ़्त, ऑफ़लाइन दर्पण पहेली।"
+  },
   "game.prop-and-cop.type": {
    "en": "Solo whist",
    "text": "सोलो व्हिस्ट"

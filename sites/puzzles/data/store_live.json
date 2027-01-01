@@ -2293,6 +2293,16 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.thisbig"
    }
   },
+  "wake-the-cat": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.wakethecat",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.wakethecat"
+   }
+  },
   "prop-and-cop": {
    "apple": {
     "live": false

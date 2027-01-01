@@ -98,3 +98,7 @@ By the owner's decision of 2026-12-23 this goes back to the owner. The ASO run o
 2. What happens to Killer Sudoku 1.1.0: a reply to App Review, a changed build, or withdrawal?
 
 **A number that may help:** 72% of One Path's own script lines also stand in Star Atlas and 63% in Akari Evening (boards, statistics and the shared kit left out). Whether shared code is what Apple's check reacts to is not known.
+
+## One exception: Bridge Isles 1.1.0 (owner, 2027-01-01)
+
+After hearing of the 4.3(a) rejection of Killer Sudoku Table 1.1.0 and the risk to the developer account, the owner chose in chat to submit Bridge Isles 1.1.0, an update of a game Apple had already approved. It waits for review (submission `05ad8a54`). This is a yes for one game: every other held submission still waits for the owner. A 4.3 or 4.2 rejection of it goes back to the owner.

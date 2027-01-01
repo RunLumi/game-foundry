@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "game_slug": "wake-the-cat",
+  "stage": "draft",
+  "player_job": "Solve one short spatial puzzle at a time on a phone, offline: turn mirrors until a beam of light reaches the cat, without an advertisement after each level.",
+  "distinctness": "Our only game about guiding light with mirrors. Akari Evening is a number-clue lamp grid; Mind the Piano slides furniture (closest in setting, different in play). A target that must stay dark, one exhaustively checked answer for each room, a hint in three steps. Risk: shared menu, saving and language code, many new apps for the same phrase, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "laser mirror puzzle",
+      "secondary_queries": [
+        "mirror puzzle offline",
+        "light beam puzzle"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB, CA, AU), up to two pages per app and country",
+        "observed_on": "2027-01-01",
+        "metric": "'laser mirror puzzle': eight of the first ten results under 1,000 ratings, six with none or one; Laser Bounce Puzzle 3,861 at 4.49 tenth. 'mirror puzzle offline': Lazors 568 at 4.46 first. 'laser puzzle': Laser Beam 3D 57,404. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Six rivals, 1,070 reviews fetched by a script, 479 with 1 to 3 stars; the newest 14 or fewer of each read by the agent. They repeat: an ad after every level, purchases that do not remove ads, controls that do not turn a piece, repeated or easy levels that cannot be skipped, no idea what to do.",
+        "gap": "Hypothesis, untested: no ads; light that moves with the mirror; one checked answer; a hint in three steps; every room open. Behind: number of levels, level editor, iPad, ratings, any player evidence."
+      },
+      "metadata_file": "games/wake-the-cat/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Every room has exactly one answer and needs every mirror",
+      "build_evidence": "tools/rooms/make_rooms.cpp Search; data/rooms.json",
+      "test_evidence": "tests/test_room.gd answers()"
+    },
+    {
+      "claim": "180 rooms in six parts, all open from the start",
+      "build_evidence": "scripts/rooms.gd; scripts/rooms_sheet.gd",
+      "test_evidence": "tests/test_menu_links.gd test_rooms()"
+    },
+    {
+      "claim": "The light moves at once",
+      "build_evidence": "scripts/main.gd _change(); scripts/room_view.gd",
+      "test_evidence": "tests/test_flow.gd taps_and_pulls(), light_that_runs()"
+    },
+    {
+      "claim": "Hint: row or column, square, then the mirror; a wrong mirror first; no limit",
+      "build_evidence": "scripts/main.gd on_hint(); scripts/room.gd advice()",
+      "test_evidence": "tests/test_flow.gd hints(), every_room_with_the_hint(); tests/test_room.gd advice()"
+    },
+    {
+      "claim": "Flowers let light through, the baby must stay dark, glass does both, nailed mirrors stay",
+      "build_evidence": "scripts/room.gd ways_out(), is_done()",
+      "test_evidence": "tests/test_room.gd light()"
+    },
+    {
+      "claim": "Every room stays as it is left",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd coming_back(); tests/test_save.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

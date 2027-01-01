@@ -1337,6 +1337,14 @@
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Ein kostenloses Lügenwürfeln, offline, für eine Person gegen einen bis drei Computerspieler."
   },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Spiegel- und Lichtstrahlrätsel"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Ein kostenloses Spiegelrätsel, das offline läuft."
+  },
   "game.prop-and-cop.type": {
    "en": "Solo whist",
    "text": "Solo Whist"

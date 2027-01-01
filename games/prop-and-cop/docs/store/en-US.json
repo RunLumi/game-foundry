@@ -40,7 +40,8 @@
   "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
   "category": "Games › Card (primary), Games › Family (secondary)",
   "automatic_release": "AFTER_APPROVAL",
-  "audience_fit_40_plus": "unknown"
+  "audience_fit_40_plus": "unknown",
+  "apple_id": "6854955651"
  },
  "keyword_status": "targets 'solo whist' (GB) and 'solo whist offline'; rival listings and low reviews read 2027-01-01; no search volume (unknown); demand not validated",
  "english_review": "not yet reviewed by the account owner"

@@ -812,6 +812,15 @@
     <image:image><image:loc>https://runlumi.app/games/mind-the-piano/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/wake-the-cat/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/wake-the-cat/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/wake-the-cat/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/wake-the-cat/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/wake-the-cat/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/wake-the-cat/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/pipe-garden/</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/pipe-garden/icon.png</image:loc></image:image>

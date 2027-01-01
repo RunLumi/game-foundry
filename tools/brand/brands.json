@@ -960,6 +960,24 @@
       "weight": 700
     }
   },
+  "wake-the-cat": {
+    "name": "Wake the Cat",
+    "tagline": "Mirrors and sunlight",
+    "icon": "icon-a.png",
+    "bg": "#F7DCC4",
+    "bg2": "#FFC98A",
+    "ink": "#3A2236",
+    "muted": "#6A4A5C",
+    "accent": "#A93A22",
+    "display": {
+      "path": "games/wake-the-cat/fonts/Vollkorn-Variable.ttf",
+      "weight": 900
+    },
+    "text": {
+      "path": "games/wake-the-cat/fonts/SofiaSans-Variable.ttf",
+      "weight": 700
+    }
+  },
   "cage-hearth": {"name": "Cage Hearth", "tagline": "Calcudoku, never a guess", "icon": "icon-live.png", "apply_to_game": false, "photo": "store/assets/cage-hearth/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#4A1A10", "bg2": "#2C0F09", "ink": "#FFF3E0", "muted": "#F3D3B8", "accent": "#F0B95A", "display": {"path": "games/cage-hearth/fonts/Vollkorn-Variable.ttf", "weight": 700}, "text": {"path": "games/cage-hearth/fonts/SofiaSans-Variable.ttf", "weight": 500}},
   "prop-and-cop": {
     "name": "Prop & Cop",

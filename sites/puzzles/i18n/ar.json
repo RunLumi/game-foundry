@@ -1298,6 +1298,14 @@
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "لعبة نرد الخداع مجانية وبلا إنترنت، لشخص واحد ضد لاعب إلى ثلاثة لاعبين يديرهم الحاسوب."
   },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "أحجية مرايا وشعاع ضوء"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "أحجية مرايا مجانية تعمل دون اتصال."
+  },
   "game.prop-and-cop.type": {
    "en": "Solo whist",
    "text": "سولو ويست"
