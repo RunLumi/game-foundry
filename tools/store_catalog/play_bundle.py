@@ -25,17 +25,25 @@ def stage(game: Game, out: Path) -> str:
         raise FileNotFoundError(f"missing {aab}")
     code = int(game.metadata()["release_decisions"]["version_code"])
     pkg = game.app_id
-    base = f"{pkg}/edits/{play.call('POST', f'{play.BASE}/{pkg}/edits', {})['id']}"
-    existing = [b["versionCode"] for b in play.call("GET", f"{play.BASE}/{base}/bundles").get("bundles", [])]
-    if code not in existing:
-        bundle = play.call("POST", f"{play.UPLOAD}/{base}/bundles?uploadType=media", raw=aab.read_bytes(),
-                           content_type="application/octet-stream")
-        if bundle["versionCode"] != code:
-            raise play.PlayError(f"uploaded versionCode {bundle['versionCode']} != expected {code}")
-    release = {"name": VERSION_NAME, "versionCodes": [str(code)], "status": "draft",
-               "releaseNotes": [{"language": LANG, "text": NOTES}]}
-    play.call("PUT", f"{play.BASE}/{base}/tracks/production", {"track": "production", "releases": [release]})
-    play.call("POST", f"{play.BASE}/{base}:commit")
+    edit = play.call("POST", f"{play.BASE}/{pkg}/edits", {})["id"]
+    base = f"{pkg}/edits/{edit}"
+    try:
+        existing = [b["versionCode"] for b in play.call("GET", f"{play.BASE}/{base}/bundles").get("bundles", [])]
+        if code not in existing:
+            bundle = play.call("POST", f"{play.UPLOAD}/{base}/bundles?uploadType=media", raw=aab.read_bytes(),
+                               content_type="application/octet-stream")
+            if bundle["versionCode"] != code:
+                raise play.PlayError(f"uploaded versionCode {bundle['versionCode']} != expected {code}")
+        release = {"name": VERSION_NAME, "versionCodes": [str(code)], "status": "draft",
+                   "releaseNotes": [{"language": LANG, "text": NOTES}]}
+        play.call("PUT", f"{play.BASE}/{base}/tracks/production", {"track": "production", "releases": [release]})
+        play.call("POST", f"{play.BASE}/{base}:commit")
+    except Exception:
+        try:
+            play.call("DELETE", f"{play.BASE}/{base}")
+        except play.PlayError:
+            pass
+        raise
     return f"draft production release {VERSION_NAME} ({code}) committed"
 
 
