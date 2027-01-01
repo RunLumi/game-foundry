@@ -36,7 +36,7 @@ def configure_android(tmp):
         f'export/android/java_sdk_path = "{java}"\n'
         f'export/android/debug_keystore = "{store}"\n'
         'export/android/debug_keystore_user = "androiddebugkey"\n'
-        'export/android/debug_keystore_pass = "android"\n')
+        'export/android/debug_keystore_pass = "android"\n', encoding="utf-8")
     return sorted((sdk/"build-tools").glob("*/apksigner"))[-1]
 
 
@@ -54,7 +54,7 @@ def build(platform, dest):
             shutil.copytree(ROOT/"games"/slug, game, ignore=shutil.ignore_patterns(
                 ".godot", "*.import", "telemetry.cfg", "*.keystore", "android", "ios"))
             presets = game/"export_presets.cfg"
-            contents = presets.read_text()
+            contents = presets.read_text(encoding="utf-8")
             if platform == "Android":
                 contents = contents.replace("gradle_build/use_gradle_build=true",
                                             "gradle_build/use_gradle_build=false")
@@ -65,7 +65,7 @@ def build(platform, dest):
                 contents = contents.replace("application/export_project_only=false",
                                             "application/export_project_only=true")
                 contents = contents.replace('application/app_store_team_id=""', 'application/app_store_team_id="UNSIGNED00"')
-            presets.write_text(contents)
+            presets.write_text(contents, encoding="utf-8")
             run(GODOT, "--headless", "--import", cwd=game)
             test = "tests/catalog.gd" if slug == "pocket-atlas" else "tests/check.gd"
             log = run(GODOT, "--headless", "--fixed-fps", "120", "-s", test, cwd=game)
