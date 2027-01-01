@@ -3,70 +3,66 @@
   "category": "number-puzzles",
   "game_type": "Kropki",
   "also_called": [],
-  "seo_title": "Kropki Offline, 120 Boards, No Ads | Kropki Pairs",
-  "meta_description": "Kropki Pairs is free, offline Kropki with 120 original 4x4 boards, white and black dot clues and a hint that explains itself. No ads, no timer.",
-  "answer": "Kropki Pairs is a free Kropki puzzle game that plays fully offline, with no ads, no timer and no account. Fill a 4x4 grid with the numbers 1 to 4 so each number appears once in every row and column. A white dot means two neighbouring digits are consecutive, and a black dot means one is double the other. It has 120 original boards, and each board unlocks the next once it is solved.",
+  "seo_title": "Kropki Offline, 450 Boards, No Ads | Kropki Pairs",
+  "meta_description": "Kropki Pairs is free, offline kropki played by swapping amber beads: 450 boards from 4x4 to 7x7, one solution each, hints with reasons. No ads, no timer.",
+  "answer": "Kropki Pairs is a free Kropki puzzle game that plays fully offline, with no ads, no timer and no account. You never type a number: every row already holds all its numbers as amber beads in the wrong order, and you swap two beads of a row at a time. A white pearl joins numbers one apart, a black pearl joins a number and its double, and no pearl means neither. It has 450 boards from 4x4 to 7x7 and a new one every day.",
   "how_to_play": [
-    "Fill the 4x4 grid with the numbers 1 to 4. Each number appears exactly once in every row and every column.",
-    "A white dot between two squares means their digits are consecutive, so 2 and 3, or 3 and 4, in either order.",
-    "A black dot between two squares means one digit is exactly double the other, so 1 and 2, or 2 and 4, in either order.",
-    "An edge with no dot carries no clue. Tap an open square, then a digit on the four-key pad.",
-    "The board is solved when every row, every column and every dot is correct."
+    "Every row already holds the numbers 1 to n. Tap two beads of a row, or pull one along its string, and they swap.",
+    "A white pearl between two beads means the numbers are one apart, like 3 and 4.",
+    "A black pearl means one number is double the other, like 2 and 4. 1 and 2 can have either pearl.",
+    "No pearl means the two numbers are neither one apart nor double. No number may repeat in a column.",
+    "A bead turns clear when everything around it is right. The board is solved when all of them are clear."
   ],
   "rules_notes": [
     {
-      "heading": "How is Kropki Pairs different from classic Kropki?",
-      "text": "This build uses only the positive dots. A white dot must be consecutive and a black dot must be a 2 to 1 ratio. An empty edge says nothing, so the two squares may or may not be consecutive. The classic game also uses dots that mark pairs which must not be consecutive or doubled, and this build does not."
+      "heading": "Does a missing pearl mean something?",
+      "text": "Yes, as in classic kropki: every pair that is one apart or double is marked. Where there is no pearl, the two numbers are neither. A broken ring shows where two beads would need a pearl that is not there."
     },
     {
-      "heading": "What does Hint show?",
-      "text": "The first Hint gives a short reason, naming the dot or the row or column rule it uses, and tells you to tap again. The second Hint fills in the square."
+      "heading": "Does every board need only logic?",
+      "text": "Yes. Every board has exactly one solution, and the build's solver finishes each of them by reasons alone, without trying. A second, plain search confirms the single solution."
     }
   ],
   "tips": [
-    "A white dot beside a 1 can only hold a 2, and a white dot beside a 4 can only hold a 3.",
-    "A black dot can only join 1 with 2, or 2 with 4. So the squares on either side of a black dot are never 3.",
-    "Once a row holds three numbers, the fourth is forced. Check the dots on that square last, because they often confirm the answer.",
-    "If you are stuck, press Hint once to read the reason before it fills a square, so you can check the dot yourself."
+    "Look for a black pearl on a board of 5x5 or 6x6: 5 can never touch one, because neither its half nor its double is on the board.",
+    "A bead with silver ends is right from the start. Work outwards from it.",
+    "Tie a knot on a bead once you are sure of it. Hints build on tied beads.",
+    "Two white pearls in a row mean three numbers that follow each other, upwards or downwards."
   ],
   "faq": [
     {
       "q": "Who do I play against in Kropki Pairs?",
-      "a": "No one. It is a single-player puzzle. You solve each board at your own pace, with no countdown and no opponent."
+      "a": "No one. It is a single-player puzzle without countdown, lives or opponent."
     },
     {
       "q": "How many boards are there?",
-      "a": "There are 120 original 4x4 boards, arranged in chapters of ten. Each board unlocks the next once it is solved."
+      "a": "450 in four books: 60 of 4x4, 140 of 5x5, 150 of 6x6 and 100 of 7x7. All are open from the start, and there is a board for every day."
     },
     {
-      "q": "Are there dots that forbid a pair?",
-      "a": "No. Only white and black dots are used, and each one says what a pair must be. An edge without a dot has no clue at all."
+      "q": "What does Hint do?",
+      "a": "Each press of the light bulb gives one thought and marks the places it speaks of. The last press puts the bead in its place."
     }
   ],
   "sources": [
     {
-      "claim": "4x4 grid, numbers 1 to 4 once per row and column, white dot consecutive, black dot double, four-key pad, Undo and Restart, no timer, no ads, 120 boards",
+      "claim": "swapping, pearls, 450 boards in four books, daily board, no timer, no ads",
       "file": "games/kropki-pairs/docs/store/en-US.json"
     },
     {
-      "claim": "positive-dot-only variant, undotted edges unconstrained, classic full Kropki has more dots",
-      "file": "games/kropki-pairs/README.md"
-    },
-    {
-      "claim": "120 boards in the level table",
-      "file": "games/kropki-pairs/scripts/level_factory.gd"
-    },
-    {
-      "claim": "consecutive for W, exact double for B, partial checks ignore empty squares",
+      "claim": "rules for both pearls and for no pearl",
       "file": "games/kropki-pairs/scripts/rules.gd"
     },
     {
-      "claim": "Hint gives a reason with Tap Hint again to see it",
-      "file": "games/kropki-pairs/scripts/hints.gd"
+      "claim": "size of the books and boards of the day",
+      "file": "games/kropki-pairs/scripts/boards.gd"
     },
     {
-      "claim": "chapters of ten boards",
-      "file": "games/kropki-pairs/scripts/chapters.gd"
+      "claim": "reasons without trying",
+      "file": "games/kropki-pairs/scripts/logic.gd"
+    },
+    {
+      "claim": "hints one thought at a time",
+      "file": "games/kropki-pairs/scripts/hints.gd"
     }
   ]
 }
