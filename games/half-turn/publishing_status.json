@@ -4,31 +4,31 @@
   "bundle_id": "com.streamentry.halfturn",
   "version": "1.0.0",
   "build": "1",
-  "commit": null,
-  "stage": "draft",
+  "commit": "665dcceb65b53806992de24878a4db0023e6f840",
+  "stage": "built",
   "demand_validated": false,
-  "updated_at": "2027-01-01T17:40:00+07:00",
+  "updated_at": "2027-01-01T19:32:00+07:00",
   "stores": {
     "app_store": {
       "status": "blocked",
       "published": false,
       "store_id": null,
-      "reason_code": "technical",
-      "reason": "Needs a Mac. The game is finished and tested on the Windows PC (launch-factory run 20270101-152823-393: 18 of 18 test files pass, reviewed once), but that machine has no macOS, Xcode or Codex: no signed build exists, both App Store banners are missing, no record was created and nothing was uploaded. Store state not checked. Not run on a phone, tablet or simulator. No run is working on this branch any more: a run on the Mac may take it over.",
-      "next_action": "On the Mac: merge the pull request after CI, run presets for the signing profile, sign a build of that commit, make both banners, create the record, submit.",
-      "owner_action_required": false,
+      "reason_code": "signin_required",
+      "reason": "App Store Connect in the built-in browser is signed out (opened on 2027-01-01 at about 19:13, it went to its login page). Only the website can create an app record and publish App Privacy. Everything else is ready: signed build 1 from the commit above, bundle ID and App Store profile registered, both banners, eight pictures, texts. The API shows no record for com.streamentry.halfturn. Not run on a phone, tablet or simulator.",
+      "next_action": "Owner: sign in to App Store Connect in the built-in browser. Then an agent creates the record (name Half Turn: Galaxies Puzzle, SKU half-turn), uploads the IPA, listing and banners, publishes App Privacy and submits. Use https://runlumi.app/games/about/ as support link until pull request 803 is merged, because the game's own page answers 404 before that.",
+      "owner_action_required": true,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-01T19:29:00+07:00"
     },
     "google_play": {
-      "status": "blocked",
+      "status": "not_started",
       "published": false,
       "store_id": null,
-      "reason_code": "technical",
-      "reason": "Needs a Mac: no signed bundle, because the Windows PC has no Android SDK or upload keystore. Play Console not checked. Google last refused a new app on 2026-12-30 (weekly limit, as recorded by earlier runs), and older finished games come first.",
-      "next_action": "Build the signed bundle on the Mac, then create the app after the older waiting games.",
+      "reason_code": "quota",
+      "reason": "Not tried. New-app slots are shared by all products, and dozens of older finished ones still wait for a record (76 without one at 13:44). Google accepted five new apps on 2027-01-01 at about 17:44 and refused none. The signed bundle is ready.",
+      "next_action": "Create the app after the older waiting games, then listing, content forms, bundle and first release.",
       "owner_action_required": false,
-      "retry_after": "2027-01-02",
+      "retry_after": null,
       "checked_at": null
     }
   }
