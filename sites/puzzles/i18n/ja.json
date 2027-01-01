@@ -1317,6 +1317,14 @@
   "game.prop-and-cop.blurb": {
    "en": "A free, offline game of solo whist for one person against three computer players.",
    "text": "コンピュータの3人を相手に一人で遊ぶ、無料でオフラインのソロ・ホイスト。"
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "箱押しパズル"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "無料でオフラインでも遊べる箱押しパズル。"
   }
  }
 }

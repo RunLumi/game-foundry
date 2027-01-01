@@ -1345,6 +1345,14 @@
   "game.prop-and-cop.blurb": {
    "en": "A free, offline game of solo whist for one person against three computer players.",
    "text": "Darmowa gra w solo whista działająca offline, dla jednej osoby przeciwko trzem graczom komputerowym."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "Łamigłówka z przesuwaniem skrzyń"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "Darmowa łamigłówka z przesuwaniem skrzyń, działa offline."
   }
  }
 }

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "game_slug": "pumpkin-cellar",
+  "stage": "draft",
+  "player_job": "Solve one box-pushing puzzle at a time on a phone, offline, without steering a figure step by step and without an advertisement after each level.",
+  "distinctness": "Our only game in which things are pushed and cannot be pulled. Mind the Piano slides furniture both ways (closest in setting, different in play). The player moves the pumpkin and the badger finds the way; hints from any position, also a lost one. Risk: shared menu, saving and language code, many new apps for the phrase, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "push box puzzle",
+      "secondary_queries": [
+        "box pushing puzzle",
+        "push the box"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB, CA, AU), up to two pages per app and country",
+        "observed_on": "2027-01-01",
+        "metric": "'push box puzzle': nine of the first ten results are about pushing boxes or look it, and apart from one block puzzle none has more than 694 ratings; four have none or one. 'box pushing puzzle' is mixed with block puzzles of 9,566 to 39,468 ratings. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Eight rivals, 675 reviews fetched by a script, 144 with 1 to 3 stars; the newest 16 or fewer of each read by the agent. They repeat: crashes, arrow buttons, no point-and-walk, no hints, levels that cannot be solved, sound that cannot be switched off, ads after every level, flashing new graphics.",
+        "gap": "Hypothesis, untested: drag the thing itself; a hint from any position that also recognises a lost one; every level solved by two programs; undo by trips that survives a restart; no ads. Behind: number of levels, classic level sets, level editor, iPad, ratings, any player evidence."
+      },
+      "metadata_file": "games/pumpkin-cellar/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Every garden can be done; two programs have solved each one",
+      "build_evidence": "tools/gardens/check_gardens.py; scripts/solver.gd; data/gardens.json",
+      "test_evidence": "tests/test_garden.gd gardens()"
+    },
+    {
+      "claim": "180 gardens in six parts, all open from the start, 1 to 4 pumpkins, 3 to more than 30 pushes",
+      "build_evidence": "data/gardens.json; scripts/gardens_sheet.gd",
+      "test_evidence": "tests/test_menu_links.gd test_gardens(); tests/test_garden.gd"
+    },
+    {
+      "claim": "Drag a pumpkin or tap a dot; the badger finds the way",
+      "build_evidence": "scripts/garden.gd trips(), perform(); scripts/garden_view.gd",
+      "test_evidence": "tests/test_flow.gd a_real_finger(), choosing()"
+    },
+    {
+      "claim": "A hint from any position; it recognises a lost one and goes back",
+      "build_evidence": "scripts/solver.gd advise()",
+      "test_evidence": "tests/test_solver.gd to_the_end(), lost_ways()"
+    },
+    {
+      "claim": "Undo takes back a whole trip, also after the game was closed",
+      "build_evidence": "scripts/main.gd _roll(), on_undo(); scripts/save.gd past",
+      "test_evidence": "tests/test_flow.gd undo_and_over(), coming_back()"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

@@ -1313,6 +1313,14 @@
   "game.prop-and-cop.blurb": {
    "en": "A free, offline game of solo whist for one person against three computer players.",
    "text": "لعبة ورق سولو ويست مجانية تعمل دون إنترنت، لشخص واحد ضد ثلاثة لاعبين يديرهم الحاسوب."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "أحجية دفع الصناديق"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "أحجية دفع صناديق مجانية تعمل دون اتصال."
   }
  }
 }

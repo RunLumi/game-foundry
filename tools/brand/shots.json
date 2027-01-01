@@ -1414,5 +1414,7 @@
     ["night+misere", "No ads, no timer, offline"],
     ["day+hintbid+bigtext", "Larger text built in"]
   ],
-  "kropki-pairs": [["most330", "Swap beads until the light comes through"], ["solved100", "Right beads turn clear"], ["pick260", "Two taps. No keypad."], ["hint390", "Hints that tell you why"], ["books", "450 boards, all open"], ["most430", "Up to 7 × 7, never a guess"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]]
+  "kropki-pairs": [["most330", "Swap beads until the light comes through"], ["solved100", "Right beads turn clear"], ["pick260", "Two taps. No keypad."], ["hint390", "Hints that tell you why"], ["books", "450 boards, all open"], ["most430", "Up to 7 × 7, never a guess"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]],
+  "kropki-pairs": [["most330", "Swap beads until the light comes through"], ["solved100", "Right beads turn clear"], ["pick260", "Two taps. No keypad."], ["hint390", "Hints that tell you why"], ["books", "450 boards, all open"], ["most430", "Up to 7 × 7, never a guess"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]],
+  "pumpkin-cellar": [["day+garden91+pick", "Drag a pumpkin, the badger rolls it"], ["day+garden165done", "The last one in lights the cellar"], ["day+garden40m2", "180 gardens, all of them solvable"], ["day+garden68m2+ask", "Stuck? The hint always knows"], ["day+garden121m3", "No ads, no timer, offline"], ["day+garden20+spoil", "It tells you when to go back"], ["dusk+garden171m3", "By day or by lantern light"], ["day+garden55m1+bigtext", "Larger text built in"]]
 }

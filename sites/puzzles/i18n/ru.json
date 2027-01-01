@@ -1314,6 +1314,14 @@
   "game.prop-and-cop.blurb": {
    "en": "A free, offline game of solo whist for one person against three computer players.",
    "text": "Бесплатный соло-вист без интернета: один человек против трёх компьютерных игроков."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "Головоломка с толканием ящиков"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "Бесплатная офлайн-головоломка с толканием ящиков."
   }
  }
 }
