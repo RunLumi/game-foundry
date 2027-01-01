@@ -3307,7 +3307,7 @@ Features:
 - Show numbers, the picture, or both, on any board
 - Neighbors that are home close the groove between them. When the last one is in, the board is one piece of wood again
 - The light bulb shows the next tile, where it belongs and the push that brings it closer
-- It follows one simple method: top row, left column, and so on. After a few boards you can do it alone
+- On the larger boards it follows one simple method: top row, left column, and so on. After a few boards you can do it alone
 - 80 boards of 15 that end in columns, backwards, as a snake or as a snail
 - Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration
 - Undo takes back up to 400 pushes, even after a break
@@ -3326,7 +3326,7 @@ Questions:
 - Does Sliding Tiles collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Sliding Tiles has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Sliding Tiles? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - How many boards are there? 540 in five books: 180 of 3x3, 160 of 4x4, 80 of 4x4 with other orders, 80 of 5x5 and 40 of 6x6. All are open from the start, and there is a board for every day.
-- What does Hint do? The light bulb shows the next tile, the place where it belongs and the push that brings it closer. Each further press makes one push. It follows a method that you can learn, not the shortest way.
+- What does Hint do? The light bulb shows the next tile, the place where it belongs and the push that brings it closer. Each further press makes one push. On boards above 3x3 it follows a method that you can learn; on 3x3 it shows the shortest way.
 - Is there a timer? No. The game remembers your fewest slides for each board, never your time.
 
 ### Mind the Piano (Sliding block puzzle)
