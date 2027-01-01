@@ -40,7 +40,7 @@ DISPLAY_FONT = ROOT / "games" / "daily-fill-in" / "fonts" / "Fraunces-Variable.t
 MANIFEST = ROOT / "sites" / "puzzles" / "data" / "assets.json"
 RECIPE = "2026-12-19"  # bump when an image recipe changes, to rebuild every output
 
-_manifest: dict[str, str] = json.loads(MANIFEST.read_text()) if MANIFEST.is_file() else {}
+_manifest: dict[str, str] = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.is_file() else {}
 _file_hashes: dict[Path, str] = {}
 
 
@@ -66,7 +66,7 @@ def _record(target: Path, key: str) -> None:
 def save_manifest() -> None:
     """Write the manifest, dropping entries for files that no longer exist."""
     kept = {path: key for path, key in _manifest.items() if (PUBLIC / path).exists()}
-    MANIFEST.write_text(json.dumps(kept, indent=1, sort_keys=True) + "\n")
+    MANIFEST.write_text(json.dumps(kept, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def icons(slug: str) -> None:
@@ -102,7 +102,7 @@ def _shot_sources(slug: str) -> list[tuple[Path, str]] | None:
     """Framed store shots with captions, else the store's raw captures, else committed web
     captures; None when only the (unmounted) store drive could have them."""
     captions = {}
-    data = json.loads(SHOTS_JSON.read_text()) if SHOTS_JSON.is_file() else {}
+    data = json.loads(SHOTS_JSON.read_text(encoding="utf-8")) if SHOTS_JSON.is_file() else {}
     for mode, caption in data.get(slug, []):
         captions[mode] = caption
     framed = ROOT / "store" / "assets" / slug / "v1" / "screenshots" / "framed"

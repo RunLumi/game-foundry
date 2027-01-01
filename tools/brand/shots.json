@@ -1,24 +1,28 @@
 {
  "daily-fill-in": [
   [
-   "launch",
-   "The quiet crossword room"
+   "medium",
+   "Every word is given. Find its place."
   ],
   [
-   "mid",
-   "Tap a word. Watch it fit."
+   "number",
+   "Or play with numbers."
+  ],
+  [
+   "hint1",
+   "Hints say where, and why."
+  ],
+  [
+   "large",
+   "Real puzzle size, up to 11 x 11."
   ],
   [
    "solved",
-   "Today's paper, filed"
+   "Done. Here is your stamp."
   ],
   [
-   "archive",
-   "70 puzzles, every one saved"
-  ],
-  [
-   "menu",
-   "Larger text. High contrast. Calm."
+   "papers",
+   "1,200 papers, and a new one every day."
   ]
  ],
  "farkle-table": [

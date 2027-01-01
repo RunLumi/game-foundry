@@ -17,7 +17,7 @@ from pathlib import Path
 
 from catalog import ROOT, Game, select
 
-LOCALES = json.loads((ROOT / "store" / "metadata" / "store-locales.json").read_text())
+LOCALES = json.loads((ROOT / "store" / "metadata" / "store-locales.json").read_text(encoding="utf-8"))
 LOCALES.pop("_note", None)
 
 
@@ -111,7 +111,7 @@ def play(game: Game) -> str:
 def main(argv: list[str]) -> int:
     store = argv[0]
     if store == "apple":
-        apps = json.loads(Path(argv[1]).read_text())
+        apps = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
         for g in select(argv[2:]):
             print(g.slug, apple(g, apps[g.slug]["apple_id"]), flush=True)
     else:

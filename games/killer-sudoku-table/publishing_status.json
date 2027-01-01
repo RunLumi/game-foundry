@@ -7,18 +7,18 @@
   "commit": "ad6152af3c0bc2b440dfe8c6d3e97c7c263f7e91",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-01T04:20:00+07:00",
+  "updated_at": "2027-01-01T15:33:00+07:00",
   "stores": {
     "app_store": {
-      "status": "rejected",
+      "status": "in_review",
       "published": true,
       "store_id": "6846775022",
-      "reason_code": "owner_decision",
-      "reason": "1.0.1 (2) is live. Apple rejected 1.1.0 (3) on 2026-12-31 under 4.3(a). 1.2.0 (4) is a changed game, built and signed, not uploaded. Not checked: any device, players, native review.",
-      "next_action": "Owner decides whether 1.2.0 may be submitted as the answer. Then: upload, App Privacy, both banners, review notes, submit.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.2.0 (4) waits for App Review since 2027-01-01 15:32 (UTC+7), resubmitted in submission 8ec3b330 on the owner's yes after the 4.3(a) rejection of 1.1.0 (3). 1.0.1 (2) stays live. Not checked: any device, players, native review.",
+      "next_action": "Read Apple's answer. After a 4.3 or 4.2 rejection stop and tell the owner.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-01T03:50:00+07:00"
+      "checked_at": "2027-01-01T15:33:00+07:00"
     },
     "google_play": {
       "status": "in_review",

@@ -21,7 +21,7 @@ COLOR = re.compile(r'Color\("#?([0-9A-Fa-f]{6})(?:[0-9A-Fa-f]{2})?"\)')
 
 def scan(slug: str) -> list[str]:
     game = ROOT / "games" / slug
-    tokens = {h.upper() for h in re.findall(r"#([0-9A-Fa-f]{6})", (game / "DESIGN.md").read_text())}
+    tokens = {h.upper() for h in re.findall(r"#([0-9A-Fa-f]{6})", (game / "DESIGN.md").read_text(encoding="utf-8"))}
     problems = []
     for script in sorted((game / "scripts").glob("*.gd")):
         if script.name in SHARED:
@@ -32,7 +32,7 @@ def scan(slug: str) -> list[str]:
             for hexcode in COLOR.findall(line):
                 if hexcode.upper() not in tokens:
                     problems.append(f"{script.name}:{number}: #{hexcode.upper()} is not a DESIGN.md token")
-    project = (game / "project.godot").read_text()
+    project = (game / "project.godot").read_text(encoding="utf-8")
     if "theme/custom_font" not in project:
         problems.append("project.godot: no gui/theme/custom_font (Godot default font in use)")
     return problems

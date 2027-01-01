@@ -10,7 +10,7 @@ checkers-porch,board,checkers offline,US,en-US,researched,aso-daily-20261230b
 codeword-press,word,codeword puzzle,US,en-US,hypothesis,backlog
 cribbage-table,card,cribbage offline,US,en-US,researched,active
 cutting-room,experimental,,,,unassigned,separate-experiment
-daily-fill-in,word,fill in crossword puzzles,US,en-US,hypothesis,existing-priority
+daily-fill-in,word,fill in puzzles,US,en-US,hypothesis,existing-priority
 daily-logic-mystery,logic,logic grid mysteries,US,en-US,hypothesis,existing-priority
 difficult-guest,experimental,,,,unassigned,separate-experiment
 domino-quilt,board,domino tile puzzles,US,en-US,hypothesis,backlog

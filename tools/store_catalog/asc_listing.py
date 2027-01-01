@@ -108,7 +108,7 @@ def set_availability(app_id: str, territories: list[str]) -> None:
 def main(argv: list[str]) -> int:
     if not argv:
         raise SystemExit(__doc__)
-    apps = json.loads(Path(argv[0]).read_text())
+    apps = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     contact = review_contact()
     territories = [t["id"] for t in asc.get("/v1/territories?limit=200")["data"]]
     failed = 0

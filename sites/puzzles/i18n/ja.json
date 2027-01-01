@@ -926,11 +926,11 @@
    "text": "完全オフラインで遊べる、大きな文字の無料英語ワードサーチです。広告もタイマーもアカウントもありません。"
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "スケルトンパズル"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "完全オフラインで遊べる無料のスケルトン（穴埋めクロスワード）です。広告もタイマーもアカウントもありません。"
   },
   "game.codeword-press.type": {

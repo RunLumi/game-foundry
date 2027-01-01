@@ -64,7 +64,7 @@ def main() -> int:
              "", f"**H5: {h5_ok}/{n} games. H6: {h6_ok}/{n} games.**", "",
              "| Game | Screen changed by the solve (100 ms) | By an ordinary move | H5 | Next board differs | H6 |",
              "|---|---|---|---|---|---|", *rows]
-    (ROOT / "docs" / "qa" / f"solve-response-{today}.md").write_text("\n".join(lines) + "\n")
+    (ROOT / "docs" / "qa" / f"solve-response-{today}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return 0
 
 
