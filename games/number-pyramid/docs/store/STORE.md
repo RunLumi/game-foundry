@@ -50,81 +50,81 @@ Product names stay in English on every locale; the language → store-locale map
 
 | Lang | App Store locales | Play locales | Subtitle | Short description | File |
 |---|---|---|---|---|---|
-| `af` | — | af | Tel jou pad na bo | Herbou 'n piramide van getalle uit 'n paar verspreide leidrade. | [json](i18n/af.json) |
-| `am` | — | am | ወደ ላይ ጫፉ ድምር ጨምሩ | ከጥቂት ተበታትነው ከሚገኙ ፍንጮች የቁጥር ፒራሚድን መልሱ። | [json](i18n/am.json) |
+| `af` | — | af | Tel jou pad na bo | Getallepiramide: tel op en trek af. 260 raaisels, vanlyn, geen advertensies. | [json](i18n/af.json) |
+| `am` | — | am | ወደ ላይ ጫፉ ድምር ጨምሩ | የቁጥር ፒራሚዱን በመደመርና በመቀነስ ይሙሉ። 260 እንቆቅልሾች፣ ያለ በይነመረብ፣ ያለ ማስታወቂያ። | [json](i18n/am.json) |
 | `ar` | ar-SA | ar | اجمع واطرح بلا إعلانات | أكمل الهرم بالجمع والطرح. 260 لغزا، بدون إنترنت، بلا إعلانات. | [json](i18n/ar.json) |
-| `az` | — | az-AZ | Zirvəyə toplayaraq çatın | Bir neçə səpələnmiş ipuc əsasında rəqəm piramidasını bərpa edin. | [json](i18n/az.json) |
-| `be` | — | be | Дадайце шлях да вяршыні | Аднавіце піраміду лічбаў па некалькіх раскіданых падказках. | [json](i18n/be.json) |
-| `bg` | — | bg | Събирай и изваждай нагоре | Възстанови пирамида от числа по няколко разпръснати дадени числа. | [json](i18n/bg.json) |
-| `bn` | bn-BD | bn-BD | যোগ করে শীর্ষে পৌঁছান | ছড়ানো কয়েকটি সংকেত থেকে একটি সংখ্যার পিরামিড পুনর্গঠন করুন। | [json](i18n/bn.json) |
+| `az` | — | az-AZ | Zirvəyə toplayaraq çatın | Rəqəm piramidası: toplama və çıxma. 260 tapmaca, oflayn, reklamsız. | [json](i18n/az.json) |
+| `be` | — | be | Дадайце шлях да вяршыні | Лікавая піраміда: складанне і адніманне. 260 галаваломак, афлайн, без рэкламы | [json](i18n/be.json) |
+| `bg` | — | bg | Събирай и изваждай нагоре | Числова пирамида със събиране и изваждане: 260 пъзела, офлайн, без реклами. | [json](i18n/bg.json) |
+| `bn` | bn-BD | bn-BD | যোগ করে শীর্ষে পৌঁছান | যোগ-বিয়োগ করে সংখ্যার পিরামিড মেলান। 260টি ধাঁধা, অফলাইন, বিজ্ঞাপন নেই। | [json](i18n/bn.json) |
 | `ca` | ca | ca | Suma, resta, sense anuncis | Omple la piràmide sumant i restant. 260 trencaclosques, offline, sense anuncis. | [json](i18n/ca.json) |
 | `cs` | cs | cs-CZ | Sčítej, odčítej, bez reklam | Doplň pyramidu sčítáním a odčítáním. 260 hádanek, offline, bez reklam. | [json](i18n/cs.json) |
 | `da` | da | da-DK | Læg til, træk fra, reklamefri | Fyld pyramiden ved at lægge til og trække fra. 260 baner, offline, reklamefri. | [json](i18n/da.json) |
 | `de` | de-DE | de-DE | Addieren, abziehen, werbefrei | Füll die Pyramide mit Plus und Minus. 260 Rätsel, offline, werbefrei. | [json](i18n/de.json) |
-| `el` | el | el-GR | Πρόσθεσε ως την κορυφή | Ξαναχτίσε μια πυραμίδα αριθμών από λίγες διάσπαρτες ενδείξεις. | [json](i18n/el.json) |
+| `el` | el | el-GR | Πρόσθεσε ως την κορυφή | Πυραμίδα αριθμών: πρόσθεση, αφαίρεση. 260 γρίφοι, offline, χωρίς διαφημίσεις. | [json](i18n/el.json) |
 | `en` | en-AU, en-CA, en-GB | en-AU, en-CA, en-GB, en-IN, en-SG, en-ZA | Add your way to the top | Rebuild a pyramid of numbers from a few scattered clues. | [json](i18n/en.json) |
-| `es-ES` | es-ES | es-ES | Suma y resta hasta la cima | Reconstruye una pirámide de números con unas pocas cifras dispersas. | [json](i18n/es-ES.json) |
-| `es-419` | es-MX | es-419, es-US | Suma y resta hasta arriba | Reconstruye una pirámide de números con unas cuantas cifras sueltas. | [json](i18n/es-419.json) |
-| `et` | — | et | Liida tipu poole | Koosta püramiid uuesti paari hajutatud vihje põhjal. | [json](i18n/et.json) |
-| `eu` | — | eu-ES | Batu bidea gailurrera | Berreraiki zenbaki piramidea pista batzuetatik abiatuta. | [json](i18n/eu.json) |
-| `fa` | — | fa, fa-AE, fa-AF, fa-IR | به سوی قله جمع کن | از چند سرنخ پراکنده، هرم عددها را بازسازی کن. | [json](i18n/fa.json) |
+| `es-ES` | es-ES | es-ES | Suma y resta hasta la cima | Pirámide numérica de sumas y restas: 260 puzles, sin conexión y sin anuncios. | [json](i18n/es-ES.json) |
+| `es-419` | es-MX | es-419, es-US | Suma y resta hasta arriba | Pirámide numérica de sumas y restas: 260 retos, sin conexión y sin anuncios. | [json](i18n/es-419.json) |
+| `et` | — | et | Liida tipu poole | Arvupüramiid: liida ja lahuta. 260 mõistatust, võrguühenduseta, reklaamita. | [json](i18n/et.json) |
+| `eu` | — | eu-ES | Batu bidea gailurrera | Zenbaki-piramidea: batu eta kendu. 260 puzzle, konexiorik gabe, iragarkirik ez. | [json](i18n/eu.json) |
+| `fa` | — | fa, fa-AE, fa-AF, fa-IR | به سوی قله جمع کن | هرم اعداد را با جمع و تفریق پر کن. 260 معما، آفلاین و بدون تبلیغات. | [json](i18n/fa.json) |
 | `fi` | fi | fi-FI | Laske, vähennä, ei mainoksia | Täytä pyramidi laskemalla ja vähentämällä. 260 pulmaa, offline, ei mainoksia. | [json](i18n/fi.json) |
-| `fil` | — | fil | Idagdag ang daan pataas | Buuin muli ang pyramid mula sa ilang nakakalat na clue. | [json](i18n/fil.json) |
+| `fil` | — | fil | Idagdag ang daan pataas | Punan ang number pyramid: magdagdag, magbawas. 260 puzzle, offline, walang ads. | [json](i18n/fil.json) |
 | `fr` | fr-FR | fr-FR | Ajouter, retirer, sans pub | Remplissez la pyramide en calculant. 260 casse-têtes, hors ligne, sans pub. | [json](i18n/fr.json) |
 | `fr-CA` | fr-CA | fr-CA | Ajouter, retirer, sans pub | Remplissez la pyramide en calculant. 260 casse-têtes, hors ligne, sans pub. | [json](i18n/fr-CA.json) |
-| `gl` | — | gl-ES | Suma o teu camiño ata o cume | Reconstrúe unha pirámide de números a partir de poucas pistas dispersas. | [json](i18n/gl.json) |
-| `gu` | gu-IN | gu | ઉમેરીને ટોચે પહોંચો | થોડા વિખરાયેલા સંકેતો પરથી અંકોનો પિરામિડ ફરી બનાવો. | [json](i18n/gu.json) |
+| `gl` | — | gl-ES | Suma o teu camiño ata o cume | Pirámide de números: suma e resta. 260 crebacabezas, sen conexión nin anuncios. | [json](i18n/gl.json) |
+| `gu` | gu-IN | gu | ઉમેરીને ટોચે પહોંચો | સરવાળા-બાદબાકીથી સંખ્યાનો પિરામિડ ભરો. 260 કોયડા, ઑફલાઇન, જાહેરાત વિના. | [json](i18n/gu.json) |
 | `he` | he | iw-IL | חברו, חסרו, בלי פרסומות | השלימו פירמידה בחיבור וחיסור. 260 פאזלים, בלי אינטרנט, בלי פרסומות. | [json](i18n/he.json) |
 | `hi` | hi | hi-IN | जोड़-घटाव, बिना विज्ञापन | जोड़ और घटाकर पिरामिड भरें। 260 पहेलियाँ, ऑफ़लाइन, बिना विज्ञापन। | [json](i18n/hi.json) |
-| `hr` | hr | hr | Zbrajaj i oduzimaj do vrha | Obnovi piramidu brojeva iz nekoliko raspršenih oznaka. | [json](i18n/hr.json) |
-| `hu` | hu | hu-HU | Adj össze, és juss a csúcsra | Építsd újra a számpiramist néhány szétszórt adott szám alapján. | [json](i18n/hu.json) |
-| `hy` | — | hy-AM | Գումարիր քո ճանապարհը վերև | Վերականգնիր թվերի բուրգը մի քանի ցրված հուշումներից։ | [json](i18n/hy.json) |
+| `hr` | hr | hr | Zbrajaj i oduzimaj do vrha | Piramida brojeva: zbrajanje i oduzimanje. 260 zagonetki, offline, bez reklama. | [json](i18n/hr.json) |
+| `hu` | hu | hu-HU | Adj össze, és juss a csúcsra | Számpiramis összeadással és kivonással. 260 rejtvény, offline, reklám nélkül. | [json](i18n/hu.json) |
+| `hy` | — | hy-AM | Գումարիր քո ճանապարհը վերև | Թվային բուրգ՝ գումարում և հանում։ 260 գլուխկոտրուկ, օֆլայն, առանց գովազդի | [json](i18n/hy.json) |
 | `id` | id | id | Tambah kurang, tanpa iklan | Isi piramida dengan jumlah dan selisih. 260 teka-teki, offline, tanpa iklan. | [json](i18n/id.json) |
-| `is` | — | is-IS | Leggðu leið þína á toppinn | Byggðu upp pýramída úr tölum út frá fáeinum dreifðum vísbendingum. | [json](i18n/is.json) |
+| `is` | — | is-IS | Leggðu leið þína á toppinn | Talnapýramídi: plús og mínus. 260 þrautir, án nets og án auglýsinga. | [json](i18n/is.json) |
 | `it` | it | it-IT | Somma, sottrai, senza spot | Riempi la piramide sommando e sottraendo. 260 rompicapi, offline, senza spot. | [json](i18n/it.json) |
 | `ja` | ja | ja-JP | 足して引く、広告なし | 数字を足し引きして、ピラミッドを埋めよう。260パズル、オフライン、広告なし。 | [json](i18n/ja.json) |
-| `ka` | — | ka-GE | დაამატე გზა მწვერვალამდე | აღადგინეთ რიცხვების პირამიდა რამდენიმე მინიშნებიდან. | [json](i18n/ka.json) |
-| `kk` | — | kk | Қосындымен шыңға жетіңіз | Бытыраңқы нұсқалардан пирамида сандарын қалпына келтіріңіз. | [json](i18n/kk.json) |
-| `km` | — | km-KH | ឡើងដល់កំពូលដោយបូក | សាងសង់ពីរ៉ាមីតលេខឡើងវិញពីសញ្ញាតិចតួចដែលខ្ចាត់ខ្ចាយ។ | [json](i18n/km.json) |
-| `kn` | kn-IN | kn-IN | ಮೇಲಿನ ತುದಿಗೆ ಸೇರಿಸಿ | ಚದುರಿದ ಕೆಲವು ಸುಳಿವುಗಳಿಂದ ಸಂಖ್ಯಾ ಪಿರಮಿಡ್ ಅನ್ನು ಪುನರ್ರಚಿಸಿ. | [json](i18n/kn.json) |
+| `ka` | — | ka-GE | დაამატე გზა მწვერვალამდე | რიცხვების პირამიდა: შეკრება და გამოკლება. 260 თავსატეხი, ოფლაინ, ურეკლამოდ | [json](i18n/ka.json) |
+| `kk` | — | kk | Қосындымен шыңға жетіңіз | Сандар пирамидасы: қосу мен азайту. 260 жұмбақ, офлайн, жарнамасыз. | [json](i18n/kk.json) |
+| `km` | — | km-KH | ឡើងដល់កំពូលដោយបូក | បំពេញពីរ៉ាមីតលេខដោយបូកនិងដក។ ល្បែងប្រាជ្ញា 260 លេងក្រៅបណ្ដាញ គ្មានពាណិជ្ជកម្ម។ | [json](i18n/km.json) |
+| `kn` | kn-IN | kn-IN | ಮೇಲಿನ ತುದಿಗೆ ಸೇರಿಸಿ | ಕೂಡುವ, ಕಳೆಯುವ ಸಂಖ್ಯಾ ಪಿರಮಿಡ್. 260 ಒಗಟುಗಳು, ಆಫ್‌ಲೈನ್, ಜಾಹೀರಾತು ಇಲ್ಲ. | [json](i18n/kn.json) |
 | `ko` | ko | ko-KR | 더하고 빼며, 광고 없이 | 숫자를 더하고 빼서 피라미드를 채워요. 퍼즐 260개, 오프라인, 광고 없음. | [json](i18n/ko.json) |
-| `ky` | — | ky-KG | Кошуп, чокуга жет | Айрым белгилерден пирамиданын сандарын калыбына келтир. | [json](i18n/ky.json) |
-| `lo` | — | lo-LA | ບວກໄປສູ່ຍອດ | ສ້າງພີລະມິດຄືນໃໝ່ຈາກຄຳໃບ້ບາງຢ່າງທີ່ກະຈັດກະຈາຍ. | [json](i18n/lo.json) |
-| `lt` | — | lt | Sudėk kelią į viršūnę | Atkurk skaičių piramidę iš kelių išbarstytų užuominų. | [json](i18n/lt.json) |
-| `lv` | — | lv | Saskaiti ceļā uz virsotni | Atjauno ciparu piramīdu no dažiem izkaisītiem mājieniem. | [json](i18n/lv.json) |
-| `mk` | — | mk-MK | Собирајте до врвот | Изградете ја пирамидата од броеви со неколку расфрлани наводи. | [json](i18n/mk.json) |
-| `ml` | ml-IN | ml-IN | മുകളിലേക്ക് കൂട്ടി എത്തുക | ചിതറിയ കുറച്ച് സൂചനകളിൽ നിന്ന് സംഖ്യാ പിരമിഡ് പുനർനിർമിക്കുക. | [json](i18n/ml.json) |
-| `mn` | — | mn-MN | Нийлбэрээр оройд хүр | Цөөн тарсан дохионуудаас тооны пирамидыг дахин бүтээ. | [json](i18n/mn.json) |
-| `mr` | mr-IN | mr-IN | वर जाण्यासाठी बेरीज करा | विखुरलेल्या काही संकेतांवरून अंकांचा पिरॅमिड पुन्हा तयार करा. | [json](i18n/mr.json) |
+| `ky` | — | ky-KG | Кошуп, чокуга жет | Сандар пирамидасы: кошуу жана кемитүү. 260 табышмак, офлайн, жарнамасыз. | [json](i18n/ky.json) |
+| `lo` | — | lo-LA | ບວກໄປສູ່ຍອດ | ຕື່ມພີລະມິດຕົວເລກດ້ວຍການບວກລົບ. 260 ປິດສະໜາ, ຫຼິ້ນອອບລາຍ, ບໍ່ມີໂຄສະນາ. | [json](i18n/lo.json) |
+| `lt` | — | lt | Sudėk kelią į viršūnę | Skaičių piramidė: sudėtis ir atimtis. 260 galvosūkių, be interneto ir reklamų. | [json](i18n/lt.json) |
+| `lv` | — | lv | Saskaiti ceļā uz virsotni | Skaitļu piramīda: saskaiti un atņem. 260 mīklas, bezsaistē, bez reklāmām. | [json](i18n/lv.json) |
+| `mk` | — | mk-MK | Собирајте до врвот | Пирамида со броеви: собирање и одземање. 260 загатки, офлајн, без реклами. | [json](i18n/mk.json) |
+| `ml` | ml-IN | ml-IN | മുകളിലേക്ക് കൂട്ടി എത്തുക | കൂട്ടിയും കുറച്ചും സംഖ്യാ പിരമിഡ് നിറയ്ക്കൂ. 260 പസിൽ, ഓഫ്‌ലൈൻ, പരസ്യമില്ല. | [json](i18n/ml.json) |
+| `mn` | — | mn-MN | Нийлбэрээр оройд хүр | Тооны пирамид: нэмэх, хасах. 260 оньсого, офлайн, зар сурталчилгаагүй | [json](i18n/mn.json) |
+| `mr` | mr-IN | mr-IN | वर जाण्यासाठी बेरीज करा | बेरीज-वजाबाकीने संख्यांचा पिरॅमिड भरा. 260 कोडी, ऑफलाइन, जाहिराती नाहीत. | [json](i18n/mr.json) |
 | `ms` | ms | ms, ms-MY | Tambah tolak, tanpa iklan | Isi piramid dengan menambah dan menolak. 260 teka-teki, offline, tanpa iklan. | [json](i18n/ms.json) |
-| `my` | — | my-MM | ထိပ်သို့ ပေါင်းလဒ်ဖြင့် တက်ပါ | ဖြန့်ကျဲနေသော အညွှန်းအနည်းငယ်မှ ဂဏန်းပါ ပိရမစ်ကို ပြန်တည်ဆောက်ပါ။ | [json](i18n/my.json) |
-| `ne` | — | ne-NP | जोडेर शीर्षसम्म पुग्नुहोस् | छरिएका केही संकेतबाट संख्याको पिरामिड फेरि बनाउनुहोस्। | [json](i18n/ne.json) |
+| `my` | — | my-MM | ထိပ်သို့ ပေါင်းလဒ်ဖြင့် တက်ပါ | ဂဏန်းပိရမစ်ကို ပေါင်းနုတ်ပြီး ဖြည့်ပါ။ ပဟေဠိ 260၊ အော့ဖ်လိုင်း၊ ကြော်ငြာမပါ။ | [json](i18n/my.json) |
+| `ne` | — | ne-NP | जोडेर शीर्षसम्म पुग्नुहोस् | जोड र घटाउ गरेर संख्या पिरामिड भर्नुहोस्। 260 पजल, अफलाइन, विज्ञापन छैन। | [json](i18n/ne.json) |
 | `nl` | nl-NL | nl-NL | Tel op, trek af, reclamevrij | Vul de piramide met optellen en aftrekken. 260 puzzels, offline, reclamevrij. | [json](i18n/nl.json) |
 | `no` | no | no-NO | Regn, trekk fra, reklamefri | Fyll pyramiden med pluss og minus. 260 puslespill, offline, uten reklame. | [json](i18n/no.json) |
-| `or` | or-IN | — | ଯୋଗ କରି ଶିଖରକୁ ଯାଆନ୍ତୁ | କିଛି ଛଡ଼ା ସୂତ୍ରରୁ ସଂଖ୍ୟାର ପିରାମିଡ୍ ପୁନର୍ଗଠନ କରନ୍ତୁ। | [json](i18n/or.json) |
-| `pa` | pa-IN | pa | ਜੋੜ ਕਰਕੇ ਸਿਖਰ ਤੱਕ ਪਹੁੰਚੋ | ਖਿੰਡੇ ਹੋਏ ਕੁਝ ਸੰਕੇਤਾਂ ਤੋਂ ਅੰਕਾਂ ਦਾ ਪਿਰਾਮਿਡ ਮੁੜ ਬਣਾਓ। | [json](i18n/pa.json) |
+| `or` | or-IN | — | ଯୋଗ କରି ଶିଖରକୁ ଯାଆନ୍ତୁ | ମିଶାଣ-ଫେଡ଼ାଣରେ ସଂଖ୍ୟା ପିରାମିଡ୍ ପୂରଣ କରନ୍ତୁ। 260 ପହେଳି, ଅଫଲାଇନ୍, ବିନା ବିଜ୍ଞାପନ। | [json](i18n/or.json) |
+| `pa` | pa-IN | pa | ਜੋੜ ਕਰਕੇ ਸਿਖਰ ਤੱਕ ਪਹੁੰਚੋ | ਜੋੜ-ਘਟਾਓ ਨਾਲ ਸੰਖਿਆ ਪਿਰਾਮਿਡ ਭਰੋ। 260 ਬੁਝਾਰਤਾਂ, ਔਫਲਾਈਨ, ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ। | [json](i18n/pa.json) |
 | `pl` | pl | pl-PL | Dodawaj, odejmuj, bez reklam | Dodawaj i odejmuj, by ułożyć piramidę. 260 łamigłówek, offline, bez reklam. | [json](i18n/pl.json) |
-| `pt-BR` | pt-BR | pt-BR | Calcule e suba ao topo | Reconstrua uma pirâmide de números com algumas pistas espalhadas. | [json](i18n/pt-BR.json) |
-| `pt-PT` | pt-PT | pt-PT | Calcula e sobe ao topo | Reconstrói uma pirâmide de números a partir de algumas pistas dispersas. | [json](i18n/pt-PT.json) |
-| `rm` | — | rm | Sumar fin en tschima | Reconstruescha ina piramida da numers cun some indizis dispers. | [json](i18n/rm.json) |
-| `ro` | ro | ro | Adună și scade până sus | Reconstruiește o piramidă de numere din câteva indicii împrăștiate. | [json](i18n/ro.json) |
+| `pt-BR` | pt-BR | pt-BR | Calcule e suba ao topo | Pirâmide de números com soma e subtração: 260 desafios, offline, sem anúncios. | [json](i18n/pt-BR.json) |
+| `pt-PT` | pt-PT | pt-PT | Calcula e sobe ao topo | Pirâmide de números: somar e subtrair. 260 puzzles, offline e sem anúncios. | [json](i18n/pt-PT.json) |
+| `rm` | — | rm | Sumar fin en tschima | Piramida da numers: plus e minus. 260 rebus, offline, senza reclama. | [json](i18n/rm.json) |
+| `ro` | ro | ro | Adună și scade până sus | Piramidă de numere: adunări și scăderi. 260 de jocuri, offline, fără reclame. | [json](i18n/ro.json) |
 | `ru` | ru | ru-RU | Складывай, убирай, без рекламы | Заполни пирамиду сложением и вычитанием. 260 головоломок, оффлайн, без рекламы. | [json](i18n/ru.json) |
-| `si` | — | si-LK | එකතු කර මුදුනට යන්න | විසිරුණු ඉඟි කිහිපයකින් අංක පිරමිඩයක් නැවත ගොඩනඟන්න. | [json](i18n/si.json) |
+| `si` | — | si-LK | එකතු කර මුදුනට යන්න | එකතු කර අඩු කර අංක පිරමිඩය පුරවන්න. ප්‍රහේලිකා 260ක්, නොබැඳිව, දැන්වීම් නැත. | [json](i18n/si.json) |
 | `sk` | sk | sk | Sčítaj, odčítaj, bez reklám | Doplň pyramídu sčítaním a odčítaním. 260 hádaniek, offline, bez reklám. | [json](i18n/sk.json) |
-| `sl` | sl-SI | sl | Seštevaj do vrha piramide | Iz nekaj razpršenih namigov sestavi piramido števil. | [json](i18n/sl.json) |
-| `sq` | — | sq | Mblidh rrugën lart | Rindërto një piramidë me shifra nga disa të dhëna të shpërndara. | [json](i18n/sq.json) |
-| `sr` | — | sr | Сабирањем до врха | Слози пирамиду бројева из неколико разбацаних трагова. | [json](i18n/sr.json) |
+| `sl` | sl-SI | sl | Seštevaj do vrha piramide | Številska piramida: seštevaj in odštevaj. 260 ugank, brez povezave in oglasov. | [json](i18n/sl.json) |
+| `sq` | — | sq | Mblidh rrugën lart | Piramida e numrave: mblidh e zbrit. 260 enigma, pa internet, pa reklama. | [json](i18n/sq.json) |
+| `sr` | — | sr | Сабирањем до врха | Пирамида бројева: сабирање и одузимање. 260 загонетки, офлајн, без реклама. | [json](i18n/sr.json) |
 | `sv` | sv | sv-SE | Addera, dra av, reklamfritt | Fyll pyramiden med plus och minus. 260 pussel, offline, reklamfritt. | [json](i18n/sv.json) |
-| `sw` | — | sw | Ongeza njia yako juu | Jenga upya piramidi ya nambari kutoka kwa dokezo chache zilizotawanyika. | [json](i18n/sw.json) |
-| `ta` | ta-IN | ta-IN | கூட்டி உச்சியை அடையுங்கள் | சில சிதறிய குறிப்புகளிலிருந்து எண் பிரமிடை மீண்டும் கட்டுங்கள். | [json](i18n/ta.json) |
-| `te` | te-IN | te-IN | కూడికతో పైకి చేరండి | కొన్ని చెదురు సూచనల నుండి సంఖ్యల పిరమిడ్‌ను పునర్నిర్మించండి. | [json](i18n/te.json) |
+| `sw` | — | sw | Ongeza njia yako juu | Piramidi ya namba: jumlisha na toa. Mafumbo 260, bila mtandao wala matangazo. | [json](i18n/sw.json) |
+| `ta` | ta-IN | ta-IN | கூட்டி உச்சியை அடையுங்கள் | கூட்டல் கழித்தல் எண் பிரமிடு. 260 புதிர்கள், ஆஃப்லைன், விளம்பரம் இல்லை. | [json](i18n/ta.json) |
+| `te` | te-IN | te-IN | కూడికతో పైకి చేరండి | కూడిక, తీసివేతల సంఖ్యా పిరమిడ్. 260 పజిల్స్, ఆఫ్‌లైన్, ప్రకటనలు లేవు. | [json](i18n/te.json) |
 | `th` | th | th | บวกลบ เติมพีระมิด ไม่มีโฆษณา | บวกและลบเพื่อเติมพีระมิด ปริศนา 260 ข้อ เล่นออฟไลน์ ไม่มีโฆษณา | [json](i18n/th.json) |
 | `tr` | tr | tr-TR | Topla, çıkar, reklamsız | Toplama ve çıkarmayla piramidi tamamla. 260 bulmaca, offline, reklamsız. | [json](i18n/tr.json) |
 | `uk` | uk | uk | Додавай, віднімай, без реклами | Заповни піраміду додаванням і відніманням. 260 головоломок, офлайн, без реклами. | [json](i18n/uk.json) |
-| `ur` | ur-PK | ur | چوٹی تک جمع کریں | بکھرے ہوئے چند اشاروں سے اعداد کا مینار دوبارہ بنائیں۔ | [json](i18n/ur.json) |
+| `ur` | ur-PK | ur | چوٹی تک جمع کریں | جمع اور تفریق سے نمبروں کا اہرام بھریں۔ 260 پہیلیاں، آف لائن، بغیر اشتہار۔ | [json](i18n/ur.json) |
 | `zh-Hans` | zh-Hans | zh-CN | 加减填满金字塔，离线无广告 | 用加减填满金字塔。260 道题，离线畅玩，无广告。 | [json](i18n/zh-Hans.json) |
 | `zh-Hant` | zh-Hant | zh-TW, zh-HK | 加減填滿金字塔，離線無廣告 | 用加減填滿金字塔。260 道題，離線暢玩，無廣告。 | [json](i18n/zh-Hant.json) |
-| `zu` | — | zu | Engeza uye phezulu | Akha kabusha ipiramidi yezinombolo kusukela ezimpawu ezimbalwa ezisabalele. | [json](i18n/zu.json) |
+| `zu` | — | zu | Engeza uye phezulu | Iphiramidi yezinombolo. Amaphazili angu-260, i-offline, azikho izikhangiso. | [json](i18n/zu.json) |
 
 ## Notes for reuse
 
