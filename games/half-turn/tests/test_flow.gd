@@ -2,7 +2,8 @@ extends SceneTree
 ## Playing through main.gd's own moves: the first board, choosing a pin, laying a square and its twin, what is refused,
 ## taking away, a finger pulled across squares, a piece that has come away, undo, a bare board, the hint, the end, the
 ## way through the boards, leaving and coming back, a finger on the real buttons, the half turn at the end, random
-## moves that must never break a rule, and every one of the 180 boards through the hint alone.
+## moves that must never break a rule, and every one of the 180 boards through the hint alone. Boards are taken from
+## data/boards.json as they are: nothing here knows what a board looks like.
 
 const Save = preload("res://scripts/save.gd")
 const Board = preload("res://scripts/board.gd")
@@ -10,6 +11,7 @@ const Boards = preload("res://scripts/boards.gd")
 const Words = preload("res://scripts/words.gd")
 const QaStage = preload("res://scripts/qa_stage.gd")
 const Display = preload("res://scripts/kit/display.gd")
+const Feedback = preload("res://scripts/kit/feedback.gd")
 
 var checks := 0
 var failures := 0
@@ -25,7 +27,7 @@ func expect(ok: bool, what: String) -> void:
 
 
 func _initialize() -> void:
-	create_timer(240.0).timeout.connect(func() -> void:
+	create_timer(120.0).timeout.connect(func() -> void:
 		push_error("flow test watchdog")
 		quit(1))
 	_run.call_deferred()
@@ -135,6 +137,16 @@ func _refused(why: String) -> Array:
 	return []
 
 
+## Opens the first board from `i` on for which `found` gives something, and returns what it gave.
+func _stage_where(i: int, found: Callable) -> Variant:
+	for k in Boards.count():
+		QaStage.stage(app, (i + k) % Boards.count(), 0)
+		var got: Variant = found.call()
+		if got:
+			return got
+	return null
+
+
 ## Lays the whole answer with taps: a pin, then its squares.
 func _lay_answer() -> void:
 	var right: Dictionary = app.board["answer"]
@@ -152,6 +164,7 @@ func first_launch() -> void:
 	expect(app.place.text == "Tickets · 1" and app.title.text == "Half Turn", "and where we are: %s" % app.place.text)
 	expect(not app.next_btn.visible and app.tray.visible and app.undo_btn.disabled and app.clear_btn.disabled and not app.hint_btn.disabled, "the tools of a bare board")
 	expect(app.board_view.buttons.size() == app.board["w"] * app.board["h"], "every square is a button")
+	await the_coach_ring()
 	var right: Dictionary = app.board["answer"]
 	var taps := 0
 	for pin in app.board["pins"].size():
@@ -176,27 +189,66 @@ func first_launch() -> void:
 	expect(app.sentence.text == Words.SAID["nopin"], "from the fourth on: tap a pin first (%s)" % app.sentence.text)
 
 
+## On the first three boards a ring shows one pin and one square that go together, until something is laid.
+func the_coach_ring() -> void:
+	for i in Boards.FIRST.size():
+		if app.index != i:
+			app.open_board(i)
+		var start := Board.advice(app.board, app.own)
+		var bare: Dictionary = app.own
+		expect(start["do"] == "put" and start["pin"] == app.board["answer"][start["at"]], "board %d: the hint knows a first square" % i)
+		expect(app.hint.is_empty() and app._ring() == {"at": start["at"], "pin": start["pin"]}, "board %d: a ring round one pin and one square that go together (%s)" % [i, str(app._ring())])
+		expect(app.board_view.ring == app._ring() and not app.hint_btn.on and app.data["helped"].is_empty(), "board %d: the board draws it, and it is not a hint" % i)
+		_choose(start["pin"])
+		expect(app._ring() == {"at": start["at"]} and app.board_view.ring == {"at": start["at"]}, "board %d: the pin chosen, only the square keeps its ring (%s)" % [i, str(app._ring())])
+		app.on_square(_home_of(start["pin"]))
+		expect(app.said == "home" and app._ring().is_empty(), "board %d: no ring while the game says something else" % i)
+		if app.board["pins"].size() > 1:
+			var other: int = (start["pin"] + 1) % int(app.board["pins"].size())
+			_choose(other)
+			expect(app.chosen == other and app._ring().is_empty() and app.board_view.ring.is_empty(), "board %d: another pin chosen, no ring" % i)
+		_choose(start["pin"])
+		expect(app._ring() == {"at": start["at"]}, "board %d: back on its pin, the ring is back" % i)
+		app.on_hint()
+		expect(app._ring() == {"at": start["at"]} and app.said == "look" and app.hint_btn.on, "board %d: the hint has its own ring" % i)
+		app.on_square(start["at"])
+		expect(app.own.get(start["at"], -1) == start["pin"] and app._ring().is_empty() and app.board_view.ring.is_empty(), "board %d: once paper is laid the ring is gone" % i)
+		app.on_undo()
+		expect(app.own == bare and app._ring() == {"at": start["at"]}, "board %d: and back on a bare board" % i)
+		app.on_square(start["at"])
+		app.on_clear()
+		app.past.clear()
+		app.render(false)
+	app.open_board(Boards.FIRST.size())
+	expect(app.own == _bare() and app._ring().is_empty() and app.board_view.ring.is_empty(), "the fourth board has no such ring")
+	QaStage.enter(app, "first")
+	await process_frame
+	expect(app.index == 0 and app.chosen == -1 and app.own == _bare() and not app._ring().is_empty(), "a fresh start shows the ring again")
+
+
 func choosing() -> void:
 	QaStage.stage(app, 40, 0)
 	expect(app.chosen == -1 and app.tray.paper.a == 0.0 and app.tray.accessibility_name == "No pin chosen.", "no pin is chosen at first")
 	var bare := _right_square()
 	app.on_square(bare)
 	expect(app.own == _bare() and app.said == "nopin" and app.sentence.text == Words.SAID["nopin"] and app.past.is_empty(), "a tap on bare cork without a pin lays nothing and says why")
-	var home := _home_of(2)
+	var last: int = app.board["pins"].size() - 1
+	expect(last >= 1, "the board has more than one pin")
+	var home := _home_of(last)
 	app.on_square(home)
-	expect(app.chosen == 2 and app.said == "" and app.own == _bare(), "a tap on a pin's square chooses the pin")
-	expect(app.tray.paper == app.pal["papers"][app.board["tint"][2]] and app.tray.accessibility_name == "Chosen: pin 3.", "the tray shows its paper")
-	expect(app.board_view.chosen == 2, "and the board shows it")
-	expect(app.board_view.buttons[home].accessibility_name == "Row %d, column %d, pin 3, chosen" % [home.y + 1, home.x + 1], "a screen reader hears it: %s" % app.board_view.buttons[home].accessibility_name)
+	expect(app.chosen == last and app.said == "" and app.own == _bare(), "a tap on a pin's square chooses the pin")
+	expect(app.tray.paper == app.pal["papers"][app.board["tint"][last]] and app.tray.accessibility_name == "Chosen: pin %d." % (last + 1), "the tray shows its paper")
+	expect(app.board_view.chosen == last, "and the board shows it")
+	expect(app.board_view.buttons[home].accessibility_name == "Row %d, column %d, pin %d, chosen" % [home.y + 1, home.x + 1, last + 1], "a screen reader hears it: %s" % app.board_view.buttons[home].accessibility_name)
 	expect(app.board_view.buttons[bare].accessibility_name == "Row %d, column %d, empty" % [bare.y + 1, bare.x + 1], "and an empty square: %s" % app.board_view.buttons[bare].accessibility_name)
 	app.on_square(home)
-	expect(app.chosen == 2 and app.said == "home" and app.sentence.text == Words.SAID["home"] and app.own == _bare(), "the square under the chosen pin stays, and says so")
-	app.on_square(_home_of(4))
-	expect(app.chosen == 4 and app.said == "", "a tap on another pin chooses that one")
+	expect(app.chosen == last and app.said == "home" and app.sentence.text == Words.SAID["home"] and app.own == _bare(), "the square under the chosen pin stays, and says so")
+	app.on_square(_home_of(0))
+	expect(app.chosen == 0 and app.said == "", "a tap on another pin chooses that one")
 	expect(app.past.is_empty() and app.undo_btn.disabled, "choosing is not a move")
 	app.on_square(Vector2i(-1, 0))
 	app.on_square(Vector2i(app.board["w"], 0))
-	expect(app.chosen == 4 and app.own == _bare(), "a tap off the board does nothing")
+	expect(app.chosen == 0 and app.own == _bare(), "a tap off the board does nothing")
 
 
 func laying() -> void:
@@ -230,12 +282,12 @@ func laying() -> void:
 
 
 func refusals() -> void:
-	QaStage.stage(app, 40, 0)
 	for why in ["off", "pinned"]:
-		var r := _refused(why)
-		expect(r.size() == 2, "board 41 has a square that is refused as %s" % why)
-		if r.size() != 2:
+		var got: Variant = _stage_where(40, _refused.bind(why))
+		expect(got != null, "a board has a square that is refused as %s" % why)
+		if got == null:
 			continue
+		var r: Array = got
 		_choose(r[0])
 		var before: Dictionary = app.own
 		app.on_square(r[1])
@@ -270,6 +322,15 @@ func strokes() -> void:
 	expect(app.own == held and app.past.size() == 1, "back over its own paper nothing happens: a stroke never takes away")
 	app.on_stroke(-1, _right_square())
 	expect(app.own == held, "a finger that went down on bare cork with no pin chosen lays nothing")
+	QaStage.stage(app, 40, 0)
+	app.on_stroke_began(_right_square())
+	expect(app.chosen == -1 and app.said == "nopin" and app.sentence.text == Words.SAID["nopin"] and app.own == _bare() and app.past.is_empty(), "and the game says why: tap a pin first (%s)" % app.said)
+	app.on_stroke(-1, _right_square(false, 1))
+	expect(app.said == "nopin" and app.own == _bare(), "all the way along")
+	app.on_stroke_began(_home_of(pin))
+	app.on_stroke(pin, sq)
+	expect(app.chosen == pin and app.said == "" and app.own.get(sq, -1) == pin, "a stroke from a pin ends the excuse")
+	held = app.own
 	var next := _right_square(false)
 	app.on_stroke_began(next)
 	expect(app.chosen == pin, "going down on bare cork keeps the chosen pin")
@@ -304,10 +365,14 @@ func strokes() -> void:
 
 
 func a_loose_piece() -> void:
-	QaStage.stage(app, 52, 0)
-	QaStage.away(app)
+	Feedback._last_ms.erase("error")
+	var found: Variant = _stage_where(52, func() -> bool:
+		QaStage.away(app)
+		return not app.astray.is_empty())
+	expect(found != null, "a board has room for a piece away from its pin")
+	expect(not Feedback._last_ms.has("error"), "a piece that comes away does not sound like a mistake")
 	expect(app.astray.size() == 2 and app.astray == Board.all_loose(app.board, app.own) and not app.solved, "a pair that does not touch its pin's paper has come away (%d)" % app.astray.size())
-	expect(app.sentence.text == "A piece has come away from its pin. Join it up, or tap it away.", "the sentence says so: %s" % app.sentence.text)
+	expect(app.sentence.text == "A piece has come away from its pin. Join it up or remove it.", "the sentence says so: %s" % app.sentence.text)
 	expect(app.board_view.astray == app.astray, "the board draws it")
 	var sq: Vector2i = app.astray.keys()[0]
 	expect(app.board_view.buttons[sq].accessibility_name.ends_with("chosen, away from its pin"), "a screen reader hears it: %s" % app.board_view.buttons[sq].accessibility_name)
@@ -388,8 +453,30 @@ func hints() -> void:
 	expect(app.own.get(first["at"], -1) == first["pin"] and app.own.size() == _bare().size() + 2 and app.chosen == first["pin"], "then the paper lies there, with its twin")
 	expect(app.data["helped"].has("52") and app.hint.is_empty() and app.said == "" and not app.hint_btn.on, "and the board counts as helped")
 	app.on_undo()
-	expect(app.own == _bare(), "which can be undone")
-	expect(app.data["helped"].has("52"), "but help stays help")
+	expect(app.own == _bare() and app.chosen == -1, "which can be undone, and no pin is chosen, as before the hint")
+	expect(not app.data["helped"].has("52"), "a board that is bare again is a fresh start: no help is counted")
+	# With another pin chosen and paper on the board: undo gives that pin back, and help stays help.
+	var mine := _right_square()
+	var my_pin: int = app.board["answer"][mine]
+	_choose(my_pin)
+	app.on_square(mine)
+	var other_pin := -1
+	var asked := 0
+	while asked < 200 and (other_pin < 0 or other_pin == my_pin):
+		var before: Dictionary = app.own
+		_choose(my_pin)
+		for _k in 3:
+			app.on_hint()
+		asked += 1
+		other_pin = app.chosen
+		if other_pin == my_pin:
+			continue
+		expect(app.own.size() == before.size() + 2 and app.data["helped"].has("52"), "the hint lays paper for another pin (%d)" % other_pin)
+		app.on_undo()
+		expect(app.own == before and app.chosen == my_pin, "undo after a hint gives back the pin that was chosen before it (%d, was %d)" % [app.chosen, my_pin])
+		expect(app.data["helped"].has("52"), "and with paper still on the board, help stays help")
+	expect(other_pin >= 0 and other_pin != my_pin, "the hint came to another pin's paper")
+	QaStage.stage(app, 52, 0)
 	# The hint starts again after a move.
 	app.on_hint()
 	app.on_hint()
@@ -411,7 +498,17 @@ func hints() -> void:
 	expect(app.said == "take" and app.sentence.text == Words.SAID["take"] and app._ring().get("at") in pair and not app._ring().has("pin"), "a square on the wrong paper is named first: %s" % app.sentence.text)
 	expect(app.own.has(wrong[1]) and app.data["helped"].is_empty(), "it still lies there")
 	app.on_hint()
-	expect(app.own == _bare() and app.data["helped"].has("52"), "and is taken away when asked again, which is help")
+	expect(app.own == _bare() and not app.data["helped"].has("52"), "and is taken away when asked again; the board is bare, so nothing is counted")
+	var right_sq := _right_square()
+	_choose(app.board["answer"][right_sq])
+	app.on_square(right_sq)
+	var kept: Dictionary = app.own
+	wrong = _wrong_square()
+	_choose(wrong[0])
+	app.on_square(wrong[1])
+	app.on_hint()
+	app.on_hint()
+	expect(app.own == kept and app.data["helped"].has("52"), "with other paper on the board, a square taken away by the hint is help")
 	QaStage.enter(app, "take")
 	expect(app.said == "take" and app.own.size() == _bare().size() + 2, "qa mode take shows it")
 	QaStage.enter(app, "look")
@@ -454,13 +551,27 @@ func the_end() -> void:
 	_lay_answer()
 	expect(app.solved and app.data["done"]["53"] == 2, "played again without the hint: done alone")
 	QaStage.stage(app, 54, 0)
+	var good := _right_square()
+	_choose(app.board["answer"][good])
+	app.on_square(good)
 	var wrong := _wrong_square()
 	_choose(wrong[0])
 	app.on_square(wrong[1])
 	app.on_hint()
 	app.on_hint()
+	expect(not app.own.has(wrong[1]) and app.own.has(good), "the hint took the wrong square away")
 	_lay_answer()
 	expect(app.solved and app.data["done"]["54"] == 1, "a square taken away by the hint is help as well")
+	# Help on a board that was then made bare again is forgotten: a fresh start.
+	QaStage.stage(app, 55, 0)
+	for _k in 3:
+		app.on_hint()
+	expect(app.data["helped"].has("55"), "a square from the hint")
+	app.on_clear()
+	expect(app.own == _bare() and not app.data["helped"].has("55"), "all paper down: the help is forgotten")
+	app.on_undo()
+	_lay_answer()
+	expect(app.solved and app.data["done"]["55"] == 2, "what is laid alone from there on counts as done alone")
 	QaStage.enter(app, "done")
 	expect(app.solved and app.index == 52, "qa mode done shows a finished board")
 	QaStage.enter(app, "done1")
@@ -600,6 +711,36 @@ func a_real_finger() -> void:
 	expect(path.all(func(to: Vector2i) -> bool: return app.own.get(to, -1) == pin and app.own.get(Board.twin(app.board, pin, to), -1) == pin), "and lays paper where it goes (%s)" % str(path))
 	expect(app.own.size() == _bare().size() + 2 * path.size(), "letting go takes nothing away (%d squares)" % app.own.size())
 	await process_frame
+	# After a stroke the buttons answer again: to a key, a switch or a screen reader, which only say "pressed".
+	expect(not app.board_view._moved and app.board_view._stroke == -2, "the stroke is over")
+	var laid: Dictionary = app.own
+	(app.board_view.find_child("Square_%d_%d" % [path[-1].x, path[-1].y], false, false) as Button).pressed.emit()
+	expect(app.own.size() == laid.size() - 2 and not app.own.has(path[-1]), "after a stroke, pressing a square's button works again (%d squares)" % app.own.size())
+	(app.board_view.find_child("Square_%d_%d" % [path[-1].x, path[-1].y], false, false) as Button).pressed.emit()
+	expect(app.own == laid, "and again")
+	var key_square: Button = app.board_view.buttons[path[-1]]
+	key_square.grab_focus()
+	for down in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_ENTER
+		key.physical_keycode = KEY_ENTER
+		key.pressed = down
+		root.push_input(key)
+	expect(app.own.size() == laid.size() - 2, "the Enter key on a square takes its pair away (%d squares)" % app.own.size())
+	app.on_undo()
+	# A stroke that is cut short by another board leaves nothing behind.
+	_mouse(_on_screen(home), true)
+	_move(_on_screen(sq))
+	expect(app.board_view._moved and app.board_view._stroke == pin, "a finger is down and has moved")
+	app.open_board(app.index)
+	expect(not app.board_view._moved and app.board_view._stroke == -2, "opening a board ends the stroke")
+	_mouse(_on_screen(sq), false)
+	await process_frame
+	app.board_view.buttons[home].pressed.emit()
+	app.board_view.buttons[sq].pressed.emit()
+	expect(app.chosen == pin and not app.own.has(sq), "and its buttons answer (%d)" % app.own.size())
+	app.on_undo()
+	expect(app.own == laid, "as before")
 	# Down on bare cork with a pin chosen: the first square is laid as well.
 	app.on_clear()
 	await process_frame
@@ -671,8 +812,8 @@ func random_moves() -> void:
 		var at := Vector2i(rng.randi_range(0, app.board["w"] - 1), rng.randi_range(0, app.board["h"] - 1))
 		var to := Vector2i(rng.randi_range(0, app.board["w"] - 1), rng.randi_range(0, app.board["h"] - 1))
 		var roll := rng.randf()
+		var was_solved: bool = app.solved
 		if app.solved and k % 4 == 0:
-			ends += 1
 			app.on_next()
 			app.sheets.close_sheets()
 		elif roll < 0.45:
@@ -690,11 +831,12 @@ func random_moves() -> void:
 		elif roll < 0.89:
 			app.on_hint()
 		elif roll < 0.92:
-			app.qa_play_moves(3)
+			app.qa_play_moves(rng.randi_range(1, 40))  # a run of squares from the hint, so that boards get done
 		elif roll < 0.94:
 			app.on_clear()
 		elif roll < 0.95:
 			app.open_board(rng.randi_range(0, Boards.count() - 1))
+		ends += int(app.solved and not was_solved)
 		var b: Dictionary = app.board
 		var own: Dictionary = app.own
 		refused += int(app.said in ["off", "pinned"])
@@ -723,10 +865,13 @@ func every_board_with_the_hint() -> void:
 		QaStage.stage(app, i, 0)
 		var pairs := Board.left(app.board, app.own) / 2
 		var n := 0
+		var away := 0
 		while not app.solved and n < 400:
 			app.on_hint()
 			n += 1
+			away += app.astray.size()
 		most = maxi(most, n)
+		expect(away == 0, "board %d: by the hint alone no piece ever comes away" % i)
 		expect(app.solved and app.own == app.board["answer"], "board %d is done by asking %d times" % [i, n])
 		expect(app.data["done"].get(str(i)) == 1, "board %d: done with the hint is not done alone" % i)
 		expect(n == pairs * 3, "board %d: three askings for each pair of squares (%d for %d)" % [i, n, pairs])

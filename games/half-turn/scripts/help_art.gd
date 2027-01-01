@@ -78,7 +78,7 @@ func _draw() -> void:
 		"away":
 			_cork(full)
 			_paper(c - Vector2(15, 15), 30.0, [[0, 0]], 4)
-			Art.hatch(self, Rect2(c - Vector2(15, 15), Vector2(30, 30)), Color(Art.EDGE, 0.55))
+			Art.hatch(self, Rect2(c - Vector2(15, 15), Vector2(30, 30)), Color(Art.EDGE, 0.72))
 		"swatch":
 			draw_rect(Rect2(c - Vector2(15, 15), Vector2(30, 30)), pal["papers"][3])
 			draw_rect(Rect2(c - Vector2(15, 15), Vector2(30, 30)), Art.EDGE, false, 2.5)

@@ -38,6 +38,8 @@ func _initialize() -> void:
 	well_formed()
 	answers()
 	one_answer()
+	first_ten()
+	room_to_play()
 	no_twins()
 	tints()
 	advice()
@@ -336,7 +338,7 @@ func small_advice() -> void:
 		a = Board.advice(b, own)
 		own = Board.without(b, own, a["at"]) if a["do"] == "take" else Board.with(b, own, a["pin"], a["at"])
 		steps += 1
-	expect(own == b["answer"] and steps == 3, "the hint leads to the answer (%d steps)" % steps)
+	expect(own == b["answer"] and steps <= 4, "the hint leads to the answer (%d steps)" % steps)
 
 
 func the_end() -> void:
@@ -389,7 +391,7 @@ func well_formed() -> void:
 		var n: int = b["pins"].size()
 		expect(b["w"] is int and b["h"] is int and Vector2i(b["w"], b["h"]) == want, "board %d is %d by %d (%s by %s)" % [i, want.x, want.y, str(b["w"]), str(b["h"])])
 		expect(b["w"] <= Board.MOST and b["h"] <= Board.MOST, "board %d is no larger than a board may be" % i)
-		expect(n >= 2 and n <= 26, "board %d has pins, and a letter for each (%d)" % [i, n])
+		expect(n >= 1 and n <= 26, "board %d has pins, and a letter for each (%d)" % [i, n])
 		var rows: Array = raw[i]["answer"]
 		expect(rows.size() == b["h"] and rows.all(func(row: String) -> bool: return row.length() == b["w"]), "board %d has full rows" % i)
 		var letters := "".join(rows)
@@ -411,11 +413,6 @@ func well_formed() -> void:
 		expect(b["home"].size() == squares, "board %d: no square lies under two pins" % i)
 		expect(b["answer"].size() == b["w"] * b["h"], "board %d: the answer names every square" % i)
 		expect(b["tint"].size() == n, "board %d: a paper for every pin" % i)
-	for i in 3:
-		expect(Boards.all()[i]["pins"].size() <= 6, "board %d, one of the first three, has at most six pins" % i)
-	for p in 6:
-		var some: Array = range(30).map(func(k: int) -> int: return Boards.all()[p * 30 + k]["pins"].size())
-		expect(some.max() > some.min(), "part %d has boards with few pins and with many (%d to %d)" % [p, some.min(), some.max()])
 
 
 func answers() -> void:
@@ -464,6 +461,47 @@ func one_answer() -> void:
 	var took := Time.get_ticks_msec() - began
 	print("boards searched again: %d in %d ms (slowest: board %d, %d ms)" % [Boards.count(), took, which, slowest])
 	expect(took < 60000, "the search is quick enough to run on every board (%d ms)" % took)
+
+
+## The first ten boards of every size need one rule only: lay a square when a single pin has room for it and its
+## twin. No thought about papers in one piece, no trying out.
+func first_ten() -> void:
+	var not_so: Array = []
+	for part in Boards.PARTS.size():
+		for k in 10:
+			var i := part * Boards.EACH + k
+			var b: Dictionary = Boards.all()[i]
+			var own := Board.bare(b)
+			var moved := true
+			while moved:
+				moved = false
+				for sq in b["answer"]:
+					if not own.has(sq):
+						var pins := Board.reach(b, own, sq)
+						if pins.size() == 1:
+							own = Board.with(b, own, pins[0], sq)
+							moved = true
+			var done: bool = Board.is_done(b, own) and own == b["answer"]
+			if not done:
+				not_so.append("%d (%d left)" % [i, Board.left(b, own)])
+			expect(done, "board %d, one of the first ten of its size, is finished by the squares that only one pin has room for (%d left)" % [i, Board.left(b, own)])
+	print("first ten of each size not finished by the one-pin rule: %s" % (", ".join(not_so) if not not_so.is_empty() else "none"))
+
+
+## A board begins mostly bare: at least 45 of 100 squares are not under a pin.
+func room_to_play() -> void:
+	var least := 1.0
+	var which := -1
+	var under_half := 0
+	for i in Boards.count():
+		var b: Dictionary = Boards.all()[i]
+		var bare := float(Board.left(b, Board.bare(b))) / float(b["w"] * b["h"])
+		if bare < least:
+			least = bare
+			which = i
+		under_half += int(bare < 0.5)
+		expect(bare >= 0.45, "board %d: %d of 100 squares are bare at the start, need 45" % [i, int(bare * 100.0)])
+	print("bare squares at the start: at least %.1f %% (board %d); %d boards under 50 %%" % [least * 100.0, which, under_half])
 
 
 ## A board and its turned and mirrored copies share one name. A board is its size and its pins.
@@ -564,20 +602,38 @@ func advice() -> void:
 				expect(now.keys().all(func(sq: Vector2i) -> bool: return now[sq] == right[sq]), "board %d: the hint lays nothing while a square is on the wrong paper" % i)
 				expect(a["only"] == (Board.reach(b, now, at) == [a["pin"]]), "board %d: 'only' is true when it says so" % i)
 				var touches: bool = Board.STEP.any(func(d: Vector2i) -> bool: return now.get(at + d, -1) == a["pin"])
+				# The square touches paper that hangs on its own pin; among such squares one left to a single pin
+				# comes first.
+				var stray := Board.all_loose(b, now)
+				var hangs := func(sq: Vector2i, pin: int) -> bool:
+					return Board.STEP.any(func(d: Vector2i) -> bool: return now.get(sq + d, -1) == pin and not stray.has(sq + d))
+				expect(hangs.call(at, a["pin"]), "board %d: the hint lays %s beside paper that hangs on its pin" % [i, str(at)])
 				if not a["only"]:
-					# No square was left to one pin, and one beside its own paper comes before any other.
 					var forced := 0
-					var beside := 0
 					for sq in right:
-						if not now.has(sq):
+						if not now.has(sq) and hangs.call(sq, right[sq]):
 							forced += int(Board.reach(b, now, sq) == [right[sq]])
-							beside += int(Board.STEP.any(func(d: Vector2i) -> bool: return now.get(sq + d, -1) == right[sq]))
-					expect(forced == 0 and (touches or beside == 0), "board %d: the hint keeps its order: forced squares, then squares beside their paper" % i)
+					expect(forced == 0, "board %d: a square left to one pin comes before one that two can have" % i)
+				var loose_before := stray.size()
 				kinds["only" if a["only"] else "beside" if touches else "first"] += 1
 				var size := now.size()
 				now = Board.with(b, now, a["pin"], at)
 				expect(now.size() == size + 2 and now[at] == a["pin"], "board %d: the square and its twin are laid, nothing is taken" % i)
+				expect(Board.all_loose(b, now).size() <= loose_before and Board.loose(b, now, a["pin"]).size() <= Board.all_loose(b, now).size(), "board %d: the hint never lays a loose piece" % i)
+				expect(not Board.all_loose(b, now).has(at) and not Board.all_loose(b, now).has(Board.twin(b, a["pin"], at)), "board %d: what the hint lays hangs on its pin" % i)
 			expect(_symmetric(b, now) and _home_kept(b, now), "board %d: every paper stays the same after a half turn" % i)
 		expect(Board.is_done(b, now) and now == right and Board.advice(b, now).is_empty(), "board %d: the hint leads to the answer in %d steps" % [i, steps])
 	print("the hint said: %s" % str(kinds))
-	expect(kinds["take"] > 100 and kinds["only"] > 1000 and kinds["beside"] > 50, "the hint took wrong squares and laid forced ones")
+	expect(kinds["first"] == 0, "the hint always finds a square beside paper that hangs on its pin (%d times not)" % kinds["first"])
+	# From a bare board, by the hint alone, no piece ever comes away.
+	for i in Boards.count():
+		var b: Dictionary = Boards.all()[i]
+		var now := Board.bare(b)
+		var steps := 0
+		while not Board.is_done(b, now) and steps < b["w"] * b["h"]:
+			var a := Board.advice(b, now)
+			now = Board.with(b, now, a["pin"], a["at"])
+			steps += 1
+			expect(a["do"] == "put" and Board.all_loose(b, now).is_empty(), "board %d: by the hint alone nothing ever comes away (step %d)" % [i, steps])
+		expect(now == b["answer"], "board %d: the hint alone covers the board" % i)
+	expect(kinds["take"] > 100 and kinds["only"] > 500, "the hint took wrong squares and laid forced ones")

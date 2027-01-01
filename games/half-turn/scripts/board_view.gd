@@ -48,6 +48,8 @@ func open(new_board: Dictionary, index: int) -> void:
 	link = []
 	angle = 0.0
 	own = {}
+	_stroke = -2
+	_moved = false
 	for y in board["h"]:
 		for x in board["w"]:
 			_button(Vector2i(x, y))
@@ -80,6 +82,7 @@ func _on_finger(e: InputEvent, b: Button, at: Vector2i) -> void:
 			_moved = false
 		else:
 			_stroke = -2
+			set_deferred("_moved", false)  # after the button has said "pressed", so keys and switches work again
 	elif e is InputEventMouseMotion and _stroke != -2:
 		var to := square_at(b.position + e.position)
 		if to == Vector2i(-1, -1) or to == _last:
@@ -240,7 +243,7 @@ func _draw_paper(pin: int, turned: bool) -> void:
 		var r := _square(sq, c, s, grown.get(sq, 1.0))
 		draw_rect(r, fill.lightened(0.35) if pin == chosen else fill)
 		if astray.has(sq):
-			Art.hatch(self, r, Color(Art.EDGE, 0.55))
+			Art.hatch(self, r, Color(Art.EDGE, 0.72))
 	var wide := 4.0 if pin == chosen else 2.5
 	for sq in mine:
 		var r := _square(sq, c, s, 1.0)

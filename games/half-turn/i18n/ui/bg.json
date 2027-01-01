@@ -61,7 +61,7 @@
  "Automatic": "Авто",
  "Daylight": "Дневна светлина",
  "Lamplight": "Светлина от лампа",
- "A piece has come away from its pin. Join it up, or tap it away.": "Едно парче се е откъснало от кабърчето си. Свържи го или го махни с докосване.",
+ "A piece has come away from its pin. Join it up or remove it.": "Едно парче се е откъснало от кабърчето си. Свържи го или го махни с докосване.",
  "Tap a pin first. Then tap the squares for its paper.": "Първо докосни кабърче. После докосни квадратчетата за листа му.",
  "Squares left: %d.": "Остават квадратчета: %d.",
  "Row %d, column %d": "Ред %d, колона %d",

@@ -61,7 +61,7 @@
  "Automatic": "Automatic",
  "Daylight": "Daylight",
  "Lamplight": "Lamplight",
- "A piece has come away from its pin. Join it up, or tap it away.": "A piece has come away from its pin. Join it up, or tap it away.",
+ "A piece has come away from its pin. Join it up or remove it.": "A piece has come away from its pin. Join it up or remove it.",
  "Tap a pin first. Then tap the squares for its paper.": "Tap a pin first. Then tap the squares for its paper.",
  "Squares left: %d.": "Squares left: %d.",
  "Row %d, column %d": "Row %d, column %d",

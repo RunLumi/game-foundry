@@ -61,7 +61,7 @@
  "Automatic": "Automàtic",
  "Daylight": "Llum de dia",
  "Lamplight": "Llum de làmpada",
- "A piece has come away from its pin. Join it up, or tap it away.": "Un tros s'ha separat de la seva xinxeta. Uneix-lo o toca'l per treure'l.",
+ "A piece has come away from its pin. Join it up or remove it.": "Un tros s'ha separat de la seva xinxeta. Uneix-lo o toca'l per treure'l.",
  "Tap a pin first. Then tap the squares for its paper.": "Primer toca una xinxeta. Després toca les caselles del seu paper.",
  "Squares left: %d.": "Caselles que falten: %d.",
  "Row %d, column %d": "Fila %d, columna %d",

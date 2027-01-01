@@ -61,7 +61,7 @@
  "Automatic": "Automático",
  "Daylight": "Luz de día",
  "Lamplight": "Luz de lámpara",
- "A piece has come away from its pin. Join it up, or tap it away.": "Un pedazo se soltó de su tachuela. Únelo o tócalo para quitarlo.",
+ "A piece has come away from its pin. Join it up or remove it.": "Un pedazo se soltó de su tachuela. Únelo o tócalo para quitarlo.",
  "Tap a pin first. Then tap the squares for its paper.": "Toca primero una tachuela. Luego toca los cuadros de su papel.",
  "Squares left: %d.": "Cuadros que faltan: %d.",
  "Row %d, column %d": "Fila %d, columna %d",

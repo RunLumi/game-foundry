@@ -61,7 +61,7 @@
  "Automatic": "Automatski",
  "Daylight": "Dnevno svjetlo",
  "Lamplight": "Svjetlo lampe",
- "A piece has come away from its pin. Join it up, or tap it away.": "Komad se odvojio od svoje pribadače. Spojite ga ili ga dodirom uklonite.",
+ "A piece has come away from its pin. Join it up or remove it.": "Komad se odvojio od svoje pribadače. Spojite ga ili ga dodirom uklonite.",
  "Tap a pin first. Then tap the squares for its paper.": "Prvo dodirnite pribadaču. Zatim dodirnite polja za njezin papir.",
  "Squares left: %d.": "Preostalo polja: %d.",
  "Row %d, column %d": "Redak %d, stupac %d",

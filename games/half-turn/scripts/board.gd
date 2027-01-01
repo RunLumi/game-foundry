@@ -147,13 +147,21 @@ static func reach(board: Dictionary, own: Dictionary, at: Vector2i) -> Array:
 
 
 ## What to do next, compared with the only answer: {"do": "take"|"put", "at", "pin", "only"}; {} when all is
-## right. A square on the wrong paper comes first. Then a square that only one pin has room for (`only`), else
-## one that touches its own paper.
+## right. A square on the wrong paper comes first. Then a square that touches the paper hanging on its own pin,
+## so that the hint never lays a loose piece; among those, one that only one pin has room for (`only`).
 static func advice(board: Dictionary, own: Dictionary) -> Dictionary:
 	var right: Dictionary = board["answer"]
 	for sq in own:
 		if own[sq] != right[sq]:
 			return {"do": "take", "at": sq, "pin": own[sq], "only": false}
+	var hangs := {}  # squares that hang together with their pin
+	for pin in board["pins"].size():
+		var stray := {}
+		for sq in loose(board, own, pin):
+			stray[sq] = true
+		for sq in own:
+			if own[sq] == pin and not stray.has(sq):
+				hangs[sq] = true
 	var beside := {}
 	var first := {}
 	for y in board["h"]:
@@ -162,12 +170,14 @@ static func advice(board: Dictionary, own: Dictionary) -> Dictionary:
 			if own.has(sq):
 				continue
 			var pin: int = right[sq]
-			if reach(board, own, sq) == [pin]:
-				return {"do": "put", "at": sq, "pin": pin, "only": true}
+			var found := {"do": "put", "at": sq, "pin": pin, "only": reach(board, own, sq) == [pin]}
 			if first.is_empty():
-				first = {"do": "put", "at": sq, "pin": pin, "only": false}
-			if beside.is_empty() and STEP.any(func(d: Vector2i) -> bool: return own.get(sq + d, -1) == pin):
-				beside = {"do": "put", "at": sq, "pin": pin, "only": false}
+				first = found
+			if STEP.any(func(d: Vector2i) -> bool: return hangs.has(sq + d) and own[sq + d] == pin):
+				if found["only"]:
+					return found
+				if beside.is_empty():
+					beside = found
 	return beside if not beside.is_empty() else first
 
 

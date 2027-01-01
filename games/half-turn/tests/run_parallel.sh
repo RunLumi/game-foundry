@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Runs every tests/test_*.gd at the same time, each with its own HOME (so its own user://).
 # Same checks as tools/run_game_tests.sh, which runs them one after another.
-# Usage: games/wake-the-cat/tests/run_parallel.sh   (set GODOT to override the binary)
+# Usage: games/half-turn/tests/run_parallel.sh   (set GODOT to override the binary)
 set -u
 GODOT="${GODOT:-/Volumes/SSD/godot-4.7.2/Godot.app/Contents/MacOS/Godot}"
 game="$(cd "$(dirname "$0")/.." && pwd)"
-logs="$(mktemp -d "${TMPDIR:-/tmp}/wake-the-cat.XXXX")"
+logs="$(mktemp -d "${TMPDIR:-/tmp}/half-turn.XXXX")"
 mkdir -p "$logs/home"
 HOME="$logs/home" "$GODOT" --headless --path "$game" --editor --import --quit >"$logs/import.log" 2>&1 || { echo "IMPORT FAILED"; tail -20 "$logs/import.log"; exit 2; }
 if grep -qE 'SCRIPT ERROR|Parse Error|Failed to load script' "$logs/import.log"; then

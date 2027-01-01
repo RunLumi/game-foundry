@@ -61,7 +61,7 @@
  "Automatic": "Automaticky",
  "Daylight": "Denné svetlo",
  "Lamplight": "Svetlo lampy",
- "A piece has come away from its pin. Join it up, or tap it away.": "Kúsok sa oddelil od svojho špendlíka. Pripojte ho alebo ho ťuknutím odoberte.",
+ "A piece has come away from its pin. Join it up or remove it.": "Kúsok sa oddelil od svojho špendlíka. Pripojte ho alebo ho ťuknutím odoberte.",
  "Tap a pin first. Then tap the squares for its paper.": "Najprv ťuknite na špendlík. Potom na políčka pre jeho papier.",
  "Squares left: %d.": "Zostáva políčok: %d.",
  "Row %d, column %d": "Riadok %d, stĺpec %d",

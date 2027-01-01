@@ -11,14 +11,16 @@ const I18n = preload("res://scripts/i18n.gd")
 const HelpSheet = preload("res://scripts/help_sheet.gd")
 const Sheets = preload("res://scripts/sheets.gd")
 const Words = preload("res://scripts/words.gd")
-const Rooms = preload("res://scripts/rooms.gd")
+const Boards = preload("res://scripts/boards.gd")
 
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896)]
 ## Screens that are taller than the play screen and may scroll.
-const SHEETS := ["menu", "help", "rooms", "languages"]
-const SCREENS := ["first", "mid", "nursery", "nailed", "glass", "attic", "woken", "full", "spent", "row", "column", "square", "turn", "take", "done", "done1", "rooms", "menu", "help", "languages"]
+const SHEETS := ["menu", "help", "boards", "languages"]
+const SCREENS := ["first", "mid", "big", "chosen", "away", "nopin", "refused", "look", "why", "take", "done", "done1", "boards", "menu", "help", "languages"]
 ## Words that are the same as English in some languages, and names.
 const SAME_OK := ["Menu", "Support", "Backup", "Copy", "Automatic", "Restore", "Vibration", "Help", "Colors", "Hint", "%d of %d", "%s, selected"]
+## Words of this game that one language writes as English does: the word is that language's own.
+const SAME_IN := {"Tickets": ["de", "fr"], "Plans": ["fr", "fr_CA"], "Posters": ["nl"], "pin %d": ["id", "ms"]}
 ## Scripts written without spaces may break anywhere.
 const NO_SPACES := ["ja", "th", "zh_Hans", "zh_Hant"]
 ## The languages are split between four test files that run at the same time.
@@ -80,7 +82,7 @@ func _tables() -> void:
 			expect(v != "", "%s translates: %s" % [code, key])
 			expect(_marks(v) == _marks(key), "%s keeps placeholders in order: %s" % [code, key])
 			if code != "en":
-				expect(v != key or key in SAME_OK, "%s is not English: %s" % [code, key])
+				expect(v != key or key in SAME_OK or code in SAME_IN.get(key, []), "%s is not English: %s" % [code, key])
 		for key in t:
 			expect(english.has(key), "%s has no key that English lacks: %s" % [code, key])
 	_every_string_is_listed()
@@ -88,7 +90,7 @@ func _tables() -> void:
 
 ## A new string in code must reach the table, or it would show in English everywhere.
 func _every_string_is_listed() -> void:
-	var lit := RegEx.create_from_string("(?:(?:\\btr|I18n\\.t)\\(|heading\\(v, |switch_row\\(v, \"[A-Za-z]+\", )\"([^\"]+)\"")
+	var lit := RegEx.create_from_string("(?:(?:\\btr|I18n\\.t)\\(|heading\\(v, |switch_row\\(v, \"[A-Za-z]+\", |_tool\\(host, \"[a-z]+\", )\"([^\"]+)\"")
 	for file in DirAccess.get_files_at("res://scripts"):
 		if file.ends_with(".gd"):
 			for m in lit.search_all(FileAccess.get_file_as_string("res://scripts/" + file)):
@@ -102,7 +104,7 @@ func _every_table_string_is_listed() -> void:
 	for row in HelpSheet.STEPS + HelpSheet.KEY:
 		named.append(row[1])
 	named.append_array(HelpSheet.NOTES)
-	for table in [Words.DONE_ONE, Words.DONE_MORE, Words.DONE_BABY, Words.FROM, Words.ABOUT.values(), Words.HINTS.values(), Rooms.NEW, Rooms.PARTS]:
+	for table in [Words.DONE, Words.SAID.values(), HelpSheet.WHY.values(), Boards.FIRST, Boards.PARTS]:
 		named.append_array(table)
 	for s in named:
 		expect(english.has(s), "\"%s\" is in en.json" % s)
@@ -224,8 +226,8 @@ func _check_whole(l: Label, code: String, tag: String) -> void:
 func _check_screen(scene: Node, code: String, where: String, screen: String) -> void:
 	_check(scene, code, where)
 	var width: float = scene.get_viewport_rect().size.x
-	var board_rect: Rect2 = scene.room_view.get_global_rect()
-	expect(board_rect.position.x >= -1.0 and board_rect.end.x <= width + 1.0, "%s %s: the room is on screen" % [code, where])
+	var board_rect: Rect2 = scene.board_view.get_global_rect()
+	expect(board_rect.position.x >= -1.0 and board_rect.end.x <= width + 1.0, "%s %s: the board is on screen" % [code, where])
 	for g in [scene.next_btn]:
 		if g.visible:
 			var tall: float = g.get_theme_font("font").get_multiline_string_size(g.text, HORIZONTAL_ALIGNMENT_LEFT, g.size.x - 16.0, g.get_theme_font_size("font_size")).y

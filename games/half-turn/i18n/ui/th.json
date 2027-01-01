@@ -61,7 +61,7 @@
  "Automatic": "อัตโนมัติ",
  "Daylight": "แสงกลางวัน",
  "Lamplight": "แสงโคมไฟ",
- "A piece has come away from its pin. Join it up, or tap it away.": "มีชิ้นหนึ่งหลุดจากหมุด ต่อให้ติดกัน หรือแตะเพื่อเอาออก",
+ "A piece has come away from its pin. Join it up or remove it.": "มีชิ้นหนึ่งหลุดจากหมุด ต่อให้ติดกัน หรือแตะเพื่อเอาออก",
  "Tap a pin first. Then tap the squares for its paper.": "แตะหมุดก่อน แล้วแตะช่องสำหรับกระดาษของมัน",
  "Squares left: %d.": "ช่องที่เหลือ: %d",
  "Row %d, column %d": "แถว %d คอลัมน์ %d",

@@ -25,7 +25,7 @@ static func sentence(h) -> String:
 	if SAID.has(h.said):
 		return I18n.t(SAID[h.said])
 	if not h.astray.is_empty():
-		return I18n.t("A piece has come away from its pin. Join it up, or tap it away.")
+		return I18n.t("A piece has come away from its pin. Join it up or remove it.")
 	if h.own.size() == h.board["home"].size() and h.index < Boards.FIRST.size():
 		return I18n.t(Boards.FIRST[h.index])
 	if h.chosen < 0 and h.own.size() == h.board["home"].size():

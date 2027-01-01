@@ -48,23 +48,23 @@ Grossing rank and downloads: unknown. Prices and in-app purchases of the rivals:
 
 ## Boards
 180, thirty of each size: Tickets 5×5, Postcards 6×6, Letters 6×7, Posters 7×7, Maps 7×8, Plans 7×9.
-`tools/boards/make_boards.py` (Python, fixed seed, about a minute) grows random symmetric papers, keeps a board only when an exhaustive search finds exactly one answer, at most a quarter of the papers are single squares, and from 6×6 on one paper has six squares or more. Inside a size the order is: squares still open after the simple rule "only one pin has room" has been applied as often as it helps, then the size of the search. The first ten of each size fall to that rule alone. That is a guess at how hard a board feels; nobody has played them.
+`tools/boards/make_boards.py` (Python, fixed seed, about two minutes) grows random symmetric papers and keeps a board only when an exhaustive search finds exactly one answer, at least half of the squares are bare cork at the start (median 61 to 65 % by size), at most a third of the papers are only the squares under their pin, and there is enough to lay: at least 7 pairs on the smallest boards and 17 on the largest. A first version with more pins left most of each board covered before the first tap; the reviewer caught it. Inside a size the order is: squares still open after the simple rule "only one pin has room" has been applied as often as it helps, then the size of the search. The first ten of each size fall to that rule alone, as the game applies it (no reasoning about pieces hanging together). That is a guess at how hard a board feels; nobody has played them.
 `tests/test_board.gd` solves every board again with the game's own search (`scripts/board.gd`, written apart from the tool) and checks that no board comes twice, also not turned or mirrored.
 
 ## The hint
 Compares with the only answer. A square on the wrong paper is named first; asked again, it is taken away. Otherwise: first a square ("Which pin can reach this square and its twin?"), then its pin, then the paper is laid (Undo takes it back). When every other pin is ruled out by what lies on the board, the second step says so, and "?" shows the reason under "Why?". A board on which the hint laid or took a square gets a check mark instead of a pin. Free, no limit.
 
 ## First 30 seconds
-Straight onto the first board: five pins, and all of the paper follows from "only one pin has room". "Tap a pin, then an empty square beside it. Watch its twin." The second and third boards say the other two halves of the rule.
+Straight onto the first board: four pins, and all of the paper follows from "only one pin has room". "Tap a pin, then an empty square beside it. Watch its twin." One pin and one square that go together are ringed until something is laid. The second and third boards say the other two halves of the rule and are ringed the same way.
 
 ## Layout (320x568 to 430x932)
-Title and board name; all boards, "?" and Menu. The board fills what is left. One sentence, two lines reserved. Hint, undo, bare board; beside them the chosen paper, or Next board. Nothing scrolls. Squares are 44 points or more on a phone 375 points wide (7 across: 50).
+Title and board name; all boards, "?" and Menu. Under them one sentence, two lines reserved: what the board wants is said above it. The board fills what is left. Below it hint, undo, bare board; beside them the chosen paper, or Next board. Nothing scrolls. Squares are 44 points or more on a phone 375 points wide (7 across: 50).
 
 ## Visual system
 - **Pin board:** cork with grain, a wooden frame, flat paper with a dark edge and a small shadow, round pins; all drawn by code (`scripts/art.gd`), no picture files. Buttons are labels: nearly square corners, a shadow edge below.
 - **Type.** Vollkorn 800 for titles, Sofia Sans for everything else. SIL OFL. The pairing is Wake the Cat's; the palette is not. 16 px floor, 18 px running text.
 - **Palette.** Daylight: wall #F1E9DA, ground #FBF6EC, ink #1F2A33, teal #0E6464 for the main button, cork #C9975E in a frame #6E4A2B, pin #D8362A; papers #FFF1A6, #FFC6BE, #BCE1F5, #CBEABD, #E2CFF5, #FFD7A3. Lamplight: wall #1A2129, ink #F7F0E3, amber #F2B84B, cork #7C5C3B.
-- **Tokens:** `scripts/palette.gd`; `tests/test_looks.gd` holds the limits in both looks. Six papers; two that touch in the answer never share one.
+- **Tokens:** `scripts/palette.gd`; `tests/test_looks.gd` holds the limits in both looks. Six papers; two that touch in the answer never share one (`tests/test_board.gd`).
 - Daylight and Lamplight: the same board on a pale wall or a dark one.
 - Nothing by color alone: papers are separated by dark edges, the chosen pin has a ring and its paper a heavier edge, a loose piece is hatched.
 
@@ -96,7 +96,7 @@ No account, ads or purchases. Paper, finished boards and settings stay on the de
 Coins, lives, stars to unlock, streaks, a clock, a daily that can be missed, drawing walls by hand.
 
 ## Known limits
-iPhone only on Apple; on tablets the page is a phone page. Undo starts empty after a restart. No generator in the app: 180 boards and no more. On a phone 320 points wide squares of the 7-wide boards are 42 points. VoiceOver and TalkBack: not tried; every square is a button with a name.
+Laying a square whose twin lies on another paper takes that square and its partner from the other paper without a word (Undo brings them back). A tap on the chosen paper removes a pair, also when the player only wanted to look. "Take all paper down" on a finished board cannot be undone. The sentence "You never have to guess" means that one answer follows from the pins; the later twenty boards of each size need looking ahead. iPhone only on Apple; on tablets the page is a phone page. Undo starts empty after a restart. No generator in the app: 180 boards and no more. On a phone 320 points wide squares of the 7-wide boards are 42 points, 40 with Larger text. VoiceOver and TalkBack: not tried; every square is a button with a name.
 
 ## Events for a later measurement
 Only the shared kit's allowlisted events are sent (app opens, sessions, active days). Useful later, not built: board finished, hint level used, size opened.

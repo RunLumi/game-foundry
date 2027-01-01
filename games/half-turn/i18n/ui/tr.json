@@ -61,7 +61,7 @@
  "Automatic": "Otomatik",
  "Daylight": "Gün ışığı",
  "Lamplight": "Lamba ışığı",
- "A piece has come away from its pin. Join it up, or tap it away.": "Bir parça raptiyesinden kopmuş. Birleştirin ya da dokunarak kaldırın.",
+ "A piece has come away from its pin. Join it up or remove it.": "Bir parça raptiyesinden kopmuş. Birleştirin ya da dokunarak kaldırın.",
  "Tap a pin first. Then tap the squares for its paper.": "Önce bir raptiyeye dokunun. Sonra kâğıdı için karelere dokunun.",
  "Squares left: %d.": "Kalan kare: %d.",
  "Row %d, column %d": "Satır %d, sütun %d",

@@ -61,7 +61,7 @@
  "Automatic": "Automaattinen",
  "Daylight": "Päivänvalo",
  "Lamplight": "Lampunvalo",
- "A piece has come away from its pin. Join it up, or tap it away.": "Pala on irronnut nastastaan. Liitä se takaisin tai poista se napauttamalla.",
+ "A piece has come away from its pin. Join it up or remove it.": "Pala on irronnut nastastaan. Liitä se takaisin tai poista se napauttamalla.",
  "Tap a pin first. Then tap the squares for its paper.": "Napauta ensin nastaa. Napauta sitten sen paperin ruutuja.",
  "Squares left: %d.": "Ruutuja jäljellä: %d.",
  "Row %d, column %d": "Rivi %d, sarake %d",

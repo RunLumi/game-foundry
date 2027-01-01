@@ -61,7 +61,7 @@
  "Automatic": "Otomatis",
  "Daylight": "Cahaya siang",
  "Lamplight": "Cahaya lampu",
- "A piece has come away from its pin. Join it up, or tap it away.": "Ada bagian yang terlepas dari pinnya. Sambungkan, atau ketuk untuk melepasnya.",
+ "A piece has come away from its pin. Join it up or remove it.": "Ada bagian yang terlepas dari pinnya. Sambungkan, atau ketuk untuk melepasnya.",
  "Tap a pin first. Then tap the squares for its paper.": "Ketuk pin dulu. Lalu ketuk kotak-kotak untuk kertasnya.",
  "Squares left: %d.": "Kotak tersisa: %d.",
  "Row %d, column %d": "Baris %d, kolom %d",

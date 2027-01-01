@@ -61,7 +61,7 @@
  "Automatic": "تلقائي",
  "Daylight": "ضوء النهار",
  "Lamplight": "ضوء المصباح",
- "A piece has come away from its pin. Join it up, or tap it away.": "انفصلت قطعة عن دبوسها. صِلها به، أو المسها لتزيلها.",
+ "A piece has come away from its pin. Join it up or remove it.": "انفصلت قطعة عن دبوسها. صِلها به، أو المسها لتزيلها.",
  "Tap a pin first. Then tap the squares for its paper.": "المس دبوسًا أولًا. ثم المس المربعات لورقته.",
  "Squares left: %d.": "المربعات المتبقية: %d.",
  "Row %d, column %d": "الصف %d، العمود %d",

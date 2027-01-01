@@ -61,7 +61,7 @@
  "Automatic": "Авто",
  "Daylight": "Денне світло",
  "Lamplight": "Світло лампи",
- "A piece has come away from its pin. Join it up, or tap it away.": "Шматок відірвався від своєї шпильки. З’єднайте його або приберіть дотиком.",
+ "A piece has come away from its pin. Join it up or remove it.": "Шматок відірвався від своєї шпильки. З’єднайте його або приберіть дотиком.",
  "Tap a pin first. Then tap the squares for its paper.": "Спершу торкніться шпильки. Потім клітинок для її аркуша.",
  "Squares left: %d.": "Лишилося клітинок: %d.",
  "Row %d, column %d": "Рядок %d, стовпець %d",

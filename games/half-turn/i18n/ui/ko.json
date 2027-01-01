@@ -61,7 +61,7 @@
  "Automatic": "자동",
  "Daylight": "햇빛",
  "Lamplight": "등불",
- "A piece has come away from its pin. Join it up, or tap it away.": "핀에서 떨어진 조각이 있어요. 이어 주거나 눌러서 떼어 내세요.",
+ "A piece has come away from its pin. Join it up or remove it.": "핀에서 떨어진 조각이 있어요. 이어 주거나 눌러서 떼어 내세요.",
  "Tap a pin first. Then tap the squares for its paper.": "먼저 핀을 누르세요. 그다음 그 종이가 될 칸을 누르세요.",
  "Squares left: %d.": "남은 칸: %d.",
  "Row %d, column %d": "%d행, %d열",

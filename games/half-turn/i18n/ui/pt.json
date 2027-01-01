@@ -61,7 +61,7 @@
  "Automatic": "Automático",
  "Daylight": "Luz do dia",
  "Lamplight": "Luz do candeeiro",
- "A piece has come away from its pin. Join it up, or tap it away.": "Um pedaço soltou-se do seu pionés. Liga-o de novo, ou toca para o tirar.",
+ "A piece has come away from its pin. Join it up or remove it.": "Um pedaço soltou-se do seu pionés. Liga-o de novo, ou toca para o tirar.",
  "Tap a pin first. Then tap the squares for its paper.": "Toca primeiro num pionés. Depois toca nas casas para o seu papel.",
  "Squares left: %d.": "Casas por cobrir: %d.",
  "Row %d, column %d": "Linha %d, coluna %d",

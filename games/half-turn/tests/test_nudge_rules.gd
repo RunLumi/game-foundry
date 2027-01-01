@@ -1,16 +1,16 @@
 extends SceneTree
 ## Nudges (scripts/nudges.gd, scripts/foundry/nudge_scheduler.gd): the two banks (OPEN_ROUND and
 ## NEXT_ROUND) hold at least 20 hand-written lines each with no banned phrase, emoji, "wrong" or
-## exclamation mark, with every part of the house filled in; only an earned state offers one; the scheduler
+## exclamation mark, with every part of the boards filled in; only an earned state offers one; the scheduler
 ## keeps its rules over a simulated 30-day run (consent on, one try each day, sessions in between): never
 ## more than 1 a day and 3 in any 7 days, no line twice within 30 days, nothing during a session, nothing
 ## without consent, and quiet hours respected. Prints checks=N failures=M; exits 1 on any failure.
 
 const Nudges = preload("res://scripts/nudges.gd")
 const Scheduler = preload("res://scripts/foundry/nudge_scheduler.gd")
-const Rooms = preload("res://scripts/rooms.gd")
+const Boards = preload("res://scripts/boards.gd")
 
-const TITLE := "Kitchen 12"
+const TITLE := "Postcards 12"
 const DAYS := 30
 
 var checks := 0
@@ -50,7 +50,7 @@ func test_banks() -> void:
 	for line in Nudges.OPEN_ROUND + Nudges.NEXT_ROUND:
 		expect(not String(line).to_lower().contains("wrong"), "no nudge line uses the word wrong: %s" % line)
 		expect(not String(line).contains("!"), "no nudge line has an exclamation mark: %s" % line)
-		for name_ in Rooms.PARTS:
+		for name_ in Boards.PARTS:
 			var filled := String(line).replace("{context}", name_ + " 12")
 			expect(Scheduler.validate_line(filled).is_empty() and not filled.contains("{"), "the line reads with a title: %s" % filled)
 
@@ -64,6 +64,10 @@ func test_earned() -> void:
 	expect(next.get("type") == "next_round" and next.get("bank") == Nudges.NEXT_ROUND, "finished rounds and none begun earn the next-round nudge")
 	expect(next.get("context") == TITLE, "the next-round nudge carries the title")
 	expect(Nudges.earned(true, TITLE, 6).get("type") == "open_round", "a begun round comes before the next one")
+	expect(Nudges.earned(false, TITLE, Boards.count() - 1).get("type") == "next_round", "with one board left there is a next one to speak of")
+	expect(Nudges.earned(false, TITLE, Boards.count()).is_empty() and Nudges.earned(false, TITLE, Boards.count() + 5).is_empty(), "when every board is done there is no next board, and no nudge about one")
+	expect(Nudges.earned(true, TITLE, Boards.count()).get("type") == "open_round", "a board begun again still earns its own")
+	expect(not Nudges.new().offer(false, TITLE, Boards.count(), 10)["scheduled"], "offer: nothing is scheduled when every board is done")
 
 
 func test_offer() -> void:

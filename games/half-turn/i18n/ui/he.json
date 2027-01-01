@@ -61,7 +61,7 @@
  "Automatic": "אוטומטי",
  "Daylight": "אור יום",
  "Lamplight": "אור מנורה",
- "A piece has come away from its pin. Join it up, or tap it away.": "חתיכה התנתקה מהנעץ שלה. חברו אותה, או הקישו כדי להסיר אותה.",
+ "A piece has come away from its pin. Join it up or remove it.": "חתיכה התנתקה מהנעץ שלה. חברו אותה, או הקישו כדי להסיר אותה.",
  "Tap a pin first. Then tap the squares for its paper.": "קודם הקישו על נעץ. אחר כך הקישו על המשבצות של הנייר שלו.",
  "Squares left: %d.": "משבצות שנותרו: %d.",
  "Row %d, column %d": "שורה %d, עמודה %d",

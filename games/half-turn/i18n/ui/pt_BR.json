@@ -1,6 +1,6 @@
 {
  "Tickets": "Bilhetes",
- "Postcards": "Cartões-postais",
+ "Postcards": "Postais",
  "Letters": "Cartas",
  "Posters": "Cartazes",
  "Maps": "Mapas",
@@ -61,7 +61,7 @@
  "Automatic": "Automático",
  "Daylight": "Luz do dia",
  "Lamplight": "Luz de abajur",
- "A piece has come away from its pin. Join it up, or tap it away.": "Um pedaço se soltou da sua tachinha. Junte-o de novo, ou toque para tirá-lo.",
+ "A piece has come away from its pin. Join it up or remove it.": "Um pedaço se soltou da sua tachinha. Junte-o de novo, ou toque para tirá-lo.",
  "Tap a pin first. Then tap the squares for its paper.": "Toque primeiro em uma tachinha. Depois toque nos quadrados para o papel dela.",
  "Squares left: %d.": "Quadrados restantes: %d.",
  "Row %d, column %d": "Linha %d, coluna %d",

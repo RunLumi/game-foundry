@@ -36,11 +36,11 @@ static func build(host) -> void:
 	host.scroll.resized.connect(host._fit_page)
 	host.header_row = _header(host)
 	host.page.add_child(host.header_row)
+	host.page.add_child(_sentence(host))  # what the board wants is said above it, where the eye starts
 	host.board_view = BoardView.new()
 	host.board_view.pal = pal
 	host.board_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	host.page.add_child(host.board_view)
-	host.page.add_child(_sentence(host))
 	host.tool_row = _tools(host)
 	host.page.add_child(host.tool_row)
 	host.fx_layer = _layer(host, 90)

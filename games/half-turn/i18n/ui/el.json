@@ -61,7 +61,7 @@
  "Automatic": "Αυτόματα",
  "Daylight": "Φως ημέρας",
  "Lamplight": "Φως λάμπας",
- "A piece has come away from its pin. Join it up, or tap it away.": "Ένα κομμάτι ξεκόλλησε από την πινέζα του. Ένωσέ το ή άγγιξέ το για να φύγει.",
+ "A piece has come away from its pin. Join it up or remove it.": "Ένα κομμάτι ξεκόλλησε από την πινέζα του. Ένωσέ το ή άγγιξέ το για να φύγει.",
  "Tap a pin first. Then tap the squares for its paper.": "Άγγιξε πρώτα μια πινέζα. Μετά άγγιξε τα τετράγωνα για το χαρτί της.",
  "Squares left: %d.": "Τετράγωνα που μένουν: %d.",
  "Row %d, column %d": "Γραμμή %d, στήλη %d",

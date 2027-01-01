@@ -61,7 +61,7 @@
  "Automatic": "Automatisk",
  "Daylight": "Dagslys",
  "Lamplight": "Lampelys",
- "A piece has come away from its pin. Join it up, or tap it away.": "Et stykke har sluppet sin nål. Sæt det sammen igen, eller tryk det væk.",
+ "A piece has come away from its pin. Join it up or remove it.": "Et stykke har sluppet sin nål. Sæt det sammen igen, eller tryk det væk.",
  "Tap a pin first. Then tap the squares for its paper.": "Tryk først på en nål. Tryk så på felterne til dens seddel.",
  "Squares left: %d.": "Felter tilbage: %d.",
  "Row %d, column %d": "Række %d, kolonne %d",

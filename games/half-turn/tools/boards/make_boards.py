@@ -8,18 +8,22 @@ Coordinates: a pin sits at half-square position (px, py); the centre of square
 (x, y) is (2x+1, 2y+1). The twin of square (x, y) about a pin is (px-1-x, py-1-y).
 
 How puzzles are made: a random partition of the board into half-turn-symmetric,
-connected regions is grown, one pin per region. Only the pins are kept. The
-exhaustive solver then counts solutions up to 2; a puzzle is kept only with
-exactly 1. Boring boards are dropped (over 25 % single-square regions, fewer than
-two kinds of pin position, region count outside area/6..area/3, no region of 6+
-squares from 6x6 on), and so is any board equal to an earlier one after turning
-or mirroring.
+connected regions ("papers") is grown, one pin per region, centre pins preferred.
+Only the pins are kept. The exhaustive solver then counts solutions up to 2; a
+puzzle is kept only with exactly 1. Thin boards are dropped: at least half of the
+squares must be free (not under a pin) at the start, at most 35 % of the papers
+may be only their pin squares, at most 25 % single squares, pins from area/6 to
+area/4.5, a paper of 6+ squares from 6x6 on, and a minimum number of taps
+(free squares / 2). A board equal to an earlier one after turning or mirroring
+is dropped too.
 
-How puzzles are ordered: difficulty is (squares still undecided after the
-propagation-only pass, search nodes of the solver, squares undecided before any
-chain of deductions, number of pins). Each part of 30 takes about 10 boards that
-propagation solves alone and 20 that need look-ahead, spread evenly over the
-range found, sorted easiest first. The first three 5x5 boards have at most 6 pins.
+How puzzles are ordered: the first key is the number of squares still empty when
+the game's own simple rule stalls (an empty square that exactly one pin can take
+is laid with its twin; no connectivity reasoning). Ties go to the stronger
+measures: squares undecided after propagation with connectivity, search nodes,
+squares undecided before any deduction, number of pins. Each part of 30 takes 10
+boards that the simple rule solves alone and 20 that it does not, spread evenly
+over the range found, sorted easiest first.
 """
 import json
 import os
@@ -32,7 +36,10 @@ PER_PART = 30
 EASY_PER_PART = 10      # boards per part that propagation solves alone
 SEED = 20270101
 NODE_CAP = 400          # boards needing more search nodes than this are dropped
-POOL_EASY, POOL_HARD, MAX_TRIES = 60, 120, 60000
+POOL_EASY, POOL_HARD, MAX_TRIES = 40, 80, 600000
+MIN_TAPS = {(5, 5): 5, (6, 6): 8, (6, 7): 9, (7, 7): 11, (7, 8): 13, (7, 9): 14}
+PIN_WEIGHTS = (3, 2, 1)                     # centre, edge, corner
+TARGETS = (5, 6, 7, 8, 9, 10, 12, 14)       # paper sizes the grower aims for
 OUT = os.path.join("data", "boards.json")
 
 
@@ -49,8 +56,8 @@ def twin_of(w, h, px, py, c):
 
 
 def bounds(w, h):
-    """Allowed number of regions: about area/6 to area/3."""
-    return -(-w * h // 6), w * h // 3
+    """Allowed number of pins: about area/6 to area/4.5."""
+    return w * h // 6, -(-w * h * 2 // 9)
 
 
 def canon(w, h, pins):
@@ -93,13 +100,14 @@ class Solver:
             P.append(m)
         return P
 
-    def propagate(self, P, done):
+    def propagate(self, P, done, conn=True):
         """Deduce until nothing changes. Returns the mask of squares with 2+
-        candidates, or -1 if some square has none. done[i] = squares handled."""
+        candidates, or -1 if some square has none. done[i] = squares handled.
+        conn=False is the game's simple rule: no connectivity reasoning."""
         w, twin = self.w, self.twin
         while True:
             changed = False
-            for i, m in enumerate(P):       # keep only squares connected to the pin
+            for i, m in enumerate(P if conn else ()):   # keep squares connected to the pin
                 f = self.core[i]
                 if f & ~m:
                     return -1
@@ -133,7 +141,10 @@ class Solver:
 
     def solve(self, cap=NODE_CAP):
         """Returns (solutions found up to 2, first solution, undecided after
-        propagation, search nodes, undecided before propagation)."""
+        propagation, search nodes, undecided before propagation, squares
+        left empty by the simple rule)."""
+        P = self.start()
+        simple = self.propagate(P, [0] * len(P), conn=False).bit_count()
         P = self.start()
         ones = twos = 0
         for m in P:
@@ -145,7 +156,7 @@ class Solver:
         self.cap, self.nodes, self.sols = cap, 0, []
         self._search(P, done, left)
         return len(self.sols), (self.sols[0] if self.sols else None), \
-            (left.bit_count() if left >= 0 else -1), self.nodes, before
+            (left.bit_count() if left >= 0 else -1), self.nodes, before, simple
 
     def _search(self, P, done, left):
         self.nodes += 1
@@ -180,10 +191,17 @@ class Solver:
         return ["".join(chr(97 + own[y * self.w + x]) for x in range(self.w)) for y in range(h)]
 
 
+def shape(w, h, pins, sizes):
+    """(free squares, papers that are only their pin squares, single squares)."""
+    cores = [len(core(w, px, py)) for px, py in pins]
+    return (w * h - sum(cores), sum(c == s for c, s in zip(cores, sizes)), sizes.count(1))
+
+
 def interesting(w, h, pins, sizes):
     lo, hi = bounds(w, h)
-    kinds = {(px % 2, py % 2) != (1, 1) and (px % 2 + py % 2 or 2) for px, py in pins}
-    return (lo <= len(pins) <= hi and 4 * sizes.count(1) <= len(sizes) and len(kinds) >= 2
+    free, pin_only, singles = shape(w, h, pins, sizes)
+    return (lo <= len(pins) <= hi and 2 * free >= w * h and free // 2 >= MIN_TAPS[w, h]
+            and 100 * pin_only <= 35 * len(pins) and 4 * singles <= len(pins)
             and (w * h < 36 or max(sizes) >= 6))
 
 
@@ -200,12 +218,12 @@ def random_pins(w, h, rng):
         opts = [(2 * x + dx, 2 * y + dy) for dx in (0, 1, 2) for dy in (0, 1, 2)
                 if 1 <= 2 * x + dx <= 2 * w - 1 and 1 <= 2 * y + dy <= 2 * h - 1
                 and all(owner[d] < 0 for d in core(w, 2 * x + dx, 2 * y + dy))]
-        px, py = rng.choice(opts)
+        px, py = rng.choices(opts, [PIN_WEIGHTS[(p % 2 == 0) + (q % 2 == 0)] for p, q in opts])[0]
         i, cells = len(pins), core(w, px, py)
         pins.append((px, py))
         for d in cells:
             owner[d] = i
-        target = rng.choice((2, 3, 4, 4, 5, 6, 6, 7, 8, 9, 10, 12))
+        target = rng.choice(TARGETS)
         while len(cells) < target:          # add a free square and its free twin
             front = []
             for d in cells:
@@ -230,7 +248,7 @@ def spread(items, k):
     return [items[round(i * (len(items) - 1) / (k - 1))] for i in range(k)] if k > 1 else items[:1]
 
 
-def build_part(w, h, rng, lead):
+def build_part(w, h, rng):
     """Collect unique boards for one size and pick 30, easiest first."""
     seen, easy, hard, tries = set(), [], [], 0
     while (len(easy) < POOL_EASY or len(hard) < POOL_HARD) and tries < MAX_TRIES:
@@ -239,29 +257,27 @@ def build_part(w, h, rng, lead):
         if pins is None or canon(w, h, pins) in seen:
             continue
         s = Solver(w, h, pins)
-        count, sol, left, nodes, before = s.solve()
+        count, sol, left, nodes, before, simple = s.solve()
         if count != 1 or nodes > NODE_CAP:
             continue
-        pool = hard if left else easy
-        if len(pool) < (POOL_HARD if left else POOL_EASY):
+        pool = hard if simple else easy
+        if len(pool) < (POOL_HARD if simple else POOL_EASY):
             seen.add(canon(w, h, pins))
-            pool.append((left, nodes, before, len(pins), pins, s.rows(sol, h)))
+            pool.append((simple, left, nodes, before, len(pins), pins, s.rows(sol, h)))
     easy.sort()
     hard.sort()
     n_easy = max(min(EASY_PER_PART, len(easy)), PER_PART - len(hard))
-    first = [e for e in easy if e[3] <= 6][:lead]       # few pins, most decided at once
-    rest = [e for e in easy if e not in first and (not first or e > first[-1])]
-    chosen = first + spread(rest, n_easy - len(first)) + spread(hard, PER_PART - n_easy)
+    chosen = easy[:3] + spread(easy[3:], n_easy - 3) + spread(hard, PER_PART - n_easy)
     print(f"  {w}x{h}: tries {tries}, pool easy {len(easy)} hard {len(hard)}, chosen {len(chosen)}")
-    return [{"w": w, "h": h, "pins": [list(p) for p in c[4]], "answer": c[5]} for c in sorted(chosen)]
+    return [{"w": w, "h": h, "pins": [list(p) for p in c[5]], "answer": c[6]} for c in sorted(chosen)]
 
 
 def generate():
     t0 = time.time()
     rng = random.Random(SEED)
     boards = []
-    for k, (w, h) in enumerate(SIZES):
-        boards += build_part(w, h, rng, 3 if k == 0 else 0)
+    for w, h in SIZES:
+        boards += build_part(w, h, rng)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("[\n" + ",\n".join(json.dumps(b, separators=(",", ":")) for b in boards) + "\n]\n")
@@ -300,6 +316,30 @@ def answer_errors(b):
     return err
 
 
+def first_board_errors(b):
+    """Board 1: 3+ pins need more squares, and each of those has an empty square
+    next to its pin squares that it can take at the start."""
+    w, h, pins = b["w"], b["h"], [tuple(p) for p in b["pins"]]
+    under = {c: i for i, (px, py) in enumerate(pins) for c in core(w, px, py)}
+    need = 0
+    for i, (px, py) in enumerate(pins):
+        mine = core(w, px, py)
+        if sum(r.count(chr(97 + i)) for r in b["answer"]) == len(mine):
+            continue
+        need += 1
+        near = {e for c in mine for e in (c - w, c + w, c - 1 if c % w else -1,
+                                          c + 1 if c % w != w - 1 else -1) if 0 <= e < w * h}
+        if not any(e not in under and twin_of(w, h, px, py, e) >= 0
+                   and twin_of(w, h, px, py, e) not in under for e in near):
+            return [f"#1: pin {i} has no square to take next to it"]
+    return [] if need >= 3 else [f"#1: only {need} pins need more squares"]
+
+
+def median(v):
+    v = sorted(v)
+    return (v[(len(v) - 1) // 2] + v[len(v) // 2]) / 2
+
+
 def check():
     t0 = time.time()
     with open(OUT, encoding="utf-8") as f:
@@ -308,7 +348,7 @@ def check():
     bad = []
     if len(boards) != PER_PART * len(SIZES) or len(text.splitlines()) != len(boards) + 2:
         bad.append(f"count or line layout: {len(boards)} boards, {len(text.splitlines())} lines")
-    seen, kinds, all_sizes = set(), [0, 0, 0], []
+    seen, kinds, papers, bare = set(), [0, 0, 0], 0, 0
     for k, (w, h) in enumerate(SIZES):
         part, keys, stats = boards[k * PER_PART:(k + 1) * PER_PART], [], []
         for n, b in enumerate(part):
@@ -319,7 +359,7 @@ def check():
             bad += [f"{name}: {e}" for e in answer_errors(b)]
             pins = [tuple(p) for p in b["pins"]]
             s = Solver(w, h, pins)
-            count, sol, left, nodes, before = s.solve(cap=10 ** 7)
+            count, sol, left, nodes, before, simple = s.solve(cap=10 ** 7)
             if count != 1 or s.rows(sol, h) != b["answer"]:
                 bad.append(f"{name}: {count} solutions or answer differs")
             key = (w, h, canon(w, h, pins))
@@ -327,27 +367,35 @@ def check():
                 bad.append(f"{name}: repeats an earlier board")
             seen.add(key)
             sizes = [sum(r.count(chr(97 + i)) for r in b["answer"]) for i in range(len(pins))]
+            free, pin_only, singles = shape(w, h, pins, sizes)
             if not interesting(w, h, pins, sizes):
-                bad.append(f"{name}: boring (pins {len(pins)}, region sizes {sorted(sizes)})")
+                bad.append(f"{name}: thin (pins {len(pins)}, free {free}, pin-only {pin_only}, "
+                           f"region sizes {sorted(sizes)})")
+            if n < EASY_PER_PART and simple:
+                bad.append(f"{name}: in the first ten but the simple rule leaves {simple} empty")
             for px, py in pins:
-                kinds[2 if px % 2 == py % 2 == 0 else 0 if px % 2 == py % 2 else 1] += 1
-            all_sizes += sizes
-            keys.append((left, nodes, before, len(pins)))
-            stats.append((len(pins), left, nodes, before, sizes.count(1), max(sizes)))
+                kinds[(px % 2 == 0) + (py % 2 == 0)] += 1
+            papers += len(pins)
+            bare += pin_only
+            keys.append((simple, left, nodes, before, len(pins)))
+            stats.append((len(pins), 100 * free / (w * h), free // 2, 100 * pin_only / len(pins),
+                          simple, left, nodes, max(sizes)))
         if keys != sorted(keys):
             bad.append(f"part {w}x{h}: not ordered easiest first")
-        col = list(zip(*stats))
-        print(f"{w}x{h}: {len(part)} boards | pins {min(col[0])}-{max(col[0])} | undecided after "
-              f"propagation {min(col[1])}-{max(col[1])} ({col[1].count(0)} solved by propagation) | "
-              f"nodes {min(col[2])}-{max(col[2])} | single-square regions max {max(col[4])} | "
-              f"largest region {min(col[5])}-{max(col[5])}")
-        if k == 0:
-            print("  first three 5x5 (pins, undecided after, nodes, undecided before):",
-                  [s[:4] for s in stats[:3]])
-    print(f"pins: {kinds[0]} centre, {kinds[1]} edge, {kinds[2]} corner | regions {len(all_sizes)}, "
-          f"single squares {all_sizes.count(1)} | check took {time.time() - t0:.1f} s")
-    print("\n".join(bad) if bad else f"OK: {len(boards)} boards, all rules hold, each has one solution, "
-          "no repeats under turning or mirroring")
+        c = list(zip(*stats))
+        print(f"{w}x{h}: {len(part)} boards | pins {min(c[0])}-{max(c[0])} | free share min "
+              f"{min(c[1]):.0f} % median {median(c[1]):.0f} % | taps {min(c[2])}/{median(c[2]):g}/"
+              f"{max(c[2])} (min/median/max) | pin-only papers max {max(c[3]):.0f} % | simple rule "
+              f"solves {c[4].count(0)}, leaves up to {max(c[4])} | undecided after propagation "
+              f"{min(c[5])}-{max(c[5])} | nodes {min(c[6])}-{max(c[6])} | largest paper "
+              f"{min(c[7])}-{max(c[7])}")
+    bad += first_board_errors(boards[0])
+    if 0 in kinds:
+        bad.append("a kind of pin position is missing from the set")
+    print(f"pins: {kinds[0]} centre, {kinds[1]} edge, {kinds[2]} corner | papers {papers}, only pin "
+          f"squares {bare} ({100 * bare / papers:.0f} %) | check took {time.time() - t0:.1f} s")
+    print("\n".join(bad) if bad else f"OK: {len(boards)} boards, all rules and limits hold, each has "
+          "one solution, no repeats under turning or mirroring")
     return 1 if bad else 0
 
 

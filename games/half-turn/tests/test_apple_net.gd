@@ -57,7 +57,7 @@ func _client() -> Node:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
 	var t: Node = Telemetry.new()
 	root.add_child(t)
-	t.core = Core.new({"endpoint": "https://statistics.example.test", "key": KEY, "kid": "v1", "app": "com.streamentry.wakethecat", "environment": "development",
+	t.core = Core.new({"endpoint": "https://statistics.example.test", "key": KEY, "kid": "v1", "app": "com.streamentry.halfturn", "environment": "development",
 		"platform": "ios", "version": "1.1.0", "os": "18.0", "device": "mobile", "locale": "en"}, Store.new(), {"now_ms": _now})
 	if t._flush_timer == null:
 		t._flush_timer = Timer.new()

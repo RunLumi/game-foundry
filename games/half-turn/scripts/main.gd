@@ -230,9 +230,13 @@ func on_square(at: Vector2i) -> void:
 
 ## A finger goes down on a square and moves on: the paper under it is chosen.
 func on_stroke_began(at: Vector2i) -> void:
-	if not solved and own.has(at) and own[at] != chosen:
+	if solved:
+		return
+	if own.has(at) and own[at] != chosen:
 		chosen = own[at]
 		_say("")
+	elif not own.has(at) and chosen < 0:
+		_say("nopin")
 
 
 ## The finger has come to this square.
@@ -260,10 +264,11 @@ func _say(what: String) -> void:
 	render(false)
 
 
-func _change(next: Dictionary, at: Vector2i) -> void:
+## `was`: the pin that was chosen before this step, when the step itself chose another.
+func _change(next: Dictionary, at: Vector2i, was: int = -2) -> void:
 	if next == own:
 		return
-	past.append([own, chosen])
+	past.append([own, chosen if was == -2 else was])
 	if past.size() > PAST:
 		past.pop_front()
 	_set_own(next, at)
@@ -279,9 +284,11 @@ func _set_own(next: Dictionary, at := Vector2i(-1, -1)) -> void:
 		chosen = -1
 		_finish()
 	elif astray.size() > before:
-		Feedback.play("error", self)
+		Feedback.play("tap", self)  # a piece came away: allowed while working, so no sound of a mistake
 	else:
 		Feedback.play("place", self)
+	if own.size() == board["home"].size():
+		data["helped"].erase(str(index))  # a bare board is a fresh start
 	persist()
 	render(true, at)
 
@@ -315,8 +322,9 @@ func on_hint() -> void:
 		if now["do"] == "take":
 			_change(Board.without(board, own, now["at"]), now["at"])
 		else:
+			var was := chosen
 			chosen = now["pin"]
-			_change(Board.with(board, own, now["pin"], now["at"]), now["at"])
+			_change(Board.with(board, own, now["pin"], now["at"]), now["at"], was)
 		return
 	Feedback.play("tap", self)
 	hint = now
@@ -389,6 +397,10 @@ func render(moving: bool = true, from := Vector2i(-1, -1)) -> void:
 
 func _ring() -> Dictionary:
 	if hint.is_empty():
+		# The first boards show one pin and one square that go together, until something is laid.
+		if index < Boards.FIRST.size() and not solved and said == "" and own.size() == board["home"].size():
+			var start := Board.advice(board, own)
+			return {"at": start["at"], "pin": start["pin"]} if chosen < 0 else {"at": start["at"]} if chosen == start["pin"] else {}
 		return {}
 	var out := {"at": hint["at"]}
 	if said in ["only", "pin"]:

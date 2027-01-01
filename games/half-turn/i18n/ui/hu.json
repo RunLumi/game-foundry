@@ -61,7 +61,7 @@
  "Automatic": "Automatikus",
  "Daylight": "Nappali fény",
  "Lamplight": "Lámpafény",
- "A piece has come away from its pin. Join it up, or tap it away.": "Egy darab elvált a rajzszögétől. Kösd össze, vagy koppintással vedd le.",
+ "A piece has come away from its pin. Join it up or remove it.": "Egy darab elvált a rajzszögétől. Kösd össze, vagy koppintással vedd le.",
  "Tap a pin first. Then tap the squares for its paper.": "Előbb koppints egy rajzszögre. Aztán a papírja mezőire.",
  "Squares left: %d.": "Hátralévő mezők: %d.",
  "Row %d, column %d": "%d. sor, %d. oszlop",

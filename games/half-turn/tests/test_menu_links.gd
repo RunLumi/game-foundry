@@ -1,15 +1,17 @@
 extends SceneTree
-## The menu (scripts/sheets.gd, rooms_sheet.gd): it holds every control of this game and exactly one
-## ReduceMotionToggle; every room can be opened from the house; the store links open the privacy policy and support;
-## the look switches keep the room; Android's Back steps back one sheet at a time. No test run may open a browser:
+## The menu (scripts/sheets.gd, boards_sheet.gd): it holds every control of this game and exactly one
+## ReduceMotionToggle; every board can be opened from the list of all boards; the store links open the privacy policy and support;
+## the look switches keep the board; Android's Back steps back one sheet at a time. No test run may open a browser:
 ## the link opener is replaced here, and sheets.gd calls OS.shell_open only behind a "headless" guard.
 
 const Save = preload("res://scripts/save.gd")
+const Board = preload("res://scripts/board.gd")
+const Boards = preload("res://scripts/boards.gd")
 const Palette = preload("res://scripts/palette.gd")
 const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
 
-const REQUIRED := ["RoomsButton", "ReduceMotionToggle",
+const REQUIRED := ["BoardsButton", "ReduceMotionToggle",
 	"FeedbackSoundToggle", "FeedbackVibrationToggle", "DisplayLargeTextToggle", "DisplayHighContrastToggle",
 	"Look_auto", "Look_day", "Look_dusk", "LanguageButton", "BackupCopy", "BackupRestore", "PrivacyButton",
 	"SupportButton", "CloseButton"]
@@ -98,7 +100,7 @@ func _run() -> void:
 	test_browser_guard()
 	expect(Palette.PRIVACY_URL == "https://runlumi.app/games/privacy/", "the privacy policy is the games' page")
 	expect(Palette.SUPPORT_URL == "https://runlumi.app/games/about/", "support is the page with our address")
-	await test_rooms(scene)
+	await test_boards(scene)
 	await test_look_keeps_game(scene)
 	_capture(scene)  # a look change builds a new Sheets
 	await test_back(scene)
@@ -110,31 +112,45 @@ func _run() -> void:
 	quit(1 if failures > 0 else 0)
 
 
-## The house: every part and room can be opened, whatever is done.
-func test_rooms(scene: Node) -> void:
+## All boards: every part and board can be opened, whatever is done.
+func test_boards(scene: Node) -> void:
 	scene.qa_mode("mid")
 	scene.sheets.open_menu()
 	await _frames(3)
-	_press(_menu(scene), "RoomsButton")
+	_press(_menu(scene), "BoardsButton")
 	await _frames(3)
-	expect(scene.sheets.open_name == "RoomsSheet", "the menu leads to the house")
+	expect(scene.sheets.open_name == "BoardsSheet", "the menu leads to all boards")
 	for p in 6:
 		_press(scene.sheet_layer, "Part_%d" % p)
 		await _frames(2)
-		expect(scene.sheet_layer.find_child("RoomGrid", true, false).get_child_count() == 30, "part %d has thirty rooms" % p)
+		expect(scene.sheet_layer.find_child("BoardGrid", true, false).get_child_count() == 30, "part %d has thirty boards" % p)
 		for k in 30:
-			expect(not (scene.sheet_layer.find_child("Room_%d" % (p * 30 + k), true, false) as Button).disabled, "room %d is open" % (p * 30 + k))
+			expect(not (scene.sheet_layer.find_child("Board_%d" % (p * 30 + k), true, false) as Button).disabled, "board %d is open" % (p * 30 + k))
+	var left: int = scene.index
+	var paper: Dictionary = scene.own.duplicate()
 	var before: Dictionary = scene.data["boards"].duplicate(true)
-	_press(scene.sheet_layer, "Room_170")
+	expect(before.has(str(left)) and paper.size() > scene.board["home"].size(), "paper lies on the board that is open")
+	_press(scene.sheet_layer, "Board_170")
 	await _frames(3)
-	expect(scene.index == 170 and scene.sheet_layer.get_child_count() == 0, "a room opens and the sheet goes")
-	expect(scene.data["boards"] == before, "the room that was left keeps its mirrors")
+	expect(scene.index == 170 and scene.sheet_layer.get_child_count() == 0, "a board opens and the sheet goes")
+	expect(scene.own == scene.board["home"] and scene.chosen == -1, "bare, with no pin chosen")
+	# The save lists a board's squares in the order they were laid, so compare what lies there, not the lists.
+	expect(scene.data["boards"].keys() == before.keys(), "the boards with paper on them are the same")
+	var was: Dictionary = Boards.all()[left]
+	expect(Board.clean(was, Save.unpack(was, scene.data["boards"].get(str(left)))) == paper, "the board that was left keeps its paper")
+	scene.sheets.open_boards()
+	await _frames(3)
+	_press(scene.sheet_layer, "Part_%d" % Boards.part_of(left))
+	await _frames(3)
+	_press(scene.sheet_layer, "Board_%d" % left)
+	await _frames(3)
+	expect(scene.index == left and scene.own == paper, "and shows it when it is opened again")
 
 
 func test_look_keeps_game(scene: Node) -> void:
 	scene.qa_mode("mid")
 	await _frames(2)
-	var now := str([scene.index, scene.mirrors])
+	var now := str([scene.index, scene.own])
 	scene.sheets.open_menu()
 	await _frames(3)
 	for look in ["dusk", "day"]:
@@ -143,7 +159,7 @@ func test_look_keeps_game(scene: Node) -> void:
 		var pal: Dictionary = Palette.DUSK if look == "dusk" else Palette.DAY
 		expect(scene.data["look"] == look and scene.pal == pal, "Look_%s switches the look" % look)
 		expect((_menu(scene).find_child("Look_" + look, true, false) as Button).icon != null, "Look_%s is ticked" % look)
-		expect(str([scene.index, scene.mirrors]) == now, "%s keeps the room and its mirrors" % look)
+		expect(str([scene.index, scene.own]) == now, "%s keeps the board and its paper" % look)
 	scene.sheets.close_sheets()
 
 
@@ -166,7 +182,7 @@ func test_back(scene: Node) -> void:
 	expect(scene.sheets.back(), "Back from the menu is taken")
 	await _frames(3)
 	expect(scene.sheet_layer.get_child_count() == 0, "Back from the menu returns to the game")
-	for name in ["help", "rooms"]:
+	for name in ["help", "boards"]:
 		scene.qa_mode(name)
 		await _frames(3)
 		expect(scene.sheets.back(), "Back from the %s sheet is taken" % name)

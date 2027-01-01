@@ -61,7 +61,7 @@
  "Automatic": "अपने आप",
  "Daylight": "दिन की रोशनी",
  "Lamplight": "लैंप की रोशनी",
- "A piece has come away from its pin. Join it up, or tap it away.": "एक टुकड़ा अपनी पिन से अलग हो गया है। उसे जोड़ें, या टैप करके हटाएँ।",
+ "A piece has come away from its pin. Join it up or remove it.": "एक टुकड़ा अपनी पिन से अलग हो गया है। उसे जोड़ें, या टैप करके हटाएँ।",
  "Tap a pin first. Then tap the squares for its paper.": "पहले एक पिन टैप करें। फिर उसके काग़ज़ के खाने टैप करें।",
  "Squares left: %d.": "बचे हुए खाने: %d।",
  "Row %d, column %d": "पंक्ति %d, स्तंभ %d",

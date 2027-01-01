@@ -16,7 +16,8 @@ func check(ok: bool, label: String) -> void:
 
 
 func _initialize() -> void:
-	var presets := FileAccess.get_file_as_string("res://export_presets.cfg")
+	# A checkout on Windows may give the file CRLF line ends; the checks below name line ends as "\n".
+	var presets := FileAccess.get_file_as_string("res://export_presets.cfg").replace("\r\n", "\n")
 	var version: String = ProjectSettings.get_setting("application/config/version")
 	check(presets.contains("version/code=%d\n" % Main.RELEASE), "RELEASE rises with the Android build number")
 	check(presets.contains('application/version="%d"' % Main.RELEASE), "RELEASE rises with the iOS build number")
@@ -35,10 +36,10 @@ func _initialize() -> void:
 	check(profile.search(presets) != null, "the App Store profile is empty (TODO at release) or a real profile id")
 	if presets.contains('application/provisioning_profile_uuid_release=""'):
 		print("TODO at release: register the App Store profile and put its id in export_presets.cfg")
-	check(presets.contains('application/bundle_identifier="com.streamentry.wakethecat"'), "the iOS build is com.streamentry.wakethecat")
-	check(presets.contains('package/unique_name="com.streamentry.wakethecat"'), "the Android build is com.streamentry.wakethecat")
-	check(presets.contains('package/name="Wake the Cat"') and ProjectSettings.get_setting("application/config/name") == "Wake the Cat",
-		"the game is called Wake the Cat")
+	check(presets.contains('application/bundle_identifier="com.streamentry.halfturn"'), "the iOS build is com.streamentry.halfturn")
+	check(presets.contains('package/unique_name="com.streamentry.halfturn"'), "the Android build is com.streamentry.halfturn")
+	check(presets.contains('package/name="Half Turn"') and ProjectSettings.get_setting("application/config/name") == "Half Turn",
+		"the game is called Half Turn")
 	check(presets.contains("permissions/internet=true"), "Android may send the usage statistics")
 	check(presets.contains("permissions/vibrate=true"), "Android may play the haptics the game asks for")
 	check(presets.count('include_filter="telemetry.cfg"') == 2, "both store builds carry the statistics settings")

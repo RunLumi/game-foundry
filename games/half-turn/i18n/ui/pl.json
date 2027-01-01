@@ -61,7 +61,7 @@
  "Automatic": "Automatycznie",
  "Daylight": "Światło dzienne",
  "Lamplight": "Światło lampy",
- "A piece has come away from its pin. Join it up, or tap it away.": "Kawałek odłączył się od swojej pinezki. Połącz go albo zdejmij dotknięciem.",
+ "A piece has come away from its pin. Join it up or remove it.": "Kawałek odłączył się od swojej pinezki. Połącz go albo zdejmij dotknięciem.",
  "Tap a pin first. Then tap the squares for its paper.": "Najpierw dotknij pinezki. Potem dotykaj pól dla jej kartki.",
  "Squares left: %d.": "Pozostałe pola: %d.",
  "Row %d, column %d": "Rząd %d, kolumna %d",

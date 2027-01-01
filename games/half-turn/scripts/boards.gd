@@ -42,7 +42,8 @@ static func whole(raw: Dictionary) -> Dictionary:
 	return board
 
 
-## A paper for each pin, so that two that touch in the answer are never the same where that can be helped.
+## A paper for each pin, so that two that touch in the answer are never the same. Searched, not just taken in
+## order: six papers are always enough for a flat map, but the first free one is not always the right one.
 static func _tints(board: Dictionary) -> Array:
 	var n: int = board["pins"].size()
 	var touch: Array = []
@@ -58,17 +59,23 @@ static func _tints(board: Dictionary) -> Array:
 	var out: Array = []
 	out.resize(n)
 	out.fill(-1)
-	for pin in n:
-		var taken := {}
-		for other in touch[pin]:
-			taken[out[other]] = true
-		var pick := pin % Board.PAPERS
-		for k in Board.PAPERS:
-			if not taken.has((pin + k) % Board.PAPERS):
-				pick = (pin + k) % Board.PAPERS
-				break
-		out[pin] = pick
+	if not _tint_from(0, touch, out):
+		for pin in n:  # never seen; better two alike than none
+			out[pin] = pin % Board.PAPERS
 	return out
+
+
+static func _tint_from(pin: int, touch: Array, out: Array) -> bool:
+	if pin == out.size():
+		return true
+	for k in Board.PAPERS:
+		var pick := (pin + k) % Board.PAPERS
+		if touch[pin].keys().all(func(other: int) -> bool: return out[other] != pick):
+			out[pin] = pick
+			if _tint_from(pin + 1, touch, out):
+				return true
+	out[pin] = -1
+	return false
 
 
 static func count() -> int:

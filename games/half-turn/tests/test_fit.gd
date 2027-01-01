@@ -9,7 +9,7 @@ const Save = preload("res://scripts/save.gd")
 const I18n = preload("res://scripts/i18n.gd")
 
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896), Vector2i(430, 932), Vector2i(320, 568)]
-const STATES := ["first", "mid", "big", "nursery", "woken", "full", "spent", "row", "take", "done", "done1"]
+const STATES := ["first", "mid", "big", "chosen", "away", "nopin", "refused", "look", "why", "take", "done", "done1"]
 
 var checks := 0
 var failures := 0
@@ -69,12 +69,18 @@ func _check(size: Vector2i, state: String, large: bool) -> void:
 	var least := 44.0 if size.x >= 375 else 37.0  # the first iPhone SE and its like: 320 points
 	var page_h: float = app.margin.get_combined_minimum_size().y
 	expect(page_h <= vp.y + 0.5 and app.scroll.size.y + 0.5 >= page_h, "%s: the page fits (%.0f of %.0f)" % [label, page_h, vp.y])
-	for c in [app.room_view, app.sentence, app.title, app.place]:
+	for c in [app.board_view, app.sentence, app.title, app.place]:
 		expect(screen.encloses(c.get_global_rect()), "%s: %s is on the screen %s" % [label, c.name, str(c.get_global_rect())])
-	var v = app.room_view
-	expect(Rect2(Vector2.ZERO, v.size).grow(0.5).encloses(v.floor_rect().grow(v.WALL - 2.0)), "%s: the walls are inside (%s in %s)" % [label, str(v.floor_rect()), str(v.size)])
-	expect(v.buttons.size() == app.room["w"] * app.room["h"], "%s: every square is a button" % label)
-	var buttons: Array = ([app.rooms_btn, app.help_btn, app.menu_btn, app.hint_btn, app.undo_btn, app.clear_btn, app.next_btn] + v.buttons.values()).filter(func(b: Button) -> bool: return b.visible)
+	# From the top: the header, the sentence, the board, the tools.
+	var rows: Array = [app.header_row, app.sentence_row, app.board_view, app.tool_row]
+	expect(app.page.get_children() == rows, "%s: the page is the header, the sentence, the board, the tools" % label)
+	for k in range(1, rows.size()):
+		expect(rows[k - 1].get_global_rect().end.y <= rows[k].get_global_rect().position.y + 0.5, "%s: %s lies above %s" % [label, rows[k - 1].name, rows[k].name])
+	expect(app.sentence.get_global_rect().end.y <= app.board_view.get_global_rect().position.y + 0.5 and app.header_row.get_global_rect().end.y <= app.sentence.get_global_rect().position.y + 0.5, "%s: the sentence stands between the header and the board" % label)
+	var v = app.board_view
+	expect(Rect2(Vector2.ZERO, v.size).grow(0.5).encloses(v.cork_rect().grow(v.FRAME - 2.0)), "%s: the frame is inside (%s in %s)" % [label, str(v.cork_rect()), str(v.size)])
+	expect(v.buttons.size() == app.board["w"] * app.board["h"], "%s: every square is a button" % label)
+	var buttons: Array = ([app.boards_btn, app.help_btn, app.menu_btn, app.hint_btn, app.undo_btn, app.clear_btn, app.next_btn] + v.buttons.values()).filter(func(b: Button) -> bool: return b.visible)
 	expect(app.title.get_theme_font("font").get_string_size(app.title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, app.title.get_theme_font_size("font_size")).x <= app.title.size.x + 0.5, "%s: the title fits" % label)
 	for b in buttons:
 		var r: Rect2 = b.get_global_rect()
@@ -88,4 +94,4 @@ func _check(size: Vector2i, state: String, large: bool) -> void:
 	expect(l.get_theme_font_size("font_size") >= 16, "%s: the sentence is 16 px or more" % label)
 	var g: Button = app.next_btn
 	if g.visible:
-		expect(g.get_theme_font_size("font_size") >= 16 and g.get_theme_font("font").get_multiline_string_size(g.text, HORIZONTAL_ALIGNMENT_LEFT, g.size.x - 20.0, g.get_theme_font_size("font_size")).y <= g.size.y, "%s: Next room holds its words" % label)
+		expect(g.get_theme_font_size("font_size") >= 16 and g.get_theme_font("font").get_multiline_string_size(g.text, HORIZONTAL_ALIGNMENT_LEFT, g.size.x - 20.0, g.get_theme_font_size("font_size")).y <= g.size.y, "%s: Next board holds its words" % label)

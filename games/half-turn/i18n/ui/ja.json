@@ -61,7 +61,7 @@
  "Automatic": "自動",
  "Daylight": "昼の光",
  "Lamplight": "ランプの灯り",
- "A piece has come away from its pin. Join it up, or tap it away.": "ピンから離れた部分があります。つなぐか、タップして外しましょう。",
+ "A piece has come away from its pin. Join it up or remove it.": "ピンから離れた部分があります。つなぐか、タップして外しましょう。",
  "Tap a pin first. Then tap the squares for its paper.": "まずピンをタップ。次にその紙にするマスをタップします。",
  "Squares left: %d.": "残りのマス：%d。",
  "Row %d, column %d": "%d行目、%d列目",

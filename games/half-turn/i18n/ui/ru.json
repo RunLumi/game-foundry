@@ -61,7 +61,7 @@
  "Automatic": "Авто",
  "Daylight": "Дневной свет",
  "Lamplight": "Свет лампы",
- "A piece has come away from its pin. Join it up, or tap it away.": "Кусок оторвался от своей кнопки. Соедините его или уберите касанием.",
+ "A piece has come away from its pin. Join it up or remove it.": "Кусок оторвался от своей кнопки. Соедините его или уберите касанием.",
  "Tap a pin first. Then tap the squares for its paper.": "Сначала коснитесь кнопки. Затем касайтесь клеток для её листка.",
  "Squares left: %d.": "Осталось клеток: %d.",
  "Row %d, column %d": "Ряд %d, столбец %d",

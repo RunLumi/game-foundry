@@ -61,7 +61,7 @@
  "Automatic": "自動",
  "Daylight": "日光",
  "Lamplight": "燈光",
- "A piece has come away from its pin. Join it up, or tap it away.": "有一塊和圖釘分開了。把它連回去，或點一下拿掉。",
+ "A piece has come away from its pin. Join it up or remove it.": "有一塊和圖釘分開了。把它連回去，或點一下拿掉。",
  "Tap a pin first. Then tap the squares for its paper.": "先點一下圖釘。再點格子，鋪它的紙。",
  "Squares left: %d.": "剩餘格子：%d。",
  "Row %d, column %d": "第%d列，第%d欄",
