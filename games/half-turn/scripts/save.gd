@@ -12,7 +12,7 @@ const Display = preload("res://scripts/kit/display.gd")
 const PATH := "user://half_turn_v1.json"
 const NAME := "Half Turn"
 const VERSION := 1
-const MAX_BYTES := 200000
+const MAX_BYTES := 200000  # with all 180 boards covered a save or a backup has about 45,000
 
 
 ## `board`: the open one; `boards`: board -> the paper on it, see pack(); `done`: board -> 2 when done alone, 1 with
@@ -114,11 +114,12 @@ static func read() -> Dictionary:
 	return clean(json.data.get("state"))
 
 
-## The backup is plain JSON a person can read, with the sound and display settings.
+## The backup is plain JSON, with the sound and display settings. Without line breaks: with them the text of a
+## player who had done 133 boards was longer than restore() takes.
 static func backup(data: Dictionary) -> String:
 	return JSON.stringify({"game": NAME, "version": VERSION, "state": data,
 		"display": {"sound": Feedback.sound_on, "vibration": Feedback.haptics_on,
-			"larger_text": Display.large_text, "high_contrast": Display.high_contrast}}, "  ")
+			"larger_text": Display.large_text, "high_contrast": Display.high_contrast}})
 
 
 static func apply_display(text: String) -> void:

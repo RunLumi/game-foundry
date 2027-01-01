@@ -39,6 +39,7 @@ func _run() -> void:
 	test_pack()
 	test_round_trip()
 	test_backup_round_trip()
+	test_backup_of_every_board()
 	test_restore_refuses_others()
 	test_corrupt_file_is_fresh_start()
 	Save.write(Save.defaults())
@@ -203,6 +204,23 @@ func test_backup_round_trip() -> void:
 	Display.set_large_text(false)
 	Save.apply_display("{not json")
 	expect(Feedback.sound_on and not Display.large_text, "a backup without readable display settings changes nothing")
+
+
+## The longest backup there can be: every board covered and done. It once grew past the limit of restore().
+func test_backup_of_every_board() -> void:
+	var d := Save.defaults()
+	for i in Boards.count():
+		d["boards"][str(i)] = Save.pack(Boards.all()[i], Boards.all()[i]["answer"])
+		d["done"][str(i)] = 2
+	d["finished"] = Boards.count()
+	var text := Save.backup(d)
+	expect(text.length() * 2 < Save.MAX_BYTES, "the longest backup is under half of what restore takes (%d)" % text.length())
+	var back := Save.restore(text)
+	expect(not back.is_empty() and back["boards"] == Save.clean(d)["boards"], "all %d boards come back" % Boards.count())
+	expect(not back.is_empty() and back["done"] == d["done"], "all marks come back")
+	Save.write(d)
+	expect(Save.read()["done"].size() == Boards.count(), "the save file with every board is read again")
+	Save.write(Save.defaults())
 
 
 func test_restore_refuses_others() -> void:

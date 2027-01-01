@@ -268,7 +268,7 @@ func _say(what: String) -> void:
 func _change(next: Dictionary, at: Vector2i, was: int = -2) -> void:
 	if next == own:
 		return
-	past.append([own, chosen if was == -2 else was])
+	past.append([own, chosen if was == -2 else was, data["helped"].has(str(index))])
 	if past.size() > PAST:
 		past.pop_front()
 	_set_own(next, at)
@@ -297,6 +297,8 @@ func on_undo() -> void:
 	if not solved and not past.is_empty():
 		var was: Array = past.pop_back()
 		chosen = was[1]
+		if was[2]:  # taking all paper down had wiped the mark of the hint
+			data["helped"][str(index)] = true
 		_set_own(was[0])
 
 

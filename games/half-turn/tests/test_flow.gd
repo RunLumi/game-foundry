@@ -58,6 +58,7 @@ func _run() -> void:
 	strokes()
 	a_loose_piece()
 	undo_and_clear()
+	undo_keeps_the_mark_of_the_hint()
 	hints()
 	the_end()
 	through_the_boards()
@@ -437,6 +438,21 @@ func undo_and_clear() -> void:
 	expect(app.past.is_empty() and _sound(app.own), "and walks them all back")
 
 
+## A bare board forgets that the hint helped, but taking all paper down and back again must not wash it off.
+func undo_keeps_the_mark_of_the_hint() -> void:
+	QaStage.stage(app, 41, 0)
+	for _tap in 3:
+		app.on_hint()
+	expect(app.data["helped"].has("41"), "the hint has laid a pair")
+	app.on_clear()
+	expect(not app.data["helped"].has("41"), "a bare board is a fresh start")
+	app.on_undo()
+	expect(app.own.size() > app.board["home"].size() and app.data["helped"].has("41"), "the paper is back, and so is the mark")
+	expect(Save.read()["helped"].has("41"), "also in the save")
+	_lay_answer()
+	expect(app.solved and app.data["done"]["41"] == 1, "done with a hint, not alone")
+
+
 func hints() -> void:
 	QaStage.stage(app, 52, 0)
 	var first := Board.advice(app.board, app.own)
@@ -569,7 +585,6 @@ func the_end() -> void:
 	expect(app.data["helped"].has("55"), "a square from the hint")
 	app.on_clear()
 	expect(app.own == _bare() and not app.data["helped"].has("55"), "all paper down: the help is forgotten")
-	app.on_undo()
 	_lay_answer()
 	expect(app.solved and app.data["done"]["55"] == 2, "what is laid alone from there on counts as done alone")
 	QaStage.enter(app, "done")
