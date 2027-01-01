@@ -29,7 +29,7 @@ def run(slug: str, seconds: int, logs: Path) -> dict:
     log = logs / f"{slug}.log"
     try:
         p = subprocess.run([GODOT, "--headless", "--script", str(script), "--", str(seconds), "7"],
-                           cwd=game, capture_output=True, text=True, timeout=seconds + 300)
+                           cwd=game, capture_output=True, text=True, encoding="utf-8", timeout=seconds + 300)
         text, rc = p.stdout + p.stderr, p.returncode
     except subprocess.TimeoutExpired as exc:
         text, rc = f"timeout\n{exc.stdout or ''}", 124

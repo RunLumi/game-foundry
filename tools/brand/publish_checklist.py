@@ -53,7 +53,7 @@ def build(slug: str) -> str:
     gates = json.loads((store / "gates.json").read_text(encoding="utf-8")) if (store / "gates.json").exists() else {}
     kit = (g / "scripts" / "kit").exists()
     rel = master.get("release_decisions", {})
-    discovery = subprocess.run([sys.executable, str(ROOT / 'tools/check_discovery.py'), '--release', slug], cwd=ROOT, capture_output=True, text=True, check=False)
+    discovery = subprocess.run([sys.executable, str(ROOT / 'tools/check_discovery.py'), '--release', slug], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False)
     auto = [
         (discovery.returncode == 0, 'SEO/GEO/ASO discovery contract (run tools/check_discovery.py --release ' + slug + '; manual evidence review still required)'),
         (bool(master), "English store master `docs/store/en-US.json`"),

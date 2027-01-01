@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "build": "1",
   "commit": "665dcceb65b53806992de24878a4db0023e6f840",
-  "stage": "built",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-01T19:32:00+07:00",
+  "updated_at": "2027-01-01T23:58:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "signin_required",
-      "reason": "App Store Connect in the built-in browser is signed out (opened on 2027-01-01 at about 19:13, it went to its login page). Only the website can create an app record and publish App Privacy. Everything else is ready: signed build 1 from the commit above, bundle ID and App Store profile registered, both banners, eight pictures, texts. The API shows no record for com.streamentry.halfturn. Not run on a phone, tablet or simulator.",
-      "next_action": "Owner: sign in to App Store Connect in the built-in browser. Then an agent creates the record (name Half Turn: Galaxies Puzzle, SKU half-turn), uploads the IPA, listing and banners, publishes App Privacy and submits. Use https://runlumi.app/games/about/ as support link until pull request 803 is merged, because the game's own page answers 404 before that.",
-      "owner_action_required": true,
+      "store_id": "6855162114",
+      "reason_code": null,
+      "reason": "Submission 0992de06-3064-4990-98c1-55751c099702 sent on 2027-01-01 at 23:57 (UTC+7), read back WAITING_FOR_REVIEW with both banners. Automatic release. Not approved. Not run on a phone, tablet or simulator.",
+      "next_action": "Read Apple's answer. After a 4.3(a) rejection stop and tell the owner.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-01T19:29:00+07:00"
+      "checked_at": "2027-01-01T23:58:00+07:00"
     },
     "google_play": {
       "status": "not_started",

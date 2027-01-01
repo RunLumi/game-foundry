@@ -1362,6 +1362,22 @@
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Heyawake नाम की तर्क पहेली का मुफ़्त, ऑफ़लाइन संस्करण।"
   },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Country Road लूप पहेली"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Country Road के नियमों वाली ऑफ़लाइन लूप तर्क पहेली।"
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "लाइट्स आउट पहेली"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "घरों के सामने के हिस्सों पर खेली जाने वाली एक मुफ़्त, ऑफ़लाइन लाइट्स आउट पहेली।"
+  },
   "game.night-train-durak.type": {
    "en": "Durak",
    "text": "दुराक (Durak)"

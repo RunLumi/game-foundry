@@ -62,7 +62,7 @@ Product names stay in English on every locale; the language → store-locale map
 | `da` | da | da-DK | Læg til, træk fra, reklamefri | Fyld pyramiden ved at lægge til og trække fra. 260 baner, offline, reklamefri. | [json](i18n/da.json) |
 | `de` | de-DE | de-DE | Addieren, abziehen, werbefrei | Füll die Pyramide mit Plus und Minus. 260 Rätsel, offline, werbefrei. | [json](i18n/de.json) |
 | `el` | el | el-GR | Πρόσθεσε ως την κορυφή | Πυραμίδα αριθμών: πρόσθεση, αφαίρεση. 260 γρίφοι, offline, χωρίς διαφημίσεις. | [json](i18n/el.json) |
-| `en` | en-AU, en-CA, en-GB | en-AU, en-CA, en-GB, en-IN, en-SG, en-ZA | Add your way to the top | Rebuild a pyramid of numbers from a few scattered clues. | [json](i18n/en.json) |
+| `en` | en-AU, en-CA, en-GB | en-AU, en-CA, en-GB, en-IN, en-SG, en-ZA | Add your way to the top | Fill the pyramid by adding and subtracting. 260 puzzles, offline, no ads. | [json](i18n/en.json) |
 | `es-ES` | es-ES | es-ES | Suma y resta hasta la cima | Pirámide numérica de sumas y restas: 260 puzles, sin conexión y sin anuncios. | [json](i18n/es-ES.json) |
 | `es-419` | es-MX | es-419, es-US | Suma y resta hasta arriba | Pirámide numérica de sumas y restas: 260 retos, sin conexión y sin anuncios. | [json](i18n/es-419.json) |
 | `et` | — | et | Liida tipu poole | Arvupüramiid: liida ja lahuta. 260 mõistatust, võrguühenduseta, reklaamita. | [json](i18n/et.json) |

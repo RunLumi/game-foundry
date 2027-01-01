@@ -14,7 +14,7 @@ class PlistAndXmlSyntaxTests(unittest.TestCase):
     def test_all_tracked_plist_files_parse(self) -> None:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "*.plist"],
-            text=True,
+            text=True, encoding="utf-8",
         )
         files = [line for line in out.splitlines() if line.strip()]
         self.assertGreaterEqual(len(files), 498)
@@ -34,7 +34,7 @@ class PlistAndXmlSyntaxTests(unittest.TestCase):
     def test_all_tracked_xml_files_parse(self) -> None:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "*.xml"],
-            text=True,
+            text=True, encoding="utf-8",
         )
         files = [line for line in out.splitlines() if line.strip()]
         self.assertGreaterEqual(len(files), 4)

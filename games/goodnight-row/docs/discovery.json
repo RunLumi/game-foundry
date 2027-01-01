@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "game_slug": "goodnight-row",
+  "stage": "draft",
+  "player_job": "Play a few minutes of the lights out puzzle on a phone, offline, and know whether a board was done well, without an advertisement or a paywall after ten boards.",
+  "distinctness": "Not shown to players. Our only game in which a press switches the neighbours; Akari Evening places lamps under number clues and Kuromasu Windows is about sight lines. The board is a house front that is usually not a square. Screens, pages, board and list were written for it and are laid out differently from Wake the Cat, Half Turn and Still House, but it shares the kits (display, feedback, telemetry, review, languages) with them. Many apps for this search phrase exist already. Apple rejected some of our games under 4.3(a). Two independent reviews measured likeness to our three newest games by identical script lines (44 % and, by another method, 58 %); see DESIGN.md.",
+  "stop_test": "If 30 days after going live on a store the listing has fewer than 30 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "lights out puzzle",
+      "secondary_queries": [
+        "lights out"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "Apple's search API (US) and Apple's public customer review feed (US) for the one rival with public reviews",
+        "observed_on": "2027-01-01",
+        "metric": "'lights out puzzle' (US): eight of the first nine results are this game and none has more than two ratings. 'lights out': the first result has 38 ratings at 4.5. No search volume, no download figure, no grossing rank",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; prices inside the apps not checked; Google Play not observed",
+        "competitor_audit": "Nine rivals, by their listing text only (nothing installed). The first five were chosen before building: Lights Off (38 ratings at 4.5), Lights Out - Game (7 at 4.1), Lights Out Puzzle - Lumio (0), Cross Flip (0), Grid Nite (1 at 5). The independent review found four more that the brief had missed: Lights Out Infinity (0 ratings; a solver-proven minimum on every level, a hint on an optimal path, 300 levels with hexagon boards, grids to 10 by 10, a daily board), Lights Out Arcade (1 rating; 44 languages), Dusk Grid (0; a dusk look, undo and hints without limit, a par) and Lumen (0; a minimum for every board, a daily puzzle). Only Lights Off has public reviews: 40 read (2009 to 2023), 12 with one to three stars; they repeat taps on the wrong button (5), ten levels and then a paid version (1), no hint (1), levels that run out (2). One app, mostly old: no recurring complaint about today's rivals was observed.",
+        "gap": "Visible in a listing and in none of the nine rivals' listings and pictures (read again on 2027-01-02): the list of boards is a street of houses that goes to sleep as the player finishes them, six streets each built its own way, and house outlines instead of a full grid. Still behind Lights Out Infinity in number of boards (300, and hexagons), larger grids, a daily board and themes; its listing also claims an exact minimum and a hint from an optimal path. Nobody has played the game: that players prefer the street is an untested hypothesis."
+      },
+      "metadata_file": "games/goodnight-row/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "A press switches the window and the windows directly above, below, left and right of it; the house is done when every window is dark",
+      "build_evidence": "scripts/lights.gd around(), lights(); scripts/main.gd on_press()",
+      "test_evidence": "tests/test_lights.gd; tests/test_flow.gd"
+    },
+    {
+      "claim": "The fewest presses are exact for every house and shown beside the player's count",
+      "build_evidence": "tools/make_houses.py; data/houses.json; scripts/lights.gd shortest(); scripts/words.gd COUNT",
+      "test_evidence": "tests/test_lights.gd"
+    },
+    {
+      "claim": "180 houses in six streets, every one can be put to sleep, all open from the start",
+      "build_evidence": "tools/make_houses.py; scripts/houses.gd; scripts/street_page.gd",
+      "test_evidence": "tests/test_lights.gd; tests/test_menu_links.gd"
+    },
+    {
+      "claim": "A flower pot stands on every window that was pressed",
+      "build_evidence": "scripts/house_view.gd _pot(); scripts/main.gd on_press()",
+      "test_evidence": "tests/test_flow.gd"
+    },
+    {
+      "claim": "Hint: points at a window of a shortest way and counts the presses still needed; when a shortest way takes one of the player's presses back it points at that window, and pressing it then takes the press and its count back; presses the window when asked again; no limit",
+      "build_evidence": "scripts/main.gd on_hint(); scripts/words.gd HINT, HINT_BACK",
+      "test_evidence": "tests/test_flow.gd; tests/test_help_sheet.gd"
+    },
+    {
+      "claim": "Undo step by step (up to 300 steps, within one visit to a house), start again, and every house stays as it is left; progress can be copied as text",
+      "build_evidence": "scripts/main.gd on_undo(), on_again(); scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd; tests/test_save.gd"
+    },
+    {
+      "claim": "Larger text fits, and menus and help are in 36 languages",
+      "build_evidence": "scripts/kit/display.gd; scripts/screen.gd; scripts/i18n.gd; i18n/ui/",
+      "test_evidence": "tests/test_fit.gd; tests/test_locales.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    },
+    {
+      "claim": "The list of houses is the street itself: six streets, each built its own way, every window as it was left",
+      "build_evidence": "scripts/facade.gd; scripts/palette.gd DAY_STREETS, DUSK_STREETS; scripts/street_page.gd; scripts/house_thumb.gd",
+      "test_evidence": "tests/test_menu_links.gd; tests/test_looks.gd; tests/test_lights.gd"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 30 first downloads in 30 days."
+  }
+}

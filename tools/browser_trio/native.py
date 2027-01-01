@@ -12,7 +12,7 @@ GODOT = os.getenv("GODOT", "godot")
 
 
 def run(*args, cwd=None):
-    result = subprocess.run(args, cwd=cwd, text=True, stdout=subprocess.PIPE,
+    result = subprocess.run(args, cwd=cwd, text=True, encoding="utf-8", stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, check=False, timeout=600)
     if result.returncode or "ERROR:" in result.stdout or "FAIL " in result.stdout:
         raise RuntimeError(result.stdout[-5000:])

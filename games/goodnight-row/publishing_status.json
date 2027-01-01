@@ -1,0 +1,35 @@
+{
+  "product": "Goodnight Row: Lights Out",
+  "type": "game",
+  "bundle_id": "com.streamentry.goodnightrow",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "9767c84854e8f3f63b9f4274296a314cc59a0db7",
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T00:52:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "6855176633",
+      "reason_code": null,
+      "reason": "Submission 3a469b0f-b6c7-4056-9934-8538d4c608e9 sent on 2027-01-02 at 00:50 (UTC+7), read back WAITING_FOR_REVIEW with build 1, both banners and automatic release. Not approved. CI 8 of 8 on the commit of the build. The earlier gate (not shown to be better than the strongest rival) was answered by building the street: none of nine US rival listings shows anything like it; whether players prefer it is not known. Not checked: any phone, tablet or simulator, rubric scores, players, native review of 35 languages, rivals in play. 58 % of its own script lines equal our three newest games, so a 4.3(a) rejection is possible.",
+      "next_action": "Read Apple's answer. After a 4.3(a) rejection stop and tell the owner.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T00:51:00+07:00"
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "Not tried, Play Console not read in this run. New-app slots are shared by all products and about 75 older finished ones still wait for a record. The signed bundle 1.0.0 (1) from 9767c8485 is ready.",
+      "next_action": "Create the app after the older waiting games, then listing, content forms, bundle and first release.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

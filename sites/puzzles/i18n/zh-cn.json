@@ -1362,6 +1362,22 @@
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "逻辑谜题 Heyawake 的免费离线版本。"
   },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Country Road 环路谜题"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "采用 Country Road 规则的离线环路逻辑谜题。"
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "关灯解谜游戏"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "一款免费、可离线游玩的关灯解谜游戏,在房屋的正面进行。"
+  },
   "game.night-train-durak.type": {
    "en": "Durak",
    "text": "杜拉克"

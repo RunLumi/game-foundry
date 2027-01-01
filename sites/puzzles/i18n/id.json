@@ -1407,6 +1407,22 @@
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Versi gratis dan offline dari teka-teki logika bernama Heyawake."
   },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Teka-teki lintasan tertutup Country Road"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Teka-teki logika lintasan tertutup offline dengan aturan Country Road."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Teka-teki Lights Out"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Teka-teki Lights Out gratis dan offline di bagian depan rumah."
+  },
   "game.night-train-durak.type": {
    "en": "Durak",
    "text": "Durak",

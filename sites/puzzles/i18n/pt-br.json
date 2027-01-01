@@ -1396,6 +1396,22 @@
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Uma versão gratuita e offline do quebra-cabeça lógico chamado Heyawake."
   },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Quebra-cabeça de circuito Country Road"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Um quebra-cabeça lógico de circuito fechado, offline, com as regras de Country Road."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Quebra-cabeça de apagar as luzes"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Um quebra-cabeça gratuito e offline de apagar as luzes em fachadas de casas."
+  },
   "game.night-train-durak.type": {
    "en": "Durak",
    "text": "Durak",

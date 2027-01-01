@@ -59,7 +59,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 58,Research,Other,9,10-Pin Bowling Hook Sim,New concept,,,bowling offline,,,Roll a ball with directional spin toward ten pins,Swipe hook and lane oil patterns.,IR-309
 59,Research,Word / logic,19,Classic Sokoban Warehouse,New concept,pumpkin-cellar,,sokoban classic offline,,,Push crates onto goal squares without blocking routes,Large verified set with deadlock-aware level design.,IR-573
 60,Research,Card / board / dice,32,French Tarot (78-Card),New concept,,,tarot francais hors ligne,,,Bid and play tarot with three to five bot players,Supports Oudlers and petit au bout scoring.,IR-169
-61,Reserve,Word / logic,20,Lights-Out Grid Toggle,New concept,,,lights out puzzle offline,,,Toggle cells to switch off all lights,Each move flips an orthogonal cross.,IR-574
+61,Reserve,Word / logic,20,Lights-Out Grid Toggle,New concept,goodnight-row,,lights out puzzle offline,,,Toggle cells to switch off all lights,Each move flips an orthogonal cross.,IR-574
 62,Reserve,Card / board / dice,33,Big Two (Pusoy Dos),New concept,rooftop-two,,big two pusoy dos offline,,,Shed poker-combination hands before three opponents,Sharp offline bots and fast turn flow.,IR-158
 63,Reserve,Other,10,Offline Carrom Striker,New concept,queen-and-cover,,carrom offline,,,Flick a striker to pocket discs and cover the queen,Powder-friction physics and smooth aim guides.,IR-180
 64,Reserve,Word / logic,21,Tentai Show (Galaxies),New concept,half-turn,,spiral galaxies puzzle,,,Partition a grid into rotationally symmetric regions,Each dot is the center of a symmetric galaxy.,IR-114
@@ -67,7 +67,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 66,Reserve,Word / logic,22,Heyawake (Shaded Rooms),New concept,still-house,,heyawake logic,,,Shade cells within rooms while preserving valid paths,Room clues and connectivity constrain the shaded pattern.,IR-106
 67,Reserve,Card / board / dice,35,Poker Squares,Suite candidate,cribbage-table,,poker squares offline,,,Place 25 cards into a 5x5 grid to score poker hands,Maximize ten row and column poker hands.,IR-144
 68,Reserve,Other,11,Tabletop Shuffleboard,New concept,,,shuffleboard offline,,,Slide pucks toward scoring zones and knock rivals away,Board friction and knockout strategy against a bot.,IR-310
-69,Reserve,Word / logic,23,Country Road,New concept,loop-lantern,,country road puzzle,,,Draw one loop through the regions under adjacency rules,Visit every region once without leaving empty gaps.,IR-113
+69,Reserve,Word / logic,23,Country Road,New concept,every-field-once,,country road puzzle,,,Draw one loop through the regions under adjacency rules,Visit every region once without leaving empty gaps.,IR-113
 70,Reserve,Card / board / dice,36,American Mahjong Trainer,New concept,,,american mahjong offline,,,Practice hands using annual-style pattern cards,Offline Charleston practice.,IR-235
 71,Reserve,Word / logic,24,Unlimited Spelling Hive,New concept,,,spelling bee hive offline,,,Build words using a required center letter,Hex-letter constraint supports unlimited offline rounds.,IR-260
 72,Reserve,Card / board / dice,37,Riichi Mahjong (Offline + Helper),New concept,tile-relay,,riichi mahjong offline,,,Build winning sets under Japanese mahjong rules,Built-in yaku and furiten coach.,IR-233

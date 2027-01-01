@@ -15,7 +15,7 @@ DOCS = ROOT / "docs/improvements"
 SITE = ROOT / "games/evergrove/site"
 
 def run(cmd, cwd=ROOT):
-    r = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True)
+    r = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, encoding="utf-8")
     if r.returncode != 0:
         print(f"FAIL: {cmd}\nSTDOUT: {r.stdout}\nSTDERR: {r.stderr}")
         sys.exit(1)

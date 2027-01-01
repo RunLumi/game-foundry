@@ -6,7 +6,7 @@
 
 The Queens puzzle on a hand-colored star chart, for adults who like one honest logic puzzle at a time: one queen in every row, column and color, never touching, and never a guess. For adults 40+ (band to test first: 50 to 64, unverified). No timer, no lives, no claims about memory or health.
 
-**Three words:** painted, exact, nocturnal. **Signature moment:** the last queen is placed and night falls: the colors go dark, the borders turn gold, every crown becomes a star, and a line joins them into a constellation. The solved board is the picture on the icon.
+**Three words:** painted, exact, nocturnal. **Signature moment:** the last queen is placed and night falls: the colors go dark, the borders turn gold, every crown becomes a star, and a line joins them into a constellation. The solved board is the picture on the iPhone icon. Android, where the game was never live before 1.1.0, shows a queen on one painted square (`store/assets/star-atlas/v1/make_play_icon.py`).
 
 **The unusual choice:** the reward is not a prize on top of the board, it is the board itself, seen at night. The row above the board does the same for ten boards: each is a star of a constellation that joins up as boards are done.
 

@@ -73,7 +73,7 @@ def last_deploy(runs: list[dict], jobs_of: Callable[[int], list[dict]]) -> Deplo
 
 
 def git(*args: str, cwd: Path = ROOT, ok: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:
-    done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8")
     if done.returncode not in ok:
         raise RuntimeError(f"git {' '.join(args)}: {done.stderr.strip()}")
     return done
@@ -104,7 +104,7 @@ def decide(verified: str, last: Deploy | None, cwd: Path = ROOT) -> tuple[bool, 
 
 def github(path: str) -> dict:
     done = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/{path}"],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, encoding="utf-8")
     if done.returncode:
         raise RuntimeError(f"cannot read {path}: {done.stderr.strip()}")
     return json.loads(done.stdout)
