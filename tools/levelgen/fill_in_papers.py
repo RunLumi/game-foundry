@@ -82,7 +82,7 @@ def make(name: str, tool: str) -> str:
     source = "numbers" if name == "num" else str(WORDS / f"{name}.txt")
     need = {n: BOOKS[n] + WEEK.count(n) * WEEKS for n in BOOKS}
     sizes = [f"{n}:{int(k * MORE)}" for n, k in need.items()]
-    run = subprocess.run([tool, source, str(2027 + SETS.index(name)), *sizes], capture_output=True, text=True, check=True)
+    run = subprocess.run([tool, source, str(2027 + SETS.index(name)), *sizes], capture_output=True, text=True, encoding="utf-8", check=True)
     made: dict[int, list] = {n: [] for n in BOOKS}
     for line in run.stdout.split("\n"):
         if line:
@@ -137,7 +137,7 @@ def verify(name: str) -> tuple[str, int, list[str]]:
 
 
 def check_apart(name: str) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, __file__, "--verify", "--here", name], capture_output=True, text=True)
+    return subprocess.run([sys.executable, __file__, "--verify", "--here", name], capture_output=True, text=True, encoding="utf-8")
 
 
 def main(argv: list[str]) -> int:

@@ -75,7 +75,7 @@ class Decide(unittest.TestCase):
 
     def git(self, *args: str) -> str:
         identity = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]
-        return subprocess.run(["git", *identity, *args], cwd=self.repo, check=True, capture_output=True, text=True).stdout.strip()
+        return subprocess.run(["git", *identity, *args], cwd=self.repo, check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
 
     def commit(self, path: str, text: str) -> str:
         file = self.repo / path

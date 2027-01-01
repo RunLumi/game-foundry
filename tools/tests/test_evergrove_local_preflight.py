@@ -126,7 +126,7 @@ class PreflightShellContractTests(unittest.TestCase):
         env.update(extra)
         return subprocess.run(
             ["bash", str(self.script), mode], cwd=self.root, env=env,
-            capture_output=True, text=True, check=False, timeout=15,
+            capture_output=True, text=True, encoding="utf-8", check=False, timeout=15,
         )
 
     def _single_run(self, sha: str, mode: str) -> Path:
@@ -138,7 +138,7 @@ class PreflightShellContractTests(unittest.TestCase):
         first = self._run("smoke")
         self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
         sha = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=self.root, text=True
+            ["git", "rev-parse", "HEAD"], cwd=self.root, text=True, encoding="utf-8"
         ).strip()
         record = self._single_run(sha, "smoke")
         self.assertIn("PROVISIONAL_GENERATED_INPUTS_NOT_IN_GIT",
@@ -167,7 +167,7 @@ class PreflightShellContractTests(unittest.TestCase):
         expected_output = str(android_run / "output")
         if os.name == "nt":
             expected_output = subprocess.check_output(
-                ["bash", "-c", 'cd "$1" && pwd', "_", expected_output], text=True
+                ["bash", "-c", 'cd "$1" && pwd', "_", expected_output], text=True, encoding="utf-8"
             ).strip()
         self.assertIn(expected_output, (android_run / "unity-editor.log").read_text(encoding="utf-8"))
 
@@ -175,7 +175,7 @@ class PreflightShellContractTests(unittest.TestCase):
         result = self._run("Android", EVERGROVE_BUILD_CHANNEL="release-candidate")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         sha = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=self.root, text=True
+            ["git", "rev-parse", "HEAD"], cwd=self.root, text=True, encoding="utf-8"
         ).strip()
         run = self._single_run(sha, "Android")
         artifact = run / "output" / "Android" / "Mosselora.aab"
@@ -211,7 +211,7 @@ class PreflightShellContractTests(unittest.TestCase):
         first = self._run("Android")
         self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
         sha = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=self.root, text=True
+            ["git", "rev-parse", "HEAD"], cwd=self.root, text=True, encoding="utf-8"
         ).strip()
         existing_run = self._single_run(sha, "Android")
         previous = existing_run / "output" / "Android" / "Evergrove-Playtest.apk"

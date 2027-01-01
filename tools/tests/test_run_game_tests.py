@@ -24,14 +24,14 @@ class RunGameTests(unittest.TestCase):
             godot.write_text(f'#!/bin/sh\nprintf "%s\\n" "$HOME" >> "{seen}"\n', encoding="utf-8")
             godot.chmod(0o755)
             env = {**os.environ, "GODOT": str(godot), "TMPDIR": f"{root}/"}
-            run = subprocess.run(["bash", str(SCRIPT), str(root / "game")], env=env, capture_output=True, text=True)
+            run = subprocess.run(["bash", str(SCRIPT), str(root / "game")], env=env, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
             homes = seen.read_text(encoding="utf-8").split("\n")[:-1]
             self.assertEqual(len(homes), 2)
             expected_root = str(root)
             if os.name == "nt":
                 expected_root = subprocess.check_output(
-                    ["bash", "-c", 'cd "$1" && pwd', "_", expected_root], text=True
+                    ["bash", "-c", 'cd "$1" && pwd', "_", expected_root], text=True, encoding="utf-8"
                 ).strip()
             for home in homes:
                 self.assertTrue(home.startswith(f"{expected_root}/gametests."), home)
@@ -58,7 +58,7 @@ class RunGameTests(unittest.TestCase):
             godot.chmod(0o755)
             env = {**os.environ, "GODOT": str(godot), "TMPDIR": str(root)}
             run = subprocess.run(
-                ["bash", str(SCRIPT), str(root / "game"), *part], env=env, capture_output=True, text=True
+                ["bash", str(SCRIPT), str(root / "game"), *part], env=env, capture_output=True, text=True, encoding="utf-8"
             )
             return run, [tuple(line.split(" ", 1)) for line in seen.read_text(encoding="utf-8").splitlines()]
 
