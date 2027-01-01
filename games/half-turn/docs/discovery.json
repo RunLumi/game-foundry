@@ -1,31 +1,31 @@
 {
   "schema_version": 1,
-  "game_slug": "wake-the-cat",
+  "game_slug": "half-turn",
   "stage": "draft",
-  "player_job": "Solve one short spatial puzzle at a time on a phone, offline: turn mirrors until a beam of light reaches the cat, without an advertisement after each level.",
-  "distinctness": "Our only game about guiding light with mirrors. Akari Evening is a number-clue lamp grid; Mind the Piano slides furniture (closest in setting, different in play). A target that must stay dark, one exhaustively checked answer for each room, a hint in three steps. Risk: shared menu, saving and language code, many new apps for the same phrase, and Apple rejected some of our games under 4.3(a).",
+  "player_job": "Solve one quiet logic puzzle at a time on a phone, offline: split a grid into regions that look the same after a half turn, without drawing thin lines by hand.",
+  "distinctness": "Our only game about symmetry, and the only one in which squares arrive in pairs. Shikaku Garden also cuts a grid into regions, but into rectangles by area numbers. One exhaustively checked answer for each board, a hint in three steps with a reason. Risk: shared menu, saving and language code, and Apple rejected some of our games under 4.3(a).",
   "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "laser mirror puzzle",
+      "primary_query": "galaxies puzzle",
       "secondary_queries": [
-        "mirror puzzle offline",
-        "light beam puzzle"
+        "spiral galaxies puzzle",
+        "tentai show"
       ],
       "evidence": {
         "status": "unknown",
-        "source": "iTunes Search API (US) and Apple public customer review feed (US, GB, CA, AU), up to two pages per app and country",
+        "source": "iTunes Search API (US); Apple public customer review feed (US, GB) for the two rivals with ratings",
         "observed_on": "2027-01-01",
-        "metric": "'laser mirror puzzle': eight of the first ten results under 1,000 ratings, six with none or one; Laser Bounce Puzzle 3,861 at 4.49 tenth. 'mirror puzzle offline': Lazors 568 at 4.46 first. 'laser puzzle': Laser Beam 3D 57,404. No search volume, no download figure",
+        "metric": "'spiral galaxies puzzle': Spiral Galaxies Puzzle 12 ratings at 4.8 first, Galaxies: Spiral Puzzle (no ratings) eighth, the rest unrelated. 'galaxies puzzle': three direct rivals with 12, 0 and 0 ratings among the first five. 'tentai show': no results. Simon Tatham's Puzzles (collection with Galaxies): 252 at 4.79. No search volume, no download figure",
         "value": null,
         "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
-        "competitor_audit": "Six rivals, 1,070 reviews fetched by a script, 479 with 1 to 3 stars; the newest 14 or fewer of each read by the agent. They repeat: an ad after every level, purchases that do not remove ads, controls that do not turn a piece, repeated or easy levels that cannot be skipped, no idea what to do.",
-        "gap": "Hypothesis, untested: no ads; light that moves with the mirror; one checked answer; a hint in three steps; every room open. Behind: number of levels, level editor, iPad, ratings, any player evidence."
+        "competitor_audit": "Five rivals listed in DESIGN.md. The review feed returned no reviews for the two with ratings, so no recurring complaint was observed.",
+        "gap": "Hypothesis, untested: no lines to draw (a square and its twin in one tap); square-sized targets; one checked answer; a hint with a reason; every board open; no ads. Behind: a fixed set of 180 boards, largest 7 by 9, iPhone only, no ratings or player evidence. Low rating counts everywhere may mean low demand."
       },
-      "metadata_file": "games/wake-the-cat/docs/store/en-US.json",
+      "metadata_file": "games/half-turn/docs/store/en-US.json",
       "native_review": {
         "reviewer": "",
         "date": "",
@@ -35,34 +35,29 @@
   ],
   "claim_trace": [
     {
-      "claim": "Every room has exactly one answer and needs every mirror",
-      "build_evidence": "tools/rooms/make_rooms.cpp Search; data/rooms.json",
-      "test_evidence": "tests/test_room.gd answers()"
+      "claim": "Every board has exactly one answer",
+      "build_evidence": "tools/boards/make_boards.py; data/boards.json",
+      "test_evidence": "tests/test_board.gd (Board.solve on all 180)"
     },
     {
-      "claim": "180 rooms in six parts, all open from the start",
-      "build_evidence": "scripts/rooms.gd; scripts/rooms_sheet.gd",
-      "test_evidence": "tests/test_menu_links.gd test_rooms()"
+      "claim": "180 boards in six sizes, all open from the start",
+      "build_evidence": "scripts/boards.gd; scripts/boards_sheet.gd",
+      "test_evidence": "tests/test_board.gd; tests/test_menu_links.gd"
     },
     {
-      "claim": "The light moves at once",
-      "build_evidence": "scripts/main.gd _change(); scripts/room_view.gd",
-      "test_evidence": "tests/test_flow.gd taps_and_pulls(), light_that_runs()"
+      "claim": "A square brings its twin; a paper cannot be lopsided",
+      "build_evidence": "scripts/board.gd with(), without()",
+      "test_evidence": "tests/test_board.gd; tests/test_flow.gd random moves"
     },
     {
-      "claim": "Hint: row or column, square, then the mirror; a wrong mirror first; no limit",
-      "build_evidence": "scripts/main.gd on_hint(); scripts/room.gd advice()",
-      "test_evidence": "tests/test_flow.gd hints(), every_room_with_the_hint(); tests/test_room.gd advice()"
+      "claim": "Hint: a square, then its pin and why, then the paper; a wrong square first; no limit",
+      "build_evidence": "scripts/main.gd on_hint(); scripts/board.gd advice()",
+      "test_evidence": "tests/test_flow.gd"
     },
     {
-      "claim": "Flowers let light through, the baby must stay dark, glass does both, nailed mirrors stay",
-      "build_evidence": "scripts/room.gd ways_out(), is_done()",
-      "test_evidence": "tests/test_room.gd light()"
-    },
-    {
-      "claim": "Every room stays as it is left",
+      "claim": "Every board stays as it is left",
       "build_evidence": "scripts/save.gd",
-      "test_evidence": "tests/test_flow.gd coming_back(); tests/test_save.gd"
+      "test_evidence": "tests/test_flow.gd; tests/test_save.gd"
     },
     {
       "claim": "Plays offline",

@@ -1437,5 +1437,6 @@
   ["day+two", "Two people, one phone, no ads"],
   ["night+onedie", "One die or two? By day or night"]
  ],
-  "rooftop-two": [["day+five", "Every play builds another storey"], ["day+pair", "Go higher, or pass"], ["day+hintfree", "A hint that tells you why"], ["day+hand", "Cards or skill? Look and see"], ["night+hintfive", "No ads, no timer, offline"], ["day+lead", "Nobody higher? The flag is yours"], ["day+helphouse", "Hong Kong or Manila rules"], ["day+bell+bigtext", "Larger text built in"]]
+  "rooftop-two": [["day+five", "Every play builds another storey"], ["day+pair", "Go higher, or pass"], ["day+hintfree", "A hint that tells you why"], ["day+hand", "Cards or skill? Look and see"], ["night+hintfive", "No ads, no timer, offline"], ["day+lead", "Nobody higher? The flag is yours"], ["day+helphouse", "Hong Kong or Manila rules"], ["day+bell+bigtext", "Larger text built in"]],
+  "half-turn": [["day+mid", "Pin up paper, cover the cork"], ["day+chosen", "Tap a square, its twin follows"], ["day+why", "A hint that tells you why"], ["day+done", "Half a turn, and it still fits"], ["day+mid+boards", "180 boards, all open"], ["dusk+big", "No ads, no timer, offline"], ["day+help", "The rules in four pictures"], ["day+mid+bigtext", "Larger text built in"]]
 }

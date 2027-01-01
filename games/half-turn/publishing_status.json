@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "build": "1",
   "commit": null,
-  "stage": "building",
+  "stage": "draft",
   "demand_validated": false,
   "updated_at": "2027-01-01T17:08:00+07:00",
   "stores": {

@@ -1371,6 +1371,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Un jeu de Big Two gratuit et hors ligne, pour une personne contre trois joueurs de l'ordinateur."
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "Casse-tête logique Galaxies (Tentai Show)"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "Une version gratuite et hors ligne du casse-tête logique appelé Galaxies, Galaxies spirales ou Tentai Show."
   }
  }
 }

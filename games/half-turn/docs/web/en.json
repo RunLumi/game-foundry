@@ -1,48 +1,53 @@
 {
   "schema_version": 1,
-  "category": "shape-and-picture-puzzles",
-  "game_type": "Mirror and light beam puzzle",
+  "category": "logic-puzzles",
+  "game_type": "Galaxies (Tentai Show) logic puzzle",
   "also_called": [
-    "Laser mirror puzzle",
-    "Light beam puzzle"
+    "Spiral Galaxies",
+    "Tentai Show",
+    "Symmetry regions puzzle"
   ],
-  "seo_title": "Mirror Puzzle Offline, No Ads | Wake the Cat",
-  "meta_description": "Wake the Cat is a free, offline mirror puzzle: send a beam of sunlight round the furniture until it reaches the cat. 180 rooms, one answer each, no ads.",
-  "answer": "Wake the Cat is a free, offline mirror puzzle. Sunlight falls into a room through a window; you place and turn a few mirrors until it reaches the cat. Each of the 180 rooms has exactly one answer and needs every mirror. Later rooms add flowers that let light through, mirrors that are nailed down, a baby that must stay in the dark, glass that lets light through and turns it, and a second window. There are no ads, no timer and no account.",
+  "seo_title": "Galaxies Puzzle Offline, No Ads | Half Turn",
+  "meta_description": "Half Turn is a free, offline Galaxies (Tentai Show) puzzle on a pin board: tap a square and its twin fills in by itself. 180 boards, one answer each, no ads.",
+  "answer": "Half Turn is a free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show. You split a grid into papers so that each has exactly one pin, is in one piece and looks the same after half a turn round its pin. You do not draw lines: tap a pin, then a square, and its twin on the other side of the pin is added too. 180 boards, one answer each, no ads, no timer.",
   "how_to_play": [
-    "Tap a square of bare floor to put a mirror there. Tap again to turn it, and once more to take it back.",
-    "Send the light to the cat and to every flower.",
-    "Keep the light away from the baby.",
-    "Use every mirror you are given: each one is needed."
+    "Tap a pin to choose it.",
+    "Tap an empty square, or pull your finger across several. Each square brings its twin, the square half a turn round the pin.",
+    "Tap a square of the chosen paper to take it and its twin away.",
+    "Cover the whole board. Every paper keeps exactly one pin and stays in one piece."
   ],
   "rules_notes": [
     {
-      "heading": "Can a mirror be moved?",
-      "text": "Yes. Pull it to another square. Mirrors with nails belong to the room and stay as they are."
+      "heading": "Where can a pin sit?",
+      "text": "In the middle of a square, on the line between two squares, or on the corner of four. The squares it touches belong to it from the start."
     },
     {
-      "heading": "What does the glass do?",
-      "text": "It lets the light go straight on and also turns it, like a mirror one can see through."
+      "heading": "Why will a square not go down?",
+      "text": "Its twin on the other side of the pin would be off the board, or the square or its twin lies under another pin. The game says which."
+    },
+    {
+      "heading": "What do the lines across a square mean?",
+      "text": "That piece of paper does not hang together with its pin. Join it up or take it away."
     },
     {
       "heading": "Is there really only one answer?",
-      "text": "Yes. Every room was searched completely by a program when it was made, and only rooms with exactly one set of mirrors were kept."
+      "text": "Yes. Every board was searched completely by a program when it was made, and the game's tests search every board again."
     }
   ],
   "tips": [
-    "Start at the cat: from which side can light reach it at all?",
-    "A flower between two mirrors tells you the row or column of the light.",
-    "If the light runs into furniture, turn it one square earlier.",
-    "In the nursery, look first at which rows and columns the cradle closes."
+    "Start at the edges: a pin close to an edge cannot reach far, because the twin would fall off the board.",
+    "Look for a square that only one pin has room for.",
+    "A square between two pins belongs to the one whose twin square is still free.",
+    "Long thin papers run straight through their pin."
   ],
   "faq": [
     {
-      "q": "Do I have to finish the easy rooms first?",
-      "a": "No. All 180 rooms are open from the start."
+      "q": "Do I have to finish the small boards first?",
+      "a": "No. All 180 boards are open from the start."
     },
     {
       "q": "How does the hint work?",
-      "a": "It shows the row or column to look at, then the square, and on the next tap it puts the mirror there. A mirror in a wrong place is pointed out first. Hints are free."
+      "a": "It shows a square to think about, then the pin it belongs to, and on the next tap it lays the paper. When only one pin has room for the square, it says so. A square on the wrong paper is pointed out first. Hints are free."
     },
     {
       "q": "Are there ads or purchases?",
@@ -56,23 +61,23 @@
   "sources": [
     {
       "claim": "rules",
-      "file": "games/wake-the-cat/scripts/room.gd"
+      "file": "games/half-turn/scripts/board.gd"
     },
     {
-      "claim": "180 rooms, one answer each",
-      "file": "games/wake-the-cat/tools/rooms/make_rooms.cpp"
+      "claim": "180 boards, one answer each",
+      "file": "games/half-turn/tools/boards/make_boards.py"
     },
     {
       "claim": "hint",
-      "file": "games/wake-the-cat/scripts/main.gd"
+      "file": "games/half-turn/scripts/main.gd"
     },
     {
-      "claim": "all rooms open",
-      "file": "games/wake-the-cat/scripts/rooms_sheet.gd"
+      "claim": "all boards open",
+      "file": "games/half-turn/scripts/boards_sheet.gd"
     },
     {
       "claim": "offline, no ads, no account, 36 languages as machine drafts",
-      "file": "games/wake-the-cat/README.md"
+      "file": "games/half-turn/README.md"
     }
   ]
 }

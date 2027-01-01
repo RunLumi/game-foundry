@@ -1,98 +1,102 @@
-# Wake the Cat — design brief
+# Half Turn — design brief
 
-Store name **Wake the Cat: Mirror Puzzle**; bundle and package `com.streamentry.wakethecat`; version 1.0.0, build 1. Idea IR-085 (laser and mirror puzzle), rank 56 of the queue. **Demand not validated. Age fit not validated.**
+Store name **Half Turn: Galaxies Puzzle**; bundle and package `com.streamentry.halfturn`; version 1.0.0, build 1. Idea IR-114 (Tentai Show / Galaxies), rank 64 of the queue. **Demand not validated. Age fit not validated.**
 
 Skills: none of the packaged game skills was loaded for this build; the repo's briefs and the shared gates were used.
 
 ## Brief
-- **Player and job.** An adult of 40 or older who likes one short spatial puzzle with coffee, sees at once what a move does, and is not sent through an advertisement after each one.
-- **Search phrase.** "laser mirror puzzle" (US, en-US); second "mirror puzzle offline". Search volume: unknown.
-- **Desk screen, Apple US, 2027-01-01** (Apple's search API and public review feed; nothing installed or played). For "laser mirror puzzle", eight of the first ten results have under 1,000 ratings, and six of them have none or one: much is being made for this phrase and little of it is found.
+- **Player and job.** An adult of 40 or older who likes one quiet logic puzzle at a time and knows Galaxies from a puzzle magazine or from a collection, but finds drawing thin walls between small squares with a finger tiresome.
+- **Search phrase.** "galaxies puzzle" (US, en-US); second "spiral galaxies puzzle". Search volume: unknown.
+- **Desk screen, Apple US, 2027-01-01** (Apple's search API; nothing installed or played). Every direct rival for both phrases is tiny: few people have rated any of them. That may mean few look for the puzzle by this name.
 
-| Rival | Ratings, average | Reviews read, 1 to 3 stars |
+| Rival | Ratings, average | Last update |
 |---|---|---|
-| [Laser Beam 3D](https://apps.apple.com/us/app/id1550023874) | 57,404 at 4.49 | 129, 64 |
-| [Laser: Relaxing & Anti-Stress](https://apps.apple.com/us/app/id1445523670) | 10,800 at 4.62 | 236, 175 |
-| [Laser Bounce Puzzle](https://apps.apple.com/us/app/id1659995752) | 3,861 at 4.49 | 184, 134 |
-| [Light Ignite](https://apps.apple.com/us/app/id1487518293) | 1,081 at 4.53 | 168, 88 |
-| [Lazors](https://apps.apple.com/us/app/id386458926), the classic | 568 at 4.46 | 350, 17 |
+| [Spiral Galaxies Puzzle](https://apps.apple.com/us/app/spiral-galaxies-puzzle/id1519403356) | 12 at 4.8 | 2022-04-13 |
+| [Galaxies: Spiral Puzzle](https://apps.apple.com/us/app/galaxies-spiral-puzzle/id6844882891) | none | 2026-12-27 |
+| [Galaxies – Spiral Symmetry](https://apps.apple.com/us/app/galaxies-spiral-symmetry/id6791076838) | none | 2026-11-29 |
+| [Daily Galaxies: Logic Puzzle](https://apps.apple.com/us/app/daily-galaxies-logic-puzzle/id6777928966) | none | 2026-09-23 |
+| [Simon Tatham's Puzzles](https://apps.apple.com/us/app/id622220631), free collection with Galaxies in it, the strongest free alternative | 252 at 4.79 | 2020-09-21 |
 
-Reviews from the US, GB, CA and AU feeds, up to two pages each. Grossing rank and downloads: unknown.
+Grossing rank and downloads: unknown. Prices and in-app purchases of the rivals: not read.
 
-- **What comes back in the low reviews** (the newest 14 of each read, not counted by a tool): an advertisement after every level, longer than the level; purchases that do not take the advertisements away; controls that do not turn a piece; levels that repeat or stay easy, and no way to skip them; "takes forever to guess what to do".
-- **Our intended advantage (hypothesis, untested).** (1) No advertisement at all: from the finished room to the next is one tap. (2) The light moves with the mirror; there is no button to fire and look. (3) Exactly one answer for every room, checked by an exhaustive search, so thinking pays and guessing does not. (4) A hint in three steps: where to look, which square, then the mirror. (5) All 180 rooms are open.
-- **Where we trail:** 180 rooms against thousands; no level editor; iPhone only; ratings, installs, any player evidence. Lazors has a loyal following and pieces we do not have.
+- **What comes back in the low reviews: unknown.** Apple's public review feed returned no reviews for the two rivals that have ratings (US and GB, 2027-01-01). So there is no observed complaint, only our own reading of how the puzzle is usually played on a phone: walls are drawn on the thin lines between squares, and a region is only right when the player has kept it symmetric by hand.
+- **Our intended advantage (hypothesis, untested).** (1) No lines to draw: tap a pin, tap a square, and the twin square fills in by itself; measured in code, a paper of n squares outside the pin takes n/2 taps and can never be lopsided. (2) Squares, not edges, are the targets: 44 points or more on a phone 375 points wide. (3) Exactly one answer for every board, checked by two separate searches. (4) A hint in three steps that gives a reason where there is a simple one. (5) All 180 boards are open; no ads.
+- **Where we trail:** 180 boards against generators that never run out (Simon Tatham's collection makes any size on demand); 7 by 9 is our largest board; iPhone only; no ratings, installs or player evidence.
 - **Stop condition.** Fewer than 50 first downloads 60 days after going live: do not expand.
-- **Standalone or suite.** No other game of ours is about guiding light with mirrors. Akari Evening is a number-clue grid of lamps that shine in all directions; Mind the Piano slides furniture in a room seen from above (closest in setting, different in play: nothing slides here). Settings, saving, languages and sheets share code with our other games, so a 4.3(a) rejection is possible.
-- **Passed over in the queue on 2027-01-01** (entries up to rank 47: see `games/this-big/DESIGN.md` and `games/lemon-court/DESIGN.md`): 48 Darts, 53 Mini-golf, 58 Bowling (how a throw feels cannot be judged without a phone), 49 Hangman (we have four letter games; the leaders have 11,000 to 22,000 ratings and we have no advantage to measure), 50 Xiangqi, 51 Klotski and 55 Shogi (built), 52 (suite entry), 54 Tube Sort (324,000 ratings at the top, and offline, no-ad copies already there). 57 Solo Whist and 59 Sokoban stay open and come next.
+- **Standalone or suite.** Shikaku Garden is the closest sibling: it also cuts a grid into regions, but into rectangles by their area numbers. Nothing of ours is about symmetry or has squares that arrive in pairs. Settings, saving, languages and sheets share code with our other games (this one was started from Wake the Cat's shell), so a 4.3(a) rejection is possible.
+- **Passed over in the queue on 2027-01-01:** rank 63, Carrom: Carrom Pool has 63,000 US ratings, and how a flick feels cannot be judged without a phone (as for 48, 53 and 58 before). Earlier ranks: see `games/rooftop-two/DESIGN.md`.
 
 ## Design thesis
-**The house before breakfast.** The light is up, the cat is not. Every rival shows neon in the dark; this is sunlight on a kitchen floor.
+**A rule you can pin to a wall.** "Symmetric under a rotation of 180 degrees" is a sentence; a piece of paper held by one pin, which you could spin half round without anybody noticing, is a thing. Every rival draws dots and lines in space; this is cork, paper and drawing pins.
 
-**Signature moment:** the light reaches the cat, it sits up with wide green eyes, and the whole dim room fills with morning.
+**Signature interaction:** the twin. Every square you lay brings the square on the other side of the pin, with a short white line between the two.
 
-**Unconventional choice:** somebody must *not* be reached. In the nursery the baby stays asleep, so the shortest way is often the wrong one.
+**Signature moment:** when the cork is covered, every paper makes its half turn and lands exactly as it was.
 
-**Recognisable with name and color hidden:** a floor plan with a thick wall and a window in it, one bent band of light, a curled cat.
+**Unconventional choice:** the player cannot make an asymmetric region at all. The rule that is hardest to keep by hand is kept by the game, so what is left is the actual puzzle: which pin gets which square.
+
+**Recognisable with name and color hidden:** a framed cork board, rectangles and S-shapes of paper with dark edges, a round pin with a highlight in each.
 
 ## Rules as built
-- Light comes in at a window and goes straight. A mirror turns it by a right angle; both sides reflect.
-- The player has a fixed number of mirrors, one to five, for bare floor only. Tap: put, turn, take back. Or pull a mirror to another square; pulled onto another, the two change places.
-- The cat and its kitten want light and stop it. Flowers want light and let it pass. Furniture stops it. The baby stops it and must have none.
-- Mirrors with nails stay. Glass lets light through and also turns it.
-- Done when everybody who wants light has some and the baby has none.
-- No colors of light and no mixing (the queue's idea): color as the only signal is hard on many eyes.
+- A board of squares and some pins. A pin sits in a square, on the line between two, or on the corner of four; those squares are its paper from the start and stay.
+- Every square must end up on exactly one paper. Every paper has exactly one pin, is in one piece, and looks the same after half a turn round its pin.
+- Tap paper: its pin is chosen. Tap bare cork: the chosen pin gets that square and its twin. Tap a square of the chosen paper: it and its twin go back to cork. Pull a finger from a paper across squares: they are laid as it goes.
+- A square cannot be laid when its twin would be off the board or when it or its twin lies under another pin; the game says which.
+- Laying a square that another paper has takes it, and takes its twin out of that other paper.
+- A piece of paper that does not hang together with its pin is hatched, and the sentence says so. It is allowed while working.
+- Done when the cork is covered and no piece is loose.
 
-## Rooms
-180, thirty in each part of the house: Kitchen, Sunroom (flowers), Hallway (nailed mirrors), Nursery (baby), Porch (glass), Attic (two windows). Five to seven squares wide, six to eight high.
-`tools/rooms/make_rooms.cpp` makes random rooms and keeps one only when an exhaustive search finds exactly one set of mirrors, no smaller set does it, and furniture that is not needed is mostly taken out. A cradle must matter: without it there would be another answer. Order inside a part: the number of mirrors, the size of the search and the number of near misses. That is a guess at how hard a room feels; nobody has played them.
-`tests/test_room.gd` checks every room again with a solver of its own for up to three mirrors, and no room twice, also not turned or mirrored.
+## Boards
+180, thirty of each size: Tickets 5×5, Postcards 6×6, Letters 6×7, Posters 7×7, Maps 7×8, Plans 7×9.
+`tools/boards/make_boards.py` (Python, fixed seed, about a minute) grows random symmetric papers, keeps a board only when an exhaustive search finds exactly one answer, at most a quarter of the papers are single squares, and from 6×6 on one paper has six squares or more. Inside a size the order is: squares still open after the simple rule "only one pin has room" has been applied as often as it helps, then the size of the search. The first ten of each size fall to that rule alone. That is a guess at how hard a board feels; nobody has played them.
+`tests/test_board.gd` solves every board again with the game's own search (`scripts/board.gd`, written apart from the tool) and checks that no board comes twice, also not turned or mirrored.
 
 ## The hint
-Compares with the only answer. A mirror in a wrong square is named first, then one that is the wrong way round, then the row or column of the next one; asked again, the square; asked once more, the mirror stands there (Undo takes it back). A room in which the hint has placed a mirror gets a check mark instead of a sun. Free, no limit. It does not give a reason, so there is no "Why?".
+Compares with the only answer. A square on the wrong paper is named first; asked again, it is taken away. Otherwise: first a square ("Which pin can reach this square and its twin?"), then its pin, then the paper is laid (Undo takes it back). When every other pin is ruled out by what lies on the board, the second step says so, and "?" shows the reason under "Why?". A board on which the hint laid or took a square gets a check mark instead of a pin. Free, no limit.
 
 ## First 30 seconds
-Straight into the kitchen: one beam, one cat, one mirror. "Tap a square in the light. The mirror should send it to the cat." One or two taps, and it is awake.
+Straight onto the first board: five pins, and all of the paper follows from "only one pin has room". "Tap a pin, then an empty square beside it. Watch its twin." The second and third boards say the other two halves of the rule.
 
 ## Layout (320x568 to 430x932)
-Title and room; the house (all rooms), "?" and Menu. The room fills what is left. One sentence, two lines reserved. Hint, undo, take all back; beside them the mirrors that are left, or Next room. Nothing scrolls. Squares are 44 points or more on a phone 375 points wide.
+Title and board name; all boards, "?" and Menu. The board fills what is left. One sentence, two lines reserved. Hint, undo, bare board; beside them the chosen paper, or Next board. Nothing scrolls. Squares are 44 points or more on a phone 375 points wide (7 across: 50).
 
 ## Visual system
-- **Cut paper:** flat shapes with one dark edge and a small shadow, all drawn by code (`scripts/art.gd`), no picture files. Round buttons with a thicker lower edge.
-- **Type.** Vollkorn 900 for titles, Sofia Sans for everything else. SIL OFL. No other game here pairs these. 16 px floor, 18 px running text.
-- **Tokens:** `scripts/palette.gd`; `tests/test_looks.gd` holds the limits in both looks. The six floors are dim by design: the light is at least 3:1 on each.
-- Sunlight and Moonlight: the same rooms, a gold beam or a silver one.
-- Nothing by color alone: asleep and awake differ in pose and eyes, dark and lit flowers in shape, nailed mirrors have nails, a woken baby has a ring and an open mouth.
+- **Pin board:** cork with grain, a wooden frame, flat paper with a dark edge and a small shadow, round pins; all drawn by code (`scripts/art.gd`), no picture files. Buttons are labels: nearly square corners, a shadow edge below.
+- **Type.** Vollkorn 800 for titles, Sofia Sans for everything else. SIL OFL. The pairing is Wake the Cat's; the palette is not. 16 px floor, 18 px running text.
+- **Palette.** Daylight: wall #F1E9DA, ground #FBF6EC, ink #1F2A33, teal #0E6464 for the main button, cork #C9975E in a frame #6E4A2B, pin #D8362A; papers #FFF1A6, #FFC6BE, #BCE1F5, #CBEABD, #E2CFF5, #FFD7A3. Lamplight: wall #1A2129, ink #F7F0E3, amber #F2B84B, cork #7C5C3B.
+- **Tokens:** `scripts/palette.gd`; `tests/test_looks.gd` holds the limits in both looks. Six papers; two that touch in the answer never share one.
+- Daylight and Lamplight: the same board on a pale wall or a dark one.
+- Nothing by color alone: papers are separated by dark edges, the chosen pin has a ring and its paper a heavier edge, a loose piece is hatched.
 
 ## Motion and sound
-The light runs on from the mirror that was touched, 26 squares a second; the mirror swings; the room brightens in about a second. Short sounds and pulses of the shared kit. Reduce motion: everything is simply there. State never waits for animation.
+New paper grows in within a sixth of a second; a white line joins a square and its twin and fades; at the end every paper turns half round in 0.9 s. Short sounds and pulses of the shared kit. Reduce motion: everything is simply there. State never waits for animation.
 
 ## Copy voice
-Someone in slippers who speaks quietly so as not to wake the others. Never "wrong", never "hurry".
+Somebody tidying a notice board who says what they see. Never "wrong", never "hurry".
 
 ## Text on the play screen
-One sentence of at most 14 words. Counted by `tests/test_help_sheet.gd`. A tap on anything that is not floor says what it does.
+One sentence of at most 14 words. Counted by `tests/test_help_sheet.gd`.
 
 ## Help sheet
-Four drawn steps, a key of every thing and button, two notes.
+Four drawn steps, a key of every mark and button, "Why?" for the last hint, three notes.
 
 ## Nudges
-Rules and 40 lines in `scripts/nudges.gd`; no native bridge, so nothing is asked or sent and the switch stays hidden. What is unusual: they report from the room that was left, like a note on the kitchen table. The lines have not been read by a person.
+Rules and 40 lines in `scripts/nudges.gd`; no native bridge, so nothing is asked or sent and the switch stays hidden. What is unusual: they speak for the board that was left, as if the pins had opinions. The lines have not been read by a person.
 
 ## Icon direction
-One cat, cut by the edge of the sunlight: half asleep in blue, half awake in gold. Painted by the game's own code (`art/`).
+One S-shaped paper on cork with its pin, caught a little way into its half turn. Painted by the game's own code (`art/`).
 
 ## Screenshot story
-1 everybody awake 2 the light on its way 3 the nursery 4 a hint that leaves something to do 5 glass and two cats 6 180 rooms 7 moonlight 8 larger text.
+1 a board half covered, a pin chosen 2 the twin 3 the hint with its reason 4 a finished board 5 180 boards 6 the largest board by lamplight 7 help 8 larger text.
 
 ## Data
-No account, ads or purchases. Mirrors, finished rooms and settings stay on the device; copy and restore as text. Builds with configuration send the shared anonymous usage statistics (switch in the Menu).
+No account, ads or purchases. Paper, finished boards and settings stay on the device; copy and restore as text. Builds with configuration send the shared anonymous usage statistics (switch in the Menu).
 
 ## Not doing
-Coins, lives, stars to unlock, streaks, a clock, a daily that can be missed, colors of light.
+Coins, lives, stars to unlock, streaks, a clock, a daily that can be missed, drawing walls by hand.
 
 ## Known limits
-iPhone only on Apple; on tablets the page is a phone page. Undo starts empty after a restart. On a phone 320 points wide squares can be 37 points. VoiceOver and TalkBack: not tried; every square is a button with a name.
+iPhone only on Apple; on tablets the page is a phone page. Undo starts empty after a restart. No generator in the app: 180 boards and no more. On a phone 320 points wide squares of the 7-wide boards are 42 points. VoiceOver and TalkBack: not tried; every square is a button with a name.
 
 ## Events for a later measurement
-Only the shared kit's allowlisted events are sent (app opens, sessions, active days). Useful later, not built: room finished, hint level used, part of the house opened.
+Only the shared kit's allowlisted events are sent (app opens, sessions, active days). Useful later, not built: board finished, hint level used, size opened.
