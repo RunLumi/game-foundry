@@ -880,26 +880,14 @@
    ["expert_large", "Larger text, no ads, no timer"]
   ],
  "nonogram-canvas": [
-  [
-   "solved",
-   "Every board reveals a picture"
-  ],
-  [
-   "mid",
-   "Fill squares to match the numbers"
-  ],
-  [
-   "help",
-   "Rules and a key, one tap away"
-  ],
-  [
-   "hint",
-   "Hints point before they fill"
-  ],
-  [
-   "daily",
-   "A shared board every day. No ads."
-  ]
+  ["mid253", "Paint by numbers, find the picture"],
+  ["solved253", "Done? The real colors run in"],
+  ["panels9+mural2", "Six large murals, panel by panel"],
+  ["hint170", "Hints that tell you why"],
+  ["week+wall", "A new tile for your wall every day"],
+  ["done44+shelf1", "358 pictures, all open"],
+  ["close282", "Close-up: large squares on any phone"],
+  ["large+contrast+mid190", "Larger text, high contrast"]
  ],
  "quiet-shot": [
   [

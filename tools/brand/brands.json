@@ -613,19 +613,21 @@
   },
   "nonogram-canvas": {
     "name": "Nonogram Canvas",
-    "tagline": "Picture logic, no ads",
-    "icon": "icon-v1.png",
-    "bg": "#27343D",
-    "bg2": "#1C262D",
-    "ink": "#F7F0E1",
-    "muted": "#C9C2B2",
-    "accent": "#C4452F",
+    "tagline": "Picture cross, no ads",
+    "icon": "icon-live.png",
+    "apply_to_game": false,
+    "bg": "#2C3843",
+    "bg2": "#1E2831",
+    "ink": "#FBF3E2",
+    "muted": "#C2CBCF",
+    "accent": "#BF4230",
     "display": {
-      "path": "games/cribbage-table/fonts/Lora-Variable.ttf",
+      "path": "games/nonogram-canvas/fonts/BricolageGrotesque-Variable.ttf",
       "weight": 700
     },
     "text": {
-      "path": "games/crazy-eights-table/fonts/Lato-Regular.ttf"
+      "path": "games/nonogram-canvas/fonts/Commissioner-Variable.ttf",
+      "weight": 500
     }
   },
   "quiet-shot": {
