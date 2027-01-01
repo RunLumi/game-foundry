@@ -40,7 +40,7 @@
     "territories": "all available",
     "age_rating": "4+ / Everyone",
     "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
-    "category": "Games › Puzzle (primary), Games › Family (secondary)",
+    "category": "Games › Board (primary), Games › Puzzle (secondary)",
     "automatic_release": "AFTER_APPROVAL",
     "audience_fit_40_plus": "unknown"
   },
