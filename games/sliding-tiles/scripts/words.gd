@@ -65,7 +65,7 @@ static func status(g: Control) -> String:
 	if g._message != "":
 		return g._message
 	if not g._route.is_empty():
-		return hint(g._route, g._step).replace(": ", ":\u00a0")  # the number stays with its word
+		return hint(g._route, g._step)
 	return _coach(g)
 
 

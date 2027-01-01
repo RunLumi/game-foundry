@@ -1087,8 +1087,8 @@
    "text": "滑块拼图"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "免费离线的单人滑块拼图。"
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "一款免费的数字华容道（15 拼图），完全离线可玩，没有广告、没有计时，也无需账号。"
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",

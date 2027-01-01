@@ -27,14 +27,14 @@ WALL, WALL_LOW, BENCH, EDGE = (235, 201, 184), (223, 181, 161), (15, 70, 80), (1
 WALNUT, INK, CREAM, BRASS = (90, 53, 36), (43, 19, 16), (255, 246, 238), (242, 193, 78)
 # name, state for qa.gd, ground, caption in two lines
 SHOTS = [
-    ("01-heron", "both+most193", "wall", ("The 15 puzzle,", "in fine wood")),
+    ("01-heron", "both+mid241", "wall", ("The 15 puzzle,", "in fine wood")),
     ("02-fox", "picture+solved195", "bench", ("In order, it is", "one piece again")),
     ("03-numbers", "numbers+mid185", "wall", ("Pictures, or", "plain numbers")),
     ("04-hint", "both+hint206", "bench", ("Hints that teach", "the method")),
     ("05-large", "both+most509", "wall", ("From 8 tiles", "up to 35")),
     ("06-boards", "books", "bench", ("540 boards,", "all of them open")),
     ("07-snail", "numbers+most360", "wall", ("Finish as a snail,", "or as a snake")),
-    ("08-easy", "large+numbers+mid60", "bench", ("No timer, no ads,", "large numbers")),
+    ("08-easy", "large+numbers+level60", "bench", ("No timer, no ads,", "large numbers")),
 ]
 SIZES = {"framed": (1290, 2796), "framed-play": (1080, 1920)}
 

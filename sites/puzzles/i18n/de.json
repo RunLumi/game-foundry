@@ -1123,8 +1123,8 @@
    "text": "Schiebepuzzle"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Ein kostenloses Offline-Schiebepuzzle für eine Person."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Ein kostenloses Fünfzehnerspiel, das ganz offline läuft, ohne Werbung, ohne Zeitlimit und ohne Konto."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",

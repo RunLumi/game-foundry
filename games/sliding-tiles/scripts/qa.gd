@@ -48,7 +48,7 @@ static func _board(g: Control, number: int, kind: String) -> void:
 		"mid":
 			play_on(g, 0.5)
 		"most":
-			play_on(g, 0.85)
+			play_on(g, 0.8)
 		"hint", "why":
 			play_on(g, 0.3)
 			g._hint()

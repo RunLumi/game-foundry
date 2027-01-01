@@ -613,7 +613,7 @@ func _refresh() -> void:
 
 
 func _say(text: String) -> void:
-	_line = text
+	_line = text.replace(": ", ":\u00a0")  # a number stays with its word
 	_fit_line()
 
 
