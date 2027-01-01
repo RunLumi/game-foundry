@@ -314,7 +314,7 @@
   ],
   [
    "language",
-   "76 languages"
+   "75 languages"
   ]
  ],
  "good-eye": [
@@ -348,7 +348,7 @@
   ],
   [
    "large+aim128",
-   "Larger text, 76 languages"
+   "Larger text, 75 languages"
   ]
  ],
  "tangram-atelier": [
@@ -574,7 +574,7 @@
   ],
   [
    "language",
-   "76 languages"
+   "75 languages"
   ]
  ],
  "tripeaks-table": [
@@ -686,7 +686,7 @@
   ],
   [
    "mid@ja",
-   "Menus and hints in 76 languages"
+   "Menus and hints in 75 languages"
   ]
  ],
  "dominoes-table": [
@@ -754,7 +754,7 @@
   ],
   [
    "language",
-   "76 languages"
+   "75 languages"
   ]
  ],
  "crazy-eights-table": [
@@ -814,7 +814,7 @@
   ],
   [
    "mid@ja",
-   "Menus and hints in 76 languages"
+   "Menus and hints in 75 languages"
   ]
  ],
  "canasta-table": [
@@ -988,7 +988,7 @@
   ],
   [
    "menu",
-   "Three neighbours, 37 languages"
+   "Three neighbours, 36 languages"
   ]
  ],
  "number-pyramid": [
@@ -1260,7 +1260,7 @@
   ],
   [
     "room30+ja+day",
-    "Menus and help in 37 languages"
+    "Menus and help in 36 languages"
   ]
   ],
  "sixgate": [
@@ -1331,7 +1331,7 @@
    "Larger text and no clock"
   ]
  ],
-  "akari-evening": [["mid61", "Light the whole lane"], ["solved43", "Every window on"], ["hint88", "Hints that tell you why"], ["mid146", "Houses without a number"], ["clash30", "See what went wrong"], ["map47", "150 boards, no guessing"], ["daily", "One new board a day"], ["large+mid20", "Larger text, 76 languages"]],
+  "akari-evening": [["mid61", "Light the whole lane"], ["solved43", "Every window on"], ["hint88", "Hints that tell you why"], ["mid146", "Houses without a number"], ["clash30", "See what went wrong"], ["map47", "150 boards, no guessing"], ["daily", "One new board a day"], ["large+mid20", "Larger text, 75 languages"]],
   "star-atlas": [
     ["begun358", "The Queens puzzle, never a guess"],
     ["solved420", "Solve it and night falls"],
@@ -1443,5 +1443,6 @@
  ],
   "rooftop-two": [["day+five", "Every play builds another storey"], ["day+pair", "Go higher, or pass"], ["day+hintfree", "A hint that tells you why"], ["day+hand", "Cards or skill? Look and see"], ["night+hintfive", "No ads, no timer, offline"], ["day+lead", "Nobody higher? The flag is yours"], ["day+helphouse", "Hong Kong or Manila rules"], ["day+bell+bigtext", "Larger text built in"]],
   "queen-and-cover": [["day+hintqueen", "A line that keeps its word"], ["day+goneback", "Missed? The powder shows why"], ["day+covered", "Take the queen, then cover her"], ["day+record", "Nilu, Homi or Tara?"], ["night+two", "Two players, one phone"], ["day+alone", "Or alone, in few strokes"], ["night+again", "No ads, no clock, offline"], ["day+mid+bigtext", "Larger text built in"]],
+  "half-turn": [["day+board149m6", "Pin up paper, cover the cork"], ["day+chosen", "Tap a square, its twin follows"], ["day+why", "A hint that tells you why"], ["day+board129done", "Half a turn, and it still fits"], ["day+mid+boards", "180 boards, all open"], ["dusk+board176m9", "No ads, no timer, offline"], ["day+help", "The rules in four pictures"], ["day+board133m8+bigtext", "Larger text built in"]],
   "still-house": [["day+mid", "Stand screens, stop the wind"], ["day+look", "A hint shows where to look"], ["day+why", "And then it tells you why"], ["day+done", "Not a breath of wind"], ["day+mid+boards", "180 houses, all open"], ["dusk+big", "No ads, no timer, offline"], ["day+help", "The rules in five pictures"], ["day+mid+bigtext", "Larger text built in"]]
 }

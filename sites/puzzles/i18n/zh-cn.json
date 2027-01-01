@@ -1346,6 +1346,14 @@
    "en": "A free, offline carrom game.",
    "text": "免费的离线克朗棋游戏。"
   },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "星系（Tentai Show）逻辑谜题"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "名为星系、螺旋星系或 Tentai Show 的逻辑谜题的免费离线版本。"
+  },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",
    "text": "Heyawake 逻辑谜题"

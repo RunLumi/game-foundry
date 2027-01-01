@@ -454,6 +454,15 @@
     <image:image><image:loc>https://runlumi.app/games/loop-lantern/shot-1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/half-turn/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/mine-sweep-table/</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/mine-sweep-table/icon.png</image:loc></image:image>
@@ -550,6 +559,9 @@
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/battleship-harbor/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/one-path/</loc>

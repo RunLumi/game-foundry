@@ -979,6 +979,24 @@
       "weight": 700
     }
   },
+  "half-turn": {
+    "name": "Half Turn",
+    "tagline": "Galaxies on a pin board",
+    "icon": "icon-d.png",
+    "bg": "#F1E9DA",
+    "bg2": "#C9975E",
+    "ink": "#1F2A33",
+    "muted": "#4C5C68",
+    "accent": "#0E6464",
+    "display": {
+      "path": "games/half-turn/fonts/Vollkorn-Variable.ttf",
+      "weight": 800
+    },
+    "text": {
+      "path": "games/half-turn/fonts/SofiaSans-Variable.ttf",
+      "weight": 700
+    }
+  },
   "cage-hearth": {"name": "Cage Hearth", "tagline": "Calcudoku, never a guess", "icon": "icon-live.png", "apply_to_game": false, "photo": "store/assets/cage-hearth/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#4A1A10", "bg2": "#2C0F09", "ink": "#FFF3E0", "muted": "#F3D3B8", "accent": "#F0B95A", "display": {"path": "games/cage-hearth/fonts/Vollkorn-Variable.ttf", "weight": 700}, "text": {"path": "games/cage-hearth/fonts/SofiaSans-Variable.ttf", "weight": 500}},
   "prop-and-cop": {
     "name": "Prop & Cop",

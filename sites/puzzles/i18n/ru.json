@@ -1347,6 +1347,14 @@
    "en": "A free, offline carrom game.",
    "text": "Бесплатный карром, работает без интернета."
   },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "Логическая головоломка «Галактики» (Tentai Show)"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "Бесплатная офлайн-версия логической головоломки, известной как «Галактики», «Спиральные галактики» или Tentai Show."
+  },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",
    "text": "Логическая головоломка Heyawake"

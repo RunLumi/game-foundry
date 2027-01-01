@@ -138,7 +138,7 @@ def main() -> int:
     p.add_argument("--live", action="store_true", help="Make the read-only requests")
     args = p.parse_args()
 
-    terms = list(dict.fromkeys(t.strip() for t in args.terms.read_text().splitlines() if t.strip()))
+    terms = list(dict.fromkeys(t.strip() for t in args.terms.read_text(encoding="utf-8").splitlines() if t.strip()))
     if not args.live:
         for t in terms:
             print("\n".join(requests_for(t, args.country)))

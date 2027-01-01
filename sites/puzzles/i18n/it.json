@@ -1383,6 +1383,14 @@
    "en": "A free, offline carrom game.",
    "text": "Un gioco di carrom gratuito che funziona offline."
   },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "Rompicapo logico Galassie (Tentai Show)"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "Una versione gratuita e offline del rompicapo logico chiamato Galassie, Galassie a spirale o Tentai Show."
+  },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",
    "text": "Rompicapo logico Heyawake"

@@ -1391,6 +1391,14 @@
    "en": "A free, offline carrom game.",
    "text": "Permainan karambol gratis yang bisa dimainkan offline."
   },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "Teka-teki logika Galaxies (Tentai Show)"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "Versi gratis dan offline dari teka-teki logika yang disebut Galaxies, Spiral Galaxies, atau Tentai Show."
+  },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",
    "text": "Teka-teki logika Heyawake"

@@ -1346,6 +1346,14 @@
    "en": "A free, offline carrom game.",
    "text": "لعبة كيرم مجانية تعمل دون إنترنت."
   },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "لغز منطقي: المجرّات (Tentai Show)"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "نسخة مجانية تعمل دون اتصال من اللغز المنطقي المعروف باسم المجرّات أو المجرّات الحلزونية أو Tentai Show."
+  },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",
    "text": "لغز منطقي «هياواكي»"
