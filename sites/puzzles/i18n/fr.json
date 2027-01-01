@@ -1346,6 +1346,14 @@
   "game.prop-and-cop.blurb": {
    "en": "A free, offline game of solo whist for one person against three computer players.",
    "text": "Un jeu de whist solo gratuit et hors ligne, pour une personne contre trois joueurs gérés par l’ordinateur."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "Casse-tête de caisses à pousser"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "Un casse-tête de caisses à pousser gratuit, jouable hors ligne."
   }
  }
 }

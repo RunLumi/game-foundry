@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "category": "shape-and-picture-puzzles",
+  "game_type": "Box-pushing puzzle",
+  "also_called": [
+    "Push the box puzzle",
+    "Box pushing puzzle",
+    "Warehouse puzzle"
+  ],
+  "seo_title": "Push Box Puzzle Offline, No Ads | Pumpkin Cellar",
+  "meta_description": "Pumpkin Cellar is a free, offline box-pushing puzzle: drag a pumpkin and a badger rolls it into the cellar. 180 gardens, hints from any position, no ads.",
+  "answer": "Pumpkin Cellar is a free, offline box-pushing puzzle. You drag a pumpkin to where you want it, and a badger walks round it and pushes. It can push but never pull, so a pumpkin in a corner stays there. A garden is done when every hole has a pumpkin. There are 180 gardens, each solved by two separate programs, and a hint works from any position. There are no ads, no timer and no account.",
+  "how_to_play": [
+    "Drag a pumpkin to where you want it, or tap it and then one of the dots.",
+    "The badger walks round it by itself and pushes one pumpkin at a time.",
+    "Roll a pumpkin into every hole. It does not matter which one goes where.",
+    "Keep pumpkins out of corners: the badger can never pull."
+  ],
+  "rules_notes": [
+    {
+      "heading": "Can a pumpkin come out of a hole again?",
+      "text": "Yes. It can be rolled on, and sometimes it has to be."
+    },
+    {
+      "heading": "What does the small cross mean?",
+      "text": "This pumpkin can no longer reach any hole. Undo takes back one trip at a time, as far as the beginning."
+    },
+    {
+      "heading": "Can every garden be solved?",
+      "text": "Yes. One program made the gardens by searching backwards from the end, and a second one, written differently, solved all 180 again."
+    }
+  ],
+  "tips": [
+    "Look at the holes first: from which side can a pumpkin come in at all?",
+    "Fill the hole that is hardest to reach first.",
+    "Along a wall a pumpkin can only follow the wall. Is there a hole on it?",
+    "Before a push ask where the badger will stand afterwards."
+  ],
+  "faq": [
+    {
+      "q": "Do I have to steer the badger?",
+      "a": "No. It finds the way itself. Tap a free square if you want it to walk somewhere."
+    },
+    {
+      "q": "How does the hint work?",
+      "a": "It shows which pumpkin is next, then where to, and on the next tap the badger does it. If the garden cannot be finished any more, it says so and goes back to where it could. Hints are free."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/pumpkin-cellar/scripts/garden.gd"
+    },
+    {
+      "claim": "180 gardens, solved by two programs",
+      "file": "games/pumpkin-cellar/tools/gardens/check_gardens.py"
+    },
+    {
+      "claim": "hint",
+      "file": "games/pumpkin-cellar/scripts/solver.gd"
+    },
+    {
+      "claim": "all gardens open",
+      "file": "games/pumpkin-cellar/scripts/gardens_sheet.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/pumpkin-cellar/README.md"
+    }
+  ]
+}

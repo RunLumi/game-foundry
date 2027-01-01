@@ -83,6 +83,24 @@ class PlayUpdateTest(unittest.TestCase):
         self.assertFalse(any(u.endswith(":commit") for _, u, _ in self.calls))
         self.assertEqual(self.calls[-1][0], "DELETE")
 
+    def test_cleanup_delete_failure_preserves_original_error(self):
+        bundle(self.out, "base/assets/telemetry.cfg")
+
+        def call(method, url, body=None, raw=None, content_type="application/json"):
+            self.calls.append((method, url.split("/applications/")[-1], body))
+            if method == "POST" and url.endswith("/edits"):
+                return {"id": "E"}
+            if method == "GET" and url.endswith("/tracks/production"):
+                return {"releases": [{"status": "completed", "versionCodes": [str(self.code)]}]}
+            if method == "DELETE":
+                raise pu.play.PlayError("delete failed")
+            return {}
+
+        with mock.patch.object(pu.play, "call", side_effect=call), \
+                self.assertRaisesRegex(ValueError, "not newer"):
+            pu.update(self.game, self.out)
+        self.assertEqual(self.calls[-1][0], "DELETE")
+
 
 if __name__ == "__main__":
     unittest.main()

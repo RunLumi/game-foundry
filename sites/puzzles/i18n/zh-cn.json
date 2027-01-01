@@ -1313,6 +1313,14 @@
   "game.prop-and-cop.blurb": {
    "en": "A free, offline game of solo whist for one person against three computer players.",
    "text": "一款免费的离线单人惠斯特纸牌游戏，一名玩家对三名电脑玩家。"
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "推箱子益智游戏"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "免费的离线推箱子谜题。"
   }
  }
 }

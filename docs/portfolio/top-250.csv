@@ -57,7 +57,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 56,Research,Word / logic,18,Laser & Prism Mirror Puzzle,New concept,wake-the-cat,,laser mirror puzzle,,,Rotate mirrors and prisms to route beams to receivers.,Split beams and mix colors as explicit puzzle rules.,IR-085
 57,Research,Card / board / dice,31,Solo Whist,New concept,prop-and-cop,,solo whist offline,,,Bid and play classic British whist contracts,Includes abundance and misère calls.,IR-153
 58,Research,Other,9,10-Pin Bowling Hook Sim,New concept,,,bowling offline,,,Roll a ball with directional spin toward ten pins,Swipe hook and lane oil patterns.,IR-309
-59,Research,Word / logic,19,Classic Sokoban Warehouse,New concept,,,sokoban classic offline,,,Push crates onto goal squares without blocking routes,Large verified set with deadlock-aware level design.,IR-573
+59,Research,Word / logic,19,Classic Sokoban Warehouse,New concept,pumpkin-cellar,,sokoban classic offline,,,Push crates onto goal squares without blocking routes,Large verified set with deadlock-aware level design.,IR-573
 60,Research,Card / board / dice,32,French Tarot (78-Card),New concept,,,tarot francais hors ligne,,,Bid and play tarot with three to five bot players,Supports Oudlers and petit au bout scoring.,IR-169
 61,Reserve,Word / logic,20,Lights-Out Grid Toggle,New concept,,,lights out puzzle offline,,,Toggle cells to switch off all lights,Each move flips an orthogonal cross.,IR-574
 62,Reserve,Card / board / dice,33,Big Two (Pusoy Dos),New concept,,,big two pusoy dos offline,,,Shed poker-combination hands before three opponents,Sharp offline bots and fast turn flow.,IR-158

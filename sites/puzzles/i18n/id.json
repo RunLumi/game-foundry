@@ -1358,6 +1358,14 @@
   "game.prop-and-cop.blurb": {
    "en": "A free, offline game of solo whist for one person against three computer players.",
    "text": "Permainan kartu solo whist gratis dan luring untuk satu orang melawan tiga pemain komputer."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "Teka-teki dorong kotak"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "Teka-teki dorong kotak gratis yang bisa dimainkan offline."
   }
  }
 }

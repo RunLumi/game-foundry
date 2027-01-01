@@ -3135,6 +3135,50 @@ Questions:
 - Are there ads or purchases? No.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Pumpkin Cellar (Box-pushing puzzle)
+
+URL: https://runlumi.app/games/pumpkin-cellar/
+Available: not available to download yet
+
+Pumpkin Cellar is a free, offline box-pushing puzzle. You drag a pumpkin to where you want it, and a badger walks round it and pushes. It can push but never pull, so a pumpkin in a corner stays there. A garden is done when every hole has a pumpkin. There are 180 gardens, each solved by two separate programs, and a hint works from any position. There are no ads, no timer and no account.
+
+How to play:
+1. Drag a pumpkin to where you want it, or tap it and then one of the dots.
+2. The badger walks round it by itself and pushes one pumpkin at a time.
+3. Roll a pumpkin into every hole. It does not matter which one goes where.
+4. Keep pumpkins out of corners: the badger can never pull.
+
+Can a pumpkin come out of a hole again? Yes. It can be rolled on, and sometimes it has to be.
+
+What does the small cross mean? This pumpkin can no longer reach any hole. Undo takes back one trip at a time, as far as the beginning.
+
+Can every garden be solved? Yes. One program made the gardens by searching backwards from the end, and a second one, written differently, solved all 180 again.
+
+Features:
+- Kitchen Garden
+- Orchard
+- Stone Yard
+- Potting Yard
+- Barn
+- Old Cellar
+
+Tips:
+- Look at the holes first: from which side can a pumpkin come in at all?
+- Fill the hole that is hardest to reach first.
+- Along a wall a pumpkin can only follow the wall. Is there a hole on it?
+- Before a push ask where the badger will stand afterwards.
+
+Questions:
+- Is Pumpkin Cellar free? Pumpkin Cellar will be free. There are no ads, no in-app purchases and no subscription.
+- Does Pumpkin Cellar work offline? Yes. Pumpkin Cellar plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Pumpkin Cellar on? Pumpkin Cellar is not available to download yet.
+- Does Pumpkin Cellar collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Pumpkin Cellar has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Pumpkin Cellar? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to steer the badger? No. It finds the way itself. Tap a free square if you want it to walk somewhere.
+- How does the hint work? It shows which pumpkin is next, then where to, and on the next tap the badger does it. If the garden cannot be finished any more, it says so and goes back to where it could. Hints are free.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Pipe Garden (Pipe Puzzle)
 
 URL: https://runlumi.app/games/pipe-garden/

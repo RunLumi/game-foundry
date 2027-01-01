@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "game_slug": "pumpkin-cellar",
+  "source_commit": "",
+  "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+  "status": "draft — owner review pending",
+  "source_locale": "en-US",
+  "apple": {
+    "name": "Pumpkin Cellar: Push Puzzle",
+    "subtitle": "Box-pushing logic, no ads",
+    "promotional_text": "The pumpkins are ripe and the cellar is open. Drag a pumpkin and the badger rolls it there. 180 gardens, hints that always know the way, and no ad after any of them.",
+    "description": "Autumn on a small farm. The pumpkins are ripe, the cellar is open, and the badger has his scarf on.\n\nPumpkin Cellar is a box-pushing logic puzzle, the quiet kind you may know from warehouses and crates. Here the crates are pumpkins. Roll every one of them into a hole and the whole garden goes dark, except for the cellar, which glows.\n\nDrag a pumpkin to where you want it. The badger finds the way round it and does all the pushing, so there are no arrow buttons and no swipe for every single step. Or tap a pumpkin, see every square it can go to, and tap one.\n\nThe catch: the badger can push but never pull. A pumpkin in a corner stays in the corner.\n\n180 gardens in six parts of the farm, from one pumpkin and three pushes to four pumpkins and more than thirty:\n• Kitchen Garden\n• Orchard\n• Stone Yard\n• Potting Yard\n• Barn\n• Old Cellar\n\nEvery garden can be done. Two computer programs have solved each one, and all of them are open from the start.\n\nA hint from any position. It first shows which pumpkin is next, then where to, and only when you ask again does the badger do it. If the garden cannot be finished any more, the hint says so and takes you back to the last place where it could. Hints are free and there is no limit.\n\nUndo takes back a whole trip, as often as you like, even after you have closed the game.\n\nNo ads, none anywhere. No coins, no lives, no clock, no purchases, no account. Plays offline.\n\nDaylight or lantern light. Larger text, high contrast and reduced motion are built in. Menus and help are in 36 languages.\n\nYour progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+    "keywords": "push box,warehouse,crate,brain,teaser,offline,no wifi,classic,relaxing,cozy,badger,autumn,farm,move",
+    "release_notes": "First release.",
+    "support_url": "https://runlumi.app/games/pumpkin-cellar/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "subcategory": "GAMES_PUZZLE",
+    "review_items": {
+      "purpose": "Pumpkin Cellar is an original offline logic puzzle. The player rolls pumpkins into cellar holes in a garden seen from above; a badger pushes them and can never pull. 180 gardens made by our own generator and checked by two solvers. Pictures, gardens, texts and the drag-to-push control were made for this game. No ads, no purchases, no sign-in.",
+      "setup": "no account, login, sample file or configuration. The first launch opens the first garden: drag the pumpkin to the hole. The lantern button gives a hint. The button with four beds opens any of the 180 gardens.",
+      "material": "all pictures were painted by our own rendering code (art/paint.cpp); the short interface sounds are CC0 and the fonts are SIL OFL."
+    }
+  },
+  "google_play": {
+    "title": "Pumpkin Cellar: Push Puzzle",
+    "short_description": "Drag a pumpkin, the badger pushes it home. 180 logic puzzles. No ads. Offline.",
+    "full_description": "Autumn on a small farm. The pumpkins are ripe, the cellar is open, and the badger has his scarf on.\n\nPumpkin Cellar is a box-pushing logic puzzle, the quiet kind you may know from warehouses and crates. Here the crates are pumpkins. Roll every one of them into a hole and the whole garden goes dark, except for the cellar, which glows.\n\nDrag a pumpkin to where you want it. The badger finds the way round it and does all the pushing, so there are no arrow buttons and no swipe for every single step. Or tap a pumpkin, see every square it can go to, and tap one.\n\nThe catch: the badger can push but never pull. A pumpkin in a corner stays in the corner.\n\n180 gardens in six parts of the farm, from one pumpkin and three pushes to four pumpkins and more than thirty:\n• Kitchen Garden\n• Orchard\n• Stone Yard\n• Potting Yard\n• Barn\n• Old Cellar\n\nEvery garden can be done. Two computer programs have solved each one, and all of them are open from the start.\n\nA hint from any position. It first shows which pumpkin is next, then where to, and only when you ask again does the badger do it. If the garden cannot be finished any more, the hint says so and takes you back to the last place where it could. Hints are free and there is no limit.\n\nUndo takes back a whole trip, as often as you like, even after you have closed the game.\n\nNo ads, none anywhere. No coins, no lives, no clock, no purchases, no account. Plays offline.\n\nDaylight or lantern light. Larger text, high contrast and reduced motion are built in. Menus and help are in 36 languages.\n\nYour progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+    "support_url": "https://runlumi.app/games/pumpkin-cellar/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "support_email": "hi@mosselora.com"
+  },
+  "release_decisions": {
+    "bundle_id": "com.streamentry.pumpkincellar",
+    "package_id": "com.streamentry.pumpkincellar",
+    "version_name": "1.0.0",
+    "version_code": 1,
+    "price": "free",
+    "territories": "all available",
+    "age_rating": "4+ / Everyone",
+    "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+    "category": "Games › Puzzle (primary), Games › Family (secondary)",
+    "automatic_release": "AFTER_APPROVAL",
+    "audience_fit_40_plus": "unknown"
+  },
+  "keyword_status": "targets 'push box puzzle' and 'box pushing puzzle'; rival listings and low reviews read 2027-01-01; no search volume (unknown); demand not validated",
+  "english_review": "not yet reviewed by the account owner"
+}

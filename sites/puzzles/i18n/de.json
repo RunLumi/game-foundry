@@ -1352,6 +1352,14 @@
   "game.prop-and-cop.blurb": {
    "en": "A free, offline game of solo whist for one person against three computer players.",
    "text": "Ein kostenloses Solo-Whist-Spiel, das offline läuft, für eine Person gegen drei Computerspieler."
+  },
+  "game.pumpkin-cellar.type": {
+   "en": "Box-pushing puzzle",
+   "text": "Kistenschieber-Rätsel"
+  },
+  "game.pumpkin-cellar.blurb": {
+   "en": "A free, offline box-pushing puzzle.",
+   "text": "Ein kostenloses Kistenschieber-Rätsel, das offline läuft."
   }
  }
 }
