@@ -246,6 +246,15 @@
     <image:image><image:loc>https://runlumi.app/games/prop-and-cop/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/rooftop-two/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/rooftop-two/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/rooftop-two/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/rooftop-two/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/rooftop-two/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/rooftop-two/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/gin-rummy-table/</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/gin-rummy-table/icon.png</image:loc></image:image>
@@ -503,6 +512,9 @@
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/numberlink-paths/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/numberlink-paths/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/numberlink-paths/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/numberlink-paths/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/numberlink-paths/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/skyline-steps/</loc>

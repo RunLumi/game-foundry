@@ -1329,6 +1329,14 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "骰子游戏“关盒子”（Shut the Box）的免费离线版本。"
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "锄大地（大老二）"
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "一人对三名电脑玩家的锄大地（大老二），免费，可离线玩。"
   }
  }
 }
