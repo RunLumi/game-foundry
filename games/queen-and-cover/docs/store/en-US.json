@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "game_slug": "queen-and-cover",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Carrom Offline: Queen & Cover",
+  "subtitle": "Disc pool for 1 or 2, no ads",
+  "promotional_text": "Every stroke leaves its line in the powder. Take it back and try again, against Nilu, Homi or Tara in a corner cafe, or with somebody across the table.",
+  "description": "Every stroke leaves its line in the powder. Missed? Take it back, look at the line, and play it again a little to the left.\n\nQueen & Cover is carrom for one or two people on one phone: slide the striker, aim, and send nine pieces into the corner pockets before the other side does. The red queen counts extra, but only if you cover her with your next piece.\n\nAim in peace. Touch the board where the striker should go, or turn the line half a degree with two arrows. Set the strength. Then tap Shoot. Nothing goes off by accident, and the same stroke can be played again exactly.\n\nA line that keeps its word. The aiming line shows which piece you will meet and where it will go. Long, short or none, as you like it.\n\nThree regulars of a corner cafe. Nilu is easygoing, Homi is steady, Tara is sharp. They use the same striker as you, and the only thing that separates them is how many strokes they consider and how steady their hands are.\n\nTwo players, one phone. Pass it across the table and the board turns round by itself.\n\nOr alone: clear the whole board in as few strokes as you can.\n\nA hint that tells you what will happen. It sets a stroke and says what it does: this piece goes in, this one covers the queen. Tap Shoot and see.\n\nOne board, 12 points or 25 points. Drawn rules one tap away. No strikers to buy, no coins, no clock, no ads, no purchases, no account. Plays offline. Larger text, high contrast, reduced motion and an evening look are built in. Menus and help are in 36 languages.\n\nYour board is saved after every stroke, on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.\n\nHouse rules as played here: a piece of the other side stays down; the striker in a pocket costs one piece; nobody can finish before the queen is covered. Play online, and boards for three or four, are not in the game.",
+  "keywords": "karrom,caram,carom,striker,tabletop,flick,board game,two player,no wifi,classic,family,seniors",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/queen-and-cover/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_BOARD",
+  "review_items": {
+   "purpose": "Queen & Cover is an original offline version of the traditional public-domain board game carrom, for one person against three computer players, for two people on one phone, or alone. Every stroke leaves the way of each piece on the powdered board; a stroke can be taken back and played again. Points are only counted: there is no betting, no currency, no prize and nothing to buy. No ads and no sign-in.",
+   "setup": "no account, login, sample file or configuration. The first launch lays a fresh board: tap Shoot for the opening stroke. The lamp button sets a stroke and says what it will do. To try two players, open Menu, choose Two players, then New match.",
+   "material": "the cafe picture, the three portraits, the icon and the store banners were made for this app with image generation and chosen by us; the portraits show invented people. The board, the pieces and all lines are drawn by our code; the sounds of the board are made by our code, the short interface sounds are CC0 and the fonts are SIL OFL. No real money, wagering or prizes."
+  }
+ },
+ "google_play": {
+  "title": "Carrom Offline: Queen & Cover",
+  "short_description": "Carrom alone or for two on one phone. Every shot leaves its line. No ads.",
+  "full_description": "Every stroke leaves its line in the powder. Missed? Take it back, look at the line, and play it again a little to the left.\n\nQueen & Cover is carrom for one or two people on one phone: slide the striker, aim, and send nine pieces into the corner pockets before the other side does. The red queen counts extra, but only if you cover her with your next piece.\n\nAim in peace. Touch the board where the striker should go, or turn the line half a degree with two arrows. Set the strength. Then tap Shoot. Nothing goes off by accident, and the same stroke can be played again exactly.\n\nA line that keeps its word. The aiming line shows which piece you will meet and where it will go. Long, short or none, as you like it.\n\nThree regulars of a corner cafe. Nilu is easygoing, Homi is steady, Tara is sharp. They use the same striker as you, and the only thing that separates them is how many strokes they consider and how steady their hands are.\n\nTwo players, one phone. Pass it across the table and the board turns round by itself.\n\nOr alone: clear the whole board in as few strokes as you can.\n\nA hint that tells you what will happen. It sets a stroke and says what it does: this piece goes in, this one covers the queen. Tap Shoot and see.\n\nOne board, 12 points or 25 points. Drawn rules one tap away. No strikers to buy, no coins, no clock, no ads, no purchases, no account. Plays offline. Larger text, high contrast, reduced motion and an evening look are built in. Menus and help are in 36 languages.\n\nYour board is saved after every stroke, on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.\n\nHouse rules as played here: a piece of the other side stays down; the striker in a pocket costs one piece; nobody can finish before the queen is covered. Play online, and boards for three or four, are not in the game.",
+  "support_url": "https://runlumi.app/games/queen-and-cover/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.queenandcover",
+  "package_id": "com.streamentry.queenandcover",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (board game without betting, currency or prizes; no simulated gambling: nothing is staked or won)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Board (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown",
+  "apple_id": "6855067360"
+ },
+ "keyword_status": "targets 'carrom offline', 'carrom' (US, GB, CA, AU); rival listings and public reviews read 2027-01-01; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

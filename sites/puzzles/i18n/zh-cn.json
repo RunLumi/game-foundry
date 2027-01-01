@@ -1337,6 +1337,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "一人对三名电脑玩家的锄大地（大老二），免费，可离线玩。"
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "克朗棋"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "免费的离线克朗棋游戏。"
   }
  }
 }

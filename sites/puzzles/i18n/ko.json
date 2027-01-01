@@ -1337,6 +1337,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "한 사람이 컴퓨터 세 명과 겨루는 무료 오프라인 빅 투 게임입니다."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "캐롬"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "무료 오프라인 캐롬 게임입니다."
   }
  }
 }

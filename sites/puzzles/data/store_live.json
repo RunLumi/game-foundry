@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2027-01-01",
  "country": "US",
  "developer": {
   "apple": "https://apps.apple.com/us/developer/id1857847432",
@@ -62,7 +62,7 @@
     "version": "1.0.0"
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.backgammontable",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.backgammontable"
    }
@@ -80,6 +80,7 @@
   },
   "box-forecast": {
    "apple": {
+    "id": "6854801957",
     "live": false
    },
    "play": {
@@ -144,7 +145,7 @@
     "version": "1.0.0"
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.canastatable",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.canastatable"
    }
@@ -194,7 +195,7 @@
     "version": "1.0.0"
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.chesspuzzlestable",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.chesspuzzlestable"
    }
@@ -255,18 +256,89 @@
     "id": "6841287356",
     "ipad": true,
     "languages": [
-     "EN"
+     "AF",
+     "AM",
+     "AR",
+     "AZ",
+     "BE",
+     "BG",
+     "BN",
+     "CA",
+     "CS",
+     "DA",
+     "DE",
+     "EL",
+     "EN",
+     "ES",
+     "ET",
+     "EU",
+     "FA",
+     "FI",
+     "FR",
+     "GL",
+     "GU",
+     "HE",
+     "HI",
+     "HR",
+     "HU",
+     "HY",
+     "ID",
+     "IS",
+     "IT",
+     "JA",
+     "KA",
+     "KK",
+     "KM",
+     "KN",
+     "KO",
+     "KY",
+     "LO",
+     "LT",
+     "LV",
+     "MK",
+     "ML",
+     "MN",
+     "MR",
+     "MS",
+     "MY",
+     "NB",
+     "NE",
+     "NL",
+     "OR",
+     "PA",
+     "PL",
+     "PT",
+     "RM",
+     "RO",
+     "RU",
+     "SI",
+     "SK",
+     "SL",
+     "SQ",
+     "SR",
+     "SV",
+     "SW",
+     "TA",
+     "TE",
+     "TH",
+     "TR",
+     "UK",
+     "UR",
+     "VI",
+     "ZH",
+     "ZH",
+     "ZU"
     ],
     "live": true,
     "minimum_os": "15.0",
     "price": 0.0,
     "rating_count": 0,
     "released": "2026-12-18",
-    "size_bytes": 73626624,
-    "store_name": "Cribbage Table: Card Game",
-    "updated": "2026-12-19",
+    "size_bytes": 81130496,
+    "store_name": "Cribbage Table: Offline",
+    "updated": "2026-12-30",
     "url": "https://apps.apple.com/us/app/id6841287356",
-    "version": "1.0.1"
+    "version": "1.1.0"
    },
    "play": {
     "live": true,
@@ -462,11 +534,11 @@
     "price": 0.0,
     "rating_count": 0,
     "released": "2026-12-18",
-    "size_bytes": 72778752,
+    "size_bytes": 72807424,
     "store_name": "Farkle Table",
-    "updated": "2026-12-19",
+    "updated": "2027-01-01",
     "url": "https://apps.apple.com/us/app/id6841286740",
-    "version": "1.0.1"
+    "version": "1.0.2"
    },
    "play": {
     "live": true,
@@ -666,7 +738,7 @@
     "version": "1.0.1"
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.ginrummytable",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.ginrummytable"
    }
@@ -869,15 +941,14 @@
   },
   "hopstitch": {
    "apple": {
-    "id": "",
+    "id": "6853948196",
     "live": false
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.hopstitch",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.hopstitch"
-   },
-   "submitted": false
+   }
   },
   "kakuro-compass": {
    "apple": {
@@ -1099,6 +1170,7 @@
   },
   "lemon-court": {
    "apple": {
+    "id": "6854811459",
     "live": false
    },
    "play": {
@@ -1113,11 +1185,10 @@
     "live": false
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.longacre",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.longacre"
-   },
-   "submitted": false
+   }
   },
   "loop-lantern": {
    "apple": {
@@ -1164,25 +1235,25 @@
     "version": "1.0.4"
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.mancalashore",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.mancalashore"
    }
   },
   "millpond": {
    "apple": {
-    "id": "",
+    "id": "6853948540",
     "live": false
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.millpond",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.millpond"
-   },
-   "submitted": false
+   }
   },
   "mind-the-piano": {
    "apple": {
+    "id": "6854301839",
     "live": false
    },
    "play": {
@@ -1429,7 +1500,7 @@
   },
   "persimmon-go": {
    "apple": {
-    "id": "",
+    "id": "6853947627",
     "live": false
    },
    "play": {
@@ -1516,6 +1587,7 @@
   },
   "prop-and-cop": {
    "apple": {
+    "id": "6854955651",
     "live": false
    },
    "play": {
@@ -1526,6 +1598,7 @@
   },
   "puffin-pier": {
    "apple": {
+    "id": "6854577346",
     "live": false
    },
    "play": {
@@ -1536,6 +1609,7 @@
   },
   "pumpkin-cellar": {
    "apple": {
+    "id": "6854992104",
     "live": false
    },
    "play": {
@@ -1605,6 +1679,17 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.pyramidtable"
    }
   },
+  "queen-and-cover": {
+   "apple": {
+    "id": "6855067360",
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.queenandcover",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.queenandcover"
+   }
+  },
   "quiet-camp": {
    "apple": {
     "content_rating": "4+",
@@ -1668,15 +1753,61 @@
   },
   "reversi-table": {
    "apple": {
+    "content_rating": "4+",
     "id": "6851992769",
-    "live": false
+    "ipad": true,
+    "languages": [
+     "AR",
+     "BG",
+     "CA",
+     "CS",
+     "DA",
+     "DE",
+     "EL",
+     "EN",
+     "ES",
+     "FI",
+     "FR",
+     "HE",
+     "HI",
+     "HR",
+     "HU",
+     "ID",
+     "IT",
+     "JA",
+     "KO",
+     "MS",
+     "NB",
+     "NL",
+     "PL",
+     "PT",
+     "RO",
+     "RU",
+     "SK",
+     "SV",
+     "TH",
+     "TR",
+     "UK",
+     "VI",
+     "ZH",
+     "ZH"
+    ],
+    "live": true,
+    "minimum_os": "15.0",
+    "price": 0.0,
+    "rating_count": 0,
+    "released": "2026-12-27",
+    "size_bytes": 76230656,
+    "store_name": "Reversi Table: Offline",
+    "updated": "2026-12-27",
+    "url": "https://apps.apple.com/us/app/id6851992769",
+    "version": "1.0.0"
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.reversitable",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.reversitable"
-   },
-   "submitted": false
+   }
   },
   "ripple-rooms": {
    "apple": {
@@ -1705,7 +1836,7 @@
   },
   "rooftop-two": {
    "apple": {
-    "id": "",
+    "id": "6855036684",
     "live": false
    },
    "play": {
@@ -1752,6 +1883,7 @@
   },
   "sixgate": {
    "apple": {
+    "id": "6854563361",
     "live": false
    },
    "play": {
@@ -2027,18 +2159,89 @@
     "id": "6846759209",
     "ipad": true,
     "languages": [
-     "EN"
+     "AF",
+     "AM",
+     "AR",
+     "AZ",
+     "BE",
+     "BG",
+     "BN",
+     "CA",
+     "CS",
+     "DA",
+     "DE",
+     "EL",
+     "EN",
+     "ES",
+     "ET",
+     "EU",
+     "FA",
+     "FI",
+     "FR",
+     "GL",
+     "GU",
+     "HE",
+     "HI",
+     "HR",
+     "HU",
+     "HY",
+     "ID",
+     "IS",
+     "IT",
+     "JA",
+     "KA",
+     "KK",
+     "KM",
+     "KN",
+     "KO",
+     "KY",
+     "LO",
+     "LT",
+     "LV",
+     "MK",
+     "ML",
+     "MN",
+     "MR",
+     "MS",
+     "MY",
+     "NB",
+     "NE",
+     "NL",
+     "OR",
+     "PA",
+     "PL",
+     "PT",
+     "RM",
+     "RO",
+     "RU",
+     "SI",
+     "SK",
+     "SL",
+     "SQ",
+     "SR",
+     "SV",
+     "SW",
+     "TA",
+     "TE",
+     "TH",
+     "TR",
+     "UK",
+     "UR",
+     "VI",
+     "ZH",
+     "ZH",
+     "ZU"
     ],
     "live": true,
     "minimum_os": "15.0",
     "price": 0.0,
     "rating_count": 0,
     "released": "2026-12-13",
-    "size_bytes": 67220480,
+    "size_bytes": 74646528,
     "store_name": "Ten Pair: Offline",
-    "updated": "2026-12-13",
+    "updated": "2026-12-30",
     "url": "https://apps.apple.com/us/app/id6846759209",
-    "version": "1.0.0"
+    "version": "1.1.0"
    },
    "play": {
     "live": false,
@@ -2073,6 +2276,7 @@
   },
   "this-big": {
    "apple": {
+    "id": "6854832961",
     "live": false
    },
    "play": {
@@ -2201,11 +2405,11 @@
     "price": 0.0,
     "rating_count": 0,
     "released": "2026-12-01",
-    "size_bytes": 72845312,
+    "size_bytes": 73181184,
     "store_name": "UNFOLLOW: Let Them Go",
-    "updated": "2026-12-12",
+    "updated": "2027-01-01",
     "url": "https://apps.apple.com/us/app/id6840959152",
-    "version": "1.0.2"
+    "version": "1.0.3"
    },
    "play": {
     "live": true,
@@ -2240,6 +2444,7 @@
   },
   "wake-the-cat": {
    "apple": {
+    "id": "6854855551",
     "live": false
    },
    "play": {
@@ -2250,6 +2455,7 @@
   },
   "whimwood": {
    "apple": {
+    "id": "6854802708",
     "live": false
    },
    "play": {
@@ -2264,7 +2470,7 @@
     "live": false
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.wordladderlane",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.wordladderlane"
    }
@@ -2325,21 +2531,92 @@
     "id": "6842456089",
     "ipad": true,
     "languages": [
-     "EN"
+     "AF",
+     "AM",
+     "AR",
+     "AZ",
+     "BE",
+     "BG",
+     "BN",
+     "CA",
+     "CS",
+     "DA",
+     "DE",
+     "EL",
+     "EN",
+     "ES",
+     "ET",
+     "EU",
+     "FA",
+     "FI",
+     "FR",
+     "GL",
+     "GU",
+     "HE",
+     "HI",
+     "HR",
+     "HU",
+     "HY",
+     "ID",
+     "IS",
+     "IT",
+     "JA",
+     "KA",
+     "KK",
+     "KM",
+     "KN",
+     "KO",
+     "KY",
+     "LO",
+     "LT",
+     "LV",
+     "MK",
+     "ML",
+     "MN",
+     "MR",
+     "MS",
+     "MY",
+     "NB",
+     "NE",
+     "NL",
+     "OR",
+     "PA",
+     "PL",
+     "PT",
+     "RM",
+     "RO",
+     "RU",
+     "SI",
+     "SK",
+     "SL",
+     "SQ",
+     "SR",
+     "SV",
+     "SW",
+     "TA",
+     "TE",
+     "TH",
+     "TR",
+     "UK",
+     "UR",
+     "VI",
+     "ZH",
+     "ZH",
+     "ZU"
     ],
     "live": true,
     "minimum_os": "15.0",
     "price": 0.0,
     "rating_count": 0,
     "released": "2026-12-03",
-    "size_bytes": 67699712,
+    "size_bytes": 75752448,
     "store_name": "Yatzy Veranda: Offline",
-    "updated": "2026-12-16",
+    "updated": "2026-12-30",
     "url": "https://apps.apple.com/us/app/id6842456089",
-    "version": "1.0.3"
+    "version": "1.1.0"
    },
    "play": {
-    "live": false,
+    "live": true,
     "package": "com.streamentry.yatzyveranda",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.yatzyveranda"
    }

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "category": "board-and-dice-games",
+  "game_type": "Carrom",
+  "also_called": [
+    "Karrom",
+    "Caram",
+    "Carrom board",
+    "Disc pool"
+  ],
+  "seo_title": "Carrom Offline for 1 or 2, No Ads | Queen & Cover",
+  "meta_description": "Queen & Cover is free, offline carrom for one or two people on one phone. Every stroke leaves its line in the powder and can be taken back. No ads.",
+  "answer": "Queen & Cover is a free, offline carrom game. You play against one of three computer players, with somebody else on the same phone, or alone for the fewest strokes. Every stroke leaves its lines in the powder on the board, and you can take it back and try again. You set place, line and strength in peace and then tap a button. No ads, no strikers to buy, no clock and no account.",
+  "how_to_play": [
+    "Slide the striker along its line and touch the board where it should go.",
+    "Set the strength and tap Shoot.",
+    "Pocket an own piece and you play again. Who begins has the cream pieces, the other side the black ones.",
+    "After your first piece you may pocket the red queen, but you have to cover her with one of your pieces in the same or the next stroke.",
+    "Be the first to pocket your nine pieces, once the queen is covered."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What happens when the striker falls into a pocket?",
+      "text": "The pieces you pocketed with it and one more come back to the middle, and your turn is over. If you have not pocketed any yet, you lose only the turn."
+    },
+    {
+      "heading": "What if I pocket a piece of the other side?",
+      "text": "It stays down and helps them. If you pocket nothing of your own with it, your turn is over."
+    },
+    {
+      "heading": "How is it scored?",
+      "text": "The winner gets one point for each piece the other side still has on the board, and three more for the queen if the winner covered her. A match is one board, 12 points or 25 points."
+    }
+  ],
+  "tips": [
+    "Take the queen while you still have several pieces to cover her.",
+    "Miss once, take it back and look at the old line before you turn the new one.",
+    "Most strokes need less strength than you think."
+  ],
+  "faq": [
+    {
+      "q": "Can two people play?",
+      "a": "Yes, on one phone. Pass it across; the board turns round for the other side. Online play is not in the game."
+    },
+    {
+      "q": "Is there an aiming line?",
+      "a": "Yes: long, short or none. It shows which piece the striker meets, also off one rail."
+    },
+    {
+      "q": "Do the computer players cheat?",
+      "a": "They use the same striker and the same board. Their aim strays by a fixed amount, more for Nilu, less for Tara."
+    },
+    {
+      "q": "Do I have to flick?",
+      "a": "No. You set the stroke and tap a button, so the same stroke can be repeated."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules and points",
+      "file": "games/queen-and-cover/scripts/table.gd"
+    },
+    {
+      "claim": "the same stroke ends the same way",
+      "file": "games/queen-and-cover/scripts/sim.gd"
+    },
+    {
+      "claim": "aiming line",
+      "file": "games/queen-and-cover/scripts/aim.gd"
+    },
+    {
+      "claim": "computer players",
+      "file": "games/queen-and-cover/scripts/brain.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/queen-and-cover/README.md"
+    }
+  ]
+}

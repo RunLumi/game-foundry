@@ -294,7 +294,7 @@ Questions:
 ### Gin Rummy Table (Gin Rummy)
 
 URL: https://runlumi.app/games/gin-rummy-table/
-Available: App Store (https://apps.apple.com/us/app/id6846735723)
+Available: App Store (https://apps.apple.com/us/app/id6846735723); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.ginrummytable)
 
 Gin Rummy Table is a free, offline gin rummy game for one player against the computer. You draw and discard to build sets and runs, knock when the cards outside your groups total 10 points or fewer, and race to 100. Going gin, with no deadwood at all, scores a 25-point bonus. There are no ads, no timer, no wagers and no account.
 
@@ -333,7 +333,7 @@ Tips:
 Questions:
 - Is Gin Rummy Table free? Yes. Gin Rummy Table is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Gin Rummy Table work offline? Yes. Gin Rummy Table plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Gin Rummy Table on? Gin Rummy Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
+- Which devices can I play Gin Rummy Table on? Gin Rummy Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does Gin Rummy Table collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Gin Rummy Table has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Gin Rummy Table? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Who do I play against in Gin Rummy Table? A computer opponent on your device. It takes the top discard only when the card joins one of its groups, and it never reads your hand.
@@ -344,7 +344,7 @@ Questions:
 ### Canasta Table (Canasta)
 
 URL: https://runlumi.app/games/canasta-table/
-Available: App Store (https://apps.apple.com/us/app/id6846770148)
+Available: App Store (https://apps.apple.com/us/app/id6846770148); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.canastatable)
 
 Canasta Table is a free, offline two-player canasta game. You play against the computer with two 52-card decks and four jokers, melding groups of one rank, using wild cards and building canastas on the way to 5,000 points. You can also play one hand only. There are no ads, no timer, no wagers and no account.
 
@@ -379,7 +379,7 @@ Tips:
 Questions:
 - Is Canasta Table free? Yes. Canasta Table is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Canasta Table work offline? Yes. Canasta Table plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Canasta Table on? Canasta Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
+- Which devices can I play Canasta Table on? Canasta Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does Canasta Table collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Canasta Table has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Canasta Table? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Who do I play against in Canasta Table? The computer. It takes the pile whenever it can, melds every group it can make, and discards the card it needs least. It never reads your hand.
@@ -2072,7 +2072,7 @@ Questions:
 ### Word Ladder Lane (Word Ladder)
 
 URL: https://runlumi.app/games/word-ladder-lane/
-Available: not available to download yet
+Available: Google Play (https://play.google.com/store/apps/details?id=com.streamentry.wordladderlane)
 
 Word Ladder Lane is a free word ladder puzzle, also called Doublets, that plays fully offline, with no ads, no timer and no account. You change one letter of a four-letter word to make another, step by step, until you reach the goal word. You find each word yourself: there are no answers to pick from. It has 200 ladders, and every route that fits the rungs counts.
 
@@ -2105,9 +2105,9 @@ Tips:
 - Stuck? The first Hint names the letter to change. Tap Hint again for the new letter.
 
 Questions:
-- Is Word Ladder Lane free? Word Ladder Lane will be free. There are no ads, no in-app purchases and no subscription.
+- Is Word Ladder Lane free? Yes. Word Ladder Lane is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Word Ladder Lane work offline? Yes. Word Ladder Lane plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Word Ladder Lane on? Word Ladder Lane is not available to download yet.
+- Which devices can I play Word Ladder Lane on? Word Ladder Lane is available for Android from Google Play. It is not on the App Store yet.
 - Does Word Ladder Lane collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Word Ladder Lane has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Word Ladder Lane? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - How many ladders are in Word Ladder Lane? 200 ladders in twenty named chapters, from two steps to six, plus one shared ladder each day. Each ladder opens the next, and the map lets you go back to any ladder you have opened.
@@ -2190,7 +2190,7 @@ Familiar table games against a computer opponent, and some for two people on one
 ### Backgammon Table (Backgammon)
 
 URL: https://runlumi.app/games/backgammon-table/
-Available: App Store (https://apps.apple.com/us/app/id6846760683)
+Available: App Store (https://apps.apple.com/us/app/id6846760683); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.backgammontable)
 
 Backgammon Table is a free backgammon game that plays fully offline, with no ads, no timer and no account. You play one player against the computer at three levels, Easy, Medium and Hard. Each game is won by bearing off all 15 of your checkers. Dice are drawn on screen, legal moves are lit, and hints show the move and say why.
 
@@ -2227,7 +2227,7 @@ Tips:
 Questions:
 - Is Backgammon Table free? Yes. Backgammon Table is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Backgammon Table work offline? Yes. Backgammon Table plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Backgammon Table on? Backgammon Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
+- Which devices can I play Backgammon Table on? Backgammon Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does Backgammon Table collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Backgammon Table has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Backgammon Table? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Who do I play against in Backgammon Table? The computer, at three levels: Easy, Medium and Hard. Easy plays a random legal step for each die. Medium scores each full way to play the roll. Hard re-ranks its top four options by how well you could reply to each. It never sees the dice before they are thrown.
@@ -2315,7 +2315,7 @@ Questions:
 ### Mancala Shore (Mancala)
 
 URL: https://runlumi.app/games/mancala-shore/
-Available: App Store (https://apps.apple.com/us/app/id6842456921)
+Available: App Store (https://apps.apple.com/us/app/id6842456921); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.mancalashore)
 
 Mancala Shore is a free sowing game played on a six-pit board with a store at each end, using Kalah rules. Play one of three computer neighbours, or two people passing one phone. Start with four stones per pit for a classic game or three for a quick one. It plays fully offline, with no ads or account. Configured native releases send minimal first-party usage statistics to count monthly active devices; you can turn them off in Settings. Game content is not sent.
 
@@ -2347,7 +2347,7 @@ Tips:
 Questions:
 - Is Mancala Shore free? Yes. Mancala Shore is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Mancala Shore work offline? Yes. Mancala Shore plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Mancala Shore on? Mancala Shore is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
+- Which devices can I play Mancala Shore on? Mancala Shore is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does Mancala Shore collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Mancala Shore has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Mancala Shore? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Who do I play against? Three computer neighbours: Ines (gentle), Tomas (steady) and Odile (sharp). Each plays fairly and shows your records against it.
@@ -2404,7 +2404,7 @@ Questions:
 ### Chess Puzzles Table (Chess Puzzles)
 
 URL: https://runlumi.app/games/chess-puzzles-table/
-Available: App Store (https://apps.apple.com/us/app/id6846772157)
+Available: App Store (https://apps.apple.com/us/app/id6846772157); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.chesspuzzlestable)
 
 Chess Puzzles Table is a free offline chess puzzle game with 100 original puzzles: 40 mates in one or two, 20 forks and 40 king and pawn endings. The endings are played to the very end against a defence that never makes a mistake, and any move that keeps the result is accepted. A wrong move gets one plain sentence about why, and Show me plays out what happens next. No ads, no timer, no account.
 
@@ -2443,7 +2443,7 @@ Tips:
 Questions:
 - Is Chess Puzzles Table free? Yes. Chess Puzzles Table is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Chess Puzzles Table work offline? Yes. Chess Puzzles Table plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Chess Puzzles Table on? Chess Puzzles Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
+- Which devices can I play Chess Puzzles Table on? Chess Puzzles Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does Chess Puzzles Table collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Chess Puzzles Table has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Chess Puzzles Table? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - How many puzzles are there, and what kinds? 100: 20 mates in one, 20 mates in two, 20 forks and 40 king and pawn endings. Thirty of the endings are wins to find and ten are draws to hold.
@@ -2500,7 +2500,7 @@ Questions:
 ### Yatzy Veranda (Yatzy)
 
 URL: https://runlumi.app/games/yatzy-veranda/
-Available: App Store (https://apps.apple.com/us/app/id6842456089)
+Available: App Store (https://apps.apple.com/us/app/id6842456089); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.yatzyveranda)
 
 Yatzy Veranda is a free, offline Yatzy dice game. You can play alone, pass one phone between two players, or play against the computer opponent Maren. You roll five dice up to three times a turn, then choose a box on the score card, which shows the points each box would score. The Classic card has 13 boxes and the Nordic card has 15. There are no ads, no timer, no money and no account.
 
@@ -2545,7 +2545,7 @@ Tips:
 Questions:
 - Is Yatzy Veranda free? Yes. Yatzy Veranda is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Yatzy Veranda work offline? Yes. Yatzy Veranda plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Yatzy Veranda on? Yatzy Veranda is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
+- Which devices can I play Yatzy Veranda on? Yatzy Veranda is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does Yatzy Veranda collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Yatzy Veranda has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Yatzy Veranda? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - How do two people share one phone? Set the two names, then pass the phone when a turn ends. The turn line says whose move it is.
@@ -2603,7 +2603,7 @@ Questions:
 ### Hopstitch (Chinese Checkers)
 
 URL: https://runlumi.app/games/hopstitch/
-Available: not available to download yet
+Available: Google Play (https://play.google.com/store/apps/details?id=com.streamentry.hopstitch)
 
 Hopstitch is a free, offline Chinese Checkers game played with sewing buttons on a felt star. Pick up a button and every hole it can reach lights up; tap one and the whole hop is drawn and numbered before anything moves. You play one, two, three or five computer players. There are no ads, no timer and no account.
 
@@ -2626,9 +2626,9 @@ Tips:
 - Press Hint to see a move as a drawn thread, then tap ? to read the reason.
 
 Questions:
-- Is Hopstitch free? Hopstitch will be free. There are no ads, no in-app purchases and no subscription.
+- Is Hopstitch free? Yes. Hopstitch is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Hopstitch work offline? Yes. Hopstitch plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Hopstitch on? Hopstitch is not available to download yet.
+- Which devices can I play Hopstitch on? Hopstitch is available for Android from Google Play. It is not on the App Store yet.
 - Does Hopstitch collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Hopstitch has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Hopstitch? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - How strong are the computer players? There are three levels. Gentle misses long hops, Steady takes the move that gains most now, and Sharp also plans its next one. The level never changes by itself.
@@ -2679,7 +2679,7 @@ Questions:
 ### Long Acre (Dots and Boxes)
 
 URL: https://runlumi.app/games/long-acre/
-Available: not available to download yet
+Available: Google Play (https://play.google.com/store/apps/details?id=com.streamentry.longacre)
 
 Long Acre is a free, offline Dots and Boxes game drawn as a map of fields. You plant hedges between posts, and closing the fourth side of a field wins it. You can play one of three computer opponents, or two people can share one phone. There are no ads, no timer and no account.
 
@@ -2702,9 +2702,9 @@ Tips:
 - Press Hint to see a suggested hedge as a dashed line, then tap ? to read the reason.
 
 Questions:
-- Is Long Acre free? Long Acre will be free. There are no ads, no in-app purchases and no subscription.
+- Is Long Acre free? Yes. Long Acre is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Long Acre work offline? Yes. Long Acre plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Long Acre on? Long Acre is not available to download yet.
+- Which devices can I play Long Acre on? Long Acre is available for Android from Google Play. It is not on the App Store yet.
 - Does Long Acre collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Long Acre has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Long Acre? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Who do I play against in Long Acre? Wren is gentle and sometimes plays without a plan. Bram is steady and never leaves fields on purpose. Maud is sharp and counts lanes. The level never changes by itself.
@@ -2717,7 +2717,7 @@ Questions:
 ### Millpond (Nine Men's Morris)
 
 URL: https://runlumi.app/games/millpond/
-Available: not available to download yet
+Available: Google Play (https://play.google.com/store/apps/details?id=com.streamentry.millpond)
 
 Millpond is a free, offline Nine Men's Morris game, also called Mill or Mühle, on a slab of slate. Every legal step is marked on the board before you tap, and the computer's turn is played back one step at a time. You play three opponents or a person beside you, or solve 48 small mill problems. There are no ads, no timer and no account.
 
@@ -2743,9 +2743,9 @@ Tips:
 - Press Hint to see a step, then tap ? to read the reason.
 
 Questions:
-- Is Millpond free? Millpond will be free. There are no ads, no in-app purchases and no subscription.
+- Is Millpond free? Yes. Millpond is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Millpond work offline? Yes. Millpond plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Millpond on? Millpond is not available to download yet.
+- Which devices can I play Millpond on? Millpond is available for Android from Google Play. It is not on the App Store yet.
 - Does Millpond collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Millpond has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Millpond? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - What are the mill problems? They are 48 small positions in four chapters: placing, moving, flying and three turns. You are pale and move first. One first step lets you close a mill in time, whatever the other side does. After a wrong step the other side shows how it stops you, and you can take the step back.
@@ -2792,6 +2792,44 @@ Questions:
 - Does it have 13x13 or 19x19 boards? No. Every game is on the 9x9 board.
 - Can two people play? Yes, on one phone, taking turns. There is no online play.
 - What are the small positions? There are 60 in six chapters. You are black and move first, and one first move works. After any other move the other side shows on the board how it answers, and you can take your move back.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
+### Queen & Cover (Carrom)
+
+URL: https://runlumi.app/games/queen-and-cover/
+Available: not available to download yet
+
+Queen & Cover is a free, offline carrom game. You play against one of three computer players, with somebody else on the same phone, or alone for the fewest strokes. Every stroke leaves its lines in the powder on the board, and you can take it back and try again. You set place, line and strength in peace and then tap a button. No ads, no strikers to buy, no clock and no account.
+
+How to play:
+1. Slide the striker along its line and touch the board where it should go.
+2. Set the strength and tap Shoot.
+3. Pocket an own piece and you play again. Who begins has the cream pieces, the other side the black ones.
+4. After your first piece you may pocket the red queen, but you have to cover her with one of your pieces in the same or the next stroke.
+5. Be the first to pocket your nine pieces, once the queen is covered.
+
+What happens when the striker falls into a pocket? The pieces you pocketed with it and one more come back to the middle, and your turn is over. If you have not pocketed any yet, you lose only the turn.
+
+What if I pocket a piece of the other side? It stays down and helps them. If you pocket nothing of your own with it, your turn is over.
+
+How is it scored? The winner gets one point for each piece the other side still has on the board, and three more for the queen if the winner covered her. A match is one board, 12 points or 25 points.
+
+Tips:
+- Take the queen while you still have several pieces to cover her.
+- Miss once, take it back and look at the old line before you turn the new one.
+- Most strokes need less strength than you think.
+
+Questions:
+- Is Queen & Cover free? Queen & Cover will be free. There are no ads, no in-app purchases and no subscription.
+- Does Queen & Cover work offline? Yes. Queen & Cover plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Queen & Cover on? Queen & Cover is not available to download yet.
+- Does Queen & Cover collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Queen & Cover has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Queen & Cover? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can two people play? Yes, on one phone. Pass it across; the board turns round for the other side. Online play is not in the game.
+- Is there an aiming line? Yes: long, short or none. It shows which piece the striker meets, also off one rail.
+- Do the computer players cheat? They use the same striker and the same board. Their aim strays by a fixed amount, more for Nilu, less for Tara.
+- Do I have to flick? No. You set the stroke and tap a button, so the same stroke can be repeated.
+- Are there ads or purchases? No.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Puffin Pier (Air hockey)
@@ -2872,7 +2910,7 @@ Questions:
 ### Reversi Table (Reversi)
 
 URL: https://runlumi.app/games/reversi-table/
-Available: not available to download yet
+Available: App Store (https://apps.apple.com/us/app/id6851992769); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.reversitable)
 
 Reversi Table is a free, offline Reversi game for one or two players. You trap the other side's discs in a line and they turn over; more discs at the end wins. The game says when a side has to pass, numbers the squares when one side plays several moves in a row, and gives a checkable reason with every hint. There are no ads, no timer and no account.
 
@@ -2906,9 +2944,9 @@ Tips:
 - Tap Hint, then ?, to read why a move is suggested.
 
 Questions:
-- Is Reversi Table free? Reversi Table will be free. There are no ads, no in-app purchases and no subscription.
+- Is Reversi Table free? Yes. Reversi Table is free to download and play. There are no ads, no in-app purchases and no subscription.
 - Does Reversi Table work offline? Yes. Reversi Table plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
-- Which devices can I play Reversi Table on? Reversi Table is not available to download yet.
+- Which devices can I play Reversi Table on? Reversi Table is available for iPhone and iPad (iOS 15.0 or later) from the App Store and for Android from Google Play.
 - Does Reversi Table collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Reversi Table has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Reversi Table? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Who do I play against? Iris is gentle, Marek is steady and Odile is sharp. A neighbour never changes strength during a game. You can also choose two players on one phone.
