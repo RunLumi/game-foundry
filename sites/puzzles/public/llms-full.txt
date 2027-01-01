@@ -2499,6 +2499,53 @@ Questions:
 - What happens if I leave in the middle of a turn? The dice stay the same. Leave in the middle of a turn and come back to the same dice.
 - Who is Maren? Maren is the computer opponent. She uses the same dice and rules as you, with no extra dice, and takes her turns at a readable pace.
 
+### Box Forecast (Shut the Box dice game)
+
+URL: https://runlumi.app/games/box-forecast/
+Available: not available to download yet
+
+Box Forecast is a free, offline version of the dice game Shut the Box. You roll two dice and put down numbered plates with the same total. When nothing fits, the numbers still standing are counted, and the lowest count wins. The game works out the exact odds after every roll and shows at the end how much was luck and how much your choices. Play alone, in pairs on one phone, or solve 150 boxes with known rolls. No ads, no timer, no account.
+
+How to play:
+1. Roll both dice. Together they make a number.
+2. Tap standing plates that add up to it: 9 can be 9, or 4 + 5, or 1 + 2 + 6.
+3. Roll again. The chosen plates go down, and until then you can change your mind.
+4. When nothing makes your number, the box is over. Count what still stands.
+
+When may I roll one die? When 7 and all higher plates are down. You choose each time between one die and two.
+
+How is the score counted? The numbers on the standing plates are added up. 2 and 7 standing makes 9 points. Low is good, and none means that the box is shut.
+
+How often does the box shut? With plates 1 to 9 and the strongest choice every time, 9.7 times in 100. With plates 1 to 12 only about once in 200.
+
+Features:
+- On your own, with plates 1 to 9, 1 to 10 or 1 to 12
+- Two people with one phone, five boxes each
+- 150 boxes with known rolls: you see every roll beforehand, and there is always a way to shut the box
+- Large plates, large numbers, and the total of the dice written beside them
+- Plates that fit your roll stay bright
+- Change your mind until the next roll
+- Free hints: first how many ways there are, then the best one and why
+- Larger text, high contrast, day and night colors, reduced motion
+
+Tips:
+- High numbers first is a good habit: one plate for the whole roll is often better than three small ones.
+- Keep 1, 2 and 3 for the end, when only small rolls are left to fill.
+- Ask for the hint twice: it names the strongest plates and the forecast of the runner-up.
+- Play the same dice again after a bad box. It shows what the choices were worth.
+
+Questions:
+- Is Box Forecast free? Box Forecast will be free. There are no ads, no in-app purchases and no subscription.
+- Does Box Forecast work offline? Yes. Box Forecast plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Box Forecast on? Box Forecast is not available to download yet.
+- Does Box Forecast collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Box Forecast has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Box Forecast? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Are the dice fair? Each throw gives all 36 pairs the same chance. The dice of a box are fixed before the first roll, so nothing you do changes them, and you can play the same dice again.
+- What is the forecast? The number of points that stay up on average when every choice from here on is the strongest one. It is worked out exactly from every possible roll.
+- Can two people play? Yes, with one phone in turn, five boxes each. Fewest points win. There is no online play.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Hopstitch (Chinese Checkers)
 
 URL: https://runlumi.app/games/hopstitch/

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "game_slug": "box-forecast",
+  "stage": "draft",
+  "player_job": "Play one round of Shut the Box in three minutes, offline and alone or with somebody beside you, and find out whether the result was luck or play.",
+  "distinctness": "Our only game about shutting numbered plates. Farkle Table and Yatzy Veranda fill score sheets, This Big is bluffing. New: the exact forecast as weather, the split of each result into dice and choices, fixed dice that can be played again, 150 boxes with known rolls. Risk: shared menu, saving and language code, many small rivals, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "shut the box",
+      "secondary_queries": [
+        "shut the box offline",
+        "close the box dice"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US). Apple public customer review feed: no entries returned for six rivals that day",
+        "observed_on": "2027-01-01",
+        "metric": "'shut the box': all of the first ten results are this game; two have 4,163 and 2,240 ratings, one 141, the other seven 0 to 16. 'shut the box offline': seven of ten are this game. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Ten listings read by name, rating, version date and price only. Low reviews could not be read, so no complaint is claimed.",
+        "gap": "Hypothesis, untested: exact odds after every roll, a fair split of luck and play, dice that are fixed and can be replayed, puzzles with known rolls, no ads. Behind: ratings, age of the listing, online play, iPad, any player evidence."
+      },
+      "metadata_file": "games/box-forecast/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Exact odds of every roll and choice",
+      "build_evidence": "scripts/rules.gd _table()",
+      "test_evidence": "tests/test_rules.gd: every state of 1-9 and samples of 1-10 and 1-12 against a second program; 3,000 played boxes"
+    },
+    {
+      "claim": "How many points the dice cost and how many the choices",
+      "build_evidence": "scripts/box.gd account(); scripts/account_sheet.gd",
+      "test_evidence": "tests/test_box.gd: the sum is exact on 2,600 boxes"
+    },
+    {
+      "claim": "The dice are fixed before the first roll; the harbour master plays the same; they can be played again",
+      "build_evidence": "scripts/dice.gd, scripts/box.gd master(), scripts/main.gd play_again()",
+      "test_evidence": "tests/test_box.gd, tests/test_flow.gd the_same_again()"
+    },
+    {
+      "claim": "Plates 1 to 9, 10 or 12; two people with one phone, five boxes each",
+      "build_evidence": "scripts/games_sheet.gd, scripts/main.gd",
+      "test_evidence": "tests/test_menu_links.gd test_games(), tests/test_flow.gd two_people()"
+    },
+    {
+      "claim": "150 boxes with known rolls, all can be shut",
+      "build_evidence": "content/boards.json, tools/boards/check_boards.py",
+      "test_evidence": "tests/test_box.gd _boards()"
+    },
+    {
+      "claim": "No ads, no purchases, no account, offline",
+      "build_evidence": "no such code or SDK; export_presets.cfg",
+      "test_evidence": "tests/test_release_config.gd. Airplane mode on a phone: not run"
+    },
+    {
+      "claim": "36 languages",
+      "build_evidence": "i18n/ui/*.json, machine drafts, native review pending",
+      "test_evidence": "tests/test_locales*.gd"
+    }
+  ],
+  "web": {
+    "canonical_url": "https://runlumi.app/games/box-forecast/",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

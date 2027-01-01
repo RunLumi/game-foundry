@@ -1325,6 +1325,14 @@
   "game.pumpkin-cellar.blurb": {
    "en": "A free, offline box-pushing puzzle.",
    "text": "無料でオフラインでも遊べる箱押しパズル。"
+  },
+  "game.box-forecast.type": {
+   "en": "Shut the Box dice game",
+   "text": "サイコロゲーム「Shut the Box」"
+  },
+  "game.box-forecast.blurb": {
+   "en": "A free, offline version of the dice game Shut the Box.",
+   "text": "サイコロゲーム「Shut the Box」を無料・オフラインで遊べます。"
   }
  }
 }

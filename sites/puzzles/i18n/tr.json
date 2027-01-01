@@ -1352,6 +1352,14 @@
   "game.pumpkin-cellar.blurb": {
    "en": "A free, offline box-pushing puzzle.",
    "text": "Ücretsiz, çevrimdışı bir kutu itme bulmacası."
+  },
+  "game.box-forecast.type": {
+   "en": "Shut the Box dice game",
+   "text": "Shut the Box zar oyunu"
+  },
+  "game.box-forecast.blurb": {
+   "en": "A free, offline version of the dice game Shut the Box.",
+   "text": "Shut the Box zar oyununun ücretsiz, çevrimdışı bir sürümü."
   }
  }
 }

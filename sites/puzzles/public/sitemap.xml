@@ -675,6 +675,15 @@
     <image:image><image:loc>https://runlumi.app/games/yatzy-veranda/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/box-forecast/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/box-forecast/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/box-forecast/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/box-forecast/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/box-forecast/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/box-forecast/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/hopstitch/</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/hopstitch/icon.png</image:loc></image:image>

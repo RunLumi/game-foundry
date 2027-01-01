@@ -1,57 +1,74 @@
-# Box Forecast design
-A quiet tabletop ritual with a small mathematical revelation: a legal move may be a bad move. Dark pine #183f40, ivory #fff2d8, brass #b47b3e. The numbered tiles occupy a 3×3 grid, selected marks and closed dashes do not rely on color. 52–64 logical-pixel buttons; scrollable vertical layout; no timer or streak. Open into play with all future totals visible. A brass BOX CLOSED plaque settles in over 0.35 s on a perfect zero; Reduce motion makes it appear at rest. No sound yet. Default Godot font is a placeholder; no bundled font rights asserted. Screenshot plan: full forecast, selected sum, perfect zero, shareable puzzle. Capture actual builds only. Production QA requires physical device and larger text checks, original art, independent contrast and touch tests.
+# Box Forecast: design
 
-## Loop
+Store name **Box Forecast: Shut the Box**; bundle and package `com.streamentry.boxforecast`; version 1.0.0, build 1. Idea IR-204, rank 5 of the queue. **Demand not validated. Age fit not validated.** The prototype of 2026-12-03 (24 forecasts, no dice) was never in a store; this version replaces it.
 
-Read the forecast, select tiles that add to the bracketed roll, close them, and watch the ledger record the group. Repeat for each roll. A perfect zero shows the BOX CLOSED plaque and the puzzle is recorded; Next puzzle moves on.
+**Promise.** Three quiet minutes with two dice, and an honest answer at the end: was it you, or was it the dice?
 
-## Level plan
+## Why this game
+- **Player and job.** An adult of 40 or older who knows Shut the Box from a pub, a holiday or a shelf, and wants a box in between, offline, without coins or advertisements.
+- **Search phrase.** "shut the box" (US, en-US); second "shut the box offline". Search volume: unknown.
+- **Desk screen, Apple US, 2027-01-01** (Apple's search API; nothing installed or played). First ten for "shut the box": [Close The Box](https://apps.apple.com/us/app/id493056500) 4,163 ratings at 4.73; [Shut the Box: Classic Dice](https://apps.apple.com/us/app/id6758047069) 2,240 at 4.83; [Dice Board Game](https://apps.apple.com/us/app/id1634392998) 141 at 4.02; [Shut the Fold](https://apps.apple.com/us/app/id6818948748) 16 at 4.81; [Cheaters Edition](https://apps.apple.com/us/app/id6751623684) 9 at 2.78; five more with 0 to 2. Seven of the ten were updated in December 2026: small names, but not a sleepy place.
+- **Low reviews of rivals: not read.** Apple's public review feed returned no entries for six of them that day. No complaint is claimed.
+- **Our intended advantage (hypothesis, untested).** (1) The exact forecast after every roll, shown as weather. (2) The split of every result into dice and choices, with the roll that cost the most. (3) Dice that are fixed beforehand and can be played again, also by the harbour master. (4) 150 boxes with known rolls, which are logic without chance.
+- **Where we lag.** Ratings, installs, years; no online play, no tournaments, one look by day and one by night, no iPad build. First 30 seconds, notifications and feel against a rival: not compared, nothing was installed.
+- **Standalone or suite.** Farkle Table and Yatzy Veranda fill score sheets with five or six dice; This Big is about bluffing. Nobody looking for Shut the Box finds it in them. Menu, languages, saving and statistics share code with our other games, so a 4.3(a) rejection is possible.
+- **Stop.** Fewer than 50 first downloads 60 days after going live: do not expand it. A 4.3 or 4.2 rejection goes to the owner.
 
-Computed once from `content/puzzles.json`: legal openings are tile subsets 1–9 summing to the first roll; safe openings are those that still reach a perfect zero.
+## Rules
+- Plates 1 to 9 (or 10, or 12) stand. Two dice; put down standing plates with exactly that total.
+- One die may be taken when every plate from 7 up is down.
+- Nothing fits: the box is over and the numbers still standing are counted. Fewest is best, none is "shut".
+- Choices can be changed until the next roll. A roll cannot be taken back. With known rolls there is Undo.
+- Two people: five boxes each, in turn, fewest points win.
 
-| # | Name | Rolls | Perfect routes | Openings for roll 1 (legal / safe) |
-|---|---|---|---|---|
-| 1 | Lantern Row | 12 12 9 5 7 | 18 | 12 / 9 |
-| 2 | Porch Light | 10 7 7 8 4 9 | 12 | 9 / 6 |
-| 3 | Brass Hinge | 12 3 6 7 8 9 | 14 | 12 / 9 |
-| 4 | Pine Ledge | 12 11 8 11 3 | 12 | 12 / 6 |
-| 5 | Low Tide Table | 9 10 7 11 8 | 31 | 8 / 7 |
-| 6 | Felt Corner | 10 12 8 11 4 | 9 | 9 / 6 |
-| 7 | Quiet Harbor | 12 8 12 8 5 | 16 | 12 / 5 |
-| 8 | Oak Drawer | 3 12 8 5 8 9 | 8 | 2 / 1 |
-| 9 | Tea Before Nine | 10 10 7 10 8 | 18 | 9 / 5 |
-| 10 | Window Seat | 6 9 12 7 9 2 | 12 | 4 / 2 |
-| 11 | Copper Kettle | 8 12 3 9 7 6 | 14 | 6 / 5 |
-| 12 | Late Ferry | 6 7 12 10 4 6 | 2 | 4 / 2 |
-| 13 | Linen Cloth | 12 10 12 3 8 | 8 | 12 / 5 |
-| 14 | Garden Gate | 6 8 6 6 9 3 7 | 6 | 4 / 3 |
-| 15 | Map Room | 8 9 4 7 8 9 | 28 | 6 / 5 |
-| 16 | Candle Shelf | 9 7 9 9 6 5 | 24 | 8 / 6 |
-| 17 | Slow River | 11 7 12 9 6 | 25 | 10 / 9 |
-| 18 | Reading Lamp | 11 11 8 6 9 | 30 | 10 / 9 |
-| 19 | Cedar Chest | 5 8 11 9 8 4 | 12 | 3 / 2 |
-| 20 | Night Market | 5 12 12 7 9 | 18 | 3 / 2 |
-| 21 | Ivory Keys | 10 9 10 9 7 | 28 | 9 / 7 |
-| 22 | Stone Bridge | 9 8 5 6 9 8 | 20 | 8 / 5 |
-| 23 | Last Train | 9 9 2 10 8 7 | 12 | 8 / 5 |
-| 24 | Closing Bell | 11 6 2 7 10 9 | 3 | 10 / 1 |
+`scripts/rules.gd` holds the arithmetic, `box.gd` a box as a list of turns, `dice.gd` the dice: throw number i of a seed is always the same pair, whatever was put down.
 
-Difficulty is read as fewer perfect routes and a smaller safe share of openings. The catalogue order is unchanged because the daily rotation depends on it. A breather and teaching order is a known gap (L5/L6) to fix with player timings, not by reshuffling ids now.
+**Forecast.** The expected points left when every choice from here on minimises it. Fresh box: 11.0 (1–9), 16.6 (1–10), 35.1 (1–12); it shuts 9.7, 5.3 and 0.5 times in 100. Checked against a second program written with lists instead of masks, and against 3,000 played boxes.
 
-## Help and feel
+**You or the dice.** left = forecast at the start + dice + choices. A choice costs the difference between the best forecast at that moment and the one chosen (number of dice and plates); everything else is the dice. The sum is exact, and `tests/test_box.gd` checks it on 2,600 boxes.
 
-Hint is two steps: the first press counts safe closings for the roll, the second selects one safe group. Any tile tap, close, undo or restart resets the hint. The ledger lists each closed group, and the forecast brackets the current roll and ticks past rolls. Practice boards resume after leaving mid-board; daily boards do not. The plaque uses a 0.35 s ease-out; Reduce motion (saved) shows it at rest. No sound yet.
+**Harbour master.** Plays the same dice with the best way each time; he does not know what comes.
 
-## Tokens and contrast
+## Known rolls
+150 boxes in five parts (Light Airs, Sea Breeze, Fresh Wind, Near Gale, Storm Force), all open. `tools/boards/make_boards.py` makes them, `check_boards.py` solves them again with another method. Order: the chance that random play shuts the box, from 75 % down to 0.02 %.
 
-Checked by `tests/test_contrast.gd` (WCAG ratio, minimum 4.5:1 for text):
+## Look
+A vermilion box on a pale harbour morning; cream enamel plates with navy figures, like house numbers on a quay; brass hinges. **The one unusual thing is the lid:** its painted sky is the forecast. Clear at 0, clouds at a fresh box, rain and a tossed boat when it goes badly, flags when the box is shut. The same forecast stands on the dial as a number, and the needle has a scale that grows thicker, so no meaning hangs on colour.
 
-- Ivory #fff2d8 on pine #183f40: 10.39:1
-- Pine #183f40 on hover #e8ca95: 7.30:1
-- Ivory #fff2d8 on closed tile and disabled #476561: 5.74:1
-- Pine #183f40 on plaque #d9a566: 5.22:1
-- Brass lid border #b47b3e on pine: 3.20:1, decorative only; no text sits on it.
+| Token | Day | Night | Use |
+| --- | --- | --- | --- |
+| table | `#CDE5E0` | `#0F1C2E` | the page |
+| ink | `#12283F` | `#FFF3DC` | words, numbers |
+| ground, panel | `#FFF8E8`, `#FFFDF6` | `#1B2D45`, `#243A56` | sheets, buttons |
+| main | `#14466B` | `#FFC33D` | the one button that goes on |
+| box, well | `#CF3A24`, `#4B1610` | `#B5352A`, `#260A08` | the box |
+| glow | `#FFC21F` | `#FFC33D` | chosen, hint |
 
-## Events (not instrumented)
+Text is at least 4.5:1, numbers on plates too, also on plates that do not help now (`test_looks.gd`, `test_contrast.gd`).
 
-Intended event list, not collected or sent: first launch, puzzle start, close, undo, hint stage 1, hint stage 2, restart, perfect zero, daily open, copy challenge. Nothing is collected, stored off-device or sent over the network.
+**Type.** Bitter (850, titles and numbers) with Sofia Sans (500 and 750, words). Both SIL OFL. Greek titles use Sofia Sans, Chinese the cut Noto Sans SC/TC.
+
+**Plates and dice** are modelled and rendered by `dev/render_art.gd` into two sheets (300 KB). The sky is `shaders/sky.gdshader`, painted live at two thirds of the screen's resolution, 20 times a second, and not behind a sheet. No outside art.
+
+## Play screen
+Name and what is played; all games, "?", Menu. The box: sky with dial, two rails of plates, the well. One sentence. Hint, (Undo with known rolls), (One die or Look back), the big button. At most 30 words in view (`test_help_sheet.gd`). Plates that can join the choice stay bright; a chosen plate is yellow, raised and ticked; a plate that does not help says so.
+
+**Hint.** First how many ways there are, then the best one with its forecast and the next best, then it chooses; the player rolls. Free, never counted against a live box.
+
+## Motion and sound
+Plates fall in 0.24 s, dice tumble 0.62 s, the sky turns 1.1 s, flags 0.9 s. The state is right at once and pictures follow. Reduce motion: everything stands at once, the sea too. Sounds: the kit's six CC0 clips.
+
+## Voice
+A calm, dry harbour voice. "Nothing makes 7." "The box is shut. Not one plate is left." No praise, no pressure, no gambling words.
+
+## Nudges
+Written, **not shipped**: the build has no notification bridge, and no person has read the lines. Concept: the box is an unattended harbour, and small things happen there while you are away. An open box names how many plates stand.
+
+## Icon and store pictures
+Icon: the open box with 7, 8, 9 and two dice. Banners: one painting from storm to sun with the box on the pier. Pictures: lead (4 + 8 = 12), shut, storm, you or the dice, hint, known rolls, two people, night.
+
+## Statistics
+Only the factory kit's coarse events. Nothing about dice, choices or results.
+
+## Not doing
+Bets, coins, streaks, daily pressure, online play, dice that help a losing player.

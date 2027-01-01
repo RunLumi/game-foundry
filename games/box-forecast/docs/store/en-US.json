@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "game_slug": "box-forecast",
+  "source_commit": "",
+  "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+  "status": "draft — owner review pending",
+  "source_locale": "en-US",
+  "apple": {
+    "name": "Box Forecast: Shut the Box",
+    "subtitle": "Dice game with honest odds",
+    "promotional_text": "Roll, put down plates, shut the box. Then find out: was it you or the dice? Exact odds, 150 puzzles with known rolls, two players on one phone, and no ads.",
+    "description": "Two dice, nine numbered plates and a red wooden box. Roll, put down plates that add up to your roll, and try to shut the whole box. It is the old pub and harbour game Shut the Box, and it takes three minutes.\n\nWAS IT YOU OR THE DICE?\nEvery box with live dice ends with an honest answer. Box Forecast works out the exact odds of every roll and every choice. After the last roll it tells you how many points the dice cost you, how many your own choices cost, and which roll you would play differently next time.\n\nTHE SKY IN THE LID\nInside the lid is a painted sea. While your chances are good the sun is out. When they sink, clouds come up, and then it rains on the little boat. The brass dial says how many points will stay up on average from here.\n\nDICE YOU CAN TRUST\nThe dice of a box are fixed before the first roll, so nothing you do can change them. The harbour master plays the same dice. Compare, or play the same dice again and do better.\n\nWAYS TO PLAY\n• On your own, with plates 1 to 9, 1 to 10 or 1 to 12\n• Two people with one phone, five boxes each\n• 150 boxes with known rolls: you see every roll beforehand, and there is always a way to shut the box\n\nMADE TO BE EASY ON THE EYES\n• Large plates, large numbers, and the total of the dice written beside them\n• Plates that fit your roll stay bright\n• Change your mind until the next roll\n• Free hints: first how many ways there are, then the best one and why\n• Larger text, high contrast, day and night colors, reduced motion\n\nNo ads, none anywhere. No coins, no betting, no clock, no purchases, no account. Plays offline. Every box stays as you leave it.\n\nIn 36 languages. Your progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+    "keywords": "close,tiles,numbers,pub,wooden,math,classic,two player,offline,no wifi,puzzle,relaxing,board,solo",
+    "release_notes": "First release.",
+    "support_url": "https://runlumi.app/games/box-forecast/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "subcategory": "GAMES_BOARD",
+    "review_items": {
+      "purpose": "Box Forecast is an original version of the traditional dice game Shut the Box. The player rolls two dice and puts down numbered plates with the same total. What is new: the game computes the exact expected result after every roll, shows it as weather in the lid of the box, and after each box splits the result into what the dice did and what the player's choices cost. 150 further boxes have known rolls and are logic puzzles without chance. Pictures, odds, puzzles and texts were made for this game. No betting, no money, no prizes, no virtual currency, no ads, no purchases, no sign-in.",
+      "setup": "no account, login, sample file or configuration. Tap Roll, tap plates that add up to the dice, tap Roll again. When the box is over, tap Look back to see the split between dice and choices. The button with the box opens two-person play, larger boxes and the puzzles with known rolls.",
+      "material": "all pictures were modeled, rendered and drawn by our own code (dev/render_art.gd, shaders/sky.gdshader); the short interface sounds are CC0 and the fonts are SIL OFL."
+    }
+  },
+  "google_play": {
+    "title": "Box Forecast: Shut the Box",
+    "short_description": "The pub dice game with exact odds: was it you or the dice? No ads. Offline.",
+    "full_description": "Two dice, nine numbered plates and a red wooden box. Roll, put down plates that add up to your roll, and try to shut the whole box. It is the old pub and harbour game Shut the Box, and it takes three minutes.\n\nWAS IT YOU OR THE DICE?\nEvery box with live dice ends with an honest answer. Box Forecast works out the exact odds of every roll and every choice. After the last roll it tells you how many points the dice cost you, how many your own choices cost, and which roll you would play differently next time.\n\nTHE SKY IN THE LID\nInside the lid is a painted sea. While your chances are good the sun is out. When they sink, clouds come up, and then it rains on the little boat. The brass dial says how many points will stay up on average from here.\n\nDICE YOU CAN TRUST\nThe dice of a box are fixed before the first roll, so nothing you do can change them. The harbour master plays the same dice. Compare, or play the same dice again and do better.\n\nWAYS TO PLAY\n• On your own, with plates 1 to 9, 1 to 10 or 1 to 12\n• Two people with one phone, five boxes each\n• 150 boxes with known rolls: you see every roll beforehand, and there is always a way to shut the box\n\nMADE TO BE EASY ON THE EYES\n• Large plates, large numbers, and the total of the dice written beside them\n• Plates that fit your roll stay bright\n• Change your mind until the next roll\n• Free hints: first how many ways there are, then the best one and why\n• Larger text, high contrast, day and night colors, reduced motion\n\nNo ads, none anywhere. No coins, no betting, no clock, no purchases, no account. Plays offline. Every box stays as you leave it.\n\nIn 36 languages. Your progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+    "release_notes": "First release.",
+    "category": "GAME_BOARD",
+    "support_url": "https://runlumi.app/games/box-forecast/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "support_email": "hi@mosselora.com"
+  },
+  "release_decisions": {
+    "bundle_id": "com.streamentry.boxforecast",
+    "package_id": "com.streamentry.boxforecast",
+    "version_name": "1.0.0",
+    "version_code": 1,
+    "price": "free",
+    "territories": "all available",
+    "age_rating": "4+ / Everyone",
+    "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+    "category": "Games › Puzzle (primary), Games › Family (secondary)",
+    "automatic_release": "AFTER_APPROVAL",
+    "audience_fit_40_plus": "unknown"
+  },
+  "keyword_status": "targets 'shut the box' and 'shut the box offline'; top ten US results read 2027-01-01; rivals' low reviews could not be read (empty feed); no search volume (unknown); demand not validated",
+  "english_review": "not yet reviewed by the account owner"
+}
