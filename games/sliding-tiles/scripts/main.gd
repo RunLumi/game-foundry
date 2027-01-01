@@ -31,6 +31,7 @@ const MAX_WIDTH := 640.0
 const LINE_PX := 18
 const LEAST_CELL := 44.0
 const RELEASE := 10  # the build number in export_presets.cfg
+const SETTLE_S := 0.7  # Next takes the place of Hint: a tap meant for Hint must not press it
 const REST_S := 2.0  # quiet seconds after a finished board before a review may be asked for
 const FACES := ["numbers", "picture", "both"]
 
@@ -62,7 +63,7 @@ var _tools: HBoxContainer
 var _margin: MarginContainer
 var _route: Dictionary = {}   # the hint being shown
 var _step := 0
-var _why := ""
+var _why: Dictionary = {}      # the last hint, explained in the "?" sheet
 var _note := ""               # a badge earned on this board
 var _message := ""            # said once, until the next change
 var _line := ""
@@ -73,14 +74,17 @@ var _review := ReviewBridge.new()
 func _ready() -> void:
 	motion.watch_buttons(self)
 	Display.load_settings()
-	_take_over(Save.read())
+	_take_over(Save.read(), false)
 	_review.load_state()
 	_build_view()
 	_load_board()
 
 
-func _take_over(new_state: Dictionary) -> void:
+## Takes over a save at the start, or a backup, which replaces the badges as well.
+func _take_over(new_state: Dictionary, replaces: bool) -> void:
 	state = new_state
+	if not replaces:
+		state = Save.with_solved(state, _solved_keys())
 	motion.reduced_motion = state["reduced_motion"]
 	I18n.apply(state["lang"])
 	if state["day"]["open"] and state["day"]["date"] != Daily.today():
@@ -88,7 +92,13 @@ func _take_over(new_state: Dictionary) -> void:
 	_count_badges()
 
 
-## Badges count what the save calls done. Those earned in 1.0 are never lost.
+## The boards the badge file knows; the save may have lost some of them.
+func _solved_keys() -> Array:
+	Milestones.solved_count()  # reads its file on first use
+	return Milestones._solved.keys()
+
+
+## Badges count what the save calls done.
 func _count_badges() -> void:
 	Milestones.solved_count()  # reads its file on first use
 	if Milestones._solved.keys().size() != state["done"].size() or not Milestones._solved.has_all(state["done"].keys()):
@@ -142,10 +152,12 @@ func adopt_backup(text: String) -> bool:
 	if found.is_empty():
 		return false
 	Save.write_days(found["days"])
-	_take_over(found["state"])
+	_take_over(found["state"], true)
+	Save.write_settings(found)
 	persist()
 	board.still = motion.reduced_motion
 	relocalize()
+	menu_button.grab_focus(true)
 	return true
 
 
@@ -409,6 +421,8 @@ func push(cell: int, how_far: float = 0.0) -> void:
 func _celebrate() -> void:
 	_forget_hint()
 	Feedback.play("solve", self)
+	next_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	get_tree().create_timer(SETTLE_S).timeout.connect(func() -> void: next_button.mouse_filter = Control.MOUSE_FILTER_STOP)
 	next_button.grab_focus(true)  # for the keyboard; no ring until a key is used
 	get_tree().create_timer(REST_S).timeout.connect(_at_rest)
 
@@ -512,7 +526,8 @@ func _hint() -> void:
 		_step = 0
 		if _route.is_empty():
 			return
-		_why = Words.why(_route, tray)
+		_why = {"route": _route, "n": tray["n"]}
+		HintLog.add(level_key())
 		_message = ""
 		_show_hint()
 		Feedback.play("tap", self)
@@ -524,9 +539,13 @@ func _hint() -> void:
 
 func _show_hint() -> void:
 	var on := not _route.is_empty()
-	board.hint_tiles = _route["tiles"] if on and _route["cells"].size() < 9 else []
-	board.hint_cells = _route["cells"] if on and _route["cells"].size() < 9 else []
 	board.hint_push = _route["pushes"][_step] if on else -1
+	board.hint_tiles = _route["tiles"] if on else []
+	board.hint_cells = _route["cells"] if on else []
+	if on and _route["cells"].size() >= 9:  # the last nine: the tile of this push and its place
+		var value := int(part["entries"][board.hint_push])
+		board.hint_tiles = [value]
+		board.hint_cells = [tray["goal"].find(value)]
 	board.queue_redraw()
 
 
@@ -540,7 +559,7 @@ func _forget_hint() -> void:
 
 ## The reason of the last hint, for the "?" sheet; "" when there was none.
 func why_text() -> String:
-	return _why
+	return "" if _why.is_empty() else Words.why(_why["route"], _why["n"])
 
 
 func level_key() -> String:
@@ -566,12 +585,13 @@ func open_board(to: int) -> void:
 	var way := 1 if to >= index() else -1
 	var day: Dictionary = state["day"].merged({"open": false}, true)
 	state = Save.leave(state, index()).merged({"level": to, "day": day}, true)
-	_why = ""
+	_why = {}
 	persist()
 	_load_board()
 	if is_solved():
 		restart()  # opened again, a finished board is played again
 	motion.slide_swap(board, way)
+	board.places[0].grab_focus(true)  # for the keyboard: the key that led here may be gone
 
 
 func open_daily() -> void:
@@ -580,14 +600,14 @@ func open_daily() -> void:
 	if day["date"] != today:
 		day = {"date": today, "entries": Trays.day(today)["start"].duplicate(), "moves": 0, "back": []}
 	state = state.merged({"day": day.merged({"open": true}, true)}, true)
-	_why = ""
+	_why = {}
 	persist()
 	_load_board()
 
 
 func close_daily() -> void:
 	state = state.merged({"day": state["day"].merged({"open": false}, true)}, true)
-	_why = ""
+	_why = {}
 	persist()
 	_load_board()
 

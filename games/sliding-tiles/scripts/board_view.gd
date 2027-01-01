@@ -157,7 +157,10 @@ func _gui_input(event: InputEvent) -> void:
 			if _grab >= 0:
 				_finish_slide()
 		elif _grab >= 0:
-			_drop(event.position)
+			if event.canceled:  # the system has taken the finger for a gesture of its own
+				_settle()
+			else:
+				_drop(event.position)
 			_grab = -1
 		accept_event()
 	elif event is InputEventMouseMotion and _grab >= 0:

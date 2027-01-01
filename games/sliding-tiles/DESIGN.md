@@ -27,7 +27,7 @@ A thing one would like to own: a walnut tray with tiles cut from one piece of wo
 Today's board: 3×3 on Monday, 5×5 on Thursday and Saturday, another order on Friday, otherwise 4×4.
 
 ## 3. Hints
-A person's method, not the shortest way: the top row, the left column, the next row, until 3×3 is left; the last two tiles of each line go in together. The first press shows the tile (white ring), its place (brass corners), the push (arrow) and how many pushes are left; each further press makes one push. "Why?" in the help gives the reason. The 3×3 end is solved the shortest way. A hint is counted and told at the end; it only keeps the board out of "Your best".
+A person's method, not the shortest way: the top row, the left column, the next row, until 3×3 is left; the last two tiles of each line go in together. The first press shows the tile (white ring), its place (brass corners), the push (arrow) and how many pushes are left; each further press makes one push. "Why?" in the help gives the reason. The 3×3 end, and every 3×3 board, is solved the shortest way; there each push rings its own tile and the place of that tile. Every press of the key counts as a hint and is told at the end; a board with hints sets no "Your best".
 
 ## 4. Color
 Ratios: `tests/test_colours.gd`.

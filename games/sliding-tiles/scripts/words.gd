@@ -36,7 +36,8 @@ static func round_names(g: Control) -> Array:
 	var order := order_name(g.tray["kind"])
 	var size := size_name(g.tray["n"])
 	if g.in_daily():
-		var today := I18n.t("Today's board")
+		var date: String = g.state["day"]["date"]
+		var today := I18n.t("Today's board") if date == Daily.today() else date  # played past midnight
 		return [today if order == "" else "%s · %s" % [today, order], today, size]
 	var number := Trays.number_of(g.index())
 	var board := I18n.t("Board %d") % number
@@ -93,8 +94,8 @@ static func hint(route: Dictionary, step: int) -> String:
 	return I18n.t("Bring %d to the brass corners. Pushes left: %d") % [tiles[0], left]
 
 
-static func why(route: Dictionary, tray: Dictionary) -> String:
-	if tray["n"] == 3:
+static func why(route: Dictionary, n: int) -> String:
+	if n == 3:
 		return I18n.t("Eight tiles are few enough to try every way. This one is the shortest.")
 	if route["cells"].size() >= 9:
 		return I18n.t("Everything around the last nine places is done, so only these tiles still move.")
@@ -149,4 +150,7 @@ static func name_places(g: Control) -> void:
 
 ## The badges so far and the next one.
 static func badges(state: Dictionary) -> Array:
-	return [Milestones.badges_text(Trays.COUNT), Milestones.next_text(Trays.COUNT)]
+	var earned := Milestones.badges_text(Trays.COUNT)
+	if int(state["earned"]) >= Trays.LENGTH[0]:  # every board of 1.0
+		earned += ", %s (%d)" % [I18n.t("Every Board"), Trays.LENGTH[0]]
+	return [earned, Milestones.next_text(Trays.COUNT)]

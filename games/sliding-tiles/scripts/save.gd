@@ -7,15 +7,19 @@ const SafeFile = preload("res://scripts/safe_file.gd")
 const Trays = preload("res://scripts/trays.gd")
 const Rules = preload("res://scripts/rules.gd")
 const Daily = preload("res://scripts/daily.gd")
+const HintLog = preload("res://scripts/hint_log.gd")
+const Display = preload("res://scripts/display.gd")
+const Feedback = preload("res://scripts/feedback.gd")
 
 const PATH := "user://sliding_tiles_v2.json"
 const OLD_PATH := "user://sliding_tiles_v1.json"
 const MILESTONES_PATH := "user://milestones.json"
+const OLD_DAY_PATH := "user://daily_board.json"
 const BEST_PATH := "user://best_moves.json"
 const SETTINGS_PATH := "user://settings.json"
 const GAME := "Sliding Tiles"
 const VERSION := 2
-const MAX_TEXT := 3000000  # all 540 boards begun stay far below it
+const MAX_TEXT := 8000000  # the fullest backup, 540 boards with 400 steps back each, has 3 million
 const MOST_BACK := 400
 const MANY := 99999999
 const FACES := ["numbers", "picture", "both"]
@@ -296,6 +300,7 @@ static func migrate() -> Dictionary:
 	var old := _json_dict(OLD_PATH)
 	if _whole(old.get("version"), 1, 1, -1) == 1:
 		_from_version_one(state, old)
+	_from_old_day(state)
 	var solved := _solved_keys()
 	for key in solved:
 		var index := _index_of(key)
@@ -318,6 +323,16 @@ static func _from_version_one(state: Dictionary, old: Dictionary) -> void:
 	for index in range(unlocked - 1):
 		state["done"][str(index)] = true
 	state["boards"][str(level)] = {"entries": old.get("entries"), "moves": 0, "back": []}
+
+
+## The day board of 1.0 was one of its 180 boards: its tiles stay on that board, unless it is open already.
+static func _from_old_day(state: Dictionary) -> void:
+	var open: Variant = _json_dict(OLD_DAY_PATH).get("state")
+	if typeof(open) != TYPE_DICTIONARY:
+		return
+	var index := _whole(open.get("level"), 0, OLD_COUNT - 1, -1)
+	if index >= 0 and not state["boards"].has(str(index)):
+		state["boards"][str(index)] = {"entries": open.get("entries"), "moves": 0, "back": []}
 
 
 ## The distinct keys of the old milestones file. Boards solved before 1.1 are listed there by index.
@@ -408,8 +423,12 @@ static func done_in(state: Dictionary, book: int) -> int:
 
 ## A readable JSON copy of the state and of today's daily record ({} when there is none).
 static func backup(state: Dictionary) -> String:
+	Feedback.load_settings()
+	Display.load_settings()
 	return JSON.stringify({"game": GAME, "version": VERSION, "state": state,
-		"days": _json_dict(Daily.PATH)}, "  ")
+		"days": _json_dict(Daily.PATH), "hints": _json_dict(HintLog.PATH),
+		"settings": {"larger_text": Display.large_text, "high_contrast": Display.high_contrast,
+			"sound": Feedback.sound_on, "vibration": Feedback.haptics_on}}, "  ")
 
 
 ## The state and daily record from a backup text, or {} for anything that is not this game's backup.
@@ -424,8 +443,10 @@ static func restore(text: String) -> Dictionary:
 		return {}
 	if typeof(data.get("state")) != TYPE_DICTIONARY:
 		return {}
-	var days: Variant = data.get("days")
-	return {"state": clean(data["state"]), "days": days if typeof(days) == TYPE_DICTIONARY else {}}
+	var out := {"state": clean(data["state"])}
+	for name in ["days", "hints", "settings"]:
+		out[name] = data[name] if typeof(data.get(name)) == TYPE_DICTIONARY else {}
+	return out
 
 
 ## Puts a backup's solved days in place. daily.gd checks them when it reads them again.
@@ -435,3 +456,24 @@ static func write_days(days: Dictionary) -> void:
 	if not SafeFile.write_text(Daily.PATH, JSON.stringify(days)):
 		push_warning("The days of the Sliding Tiles backup could not be saved.")
 	Daily._loaded = false
+
+
+## The sound and display settings and the hint counts of a backup. What it does not name stays.
+static func write_settings(found: Dictionary) -> void:
+	var settings: Dictionary = found["settings"]
+	for pair in [["larger_text", Display.set_large_text], ["high_contrast", Display.set_high_contrast],
+			["sound", Feedback.set_sound], ["vibration", Feedback.set_haptics]]:
+		if typeof(settings.get(pair[0])) == TYPE_BOOL:
+			pair[1].call(settings[pair[0]])
+	if not found["hints"].is_empty() and not SafeFile.write_text(HintLog.PATH, JSON.stringify(found["hints"])):
+		push_warning("The hint counts of the Sliding Tiles backup could not be saved.")
+	HintLog._loaded = false
+
+
+## The state with boards that another file knows as solved.
+static func with_solved(state: Dictionary, keys: Array) -> Dictionary:
+	var done: Dictionary = state["done"].duplicate()
+	for key in keys:
+		if _index_of(key) >= 0:
+			done[key] = true
+	return state.merged({"done": done}, true)

@@ -40,7 +40,7 @@
     },
     {
       "q": "What does Hint do?",
-      "a": "The light bulb shows the next tile, the place where it belongs and the push that brings it closer. Each further press makes one push. It follows a method that you can learn, not the shortest way."
+      "a": "The light bulb shows the next tile, the place where it belongs and the push that brings it closer. Each further press makes one push. On boards above 3x3 it follows a method that you can learn; on 3x3 it shows the shortest way."
     },
     {
       "q": "Is there a timer?",

@@ -9,7 +9,7 @@ const HintLog = preload("res://scripts/hint_log.gd")
 const Daily = preload("res://scripts/daily.gd")
 const Milestones = preload("res://scripts/milestones.gd")
 const Display = preload("res://scripts/display.gd")
-const FILES := ["sliding_tiles_v2", "sliding_tiles_v1", "hints", "daily", "milestones", "best_moves", "display", "settings", "feedback", "foundry_review_gate"]
+const FILES := ["sliding_tiles_v2", "sliding_tiles_v1", "hints", "daily", "milestones", "best_moves", "daily_board", "display", "settings", "feedback", "foundry_review_gate"]
 
 var checks := 0
 var failures := 0

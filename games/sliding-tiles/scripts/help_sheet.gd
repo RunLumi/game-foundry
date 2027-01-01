@@ -20,6 +20,7 @@ const SIGNS := [
 	["closed", "Closed groove: two neighbors are home"],
 	["ring", "White ring: the tile the hint means"],
 	["corners", "Brass corners: where it belongs"],
+	["arrow", "Arrow: the push to make"],
 	["undo", "Takes back the last push"],
 	["face", "Numbers, a picture, or both"],
 	["hint", "Shows the next tile and its place. Each further press makes one push"],
@@ -53,6 +54,10 @@ class Sign extends Control:
 					for y in [-1.0, 1.0]:
 						var at := c + Vector2(x, y) * 21.0
 						draw_polyline(PackedVector2Array([at - Vector2(x * 13.0, 0), at, at - Vector2(0, y * 13.0)]), P.BRASS, 4.0, true)
+			"arrow":
+				draw_style_box(Keys.box(P.WELL, P.CLEAR, 0, 6), Rect2(c - Vector2(27, 27), Vector2(54, 54)))
+				draw_line(c - Vector2(17, 0), c + Vector2(17, 0), P.RING, 4.5, true)
+				draw_polyline(PackedVector2Array([c + Vector2(7, -10), c + Vector2(17, 0), c + Vector2(7, 10)]), P.RING, 4.5, true)
 			_:
 				draw_style_box(Keys.box(P.KEY if kind in ["undo", "face", "hint", "boards"] else P.SHEET), Rect2(c - Vector2(27, 25), Vector2(54, 50)))
 				var ink := P.ON_BENCH if kind in ["undo", "face", "hint", "boards"] else P.ACCENT
