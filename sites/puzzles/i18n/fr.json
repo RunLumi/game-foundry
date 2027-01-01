@@ -1330,6 +1330,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Un jeu de dés du menteur gratuit et hors ligne, pour une personne contre un à trois joueurs gérés par l’ordinateur."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Casse-tête de miroirs et de lumière"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Un casse-tête de miroirs gratuit, jouable hors ligne."
   }
  }
 }

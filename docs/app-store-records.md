@@ -125,6 +125,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `twin-target` (new)      | Twin Target: Number Puzzle     | `com.streamentry.twintarget`         | 6854802602 | `twin-target`                    |
 | `unfollow`               | UNFOLLOW: Let Them Go          | `com.streamentry.unfollow`           | 6840959152 | `unfollow`                       |
 | `vowel-garden`           | Vowel Garden                   | `com.streamentry.vowelgarden`        | 6840301785 | `streamentry-vowel-garden`       |
+| `wake-the-cat`           | Wake the Cat: Mirror Puzzle    | `com.streamentry.wakethecat`         | 6854855551 | `wake-the-cat`                   |
 | `whimwood` (new)         | Whimwood: Wooden Jigsaws       | `com.streamentry.whimwood`           | 6854802708 | `whimwood`                       |
 | `word-ladder-lane`       | Word Ladder Lane               | `com.streamentry.wordladderlane`     | 6840301964 | `streamentry-word-ladder-lane`   |
 | `word-search-shores`     | Large Print Word Search Shores | `com.streamentry.wordsearchshores`   | 6840302076 | `streamentry-word-search-shores` |

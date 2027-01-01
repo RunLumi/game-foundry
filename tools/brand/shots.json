@@ -1393,6 +1393,16 @@
     ["dusk+full", "No coins, no ads, offline"],
     ["day+mid+bigtext", "Larger text built in"]
   ],
+  "wake-the-cat": [
+    ["day+room118done", "Wake the cat with sunlight"],
+    ["day+room149m2", "Bend the light with mirrors"],
+    ["day+woken", "But do not wake the baby"],
+    ["day+row", "Hints that leave you the fun"],
+    ["day+room177done", "Two windows, two cats"],
+    ["day+mid+rooms", "Every room is open"],
+    ["dusk+room89done", "No ads, no timer, offline"],
+    ["day+room148m3+bigtext", "Larger text built in"]
+  ],
   "cage-hearth": [["mid400", "Calcudoku, never a guess"], ["solved300", "Right cages shine in their glaze"], ["hint450", "Hints that tell you why"], ["books", "480 boards, all open"], ["notes330", "Notes that tidy themselves"], ["sets250", "See which numbers can fit"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]],
   "kropki-pairs": [["most330", "Swap beads until the light comes through"], ["solved100", "Right beads turn clear"], ["pick260", "Two taps. No keypad."], ["hint390", "Hints that tell you why"], ["books", "450 boards, all open"], ["most430", "Up to 7 × 7, never a guess"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]]
 }

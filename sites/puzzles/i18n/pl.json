@@ -1328,6 +1328,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Darmowa gra w kości kłamcy, offline, dla jednej osoby przeciw jednemu do trzech graczy komputerowych."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Łamigłówka z lustrami i promieniem światła"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Darmowa łamigłówka z lustrami, działa offline."
   }
  }
 }

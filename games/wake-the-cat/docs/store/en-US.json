@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "game_slug": "wake-the-cat",
+  "source_commit": "",
+  "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+  "status": "draft — owner review pending",
+  "source_locale": "en-US",
+  "apple": {
+    "name": "Wake the Cat: Mirror Puzzle",
+    "subtitle": "Bend sunlight, no ads",
+    "promotional_text": "The sun is up, the cat is not. Put up mirrors, send the light round the furniture and wake the cat. 180 rooms, one answer each, and no ad after any of them.",
+    "description": "The sun is up. The cat is not.\n\nWake the Cat is a mirror puzzle in a quiet house before breakfast. Sunlight falls in through a window. Put up mirrors, turn them, and send the light round the furniture until it reaches the cat. Then the whole room fills with morning.\n\nOne tap puts a mirror down, the next one turns it, a third takes it back. The light moves at once, so you always see what your mirror does. There is no button to fire anything, and nothing to wait for.\n\n180 rooms in six parts of the house, and each part brings something new:\n• Kitchen: light, mirrors and a cat\n• Sunroom: flowers that want light too and let it through\n• Hallway: mirrors that are nailed down\n• Nursery: a baby that must stay in the dark\n• Porch: glass that lets light through and turns it as well\n• Attic: two windows, two beams\n\nEvery room has exactly one answer, checked by computer, and needs every mirror you are given. All rooms are open from the start, so you can skip the easy ones.\n\nA hint that leaves you something to do. It first shows the row or column to look at, then the square, and only when you ask again does it put the mirror there. A mirror in a wrong place is pointed out first. Hints are free and there is no limit.\n\nNo ads between rooms, none anywhere. No coins, no lives, no clock, no purchases, no account. Plays offline.\n\nSunlight by day or moonlight by night. Larger text, high contrast and reduced motion are built in. Menus and help are in 36 languages.\n\nEvery room stays as you leave it. Your progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+    "keywords": "laser,light,beam,reflect,logic,offline,no wifi,brain,teaser,relaxing,cozy,kitten,house,room,sun,calm",
+    "release_notes": "First release.",
+    "support_url": "https://runlumi.app/games/wake-the-cat/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "subcategory": "GAMES_PUZZLE",
+    "review_items": {
+      "purpose": "Wake the Cat is an original offline logic puzzle. Light falls into a room seen from above; the player places and turns a given number of mirrors so that the light reaches the cats and flowers and does not reach the baby. 180 rooms made by our own generator, each with exactly one answer. No ads, no purchases, no sign-in.",
+      "setup": "no account, login, sample file or configuration. The first launch opens the first room: tap a square in the light to put a mirror there and tap it again to turn it. The lamp button gives a hint. The house button opens any of the 180 rooms.",
+      "material": "all pictures inside the game are drawn by our own code; the short interface sounds are CC0 and the fonts are SIL OFL."
+    }
+  },
+  "google_play": {
+    "title": "Wake the Cat: Mirror Puzzle",
+    "short_description": "Send sunlight round the furniture with mirrors. Wake the cat. No ads. Offline.",
+    "full_description": "The sun is up. The cat is not.\n\nWake the Cat is a mirror puzzle in a quiet house before breakfast. Sunlight falls in through a window. Put up mirrors, turn them, and send the light round the furniture until it reaches the cat. Then the whole room fills with morning.\n\nOne tap puts a mirror down, the next one turns it, a third takes it back. The light moves at once, so you always see what your mirror does. There is no button to fire anything, and nothing to wait for.\n\n180 rooms in six parts of the house, and each part brings something new:\n• Kitchen: light, mirrors and a cat\n• Sunroom: flowers that want light too and let it through\n• Hallway: mirrors that are nailed down\n• Nursery: a baby that must stay in the dark\n• Porch: glass that lets light through and turns it as well\n• Attic: two windows, two beams\n\nEvery room has exactly one answer, checked by computer, and needs every mirror you are given. All rooms are open from the start, so you can skip the easy ones.\n\nA hint that leaves you something to do. It first shows the row or column to look at, then the square, and only when you ask again does it put the mirror there. A mirror in a wrong place is pointed out first. Hints are free and there is no limit.\n\nNo ads between rooms, none anywhere. No coins, no lives, no clock, no purchases, no account. Plays offline.\n\nSunlight by day or moonlight by night. Larger text, high contrast and reduced motion are built in. Menus and help are in 36 languages.\n\nEvery room stays as you leave it. Your progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+    "support_url": "https://runlumi.app/games/wake-the-cat/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "support_email": "hi@mosselora.com"
+  },
+  "release_decisions": {
+    "bundle_id": "com.streamentry.wakethecat",
+    "package_id": "com.streamentry.wakethecat",
+    "version_name": "1.0.0",
+    "version_code": 1,
+    "price": "free",
+    "territories": "all available",
+    "age_rating": "4+ / Everyone",
+    "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+    "category": "Games › Puzzle (primary), Games › Family (secondary)",
+    "automatic_release": "AFTER_APPROVAL",
+    "audience_fit_40_plus": "unknown"
+  },
+  "keyword_status": "targets 'laser mirror puzzle' and 'mirror puzzle offline'; rival listings and low reviews read 2027-01-01; no search volume (unknown); demand not validated",
+  "english_review": "not yet reviewed by the account owner"
+}
