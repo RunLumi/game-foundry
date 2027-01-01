@@ -1,0 +1,35 @@
+{
+  "product": "Wake the Cat: Mirror Puzzle",
+  "type": "game",
+  "bundle_id": "com.streamentry.wakethecat",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "bef24b516a0d3eb0be9eac342153adfc76e0b69c",
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2027-01-01T06:52:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "submitted",
+      "published": false,
+      "store_id": "6854855551",
+      "reason_code": null,
+      "reason": "Not live yet: waiting for App Review. Build 1 from bef24b516 (CI 8 of 8), submitted at 06:46, submission acc98c6f-1baa-4a22-90c6-b6fe2de6723c. Read back WAITING_FOR_REVIEW for the version and both banners, automatic release.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-01T06:46:50+07:00"
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "Not tried and Play Console not checked in this run. Google last refused a new app on 2026-12-30 (weekly limit), and older finished games come first. The signed bundle is ready.",
+      "next_action": "Create the app after the older waiting games, then listing, content forms and first release.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-02",
+      "checked_at": null
+    }
+  }
+}

@@ -1298,6 +1298,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Бесплатная игра в кости лжеца без интернета для одного человека против одного, двух или трёх компьютерных игроков."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Головоломка с зеркалами и лучом света"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Бесплатная офлайн-головоломка с зеркалами."
   }
  }
 }

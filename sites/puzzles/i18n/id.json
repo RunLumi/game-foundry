@@ -1341,6 +1341,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Permainan dadu bohong gratis dan luring untuk satu orang melawan satu hingga tiga pemain komputer."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Teka-teki cermin dan sinar cahaya"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Teka-teki cermin gratis yang bisa dimainkan offline."
   }
  }
 }

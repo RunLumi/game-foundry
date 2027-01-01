@@ -1329,6 +1329,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Trò xúc xắc nói dối miễn phí, chơi ngoại tuyến, cho một người đấu với một đến ba người chơi máy."
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "Câu đố gương và tia sáng"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "Câu đố gương miễn phí, chơi ngoại tuyến."
   }
  }
 }

@@ -1297,6 +1297,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "一款免费的离线吹牛骰子游戏，一人对战一到三名电脑玩家。"
+  },
+  "game.wake-the-cat.type": {
+   "en": "Mirror and light beam puzzle",
+   "text": "镜子与光线谜题"
+  },
+  "game.wake-the-cat.blurb": {
+   "en": "A free, offline mirror puzzle.",
+   "text": "免费的离线镜子谜题。"
   }
  }
 }
