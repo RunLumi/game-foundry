@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "game_slug": "prop-and-cop",
+  "stage": "draft",
+  "player_job": "Play solo whist alone on a phone, offline, against three players who cannot see your cards, with cards large enough to read and without advertisements, coins or an account.",
+  "distinctness": "Our only game with an auction of contracts for one against three, a partner found by bidding, and contracts to win nothing. Hearts, Spades, Euchre and Pinochle have fixed partners or none and other scoring. Bids are railway tickets, the cards of a trick lie side by side under their players' names, court cards are our own. Risk: shared menu, saving and language code, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "GB",
+      "locale": "en-GB",
+      "primary_query": "solo whist",
+      "secondary_queries": [
+        "solo whist offline",
+        "whist card game"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (GB, US) and Apple public customer review feed (GB, US, AU, CA), up to two pages per app and country",
+        "observed_on": "2027-01-01",
+        "metric": "'solo whist' (GB): all first ten results under 1,000 British ratings, the most 212; none has 'solo whist' in its name. No search volume, no download figure",
+        "value": null,
+        "coverage": "British and US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Six rivals, 113 reviews read by a script, 55 with 1 to 3 stars, 22 of them one online app's; the newest 9 or fewer of each read by the agent. Repeated: deals that feel rigged ('never more than three trumps'), small cards and numbers, partners who throw aces away, advertisements, not seeing who did what.",
+        "gap": "Hypothesis, untested: the game itself with all bids; players that get only what their seat can see; a count of trumps and high cards dealt; large cards; each card under its player's name. Behind: ratings, iPad, play against people, hand replays, any player evidence. That nobody offers the game may also mean that few look for it."
+      },
+      "metadata_file": "games/prop-and-cop/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "All bids: prop and cop, solo, misère, abundance, open misère, all thirteen",
+      "build_evidence": "scripts/hand.gd options()",
+      "test_evidence": "tests/test_hand.gd auction(), contracts()"
+    },
+    {
+      "claim": "The others cannot see your cards",
+      "build_evidence": "scripts/brain.gd look()",
+      "test_evidence": "tests/test_brain.gd no_peeking()"
+    },
+    {
+      "claim": "The score sheet counts cards of the turned-up suit, aces and kings dealt to you and to them",
+      "build_evidence": "scripts/save.gd dealt(); scripts/result_sheet.gd",
+      "test_evidence": "tests/test_hand.gd deals(); tests/test_flow.gd"
+    },
+    {
+      "claim": "The hint plays the hand out in many possible deals, names the move that did best and says why",
+      "build_evidence": "scripts/main.gd on_hint(); scripts/words.gd reason()",
+      "test_evidence": "tests/test_words.gd; tests/test_flow.gd playing()"
+    },
+    {
+      "claim": "A card or a bid can be taken back, the last trick seen again",
+      "build_evidence": "scripts/main.gd on_back(), on_last()",
+      "test_evidence": "tests/test_flow.gd taking_back(), last_trick()"
+    },
+    {
+      "claim": "Every card lies under its own player",
+      "build_evidence": "scripts/table_view.gd card_rect()",
+      "test_evidence": "tests/test_fit.gd"
+    },
+    {
+      "claim": "Large cards with the full pattern of pips, twelve court cards, two colors or four",
+      "build_evidence": "scripts/cards.gd",
+      "test_evidence": "tests/test_cards.gd; captures"
+    },
+    {
+      "claim": "Journeys of 4, 8 or 12 hands; three strengths",
+      "build_evidence": "scripts/save.gd; scripts/brain.gd TRIES",
+      "test_evidence": "tests/test_menu_links.gd test_choices(); tests/test_flow.gd journeys()"
+    },
+    {
+      "claim": "Saved after every card",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd coming_back(); tests/test_save.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

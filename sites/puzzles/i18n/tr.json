@@ -1335,6 +1335,15 @@
   "game.wake-the-cat.blurb": {
    "en": "A free, offline mirror puzzle.",
    "text": "Ücretsiz, çevrimdışı bir ayna bulmacası."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Solo whist",
+   "keep": true
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Bir kişinin üç bilgisayar oyuncusuna karşı oynadığı, ücretsiz ve çevrimdışı bir solo whist oyunu."
   }
  }
 }

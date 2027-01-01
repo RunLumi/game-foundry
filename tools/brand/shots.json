@@ -1404,5 +1404,15 @@
     ["day+room148m3+bigtext", "Larger text built in"]
   ],
   "cage-hearth": [["mid400", "Calcudoku, never a guess"], ["solved300", "Right cages shine in their glaze"], ["hint450", "Hints that tell you why"], ["books", "480 boards, all open"], ["notes330", "Notes that tidy themselves"], ["sets250", "See which numbers can fit"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]],
+  "prop-and-cop": [
+    ["day+court", "Solo whist, with cards you can read"],
+    ["day+bid", "Your bid is a railway ticket"],
+    ["day+hint", "A hint that tells you why"],
+    ["day+made", "Keep your promise, win the hand"],
+    ["day+open", "Misère: win nothing at all"],
+    ["day+score", "See that the deal is fair"],
+    ["night+misere", "No ads, no timer, offline"],
+    ["day+hintbid+bigtext", "Larger text built in"]
+  ],
   "kropki-pairs": [["most330", "Swap beads until the light comes through"], ["solved100", "Right beads turn clear"], ["pick260", "Two taps. No keypad."], ["hint390", "Hints that tell you why"], ["books", "450 boards, all open"], ["most430", "Up to 7 × 7, never a guess"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]]
 }

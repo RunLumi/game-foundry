@@ -1309,6 +1309,14 @@
   "game.wake-the-cat.blurb": {
    "en": "A free, offline mirror puzzle.",
    "text": "無料でオフラインでも遊べる鏡のパズル。"
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "ソロ・ホイスト"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "コンピュータの3人を相手に一人で遊ぶ、無料でオフラインのソロ・ホイスト。"
   }
  }
 }

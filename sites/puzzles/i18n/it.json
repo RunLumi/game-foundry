@@ -1340,6 +1340,14 @@
   "game.wake-the-cat.blurb": {
    "en": "A free, offline mirror puzzle.",
    "text": "Un rompicapo con gli specchi, gratuito e offline."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Whist solo"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Un gioco di whist solo gratuito e offline, per una persona contro tre giocatori gestiti dal computer."
   }
  }
 }

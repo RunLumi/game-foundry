@@ -216,6 +216,43 @@ Questions:
 - What happens if two players share the lowest score? The game does not end on a tie for lowest. Play goes on until one player has the lowest score alone.
 - Is the game in my language? The menus and help are offered in 75 languages. Every language other than English is a machine draft that a native speaker has not yet checked.
 
+### Prop & Cop (Solo whist)
+
+URL: https://runlumi.app/games/prop-and-cop/
+Available: not available to download yet
+
+Prop & Cop is a free, offline game of solo whist for one person against three computer players. Each bid is a railway ticket that shows how many tricks it needs: prop and cop, solo, misère, abundance, open misère or all thirteen. The others know only their own cards, the bids and what was played. A hint names a move and says why. No ads, betting, clock or account.
+
+How to play:
+1. Everybody gets thirteen cards. The last one dealt is turned up and shows the trumps.
+2. Bid in turn or pass. The highest bid is played, usually by one player against three.
+3. Play a card of the suit that is led if you have one.
+4. The highest card takes the trick, but any trump beats the other suits.
+5. Win the tricks you promised. In a misère, win none.
+
+What are prop and cop? A prop is a proposal to win eight tricks with a partner. Whoever says cop accepts and becomes the partner for that hand.
+
+What is a misère? A promise to win no trick at all, without trumps. In an open misère your cards are laid on the table after the first trick.
+
+How is it scored? Each of the three others pays or gets 1 point for a solo, 2 for a misère, 3 for an abundance, 4 for an open misère and 6 for all thirteen. With a partner each of you wins or loses 1. Overtricks do not count.
+
+Tips:
+- For a solo, count sure tricks: high trumps, aces, and kings that are guarded.
+- Low cards in every suit make a misère. One lone high card can lose it.
+- When you defend, lead through the soloist's weak suits rather than trumps.
+
+Questions:
+- Is Prop & Cop free? Prop & Cop will be free. There are no ads, no in-app purchases and no subscription.
+- Does Prop & Cop work offline? Yes. Prop & Cop plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Prop & Cop on? Prop & Cop is not available to download yet.
+- Does Prop & Cop collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Prop & Cop has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Prop & Cop? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can I play against other people? No. Prop & Cop is for one person against three computer players.
+- Do the computer players see my cards? No. Each is given its own cards, the bids and what was played. In an open misère everybody sees the cards that lie open.
+- Is there betting or money in the game? No. Points are counted, nothing else.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Gin Rummy Table (Gin Rummy)
 
 URL: https://runlumi.app/games/gin-rummy-table/

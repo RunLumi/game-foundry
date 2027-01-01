@@ -94,6 +94,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `pneuma`                 | Pneuma: Paper Kite             | `com.streamentry.pneuma`             | 6842235142 | `pneuma`                         |
 | `pocket-atlas` (new)     | Pocket Atlas: Offline Puzzles  | `com.streamentry.pocketatlas`        | 6854800355 | `pocket-atlas`                   |
 | `porcelain-studio` (new) | Porcelain Studio               | `com.streamentry.porcelainstudio`    | 6854798026 | `porcelain-studio`               |
+| `prop-and-cop`           | Solo Whist: Prop & Cop         | `com.streamentry.propandcop`         | 6854955651 | `prop-and-cop`                   |
 | `puffin-pier`            | Puffin Pier: Air Hockey        | `com.streamentry.puffinpier`         | 6854577346 | `puffin-pier`                    |
 | `pyramid-table`          | Pyramid Table: Solitaire       | `com.streamentry.pyramidtable`       | 6846721044 | `pyramid-table`                  |
 | `quiet-camp`             | Quiet Camp                     | `com.streamentry.quietcamp`          | 6840300702 | `streamentry-quiet-camp`         |

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "category": "card-games",
+  "game_type": "Solo whist",
+  "also_called": [
+    "English solo",
+    "Solo"
+  ],
+  "seo_title": "Solo Whist Offline, No Ads | Prop & Cop",
+  "meta_description": "Prop & Cop is a free, offline game of solo whist against three computer players who cannot see your cards. All bids, hints, large cards, no ads.",
+  "answer": "Prop & Cop is a free, offline game of solo whist for one person against three computer players. Each bid is a railway ticket that shows how many tricks it needs: prop and cop, solo, misère, abundance, open misère or all thirteen. The others know only their own cards, the bids and what was played. A hint names a move and says why. No ads, betting, clock or account.",
+  "how_to_play": [
+    "Everybody gets thirteen cards. The last one dealt is turned up and shows the trumps.",
+    "Bid in turn or pass. The highest bid is played, usually by one player against three.",
+    "Play a card of the suit that is led if you have one.",
+    "The highest card takes the trick, but any trump beats the other suits.",
+    "Win the tricks you promised. In a misère, win none."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What are prop and cop?",
+      "text": "A prop is a proposal to win eight tricks with a partner. Whoever says cop accepts and becomes the partner for that hand."
+    },
+    {
+      "heading": "What is a misère?",
+      "text": "A promise to win no trick at all, without trumps. In an open misère your cards are laid on the table after the first trick."
+    },
+    {
+      "heading": "How is it scored?",
+      "text": "Each of the three others pays or gets 1 point for a solo, 2 for a misère, 3 for an abundance, 4 for an open misère and 6 for all thirteen. With a partner each of you wins or loses 1. Overtricks do not count."
+    }
+  ],
+  "tips": [
+    "For a solo, count sure tricks: high trumps, aces, and kings that are guarded.",
+    "Low cards in every suit make a misère. One lone high card can lose it.",
+    "When you defend, lead through the soloist's weak suits rather than trumps."
+  ],
+  "faq": [
+    {
+      "q": "Can I play against other people?",
+      "a": "No. Prop & Cop is for one person against three computer players."
+    },
+    {
+      "q": "Do the computer players see my cards?",
+      "a": "No. Each is given its own cards, the bids and what was played. In an open misère everybody sees the cards that lie open."
+    },
+    {
+      "q": "Is there betting or money in the game?",
+      "a": "No. Points are counted, nothing else."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules and scoring",
+      "file": "games/prop-and-cop/scripts/hand.gd"
+    },
+    {
+      "claim": "computer players know only what their seat can see",
+      "file": "games/prop-and-cop/scripts/brain.gd"
+    },
+    {
+      "claim": "hint",
+      "file": "games/prop-and-cop/scripts/main.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/prop-and-cop/README.md"
+    }
+  ]
+}
