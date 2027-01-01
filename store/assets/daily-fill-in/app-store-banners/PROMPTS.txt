@@ -1,0 +1,29 @@
+Made with Codex, built-in imagegen, 2027-01-01 (run 20270101-1705). Two directions each; header_b and search_a chosen.
+
+== header_b
+Use the imagegen skill in its built-in image_gen mode to make exactly one picture, then copy the finished PNG to ./header_b.png in the current folder. Do nothing else. Largest landscape size available.
+
+Very wide landscape, surreal and calm: an endless plain made of a printed crossword grid on cream newsprint, seen from just above the ground at sunrise. The black squares rise out of the paper as low square buildings of solid black ink with soft edges and throw long blue shadows; the white squares stay flat empty paper. A single straight avenue of squares is painted with translucent yellow felt marker and shines toward the horizon, and a giant blue ballpoint pen lies across it like a bridge, in the middle of the picture. Sky: pale paper white turning to warm yellow. Both outer thirds quiet, misty, with only a few low blocks.
+
+Photographic, natural light, true paper and ink, shallow depth of field, cream newsprint with visible fibre, deep blue-black printing ink, one warm yellow felt-marker colour, one blue ballpoint pen, tiny accents of red pencil. All grid squares are either solid black or completely EMPTY. Absolutely no text, letters, digits, logos, watermarks, people or hands. No user interface.
+
+== search_a
+Use the imagegen skill in its built-in image_gen mode to make exactly one picture, then copy the finished PNG to ./search_a.png in the current folder. Do nothing else. Largest landscape size available.
+
+Landscape 3:2. Extreme close-up of a crossword grid printed on cream newsprint, seen slightly from the side: five squares in a row are covered with one bold stroke of yellow felt marker, and the shining steel tip of a blue ballpoint pen has just touched the first of them. A loose ring of red pencil is drawn around the whole yellow row. Solid black squares around it give strong contrast. Very simple, strong, readable at thumbnail size, the yellow row in the exact centre.
+
+Photographic, natural light, true paper and ink, shallow depth of field, cream newsprint with visible fibre, deep blue-black printing ink, one warm yellow felt-marker colour, one blue ballpoint pen, tiny accents of red pencil. All grid squares are either solid black or completely EMPTY. Absolutely no text, letters, digits, logos, watermarks, people or hands. No user interface.
+
+== header_a
+Use the imagegen skill in its built-in image_gen mode to make exactly one picture, then copy the finished PNG to ./header_a.png in the current folder. Do nothing else. Largest landscape size available.
+
+Very wide landscape. A quiet breakfast table in low morning sun, seen from a low angle: a folded newspaper page with a large empty crossword grid runs toward the camera. One row of the grid is covered by a fresh, slightly translucent stroke of yellow felt marker that glows in the sun; a blue ballpoint pen rests across the page beside it. Steam from a plain white coffee cup far behind, out of focus. Main subject (the yellow row and the tip of the pen) exactly in the middle third; both outer thirds are quiet linen cloth, soft shadow of a window frame and blurred paper.
+
+Photographic, natural light, true paper and ink, shallow depth of field, cream newsprint with visible fibre, deep blue-black printing ink, one warm yellow felt-marker colour, one blue ballpoint pen, tiny accents of red pencil. All grid squares are either solid black or completely EMPTY. Absolutely no text, letters, digits, logos, watermarks, people or hands. No user interface.
+
+== search_b
+Use the imagegen skill in its built-in image_gen mode to make exactly one picture, then copy the finished PNG to ./search_b.png in the current folder. Do nothing else. Largest landscape size available.
+
+Landscape 3:2, surreal and calm: a crossword grid printed on cream newsprint as a small landscape at sunrise, seen from a low angle. The black squares stand up as low glossy blocks of ink with long blue shadows, the white squares are flat empty paper, and one row of five squares in the exact centre is a slot that a strip of bright yellow paper, divided into five empty squares, is just sliding into, a finger's width above the page, its shadow under it. Very simple, strong, readable at thumbnail size.
+
+Photographic, natural light, true paper and ink, shallow depth of field, cream newsprint with visible fibre, deep blue-black printing ink, one warm yellow felt-marker colour, one blue ballpoint pen, tiny accents of red pencil. All grid squares are either solid black or completely EMPTY. Absolutely no text, letters, digits, logos, watermarks, people or hands. No user interface.
