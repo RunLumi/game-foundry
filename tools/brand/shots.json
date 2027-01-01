@@ -1441,5 +1441,6 @@
   ["day+two", "Two people, one phone, no ads"],
   ["night+onedie", "One die or two? By day or night"]
  ],
-  "rooftop-two": [["day+five", "Every play builds another storey"], ["day+pair", "Go higher, or pass"], ["day+hintfree", "A hint that tells you why"], ["day+hand", "Cards or skill? Look and see"], ["night+hintfive", "No ads, no timer, offline"], ["day+lead", "Nobody higher? The flag is yours"], ["day+helphouse", "Hong Kong or Manila rules"], ["day+bell+bigtext", "Larger text built in"]]
+  "rooftop-two": [["day+five", "Every play builds another storey"], ["day+pair", "Go higher, or pass"], ["day+hintfree", "A hint that tells you why"], ["day+hand", "Cards or skill? Look and see"], ["night+hintfive", "No ads, no timer, offline"], ["day+lead", "Nobody higher? The flag is yours"], ["day+helphouse", "Hong Kong or Manila rules"], ["day+bell+bigtext", "Larger text built in"]],
+  "queen-and-cover": [["day+hintqueen", "A line that keeps its word"], ["day+goneback", "Missed? The powder shows why"], ["day+covered", "Take the queen, then cover her"], ["day+record", "Nilu, Homi or Tara?"], ["night+two", "Two players, one phone"], ["day+alone", "Or alone, in few strokes"], ["night+again", "No ads, no clock, offline"], ["day+mid+bigtext", "Larger text built in"]]
 }

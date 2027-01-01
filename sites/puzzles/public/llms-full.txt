@@ -2802,6 +2802,44 @@ Questions:
 - What are the small positions? There are 60 in six chapters. You are black and move first, and one first move works. After any other move the other side shows on the board how it answers, and you can take your move back.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Queen & Cover (Carrom)
+
+URL: https://runlumi.app/games/queen-and-cover/
+Available: not available to download yet
+
+Queen & Cover is a free, offline carrom game. You play against one of three computer players, with somebody else on the same phone, or alone for the fewest strokes. Every stroke leaves its lines in the powder on the board, and you can take it back and try again. You set place, line and strength in peace and then tap a button. No ads, no strikers to buy, no clock and no account.
+
+How to play:
+1. Slide the striker along its line and touch the board where it should go.
+2. Set the strength and tap Shoot.
+3. Pocket an own piece and you play again. Who begins has the cream pieces, the other side the black ones.
+4. After your first piece you may pocket the red queen, but you have to cover her with one of your pieces in the same or the next stroke.
+5. Be the first to pocket your nine pieces, once the queen is covered.
+
+What happens when the striker falls into a pocket? The pieces you pocketed with it and one more come back to the middle, and your turn is over. If you have not pocketed any yet, you lose only the turn.
+
+What if I pocket a piece of the other side? It stays down and helps them. If you pocket nothing of your own with it, your turn is over.
+
+How is it scored? The winner gets one point for each piece the other side still has on the board, and three more for the queen if the winner covered her. A match is one board, 12 points or 25 points.
+
+Tips:
+- Take the queen while you still have several pieces to cover her.
+- Miss once, take it back and look at the old line before you turn the new one.
+- Most strokes need less strength than you think.
+
+Questions:
+- Is Queen & Cover free? Queen & Cover will be free. There are no ads, no in-app purchases and no subscription.
+- Does Queen & Cover work offline? Yes. Queen & Cover plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Queen & Cover on? Queen & Cover is not available to download yet.
+- Does Queen & Cover collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Queen & Cover has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Queen & Cover? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can two people play? Yes, on one phone. Pass it across; the board turns round for the other side. Online play is not in the game.
+- Is there an aiming line? Yes: long, short or none. It shows which piece the striker meets, also off one rail.
+- Do the computer players cheat? They use the same striker and the same board. Their aim strays by a fixed amount, more for Nilu, less for Tara.
+- Do I have to flick? No. You set the stroke and tap a button, so the same stroke can be repeated.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Puffin Pier (Air hockey)
 
 URL: https://runlumi.app/games/puffin-pier/

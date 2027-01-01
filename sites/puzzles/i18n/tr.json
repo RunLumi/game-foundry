@@ -1369,6 +1369,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Bir kişinin üç bilgisayar oyuncusuna karşı oynadığı, ücretsiz ve çevrimdışı bir Big Two oyunu."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "Karrom"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "Ücretsiz, çevrimdışı bir karrom oyunu."
   }
  }
 }
