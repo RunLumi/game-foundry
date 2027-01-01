@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "category": "logic-puzzles",
+  "game_type": "Galaxies (Tentai Show) logic puzzle",
+  "also_called": [
+    "Spiral Galaxies",
+    "Tentai Show",
+    "Symmetry regions puzzle"
+  ],
+  "seo_title": "Galaxies Puzzle Offline, No Ads | Half Turn",
+  "meta_description": "Half Turn is a free, offline Galaxies (Tentai Show) puzzle on a pin board: tap a square and its twin fills in by itself. 180 boards, one answer each, no ads.",
+  "answer": "Half Turn is a free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show. You split a grid into papers so that each has exactly one pin, is in one piece and looks the same after half a turn round its pin. You do not draw lines: tap a pin, then a square, and its twin on the other side of the pin is added too. 180 boards, one answer each, no ads, no timer.",
+  "how_to_play": [
+    "Tap a pin to choose it.",
+    "Tap an empty square, or pull your finger across several. Each square brings its twin, the square half a turn round the pin.",
+    "Tap a square of the chosen paper to take it and its twin away.",
+    "Cover the whole board. Every paper keeps exactly one pin and stays in one piece."
+  ],
+  "rules_notes": [
+    {
+      "heading": "Where can a pin sit?",
+      "text": "In the middle of a square, on the line between two squares, or on the corner of four. The squares it touches belong to it from the start."
+    },
+    {
+      "heading": "Why will a square not go down?",
+      "text": "Its twin on the other side of the pin would be off the board, or the square or its twin lies under another pin. The game says which."
+    },
+    {
+      "heading": "What do the lines across a square mean?",
+      "text": "That piece of paper does not hang together with its pin. Join it up or take it away."
+    },
+    {
+      "heading": "Is there really only one answer?",
+      "text": "Yes. Every board was searched completely by a program when it was made, and the game's tests search every board again."
+    }
+  ],
+  "tips": [
+    "Start at the edges: a pin close to an edge cannot reach far, because the twin would fall off the board.",
+    "Look for a square that only one pin has room for.",
+    "A square between two pins belongs to the one whose twin square is still free.",
+    "Long thin papers run straight through their pin."
+  ],
+  "faq": [
+    {
+      "q": "Do I have to finish the small boards first?",
+      "a": "No. All 180 boards are open from the start."
+    },
+    {
+      "q": "How does the hint work?",
+      "a": "It shows a square to think about, then the pin it belongs to, and on the next tap it lays the paper. When only one pin has room for the square, it says so. A square on the wrong paper is pointed out first. Hints are free."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/half-turn/scripts/board.gd"
+    },
+    {
+      "claim": "180 boards, one answer each",
+      "file": "games/half-turn/tools/boards/make_boards.py"
+    },
+    {
+      "claim": "hint",
+      "file": "games/half-turn/scripts/main.gd"
+    },
+    {
+      "claim": "all boards open",
+      "file": "games/half-turn/scripts/boards_sheet.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/half-turn/README.md"
+    }
+  ]
+}

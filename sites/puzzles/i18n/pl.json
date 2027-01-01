@@ -1379,6 +1379,14 @@
   "game.queen-and-cover.blurb": {
    "en": "A free, offline carrom game.",
    "text": "Darmowa gra w carrom, działa offline."
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "Łamigłówka logiczna Galaktyki (Tentai Show)"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "Darmowa wersja offline łamigłówki logicznej znanej jako Galaktyki, Galaktyki spiralne lub Tentai Show."
   }
  }
 }

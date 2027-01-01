@@ -1378,6 +1378,50 @@ Questions:
 - Does Hint solve the board for me? No. The first press points to a clue and explains the next move in a sentence. The next press draws one side, and the rest is yours to work out.
 - Does Loop Lantern have a timer? No. There is no timer and no countdown. Undo, Restart and Next are always available.
 
+### Half Turn (Galaxies (Tentai Show) logic puzzle)
+
+URL: https://runlumi.app/games/half-turn/
+Available: not available to download yet
+
+Half Turn is a free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show. You split a grid into papers so that each has exactly one pin, is in one piece and looks the same after half a turn round its pin. You do not draw lines: tap a pin, then a square, and its twin on the other side of the pin is added too. 180 boards, one answer each, no ads, no timer.
+
+How to play:
+1. Tap a pin to choose it.
+2. Tap an empty square, or pull your finger across several. Each square brings its twin, the square half a turn round the pin.
+3. Tap a square of the chosen paper to take it and its twin away.
+4. Cover the whole board. Every paper keeps exactly one pin and stays in one piece.
+
+Where can a pin sit? In the middle of a square, on the line between two squares, or on the corner of four. The squares it touches belong to it from the start.
+
+Why will a square not go down? Its twin on the other side of the pin would be off the board, or the square or its twin lies under another pin. The game says which.
+
+What do the lines across a square mean? That piece of paper does not hang together with its pin. Join it up or take it away.
+
+Is there really only one answer? Yes. Every board was searched completely by a program when it was made, and the game's tests search every board again.
+
+Features:
+- Tickets, Postcards, Letters, Posters, Maps and Plans, thirty of each
+- pins in squares, on lines and on corners
+- every board has exactly one answer, checked by computer
+- all boards are open from the start
+
+Tips:
+- Start at the edges: a pin close to an edge cannot reach far, because the twin would fall off the board.
+- Look for a square that only one pin has room for.
+- A square between two pins belongs to the one whose twin square is still free.
+- Long thin papers run straight through their pin.
+
+Questions:
+- Is Half Turn free? Half Turn will be free. There are no ads, no in-app purchases and no subscription.
+- Does Half Turn work offline? Yes. Half Turn plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Half Turn on? Half Turn is not available to download yet.
+- Does Half Turn collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Half Turn has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Half Turn? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to finish the small boards first? No. All 180 boards are open from the start.
+- How does the hint work? It shows a square to think about, then the pin it belongs to, and on the next tap it lays the paper. When only one pin has room for the square, it says so. A square on the wrong paper is pointed out first. Hints are free.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Mine Sweep Table (Minesweeper)
 
 URL: https://runlumi.app/games/mine-sweep-table/

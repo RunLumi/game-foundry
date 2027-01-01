@@ -1349,6 +1349,14 @@
   "game.queen-and-cover.blurb": {
    "en": "A free, offline carrom game.",
    "text": "無料・オフラインのキャロムです。"
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "天体ショー（ギャラクシーズ）論理パズル"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "天体ショー、ギャラクシーズ、スパイラルギャラクシーズと呼ばれる論理パズルの、無料でオフラインの版です。"
   }
  }
 }
