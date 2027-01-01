@@ -2,29 +2,29 @@
   "schema_version": 1,
   "game_slug": "kropki-pairs",
   "stage": "draft",
-  "player_job": "Fill a Latin square grid guided by white dots (consecutive numbers) and black dots (double ratio), offline with no ads or timer.",
-  "distinctness": "Our only Kropki dot-clue Latin-square puzzle; differs from Futoshiki Terrace (inequalities) and Cage Hearth (arithmetic cages). Original dot-pair visual system; no competitor names, art or puzzles used.",
-  "stop_test": "If 28 days after the next store update is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'kropki puzzles' in the iTunes Search API, stop investing in this intent and revisit.",
+  "player_job": "Swap numbered beads within each row until every white pearl (one apart), every black pearl (double) and every pair without a pearl is true and no number repeats in a column, on boards from 4×4 to 7×7 that never need a guess, offline with no ads or timer.",
+  "distinctness": "Our only kropki played by reordering: rows are full from the start and two beads swap; no keypad, no notes, no empty squares. Killer Sudoku Table has 9x9 Sudoku boards with dots, filled in by keypad; Futoshiki Terrace has inequalities, Cage Hearth arithmetic cages. Beads of amber clear when everything around them is right. Original boards and drawing; no competitor names, art or puzzles.",
+  "stop_test": "If 28 days after 1.1.0 is live on Google Play the app is outside the top 10 for 'kropki' there and store acquisitions from search stay under 30, stop investing in this intent and revisit.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "kropki puzzles",
+      "primary_query": "kropki",
       "secondary_queries": [
-        "kropki offline",
-        "dot clue number puzzle",
-        "consecutive ratio grid"
+        "kropki puzzle",
+        "kropki sudoku",
+        "number swap puzzle"
       ],
       "evidence": {
         "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
+        "source": "Apple's public search API and review feed, US",
+        "observed_on": "2027-01-01",
+        "metric": "organic top ten, rating counts, newest reviews",
         "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "coverage": "eight queries; search volume unknown; no rival installed or played",
+        "competitor_audit": "kropki: Kropki Puzzle (53 ratings, updated 2026-04-12), Kropki Sudoku Puzzle 2026 (0), Sudoku 99 (7), Kropki (0), a children's app, Kropki 3D Sudoku (0), Sudoku Variants: Chess, Kropki (0). Logic Wiz's collection (1,721) is at place 11. 'kropki sudoku' is led by the same app, then by general Sudoku apps with up to 161,259 ratings.",
+        "gap": "Kropki Puzzle: 4 written reviews, two low (slow number entry, lost saves). Logic Wiz: 14 of the newest 50 low, most about ads, some of which flash or block play without a connection."
       },
       "metadata_file": "games/kropki-pairs/docs/store/en-US.json",
       "native_review": {
@@ -37,10 +37,11 @@
       "platform": "google_play",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "kropki puzzles",
+      "primary_query": "kropki",
       "secondary_queries": [
-        "kropki offline",
-        "dot clue number puzzle"
+        "kropki puzzle",
+        "kropki sudoku",
+        "number swap puzzle"
       ],
       "evidence": {
         "status": "unknown",
@@ -67,9 +68,29 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py"
     },
     {
-      "claim": "Kropki dot-clue puzzles with chapters, daily board and high contrast",
-      "build_evidence": "games/kropki-pairs/scripts/",
-      "test_evidence": "games/kropki-pairs/tests/test_chapters.gd, test_daily_board.gd, test_contrast.gd"
+      "claim": "450 boards and 140 boards of the day, one solution each, no guessing",
+      "build_evidence": "games/kropki-pairs/scripts/boards.gd, level_books.gd, logic.gd",
+      "test_evidence": "games/kropki-pairs/tests/test_logic.gd (four parts), dev/make_boards.py --verify"
+    },
+    {
+      "claim": "Swap two beads of a row by tapping or pulling",
+      "build_evidence": "games/kropki-pairs/scripts/strings.gd, main.gd",
+      "test_evidence": "games/kropki-pairs/tests/test_scene.gd"
+    },
+    {
+      "claim": "A bead turns clear when everything around it is right",
+      "build_evidence": "games/kropki-pairs/scripts/rules.gd, strings.gd",
+      "test_evidence": "games/kropki-pairs/tests/test_rules.gd"
+    },
+    {
+      "claim": "Hints give their reasons",
+      "build_evidence": "games/kropki-pairs/scripts/hints.gd, logic.gd",
+      "test_evidence": "games/kropki-pairs/tests/test_thoughts.gd (two parts)"
+    },
+    {
+      "claim": "Undo takes back every step; boards solved in 1.0 stay solved",
+      "build_evidence": "games/kropki-pairs/scripts/main.gd, progress.gd",
+      "test_evidence": "games/kropki-pairs/tests/test_undo_fuzz.gd, tests/test_progress.gd"
     }
   ],
   "web": {

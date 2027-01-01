@@ -342,9 +342,12 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/cage-hearth/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/cage-hearth/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/cage-hearth/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/cage-hearth/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/cage-hearth/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/cage-hearth/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/hidato-walk/</loc>
@@ -354,9 +357,12 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/kropki-pairs/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/kropki-pairs/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/kropki-pairs/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kropki-pairs/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kropki-pairs/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kropki-pairs/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/renzoku-meadow/</loc>

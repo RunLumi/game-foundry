@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Generate and verify Kropki Pairs levels (stdlib only, deterministic).
 
+For version 1.0 only. Since 1.1.0 the boards come from games/kropki-pairs/dev/make_boards.py; do not run this with
+--write, it would bring back a file the game no longer has.
+
 Puzzle model (matches games/kropki-pairs/scripts/rules.gd):
   - 4x4 grid, cells indexed row-major 0..15, digits 1..4. Board size is fixed at 4x4
     (rules.gd rejects any other size), so there is no size idea.
