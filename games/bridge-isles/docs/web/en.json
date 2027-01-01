@@ -6,77 +6,90 @@
     "Hashi",
     "Hashiwokakero"
   ],
-  "seo_title": "Hashi Offline, 180 Bridge Puzzles, No Ads | Bridge Isles",
-  "meta_description": "Bridge Isles is a free offline Hashi (Bridges) game with 180 original boards, no ads, no timer and a hint that adds one bridge at a time.",
-  "answer": "Bridge Isles is a free Hashi (Bridges) puzzle game that plays fully offline, with no ads, no timer and no account. It has 180 original boards. Connect numbered islands with straight bridges so each island has exactly its number, no bridges cross and every island joins one network. Each board unlocks the next once it is solved.",
+  "seo_title": "Hashi Offline, 580 Bridge Puzzles, No Ads | Bridge Isles",
+  "meta_description": "Bridge Isles is a free offline Hashi (Bridges) game: 580 boards that never need a guess, hints that give the reason, no ads and no timer.",
+  "answer": "Bridge Isles is a free Hashi (Bridges) puzzle game that plays fully offline, with no ads, no timer and no account. The newest version has 580 boards in five books, from 5×5 to 9×11, all open from the start. Each has exactly one solution, and logic alone finds it. Join numbered islands with straight bridges until every island has its number and all are connected. Hints say why, and there is a new board every day.",
   "how_to_play": [
-    "Each island shows a number. A bridge can only run straight between two islands that line up with each other, with no island in the way.",
-    "Tap one island and then another to cycle the bridge between them: none, one bridge, two bridges, then none again.",
-    "Every island must have exactly as many bridges as its number. No two bridges may cross, and all islands must be joined into one connected network.",
-    "Stuck? Press Hint once to see where to look, and again to add one bridge. Undo and Restart work on every board."
+    "Each island shows a number: that many bridges lead to it. Bridges run straight to the next island in a row or column, never diagonally.",
+    "Draw a finger from one island to its neighbor for a bridge, again for a second one, and once more to take both away. Tapping the water between them, or one island and then the other, works too.",
+    "Two islands can share at most two bridges, and no bridge may cross another.",
+    "A board is solved when every island has exactly its number and all islands are joined into one group.",
+    "Stuck? Press the light bulb to see where to look and why. Press it again and it makes that step. Undo takes back every change."
   ],
   "rules_notes": [
     {
       "heading": "What does an island's number mean?",
-      "text": "The number is the exact count of bridges that must touch that island. A double bridge counts as two. An island with too many bridges is flagged as over, and an island with the right count is marked done."
+      "text": "The number is the exact count of bridges that must reach that island. A double bridge counts as two. An island with the right count turns green and gets a house, and the game tells you when an island has too many."
     },
     {
       "heading": "Can bridges cross each other?",
       "text": "No. A bridge cannot cross another bridge. Bridges that meet at the same island share that island and do not count as crossing."
+    },
+    {
+      "heading": "What is a buoy for?",
+      "text": "A buoy is your own note that no bridge goes there. Hold a finger on the water to set one. If one bridge is already there, the buoy means that no second one follows."
     }
   ],
   "tips": [
-    "Start with islands whose number equals the bridges they could still take. Every possible bridge to such an island must be used.",
-    "Look at the islands along the edges and in the corners first. They have fewer routes, so their numbers are easier to pin down.",
-    "Near the end, check that no group of islands has been cut off from the rest, since every island must join one network.",
-    "Use the large island-letter controls as an alternative to tapping precisely on the board."
+    "Start with islands that need every bridge they can still get. An 8 in the middle or a 4 in a corner takes two bridges in every direction.",
+    "Look at the islands along the edges and in the corners first. They have fewer neighbors, so their numbers are easier to pin down.",
+    "Before you finish a small group of islands, check that it still has a way out. A group that closes too early is cut off from the rest.",
+    "Set a buoy as soon as you know that no bridge fits somewhere. It makes the next step easier to see."
   ],
   "faq": [
     {
       "q": "How many puzzles are there?",
-      "a": "There are 180 original boards. Each board unlocks the next once solved, and Today's board is one shared board a day that does not change your place in the journey."
+      "a": "580 boards in five books: Small, Easy, Medium, Hard and Expert, from 5×5 to 9×11 with up to 31 islands. Every board is open from the start. Today's board comes on top, easy on Monday and Expert on Sunday."
     },
     {
-      "q": "Does Hint show the full solution?",
-      "a": "No. A hint takes one counting step and never reveals the full solution, so you still work out the bridges yourself."
+      "q": "Is the iPhone version the same as the Android version?",
+      "a": "Not yet. The Android version has everything on this page. The iPhone app on the App Store still has the first 180 boards, all 5×5, in English. The same update has been sent to Apple for review."
+    },
+    {
+      "q": "Do I ever have to guess?",
+      "a": "No. Every board has exactly one solution, and logic alone finds it."
+    },
+    {
+      "q": "Does a hint show the full solution?",
+      "a": "No. The first press shows where to look and gives the reason. The second press makes that one step."
     },
     {
       "q": "Does Bridge Isles have a timer?",
-      "a": "No. There is no timer and no countdown, and Undo and Restart work on every board."
+      "a": "No. There is no timer and there are no lives. Undo takes back every change, even starting again."
     },
     {
-      "q": "Can I tap islands without precise aiming?",
-      "a": "Yes. Large island-letter controls let you choose islands without tapping precisely on the board."
+      "q": "Can I make the text larger?",
+      "a": "Yes. The menu has Larger text and High contrast, and you can switch off sound, vibration and motion."
     }
   ],
   "sources": [
     {
-      "claim": "180 original boards, unlocking on completion, Undo and Restart, no timer, offline, island-letter controls",
+      "claim": "580 boards, five books, sizes, 31 islands, all open, one solution by logic, drawing, tapping, buoys, hints, undo, daily board, larger text, high contrast, no timer or lives",
       "file": "games/bridge-isles/docs/store/en-US.json"
     },
     {
-      "claim": "180 boards count; zero, one or two bridges; no crossings; connectivity; hint never reveals full solution",
-      "file": "games/bridge-isles/README.md"
+      "claim": "580 boards; the first 180 are the 5×5 boards of version 1.0; the week of today's boards",
+      "file": "games/bridge-isles/scripts/boards.gd"
     },
     {
-      "claim": "180 fixtures; chapters of ten boards",
-      "file": "games/bridge-isles/scripts/level_factory.gd"
-    },
-    {
-      "claim": "bridge rules: visible aligned islands, 0 to 2 bridges, no crossing, connected; degrees count each bridge; done and over states; one-step hint",
+      "claim": "at most two bridges for a pair, no crossing, all joined; a buoy allows no bridge or no second one",
       "file": "games/bridge-isles/scripts/rules.gd"
     },
     {
-      "claim": "Hint press flow: first press shows where to look, second press adds one bridge",
-      "file": "games/bridge-isles/scripts/main.gd"
+      "claim": "five reasons finish every board without a guess",
+      "file": "games/bridge-isles/scripts/logic.gd"
     },
     {
-      "claim": "Today's board is shared and does not move the journey",
-      "file": "games/bridge-isles/scripts/daily_board.gd"
+      "claim": "first press shows place and reason, second press makes the step; a mistake is named first",
+      "file": "games/bridge-isles/scripts/hints.gd"
     },
     {
-      "claim": "tap cycle 0 to 1 to 2 bridges, sea and island visual language",
+      "claim": "finished islands turn green with a house; books; version 1.0 had 180 boards",
       "file": "games/bridge-isles/DESIGN.md"
+    },
+    {
+      "claim": "wording on screen: too many bridges, buoys, larger text",
+      "file": "games/bridge-isles/i18n/ui/en.json"
     }
   ]
 }
