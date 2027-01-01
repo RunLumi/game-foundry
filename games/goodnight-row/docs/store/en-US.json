@@ -30,6 +30,7 @@
   "support_email": "hi@mosselora.com"
  },
  "release_decisions": {
+  "apple_id": "6855176633",
   "bundle_id": "com.streamentry.goodnightrow",
   "package_id": "com.streamentry.goodnightrow",
   "version_name": "1.0.0",

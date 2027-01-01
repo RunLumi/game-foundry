@@ -104,5 +104,5 @@ After a house is done and the player taps "Next house", through the shared revie
 - In the street the windows of the largest houses are about 9 points wide: a picture of where things stand, not a board to play on.
 - The kit's own sentences about sound and vibration speak of "mistakes and solved boards"; this game has neither word.
 - The switch for anonymous usage statistics appears only in builds with the statistics configuration; it was not seen on this PC.
-- The store pictures and the icon are drawn by the game's own code and are not yet at the owner's bar; both App Store banners are missing.
+- The icon is drawn by the game's own code and was not compared with other directions.
 - iPhone and Android phone layout; on a tablet the house is only larger.
