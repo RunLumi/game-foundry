@@ -108,14 +108,14 @@ def make(name: str, tool: str) -> str:
             spare[n][k] = None
             turn[n] += 1
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{name}.json").write_text(json.dumps({"books": books, "days": days}, separators=(",", ":")) + "\n")
+    (OUT / f"{name}.json").write_text(json.dumps({"books": books, "days": days}, separators=(",", ":")) + "\n", encoding="utf-8")
     return f"{name}: " + run.stderr.strip().replace("\n", "; ")
 
 
 def verify(name: str) -> tuple[str, int, list[str]]:
-    data = json.loads((OUT / f"{name}.json").read_text())
+    data = json.loads((OUT / f"{name}.json").read_text(encoding="utf-8"))
     bad, seen, count = [], set(), 0
-    known = None if name == "num" else set((WORDS / f"{name}.txt").read_text().split())
+    known = None if name == "num" else set((WORDS / f"{name}.txt").read_text(encoding="utf-8").split())
     groups = [(f"{n}/{i}", int(n), p) for n, b in data["books"].items() for i, p in enumerate(b)]
     groups += [(f"day {i}", WEEK[i % 7], p) for i, p in enumerate(data["days"])]
     if {int(n): len(b) for n, b in data["books"].items()} != BOOKS or len(data["days"]) != 7 * WEEKS:

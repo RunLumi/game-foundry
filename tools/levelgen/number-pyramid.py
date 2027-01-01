@@ -390,7 +390,7 @@ GAMES_DIR = ROOT / "games"
 
 def shipped_entries():
     """The boards currently shipped in level_factory.gd (read from the file)."""
-    match = re.search(FIXTURES_RE, FACTORY.read_text(), re.S)
+    match = re.search(FIXTURES_RE, FACTORY.read_text(encoding="utf-8"), re.S)
     assert match, "FIXTURES block not found"
     return json.loads(match.group(1))
 
@@ -472,7 +472,7 @@ def fresh_main(argv):
     shipped_duplicates = sum(1 for fx in entries
                              if canonical([tuple(c) for c in fx["clues"]]) in shipped_keys)
     if args.out is not None:
-        args.out.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n")
+        args.out.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     seconds = round(time.time() - started, 1)
     print(f"FRESH {SLUG} seed={args.fresh} made={made} verified={verified} "
           f"shipped_duplicates={shipped_duplicates} seconds={seconds}")
@@ -507,7 +507,7 @@ def main():
     print("boards built with a widened score band (board, step):", WIDENED)
 
     if write:
-        text = FACTORY.read_text()
+        text = FACTORY.read_text(encoding="utf-8")
         block = "[\n" + ",\n".join(
             fixture_text(fx["name"], b, fx["solution"]) for fx, b in zip(entries, boards)
         ) + "\n]"
@@ -518,7 +518,7 @@ def main():
         new_text = re.sub(r"^## (Sixty|Two hundred) original sum pyramids\.",
                           f"## Two hundred original sum pyramids.", new_text, count=1,
                           flags=re.M)
-        FACTORY.write_text(new_text)
+        FACTORY.write_text(new_text, encoding="utf-8")
         print(f"wrote {FACTORY}")
 
 

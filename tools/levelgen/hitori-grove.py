@@ -610,7 +610,7 @@ def shipped_boards():
     import json
     keys = set()
     names = set()
-    for line in FACTORY.read_text().splitlines():
+    for line in FACTORY.read_text(encoding="utf-8").splitlines():
         if line.startswith('\t{"name":'):
             entry = json.loads(line.strip().rstrip(","))
             keys.add(canonical(_size(entry["numbers"]), entry["numbers"]))
@@ -716,7 +716,7 @@ def fresh_main(argv):
         seen.add(key)
         verified += 1
     if out is not None:
-        Path(out).write_text(json.dumps(boards, ensure_ascii=False, indent=1))
+        Path(out).write_text(json.dumps(boards, ensure_ascii=False, indent=1), encoding="utf-8")
     seconds = time.monotonic() - started
     print("FRESH hitori-grove seed=%d made=%d verified=%d shipped_duplicates=%d seconds=%.1f"
           % (seed, len(boards), verified, shipped_duplicates, seconds))
@@ -789,7 +789,7 @@ def main():
         '',
     ])
     if write:
-        FACTORY.write_text(text)
+        FACTORY.write_text(text, encoding="utf-8")
         sys.stderr.write("wrote %s\n" % FACTORY)
     else:
         sys.stdout.write(text)

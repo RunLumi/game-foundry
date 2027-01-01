@@ -648,7 +648,7 @@ FRESH_DEFAULT_COUNT = 20
 
 def shipped_entries() -> list[dict[str, Any]]:
     """Shipped boards, read from the FIXTURES list in level_factory.gd (read only)."""
-    text = FACTORY.read_text()
+    text = FACTORY.read_text(encoding="utf-8")
     start = text.index("const FIXTURES: Array = [")
     end = text.index("\n]\n\n\nstatic func make")
     body = text[start:end]
@@ -736,7 +736,7 @@ def fresh_main(argv: list[str]) -> None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         rows = [{"name": e["name"], "mask": e["mask"], "clues": e["clues"], "answer": e["answer"]}
                 for e in named]
-        args.out.write_text(json.dumps(rows, indent=1) + "\n")
+        args.out.write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
         print("wrote %s" % args.out, file=sys.stderr)
 
     seconds = time.monotonic() - started
@@ -750,7 +750,7 @@ def main() -> None:
         fresh_main(sys.argv[1:])
         return
     write = "--write" in sys.argv
-    text = FACTORY.read_text()
+    text = FACTORY.read_text(encoding="utf-8")
     failures: list[str] = []
     rng = random.Random(SEED)
     seen: set[tuple] = set()
@@ -817,7 +817,7 @@ def main() -> None:
         end_marker = "\n]\n\n\nstatic func make"
         head = new_text[:new_text.index(start_marker) + len(start_marker)]
         tail = new_text[new_text.index(end_marker):]
-        FACTORY.write_text(head + "\n" + block + tail)
+        FACTORY.write_text(head + "\n" + block + tail, encoding="utf-8")
         print("wrote %s" % FACTORY, file=sys.stderr)
 
 
