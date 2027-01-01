@@ -1385,6 +1385,14 @@
   "game.half-turn.blurb": {
    "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
    "text": "Galaksiler, Sarmal Galaksiler veya Tentai Show adıyla bilinen mantık bulmacasının ücretsiz, çevrimdışı bir sürümü."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Heyawake mantık bulmacası"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Heyawake adlı mantık bulmacasının ücretsiz, çevrimdışı bir sürümü."
   }
  }
 }

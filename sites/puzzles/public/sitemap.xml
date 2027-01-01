@@ -511,6 +511,15 @@
     <image:image><image:loc>https://runlumi.app/games/hitori-grove/shot-1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/still-house/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/still-house/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/still-house/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/still-house/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/still-house/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/still-house/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/kuromasu-windows/</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/kuromasu-windows/icon.png</image:loc></image:image>
@@ -550,6 +559,9 @@
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/battleship-harbor/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/one-path/</loc>

@@ -1388,6 +1388,14 @@
   "game.half-turn.blurb": {
    "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
    "text": "Une version gratuite et hors ligne du casse-tête logique appelé Galaxies, Galaxies spirales ou Tentai Show."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Casse-tête logique Heyawake"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Une version gratuite et hors ligne du casse-tête logique appelé Heyawake."
   }
  }
 }

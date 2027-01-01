@@ -1394,6 +1394,14 @@
   "game.half-turn.blurb": {
    "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
    "text": "Eine kostenlose Offline-Version des Logikrätsels, das Galaxien, Spiralgalaxien oder Tentai Show heißt."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Logikrätsel Heyawake"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Eine kostenlose Offline-Version des Logikrätsels Heyawake."
   }
  }
 }
