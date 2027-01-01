@@ -61,7 +61,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 60,Research,Card / board / dice,32,French Tarot (78-Card),New concept,,,tarot francais hors ligne,,,Bid and play tarot with three to five bot players,Supports Oudlers and petit au bout scoring.,IR-169
 61,Reserve,Word / logic,20,Lights-Out Grid Toggle,New concept,,,lights out puzzle offline,,,Toggle cells to switch off all lights,Each move flips an orthogonal cross.,IR-574
 62,Reserve,Card / board / dice,33,Big Two (Pusoy Dos),New concept,rooftop-two,,big two pusoy dos offline,,,Shed poker-combination hands before three opponents,Sharp offline bots and fast turn flow.,IR-158
-63,Reserve,Other,10,Offline Carrom Striker,New concept,,,carrom offline,,,Flick a striker to pocket discs and cover the queen,Powder-friction physics and smooth aim guides.,IR-180
+63,Reserve,Other,10,Offline Carrom Striker,New concept,queen-and-cover,,carrom offline,,,Flick a striker to pocket discs and cover the queen,Powder-friction physics and smooth aim guides.,IR-180
 64,Reserve,Word / logic,21,Tentai Show (Galaxies),New concept,half-turn,,spiral galaxies puzzle,,,Partition a grid into rotationally symmetric regions,Each dot is the center of a symmetric galaxy.,IR-114
 65,Reserve,Card / board / dice,34,Truco (Argentine & Brazilian),New concept,,,truco offline,,,Bluff and bid across envido and truco rounds,AI behavior tailored to regional rules.,IR-165
 66,Reserve,Word / logic,22,Heyawake (Shaded Rooms),New concept,,,heyawake logic,,,Shade cells within rooms while preserving valid paths,Room clues and connectivity constrain the shaded pattern.,IR-106

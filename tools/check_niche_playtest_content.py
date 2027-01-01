@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def constant(slug, name):
     path = ROOT / "games" / slug / "scripts" / "rules.gd"
-    match = re.search(r"^const " + name + r"\s*=\s*(.+)$", path.read_text(encoding="utf8"), re.M)
+    match = re.search(r"^const " + name + r"\s*=\s*(.+)$", path.read_text(encoding="utf-8"), re.M)
     if not match:
         raise AssertionError(f"{slug}: missing {name}")
     return json.loads(match.group(1))

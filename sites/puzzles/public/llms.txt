@@ -1,6 +1,6 @@
 # Streamentry Puzzles
 
-> 95 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
+> 96 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
 
 Facts that apply to every game on this site:
 - Price: free. No ads, no in-app purchases, no subscriptions.
@@ -111,6 +111,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Long Acre](https://runlumi.app/games/long-acre/): Dots and Boxes. Long Acre is a free, offline Dots and Boxes game drawn as a map of fields. Available: not available to download yet.
 - [Millpond](https://runlumi.app/games/millpond/): Nine Men's Morris. Millpond is a free, offline Nine Men's Morris game, also called Mill or Mühle, on a slab of slate. Available: not available to download yet.
 - [Persimmon Go](https://runlumi.app/games/persimmon-go/): Go. Persimmon Go is a free, offline game of Go on a 9x9 board. Available: not available to download yet.
+- [Queen & Cover](https://runlumi.app/games/queen-and-cover/): Carrom. Queen & Cover is a free, offline carrom game. Available: not available to download yet.
 - [Puffin Pier](https://runlumi.app/games/puffin-pier/): Air hockey. Puffin Pier is a free, offline air hockey game set on a wooden pier. Available: not available to download yet.
 - [Lemon Court](https://runlumi.app/games/lemon-court/): Tile rummy. Lemon Court is a free, offline tile rummy game for one person against one to three computer players. Available: not available to download yet.
 - [Reversi Table](https://runlumi.app/games/reversi-table/): Reversi. Reversi Table is a free, offline Reversi game for one or two players. Available: not available to download yet.

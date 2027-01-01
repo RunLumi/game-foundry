@@ -5,3 +5,5 @@
 **Store pictures:** captures of the build (`tools/brand/store_shots.py`), captions in `tools/brand/shots.json`.
 
 The icon (`concepts/icon-v1.png`) is unchanged: a live game's icon is replaced only by the owner's decision.
+
+**Google Play icon and launcher layer (2027-01-01):** the same drawing, made by `games/ten-pair-table/tools/make_icon.py` without the thin white outlines that the drawing kit left at the foot of both tiles.

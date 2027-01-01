@@ -1383,6 +1383,14 @@
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Permainan Big Two (Capsa Banting) gratis dan offline untuk satu orang melawan tiga pemain komputer."
   },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "Karambol"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "Permainan karambol gratis yang bisa dimainkan offline."
+  },
   "game.half-turn.type": {
    "en": "Galaxies (Tentai Show) logic puzzle",
    "text": "Teka-teki logika Galaxies (Tentai Show)"

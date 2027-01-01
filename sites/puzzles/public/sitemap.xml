@@ -550,9 +550,6 @@
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/battleship-harbor/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-1.webp</image:loc></image:image>
-    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-2.webp</image:loc></image:image>
-    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-3.webp</image:loc></image:image>
-    <image:image><image:loc>https://runlumi.app/games/battleship-harbor/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/one-path/</loc>
@@ -748,6 +745,15 @@
     <image:image><image:loc>https://runlumi.app/games/persimmon-go/shot-2.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/persimmon-go/shot-3.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/persimmon-go/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://runlumi.app/games/queen-and-cover/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/queen-and-cover/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/queen-and-cover/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/queen-and-cover/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/queen-and-cover/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/queen-and-cover/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/puffin-pier/</loc>

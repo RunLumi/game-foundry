@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "game_slug": "queen-and-cover",
+  "stage": "draft",
+  "player_job": "Play carrom on a phone, offline, against a computer player of known strength, with one other person or alone, with time to aim, without advertisements, strikers to buy or an account.",
+  "distinctness": "Our only game of aim with discs at rest: turn-based carrom with the queen and her cover. Puffin Pier is air hockey in real time. Every stroke leaves its lines in the powder and can be taken back; a button plays it, not a flick. Own physics, board and players. Risk: shared menu, saving and language code, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "carrom offline",
+      "secondary_queries": [
+        "carrom",
+        "carrom 2 player"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US, GB, IN) and Apple public customer review feed (US, GB, CA, AU, IN), up to two pages per app and country",
+        "observed_on": "2027-01-01",
+        "metric": "'carrom offline' (US): eight of ten first results under 1,000 US ratings; 'carrom' seven of ten; the leader 63,190. No search volume, no download figure",
+        "value": null,
+        "coverage": "US, British and Indian App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Six rivals, 57 reviews returned, 42 with 1 to 3 stars, 39 of them one online game's; the newest 12 of each read by the agent. Repeated: advertisements, opponents with aim-bots, strikers for money, connection errors. The small offline rivals have almost no public reviews.",
+        "gap": "Hypothesis, untested: lines that stay in the powder and strokes that can be taken back; place, line and strength set in peace; a hint that says what will happen; opponents of stated strength; nothing for sale. Behind: ratings, online play, three or four players, other rule sets, the feel of a flick, iPad, any player evidence."
+      },
+      "metadata_file": "games/queen-and-cover/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Every stroke leaves its line in the powder; it can be taken back and played again",
+      "build_evidence": "scripts/board_view.gd _powder(); scripts/main.gd on_back()",
+      "test_evidence": "tests/test_flow.gd taking_back()"
+    },
+    {
+      "claim": "The aiming line shows which piece is met and where it goes",
+      "build_evidence": "scripts/aim.gd",
+      "test_evidence": "tests/test_aim.gd (600 random boards)"
+    },
+    {
+      "claim": "The same stroke can be played again exactly",
+      "build_evidence": "scripts/sim.gd",
+      "test_evidence": "tests/test_sim.gd same_every_time(); tests/test_flow.gd"
+    },
+    {
+      "claim": "The hint says what its stroke does",
+      "build_evidence": "scripts/brain.gd; scripts/words.gd reason()",
+      "test_evidence": "tests/test_flow.gd hints_come_true(); tests/test_brain.gd words_come_true()"
+    },
+    {
+      "claim": "Three regulars who differ in strokes considered and steadiness",
+      "build_evidence": "scripts/brain.gd WHO",
+      "test_evidence": "tests/test_brain.gd whole_boards(); tools/measure.gd"
+    },
+    {
+      "claim": "Two players on one phone; the board turns round",
+      "build_evidence": "scripts/main.gd; scripts/board_view.gd",
+      "test_evidence": "tests/test_flow.gd two_players()"
+    },
+    {
+      "claim": "Alone: fewest strokes",
+      "build_evidence": "scripts/table.gd solo",
+      "test_evidence": "tests/test_table.gd alone(); tests/test_flow.gd alone()"
+    },
+    {
+      "claim": "The queen, cover, fouls, points",
+      "build_evidence": "scripts/table.gd",
+      "test_evidence": "tests/test_table.gd"
+    },
+    {
+      "claim": "One board, 12 or 25 points",
+      "build_evidence": "scripts/save.gd; scripts/main.gd",
+      "test_evidence": "tests/test_menu_links.gd; tests/test_flow.gd counting()"
+    },
+    {
+      "claim": "Saved after every stroke",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd closing(); tests/test_save.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

@@ -62,7 +62,7 @@ def kit_files() -> list[Path]:
 
 
 def render(src: Path) -> str:
-    lines = src.read_text().splitlines(keepends=True)
+    lines = src.read_text(encoding="utf-8").splitlines(keepends=True)
     # keep `extends` first so Godot parses the class header normally
     if lines and lines[0].startswith("extends"):
         return lines[0] + HEADER + "".join(lines[1:])
@@ -286,7 +286,7 @@ PRIVACY_MANIFEST = {f"privacy/collected_data/{kind}/{answer}": value
 
 def has_iphone_preset(game: Path) -> bool:
     presets = game / "export_presets.cfg"
-    return presets.exists() and any(plat == "iOS" for _s, _e, plat in preset_sections(presets.read_text()))
+    return presets.exists() and any(plat == "iOS" for _s, _e, plat in preset_sections(presets.read_text(encoding="utf-8")))
 
 
 def _option(block: str, key: str) -> str | None:
@@ -355,8 +355,8 @@ def wire_apple(slug: str, root: Path = ROOT) -> list[str]:
         for name, data in uids.items():
             (dest / name).write_bytes(data)
         project = game / "project.godot"
-        text = "".join(line for line in project.read_text().splitlines(keepends=True) if not line.startswith("FoundryAppleNet="))
-        project.write_text(text.replace(AUTOLOAD_LINE + "\n", f"{AUTOLOAD_LINE}\n{APPLE_AUTOLOAD}\n", 1))
+        text = "".join(line for line in project.read_text(encoding="utf-8").splitlines(keepends=True) if not line.startswith("FoundryAppleNet="))
+        project.write_text(text.replace(AUTOLOAD_LINE + "\n", f"{AUTOLOAD_LINE}\n{APPLE_AUTOLOAD}\n", 1), encoding="utf-8")
         done.append("Apple add-on")
     if not (game / APPLE_TEST).exists():
         (game / APPLE_TEST).parent.mkdir(exist_ok=True)
@@ -364,10 +364,10 @@ def wire_apple(slug: str, root: Path = ROOT) -> list[str]:
         done.append("Apple add-on test")
     presets = game / "export_presets.cfg"
     if presets.exists():
-        text = presets.read_text()
+        text = presets.read_text(encoding="utf-8")
         new = with_apple_settings(text)
         if new != text:
-            presets.write_text(new)
+            presets.write_text(new, encoding="utf-8")
             done.append("iPhone preset")
     return done
 
@@ -379,7 +379,7 @@ def apple_addon_problems(slug: str, root: Path = ROOT) -> list[str]:
         return [f"no Apple add-on ({APPLE_ADDON}): statistics on iPhone must use Apple's encryption"]
     want, have = _files(APPLE_SOURCE), _files(dest)
     out = [f"{APPLE_ADDON}/{k} differs from shared/foundry-telemetry/apple/addon" for k in sorted(want.keys() | have.keys()) if want.get(k) != have.get(k)]
-    if f"{AUTOLOAD_LINE}\n{APPLE_AUTOLOAD}\n" not in (game / "project.godot").read_text():
+    if f"{AUTOLOAD_LINE}\n{APPLE_AUTOLOAD}\n" not in (game / "project.godot").read_text(encoding="utf-8"):
         out.append("FoundryAppleNet must be the autoload directly after FoundryTelemetry")
     return out
 
@@ -387,11 +387,11 @@ def apple_addon_problems(slug: str, root: Path = ROOT) -> list[str]:
 def apple_problems(slug: str, root: Path = ROOT) -> list[str]:
     game = root / "games" / slug
     iphone = has_iphone_preset(game)
-    if not iphone and not (game / APPLE_ADDON).exists() and "FoundryAppleNet=" not in (game / "project.godot").read_text():
+    if not iphone and not (game / APPLE_ADDON).exists() and "FoundryAppleNet=" not in (game / "project.godot").read_text(encoding="utf-8"):
         return []
     out = apple_addon_problems(slug, root)
     if iphone:
-        out += apple_preset_problems((game / "export_presets.cfg").read_text())
+        out += apple_preset_problems((game / "export_presets.cfg").read_text(encoding="utf-8"))
         if not (game / APPLE_TEST).exists():
             out.append(f"{APPLE_TEST} missing")
     return out
@@ -412,24 +412,24 @@ def wire(slug: str, root: Path = ROOT, table: dict | None = None) -> list[str]:
     for src in kit_files():
         want = render(src)
         out = dest / src.name
-        if not out.exists() or out.read_text() != want:
-            out.write_text(want)
+        if not out.exists() or out.read_text(encoding="utf-8") != want:
+            out.write_text(want, encoding="utf-8")
             done.append(f"vendored {src.name}")
         uid = src.with_suffix(".gd.uid")
         if uid.exists() and not (dest / uid.name).exists():
-            (dest / uid.name).write_text(uid.read_text())
+            (dest / uid.name).write_text(uid.read_text(encoding="utf-8"), encoding="utf-8")
     proj = game / "project.godot"
-    text = proj.read_text()
+    text = proj.read_text(encoding="utf-8")
     new = with_autoload(text)
     if new != text:
-        proj.write_text(new)
+        proj.write_text(new, encoding="utf-8")
         done.append("autoload")
     presets = game / "export_presets.cfg"
     if presets.exists():
-        text = presets.read_text()
+        text = presets.read_text(encoding="utf-8")
         new = with_native_config(text)
         if new != text:
-            presets.write_text(new)
+            presets.write_text(new, encoding="utf-8")
             done.append("export presets")
     if merge_strings(game, table or translations()):
         done.append("strings")
@@ -490,13 +490,13 @@ def problems(slug: str, root: Path = ROOT) -> list[str]:
     dest = game / "scripts" / "telemetry"
     for src in kit_files():
         path = dest / src.name
-        if not path.exists() or path.read_text() != render(src):
+        if not path.exists() or path.read_text(encoding="utf-8") != render(src):
             out.append(f"scripts/telemetry/{src.name} missing or drifted from the kit")
-    if AUTOLOAD_LINE not in (game / "project.godot").read_text():
+    if AUTOLOAD_LINE not in (game / "project.godot").read_text(encoding="utf-8"):
         out.append(f"project.godot lacks the {AUTOLOAD_NAME} autoload")
     presets = game / "export_presets.cfg"
     if presets.exists():
-        out += preset_problems(presets.read_text())
+        out += preset_problems(presets.read_text(encoding="utf-8"))
     out += string_problems(game)
     out += switch_problems(game)
     out += privacy_link_problems(game)

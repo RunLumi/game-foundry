@@ -1371,6 +1371,15 @@
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Um jogo de Big Two gratuito e offline, para uma pessoa contra três jogadores do computador."
   },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "Carrom",
+   "keep": true
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "Um jogo de carrom gratuito que funciona offline."
+  },
   "game.half-turn.type": {
    "en": "Galaxies (Tentai Show) logic puzzle",
    "text": "Quebra-cabeça lógico Galáxias (Tentai Show)"

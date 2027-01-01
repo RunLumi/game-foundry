@@ -55,7 +55,7 @@ def app_id_from_presets(game: Path) -> str:
     presets = game / "export_presets.cfg"
     if not presets.exists():
         raise ConfigError(f"{presets.relative_to(ROOT) if presets.is_relative_to(ROOT) else presets} not found; pass --app")
-    text = presets.read_text()
+    text = presets.read_text(encoding="utf-8")
     for key in ("package/unique_name", "application/bundle_identifier"):
         m = re.search(rf'^{re.escape(key)}="([^"]+)"', text, re.M)
         if m and m.group(1).strip():
@@ -110,7 +110,7 @@ def write(game: Path, env: dict[str, str], kid: str | None, environment: str, ap
     app = (app or app_id_from_presets(game)).lower()
     validate(endpoint, key, kid, app, environment)
     out = game / "telemetry.cfg"
-    out.write_text(render(endpoint, key, kid, app, environment))
+    out.write_text(render(endpoint, key, kid, app, environment), encoding="utf-8")
     out.chmod(0o600)
     return out
 
@@ -118,7 +118,7 @@ def write(game: Path, env: dict[str, str], kid: str | None, environment: str, ap
 def store_games() -> list[str]:
     """Godot games that have native export presets (the ones that ship to the stores)."""
     return sorted(p.parent.name for p in (ROOT / "games").glob("*/export_presets.cfg")
-                  if (p.parent / "project.godot").exists() and 'platform="Android"' in p.read_text())
+                  if (p.parent / "project.godot").exists() and 'platform="Android"' in p.read_text(encoding="utf-8"))
 
 
 def verify_env(env: dict[str, str], require: bool) -> int:
