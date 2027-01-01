@@ -253,6 +253,44 @@ Questions:
 - Are there ads or purchases? No.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Rooftop Two (Big Two)
+
+URL: https://runlumi.app/games/rooftop-two/
+Available: not available to download yet
+
+Rooftop Two is a free, offline game of Big Two for one person against three computer players. The game is also called Big 2 or Pusoy Dos. Every play is a storey of a house, so you see who played what. Hong Kong and Manila rules are spelled out. After a hand you can play the same deal again with another player's cards. No ads, betting, clock or account.
+
+How to play:
+1. Everybody gets thirteen cards. Who holds the lowest card begins and has to play it.
+2. Play a single card, a pair, three of a kind or five cards that belong together.
+3. The next player needs as many cards, but higher ones, or passes. Three is the lowest card, two the highest.
+4. When nobody goes higher, whoever played last starts again with anything.
+5. The first without cards wins the hand. The others get points for the cards they still hold.
+
+Which five-card plays are there? From low to high: straight, flush, full house, four of a kind with any other card, straight flush. A higher kind beats every lower kind.
+
+What is the difference between Hong Kong and Manila rules? In the Hong Kong rules spades are the highest suit, the flush with the highest card wins and ace to five is the highest straight. In the Manila rules diamonds are the highest suit, a flush in the higher suit wins and jack to two is the highest straight.
+
+How is it scored? Each card you still hold costs 1 point. With ten, eleven or twelve cards each costs 2, and all thirteen cost 39. The match ends at 15, 30 or 60 points, and the fewest points win.
+
+Tips:
+- Play low single cards early, while you have the lead.
+- A two that is left at the end costs as much as a three. Use it to win a lead.
+- When somebody has one card left, lead a pair or more.
+
+Questions:
+- Is Rooftop Two free? Rooftop Two will be free. There are no ads, no in-app purchases and no subscription.
+- Does Rooftop Two work offline? Yes. Rooftop Two plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Rooftop Two on? Rooftop Two is not available to download yet.
+- Does Rooftop Two collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Rooftop Two has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Rooftop Two? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can I play against other people? No. Rooftop Two is for one person against three computer players.
+- Do the computer players see my cards? No. Each is given its own cards, what was played and how many cards everybody holds.
+- Are the cards dealt fairly? The pack is shuffled without looking at anybody's cards. The score sheet counts the twos and aces everybody was dealt, and you can play a deal again with another player's cards.
+- Is there betting or money in the game? No. Points are counted, nothing else.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Gin Rummy Table (Gin Rummy)
 
 URL: https://runlumi.app/games/gin-rummy-table/
@@ -1645,6 +1683,22 @@ How to play:
 Why must every square be covered? Full coverage is part of the rule. Every square belongs to one route, so a board with an empty square is not finished, even when each pair is already joined. A leftover square often means an earlier route is in the wrong place.
 
 How are the boards sized? The first two boards are 4×4 with two pairs. The rest are 4×4 boards with three pairs, 5×5 boards with three or four pairs, 6×6 boards with three or five pairs, and 7×7 boards with four or five pairs. Every board has exactly one solution.
+
+Features:
+- Easy, Medium, Hard and Expert, from 5x5 to 8x10
+- Every one of the 550 new boards has exactly one answer
+- Each book is harder than the one before, measured board by board
+- Not one board comes back turned round or mirrored
+- Every board is open from the start. Go straight to Expert if you like
+- The light bulb shows the next square, and in the four new books it always says why. Press again and it draws the track
+- Squares that will not work are crossed out
+- Gone wrong? The hint shows where, and takes you back to there
+- Draw from either end, or from both
+- Slide back to shorten a track. Draw over another track by mistake, slide back, and it is whole again
+- Undo takes back a whole stroke. Even starting again can be undone
+- Tap instead of drawing, if you prefer
+- Every line has a number as well as a color. High contrast repeats the numbers along the track
+- Easy on Monday, Expert on Sunday
 
 Tips:
 - Start with an endpoint in a corner or against an edge. Its route has fewer ways to leave, so the first few steps are often forced.

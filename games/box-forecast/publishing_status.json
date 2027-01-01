@@ -4,21 +4,21 @@
   "bundle_id": "com.streamentry.boxforecast",
   "version": "1.0.0",
   "build": "1",
-  "commit": null,
-  "stage": "draft",
+  "commit": "2588ff5bf0e36a25384dc433d20b1cd0cffbf39e",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-01T14:30:00+07:00",
+  "updated_at": "2027-01-01T16:45:00+07:00",
   "stores": {
     "app_store": {
-      "status": "not_started",
+      "status": "submitted",
       "published": false,
       "store_id": "6854801957",
       "reason_code": null,
-      "reason": "Placeholder record only; no build, text or pictures yet.",
-      "next_action": "Merge, build, listing, App Privacy, banners, submit.",
+      "reason": "Not live yet: waiting for App Review. Build 1 from 2588ff5bf (CI 9 of 9), submitted at 16:41, submission 5265c729-67e0-45bc-bb3b-450c010136ed. Read back WAITING_FOR_REVIEW for the version and both banners, automatic release. Not checked: any phone, tablet or simulator, players, native review, rivals in play.",
+      "next_action": "Read Apple's answer.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-01T14:30:00+07:00"
+      "checked_at": "2027-01-01T16:41:54+07:00"
     },
     "google_play": {
       "status": "not_started",
