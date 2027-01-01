@@ -3,79 +3,66 @@
   "category": "shape-and-picture-puzzles",
   "game_type": "Sliding Puzzle",
   "also_called": [
+    "15 puzzle",
+    "Fifteen puzzle",
     "Eight puzzle"
   ],
-  "seo_title": "Sliding Puzzle Offline: 180 Boards, No Timer | Sliding Tiles",
-  "meta_description": "Sliding Tiles is a free, offline sliding tile puzzle with 180 original boards, Undo and Restart, and no timer. Slide the numbers into order, one move at a time.",
-  "answer": "Sliding Tiles is a free, offline sliding puzzle for one player. It has 180 original 3×3 boards, each with a verified shortest solution, and the next board unlocks once you solve the current one. Undo and Restart are always available, there is no timer, and no ads.",
+  "seo_title": "15 Puzzle Offline, 540 Boards, No Ads | Sliding Tiles",
+  "meta_description": "Sliding Tiles is a free, offline 15 puzzle in fine wood: 540 boards from 3x3 to 6x6, numbers or 24 inlaid pictures, and hints that teach. No ads, no timer.",
+  "answer": "Sliding Tiles is a free 15 puzzle that plays fully offline, with no ads, no timer and no account. Tiles slide in a tray with one empty place until they are in order. It has 540 boards on 3x3, 4x4, 5x5 and 6x6, and a new one every day. The tiles show numbers, one of 24 wood inlay pictures, or both, and a whole row moves with one push.",
   "how_to_play": [
-    "The board holds eight numbered tiles and one empty square. The goal is to read 1 to 8 in order, with the empty square last in the bottom right corner.",
-    "Tap a tile that sits next to the empty square to slide it into the gap. Only tiles beside the gap can move.",
-    "Each board starts from a scramble whose shortest solution runs from 6 to 26 moves. Solve it to unlock the next board.",
-    "Undo steps back one slide at a time, and Restart returns the board to its starting arrangement."
+    "The tray holds numbered tiles and one empty place. Bring the tiles into the order of the small plan at the top, with the gap at the bottom right.",
+    "Tap a tile beside the gap, or pull it in with your finger.",
+    "Tap a tile further off, in line with the gap, and the whole line moves by one place.",
+    "A brass pin shows that a tile is home. Neighbors that are both home close the groove between them.",
+    "The key with the picture switches the tiles between numbers, a picture, and both."
   ],
   "rules_notes": [
     {
-      "heading": "Is every board solvable?",
-      "text": "Yes. Every start is an original reversible arrangement with a verified shortest solution. The game contains no hidden or impossible scrambles."
+      "heading": "Can every board be solved?",
+      "text": "Yes. Half of all random arrangements of a 15 puzzle can never be solved. Each of the 540 boards was checked by parity, and the game's own hints finish every one of them in our tests."
     },
     {
-      "heading": "What does the IN ORDER stamp show?",
-      "text": "When a board is solved, an IN ORDER stamp appears with your move count and the fewest moves you have made on that board. The game also notes whether you found the shortest route."
+      "heading": "What are the other orders?",
+      "text": "80 boards of 15 tiles end in columns, backwards, as a snake or as a snail instead of the usual rows. The plan at the top always shows the order."
     }
   ],
   "tips": [
-    "Work from the outside in. Set the top row and the left column first, and leave the last two tiles of the bottom row for the end.",
-    "Watch the count of tiles already home. The board shows how many are in place, so you can see progress even when a slide looks like a step back.",
-    "Hint names the next tile to slide on the first press, without changing the board. Press Hint again to make that slide, so Undo still works afterwards.",
-    "Today's board is one shared board for each local date. It is kept apart from your journey, so solving it never unlocks or skips a journey board."
+    "Finish the top row first, then the left column, then the next row. Do not touch what is done until only 3x3 is left.",
+    "The last two tiles of a row go in together: put the last one where the one before it belongs, the other right below it, then turn both in.",
+    "Push whole lines. Moving three tiles at once is one push.",
+    "On a picture, look at the grain and the dark lines between the woods: they run on into the true neighbor."
   ],
   "faq": [
     {
       "q": "How many boards are there?",
-      "a": "180 original boards, arranged in eighteen themed chapters of ten. Shortest solutions run from 6 to 26 moves, and each board unlocks the next once it is solved."
+      "a": "540 in five books: 180 of 3x3, 160 of 4x4, 80 of 4x4 with other orders, 80 of 5x5 and 40 of 6x6. All are open from the start, and there is a board for every day."
+    },
+    {
+      "q": "What does Hint do?",
+      "a": "The light bulb shows the next tile, the place where it belongs and the push that brings it closer. Each further press makes one push. It follows a method that you can learn, not the shortest way."
     },
     {
       "q": "Is there a timer?",
-      "a": "No. There is no timer and no countdown. The game keeps your move count and the fewest moves you have made on each board, and you can always undo or restart."
+      "a": "No. The game remembers your fewest slides for each board, never your time."
     }
   ],
   "sources": [
     {
-      "claim": "180 original boards, shortest solutions 6 to 26 moves, no hidden or impossible scrambles, reversible starts",
-      "file": "games/sliding-tiles/scripts/level_factory.gd"
-    },
-    {
-      "claim": "goal 1 to 8 with blank last; blank adjacency rules; tiles-home count",
-      "file": "games/sliding-tiles/scripts/rules.gd"
-    },
-    {
-      "claim": "chapters of ten boards, chapter names",
-      "file": "games/sliding-tiles/scripts/chapters.gd"
-    },
-    {
-      "claim": "two-press Hint: first press names the next tile without changing the board, second press slides it",
-      "file": "games/sliding-tiles/scripts/main.gd"
-    },
-    {
-      "claim": "Restart returns to the starting arrangement; Undo steps back one slide",
-      "file": "games/sliding-tiles/scripts/main.gd"
-    },
-    {
-      "claim": "Today's board per local date, separate from the journey",
-      "file": "games/sliding-tiles/scripts/daily.gd"
-    },
-    {
-      "claim": "IN ORDER stamp, move count, best for each board, shortest-route note, no timer, offline, no ads",
+      "claim": "540 boards, pictures, no timer, no ads",
       "file": "games/sliding-tiles/docs/store/en-US.json"
     },
     {
-      "claim": "best move count kept per board on this device",
-      "file": "games/sliding-tiles/scripts/best_moves.gd"
+      "claim": "pushes of whole lines and the check by parity",
+      "file": "games/sliding-tiles/scripts/rules.gd"
     },
     {
-      "claim": "two-press hint and Today's board description",
-      "file": "games/sliding-tiles/README.md"
+      "claim": "books, other orders, board of the day",
+      "file": "games/sliding-tiles/scripts/trays.gd"
+    },
+    {
+      "claim": "method of the hints",
+      "file": "games/sliding-tiles/scripts/guide.gd"
     }
   ]
 }

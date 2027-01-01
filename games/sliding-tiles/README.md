@@ -1,30 +1,35 @@
-# Sliding Tiles — original independent 8-puzzle sliding blocks playtest
+# Sliding Tiles
 
-**Game Foundry prototype 31 · GF-068 · Godot 4.7.2**, purely a research implementation. No app-store production approval or business validation.
+The 15 puzzle and its family as a piece of fine woodwork. Godot 4.7.2, portrait, offline. Store name: **Sliding Tiles: 15 Puzzle**. Queue entries: none of its own (rank 154, Unblock, names it only for comparison).
 
-## Game
+**Demand not validated. Age fit not validated. No players have been watched.**
 
-Slide numbered tiles orthogonally into the empty square to reconstruct the ordered 1–8 board.
+## The game
+Slide the tiles of a walnut tray until they are in order, with the gap at the bottom right. Tap a tile, or pull it: every tile between it and the gap moves too. All tiles are cut from one plank or one marquetry picture, so the grain joins up when neighbors are home.
 
-**Interaction:** Tap only a tile adjacent to the blank; Undo and Restart are always available. **Content:** 180 original boards, verified shortest solutions from 6 to 26 moves, each unlocking the next once solved. Boards are grouped into themed chapters of ten. Each puzzle is playable on a standalone Godot project with offline saved progress, Undo, Restart, Next, no timer, account, ads, payments or analytics SDK.
+- 540 boards in five books, all open: 180 of 3×3 (the boards of 1.0, with known shortest ways), 160 of 4×4, 80 of 4×4 with other final orders (columns, backwards, snake, snail), 80 of 5×5, 40 of 6×6. A board for every day.
+- Tiles show numbers, a picture, or both. 24 pictures, 4 planks.
+- Hints follow a person's method and can finish every board.
+- Each board keeps its tiles and its steps back. Fewest slides are remembered when no hint was used. Backup as text.
+- 75 languages (machine drafts, native review pending). Larger text, High contrast, Reduce motion, sound and vibration switches.
+- No timer, adverts, purchases or accounts. Anonymous usage statistics can be switched off.
 
-**Hint:** a two-press hint. The first press names the next tile to slide without changing the board; a second press on the same board slides it, so Undo still works. **Today's board:** one shared board per local date, kept separate from your journey progress. **Badges:** earned at 10, 25, 50 and all 180 boards.
+## Where things are
+| File | Work |
+| --- | --- |
+| `scripts/rules.gd` | pushes, home, parity |
+| `scripts/trays.gd`, `classics.gd` | books, final orders, scrambles, today's board |
+| `scripts/guide.gd` | the way of the hints |
+| `scripts/save.gd` | one save file, taking over 1.0, backup |
+| `scripts/board_view.gd` | drawing, touch and motion of the tray |
+| `scripts/main.gd`, `words.gd`, `sheets.gd`, `help_sheet.gd` | the page and its sheets |
+| `dev/make_pictures.py` | paintings into game files, with a check that no two pieces look alike |
+| `tools/i18n_build.py`, `tools/make_cjk_fonts.py` | language tables and the small Chinese fonts |
 
-**Settings:** Sound, Vibration, Reduce motion, Larger text and High contrast.
-
-## Build and test locally
-
-Open `games/sliding-tiles/project.godot` in Godot 4.7.2 standard editor and press F5. For deterministic verification:
-
+## Test
 ```bash
-godot --headless --path games/sliding-tiles --editor --import --quit
-for t in games/sliding-tiles/tests/test_*.gd; do godot --headless --path games/sliding-tiles --script res://tests/$(basename $t); done
+games/sliding-tiles/tests/run_parallel.sh
 ```
+One file: `godot --headless --path games/sliding-tiles --script res://tests/test_flow.gd`
 
-The [Sliding Tiles Web preview workflow](../../.github/workflows/sliding-tiles-preview.yml) exports an independent single-threaded **downloadable** WebGL2 ZIP, bundled with an HTTP `serve.py` helper, not a public website. Download and extract the entire Actions artifact; from inside the extracted folder, run `python3 serve.py` and visit `http://127.0.0.1:8000/`. `python3 serve.py --smoke` verifies the assets. Opening `index.html` through `file://` can cause NetworkError.
-
-## Research status and failure criterion
-
-**Testable advantage:** Do instant one-tap slides and no timer improve comfort enough to be demonstrably preferred? **Strongest criticism:** The 8-puzzle is extremely commoditized; deterministic reachability is engineering hygiene, not a commercial differentiator. These are small original puzzle fixtures and their scripted tests establish narrow rule/content correctness, **not** that actual players 45+ understand, enjoy or return, that the levels are difficulty-calibrated, or that non-branded App Store search demand exists. Test on physical phones and against direct mature incumbents before adding content.
-
-See [independent visual direction](DESIGN.md), [ten-game research and explicit correctness caveats](../../docs/research/game-experiments-23-to-32-2026-11-22.md) and [browser/network troubleshooting](../../docs/web-networkerror.md).
+Art, fonts and sounds: `store/assets/sliding-tiles/` (prompts), `fonts/OFL-*.txt`, `assets/sfx/CREDITS.txt`. Design: [DESIGN.md](DESIGN.md).
