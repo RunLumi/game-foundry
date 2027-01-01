@@ -86,6 +86,31 @@ class ToolsUtf8Tests(unittest.TestCase):
                     issues.append(f"{rel}:{node.lineno}: open() missing explicit UTF-8 encoding")
         self.assertEqual(issues, [], f"Missing explicit UTF-8 encoding on open(): {issues}")
 
+    def test_all_tool_scripts_specify_utf8_for_subprocess_text(self) -> None:
+        scripts = sorted((ROOT / "tools").rglob("*.py"))
+        self.assertGreaterEqual(len(scripts), 180)
+        issues: list[str] = []
+        for path in scripts:
+            rel = path.relative_to(ROOT).as_posix()
+            tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            for node in ast.walk(tree):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr in ("run", "check_output", "Popen")
+                    and isinstance(node.func.value, ast.Name)
+                    and node.func.value.id == "subprocess"
+                ):
+                    is_text = any(
+                        kw.arg in ("text", "universal_newlines")
+                        and isinstance(kw.value, ast.Constant)
+                        and kw.value.value is True
+                        for kw in node.keywords
+                    )
+                    if is_text and _encoding_value(node) != "utf-8":
+                        issues.append(f"{rel}:{node.lineno}: subprocess.{node.func.attr}(text=True) missing encoding='utf-8'")
+        self.assertEqual(issues, [], f"Missing explicit UTF-8 encoding on subprocess: {issues}")
+
 
 if __name__ == "__main__":
     unittest.main()

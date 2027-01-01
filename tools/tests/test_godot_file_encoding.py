@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def _tracked(pattern: str) -> list[str]:
     out = subprocess.check_output(
         ["git", "-C", str(ROOT), "ls-files", pattern],
-        text=True,
+        text=True, encoding="utf-8",
     )
     return [line for line in out.splitlines() if line.strip()]
 

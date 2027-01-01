@@ -17,7 +17,7 @@ class CsvSyntaxTests(unittest.TestCase):
     def test_all_tracked_utf8_csv_files_have_consistent_columns(self) -> None:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "*.csv"],
-            text=True,
+            text=True, encoding="utf-8",
         )
         files = [
             line

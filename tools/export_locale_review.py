@@ -149,7 +149,7 @@ def cell(text: str) -> str:
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=False)
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, encoding="utf-8", check=False)
 
 
 def source_state(paths: list[str]) -> tuple[str, str]:

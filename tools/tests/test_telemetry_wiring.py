@@ -50,7 +50,7 @@ class GodotGamesTests(unittest.TestCase):
 
     def test_config_files_with_keys_are_never_tracked(self):
         tracked = subprocess.run(["git", "ls-files", "games/*/telemetry.cfg", "games/*/Assets/Resources/EvergroveTelemetry.json"],
-                                 cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+                                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout.split()
         self.assertEqual(tracked, [])
 
     def test_store_privacy_disclosures_match_r4(self):

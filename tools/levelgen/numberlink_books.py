@@ -60,7 +60,7 @@ def bends(text: str) -> int:
 
 def run(job: tuple) -> list[dict]:
     exe, seed, (w, h, lo, hi, few, many, want) = job
-    raw = subprocess.run([exe, *map(str, (w, h, want * 40, lo, hi, few, many, seed, 45))], capture_output=True, text=True, check=True).stdout
+    raw = subprocess.run([exe, *map(str, (w, h, want * 40, lo, hi, few, many, seed, 45))], capture_output=True, text=True, encoding="utf-8", check=True).stdout
     out = []
     for row in raw.splitlines():
         _w, _h, level, steps, text = row.split()
@@ -72,7 +72,7 @@ def run(job: tuple) -> list[dict]:
 def old_boards() -> list[str]:
     """The 110 boards of 1.0 in the new notation; a line is walked from its first stop."""
     out = []
-    for raw in re.findall(r"^\s*(\{\"name\".*\}),?\s*$", subprocess.run(["git", "show", OLD], cwd=ROOT, capture_output=True, text=True, check=True).stdout, re.M):
+    for raw in re.findall(r"^\s*(\{\"name\".*\}),?\s*$", subprocess.run(["git", "show", OLD], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout, re.M):
         board = json.loads(raw)
         grid = board["solution"]
         n = round(len(grid) ** 0.5)

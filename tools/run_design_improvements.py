@@ -27,7 +27,7 @@ UNITY_ART = ROOT / "games" / "evergrove" / "Assets" / "Scripts" / "Unity" / "Mos
 DESIGN_SYSTEM = ROOT / "games" / "evergrove" / "DESIGN-SYSTEM.md"
 
 def run_cmd(cmd: str, check: bool = True, cwd: Path = ROOT) -> subprocess.CompletedProcess:
-    res = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True)
+    res = subprocess.run(cmd, shell=True, cwd=cwd, capture_output=True, text=True, encoding="utf-8")
     if check and res.returncode != 0:
         print(f"FAILED: {cmd}\nSTDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}", file=sys.stderr)
         raise RuntimeError(f"Command failed: {cmd}")

@@ -14,7 +14,7 @@ GAMES = ['rain-garden','stone-passage','porcelain-studio']
 def run(folder,*args):
     p = subprocess.run([os.getenv("GODOT","godot"),"--headless","--fixed-fps","120",*args],
                        cwd=folder,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
-                       timeout=180,text=True)
+                       timeout=180,text=True, encoding="utf-8")
     print(p.stdout,flush=True)
     if p.returncode or "ERROR:" in p.stdout or "FAIL " in p.stdout:
         raise SystemExit(1)

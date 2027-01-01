@@ -29,7 +29,7 @@ def run_game(slug: str, seed: int, count: int) -> dict:
     started = time.time()
     try:
         p = subprocess.run([sys.executable, str(script), "--fresh", str(seed), "--count", str(count)],
-                           cwd=ROOT, capture_output=True, text=True, timeout=TIMEOUT)
+                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
         return {"slug": slug, "ok": False, "note": f"timeout after {TIMEOUT}s"}
     found = LINE.findall(p.stdout + p.stderr)
