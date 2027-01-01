@@ -29,7 +29,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `attention-span` (new)   | Attention Span: Merge Puzzle   | `com.streamentry.attentionspan`      | 6854801408 | `attention-span`                 |
 | `backgammon-table`       | Backgammon Table: No Ads       | `com.streamentry.backgammontable`    | 6846760683 | `backgammon-table`               |
 | `battleship-harbor`      | Battleship Harbor              | `com.streamentry.battleshipharbor`   | 6840298979 | `streamentry-battleship-harbor`  |
-| `box-forecast` (new)     | Box Forecast: Shut the Box     | `com.streamentry.boxforecast`        | 6854801957 | `box-forecast`                   |
+| `box-forecast`           | Box Forecast: Shut the Box     | `com.streamentry.boxforecast`        | 6854801957 | `box-forecast`                   |
 | `bridge-isles`           | Bridge Isles                   | `com.streamentry.bridgeisles`        | 6840299138 | `streamentry-bridge-isles`       |
 | `cage-hearth`            | Cage Hearth                    | `com.streamentry.cagehearth`         | 6840299254 | `streamentry-cage-hearth`        |
 | `canasta-table`          | Canasta Table: Offline         | `com.streamentry.canastatable`       | 6846770148 | `canasta-table`                  |
@@ -143,7 +143,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 
 - **Twin Target** also had a note to clear the title and pass the play test before a record is created. Its placeholder was made
   on 2027-01-01 before that note was seen. The note still blocks any build upload or submission.
-- `box-forecast`, `domino-quilt`, `marble-fork`, `matchstick-post`, `phrasebridge`, `phraseframe`, `stickwright`, `tile-relay` and
+- `domino-quilt`, `marble-fork`, `matchstick-post`, `phrasebridge`, `phraseframe`, `stickwright`, `tile-relay` and
   `twin-target` are research games without export presets. When one gets presets, use the bundle ID above.
 - "Pocket Atlas" and "Rain Garden" are in use by other developers, so those records carry a longer name than `docs/store/en-US.json`.
   Change the store text before the first submission. The names of the four merge prototypes are longer too.

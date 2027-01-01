@@ -1321,6 +1321,14 @@
   "game.pumpkin-cellar.blurb": {
    "en": "A free, offline box-pushing puzzle.",
    "text": "무료 오프라인 상자 밀기 퍼즐."
+  },
+  "game.box-forecast.type": {
+   "en": "Shut the Box dice game",
+   "text": "주사위 게임 Shut the Box"
+  },
+  "game.box-forecast.blurb": {
+   "en": "A free, offline version of the dice game Shut the Box.",
+   "text": "주사위 게임 Shut the Box의 무료 오프라인 버전입니다."
   }
  }
 }

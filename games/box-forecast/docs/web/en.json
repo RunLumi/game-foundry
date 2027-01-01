@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "category": "board-and-dice-games",
+  "game_type": "Shut the Box dice game",
+  "also_called": [
+    "Shut the Box",
+    "Close the Box",
+    "Canoga"
+  ],
+  "seo_title": "Shut the Box Offline, No Ads | Box Forecast",
+  "meta_description": "Box Forecast is a free, offline Shut the Box dice game with exact odds: see the forecast after every roll and learn if it was you or the dice. No ads.",
+  "answer": "Box Forecast is a free, offline version of the dice game Shut the Box. You roll two dice and put down numbered plates with the same total. When nothing fits, the numbers still standing are counted, and the lowest count wins. The game works out the exact odds after every roll and shows at the end how much was luck and how much your choices. Play alone, in pairs on one phone, or solve 150 boxes with known rolls. No ads, no timer, no account.",
+  "how_to_play": [
+    "Roll both dice. Together they make a number.",
+    "Tap standing plates that add up to it: 9 can be 9, or 4 + 5, or 1 + 2 + 6.",
+    "Roll again. The chosen plates go down, and until then you can change your mind.",
+    "When nothing makes your number, the box is over. Count what still stands."
+  ],
+  "rules_notes": [
+    {
+      "heading": "When may I roll one die?",
+      "text": "When 7 and all higher plates are down. You choose each time between one die and two."
+    },
+    {
+      "heading": "How is the score counted?",
+      "text": "The numbers on the standing plates are added up. 2 and 7 standing makes 9 points. Low is good, and none means that the box is shut."
+    },
+    {
+      "heading": "How often does the box shut?",
+      "text": "With plates 1 to 9 and the strongest choice every time, 9.7 times in 100. With plates 1 to 12 only about once in 200."
+    }
+  ],
+  "tips": [
+    "High numbers first is a good habit: one plate for the whole roll is often better than three small ones.",
+    "Keep 1, 2 and 3 for the end, when only small rolls are left to fill.",
+    "Ask for the hint twice: it names the strongest plates and the forecast of the runner-up.",
+    "Play the same dice again after a bad box. It shows what the choices were worth."
+  ],
+  "faq": [
+    {
+      "q": "Are the dice fair?",
+      "a": "Each throw gives all 36 pairs the same chance. The dice of a box are fixed before the first roll, so nothing you do changes them, and you can play the same dice again."
+    },
+    {
+      "q": "What is the forecast?",
+      "a": "The number of points that stay up on average when every choice from here on is the strongest one. It is worked out exactly from every possible roll."
+    },
+    {
+      "q": "Can two people play?",
+      "a": "Yes, with one phone in turn, five boxes each. Fewest points win. There is no online play."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules, odds",
+      "file": "games/box-forecast/scripts/rules.gd"
+    },
+    {
+      "claim": "fixed dice, dice against choices",
+      "file": "games/box-forecast/scripts/box.gd"
+    },
+    {
+      "claim": "150 boxes with known rolls",
+      "file": "games/box-forecast/tools/boards/check_boards.py"
+    },
+    {
+      "claim": "two people, sizes",
+      "file": "games/box-forecast/scripts/games_sheet.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/box-forecast/README.md"
+    }
+  ]
+}

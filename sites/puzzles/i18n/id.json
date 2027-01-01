@@ -1366,6 +1366,14 @@
   "game.pumpkin-cellar.blurb": {
    "en": "A free, offline box-pushing puzzle.",
    "text": "Teka-teki dorong kotak gratis yang bisa dimainkan offline."
+  },
+  "game.box-forecast.type": {
+   "en": "Shut the Box dice game",
+   "text": "Permainan dadu Shut the Box"
+  },
+  "game.box-forecast.blurb": {
+   "en": "A free, offline version of the dice game Shut the Box.",
+   "text": "Versi gratis dan offline dari permainan dadu Shut the Box."
   }
  }
 }

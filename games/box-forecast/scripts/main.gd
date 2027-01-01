@@ -1,455 +1,549 @@
 extends Control
+## Box Forecast: the state of the open box and what the player does. The arithmetic is rules.gd, a box as data box.gd,
+## the dice dice.gd, the boxes with known rolls boards.gd; box_view.gd draws; screen.gd builds the page, fit.gd sizes
+## it, every sentence is in words.gd and the sheets in sheets.gd and the files it names. See ../DESIGN.md.
 
 const Rules = preload("res://scripts/rules.gd")
-const Telemetry = preload("res://scripts/telemetry/telemetry.gd")
-const SAVE = "user://box_forecast_v1.cfg"
-const PAPER = Color("#fff2d8")
-const INK = Color("#183f40")
-const BRASS = Color("#b47b3e")
-const PLAQUE = Color("#d9a566")
-var puzzles: Array = []
-var index := 0
-var practice := 0
-var daily := false
-var day := 0
-var mask := Rules.FULL
-var selected := 0
-var hint_stage := 0
-var step := 0
-var history: Array[int] = []
-var solved := {}
-var large := false
-var reduce_motion := false
-var board_key := ""
-var board_history: Array = []
-var note := ""
-var tiles: Array[Button] = []
-var roll_label: Label
-var ledger_label: Label
-var status: Label
-var subtitle: Label
-var confirm: Button
-var next: Button
-var toggle: Button
-var text_size: Button
-var hint_button: Button
-var undo_button: Button
-var reduce_button: Button
-var plaque: PanelContainer
-var plaque_label: Label
-var plaque_tween: Tween
+const Box = preload("res://scripts/box.gd")
+const Dice = preload("res://scripts/dice.gd")
+const Boards = preload("res://scripts/boards.gd")
+const Palette = preload("res://scripts/palette.gd")
+const Save = preload("res://scripts/save.gd")
+const Words = preload("res://scripts/words.gd")
+const Sheets = preload("res://scripts/sheets.gd")
+const Nudges = preload("res://scripts/nudges.gd")
+const Screen = preload("res://scripts/screen.gd")
+const Fit = preload("res://scripts/fit.gd")
+const QaStage = preload("res://scripts/qa_stage.gd")
+const I18n = preload("res://scripts/i18n.gd")
+const Motion = preload("res://scripts/kit/motion.gd")
+const SafeArea = preload("res://scripts/kit/safe_area.gd")
+const Feedback = preload("res://scripts/kit/feedback.gd")
+const Display = preload("res://scripts/kit/display.gd")
+const Look = preload("res://scripts/kit/skin.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 
-func label(value: String, size: int) -> Label:
-	var l := Label.new()
-	l.text = value
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", PAPER)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	return l
+const RELEASE := 1  # the store build number; raise with every store release (review request limit)
+const GUARD := 0.6  # seconds in which a second tap on the big button does nothing after a box has ended
 
-func button(value: String, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = value
-	b.custom_minimum_size.y = 52
-	b.add_theme_font_size_override("font_size", 20)
-	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
-		var s := StyleBoxFlat.new()
-		s.bg_color = PAPER if state == "normal" else Color("#e8ca95")
-		if state == "disabled":
-			s.bg_color = Color("#476561")
-		s.set_corner_radius_all(9)
-		s.border_color = Color("#b47b3e")
-		s.set_border_width_all(2 if state == "focus" else 1)
-		b.add_theme_stylebox_override(state, s)
-	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(state, INK)
-	b.add_theme_color_override("font_disabled_color", PAPER)
-	b.pressed.connect(action)
-	return b
+var data: Dictionary = {}  # see save.gd
+var mode := "alone"  # alone, two (people with one phone) or known (rolls)
+var box: Dictionary = {}  # see box.gd
+var up := 0  # the plates that stand
+var picked := 0  # the plates chosen for this throw, still standing
+var fits := 0  # the plates that can join them
+var over := false
+var master := 0  # what the harbour master leaves with these dice
+var hint := {}  # the advice on the screen
+var said := ""  # what words.gd says instead of the usual
+var instant := false  # no waiting for animation (headless tests and captures)
+var using_keys := false
+var pal: Dictionary = {}
+var f_title: Font
+var f_num: Font
+var f_ui: Font
+var f_ui_bold: Font
+var motion := Motion.new()
+var review := ReviewBridge.new()
+var nudges := Nudges.new()
+var view
+var title: Label
+var place: Label
+var sentence: Label
+var header_row: Control
+var sentence_row: Control
+var tool_row: Control
+var scroll: ScrollContainer
+var margin: MarginContainer
+var page: VBoxContainer
+var fx_layer: Control
+var sheet_layer: Control
+var games_btn: Button
+var help_btn: Button
+var menu_btn: Button
+var hint_btn: Button
+var undo_btn: Button
+var side_btn: Button  # one die, or the look back at the end
+var go_btn: Button
+var sheets: Sheets
+var quit_app: Callable  # replaced by tests, so no test really quits
+var _fitted := 0  # what the page was last laid out for, see _fit_page()
+var _settling := 0  # frames in which it is laid out once more
+var _guarded := 0  # until when the big button is deaf, in ms
+
 
 func _ready() -> void:
-	puzzles = Rules.load_puzzles()
-	load_progress()
-	var background := ColorRect.new()
-	background.color = INK
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(background)
-	var margin := MarginContainer.new()
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for edge in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + edge, 18)
-	add_child(margin)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	margin.add_child(scroll)
-	var body := VBoxContainer.new()
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 9)
-	scroll.add_child(body)
-	body.add_child(label("BOX FORECAST", 30))
-	subtitle = label("", 18)
-	body.add_child(subtitle)
-	body.add_child(label("Close tiles that add to the current roll. See every future roll before choosing.", 19))
-	roll_label = label("", 25)
-	body.add_child(roll_label)
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 8)
-	body.add_child(grid)
-	for i in range(9):
-		var b := button(str(i + 1), tap_tile.bind(i))
-		b.custom_minimum_size.y = 64
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_stylebox_override("disabled", lid_style())
-		grid.add_child(b)
-		tiles.append(b)
-	ledger_label = label("", 19)
-	body.add_child(ledger_label)
-	status = label("", 20)
-	body.add_child(status)
-	plaque = PanelContainer.new()
-	var plaque_style := StyleBoxFlat.new()
-	plaque_style.bg_color = PLAQUE
-	plaque_style.set_corner_radius_all(12)
-	for edge in ["left", "right", "top", "bottom"]:
-		plaque_style.set("content_margin_" + edge, 14.0)
-	plaque.add_theme_stylebox_override("panel", plaque_style)
-	plaque_label = label("BOX CLOSED\nperfect zero", 26)
-	plaque_label.add_theme_color_override("font_color", INK)
-	plaque_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	plaque.add_child(plaque_label)
-	plaque.visible = false
-	plaque.resized.connect(func() -> void: plaque.pivot_offset = plaque.size / 2.0)
-	body.add_child(plaque)
-	body.move_child(plaque, roll_label.get_index() + 1)
-	confirm = button("Close selected tiles", close_tiles)
-	body.add_child(confirm)
-	var row := HBoxContainer.new()
-	body.add_child(row)
-	undo_button = button("Undo", undo)
-	hint_button = button("Hint", show_hint)
-	var reset := button("Restart", restart)
-	for b in [undo_button, hint_button, reset]:
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(b)
-	next = button("Next puzzle", next_puzzle)
-	body.add_child(next)
-	toggle = button("Daily puzzle", toggle_daily)
-	body.add_child(toggle)
-	text_size = button("Larger text", toggle_text)
-	body.add_child(text_size)
-	reduce_button = button("Reduce motion: off", toggle_motion)
-	body.add_child(reduce_button)
-	Telemetry.switch_after(reduce_button)
-	body.add_child(button("Copy challenge for a friend", share))
-	if puzzles.is_empty():
-		status.text = "No puzzles found."
-		return
-	index = clampi(practice, 0, puzzles.size() - 1)
-	restart_and_resume()
+	instant = DisplayServer.get_name() == "headless"
+	motion.owner = self
+	review.load_state()
+	Display.watch(self)
+	get_viewport().size_changed.connect(_resized)
+	get_tree().quit_on_go_back = false  # Back closes a sheet first, see _notification
+	quit_app = get_tree().quit
+	_adopt(Save.read())
 
-func lid_style() -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color("#476561")
-	s.set_corner_radius_all(9)
-	s.border_color = BRASS
-	s.set_border_width_all(2)
-	return s
 
-func show_plaque() -> void:
-	plaque.visible = true
-	if plaque_tween != null and plaque_tween.is_valid():
-		plaque_tween.kill()
-	plaque.pivot_offset = plaque.size / 2.0
-	if reduce_motion:
-		plaque_tween = null
-		plaque.scale = Vector2.ONE
-		plaque.modulate.a = 1.0
-		return
-	plaque.scale = Vector2(0.92, 0.92)
-	plaque.modulate.a = 0.0
-	plaque_tween = create_tween()
-	plaque_tween.set_parallel(true)
-	plaque_tween.tween_property(plaque, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	plaque_tween.tween_property(plaque, "modulate:a", 1.0, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+func _process(_delta: float) -> void:
+	_fit_page()  # the window can settle to its real size after the page was built
+	if view != null and sheet_layer != null:
+		view.set_process(sheet_layer.get_child_count() == 0)  # nobody sees the sea behind a sheet
 
-func hide_plaque() -> void:
-	if plaque_tween != null and plaque_tween.is_valid():
-		plaque_tween.kill()
-	plaque_tween = null
-	plaque.visible = false
-	plaque.scale = Vector2.ONE
-	plaque.modulate.a = 1.0
 
-func toggle_motion() -> void:
-	reduce_motion = not reduce_motion
-	save_progress()
-	if reduce_motion and plaque.visible:
-		show_plaque()
-	refresh()
+# ── data ────────────────────────────────────────────────────────────────────
+## Takes over saved data (at launch, or from a restored backup) and shows its box.
+func _adopt(d: Dictionary) -> void:
+	data = d
+	motion.reduced_motion = bool(data["reduced_motion"])
+	_enter()
+	rebuild()
 
-func rolls() -> Array:
-	return puzzles[index]["rolls"]
 
-func tiles_text(group: int) -> String:
-	var parts := PackedStringArray()
-	for i in range(9):
-		if group & (1 << i):
-			parts.append(str(i + 1))
-	return " + ".join(parts)
+func persist() -> void:
+	var key := str(box["size"])
+	match mode:
+		"alone":
+			data["alone"][key] = box
+		"two":
+			data["two"][key]["box"] = box
+		"known":
+			if box["turns"].is_empty():
+				data["boards"].erase(str(data["board"]))
+			else:
+				data["boards"][str(data["board"])] = box["turns"]
+	data["reduced_motion"] = motion.reduced_motion
+	Save.write(data)
 
-func restart_and_resume() -> void:
-	var stored_key := board_key
-	var stored_history := board_history.duplicate()
-	restart()
-	board_key = stored_key
-	board_history = stored_history
-	try_resume()
 
-func restart() -> void:
-	if puzzles.is_empty():
-		return
-	mask = Rules.FULL
-	selected = 0
-	step = 0
-	hint_stage = 0
-	history.clear()
-	note = ""
-	hide_plaque()
-	store_board()
-	refresh()
-
-func tap_tile(i: int) -> void:
-	var bit := 1 << i
-	hint_stage = 0
-	if mask & bit and step < rolls().size():
-		selected ^= bit
-		note = ""
-		refresh()
-
-func close_tiles() -> void:
-	if puzzles.is_empty() or step >= rolls().size() or selected == 0:
-		return
-	if Rules.tile_sum(selected) != int(rolls()[step]) or (selected & mask) != selected:
-		return
-	history.append(selected)
-	mask ^= selected
-	selected = 0
-	step += 1
-	hint_stage = 0
-	note = ""
-	if mask == 0 and step == rolls().size():
-		solved[progress_key()] = true
-		save_progress()
-		show_plaque()
-	store_board()
-	refresh()
-
-func practice_solved_count() -> int:
-	var count := 0
-	for puzzle in puzzles:
-		if solved.has("practice:%d" % int(puzzle["id"])):
-			count += 1
-	return count
-
-func progress_key() -> String:
-	return ("daily:%d:" % day if daily else "practice:") + str(int(puzzles[index]["id"]))
-
-func undo() -> void:
-	if history.is_empty():
-		return
-	mask |= int(history.pop_back())
-	step -= 1
-	selected = 0
-	hint_stage = 0
-	note = ""
-	hide_plaque()
-	store_board()
-	refresh()
-
-func show_hint() -> void:
-	if step >= rolls().size():
-		return
-	if hint_stage == 0:
-		var counts := Rules.safe_count(mask, rolls(), step)
-		if counts[0] == 0:
-			note = "No perfect ending from here. Undo a move or restart."
-		else:
-			note = "%d of %d %s to close %d %s a perfect zero. Press Hint again to see one." % [
-				counts[0],
-				counts[1],
-				"way" if counts[1] == 1 else "ways",
-				int(rolls()[step]),
-				"keeps" if counts[0] == 1 else "keep",
-			]
-			hint_stage = 1
-	else:
-		var move := Rules.hint(mask, rolls(), step)
-		if move == 0:
-			note = "No perfect ending from here. Undo a move or restart."
-		else:
-			selected = move
-			note = "This selection leaves a route to zero. Close it when ready."
-		hint_stage = 0
-	refresh()
-
-func store_board() -> void:
-	if daily:
-		return
-	if not history.is_empty() and step < rolls().size():
-		board_key = progress_key()
-		board_history = history.duplicate()
-	else:
-		board_key = ""
-		board_history = []
-	save_progress()
-
-func clear_board() -> void:
-	mask = Rules.FULL
-	selected = 0
-	step = 0
-	hint_stage = 0
-	history.clear()
-	board_key = ""
-	board_history = []
-
-func replay_board(saved: Array) -> bool:
-	var r := rolls()
-	if saved.size() >= r.size():
+## Replaces the saved data with a backup's, and shows its box.
+func adopt_backup(text: String) -> bool:
+	var d := Save.restore(text)
+	if d.is_empty():
 		return false
-	for i in range(saved.size()):
-		var raw = saved[i]
-		if typeof(raw) != TYPE_INT and typeof(raw) != TYPE_FLOAT:
-			return false
-		if float(raw) != floor(float(raw)):
-			return false
-		var group := int(raw)
-		if group <= 0 or (group & mask) != group or Rules.tile_sum(group) != int(r[i]):
-			return false
-		mask ^= group
-		history.append(group)
-		step += 1
+	Save.apply_display(text)
+	_adopt(d)
+	persist()
 	return true
 
-func try_resume() -> bool:
-	if daily:
-		return false
-	if board_key == progress_key() and not board_history.is_empty() and replay_board(board_history):
-		hide_plaque()
-		store_board()
-		refresh()
-		return true
-	clear_board()
-	save_progress()
-	return false
 
-func refresh() -> void:
-	if puzzles.is_empty():
+## Shows the box the saved data points at, or opens a fresh one.
+func _enter() -> void:
+	mode = data["mode"]
+	var size: int = data["size"]
+	var key := str(size)
+	match mode:
+		"known":
+			box = Boards.resume(data["board"], data["boards"].get(str(data["board"])))
+		"two":
+			if not data["two"].has(key):
+				data["two"][key] = {"box": Box.open(size, Dice.new_seed()), "points": [[], []]}
+			box = data["two"][key]["box"]
+		_:
+			if not data["alone"].has(key):
+				data["alone"][key] = Box.open(size, Dice.new_seed())
+			box = data["alone"][key]
+	_look()
+
+
+## Works out everything that follows from the box.
+func _look() -> void:
+	up = Box.standing(box)
+	over = Box.over(box)
+	picked = 0
+	hint = {}
+	said = ""
+	master = Box.master(box["size"], box["seed"]) if over and mode == "alone" else 0
+	_reckon()
+
+
+func _reckon() -> void:
+	fits = Rules.fitting(box["size"], up, Box.total(box), picked) if Box.waiting(box) else 0
+
+
+func match_points() -> Array:
+	return data["two"][str(box["size"])]["points"]
+
+
+## Whose box is on the table, 0 or 1.
+func player() -> int:
+	var n: int = match_points()[0].size() + match_points()[1].size()
+	return (n - 1 if over else n) % 2
+
+
+func round_no() -> int:
+	return maxi(1, match_points()[player()].size() + (0 if over else 1))
+
+
+# ── build ───────────────────────────────────────────────────────────────────
+## Builds the whole screen again, for a new language or look. The box stays as it is.
+func rebuild() -> void:
+	I18n.apply(str(data["lang"]))
+	pal = Palette.tokens(str(data["look"]))
+	Screen.clear(self)
+	_fonts()
+	sheets = Sheets.new(self)
+	Screen.build(self)
+	view.plate_pressed.connect(on_plate)
+	view.dial_pressed.connect(func() -> void: sheets.open_dial())
+	_fitted = 0
+	SafeArea.attach(scroll)
+	Display.apply(self)
+	render()
+	view.show_now(self)
+	_fit_page()
+
+
+func _fonts() -> void:
+	f_num = Look.font("res://fonts/Bitter-Variable.ttf", 850)
+	# Bitter has a few stray Greek letters, which would mix with another font inside one word.
+	f_title = Look.font("res://fonts/%s-Variable.ttf" % ("SofiaSans" if TranslationServer.get_locale() == "el" else "Bitter"), 800)
+	f_ui = Look.font("res://fonts/SofiaSans-Variable.ttf", 500)
+	f_ui_bold = Look.font("res://fonts/SofiaSans-Variable.ttf", 750)
+	if not I18n.attach_fallbacks([f_ui, f_ui_bold, f_title]):
+		push_warning("No readable font for %s; showing English" % TranslationServer.get_locale())
+		TranslationServer.set_locale("en")
+	f_title.fallbacks = [f_ui_bold] as Array[Font] + f_title.fallbacks
+
+
+func _resized() -> void:
+	_fit_page.call_deferred()
+
+
+## Called every frame, because the window and the fonts settle late; works only when something changed.
+func _fit_page() -> void:
+	if scroll == null or margin == null or go_btn == null:
 		return
-	var r := rolls()
-	var ended := step >= r.size()
-	var dead := not ended and Rules.legal(mask, int(r[step])).is_empty()
-	var forecast := PackedStringArray()
-	for i in range(r.size()):
-		var value := str(int(r[i]))
-		if ended or i < step:
-			forecast.append("✓")
-		elif i == step:
-			forecast.append("[%s]" % value)
+	var now := hash([get_viewport_rect().size, scroll.offset_top, scroll.offset_bottom, scroll.offset_left, scroll.offset_right,
+		Display.large_text, sentence.text, go_btn.text, side_btn.text, side_btn.visible, undo_btn.visible, box["size"], f_ui.fallbacks])
+	if now != _fitted:
+		_fitted = now
+		_settling = 3
+	if _settling > 0:
+		_settling -= 1
+		Fit.apply(self)
+
+
+# ── play ────────────────────────────────────────────────────────────────────
+## A tap on a plate chooses it, or gives it back. One that cannot join the others starts a new choice.
+func on_plate(n: int) -> void:
+	var bit := Rules.bit(n)
+	if over or not bit & up:
+		return
+	hint = {}
+	said = ""
+	if not Box.waiting(box):
+		said = "later"
+		Feedback.play("error", self)
+	elif bit & picked:
+		picked ^= bit
+		Feedback.play("tap", self)
+	else:
+		var sum := Box.total(box)
+		if not Rules.ways_with(box["size"], up, sum, picked | bit).is_empty():
+			picked |= bit
+			Feedback.play("tap", self)
+		elif not Rules.ways_with(box["size"], up, sum, bit).is_empty():
+			picked = bit
+			Feedback.play("tap", self)
 		else:
-			forecast.append(value)
-	roll_label.text = "Rolls: " + " · ".join(forecast) + (" — done" if ended else "")
-	var entries := PackedStringArray()
-	for i in range(history.size()):
-		entries.append("%d → %s" % [int(r[i]), tiles_text(history[i])])
-	ledger_label.text = "Closed: " + (" · ".join(entries) if not entries.is_empty() else "nothing yet")
-	ledger_label.add_theme_font_size_override("font_size", 22 if large else 19)
-	var title := str(puzzles[index].get("name", ""))
-	if daily:
-		subtitle.text = "Daily puzzle · " + title
+			said = "misfit"
+			Feedback.play("error", self)
+			view.refuse(n)
+	_reckon()
+	if picked == up and Rules.points(picked) == Box.total(box):
+		_put_down()  # nothing is left to roll for
+		return
+	render()
+	view.show_marks(self)
+
+
+## The plates that stay bright: those that can join the choice; once it is complete, all that could begin another one.
+func lit() -> int:
+	return Rules.fitting(box["size"], up, Box.total(box), 0) if chosen() else fits
+
+
+func chosen() -> bool:
+	return Box.waiting(box) and picked > 0 and Rules.points(picked) == Box.total(box)
+
+
+## May the next roll be made with one die?
+func one_allowed() -> bool:
+	return mode != "known" and not over and (chosen() or not Box.waiting(box)) and Rules.can_take_one(up ^ picked)
+
+
+## The big button: put the chosen plates down and roll, or open the next box.
+func on_go(dice: int = 2) -> void:
+	if over:
+		if instant or Time.get_ticks_msec() >= _guarded:
+			next_box()
+		return
+	if Box.waiting(box):
+		if not chosen():
+			return
+		box = Box.put_down(box, picked)
+		Feedback.play("place", self)
 	else:
-		subtitle.text = "Practice · %02d / %02d · %s · %d of %d solved" % [index + 1, puzzles.size(), title, practice_solved_count(), puzzles.size()]
-	if solved.has(progress_key()):
-		subtitle.text += " · solved before"
-	subtitle.add_theme_font_size_override("font_size", 20 if large else 18)
-	for i in range(9):
-		var bit := 1 << i
-		var b := tiles[i]
-		b.disabled = not (mask & bit) or ended
-		b.text = ("%d ✓" % (i+1)) if selected & bit else (str(i+1) if mask & bit else "—")
-		b.add_theme_font_size_override("font_size", 32 if large else 27)
-	status.text = "Every tile closed on its roll. Next puzzle when you are ready." if ended and mask == 0 else ("No legal move. Undo or restart." if dead else ("Selected %d of %d. Remaining score %d." % [Rules.tile_sum(selected), int(r[step]), Rules.tile_sum(mask)] if not ended else "Round ended."))
-	if not note.is_empty():
-		status.text += "\n" + note
-	status.add_theme_font_size_override("font_size", 24 if large else 20)
-	roll_label.add_theme_font_size_override("font_size", 28 if large else 25)
-	confirm.disabled = ended or dead or selected == 0 or (not ended and Rules.tile_sum(selected) != int(r[step]))
-	undo_button.disabled = history.is_empty()
-	hint_button.disabled = ended
-	toggle.text = "Back to practice" if daily else "Daily puzzle"
-	next.disabled = daily
-	text_size.text = "Standard text" if large else "Larger text"
-	reduce_button.text = "Reduce motion: on" if reduce_motion else "Reduce motion: off"
-	plaque_label.add_theme_font_size_override("font_size", 30 if large else 26)
+		Feedback.play("tap", self)
+	box = Box.throw(box, dice)
+	_look()
+	if over:
+		_finish()
+	persist()
+	render()
+	view.play(self)
 
-func next_puzzle() -> void:
-	if daily or puzzles.is_empty():
+
+func on_side() -> void:
+	if over:
+		if instant or Time.get_ticks_msec() >= _guarded:  # the second of two quick taps on Roll is not meant for this
+			sheets.open_account()
+	elif one_allowed():
+		on_go(1)
+
+
+func _put_down() -> void:
+	box = Box.put_down(box, picked)
+	_look()
+	_finish()
+	persist()
+	render()
+	view.play(self)
+
+
+func on_undo() -> void:
+	if mode != "known" or box["turns"].size() < 2:
 		return
-	index = (index + 1) % puzzles.size()
-	practice = index
-	save_progress()
-	restart()
+	box = Box.back(box)
+	_look()
+	Feedback.play("tap", self)
+	persist()
+	render()
+	view.show_now(self)
 
-func toggle_daily() -> void:
-	if puzzles.is_empty():
+
+func _finish() -> void:
+	var left := Rules.points(up)
+	var won := left == 0
+	_guarded = Time.get_ticks_msec() + int(GUARD * 1000.0)
+	var key := str(box["size"])
+	match mode:
+		"known":
+			if not won:
+				Feedback.play("error", self)
+				return  # a dead end, not an end: Undo goes back
+			var at := str(data["board"])
+			data["done"][at] = maxi(1 if data["helped"].has(at) else 2, int(data["done"].get(at, 0)))
+			data["helped"].erase(at)
+		"two":
+			match_points()[0 if match_points()[0].size() == match_points()[1].size() else 1].append(left)
+		_:
+			if not data["again"].has(key):
+				var old: Array = data["log"].get(key, [0, 0, 0, 999, 0])
+				data["log"][key] = [old[0] + 1, old[1] + int(won), old[2] + left, mini(old[3], left), old[4] + master]
+	data["finished"] = maxi(int(data["finished"]), review.completions()) + 1  # goes on when the save was lost
+	review.record_completion(int(data["finished"]))
+	Feedback.play("solve" if won else "chime", self)
+
+
+## The box after this one: fresh dice, the other player, or the next board that is not done yet.
+func next_box() -> void:
+	at_rest()
+	match mode:
+		"known":
+			var i := next_board()
+			if i < 0:
+				sheets.open_games()
+			else:
+				open_board(i)
+			return
+		"two":
+			if match_points()[1].size() == Save.ROUNDS:
+				data["two"][str(box["size"])]["points"] = [[], []]
+	if mode == "alone":
+		data["again"].erase(str(box["size"]))
+	_fresh(Dice.new_seed())
+
+
+## The same dice once more; the log does not count this box.
+func play_again() -> void:
+	if mode != "alone" or not over:
 		return
-	daily = not daily
-	day = floori(Time.get_unix_time_from_system() / 86400.0)
-	index = Rules.daily_index(day, puzzles.size()) if daily else practice
-	if daily:
-		restart()
-	else:
-		restart_and_resume()
+	data["again"][str(box["size"])] = true
+	_fresh(box["seed"])
 
-func toggle_text() -> void:
-	large = not large
-	save_progress()
-	refresh()
 
-func share() -> void:
-	if puzzles.is_empty():
+func _fresh(seed_value: int) -> void:
+	box = Box.open(box["size"], seed_value)
+	_look()
+	persist()
+	Feedback.play("page", self)
+	render()
+	view.show_now(self, true)
+
+
+## Another way to play, or another size of box. The one on the table stays as it is for the next time.
+func choose(what: String, size: int) -> void:
+	persist()
+	data["mode"] = what
+	data["size"] = size
+	_enter()
+	persist()
+	Feedback.play("page", self)
+	render()
+	view.show_now(self, true)
+
+
+func open_board(i: int) -> void:
+	persist()
+	data["mode"] = "known"
+	data["board"] = clampi(i, 0, Boards.count() - 1)
+	if data["boards"].has(str(i)) and Box.shut(Boards.resume(i, data["boards"][str(i)])):
+		data["boards"].erase(str(i))  # a shut box opens afresh
+	_enter()
+	persist()
+	Feedback.play("page", self)
+	render()
+	view.show_now(self, true)
+
+
+## The next board that is not done yet; after the last one, the first that is left. -1 when all are done.
+func next_board() -> int:
+	for step in range(1, Boards.count()):
+		var i: int = (int(data["board"]) + step) % Boards.count()
+		if not data["done"].has(str(i)):
+			return i
+	return -1
+
+
+# ── the hint ────────────────────────────────────────────────────────────────
+## First how many ways there are, then which plates are best and why, then it chooses them. The player still rolls.
+func on_hint() -> void:
+	if over:
 		return
-	DisplayServer.clipboard_set(Rules.challenge(puzzles[index]))
-	note = "Challenge copied. Paste into a chat."
-	refresh()
+	if not hint.is_empty() and hint["do"] == "plates":
+		if hint["level"] == 0:
+			hint["level"] = 1
+		else:
+			picked = hint["plates"]
+			hint = {}
+			_reckon()
+			if picked == up:
+				Feedback.play("tap", self)
+				_put_down()
+				return
+	elif Box.waiting(box) and not chosen():
+		_advise()
+	elif one_allowed():
+		hint = {"do": "dice", "dice": Rules.best_dice(box["size"], up ^ picked)}
+	said = ""
+	Feedback.play("tap", self)
+	persist()
+	render()
+	view.show_marks(self)
 
-func load_progress() -> void:
-	var c := ConfigFile.new()
-	if c.load(SAVE) != OK or int(c.get_value("state","version",0)) != 1:
+
+func _advise() -> void:
+	var size: int = box["size"]
+	var sum := Box.total(box)
+	var all := Rules.ways(size, up, sum)
+	if mode == "known":
+		data["helped"][str(data["board"])] = true
+		var way := Rules.safe_way(size, up, box["rolls"], box["turns"].size() - 1)
+		if way == 0:
+			hint = {"do": "back"}
+			return
+		hint = {"do": "plates", "level": 0, "ways": all.size(), "safe": Boards.safe_ways(box)[0], "plates": way, "forecast": 0.0, "next": -1.0}
 		return
-	var stored = c.get_value("state","solved",{})
-	if stored is Dictionary:
-		solved = stored
-	practice = int(c.get_value("state","practice",0))
-	large = bool(c.get_value("state","large",false))
-	var stored_key = c.get_value("state","board_key","")
-	if stored_key is String:
-		board_key = stored_key
-	var stored_history = c.get_value("state","board_history",[])
-	if stored_history is Array:
-		board_history = stored_history.duplicate()
-	reduce_motion = bool(c.get_value("state","reduce_motion",false))
+	var best := Rules.best_way(size, up, sum)
+	var next := -1.0
+	for g in all:
+		if g != best and (next < 0.0 or Rules.forecast(size, up ^ g) < next):
+			next = Rules.forecast(size, up ^ g)
+	hint = {"do": "plates", "level": 0, "ways": all.size(), "plates": best, "forecast": Rules.forecast(size, up ^ best), "next": next}
 
-func save_progress() -> void:
-	var c := ConfigFile.new()
-	c.set_value("state","version",1)
-	c.set_value("state","solved",solved)
-	c.set_value("state","practice",practice)
-	c.set_value("state","large",large)
-	c.set_value("state","board_key",board_key)
-	c.set_value("state","board_history",board_history)
-	c.set_value("state","reduce_motion",reduce_motion)
-	if c.save(SAVE + ".tmp") != OK or DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE + ".tmp"), ProjectSettings.globalize_path(SAVE)) != OK:
-		note = "Progress could not be saved."
+
+## The plates the hint points at.
+func ring() -> int:
+	return hint["plates"] if hint.get("do") == "plates" and hint["level"] > 0 else 0
+
+
+## The number on the dial: what stands at the end on average, or what does stand. With known rolls there is no chance;
+## the dial counts the points that still stand.
+func forecast() -> float:
+	return float(Rules.points(up)) if over or mode == "known" else Box.forecast(box)
+
+
+## A box is over and the player goes on: the one pause where the system review request may appear.
+func at_rest() -> void:
+	review.maybe_request_review(RELEASE, over)
+
+
+## sheets.gd calls this before it opens.
+func let_go() -> void:
+	said = ""
+
+
+# ── render ──────────────────────────────────────────────────────────────────
+## Words and buttons. The picture is shown by view.show_now(), show_marks() or play().
+func render() -> void:
+	if view == null or not is_inside_tree():
+		return
+	place.text = Words.place(self)
+	sentence.text = Words.sentence(self)
+	sentence.accessibility_name = (Words.tray(self) + ". " if Words.tray(self) != "" else "") + sentence.text
+	var won := over and up == 0
+	var dead: bool = mode == "known" and over and not won
+	go_btn.text = Words.go(self)
+	go_btn.accessibility_name = go_btn.text
+	go_btn.disabled = dead or (not over and Box.waiting(box) and not chosen())
+	side_btn.visible = (over and mode != "known") or one_allowed()
+	side_btn.text = I18n.t("Look back") if over else I18n.t("One die")
+	side_btn.accessibility_name = side_btn.text
+	hint_btn.disabled = over or not ((Box.waiting(box) and not chosen()) or one_allowed())
+	hint_btn.on = not hint.is_empty()
+	undo_btn.visible = mode == "known"
+	undo_btn.disabled = box["turns"].size() < 2
+	for b in [hint_btn, undo_btn]:
+		b.queue_redraw()
+	view.still = instant or motion.reduced_motion
+	view.name_all(self)
+	_fitted = 0
+	_fit_page()
+
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventKey:
+		using_keys = true
+	elif e is InputEventMouseButton or e is InputEventScreenTouch:
+		using_keys = false
+
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
+			nudges.scheduler.set_in_session(true)
+			if is_node_ready() and data.get("look") == "auto" and pal != Palette.tokens("auto") and sheet_layer.get_child_count() == 0:
+				rebuild()
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			# Android's Back closes the sheet on top first, then saves and leaves.
+			if is_node_ready() and not sheets.back():
+				persist()
+				quit_app.call()
+		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:
+			nudges.scheduler.set_in_session(false)
+			if is_node_ready() and not box.is_empty():
+				persist()
+				if what == NOTIFICATION_APPLICATION_PAUSED and Nudges.available():
+					nudges.offer(not over and box["turns"].size() > 1, str(Rules.plates(up).size()), int(data["finished"]), ReviewBridge.local_day_ordinal() + 2)
+
+
+# ── QA hooks (tests, tools/qa_shot.gd, store capture): see qa_stage.gd ──────
+func qa_reset(seed_value: int) -> void:
+	QaStage.reset(self, seed_value)
+
+
+func qa_play_moves(n: int) -> void:
+	QaStage.play(self, n)
+
+
+func qa_mode(what: String) -> void:
+	QaStage.enter(self, what)

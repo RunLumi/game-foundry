@@ -20,7 +20,7 @@ jobs:
       GODOT: godot
     steps:
       - uses: actions/checkout@v4
-      - run: python3 games/box-forecast/tests/check_content.py
+      - run: python3 games/box-forecast/tools/boards/check_boards.py
       - name: Install pinned Godot
         run: |
           set -euo pipefail

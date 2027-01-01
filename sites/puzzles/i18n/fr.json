@@ -1354,6 +1354,14 @@
   "game.pumpkin-cellar.blurb": {
    "en": "A free, offline box-pushing puzzle.",
    "text": "Un casse-tête de caisses à pousser gratuit, jouable hors ligne."
+  },
+  "game.box-forecast.type": {
+   "en": "Shut the Box dice game",
+   "text": "Jeu de dés Fermez la boîte"
+  },
+  "game.box-forecast.blurb": {
+   "en": "A free, offline version of the dice game Shut the Box.",
+   "text": "Une version gratuite et hors ligne du jeu de dés Fermez la boîte (Shut the Box)."
   }
  }
 }

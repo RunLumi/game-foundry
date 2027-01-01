@@ -1321,6 +1321,14 @@
   "game.pumpkin-cellar.blurb": {
    "en": "A free, offline box-pushing puzzle.",
    "text": "एक मुफ़्त, ऑफ़लाइन बक्सा धकेलने वाली पहेली।"
+  },
+  "game.box-forecast.type": {
+   "en": "Shut the Box dice game",
+   "text": "Shut the Box पासे का खेल"
+  },
+  "game.box-forecast.blurb": {
+   "en": "A free, offline version of the dice game Shut the Box.",
+   "text": "पासे के खेल Shut the Box का मुफ़्त, ऑफ़लाइन संस्करण।"
   }
  }
 }

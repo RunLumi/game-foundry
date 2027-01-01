@@ -1353,6 +1353,14 @@
   "game.pumpkin-cellar.blurb": {
    "en": "A free, offline box-pushing puzzle.",
    "text": "Un rompecabezas de empujar cajas gratis y sin conexión."
+  },
+  "game.box-forecast.type": {
+   "en": "Shut the Box dice game",
+   "text": "Juego de dados Shut the Box"
+  },
+  "game.box-forecast.blurb": {
+   "en": "A free, offline version of the dice game Shut the Box.",
+   "text": "Una versión gratuita y sin conexión del juego de dados Shut the Box."
   }
  }
 }

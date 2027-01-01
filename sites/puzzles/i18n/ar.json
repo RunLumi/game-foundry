@@ -1321,6 +1321,14 @@
   "game.pumpkin-cellar.blurb": {
    "en": "A free, offline box-pushing puzzle.",
    "text": "أحجية دفع صناديق مجانية تعمل دون اتصال."
+  },
+  "game.box-forecast.type": {
+   "en": "Shut the Box dice game",
+   "text": "لعبة النرد Shut the Box"
+  },
+  "game.box-forecast.blurb": {
+   "en": "A free, offline version of the dice game Shut the Box.",
+   "text": "نسخة مجانية تعمل دون اتصال من لعبة النرد Shut the Box."
   }
  }
 }
