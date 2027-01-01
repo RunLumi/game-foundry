@@ -15,7 +15,7 @@ def paint(p: dict) -> str:
     out = here / (p["id"] + ".png")
     if out.exists():
         return "exists " + p["id"]
-    refs = ",".join(str((here / r).resolve()) for r in data["references"])
+    refs = ",".join(str((here / r).resolve()) for r in data["references"] + ([p["from"]] if "from" in p else []))
     msg = ("Use your built-in image_gen tool (imagegen skill, built-in mode, not the CLI) to create ONE picture, "
            f"{p['size']}, with the attached pictures as style reference only, then copy the final PNG to {out} and reply with only that path. "
            f"Do not modify any other file.\n\n{p['brief']}\nRules: {data['rules']}")
@@ -25,7 +25,7 @@ def paint(p: dict) -> str:
 
 
 with cf.ThreadPoolExecutor(3) as ex:
-    for f in cf.as_completed([ex.submit(paint, p) for p in data["images"] if not want or p["id"] in want]):
+    for f in cf.as_completed([ex.submit(paint, p) for p in data["images"] + data.get("refined", []) if not want or p["id"] in want]):
         try:
             print(f.result(), flush=True)
         except Exception as e:

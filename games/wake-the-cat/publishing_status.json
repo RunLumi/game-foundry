@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "build": "1",
   "commit": "bef24b516a0d3eb0be9eac342153adfc76e0b69c",
-  "stage": "built",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-01T05:25:00+07:00",
+  "updated_at": "2027-01-01T06:52:00+07:00",
   "stores": {
     "app_store": {
-      "status": "uploaded",
+      "status": "submitted",
       "published": false,
       "store_id": "6854855551",
-      "reason_code": "gate_failed",
-      "reason": "Build 1 from bef24b516 (CI 8 of 8) uploaded at 05:19; text in 38 locales, eight pictures and App Privacy are in place. Not submitted: both App Store banners are missing, and the owner's rule makes them a gate. Codex image generation answered: \"Your workspace is out of credits.\"",
-      "next_action": "Make both banners with Codex when it has credits, then submit build 1.",
+      "reason_code": null,
+      "reason": "Not live yet: waiting for App Review. Build 1 from bef24b516 (CI 8 of 8), submitted at 06:46, submission acc98c6f-1baa-4a22-90c6-b6fe2de6723c. Read back WAITING_FOR_REVIEW for the version and both banners, automatic release.",
+      "next_action": "Read Apple's answer.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-01T05:19:00+07:00"
+      "checked_at": "2027-01-01T06:46:50+07:00"
     },
     "google_play": {
       "status": "not_started",
