@@ -1,33 +1,39 @@
 {
   "schema_version": 1,
   "game_slug": "numberlink-paths",
-  "source_commit": "5dc8efa8",
-  "source_note": "Listing master drafted from the current build's README, design notes and scripts; describes only implemented behavior.",
+  "source_commit": "pending",
+  "source_note": "Describes only behavior in version 1.1.0 (11).",
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Numberlink Paths",
-    "subtitle": "Connect matching pairs",
-    "description": "Join each numbered pair of endpoints with one route along the squares of a 4×4–7×7 grid. Routes may not cross, branch or touch themselves, and together they must cover every square.\n\nChoose a numbered pen chip, then tap squares to paint them with that pen. Tapping a square painted with the same pen clears it. Fixed endpoints are marked with circles, and each route has its own number and colour.\n\n110 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "flow,connect,pairs,routes,line,logic,numbers,grid,puzzle,path",
-    "release_notes": "Long labels wrap instead of being cut off. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default.",
+    "name": "Numberlink Paths: Connect Dots",
+    "subtitle": "No Ads, Without Crossing",
+    "description": "Connect the dots without crossing. Put your finger on a number and draw a track to its twin. When every number is joined and every square has a track, all the trams in town start to run.\n\n660 BOARDS, NO TWO THE SAME\n• Easy, Medium, Hard and Expert, from 5x5 to 8x10\n• Every one of the 550 new boards has exactly one answer\n• Each book is harder than the one before, measured board by board\n• Not one board comes back turned round or mirrored\n• Every board is open from the start. Go straight to Expert if you like\n\nHINTS THAT EXPLAIN\n• The light bulb shows the next square, and in the four new books it always says why. Press again and it draws the track\n• Squares that will not work are crossed out\n• Gone wrong? The hint shows where, and takes you back to there\n\nEASY ON THE HAND\n• Draw from either end, or from both\n• Slide back to shorten a track. Draw over another track by mistake, slide back, and it is whole again\n• Undo takes back a whole stroke. Even starting again can be undone\n• Tap instead of drawing, if you prefer\n• Every line has a number as well as a color. High contrast repeats the numbers along the track\n\nA NEW BOARD EVERY DAY\n• Easy on Monday, Expert on Sunday\n\nLarger text, High contrast, Reduce motion, and switches for sound and vibration.\n\nNo timer, no lives, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "flow,line,puzzle,color,logic,brain,number,tram,track,draw,link,offline,wifi,relax,teaser,adult,game",
+    "release_notes": "• Draw with your finger: put it on a number and draw a track to its twin.\n• New look: every board is a small town, and its trams run when you are done.\n• 550 new boards, 660 in all: Easy, Medium, Hard and Expert, up to 8x10.\n• A new board for every day.\n• Hints now show where to go and say why.\n• Every board is open from the start. What you had done stays done.\n• The game now speaks 75 languages.",
     "support_url": "https://runlumi.app/games/numberlink-paths/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/"
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "promotional_text": "Draw tram lines from number to number without crossing. 660 different boards, hints that tell you why, and a new board every day. No timer, no ads.",
+    "review_items": {
+      "purpose": "Numberlink Paths is an original, offline number-joining logic puzzle for adults. Every board is a small town seen from above; the player draws a tram line between each pair of numbered stops so that no lines cross and every square has a track. 660 boards in five books and 371 boards for the days, all different; each new one has exactly one solution. What sets it apart: lines grow from both ends, hints that give the reason for the next square and cross out what will not work, a track that was drawn over by mistake is whole again when the finger slides back, and trams that run when the town is finished. No ads, purchases or timers.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready. Put a finger on a number and draw to the same number, or tap squares in a straight line. The light bulb gives a hint and its reason, ? explains every sign. The name of the board at the top opens the books. The menu has Today's board, settings and 75 languages. Progress is saved on the device only.",
+      "material": "not applicable. All boards and art are original to this app; joining numbers on a grid is a generic puzzle type."
+    }
   },
   "google_play": {
-    "title": "Numberlink Paths",
-    "short_description": "Join each numbered pair with a route that fills the whole grid.",
-    "full_description": "Join each numbered pair of endpoints with one route along the squares of a 4×4–7×7 grid. Routes may not cross, branch or touch themselves, and together they must cover every square.\n\nChoose a numbered pen chip, then tap squares to paint them with that pen. Tapping a square painted with the same pen clears it. Fixed endpoints are marked with circles, and each route has its own number and colour.\n\n110 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Numberlink Paths: Connect Dots",
+    "short_description": "Connect the dots without crossing and fill every square. 660 boards, no ads.",
+    "full_description": "Connect the dots without crossing. Put your finger on a number and draw a track to its twin. When every number is joined and every square has a track, all the trams in town start to run.\n\n660 BOARDS, NO TWO THE SAME\n• Easy, Medium, Hard and Expert, from 5x5 to 8x10\n• Every one of the 550 new boards has exactly one answer\n• Each book is harder than the one before, measured board by board\n• Not one board comes back turned round or mirrored\n• Every board is open from the start. Go straight to Expert if you like\n\nHINTS THAT EXPLAIN\n• The light bulb shows the next square, and in the four new books it always says why. Press again and it draws the track\n• Squares that will not work are crossed out\n• Gone wrong? The hint shows where, and takes you back to there\n\nEASY ON THE HAND\n• Draw from either end, or from both\n• Slide back to shorten a track. Draw over another track by mistake, slide back, and it is whole again\n• Undo takes back a whole stroke. Even starting again can be undone\n• Tap instead of drawing, if you prefer\n• Every line has a number as well as a color. High contrast repeats the numbers along the track\n\nA NEW BOARD EVERY DAY\n• Easy on Monday, Expert on Sunday\n\nLarger text, High contrast, Reduce motion, and switches for sound and vibration.\n\nNo timer, no lives, no coins, no purchases.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/numberlink-paths/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "Long labels wrap instead of being cut off. Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
+    "release_notes": "• Draw with your finger: put it on a number and draw a track to its twin.\n• New look: every board is a small town, and its trams run when you are done.\n• 550 new boards, 660 in all: Easy, Medium, Hard and Expert, up to 8x10.\n• A new board for every day.\n• Hints now show where to go and say why.\n• Every board is open from the start. What you had done stays done.\n• The game now speaks 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.numberlinkpaths",
     "package_id": "com.streamentry.numberlinkpaths",
-    "version_name": "1.0.3",
-    "version_code": 10,
+    "version_name": "1.1.0",
+    "version_code": 11,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",
