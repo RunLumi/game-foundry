@@ -20,8 +20,12 @@ static func stage(h, i: int, right: int) -> void:
 		d[k] = h.data[k]
 	for street in Houses.STREETS.size():
 		for k in [24, 15, 9, 6, 3, 1][street]:
-			d["done"][str(street * Houses.EACH + k)] = Save.ALONE if k % 4 == 1 else Save.HELPED if k % 7 == 5 else Save.FEWEST
+			var n := str(street * Houses.EACH + k)
+			d["done"][n] = Save.ALONE if k % 4 == 1 else Save.HELPED if k % 7 == 5 else Save.FEWEST
+			var one: Dictionary = Houses.all()[street * Houses.EACH + k]
+			d["boards"][n] = [Lights.shortest(one["front"], one["start"]), int(one["par"]) + (2 if d["done"][n] == Save.ALONE else 0)]
 	d["done"].erase(str(i))
+	d["boards"].erase(str(i))
 	d["finished"] = d["done"].size()
 	d["house"] = i
 	h._adopt(d)
@@ -101,6 +105,15 @@ static func _state(h, mode: String) -> void:
 			stage(h, 0, 99)
 		"houses":
 			h.pages.open_houses()
+		"street3", "street4", "street5", "street6":  # the row, scrolled to one street
+			h.pages.open_houses()
+			for _k in 4:
+				await h.get_tree().process_frame
+			var head: Control = h.page_layer.find_child("Street_%d" % (mode.right(1).to_int() - 1), true, false)
+			var sc: Node = head.get_parent()
+			while not sc is ScrollContainer:
+				sc = sc.get_parent()
+			sc.scroll_vertical = int(head.position.y)
 		"menu":
 			h.pages.open_menu()
 		"help":

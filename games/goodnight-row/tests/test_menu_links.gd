@@ -10,6 +10,7 @@ extends SceneTree
 const Save = preload("res://scripts/save.gd")
 const Palette = preload("res://scripts/palette.gd")
 const Houses = preload("res://scripts/houses.gd")
+const Lights = preload("res://scripts/lights.gd")
 const Words = preload("res://scripts/words.gd")
 const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
@@ -175,6 +176,10 @@ func test_houses(scene: Node) -> void:
 		expect(not b.disabled and b.size.x >= 44.0 and b.size.y >= 44.0, "house %d can be opened, with a target of 44 pt (%.0f x %.0f)" % [i, b.size.x, b.size.y])
 		expect(b.accessibility_name == "%s %d, %s" % [Houses.STREETS[Houses.street_of(i)], Houses.number(i), Words.standing(how)], "house %d is named for a screen reader: %s" % [i, b.accessibility_name])
 		expect(b.mask == Houses.all()[i]["mask"] and b.how == how and b.number == Houses.number(i), "house %d is drawn with its own outline and how it stands" % i)
+		var kept: Array = scene.data["boards"].get(str(i), [0, 0])
+		var now: int = Lights.lights(Houses.all()[i]["front"], Houses.all()[i]["start"], int(kept[0]))
+		expect(b.index == i and b.lit == now, "house %d stands in the street with the windows lit that are lit now" % i)
+		expect((how > 0) == (b.lit == 0), "house %d: dark when it sleeps and only then" % i)
 		here += 1 if b.here else 0
 		expect(b.here == (i == was), "house %d is %smarked as the open one" % [i, "" if i == was else "not "])
 	expect(here == 1 and asleep > 10, "one house is the open one; some are asleep (%d)" % asleep)

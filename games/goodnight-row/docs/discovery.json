@@ -3,7 +3,7 @@
   "game_slug": "goodnight-row",
   "stage": "draft",
   "player_job": "Play a few minutes of the lights out puzzle on a phone, offline, and know whether a board was done well, without an advertisement or a paywall after ten boards.",
-  "distinctness": "Not shown to players. Our only game in which a press switches the neighbours; Akari Evening places lamps under number clues and Kuromasu Windows is about sight lines. The board is a house front that is usually not a square. Screens, pages, board and list were written for it and are laid out differently from Wake the Cat, Half Turn and Still House, but it shares the kits (display, feedback, telemetry, review, languages) with them. Many apps for this search phrase exist already. Apple rejected some of our games under 4.3(a). No independent review of likeness has been made.",
+  "distinctness": "Not shown to players. Our only game in which a press switches the neighbours; Akari Evening places lamps under number clues and Kuromasu Windows is about sight lines. The board is a house front that is usually not a square. Screens, pages, board and list were written for it and are laid out differently from Wake the Cat, Half Turn and Still House, but it shares the kits (display, feedback, telemetry, review, languages) with them. Many apps for this search phrase exist already. Apple rejected some of our games under 4.3(a). Two independent reviews measured likeness to our three newest games by identical script lines (44 % and, by another method, 58 %); see DESIGN.md.",
   "stop_test": "If 30 days after going live on a store the listing has fewer than 30 first downloads, do not expand it.",
   "intents": [
     {
@@ -22,7 +22,7 @@
         "value": null,
         "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; prices inside the apps not checked; Google Play not observed",
         "competitor_audit": "Nine rivals, by their listing text only (nothing installed). The first five were chosen before building: Lights Off (38 ratings at 4.5), Lights Out - Game (7 at 4.1), Lights Out Puzzle - Lumio (0), Cross Flip (0), Grid Nite (1 at 5). The independent review found four more that the brief had missed: Lights Out Infinity (0 ratings; a solver-proven minimum on every level, a hint on an optimal path, 300 levels with hexagon boards, grids to 10 by 10, a daily board), Lights Out Arcade (1 rating; 44 languages), Dusk Grid (0; a dusk look, undo and hints without limit, a par) and Lumen (0; a minimum for every board, a daily puzzle). Only Lights Off has public reviews: 40 read (2009 to 2023), 12 with one to three stars; they repeat taps on the wrong button (5), ten levels and then a paid version (1), no hint (1), levels that run out (2). One app, mostly old: no recurring complaint about today's rivals was observed.",
-        "gap": "Not shown to be better than the strongest rival. Lights Out Infinity already offers an exact minimum, a hint from an optimal path, more boards (300, and hexagons), larger grids, a daily board and an iPad layout; Lights Out Arcade lists 44 languages. What no rival's listing shows, by the nine listings: house outlines instead of a full grid, a pot on every pressed window, and every board open from the start together with no ads or purchases. These are untested hypotheses; nobody has played the game."
+        "gap": "Visible in a listing and in none of the nine rivals' listings and pictures (read again on 2027-01-02): the list of boards is a street of houses that goes to sleep as the player finishes them, six streets each built its own way, and house outlines instead of a full grid. Still behind Lights Out Infinity in number of boards (300, and hexagons), larger grids, a daily board and themes; its listing also claims an exact minimum and a hint from an optimal path. Nobody has played the game: that players prefer the street is an untested hypothesis."
       },
       "metadata_file": "games/goodnight-row/docs/store/en-US.json",
       "native_review": {
@@ -72,6 +72,11 @@
       "claim": "Plays offline",
       "build_evidence": "no network use except the optional usage statistics",
       "test_evidence": "not tested in airplane mode on a device"
+    },
+    {
+      "claim": "The list of houses is the street itself: six streets, each built its own way, every window as it was left",
+      "build_evidence": "scripts/facade.gd; scripts/palette.gd DAY_STREETS, DUSK_STREETS; scripts/street_page.gd; scripts/house_thumb.gd",
+      "test_evidence": "tests/test_menu_links.gd; tests/test_looks.gd; tests/test_lights.gd"
     }
   ],
   "web": {

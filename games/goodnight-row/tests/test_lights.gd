@@ -9,6 +9,7 @@ extends SceneTree
 
 const Lights = preload("res://scripts/lights.gd")
 const Houses = preload("res://scripts/houses.gd")
+const Facade = preload("res://scripts/facade.gd")
 
 ## Every set of windows is tried up to this many windows (65,536 sets).
 const BRUTE_MOST := 16
@@ -140,6 +141,18 @@ func the_row() -> void:
 		expect(start > 0 and start < 1 << int(f["n"]), "house %d has a light on, and only in windows" % i)
 		expect(Lights.bits_of(f, str(raw["houses"][i]["l"])) == start and Lights.count(start) == str(raw["houses"][i]["l"]).count("1"), "house %d: no light is written where no window is" % i)
 		expect(int(house["par"]) >= 1 and int(house["par"]) <= int(f["n"]), "house %d: the fewest presses are a number of windows (%d)" % [i, house["par"]])
+	# The streets are not one front with other lights: this many different fronts stand in each, and in the whole row.
+	var fronts := {}
+	var rooflines := {}
+	for s in 6:
+		var mine := {}
+		for k in Houses.EACH:
+			var house: Dictionary = all[s * Houses.EACH + k]
+			mine[house["mask"]] = true
+			fronts[house["mask"]] = true
+			rooflines["%s of %d" % [Facade.tops_of(house["front"]), house["front"]["h"]]] = true
+		expect(mine.size() >= 28, "%s has %d different fronts, need 28" % [Houses.STREETS[s], mine.size()])
+	expect(fronts.size() == 178 and rooflines.size() == 52, "178 different fronts on 52 rooflines, as the store text and DESIGN.md say (%d, %d)" % [fronts.size(), rooflines.size()])
 	for s in 6:
 		var seen := {}
 		for k in Houses.EACH:

@@ -360,6 +360,7 @@ func along_the_row() -> void:
 		app.data["done"][str(i)] = Save.ALONE
 	for i in [3, 8, 9]:
 		app.data["done"].erase(str(i))
+		app.data["boards"].erase(str(i))
 	app.render()
 	expect(app.next_house() == 8 and app.next_btn.text == "Next house", "the next house that is still lit, past the ones that sleep (%d)" % app.next_house())
 	app.data["done"]["8"] = Save.HELPED
@@ -425,6 +426,7 @@ func coming_back() -> void:
 	await _open()
 	expect(app.index == 40 and app.presses == 3 and app.data["boards"].has("100"), "the restored game was saved")
 	# Leaving the app saves without a press.
+	app.data["boards"].erase("20")  # as it first stood
 	app.open_house(20)
 	app.on_hint()
 	app.on_hint()
@@ -443,6 +445,7 @@ func asleep_when_reopened() -> void:
 	_press_the_way()
 	var par := int(app.house["par"])
 	expect(app.solved and app.last_grade == Save.FEWEST, "house 40 done in the fewest presses")
+	app.data["boards"].erase("41")  # as it first stood
 	app.open_house(41)
 	expect(not app.solved and app.house_view.moon == 0.0 and not app.next_btn.visible, "the next one is awake")
 	app.open_house(40)
@@ -497,6 +500,20 @@ func the_row_shows_today() -> void:
 	app.pages.open_houses()
 	var thumb = app.page_layer.find_child("House_40", true, false)
 	expect(thumb != null and thumb.how == 0 and thumb.accessibility_name.ends_with(Words.standing(0)), "a house started again is drawn lit and read as lit")
+	expect(thumb != null and thumb.lit == Lights.lights(Houses.all()[40]["front"], Houses.all()[40]["start"], 1), "with exactly the windows that are lit")
+	# started again and not touched since: nothing is saved for it, and it must still be drawn as it stands
+	app.pages.close()
+	QaStage.stage(app, 40, 99)
+	app.on_again()
+	app.open_house(41)
+	app.pages.open_houses()
+	thumb = app.page_layer.find_child("House_40", true, false)
+	expect(thumb != null and thumb.lit == Houses.all()[40]["start"] and thumb.how == 0 and thumb.accessibility_name.ends_with(Words.standing(0)), "a house started again and left alone is lit too")
+	var head = app.page_layer.find_child("Street_1", true, false)
+	var dark := 0
+	for k in 30:
+		dark += 1 if app.page_layer.find_child("House_%d" % (30 + k), true, false).lit == 0 else 0
+	expect(head != null and head.text.ends_with(" %d / 30" % dark), "the count over a street is the number of dark houses in it (%d): %s" % [dark, head.text])
 	var other = app.page_layer.find_child("House_5", true, false)
 	expect(other != null and other.how == int(app.data["done"]["5"]), "a sleeping house keeps its mark")
 	app.pages.close()

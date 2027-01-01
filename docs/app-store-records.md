@@ -55,6 +55,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `gateless-gate`          | Gateless Gate: Koan Rooms      | `com.streamentry.gatelessgate`       | 6842235626 | `gateless-gate`                  |
 | `gin-rummy-table`        | Gin Rummy Table: No Ads        | `com.streamentry.ginrummytable`      | 6846735723 | `gin-rummy-table`                |
 | `good-eye`               | Good Eye: Split the Shape      | `com.streamentry.goodeye`            | 6840299682 | `streamentry-good-eye`           |
+| `goodnight-row`          | Goodnight Row: Lights Out      | `com.streamentry.goodnightrow`       | 6855176633 | `goodnight-row`                  |
 | `hanafuda-garden`        | Hanafuda Garden                | `com.streamentry.hanafudagarden`     | 6841286913 | `hanafuda-garden`                |
 | `hearts-table`           | Hearts Table: Offline          | `com.streamentry.heartstable`        | 6846689784 | `hearts-table`                   |
 | `heat-run` (new)         | Heat Run: Caper Merge Puzzle   | `com.streamentry.heatrun`            | 6854801530 | `heat-run`                       |

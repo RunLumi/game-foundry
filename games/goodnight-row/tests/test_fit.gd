@@ -53,7 +53,7 @@ func run() -> void:
 	for i in Houses.count():
 		if int(Houses.all()[i]["front"]["n"]) > int(Houses.all()[most]["front"]["n"]):
 			most = i
-	expect(int(Houses.all()[most]["front"]["n"]) == 39 and int(Houses.all()[most]["front"]["h"]) == 7, "house %d has the most windows of all (%d)" % [most, Houses.all()[most]["front"]["n"]])
+	expect(int(Houses.all()[most]["front"]["n"]) == 42 and int(Houses.all()[most]["front"]["h"]) == 7, "house %d has the most windows of all (%d)" % [most, Houses.all()[most]["front"]["n"]])
 	var states: Array = STATES + [[most, 0], [most, 99]]
 	for large in [false, true]:
 		Display.set_large_text(large)
@@ -100,7 +100,7 @@ func _check(size: Vector2i, house: int, large: bool, what: String = "") -> void:
 		var hv = app.house_view
 		var m: Rect2 = hv.moon_rect()
 		var w := int(hv.front["w"])
-		var roof: float = hv.origin.y + float(hv._tops[w - 1]) * hv.cell - hv.cell * 0.54
+		var roof: float = hv.origin.y + float(hv.facade.tops[w - 1]) * hv.cell - hv.cell * 0.54
 		expect(m.position.y >= 0.0 and m.end.x <= hv.size.x and m.position.x >= 0.0, "%s: the moon is inside the picture (%s)" % [label, str(m)])
 		expect(m.end.y <= roof + 0.5, "%s: the moon is above the roof (%.1f against %.1f)" % [label, m.end.y, roof])
 		expect(m.size.x >= 16.0, "%s: the moon is at least 16 across (%.1f)" % [label, m.size.x])

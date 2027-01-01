@@ -35,6 +35,10 @@ def profiles(w, h):
     out = [[0] * w]
     if w >= 4:
         out.append([1] + [0] * (w - 2) + [1])  # a gable
+    if w == 3:  # a small front has few outlines: every one with a column of its own height counts
+        out += [[1, 0, 1], [1, 0, 0], [0, 0, 1], [1, 1, 0], [0, 1, 1], [0, 1, 0], [2, 1, 0], [0, 1, 2], [1, 0, 2], [2, 0, 1]]
+    if w == 4:
+        out += [[1, 0, 0, 0], [0, 0, 0, 1], [0, 1, 1, 0], [2, 1, 0, 0], [0, 0, 1, 2]]
     half = w // 2
     out.append([0] * half + [1] * (w - half))  # a tower on the left
     out.append([1] * (w - half) + [0] * half)  # a tower on the right
@@ -56,7 +60,7 @@ def shape(rng, w, h):
     drop = rng.choice(profiles(w, h))
     cells = {(x, y) for x in range(w) for y in range(h) if y >= drop[x]}
     if rng.random() < 0.7:
-        x = rng.choice([w // 2, (w - 1) // 2] if w > 3 else [1])
+        x = rng.choice([w // 2, (w - 1) // 2] if w > 3 else [0, 1, 1, 2])
         cells.discard((x, h - 1))
         if w >= 6 and rng.random() < 0.5:
             cells.discard((x + 1 if x + 1 < w - 1 else x - 1, h - 1))
@@ -169,6 +173,7 @@ def make():
     houses = []
     for si, (name, w, h, lo, hi) in enumerate(STREETS):
         seen = set()
+        fronts = {}  # how often each front stands in this street
         for k in range(EACH):
             want = lo + round((hi - lo) * k / (EACH - 1))
             for _try in range(20000):
@@ -176,6 +181,9 @@ def make():
                     cells = {(x, y) for x in range(w) for y in range(h)}  # the first three: a plain front
                 else:
                     cells = shape(rng, w, h)
+                # a front may come back only when this street has run out of new ones
+                if fronts.get(rows_of(cells, w, h), 0) > _try // 4000 and not (si == 0 and k < 3):
+                    continue
                 if len(cells) < max(6, want + 2) or not connected(cells):
                     continue
                 front = Front(cells)
@@ -194,6 +202,7 @@ def make():
                 if key in seen:
                     continue
                 seen.add(key)
+                fronts[key[0]] = fronts.get(key[0], 0) + 1
                 houses.append({"m": rows_of(cells, w, h), "l": rows_of(cells, w, h, state, front), "p": want})
                 break
             else:

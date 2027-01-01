@@ -50,6 +50,10 @@
       "a": "No. All 180 houses are open from the start. The street sign at the top opens the list."
     },
     {
+      "q": "What does the list of houses look like?",
+      "a": "Like the streets. All thirty houses of a street stand side by side, every window lit or dark as you left it. Each of the six streets is built its own way: thatch and timber, mill roofs, stone gables, striped awnings, painted boards, or brick with pale bands and a station clock."
+    },
+    {
       "q": "How does the hint work?",
       "a": "It frames a window that belongs to a shortest way to darkness and says how many presses are still needed. Ask again and it presses that window. When a shortest way means taking one of your presses back, it points at that window first. Hints are free and have no limit."
     },
@@ -90,6 +94,10 @@
     {
       "claim": "offline, no ads, 36 languages as machine drafts",
       "file": "games/goodnight-row/README.md"
+    },
+    {
+      "claim": "six ways of building, the streets with every window as it was left",
+      "file": "games/goodnight-row/scripts/facade.gd"
     }
   ]
 }

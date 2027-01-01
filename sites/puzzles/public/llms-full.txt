@@ -1234,6 +1234,20 @@ What do the marks on the board mean? A filled square belongs to the picture. A c
 
 How many clue lines does a board have? A 5×5 board has 10 clue lines, five rows and five columns, and a 6×6 board has 12. The status line counts how many of them match, for example n/10 clue lines match on a 5×5 board.
 
+Features:
+- Small, Medium and Large, from 5x5 to 15x15
+- Six murals of 30x40 squares. You paint each one panel by panel, twelve panels in all, and watch it grow
+- Every picture has exactly one answer. You never have to guess
+- Everything is open from the start
+- Each day brings a new painted tile for your wall, large ones at the weekend
+- Missed a day? Earlier days stay open
+- Close-up makes the squares as wide as a fingertip. A small view of the whole picture shows where you are
+- Draw with your finger to paint several squares at once. The line counts them for you
+- Numbers are ticked off when they are done
+- Undo takes back a whole stroke. Even starting again can be undone
+- The light bulb shows a row or column, the squares in it, and why they are certain. Press again and it makes the step for you
+- Made a mistake? The hint shows where
+
 Tips:
 - Start with the lines whose clues fill most of their length. A clue of 4 in a 5-square line leaves only one square free, so the squares that overlap are already known.
 - When a clue's blocks and gaps use up the whole line, every square in it is decided. Fill it in, then check the lines that cross it.
@@ -1787,6 +1801,7 @@ What counts as done in the fewest presses? Every press is counted, also one you 
 
 Features:
 - Houses, not squares. A front can have a tower, a gable, a door or a bricked-up window, and every gap changes what a press does. Five by five is only one of many shapes.
+- The list of houses is the street itself. Six streets, each built its own way: thatched cottages, mill roofs, stone gables, striped awnings, painted boards, a station clock. Every window stands there as you left it, so you watch a whole street go to sleep.
 - The fewest presses are known. The game works them out exactly for every house and shows them beside your own count. A house done in the fewest presses gets a moon.
 - Flower pots keep your place. A pot stands on every window you have pressed, because in this puzzle a second press takes the first one back. You see at a glance what you have done.
 - A hint from a shortest way. It points at a window that a shortest way to darkness needs and says how many presses are still needed. Ask again and it presses the window for you. When a shortest way means taking one of your presses back, it points at that window. Hints are free and there is no limit.
@@ -1805,6 +1820,7 @@ Questions:
 - Does Goodnight Row collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Goodnight Row has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Goodnight Row? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
 - Do I have to finish the first street before the next? No. All 180 houses are open from the start. The street sign at the top opens the list.
+- What does the list of houses look like? Like the streets. All thirty houses of a street stand side by side, every window lit or dark as you left it. Each of the six streets is built its own way: thatch and timber, mill roofs, stone gables, striped awnings, painted boards, or brick with pale bands and a station clock.
 - How does the hint work? It frames a window that belongs to a shortest way to darkness and says how many presses are still needed. Ask again and it presses that window. When a shortest way means taking one of your presses back, it points at that window first. Hints are free and have no limit.
 - Can the hint show why that window? No. The reason cannot be seen on the house; the hint only states that the window belongs to a shortest way.
 - Are there ads or purchases? No.

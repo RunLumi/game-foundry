@@ -5,6 +5,9 @@ extends Control
 
 const Lights = preload("res://scripts/lights.gd")
 const Look = preload("res://scripts/kit/skin.gd")
+const Facade = preload("res://scripts/facade.gd")
+const Houses = preload("res://scripts/houses.gd")
+const Palette = preload("res://scripts/palette.gd")
 
 signal pressed_at(i: int)
 
@@ -29,7 +32,7 @@ var origin := Vector2.ZERO
 var moon := 0.0  # 0..1, comes out when the house sleeps
 var _was := 0
 var _t := 1.0
-var _tops: Array = []
+var facade := Facade.new()
 var _box := StyleBoxFlat.new()
 
 
@@ -47,13 +50,9 @@ func open(house: Dictionary, i: int) -> void:
 	index = i
 	held = -1
 	_t = 1.0
-	_tops.clear()
-	for x in int(front["w"]):
-		var top := int(front["h"])
-		for c in front["cells"]:
-			if c.x == x:
-				top = mini(top, c.y)
-		_tops.append(top)
+	facade.c = self
+	facade.set_house(front, i, Houses.street_of(i))
+	facade.pal = Palette.of_street(pal, Houses.street_of(i), i)
 	var clear := StyleBoxEmpty.new()
 	for k in int(front["n"]):
 		var b := Button.new()
@@ -127,41 +126,19 @@ func _rr(r: Rect2, fill: Color, radius: float) -> void:
 func _draw() -> void:
 	if front.is_empty() or pal.is_empty():
 		return
-	var w := int(front["w"])
-	var h := int(front["h"])
-	var base := origin.y + h * cell + cell * 0.1
+	facade.cell = cell
+	facade.origin = origin
+	var base := facade.base()
 	_neighbours(base)
-	var pad := cell * 0.15
-	# walls, column by column
-	for x in w:
-		var left := origin.x + x * cell - (pad if x == 0 else 0.0)
-		var right := origin.x + (x + 1) * cell + (pad if x == w - 1 else 0.0)
-		var top: float = origin.y + float(_tops[x]) * cell - cell * 0.12
-		draw_rect(Rect2(left, top, right - left, base - top), pal["wall"])
-	_bricks(w, h, base)
-	# roofs: one over every run of columns of the same height
-	var x0 := 0
-	while x0 < w:
-		var x1 := x0
-		while x1 + 1 < w and _tops[x1 + 1] == _tops[x0]:
-			x1 += 1
-		_roof(x0, x1, w)
-		x0 = x1 + 1
-	# what stands in each square
-	var numbered := false
-	for y in h:
-		for x in w:
-			if y < int(_tops[x]):
-				continue
-			var r := Rect2(origin + Vector2(x, y) * cell, Vector2(cell, cell))
-			var at := Vector2i(x, y)
-			if front["at"].has(at):
-				_window(r, int(front["at"][at]))
-			elif y == h - 1:
-				_door(r, not numbered)
-				numbered = true
-			else:
-				_blind(r)
+	facade.walls()
+	facade.roofs()
+	for blank in facade.blanks(front):
+		if blank[1]:
+			_door(facade.square(blank[0]), blank[2])
+		else:
+			_blind(facade.square(blank[0]))
+	for k in int(front["n"]):
+		_window(facade.square(front["cells"][k]), k)
 	if moon > 0.0:
 		_moon()
 	draw_rect(Rect2(0, base, size.x, size.y - base), pal["ground"])
@@ -196,7 +173,7 @@ func _neighbours(base: float) -> void:
 ## Where the moon stands when it is out: over the right-hand edge of the house, clear of the roof below it.
 func moon_rect() -> Rect2:
 	var w := int(front["w"])
-	var roof: float = origin.y + float(_tops[w - 1]) * cell - cell * 0.54
+	var roof: float = origin.y + float(facade.tops[w - 1]) * cell - cell * 0.54
 	var r := clampf((roof - 6.0) / 2.0, 8.0, 17.0)
 	var c := Vector2(minf(size.x - r - 8.0, origin.x + w * cell - r), maxf(r + 2.0, roof - r - 4.0))
 	return Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0)
@@ -208,38 +185,7 @@ func _moon() -> void:
 	var c := at.get_center() + Vector2(0, (1.0 - moon) * 10.0)
 	var col: Color = pal["moon"]
 	col.a = moon
-	draw_circle(c, r, col)
-	var sky: Color = pal["sky_top"].lerp(pal["sky_low"], 0.25)
-	sky.a = moon
-	draw_circle(c + Vector2(r * 0.45, -r * 0.3), r * 0.82, sky)
-
-
-func _bricks(w: int, h: int, base: float) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 77 + index * 13
-	var line: Color = pal["wall_line"]
-	for _k in 5 * w:
-		var x := rng.randi_range(0, w - 1)
-		var top: float = origin.y + float(_tops[x]) * cell
-		var y := rng.randf_range(top, base - 6.0)
-		var xx := origin.x + x * cell + rng.randf_range(-0.05, 0.75) * cell
-		draw_line(Vector2(xx, y), Vector2(xx + cell * 0.2, y), line, 2.0)
-	var _unused := h
-
-
-func _roof(x0: int, x1: int, w: int) -> void:
-	var over := cell * 0.24
-	var y: float = origin.y + float(_tops[x0]) * cell - cell * 0.12
-	var l := origin.x + x0 * cell - (over if x0 == 0 else over * 0.4)
-	var r := origin.x + (x1 + 1) * cell + (over if x1 == w - 1 else over * 0.4)
-	var rise := cell * 0.42
-	var slope := minf(cell * 0.55, (r - l) * 0.3)
-	draw_colored_polygon(PackedVector2Array([Vector2(l, y), Vector2(l + slope, y - rise), Vector2(r - slope, y - rise), Vector2(r, y)]), pal["roof"])
-	draw_rect(Rect2(l, y - 2.0, r - l, cell * 0.1), pal["roof"])
-	if (x0 + index) % 2 == 0 and r - l > cell * 1.4:
-		var cx := l + slope + cell * 0.2
-		draw_rect(Rect2(cx, y - rise - cell * 0.22, cell * 0.22, cell * 0.3), pal["roof"])
-		draw_rect(Rect2(cx - 2.0, y - rise - cell * 0.26, cell * 0.22 + 4.0, cell * 0.07), pal["roof"])
+	draw_colored_polygon(Facade.crescent(c, r), col)
 
 
 func _window(r: Rect2, i: int) -> void:
@@ -298,8 +244,8 @@ func _door(r: Rect2, with_number: bool) -> void:
 	var d := Rect2(r.position.x + cell * 0.22, r.position.y + cell * 0.14, cell * 0.56, cell * 0.96)
 	_rr(Rect2(d.position - Vector2(3, 3), d.size + Vector2(6, 3)), pal["frame"], cell * 0.26)
 	draw_rect(Rect2(d.position.x - 3, d.position.y + d.size.y * 0.4, d.size.x + 6, d.size.y * 0.6), pal["frame"])
-	_rr(d, pal["door"], cell * 0.22)
-	draw_rect(Rect2(d.position.x, d.position.y + d.size.y * 0.4, d.size.x, d.size.y * 0.6), pal["door"])
+	_rr(d, facade.pal["door"], cell * 0.22)
+	draw_rect(Rect2(d.position.x, d.position.y + d.size.y * 0.4, d.size.x, d.size.y * 0.6), facade.pal["door"])
 	draw_circle(Vector2(d.end.x - cell * 0.1, d.position.y + d.size.y * 0.58), maxf(2.0, cell * 0.035), pal["lit"])
 	if number_font != null and with_number:
 		var text := str(index % 30 + 1)
@@ -311,7 +257,7 @@ func _door(r: Rect2, with_number: bool) -> void:
 ## A window that was bricked up long ago: wall, with the outline still showing.
 func _blind(r: Rect2) -> void:
 	var f := r.grow(-cell * 0.17)
-	draw_rect(f, pal["wall_line"], false, 2.0)
+	draw_rect(f, facade.blind_line(), false, 2.0)
 	for k in 3:
 		var y := f.position.y + f.size.y * (k + 1) / 4.0
-		draw_line(Vector2(f.position.x, y), Vector2(f.end.x, y), pal["wall_line"], 2.0)
+		draw_line(Vector2(f.position.x, y), Vector2(f.end.x, y), facade.blind_line(), 2.0)
