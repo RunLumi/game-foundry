@@ -54,6 +54,9 @@ static func enter(h, mode: String) -> void:
 		if part in ["day", "dusk"]:
 			h.data["look"] = part
 			h.rebuild()
+		elif part.begins_with("l-"):  # a language, for example "l-de"
+			h.data["lang"] = part.trim_prefix("l-")
+			h.rebuild()
 		elif part == "bigtext":
 			Display.set_large_text(true)
 			h.rebuild()
@@ -74,9 +77,9 @@ static func _state(h, mode: String) -> void:
 			d["look"] = h.data["look"]
 			h._adopt(d)
 		"mid":
-			stage(h, 100, 2)
+			stage(h, 128, 2)
 		"big":  # the most windows there are
-			stage(h, 176, 3)
+			stage(h, 165, 3)
 		"tower":
 			stage(h, 134, 1)
 		"hint":

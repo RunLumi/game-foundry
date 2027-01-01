@@ -17,9 +17,9 @@ const DUSK := {
 	"ground": Color("#161A35"), "kerb": Color("#3B4170"), "panel": Color("#262C54"), "ink": Color("#F6EEDC"),
 	"soft": Color("#BEC3DE"), "main": Color("#F2C24F"), "on_main": Color("#1A1630"), "guide": Color("#5A6090"),
 	"sign": Color("#F6EEDC"), "on_sign": Color("#161A35"), "shade": Color(0.0, 0.0, 0.0, 0.7),
-	"wall": Color("#463D6E"), "wall_line": Color("#332B55"), "roof": Color("#1B1736"), "far": Color("#12163A"),
+	"wall": Color("#463D6E"), "wall_line": Color("#332B55"), "roof": Color("#5B4F8A"), "far": Color("#12163A"),
 	"frame": Color("#0E1028"), "lit": Color("#FFD76A"), "glow": Color("#FFE9A8"), "curtain": Color("#E2703A"),
-	"dark": Color("#141938"), "slat": Color("#2A3060"), "sill": Color("#6A6390"), "door": Color("#1F4B5A"),
+	"dark": Color("#141938"), "slat": Color("#2A3060"), "sill": Color("#9C95C2"), "door": Color("#1F4B5A"),
 	"pot": Color("#D9673A"), "bloom": Color("#FFFFFF"), "ring": Color("#FFFFFF"), "moon": Color("#FFF3C4"),
 }
 const LOOKS := ["auto", "day", "dusk"]

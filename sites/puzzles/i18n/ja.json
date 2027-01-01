@@ -1349,6 +1349,14 @@
   "game.queen-and-cover.blurb": {
    "en": "A free, offline carrom game.",
    "text": "無料・オフラインのキャロムです。"
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "ライツアウト(パズル)"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "家の正面で遊ぶ、無料・オフラインのライツアウトパズルです。"
   }
  }
 }

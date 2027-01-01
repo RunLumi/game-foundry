@@ -139,6 +139,8 @@ func _enter(i: int) -> void:
 	ring = -1
 	last_grade = 0
 	_look()
+	if solved and not data["done"].has(str(index)):  # a backup written by hand: a dark house counts as asleep
+		data["done"][str(index)] = Save.HELPED
 
 
 func _look() -> void:

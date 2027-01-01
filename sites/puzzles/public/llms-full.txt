@@ -1666,6 +1666,54 @@ Questions:
 - How many boards are in Kuromasu Windows? 110 original boards from 4×4 to 7×7, arranged in chapters of ten. Each board unlocks the next once it is solved.
 - What does the Hint button do? The first press shows where to look, and the next press fills in one square. Hints work with Undo, so you can take any move back.
 
+### Goodnight Row (Lights out puzzle)
+
+URL: https://runlumi.app/games/goodnight-row/
+Available: not available to download yet
+
+Goodnight Row is a free, offline lights out puzzle on the fronts of houses. Pressing a window switches it and the windows directly above, below and beside it, and a house is done when every window is dark. The fronts have towers, gables, doors and bricked-up windows, so most are not a plain square. The game works out the fewest presses for each of its 180 houses and shows them beside your own count. No ads, no timer.
+
+How to play:
+1. Press a window. It switches between lit and dark, and so do the windows directly above, below, left and right of it.
+2. Make every window dark. Then the house sleeps and the moon comes out.
+3. Watch the flower pots: one stands on every window you have pressed. Pressing a window again takes the press back.
+4. Compare your presses with the fewest possible, shown under the house. A house done in the fewest presses gets a moon.
+
+What does a press switch at a wall, a door or the roof? Only the windows that are there. A door, a bricked-up window and the sky are not windows, so a press beside them has fewer neighbours.
+
+Does the order of presses matter? No. Pressing a window twice changes nothing and the order never matters, so a house only asks which windows to press.
+
+Can every house be done? Yes. Every start was made by pressing windows of a dark house, and the game's tests solve every house again.
+
+How are the fewest presses found? By a program, exactly: it finds one set of presses that works and compares it with every other set that works.
+
+What counts as done in the fewest presses? Every press is counted, also one you take back by pressing again. Undo takes a press and its count back. A house where the hint pressed a window counts as done with help.
+
+Features:
+- Houses, not squares. A front can have a tower, a gable, a door or a bricked-up window, and every gap changes what a press does. Five by five is only one of many shapes.
+- You always know the fewest presses. The game works them out exactly for every house and shows them beside your own count. A house done in the fewest presses gets a moon.
+- Flower pots keep your place. A pot stands on every window you have pressed, because in this puzzle a second press takes the first one back. You see at a glance what you have done.
+- A hint that is always right. It points at a window from a shortest way to darkness and says how many presses are still needed. Ask again and it presses the window for you. If you pressed a window to no purpose, it points back at that one. Hints are free and there is no limit.
+- Undo, as far back as you like, and start a house again at any time.
+
+Tips:
+- A window with a pot on it is already pressed. Pressing it again only takes that press back.
+- A lit window in a corner has few neighbours, so only a few presses can switch it.
+- When your count passes the fewest possible, undo or start the house again rather than pressing on.
+- The shape matters: the same pattern of lights needs different presses beside a door or under a tower.
+
+Questions:
+- Is Goodnight Row free? Goodnight Row will be free. There are no ads, no in-app purchases and no subscription.
+- Does Goodnight Row work offline? Yes. Goodnight Row plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Goodnight Row on? Goodnight Row is not available to download yet.
+- Does Goodnight Row collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Goodnight Row has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Goodnight Row? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to finish the first street before the next? No. All 180 houses are open from the start. The street sign at the top opens the list.
+- How does the hint work? It frames a window that belongs to a shortest way to darkness and says how many presses are still needed. Ask again and it presses that window. If you pressed a window that no shortest way needs, it points back at that one first. Hints are free and have no limit.
+- Can the hint show why that window? No. The reason cannot be seen on the house; the hint only states that the window belongs to a shortest way.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Numberlink Paths (Numberlink)
 
 URL: https://runlumi.app/games/numberlink-paths/

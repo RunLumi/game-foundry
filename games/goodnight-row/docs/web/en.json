@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "category": "logic-puzzles",
+  "game_type": "Lights out puzzle",
+  "also_called": [
+    "Lights Out",
+    "Light switching puzzle",
+    "All lights off puzzle"
+  ],
+  "seo_title": "Lights Out Puzzle Offline, No Ads | Goodnight Row",
+  "meta_description": "Goodnight Row is a free, offline lights out puzzle on 180 house fronts. The fewest presses are always shown. Free hints, no ads, no timer.",
+  "answer": "Goodnight Row is a free, offline lights out puzzle on the fronts of houses. Pressing a window switches it and the windows directly above, below and beside it, and a house is done when every window is dark. The fronts have towers, gables, doors and bricked-up windows, so most are not a plain square. The game works out the fewest presses for each of its 180 houses and shows them beside your own count. No ads, no timer.",
+  "how_to_play": [
+    "Press a window. It switches between lit and dark, and so do the windows directly above, below, left and right of it.",
+    "Make every window dark. Then the house sleeps and the moon comes out.",
+    "Watch the flower pots: one stands on every window you have pressed. Pressing a window again takes the press back.",
+    "Compare your presses with the fewest possible, shown under the house. A house done in the fewest presses gets a moon."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What does a press switch at a wall, a door or the roof?",
+      "text": "Only the windows that are there. A door, a bricked-up window and the sky are not windows, so a press beside them has fewer neighbours."
+    },
+    {
+      "heading": "Does the order of presses matter?",
+      "text": "No. Pressing a window twice changes nothing and the order never matters, so a house only asks which windows to press."
+    },
+    {
+      "heading": "Can every house be done?",
+      "text": "Yes. Every start was made by pressing windows of a dark house, and the game's tests solve every house again."
+    },
+    {
+      "heading": "How are the fewest presses found?",
+      "text": "By a program, exactly: it finds one set of presses that works and compares it with every other set that works."
+    },
+    {
+      "heading": "What counts as done in the fewest presses?",
+      "text": "Every press is counted, also one you take back by pressing again. Undo takes a press and its count back. A house where the hint pressed a window counts as done with help."
+    }
+  ],
+  "tips": [
+    "A window with a pot on it is already pressed. Pressing it again only takes that press back.",
+    "A lit window in a corner has few neighbours, so only a few presses can switch it.",
+    "When your count passes the fewest possible, undo or start the house again rather than pressing on.",
+    "The shape matters: the same pattern of lights needs different presses beside a door or under a tower."
+  ],
+  "faq": [
+    {
+      "q": "Do I have to finish the first street before the next?",
+      "a": "No. All 180 houses are open from the start. The street sign at the top opens the list."
+    },
+    {
+      "q": "How does the hint work?",
+      "a": "It frames a window that belongs to a shortest way to darkness and says how many presses are still needed. Ask again and it presses that window. If you pressed a window that no shortest way needs, it points back at that one first. Hints are free and have no limit."
+    },
+    {
+      "q": "Can the hint show why that window?",
+      "a": "No. The reason cannot be seen on the house; the hint only states that the window belongs to a shortest way."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules, fewest presses",
+      "file": "games/goodnight-row/scripts/lights.gd"
+    },
+    {
+      "claim": "180 houses, every one can be done",
+      "file": "games/goodnight-row/tools/make_houses.py"
+    },
+    {
+      "claim": "hint, undo, counting",
+      "file": "games/goodnight-row/scripts/main.gd"
+    },
+    {
+      "claim": "flower pots, windows, doors",
+      "file": "games/goodnight-row/scripts/house_view.gd"
+    },
+    {
+      "claim": "all houses open",
+      "file": "games/goodnight-row/scripts/street_page.gd"
+    },
+    {
+      "claim": "offline, no ads, 36 languages as machine drafts",
+      "file": "games/goodnight-row/README.md"
+    }
+  ]
+}

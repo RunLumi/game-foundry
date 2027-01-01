@@ -1345,6 +1345,14 @@
   "game.queen-and-cover.blurb": {
    "en": "A free, offline carrom game.",
    "text": "免费的离线克朗棋游戏。"
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "关灯解谜游戏"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "一款免费、可离线游玩的关灯解谜游戏,在房屋的正面进行。"
   }
  }
 }

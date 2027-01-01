@@ -1390,6 +1390,14 @@
   "game.queen-and-cover.blurb": {
    "en": "A free, offline carrom game.",
    "text": "Permainan karambol gratis yang bisa dimainkan offline."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Teka-teki Lights Out"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Teka-teki Lights Out gratis dan offline di bagian depan rumah."
   }
  }
 }

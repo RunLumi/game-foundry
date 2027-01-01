@@ -1,7 +1,7 @@
 extends RefCounted
-## Wake the Cat languages: the string table lives in i18n/strings.csv (built from
+## Goodnight Row languages: the string table lives in i18n/strings.csv (built from
 ## i18n/ui/*.json by tools/i18n_build.py). The player's choice is saved with the game; ""
-## follows the device language. Fonts: Vollkorn (titles) and Sofia Sans cover Latin, Greek and Cyrillic; every other
+## follows the device language. Fonts: Piazzolla (titles) and Manrope cover Latin, Greek and Cyrillic; every other
 ## script gets an explicit fallback, because Godot's automatic system fallback draws nothing
 ## on iOS. Approach adapted from games/unfollow/main.gd.
 

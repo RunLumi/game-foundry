@@ -1379,6 +1379,14 @@
   "game.queen-and-cover.blurb": {
    "en": "A free, offline carrom game.",
    "text": "Um jogo de carrom gratuito que funciona offline."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Quebra-cabeça de apagar as luzes"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Um quebra-cabeça gratuito e offline de apagar as luzes em fachadas de casas."
   }
  }
 }

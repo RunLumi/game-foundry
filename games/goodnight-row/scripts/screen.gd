@@ -11,7 +11,7 @@ const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
 
 const EDGE := 10
-const KEY := 52.0  # the height of every button on the play screen
+const KEY := 52.0  # the height of every button on the play screen: 44 points on a phone 320 points wide
 
 
 static func build(host) -> void:
@@ -85,7 +85,7 @@ static func _header(host) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	host.sign_btn = Button.new()
-	host.sign_btn.custom_minimum_size = Vector2(120, 48)
+	host.sign_btn.custom_minimum_size = Vector2(120, KEY)
 	host.sign_btn.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_BEGIN
 	host.sign_btn.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	var plate := func(edge: int) -> StyleBoxFlat: return Look.box(host.pal["sign"], 9, host.pal["on_sign"], edge, Color(0, 0, 0, 0.3), 4, Vector2(0, 2), Vector4(16, 6, 16, 6))
@@ -95,13 +95,11 @@ static func _header(host) -> Control:
 		host.sign_btn.add_theme_color_override(c, host.pal["on_sign"])
 	on(host, host.sign_btn, func() -> void: host.pages.open_houses())
 	row.add_child(host.sign_btn)
-	host.help_btn = button(host, "?", I18n.t("Help"), 48)
-	host.help_btn.custom_minimum_size = Vector2(48, 48)
+	host.help_btn = button(host, "?", I18n.t("Help"), KEY)
 	font_px(host.help_btn, 24)
 	on(host, host.help_btn, func() -> void: host.pages.open_help())
 	row.add_child(host.help_btn)
-	host.menu_btn = icon(host, "menu", "Menu", 48)
-	host.menu_btn.custom_minimum_size = Vector2(48, 48)
+	host.menu_btn = icon(host, "menu", "Menu", KEY)
 	on(host, host.menu_btn, func() -> void: host.pages.open_menu())
 	row.add_child(host.menu_btn)
 	var m := MarginContainer.new()
@@ -206,19 +204,20 @@ static func shown(px: int) -> int:
 	return int(round(px * Display.LARGE_SCALE)) if Display.large_text else px
 
 
-## The sign takes what the two buttons leave; the sentence always has the room of two lines, so that the house
-## does not jump when the words change; the pavement reaches the lower edge of the glass.
+## The sign takes what the two buttons leave, and a name too long for one line at the smallest size goes on two
+## (never cut off); the sentence always has the room of two lines, so that the house does not jump when the words
+## change; the pavement reaches the lower edge of the glass.
 static func fit(host) -> void:
 	if host.frame == null or host.sentence == null:
 		return
 	var wide: float = host.get_viewport_rect().size.x + host.frame.offset_right - host.frame.offset_left
-	var room: float = wide - 2.0 * EDGE - 2.0 * 48.0 - 2.0 * 8.0 - 36.0
+	var room: float = wide - 2.0 * EDGE - 2.0 * KEY - 2.0 * 8.0 - 36.0
 	var px := 20
 	while px > 16 and host.f_title.get_string_size(host.sign_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, shown(px)).x > room:
 		px -= 1
 	font_px(host.sign_btn, px)
 	var over: bool = host.f_title.get_string_size(host.sign_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, shown(px)).x > room
-	host.sign_btn.clip_text = over
+	host.sign_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if over else TextServer.AUTOWRAP_OFF
 	host.sign_btn.custom_minimum_size.x = room + 36.0 if over else 120.0
 	var lines := 2.0 if host.f_ui.get_multiline_string_size(host.sentence.text, HORIZONTAL_ALIGNMENT_LEFT, wide - 24.0, shown(18)).y <= host.f_ui.get_height(shown(18)) * 2.2 else 3.0
 	host.sentence.custom_minimum_size.y = ceilf(host.f_ui.get_height(shown(18)) * lines) + 2.0

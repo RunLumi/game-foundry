@@ -1345,6 +1345,14 @@
   "game.queen-and-cover.blurb": {
    "en": "A free, offline carrom game.",
    "text": "لعبة كيرم مجانية تعمل دون إنترنت."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "لغز إطفاء الأنوار"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "لغز مجاني لإطفاء الأنوار على واجهات البيوت، يعمل دون اتصال."
   }
  }
 }
