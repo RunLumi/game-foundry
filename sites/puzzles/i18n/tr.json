@@ -1393,6 +1393,15 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Heyawake adlı mantık bulmacasının ücretsiz, çevrimdışı bir sürümü."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "Durak",
+   "keep": true
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "Bir kişinin bir ila üç bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı Durak oyunu."
   }
  }
 }

@@ -1361,6 +1361,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "نسخة مجانية تعمل بلا إنترنت من اللغز المنطقي المعروف باسم Heyawake."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "دوراك (Durak)"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "لعبة دوراك مجانية تعمل دون اتصال، لشخص واحد ضد لاعب إلى ثلاثة لاعبين من الحاسوب."
   }
  }
 }

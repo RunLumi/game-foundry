@@ -1361,6 +1361,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "헤야와케라는 논리 퍼즐의 무료 오프라인 버전입니다."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "두라크"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "혼자서 컴퓨터 플레이어 1~3명과 겨루는 무료 오프라인 두라크 게임입니다."
   }
  }
 }
