@@ -14,7 +14,7 @@ const Clerk = preload("res://scripts/clerk.gd")
 const Display = preload("res://scripts/kit/display.gd")
 const I18n = preload("res://scripts/i18n.gd")
 
-const REQUIRED := ["ParishButton", "ReduceMotionToggle",
+const REQUIRED := ["Tab_ParishPage", "Tab_HelpPage", "Tab_MenuPage", "ReduceMotionToggle",
 	"FeedbackSoundToggle", "FeedbackVibrationToggle", "DisplayLargeTextToggle", "DisplayHighContrastToggle",
 	"Look_auto", "Look_day", "Look_night", "LanguageButton", "BackupCopy", "BackupRestore", "PrivacyButton",
 	"SupportButton", "CloseButton"]
@@ -114,8 +114,16 @@ func _run() -> void:
 
 
 func test_menu(scene: Node) -> void:
-	expect(scene.menu_btn.accessibility_name == "Menu" and scene.menu_btn.size.x >= 44.0 and scene.menu_btn.size.y >= 44.0, "the menu button is named and at least 44 pt")
-	scene.menu_btn.pressed.emit()
+	# no menu button: "?" opens a sheet, and a tab of it leads to the settings (two taps)
+	scene.help_btn.pressed.emit()
+	await _frames(3)
+	expect(scene.pages.open_name == "HelpPage", "? opens the help")
+	for tab in ["Tab_ParishPage", "Tab_MenuPage", "Tab_HelpPage", "Tab_MenuPage"]:
+		_press(scene, tab)
+		await _frames(3)
+		expect(scene.pages.open_name == tab.trim_prefix("Tab_"), "%s leads to its sheet" % tab)
+		expect((_find(scene, tab) as Button).accessibility_name.ends_with(", selected"), "%s says that it is the open one" % tab)
+	_press(scene, "Tab_MenuPage")
 	await _frames(4)
 	var menu: Node = _menu(scene)
 	expect(menu != null and scene.pages.open_name == "MenuPage" and scene.pages.is_open(), "the menu opens")
@@ -141,7 +149,7 @@ func test_menu(scene: Node) -> void:
 			expect((node as Control).size.y >= 52.0 and (node as Control).size.x >= 52.0, "menu: %s is at least 52 by 52 (%.0f x %.0f)" % [node.name, (node as Control).size.x, (node as Control).size.y])
 	# the chosen light has a tick, not its colour alone
 	var ticked: Array = scene.page_layer.find_children("Look_*", "Button", true, false).filter(func(b: Button) -> bool: return b.get_meta("ticked", false))
-	expect(ticked.size() == 1 and ticked[0].name == "Look_" + str(scene.data["look"]) and ticked[0].draw.get_connections().size() > 0, "exactly the chosen light is drawn with a tick")
+	expect(ticked.size() == 1 and ticked[0].name == "Look_" + str(scene.data["look"]) and ticked[0].chosen, "exactly the chosen light is drawn with a tick")
 	expect(policy.accessibility_name == policy.text and policy.text == "Privacy policy", "the privacy link has an accessibility name")
 	_press(scene, "PrivacyButton")
 	_press(scene, "SupportButton")
@@ -155,7 +163,7 @@ func test_menu(scene: Node) -> void:
 	expect(not hbar, "the menu does not scroll sideways")
 	_press(scene, "CloseButton")
 	await _frames(3)
-	expect(scene.page_layer.get_child_count() == 0 and scene.menu_btn.has_focus(), "the cross closes the menu and gives focus back to its button")
+	expect(scene.page_layer.get_child_count() == 0 and scene.help_btn.has_focus(), "the cross closes the menu and gives focus back to its button")
 
 
 ## The parish map: every field map has its plot, whatever is finished, and opens.
@@ -165,7 +173,7 @@ func test_parish(scene: Node) -> void:
 	var left_as: Array = scene.road.duplicate()
 	scene.pages.open_menu()
 	await _frames(3)
-	_press(scene, "ParishButton")
+	_press(scene, "Tab_ParishPage")
 	await _frames(4)
 	expect(scene.pages.open_name == "ParishPage" and _find(scene, "ParishPage") != null, "the menu leads to the parish map")
 	expect(_find(scene, "ParishKey") != null, "the parish map says what its marks mean")
@@ -192,6 +200,7 @@ func test_parish(scene: Node) -> void:
 		var first = Parish.board(p * Parish.EACH)
 		expect(head != null and head.text == "%s · %d × %d · %d / %d" % [Parish.PARISHES[p], first.w, first.h, done_here, Parish.EACH], "parish %d has its name, its size and how many roads are finished: %s" % [p, head.text if head != null else ""])
 		expect(head != null and (_find(scene, "Plot_%d" % (p * Parish.EACH)) as Control).get_parent().get_child_count() == Parish.EACH, "parish %d has thirty plots" % p)
+		_check_lane(_find(scene, "Strip_%d" % p))
 		expect(_find(scene, "Strip_%d" % p) != null, "parish %d is a strip of land" % p)
 	expect((_find(scene, "Plot_1") as Button).accessibility_name.ends_with("road finished"), "a finished map says so")
 	expect((_find(scene, "Plot_%d" % was) as Button).accessibility_name.ends_with("road begun"), "the open map has a road begun")
@@ -213,6 +222,22 @@ func test_parish(scene: Node) -> void:
 		scene.pages.open_parish()
 		_press(scene, "Plot_%d" % i)
 		expect(scene.index == i and not scene.pages.is_open(), "map %d opens from the parish map" % i)
+
+
+## The lane passes the plots in their order, none of them lies over another, and only a finished map has its piece
+## of lane laid.
+func _check_lane(lane) -> void:
+	var rects: Array = []
+	for k in Parish.EACH:
+		var b = lane.get_child(k)
+		expect(b.number == k + 1 and lane.finished[k] == b.finished, "%s: plot %d in its place, its piece of lane as it stands" % [lane.name, k + 1])
+		expect(b.get_rect().has_point(lane.post(k)) and Rect2(Vector2.ZERO, lane.size).encloses(b.get_rect()), "%s: the lane passes plot %d, inside the land" % [lane.name, k + 1])
+		for r in rects:
+			expect(not r.grow(-0.5).intersects(b.get_rect().grow(-0.5)), "%s: plot %d lies over no other" % [lane.name, k + 1])
+		rects.append(b.get_rect())
+		if k > 0:
+			var step: Vector2 = lane.post(k) - lane.post(k - 1)
+			expect((absf(step.x) < 1.0) != (absf(step.y) < 1.0), "%s: plots %d and %d are neighbours on the lane" % [lane.name, k, k + 1])
 
 
 func test_look_keeps_game(scene: Node) -> void:
@@ -333,14 +358,14 @@ func test_back(scene: Node) -> void:
 	expect(_menu(scene) != null and scene.pages.open_name == "MenuPage", "Back from the restore question returns to the menu")
 	expect(scene.pages.back(), "Back from the menu is taken")
 	await _frames(3)
-	expect(scene.page_layer.get_child_count() == 0 and scene.menu_btn.has_focus(), "Back from the menu returns to the game, focus on the menu button")
-	for pair in [["help", scene.help_btn], ["maps", scene.place_btn]]:
+	expect(scene.page_layer.get_child_count() == 0 and scene.help_btn.has_focus(), "Back from the menu returns to the game, focus on the button that opened the sheets")
+	for pair in [["help", "help_btn"], ["maps", "place_btn"]]:
 		scene.qa_mode(pair[0])
 		await _frames(3)
 		expect(scene.pages.is_open(), "the %s page is open" % pair[0])
 		expect(scene.pages.back(), "Back from the %s page is taken" % pair[0])
 		await _frames(3)
-		expect(scene.page_layer.get_child_count() == 0 and (pair[1] as Control).has_focus(), "Back from the %s page returns to the game and its button" % pair[0])
+		expect(scene.page_layer.get_child_count() == 0 and (scene.get(pair[1]) as Control).has_focus(), "Back from the %s page returns to the game and its button" % pair[0])
 	expect(not scene.pages.back(), "Back with no page open is not taken")
 	# The system's own Back: a page first, then out.
 	scene.pages.open_menu()

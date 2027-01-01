@@ -7,6 +7,7 @@ extends Control
 
 signal stretch_asked(a: int, c: int)
 signal square_chosen(c: int)
+signal placed  # the land has a new size or place on the screen
 
 const Display = preload("res://scripts/kit/display.gd")
 const Parish = preload("res://scripts/parish.gd")
@@ -121,6 +122,7 @@ func _place() -> void:
 		if c < board.w * (board.h - 1):
 			buttons[c].focus_neighbor_bottom = buttons[c + board.w].get_path()
 	queue_redraw()
+	placed.emit()
 
 
 ## The largest square with `free` room left round the land and its outer hedge.

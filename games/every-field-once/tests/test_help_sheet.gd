@@ -17,7 +17,7 @@ const I18n = preload("res://scripts/i18n.gd")
 
 const STATES := ["first", "mid", "big", "last", "hint", "astray", "trouble", "done", "done1", "map1", "map2", "map179done"]
 ## Everything the map and the parish map can show, and every drawn button: each needs a row in the key.
-const MARKS := ["post", "hedge", "gate", "lane", "number", "tick", "dashed", "gem", "band", "chosen", "fingerpost", "back", "bare", "place", "plot", "cart"]
+const MARKS := ["post", "hedge", "gate", "lane", "number", "tick", "dashed", "gem", "band", "chosen", "fingerpost", "back", "bare", "place", "plot", "cart", "bar"]
 const MAX_PARAGRAPH := 25
 const MAX_SENTENCE := 16
 ## The name of the map ("Long Furlong · 30": 4), the sentence (16), "?" (1) and the main button (3).
@@ -94,7 +94,7 @@ func test_button(scene: Node) -> void:
 	expect(b.size.x >= 44.0 and b.size.y >= 44.0, "it is at least 44 pt (%.0f x %.0f)" % [b.size.x, b.size.y])
 	var box := b.get_theme_stylebox("normal") as StyleBoxFlat
 	expect(box != null and absf(b.size.x - b.size.y) < 1.0 and box.corner_radius_top_left >= int(b.size.y / 2.0) - 1, "it is round")
-	expect(b.get_parent() == scene.place_btn.get_parent() and b.get_index() > scene.place_btn.get_index(), "it stands in the strip at the top, after the name of the map")
+	expect(scene.frame.find_child("Strip", true, false).is_ancestor_of(b) and b.get_global_rect().end.x > scene.get_viewport_rect().size.x * 0.8, "it stands at the top right")
 	expect(not b.disabled and b.focus_mode == Control.FOCUS_ALL, "it can be pressed and reached with the keyboard")
 	b.pressed.emit()
 	await _frames(4)
@@ -110,7 +110,7 @@ func test_page_contents(scene: Node) -> void:
 	expect(page != null and page.name == "HelpPage", "the help page opens")
 	if page == null:
 		return
-	expect(GuidePage.STEPS.size() == 5 and get_nodes_in_group("help_step").size() == 5, "the page has five illustrated steps: laying the road and the four rules (%d)" % get_nodes_in_group("help_step").size())
+	expect(GuidePage.STEPS.size() == 5 and get_nodes_in_group("help_step").size() == 5, "the page has five steps: laying the road and the four rules (%d)" % get_nodes_in_group("help_step").size())
 	expect(get_nodes_in_group("help_key").size() == GuidePage.KEY.size(), "the key has a row for every entry (%d)" % GuidePage.KEY.size())
 	var keyed: Array = GuidePage.KEY.map(func(row: Array) -> String: return row[0])
 	for mark in MARKS:
@@ -119,30 +119,30 @@ func test_page_contents(scene: Node) -> void:
 	# every mark field_map.gd can draw is one of them: its problems, the hint, the chosen square
 	for kind in Clerk.TROUBLE:
 		expect(kind in ["fork", "facing", "gates", "count", "under", "missed", "ring"], "the problem \"%s\" is drawn as a broken line, a broken ring or diamonds" % kind)
-	var art_source := FileAccess.get_file_as_string("res://scripts/guide_art.gd") + FileAccess.get_file_as_string("res://scripts/guide_page.gd") + FileAccess.get_file_as_string("res://scripts/sign_button.gd")
+	# Steps and key are signs to press: the pressed one is marked, drawn large (a step) and put in words.
 	for group in ["help_step", "help_key"]:
 		var kinds: Array = GuidePage.STEPS if group == "help_step" else GuidePage.KEY
+		var line := page.find_child("StepLine" if group == "help_step" else "KeyLine", true, false) as Label
 		var rows: Array = get_nodes_in_group(group)
-		for row in rows:
-			expect(page.is_ancestor_of(row), "every %s row is on the page" % group)
-			var arts: Array = []
-			var lines: Array = []
-			for c in (row as Node).get_children():
-				if c.get_script() == GuideArt or c.get_script() == FieldMap:
-					arts.append(c)
-				elif c is Label:
-					lines.append(c)
-			expect(arts.size() == 1, "every %s row has exactly one drawing" % group)
-			expect(lines.size() == 1, "and exactly one line of words")
-			if arts.size() == 1 and lines.size() == 1:
-				var idx: int = rows.find(row)
-				var art: Control = arts[0]
-				expect(art.name == "Art_" + kinds[idx][0] and (row as Node).get_meta("kind") == kinds[idx][0], "%s %d is drawn as %s" % [group, idx, kinds[idx][0]])
-				expect(art.size.x >= 60.0 and art.size.y >= 60.0 and not art.pal.is_empty(), "%s %s has a drawing with a size and colours" % [group, kinds[idx][0]])
-				expect(art_source.contains("\"%s\"" % kinds[idx][0]), "the scripts know how to draw %s" % kinds[idx][0])
-				if art.get_script() == FieldMap:
-					expect(art.plain and art.buttons.is_empty() and art.mouse_filter == Control.MOUSE_FILTER_IGNORE and art.cell >= 18.0, "%s %s is a piece of land that cannot be played (squares of %.0f)" % [group, kinds[idx][0], art.cell])
-				expect((lines[0] as Label).text == kinds[idx][1] and (lines[0] as Label).text.length() > 8, "%s %d says: %s" % [group, idx, kinds[idx][1]])
+		expect(line != null and rows[0].get_meta("on"), "%s: the first one is pressed when the page opens" % group)
+		var high := line.size.y
+		for k in rows.size():
+			var b := rows[k] as Button
+			var words: String = GuidePage.line_of(kinds[k])
+			expect(page.is_ancestor_of(b) and b.get_meta("kind") == kinds[k][0], "%s %d is %s" % [group, k, kinds[k][0]])
+			expect(b.accessibility_name.ends_with(words), "%s %s says its sentence to a screen reader without being pressed" % [group, kinds[k][0]])
+			expect(b.size.x >= 44.0 and b.size.y >= 44.0, "%s %s is at least 44 pt (%s)" % [group, kinds[k][0], str(b.size)])
+			b.pressed.emit()
+			await _frames(2)
+			expect(line.text == words and words.length() > 8 and not words.contains("%"), "pressing %s says: %s" % [kinds[k][0], words])
+			expect(line.get_visible_line_count() == line.get_line_count() and absf(line.size.y - high) < 1.0, "%s: whole, and nothing under it jumps (%.0f, was %.0f)" % [kinds[k][0], line.size.y, high])
+			expect(rows.filter(func(o: Node) -> bool: return o.get_meta("on")) == [b], "only %s is marked" % kinds[k][0])
+			var art: Node = page.find_child("Art_" + kinds[k][0], true, false)
+			expect(art != null and (art.get_script() == GuideArt or art.get_script() == FieldMap) and not art.pal.is_empty(), "%s has its drawing" % kinds[k][0])
+			expect(art.size.x >= (200.0 if group == "help_step" else 50.0) and art.size.y >= 50.0, "%s is drawn large enough (%s)" % [kinds[k][0], str(art.size)])
+			if art.get_script() == FieldMap:
+				expect(art.plain and art.buttons.is_empty() and art.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s is a piece of land that cannot be played" % kinds[k][0])
+	expect(page.find_child("Stage", true, false).get_child_count() == 1, "one piece of land stands on the stage")
 	_check_drawings()
 	var why := page.find_child("WhyHeading", true, false) as Label
 	expect(why != null and why.text == "Why this stretch?", "the page has the part \"Why this stretch?\"")
@@ -334,7 +334,7 @@ func test_visible_words(scene: Node) -> void:
 		expect(_words(scene.status.text) <= MAX_SENTENCE and scene.status.text != "", "%s: the status line is one short sentence (%d words): %s" % [state, _words(scene.status.text), scene.status.text])
 		expect(total <= MAX_VISIBLE, "%s: the play screen shows %d words, at most %d: %s" % [state, total, MAX_VISIBLE, str(shown)])
 		expect(shown.size() <= 4, "%s: text stands in at most four places (%d): %s" % [state, shown.size(), str(shown)])
-		for b in [scene.undo_btn, scene.hint_btn, scene.again_btn, scene.menu_btn]:
+		for b in [scene.undo_btn, scene.hint_btn, scene.again_btn]:
 			expect(b.text == "" and b.accessibility_name != "", "%s: %s is a drawn sign with a spoken name" % [state, b.accessibility_name])
 	print("words on the play screen: first map %d, mid-game %d, finished %d" % [_count(scene, "first"), _count(scene, "mid"), _count(scene, "done")])
 

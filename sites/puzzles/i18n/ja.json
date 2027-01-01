@@ -1091,8 +1091,8 @@
    "text": "スライドパズル"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "無料でオフラインの1人用スライドパズルです。"
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "完全にオフラインで遊べる無料の15パズル。広告なし、制限時間なし、アカウント不要です。"
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",

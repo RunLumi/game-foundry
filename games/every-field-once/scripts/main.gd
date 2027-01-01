@@ -50,11 +50,12 @@ var nudges := Nudges.new()
 var pages: Pages
 var field_map
 var frame: MarginContainer
+var country  # the land round the map, country.gd
+var scale_bar  # fields called at, scale_bar.gd
 var page_layer: Control
 var status: Label
 var place_btn: Button
 var help_btn: Button
-var menu_btn: Button
 var undo_btn: Button
 var hint_btn: Button
 var again_btn: Button
@@ -121,6 +122,7 @@ func rebuild() -> void:
 	Layout.build(self)
 	field_map.stretch_asked.connect(on_stretch)
 	field_map.square_chosen.connect(on_choose)
+	field_map.placed.connect(func() -> void: Layout.survey(self))
 	field_map.open(board, Parish.crops(index), road)
 	SafeArea.attach(frame)
 	Display.apply(self)
@@ -418,6 +420,7 @@ func render(new_stretch: int = -1, from: int = -1) -> void:
 	next_btn.visible = done
 	next_btn.text = I18n.t("Next field map") if next_map() >= 0 else I18n.t("All field maps")
 	next_btn.accessibility_name = next_btn.text
+	scale_bar.show_state(called_at(), board.number.size())
 	undo_btn.visible = not done
 	hint_btn.visible = not done
 	undo_btn.disabled = past.is_empty()
@@ -426,6 +429,7 @@ func render(new_stretch: int = -1, from: int = -1) -> void:
 	for b in [hint_btn, undo_btn, again_btn]:
 		b.queue_redraw()
 	Layout.fit(self)
+	Layout.survey(self)
 
 
 func _input(e: InputEvent) -> void:

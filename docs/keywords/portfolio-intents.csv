@@ -57,7 +57,7 @@ ripple-rooms,number,ripple effect puzzles,US,en-US,hypothesis,backlog
 second-arrow,experimental,,,,unassigned,separate-experiment
 shikaku-garden,logic,shikaku rectangle puzzles,US,en-US,hypothesis,backlog
 skyline-steps,logic,skyscraper logic puzzles,US,en-US,hypothesis,backlog
-sliding-tiles,spatial,sliding tile puzzle,US,en-US,hypothesis,backlog
+sliding-tiles,spatial,15 puzzle,US,en-US,hypothesis,backlog
 slowstep,experimental,,,,unassigned,separate-experiment
 spades-table,card,spades offline,US,en-US,researched,active
 spark-and-ore,experimental,,,,unassigned,separate-experiment

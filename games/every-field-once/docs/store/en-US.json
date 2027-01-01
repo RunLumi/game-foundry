@@ -17,7 +17,7 @@
   "subcategory": "GAMES_PUZZLE",
   "review_items": {
    "purpose": "Every Field Once is an original offline logic puzzle with the Country Road rules. A board is a grid cut into fields by hedges; the player draws one closed road that enters and leaves every field exactly once, passes through as many squares of a field as its number says, and never leaves two squares empty on both sides of a hedge. There are 180 boards in six parishes.",
-   "setup": "no account, login, sample file or configuration. Every board is open from the start. The strip at the top with the parish name and board number opens the map of all boards.",
+   "setup": "no account, login, sample file or configuration. Every board is open from the start. The parish name and board number at the lower left open the map of all boards; the ? at the top right opens the rules, and its third tab the settings.",
    "material": "the 180 boards are made by our own program (tools/make_fields.py); the fonts are SIL OFL; the short interface sounds are the shared kit's. To be confirmed against the store build before submission."
   }
  },

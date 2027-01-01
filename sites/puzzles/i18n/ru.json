@@ -1088,8 +1088,8 @@
    "text": "Пятнашки"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Бесплатная офлайн-головоломка с передвижными плитками для одного игрока."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Бесплатные пятнашки, которые работают полностью без интернета: без рекламы, без таймера и без аккаунта."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",

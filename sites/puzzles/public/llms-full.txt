@@ -1234,6 +1234,20 @@ What do the marks on the board mean? A filled square belongs to the picture. A c
 
 How many clue lines does a board have? A 5×5 board has 10 clue lines, five rows and five columns, and a 6×6 board has 12. The status line counts how many of them match, for example n/10 clue lines match on a 5×5 board.
 
+Features:
+- Small, Medium and Large, from 5x5 to 15x15
+- Six murals of 30x40 squares. You paint each one panel by panel, twelve panels in all, and watch it grow
+- Every picture has exactly one answer. You never have to guess
+- Everything is open from the start
+- Each day brings a new painted tile for your wall, large ones at the weekend
+- Missed a day? Earlier days stay open
+- Close-up makes the squares as wide as a fingertip. A small view of the whole picture shows where you are
+- Draw with your finger to paint several squares at once. The line counts them for you
+- Numbers are ticked off when they are done
+- Undo takes back a whole stroke. Even starting again can be undone
+- The light bulb shows a row or column, the squares in it, and why they are certain. Press again and it makes the step for you
+- Made a mistake? The hint shows where
+
 Tips:
 - Start with the lines whose clues fill most of their length. A clue of 4 in a 5-square line leaves only one square free, so the squares that overlap are already known.
 - When a clue's blocks and gaps use up the whole line, every square in it is decided. Fill it in, then check the lines that cross it.
@@ -3323,23 +3337,40 @@ Questions:
 URL: https://runlumi.app/games/sliding-tiles/
 Available: App Store (https://apps.apple.com/us/app/id6840301246)
 
-Sliding Tiles is a free, offline sliding puzzle for one player. It has 180 original 3×3 boards, each with a verified shortest solution, and the next board unlocks once you solve the current one. Undo and Restart are always available, there is no timer, and no ads.
+Sliding Tiles is a free 15 puzzle that plays fully offline, with no ads, no timer and no account. Tiles slide in a tray with one empty place until they are in order. It has 540 boards on 3x3, 4x4, 5x5 and 6x6, and a new one every day. The tiles show numbers, one of 24 wood inlay pictures, or both, and a whole row moves with one push.
 
 How to play:
-1. The board holds eight numbered tiles and one empty square. The goal is to read 1 to 8 in order, with the empty square last in the bottom right corner.
-2. Tap a tile that sits next to the empty square to slide it into the gap. Only tiles beside the gap can move.
-3. Each board starts from a scramble whose shortest solution runs from 6 to 26 moves. Solve it to unlock the next board.
-4. Undo steps back one slide at a time, and Restart returns the board to its starting arrangement.
+1. The tray holds numbered tiles and one empty place. Bring the tiles into the order of the small plan at the top, with the gap at the bottom right.
+2. Tap a tile beside the gap, or pull it in with your finger.
+3. Tap a tile further off, in line with the gap, and the whole line moves by one place.
+4. A brass pin shows that a tile is home. Neighbors that are both home close the groove between them.
+5. The key with the picture switches the tiles between numbers, a picture, and both.
 
-Is every board solvable? Yes. Every start is an original reversible arrangement with a verified shortest solution. The game contains no hidden or impossible scrambles.
+Can every board be solved? Yes. Half of all random arrangements of a 15 puzzle can never be solved. Each of the 540 boards was checked by parity, and the game's own hints finish every one of them in our tests.
 
-What does the IN ORDER stamp show? When a board is solved, an IN ORDER stamp appears with your move count and the fewest moves you have made on that board. The game also notes whether you found the shortest route.
+What are the other orders? 80 boards of 15 tiles end in columns, backwards, as a snake or as a snail instead of the usual rows. The plan at the top always shows the order.
+
+Features:
+- 8 tiles on 3×3, 15 on 4×4, 24 on 5×5 and 35 on 6×6
+- 540 boards in five books, all open from the start, and a new one every day
+- Every board can be solved. Each one was checked
+- Tap a tile beside the gap, or pull it in with your finger
+- Tap further off and the whole line moves at once
+- 24 pictures in wood inlay: a heron, a fox, a lighthouse, a violin
+- Show numbers, the picture, or both, on any board
+- Neighbors that are home close the groove between them. When the last one is in, the board is one piece of wood again
+- The light bulb shows the next tile, where it belongs and the push that brings it closer
+- On the larger boards it follows one simple method: top row, left column, and so on. After a few boards you can do it alone
+- 80 boards of 15 that end in columns, backwards, as a snake or as a snail
+- Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration
+- Undo takes back up to 400 pushes, even after a break
+- Your fewest slides are remembered. Nobody counts the seconds
 
 Tips:
-- Work from the outside in. Set the top row and the left column first, and leave the last two tiles of the bottom row for the end.
-- Watch the count of tiles already home. The board shows how many are in place, so you can see progress even when a slide looks like a step back.
-- Hint names the next tile to slide on the first press, without changing the board. Press Hint again to make that slide, so Undo still works afterwards.
-- Today's board is one shared board for each local date. It is kept apart from your journey, so solving it never unlocks or skips a journey board.
+- Finish the top row first, then the left column, then the next row. Do not touch what is done until only 3x3 is left.
+- The last two tiles of a row go in together: put the last one where the one before it belongs, the other right below it, then turn both in.
+- Push whole lines. Moving three tiles at once is one push.
+- On a picture, look at the grain and the dark lines between the woods: they run on into the true neighbor.
 
 Questions:
 - Is Sliding Tiles free? Yes. Sliding Tiles is free to download and play. There are no ads, no in-app purchases and no subscription.
@@ -3347,8 +3378,9 @@ Questions:
 - Which devices can I play Sliding Tiles on? Sliding Tiles is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
 - Does Sliding Tiles collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Sliding Tiles has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Sliding Tiles? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
-- How many boards are there? 180 original boards, arranged in eighteen themed chapters of ten. Shortest solutions run from 6 to 26 moves, and each board unlocks the next once it is solved.
-- Is there a timer? No. There is no timer and no countdown. The game keeps your move count and the fewest moves you have made on each board, and you can always undo or restart.
+- How many boards are there? 540 in five books: 180 of 3x3, 160 of 4x4, 80 of 4x4 with other orders, 80 of 5x5 and 40 of 6x6. All are open from the start, and there is a board for every day.
+- What does Hint do? The light bulb shows the next tile, the place where it belongs and the push that brings it closer. Each further press makes one push. On boards above 3x3 it follows a method that you can learn; on 3x3 it shows the shortest way.
+- Is there a timer? No. The game remembers your fewest slides for each board, never your time.
 
 ### Mind the Piano (Sliding block puzzle)
 

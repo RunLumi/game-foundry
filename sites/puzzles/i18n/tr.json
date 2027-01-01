@@ -1116,8 +1116,8 @@
    "text": "Kaydırmalı bulmaca"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Tek oyuncu için ücretsiz, çevrimdışı bir kaydırmalı bulmaca."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Tamamen çevrimdışı oynanan ücretsiz bir 15 bulmacası: reklam yok, süre sınırı yok, hesap yok."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",

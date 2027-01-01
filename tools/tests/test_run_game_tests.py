@@ -18,15 +18,15 @@ class RunGameTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             (root / "game" / "tests").mkdir(parents=True)
-            (root / "game" / "tests" / "test_one.gd").write_text("")
+            (root / "game" / "tests" / "test_one.gd").write_text("", encoding="utf-8")
             seen = root / "home.txt"
             godot = root / "godot"
-            godot.write_text(f'#!/bin/sh\nprintf "%s\\n" "$HOME" >> "{seen}"\n')
+            godot.write_text(f'#!/bin/sh\nprintf "%s\\n" "$HOME" >> "{seen}"\n', encoding="utf-8")
             godot.chmod(0o755)
             env = {**os.environ, "GODOT": str(godot), "TMPDIR": f"{root}/"}
             run = subprocess.run(["bash", str(SCRIPT), str(root / "game")], env=env, capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-            homes = seen.read_text().split("\n")[:-1]
+            homes = seen.read_text(encoding="utf-8").split("\n")[:-1]
             self.assertEqual(len(homes), 2)
             expected_root = str(root)
             if os.name == "nt":
@@ -44,22 +44,23 @@ class RunGameTests(unittest.TestCase):
             tests_dir = root / "game" / "tests"
             tests_dir.mkdir(parents=True)
             for name in tests:
-                (tests_dir / f"test_{name}.gd").write_text("")
+                (tests_dir / f"test_{name}.gd").write_text("", encoding="utf-8")
             if independent:
-                (tests_dir / "independent.txt").write_text(independent)
+                (tests_dir / "independent.txt").write_text(independent, encoding="utf-8")
             seen = root / "seen.txt"
-            seen.write_text("")
+            seen.write_text("", encoding="utf-8")
             godot = root / "godot"
             godot.write_text(
                 "#!/bin/sh\n[ -d \"$HOME\" ] || exit 1\n"
-                f'for a; do case "$a" in res://*) printf "%s %s\\n" "${{a##*/}}" "$HOME" >> "{seen}";; esac; done\n'
+                f'for a; do case "$a" in res://*) printf "%s %s\\n" "${{a##*/}}" "$HOME" >> "{seen}";; esac; done\n',
+                encoding="utf-8",
             )
             godot.chmod(0o755)
             env = {**os.environ, "GODOT": str(godot), "TMPDIR": str(root)}
             run = subprocess.run(
                 ["bash", str(SCRIPT), str(root / "game"), *part], env=env, capture_output=True, text=True
             )
-            return run, [tuple(line.split(" ", 1)) for line in seen.read_text().splitlines()]
+            return run, [tuple(line.split(" ", 1)) for line in seen.read_text(encoding="utf-8").splitlines()]
 
     def test_without_a_part_every_test_runs_in_order_in_one_home(self) -> None:
         run, seen = self.run_part(independent="test_b.gd\n")
@@ -94,13 +95,13 @@ class RunGameTests(unittest.TestCase):
 
     def test_listed_tests_never_open_the_scene_or_the_save_folder(self) -> None:
         for listing in sorted(GAMES.glob("*/tests/independent.txt")):
-            for line in listing.read_text().splitlines():
+            for line in listing.read_text(encoding="utf-8").splitlines():
                 name = line.strip()
                 if not name or name.startswith("#"):
                     continue
                 with self.subTest(game=listing.parts[-3], test=name):
                     for script in self.scripts_reached_by(listing.parents[1], f"tests/{name}"):
-                        self.assertIsNone(SHARED_STATE.search(script.read_text()), script)
+                        self.assertIsNone(SHARED_STATE.search(script.read_text(encoding="utf-8")), script)
 
     @staticmethod
     def scripts_reached_by(game: Path, start: str) -> list:
@@ -110,7 +111,7 @@ class RunGameTests(unittest.TestCase):
             script = game / waiting.pop()
             if script not in reached and script.exists():
                 reached.append(script)
-                waiting += re.findall(r"res://([\w/.-]+\.gd)", script.read_text())
+                waiting += re.findall(r"res://([\w/.-]+\.gd)", script.read_text(encoding="utf-8"))
         return reached
 
 

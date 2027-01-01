@@ -162,8 +162,8 @@ func _check(size: Vector2i, map: int, large: bool, what: String = "") -> void:
 	expect(v.number_px() >= (19 if large else 16) and v.number_px() <= v.cell * 0.37 * (1.18 if large else 1.0) + 1.0, "%s: a milestone's number is at least %d px and fits its stone (%d, stone %.1f)" % [label, 19 if large else 16, v.number_px(), v.cell * 0.37 * (1.18 if large else 1.0)])
 	least_number = mini(least_number, v.number_px())
 	# The other buttons.
-	var buttons: Array = [app.place_btn, app.help_btn, app.menu_btn, app.undo_btn, app.hint_btn, app.again_btn, app.next_btn].filter(func(b: Button) -> bool: return b.visible)
-	expect(buttons.size() == (5 if app.done else 6), "%s: the buttons of this state are shown (%d)" % [label, buttons.size()])
+	var buttons: Array = [app.place_btn, app.help_btn, app.undo_btn, app.hint_btn, app.again_btn, app.next_btn].filter(func(b: Button) -> bool: return b.visible)
+	expect(buttons.size() == (4 if app.done else 5), "%s: the buttons of this state are shown (%d)" % [label, buttons.size()])
 	for b in buttons:
 		var r: Rect2 = b.get_global_rect()
 		var pt := minf(r.size.x, r.size.y) * scale
@@ -212,7 +212,7 @@ func _check_words(size: Vector2i, large: bool, label: String) -> void:
 	var s: Button = app.place_btn
 	var box := s.get_theme_stylebox("normal")
 	var name_wide: float = s.get_theme_font("font").get_string_size(s.text, HORIZONTAL_ALIGNMENT_LEFT, -1, s.get_theme_font_size("font_size")).x
-	expect(not s.clip_text and s.autowrap_mode == TextServer.AUTOWRAP_OFF and name_wide <= s.size.x - box.get_margin(SIDE_LEFT) - box.get_margin(SIDE_RIGHT) + 0.5 and s.get_theme_font_size("font_size") >= 16, "%s: the name of the map is on one line (%.0f of %.0f at %d px): %s" % [label, name_wide, s.size.x - 28.0, s.get_theme_font_size("font_size"), s.text])
+	expect(not s.clip_text and s.autowrap_mode == TextServer.AUTOWRAP_OFF and name_wide <= s.size.x - box.get_margin(SIDE_LEFT) - box.get_margin(SIDE_RIGHT) + 0.5 and s.get_theme_font_size("font_size") >= 16, "%s: the name of the map is on one line (%.0f of %.0f at %d px): %s" % [label, name_wide, s.size.x - box.get_margin(SIDE_LEFT) - box.get_margin(SIDE_RIGHT), s.get_theme_font_size("font_size"), s.text])
 	var g: Button = app.next_btn
 	if g.visible:
 		expect(g.get_theme_font_size("font_size") >= 16 and g.get_theme_font("font").get_multiline_string_size(g.text, HORIZONTAL_ALIGNMENT_LEFT, g.size.x - 24.0, g.get_theme_font_size("font_size")).y <= g.size.y, "%s: Next field map holds its words" % label)

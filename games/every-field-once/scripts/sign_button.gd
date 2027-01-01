@@ -1,6 +1,6 @@
 extends Button
 ## A button with a drawn sign instead of a word. `kind`: back (one step back), fingerpost (the hint), bare
-## (start again), list (the menu), shut (close a page). paint() draws the same signs
+## (start again), fold (all field maps), book (settings), shut (close a page). paint() draws the same signs
 ## on the help page.
 
 var kind := ""
@@ -32,10 +32,24 @@ static func paint(item: CanvasItem, what: String, c: Vector2, u: float, col: Col
 			item.draw_rect(Rect2(c + Vector2(-2, -14) * u, Vector2(4, 29) * u), col)
 			item.draw_colored_polygon(PackedVector2Array([c + Vector2(-2, -13) * u, c + Vector2(10, -13) * u, c + Vector2(16, -8) * u, c + Vector2(10, -3) * u, c + Vector2(-2, -3) * u]), col)
 			item.draw_colored_polygon(PackedVector2Array([c + Vector2(2, 0) * u, c + Vector2(-10, 0) * u, c + Vector2(-15, 4) * u, c + Vector2(-10, 8) * u, c + Vector2(2, 8) * u]), col)
-		"list":
+		"fold":  # a map folded in three, with a road across it
+			var top := [Vector2(-15, -8), Vector2(-5, -12), Vector2(5, -8), Vector2(15, -12)]
+			var rim := PackedVector2Array()
+			for k in 4:
+				rim.append(c + top[k] * u)
+			for k in 4:
+				rim.append(c + (top[3 - k] + Vector2(0, 20)) * u)
+			rim.append(rim[0])
+			item.draw_polyline(rim, col, 2.4 * u, true)
+			for k in [1, 2]:
+				item.draw_line(c + top[k] * u, c + (top[k] + Vector2(0, 20)) * u, col, 1.6 * u, true)
+			item.draw_polyline(PackedVector2Array([c + Vector2(-11, 7) * u, c + Vector2(-4, -1) * u, c + Vector2(4, 4) * u, c + Vector2(11, -4) * u]), col, 2.8 * u, true)
+		"book":  # the clerk's ledger: ruled lines, two of them ticked
+			item.draw_rect(Rect2(c + Vector2(-13, -14) * u, Vector2(26, 28) * u), col, false, 2.4 * u)
 			for k in 3:
-				item.draw_circle(c + Vector2(-11, -8 + k * 8) * u, 2.2 * u, col, true, -1.0, true)
-				item.draw_rect(Rect2(c + Vector2(-6, -9.5 + k * 8) * u, Vector2(18, 3) * u), col)
+				var y := -7.0 + 7.0 * k
+				item.draw_line(c + Vector2(-1, y) * u, c + Vector2(9, y) * u, col, 2.0 * u, true)
+				item.draw_rect(Rect2(c + Vector2(-9, y - 2.0) * u, Vector2(4, 4) * u), col, k != 1, -1.0 if k != 1 else 1.4 * u)
 		"shut":
 			item.draw_line(c + Vector2(-8, -8) * u, c + Vector2(8, 8) * u, col, w, true)
 			item.draw_line(c + Vector2(8, -8) * u, c + Vector2(-8, 8) * u, col, w, true)

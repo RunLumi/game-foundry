@@ -2,29 +2,30 @@
   "schema_version": 1,
   "game_slug": "sliding-tiles",
   "stage": "draft",
-  "player_job": "Slide numbered tiles on a 3x3 board into 1-8 order across 180 original boards ranging from 6 to 26 moves, offline with no ads or timer.",
-  "distinctness": "Our standalone classic 8-puzzle sliding tile game; differs from Right of Way (axis-locked merge) and Tangram Atelier (polygon fit). Marks tiles already in their home square, counts tiles home, tracks best vs shortest move count and stamps finished boards IN ORDER; no competitor names or assets used.",
-  "stop_test": "If 28 days after the next store update is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'sliding tile puzzle' in the iTunes Search API, stop investing in this intent and revisit.",
+  "player_job": "Play the 15 puzzle and its smaller and larger sizes offline, with numbers or pictures, pushing whole rows, without adverts or a timer.",
+  "distinctness": "The only game here where tiles slide into one gap. All tiles of a board are cut from one plank or one original marquetry picture, so the grain joins up as tiles come home; hints teach the row-and-column method. Differs from Mind the Piano (blocks of several sizes, one target piece) and Tangram Atelier (shapes).",
+  "stop_test": "If 28 days after 1.1.0 is live in both stores App Store Search impressions stay under 100 (owner-read analytics) or the app is not in the top 50 for '15 puzzle' in the iTunes Search API, stop investing in this intent.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "sliding tile puzzle",
+      "primary_query": "15 puzzle",
       "secondary_queries": [
-        "eight puzzle offline",
-        "3x3 sliding numbers",
-        "quiet slide puzzle"
+        "sliding puzzle",
+        "number slide puzzle",
+        "sliding tile puzzle",
+        "picture slide puzzle"
       ],
       "evidence": {
         "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
+        "source": "iTunes Search API, US, top 10 by query, and public review feeds",
+        "observed_on": "2027-01-01",
+        "metric": "organic results and ratings; search volume unknown",
         "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "coverage": "US, English, iPhone; eight queries",
+        "competitor_audit": "'15 puzzle': Numpuz 105,871 ratings (4.8), 15 Puzzle 4,828 (3.3, last updated 2019), 15 Puzzle Challenge 1,383 (4.7), five others with 0 to 17. Low reviews among the latest 100 each: Numpuz 37, 15 Puzzle Challenge 28, Picture Tile Slider 15; adverts are the main complaint.",
+        "gap": "No adverts at all, whole rows by finger, numbers and pictures on every board, other final orders, hints that teach. Not shown by playing the rivals."
       },
       "metadata_file": "games/sliding-tiles/docs/store/en-US.json",
       "native_review": {
@@ -37,10 +38,12 @@
       "platform": "google_play",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "sliding tile puzzle",
+      "primary_query": "15 puzzle",
       "secondary_queries": [
-        "eight puzzle offline",
-        "3x3 sliding numbers"
+        "sliding puzzle",
+        "number slide puzzle",
+        "sliding tile puzzle",
+        "picture slide puzzle"
       ],
       "evidence": {
         "status": "unknown",
@@ -67,9 +70,9 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py"
     },
     {
-      "claim": "180 original 3x3 sliding tile boards with move/best tracking, home markers, solve stamp, high contrast and safe-area layout",
-      "build_evidence": "games/sliding-tiles/scripts/",
-      "test_evidence": "games/sliding-tiles/tests/test_rules.gd, test_levels.gd, test_move_count.gd, test_best_moves.gd, test_tiles_home.gd, test_solve_stamp.gd, test_contrast.gd, test_text_size.gd, test_safe_area.gd"
+      "claim": "540 boards from 3x3 to 6x6, all solvable; 24 pictures; whole rows; hints that finish every board; fewest slides; backup",
+      "build_evidence": "games/sliding-tiles/scripts/trays.gd, rules.gd, guide.gd, pictures.gd, save.gd",
+      "test_evidence": "games/sliding-tiles/tests/test_trays.gd, test_rules.gd, test_guide.gd, test_flow.gd, test_save.gd, test_backup.gd"
     }
   ],
   "web": {

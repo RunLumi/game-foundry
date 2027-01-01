@@ -2,6 +2,7 @@ extends Control
 ## The small signs of the help page that are not a piece of land: the three buttons, the name of the map, a
 ## plot of the parish map and the cart. Pieces of land are drawn by field_map.gd itself (guide_page.gd).
 
+const ScaleBar = preload("res://scripts/scale_bar.gd")
 const SignButton = preload("res://scripts/sign_button.gd")
 
 var kind := ""
@@ -31,8 +32,15 @@ func _draw() -> void:
 			var ring := Rect2(r.position + r.size * 0.25, r.size * 0.5)
 			draw_rect(ring, pal["lane_edge"], false, 5.0 * u)
 			draw_rect(ring, pal["lane"], false, 2.6 * u)
-			var at := c + Vector2(0, 19) * u
-			draw_polyline(PackedVector2Array([at + Vector2(-6, 0) * u, at + Vector2(-2, 5) * u, at + Vector2(8, -6) * u]), pal["ink"], 3.0 * u, true)
+			var stone := Rect2(c + Vector2(-12, 11) * u, Vector2(24, 14) * u)  # its milestone, dark, with the tick
+			draw_line(Vector2(c.x - 25.0 * u, stone.get_center().y), Vector2(c.x + 25.0 * u, stone.get_center().y), pal["lane_edge"], 8.0 * u)
+			draw_line(Vector2(c.x - 25.0 * u, stone.get_center().y), Vector2(c.x + 25.0 * u, stone.get_center().y), pal["lane"], 5.0 * u)
+			draw_rect(stone, pal["stone_ink"])
+			draw_rect(stone, pal["stone"], false, 1.5)
+			var at := stone.get_center()
+			draw_polyline(PackedVector2Array([at + Vector2(-5, 0) * u, at + Vector2(-1, 4) * u, at + Vector2(6, -4) * u]), pal["stone"], 2.6 * u, true)
+		"bar":
+			ScaleBar.paint(self, Rect2(c + Vector2(-25, -14) * u, Vector2(50, 28) * u), 2, 4, pal)
 		"cart":
 			draw_line(c + Vector2(-24, 0) * u, c + Vector2(24, 0) * u, pal["lane_edge"], 18.0 * u)
 			draw_line(c + Vector2(-24, 0) * u, c + Vector2(24, 0) * u, pal["lane"], 12.0 * u)

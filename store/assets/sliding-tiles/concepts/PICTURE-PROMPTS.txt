@@ -1,0 +1,135 @@
+== 02
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./02.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a red fox sitting in a birch wood in autumn, its tail round its feet, ferns and fallen leaves, a low hill behind. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 05
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./05.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a barn owl on a mossy branch at night with large open wings, a full moon, oak leaves and acorns around it. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 04
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./04.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a small sailing boat with two sails leaning in the wind, long curling waves, an island with pines, a big sun and birds. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 03
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./03.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a round teapot with a cup on a small table beside a window, lemons and a sprig of leaves, a patterned cloth, hills outside the window. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 06
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./06.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: three ripe pears on a branch with large leaves, one cut open to show the seeds, a wasp, and a woven basket edge below. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 01
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./01.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a white lighthouse with one dark band on a rocky headland, a keeper's cottage, curling waves below, gulls and layered evening clouds. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 07
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./07.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: an old stone bridge with two arches over a stream, its reflection, willow branches from the left, a path and a small house. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 09
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./09.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a hot air balloon with a bold pattern of long panels floating over fields, a winding river, a village and round hills. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 08
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./08.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a hare running through tall wheat and poppies under a striped evening sky, a stone wall and a far farmhouse. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 10
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./10.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a striped cat asleep on a window sill between two potted plants, folded curtains, roofs and a crescent moon outside. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 15
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./15.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a proud rooster with large curved tail feathers on a fence, a red barn and a rising sun with rays behind it. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 14
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./14.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: an old bicycle with a basket full of flowers leaning against a garden wall, a climbing rose, a watering can, cobbled ground. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 11
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./11.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a Dutch windmill beside a canal, tulip fields in stripes, a small boat, large layered clouds. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 16
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./16.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: three large sunflowers in a jug with leaves, a small bird on the rim, a striped cloth and a window with a hill. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 12
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./12.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: two swans facing each other on a pond among water lilies and irises, weeping willow leaves above. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 18
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./18.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a stag with large antlers standing in a clearing among pines, toadstools, a stream and a mountain behind. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 13
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./13.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a steep mountain with snow fields above a lake with a small wooden cabin, spruce trees, a rowing boat, and its reflection. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 19
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./19.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a hillside village with a church tower, tiled roofs, cypresses, terraces of vines and a winding road. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 21
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./21.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a violin with its bow lying on an open curtain of drapery beside a vase with one branch of blossom and two apples. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 22
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./22.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a horse galloping along a beach with flying mane and tail, breaking waves, dunes with grass and a low sun. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 23
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./23.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a full moon behind tall pines on a ridge, a flying line of geese, a calm lake with a heron-free shore and layered hills in different woods. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== 17
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./17.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: a whale diving with its tail out of the sea, small fish and seaweed below the surface, a little boat and clouds above. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== plank_0
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./plank_0.png in the current folder. Do nothing else. Largest square size available.
+
+One single wide plank of pale flame maple, creamy honey color, photographed exactly from above, filling the whole square to the edges. One continuous, bold, flowing cathedral grain figure that runs from the top to the bottom across the whole square, so that any cut piece shows lines that only its true neighbors continue. Light in tone everywhere, no dark knots, smooth satin finish, even soft light, no shadows, no seams, no frame, no objects, no text, letters or digits.
+
+== plank_1
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./plank_1.png in the current folder. Do nothing else. Largest square size available.
+
+One single wide plank of light Swiss pear wood, pale pinkish tan, photographed exactly from above, filling the whole square to the edges. One continuous, bold, flowing cathedral grain figure that runs from the top to the bottom across the whole square, so that any cut piece shows lines that only its true neighbors continue. Light in tone everywhere, no dark knots, smooth satin finish, even soft light, no shadows, no seams, no frame, no objects, no text, letters or digits.
+
+== 20
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./20.png in the current folder. Do nothing else. Largest square size available.
+
+A piece of wood marquetry seen exactly from above, filling the whole square to the edges: two koi carp circling in a pond with lily pads, ripples, a lotus flower and fallen maple leaves, seen from above. Made entirely of inlaid natural wood veneers: maple, pear, cherry, walnut, bog oak, olive ash, a little green-dyed poplar and blue-grey harewood. Each shape is one clean cut piece of veneer with its own visible grain direction, thin dark glue lines between pieces, satin varnish, even soft light, no shadows, no frame, no border. Large simple shapes, strong contrast between light and dark woods, every part of the picture clearly different from every other part so that it can be cut into a grid; no large empty area. Absolutely no text, letters, digits, signatures or logos.
+
+== plank_3
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./plank_3.png in the current folder. Do nothing else. Largest square size available.
+
+One single wide plank of light cherry wood, pale warm apricot, photographed exactly from above, filling the whole square to the edges. One continuous, bold, flowing cathedral grain figure that runs from the top to the bottom across the whole square, so that any cut piece shows lines that only its true neighbors continue. Light in tone everywhere, no dark knots, smooth satin finish, even soft light, no shadows, no seams, no frame, no objects, no text, letters or digits.
+
+== plank_2
+Use the imagegen skill in its built-in image_gen mode to make exactly one square picture, then copy the finished PNG to ./plank_2.png in the current folder. Do nothing else. Largest square size available.
+
+One single wide plank of light olive ash, pale gold with long flowing darker figure, photographed exactly from above, filling the whole square to the edges. One continuous, bold, flowing cathedral grain figure that runs from the top to the bottom across the whole square, so that any cut piece shows lines that only its true neighbors continue. Light in tone everywhere, no dark knots, smooth satin finish, even soft light, no shadows, no seams, no frame, no objects, no text, letters or digits.
+

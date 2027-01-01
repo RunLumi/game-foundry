@@ -1,12 +1,15 @@
 extends RefCounted
-## The "?" page: how to lay the road and the four rules, each with a small piece of land drawn by field_map.gd
-## itself; a key for every mark the map can show; and why the last hint named its stretch. One tap closes it and
-## gives focus back to the "?" button. No paragraph is longer than 25 words.
+## The "?" page. One large piece of land teaches the rules: five milestones under it, and the land and the one
+## sentence change with the milestone that is pressed. Below it the key of the map, as signs only: the sign that is
+## pressed is named. Last, why the last hint named its stretch. So no more than two rules or signs are ever in
+## words at once. No paragraph is longer than 25 words.
 
 const FieldMap = preload("res://scripts/field_map.gd")
 const GuideArt = preload("res://scripts/guide_art.gd")
 const Rules = preload("res://scripts/rules.gd")
 const Clerk = preload("res://scripts/clerk.gd")
+const Look = preload("res://scripts/kit/skin.gd")
+const Layout = preload("res://scripts/layout.gd")
 const I18n = preload("res://scripts/i18n.gd")
 
 ## The land of the drawings: three by three, four fields, and its one road round the outside.
@@ -39,6 +42,7 @@ const KEY := [
 	["place", "The name of the map opens the parish map. You can begin anywhere."],
 	["plot", "On the parish map, a tick marks a finished road."],
 	["cart", "A finished road: the cart drives once round it."],
+	["bar", "Fields called at: %d of %d."],
 ]
 const WHY := [
 	"The hint names only a stretch that the four rules leave no way round. It reasons from the stretches of yours that are right.",
@@ -52,7 +56,12 @@ const NOTES := [
 	"Nothing is refused and there is no clock. A map stays as you leave it.",
 ]
 
+const ACROSS := 4  # signs in a row of the key
+const PICTURE := 232.0
+
 var pages = null
+var _stage: Control  # where the land of the steps stands
+var _said := {}  # "step" and "key": the label with the sentence of the pressed one
 
 
 func _init(p) -> void:
@@ -63,11 +72,41 @@ func open() -> void:
 	var host = pages.host
 	var v: VBoxContainer = pages.page("HelpPage", "How to play", host.help_btn)
 	pages.help_root = v
-	for step in STEPS:
-		_row(v, "help_step", step[0], Vector2(104, 104), I18n.t(step[1]))
+	_stage = CenterContainer.new()
+	_stage.name = "Stage"
+	v.add_child(_stage)
+	var stones := HBoxContainer.new()
+	stones.name = "Steps"
+	stones.add_theme_constant_override("separation", 6)
+	v.add_child(stones)
+	for k in STEPS.size():
+		var b: Button = Layout.button(host, str(k + 1), "", 52)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_mark(b, "help_step", STEPS[k][0], "%d. %s" % [k + 1, I18n.t(STEPS[k][1])])
+		b.pressed.connect(_show.bind("step", k))
+		stones.add_child(b)
+	_said["step"] = _sentence(v, "StepLine", STEPS)
 	pages.heading(v, "Key")
-	for row in KEY:
-		_row(v, "help_key", row[0], Vector2(64, 64), I18n.t(row[1]))
+	_said["key"] = _sentence(v, "KeyLine", KEY)
+	var grid := GridContainer.new()
+	grid.name = "Legend"
+	grid.columns = ACROSS
+	for side in ["h_separation", "v_separation"]:
+		grid.add_theme_constant_override(side, 8)
+	v.add_child(grid)
+	for k in KEY.size():
+		var b: Button = Layout.button(host, "", "", 64)
+		b.custom_minimum_size = Vector2(64, 76)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_mark(b, "help_key", KEY[k][0], line_of(KEY[k]))
+		var art := picture(KEY[k][0], pages.pal, host.f_ui_bold)
+		art.name = "Art_" + KEY[k][0]
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
+		b.add_child(art)
+		b.pressed.connect(_show.bind("key", k))
+		grid.add_child(b)
+	_show("step", 0)
+	_show("key", 0)
 	pages.heading(v, "Why this stretch?").name = "WhyHeading"
 	if not host.last_hint.is_empty() and not host.done:
 		pages.text(v, where(host.board, host.last_hint) + " " + Clerk.reason(host.last_hint)).name = "WhyNow"
@@ -90,25 +129,67 @@ static func where(b, h: Dictionary) -> String:
 	return I18n.t(WHERE) % [a / b.w + 1, a % b.w + 1, c / b.w + 1, c % b.w + 1]
 
 
-func _row(parent: Control, group: String, kind: String, dims: Vector2, line: String) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	row.add_to_group(group)
-	row.set_meta("kind", kind)
-	parent.add_child(row)
-	var a := picture(kind, pages.pal, pages.host.f_ui_bold)
-	a.name = "Art_" + kind
-	a.custom_minimum_size = dims
-	a.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(a)
-	var l: Label = pages.text(row, line)
-	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+## The sentence of a row in the language that is set. The bar is shown with two of four fields called at.
+static func line_of(row: Array) -> String:
+	return I18n.t(row[1]) % [2, 4] if row[0] == "bar" else I18n.t(row[1])
+
+
+func _mark(b: Button, group: String, kind: String, spoken: String) -> void:
+	b.name = ("Step_" if group == "help_step" else "Key_") + kind
+	b.accessibility_name = spoken
+	b.set_meta("kind", kind)
+	b.add_to_group(group)
+
+
+## The label for the sentence. It always has the room of the longest one, so nothing under it jumps.
+func _sentence(v: Control, node_name: String, rows: Array) -> Label:
+	var l: Label = pages.text(v, "")
+	l.name = node_name
+	l.accessibility_live = AccessibilityServer.LIVE_POLITE
+	var at_width := [0.0]
+	var size_it := func() -> void:
+		if absf(at_width[0] - l.size.x) < 0.5:
+			return
+		at_width[0] = l.size.x
+		var shown := l.text
+		var most := 0.0
+		for row in rows:  # the label itself knows best how it breaks its lines
+			l.text = line_of(row)
+			most = maxf(most, l.get_minimum_size().y)
+		l.text = shown
+		l.custom_minimum_size.y = most
+	l.resized.connect(size_it)
+	return l
+
+
+## Presses milestone or sign `k`: its sentence, its picture, and the pressed look.
+func _show(what: String, k: int) -> void:
+	var rows: Array = STEPS if what == "step" else KEY
+	_said[what].text = line_of(rows[k])
+	for b in pages.host.get_tree().get_nodes_in_group("help_" + what):
+		if b.is_queued_for_deletion() or not pages.help_root.is_ancestor_of(b):
+			continue
+		var on: bool = b.get_meta("kind") == rows[k][0]
+		b.set_meta("on", on)
+		if what == "step":
+			Layout.dress(pages.host, b, on, 20, 4)
+		else:
+			for st in ["normal", "hover", "pressed"]:
+				b.add_theme_stylebox_override(st, Look.box(pages.pal["panel"], 0, pages.pal["ink"] if on else pages.pal["guide"], 4 if on else 1))
+			b.add_theme_stylebox_override("focus", Look.focus_ring(pages.pal["ink"], 0))
+	if what == "step":
+		for old in _stage.get_children():
+			_stage.remove_child(old)
+			old.queue_free()
+		var land := picture(rows[k][0], pages.pal, pages.host.f_ui_bold)
+		land.name = "Art_" + rows[k][0]
+		land.custom_minimum_size = Vector2(PICTURE, PICTURE)
+		_stage.add_child(land)
 
 
 ## The drawing for a step or a key row: a piece of land in the state the row talks about, or a sign.
 static func picture(kind: String, pal: Dictionary, font: Font) -> Control:
-	if kind in ["back", "fingerpost", "bare", "place", "plot", "cart"]:
+	if kind in ["back", "fingerpost", "bare", "place", "plot", "cart", "bar"]:
 		var art := GuideArt.new()
 		art.kind = kind
 		art.pal = pal

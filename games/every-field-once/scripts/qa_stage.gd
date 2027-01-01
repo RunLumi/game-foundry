@@ -145,7 +145,12 @@ static func _state(h, mode: String) -> void:
 			stage(h, 100, 999)
 		"done1":
 			stage(h, 0, 999)
-		"maps":
+		"maps":  # the first parish half done, its lane laid so far
+			stage(h, 15, 4)
+			for k in 17:
+				if k not in [11, 15]:
+					h.data["done"][str(k)] = Save.ALONE
+					h.data["roads"][str(k)] = whole(k)
 			h.pages.open_parish()
 		"menu":
 			h.pages.open_menu()

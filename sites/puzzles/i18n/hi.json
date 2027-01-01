@@ -1087,8 +1087,8 @@
    "text": "स्लाइडिंग पज़ल"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "एक खिलाड़ी के लिए मुफ़्त, ऑफ़लाइन स्लाइडिंग पज़ल।"
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "15 टाइलों की मुफ़्त पहेली, जो पूरी तरह ऑफ़लाइन चलती है: न विज्ञापन, न टाइमर, न खाता।"
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
