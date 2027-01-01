@@ -1297,6 +1297,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "한 사람이 컴퓨터 플레이어 1~3명과 겨루는 무료 오프라인 블러프 주사위 게임입니다."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "솔로 휘스트"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "컴퓨터 세 명을 상대로 혼자 즐기는 무료 오프라인 솔로 휘스트 게임."
   }
  }
 }

@@ -1329,6 +1329,15 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Trò xúc xắc nói dối miễn phí, chơi ngoại tuyến, cho một người đấu với một đến ba người chơi máy."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Solo whist",
+   "keep": true
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Trò chơi bài solo whist miễn phí, chơi ngoại tuyến, một người đấu với ba người chơi máy."
   }
  }
 }

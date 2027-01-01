@@ -1329,6 +1329,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Un juego gratuito de dados mentirosos, sin conexión, para una persona contra uno a tres jugadores de la computadora."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Whist solo"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Un juego de whist solo gratis y sin conexión, para una persona contra tres jugadores de la computadora."
   }
  }
 }

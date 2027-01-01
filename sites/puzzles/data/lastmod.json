@@ -1,10 +1,10 @@
 {
  "https://runlumi.app/games/": {
-  "hash": "004a5b7e965a2bb9",
+  "hash": "d4c31b6b969deee9",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/about/": {
-  "hash": "ee78bf2489ef3d94",
+  "hash": "efb94fa91054dba0",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/acrostic-notes/": {
@@ -16,11 +16,11 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ar/": {
-  "hash": "be8d1d4be01a3b30",
+  "hash": "4fb5ae0eb268f6c7",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ar/about/": {
-  "hash": "6a617bb46a678a09",
+  "hash": "9500cb251b7e513d",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ar/board-and-dice-games/": {
@@ -32,16 +32,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ar/card-games/": {
-  "hash": "9a76fb9172db4299",
-  "lastmod": "2026-12-27"
+  "hash": "82d27ac3eb8bdbcc",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ar/logic-puzzles/": {
   "hash": "033147829baa89bf",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ar/number-puzzles/": {
-  "hash": "9bcb561216574a47",
-  "lastmod": "2026-12-26"
+  "hash": "28fa8103dd147ee3",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ar/shape-and-picture-puzzles/": {
   "hash": "0cd6b81e0ae6eb5c",
@@ -68,20 +68,20 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/cage-hearth/": {
-  "hash": "e77523735efe1f48",
-  "lastmod": "2026-12-23"
+  "hash": "81c432dbbe31acba",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/calm-games/": {
   "hash": "bfcaa55d4771e24c",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/canasta-table/": {
-  "hash": "df6e14d2189afa3f",
-  "lastmod": "2026-12-26"
+  "hash": "84e81bf1c914e78d",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/card-games/": {
-  "hash": "098a1f9ded2f2520",
-  "lastmod": "2026-12-27"
+  "hash": "2f865afd8ecde9c2",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/checkers-porch/": {
   "hash": "378888f70dda779f",
@@ -96,11 +96,11 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/crazy-eights-table/": {
-  "hash": "321752d43227814e",
-  "lastmod": "2026-12-26"
+  "hash": "f06ee60a77d9a05a",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/cribbage-table/": {
-  "hash": "35327303b6659cdb",
+  "hash": "e767d33c99e56eff",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/daily-fill-in/": {
@@ -112,11 +112,11 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/de/": {
-  "hash": "112bf720977b1c74",
+  "hash": "fb2f8c27df85416a",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/de/about/": {
-  "hash": "d55f662c7b762a49",
+  "hash": "750719f9da0e1b6f",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/de/board-and-dice-games/": {
@@ -128,16 +128,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/de/card-games/": {
-  "hash": "db5dc9c8862dded9",
-  "lastmod": "2026-12-27"
+  "hash": "87052f04b8a7de5b",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/de/logic-puzzles/": {
   "hash": "ff339239870f59e5",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/de/number-puzzles/": {
-  "hash": "cf2391753b0ba3ef",
-  "lastmod": "2026-12-26"
+  "hash": "fbb69e1c556e9a31",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/de/shape-and-picture-puzzles/": {
   "hash": "687498b368190a17",
@@ -164,11 +164,11 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/es-mx/": {
-  "hash": "22b28a0a9acd06fe",
+  "hash": "49c409ff8a46d3e3",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/es-mx/about/": {
-  "hash": "be51a9d37bc527f2",
+  "hash": "cc689b8a254dbfc2",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/es-mx/board-and-dice-games/": {
@@ -180,16 +180,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/es-mx/card-games/": {
-  "hash": "5b89358b2e6c623e",
-  "lastmod": "2026-12-27"
+  "hash": "063d24c35db3e374",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/es-mx/logic-puzzles/": {
   "hash": "62d863529cccbc55",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/es-mx/number-puzzles/": {
-  "hash": "6a4bcd84b88890ad",
-  "lastmod": "2026-12-26"
+  "hash": "93708ef7612b1b91",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/es-mx/shape-and-picture-puzzles/": {
   "hash": "349b9ca2710ba927",
@@ -200,7 +200,7 @@
   "lastmod": "2026-12-26"
  },
  "https://runlumi.app/games/euchre-table/": {
-  "hash": "c701ffeb052d20c8",
+  "hash": "ac1ab387b5ab5ede",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/farkle-table/": {
@@ -212,11 +212,11 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/fr/": {
-  "hash": "5b89d4353705e9d5",
+  "hash": "8ebed48305a5d413",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/fr/about/": {
-  "hash": "4579527d4b6b6598",
+  "hash": "f4f92c4f7f0911b3",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/fr/board-and-dice-games/": {
@@ -228,16 +228,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/fr/card-games/": {
-  "hash": "4ce5270453e61fcd",
-  "lastmod": "2026-12-27"
+  "hash": "227c12cd2f3a1056",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/fr/logic-puzzles/": {
   "hash": "e625ecb0cd9a34c7",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/fr/number-puzzles/": {
-  "hash": "45c0add47b895e22",
-  "lastmod": "2026-12-26"
+  "hash": "1bd228f92b0eb45f",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/fr/shape-and-picture-puzzles/": {
   "hash": "8748fb7e8f735306",
@@ -248,7 +248,7 @@
   "lastmod": "2026-12-26"
  },
  "https://runlumi.app/games/freecell-table/": {
-  "hash": "78fe65895fa82626",
+  "hash": "163326ef41ff6091",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/futoshiki-terrace/": {
@@ -260,7 +260,7 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/gin-rummy-table/": {
-  "hash": "e6b3aed23357b306",
+  "hash": "d668a72965ee8910",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/good-eye/": {
@@ -268,19 +268,19 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/hanafuda-garden/": {
-  "hash": "02f42e3885617740",
-  "lastmod": "2026-12-23"
+  "hash": "b259923bf7cb55ec",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/hearts-table/": {
-  "hash": "239a2cefad694862",
+  "hash": "20fec29e9aebcddc",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/hi/": {
-  "hash": "68fb1412997ac8f4",
+  "hash": "b7a7a496ce38c7db",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/hi/about/": {
-  "hash": "96436f44642dc61a",
+  "hash": "f4d719362114d00e",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/hi/board-and-dice-games/": {
@@ -292,16 +292,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/hi/card-games/": {
-  "hash": "1da5fc4361936273",
-  "lastmod": "2026-12-27"
+  "hash": "73610ced41c14606",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/hi/logic-puzzles/": {
   "hash": "5da3300e0b896a5e",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/hi/number-puzzles/": {
-  "hash": "6251387ca33a5ca0",
-  "lastmod": "2026-12-26"
+  "hash": "60675830e2420186",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/hi/shape-and-picture-puzzles/": {
   "hash": "921af9d0ca3a89ff",
@@ -324,11 +324,11 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/id/": {
-  "hash": "69860674f7e7d10d",
+  "hash": "b1abf6f92ede6a89",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/id/about/": {
-  "hash": "15445ca48ca4d49d",
+  "hash": "79fbf62d36bd4c07",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/id/board-and-dice-games/": {
@@ -340,16 +340,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/id/card-games/": {
-  "hash": "be44c346feec3a62",
-  "lastmod": "2026-12-27"
+  "hash": "f22170249d2fe065",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/id/logic-puzzles/": {
   "hash": "0643d7983e5c8a03",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/id/number-puzzles/": {
-  "hash": "acead0fae3bd5904",
-  "lastmod": "2026-12-26"
+  "hash": "1330323994ae7868",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/id/shape-and-picture-puzzles/": {
   "hash": "8b67948359b19509",
@@ -360,11 +360,11 @@
   "lastmod": "2026-12-26"
  },
  "https://runlumi.app/games/it/": {
-  "hash": "3e981d411070e771",
+  "hash": "3642e0f0059abac3",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/it/about/": {
-  "hash": "77a728682869e827",
+  "hash": "bcbe067fd03ac4af",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/it/board-and-dice-games/": {
@@ -376,16 +376,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/it/card-games/": {
-  "hash": "847fe1f43620dea8",
-  "lastmod": "2026-12-27"
+  "hash": "781cb966dd829643",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/it/logic-puzzles/": {
   "hash": "630b20ba112ca9e5",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/it/number-puzzles/": {
-  "hash": "e9a28942f21d8bbc",
-  "lastmod": "2026-12-26"
+  "hash": "31a2adb03390ba88",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/it/shape-and-picture-puzzles/": {
   "hash": "3a6d4b5a448971a2",
@@ -396,11 +396,11 @@
   "lastmod": "2026-12-26"
  },
  "https://runlumi.app/games/ja/": {
-  "hash": "1e4296216e7eee0d",
+  "hash": "46fde4fe1f438c86",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ja/about/": {
-  "hash": "b9dc5efc5d37586e",
+  "hash": "a1c2f5931575b394",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ja/board-and-dice-games/": {
@@ -412,16 +412,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ja/card-games/": {
-  "hash": "5f0d0797205a0837",
-  "lastmod": "2026-12-27"
+  "hash": "e775fb04347f217d",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ja/logic-puzzles/": {
   "hash": "e5c5f1e434a2e535",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ja/number-puzzles/": {
-  "hash": "5e601bf97f05254a",
-  "lastmod": "2026-12-26"
+  "hash": "5940b414106ab530",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ja/shape-and-picture-puzzles/": {
   "hash": "d1c9c7c410f73d0d",
@@ -440,15 +440,15 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/killer-sudoku-table/": {
-  "hash": "a395155160049362",
+  "hash": "a531e57573e281a1",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ko/": {
-  "hash": "95d1c876058bb905",
+  "hash": "81b8dea29e0e2acd",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ko/about/": {
-  "hash": "1d32b2aab95a417e",
+  "hash": "0e8c7f760ea924c0",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ko/board-and-dice-games/": {
@@ -460,16 +460,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ko/card-games/": {
-  "hash": "79329ea19d85a9c8",
-  "lastmod": "2026-12-27"
+  "hash": "ddd481cffdc40fd8",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ko/logic-puzzles/": {
   "hash": "17efc1105f7ff4af",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ko/number-puzzles/": {
-  "hash": "baf59c9ff8c2a05b",
-  "lastmod": "2026-12-26"
+  "hash": "bd2e64ec4a32c417",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ko/shape-and-picture-puzzles/": {
   "hash": "ee4c4d44f09c23ef",
@@ -540,8 +540,8 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/number-puzzles/": {
-  "hash": "2883211b7321542c",
-  "lastmod": "2026-12-26"
+  "hash": "7ba2df3e815e7fde",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/number-pyramid/": {
   "hash": "e0576413ffa860cb",
@@ -572,19 +572,19 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pinochle-parlor/": {
-  "hash": "cebd2a210de68182",
-  "lastmod": "2026-12-27"
+  "hash": "10a1430444613451",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pipe-garden/": {
   "hash": "f04f061d5086c69d",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pl/": {
-  "hash": "b11ce0c0226e0d26",
+  "hash": "2be2208d1148717d",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pl/about/": {
-  "hash": "d534f3b45c5b74d7",
+  "hash": "7ec2237f0b21be5a",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pl/board-and-dice-games/": {
@@ -596,16 +596,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/pl/card-games/": {
-  "hash": "1144858be7b2948f",
-  "lastmod": "2026-12-27"
+  "hash": "ec5602609ad67140",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pl/logic-puzzles/": {
   "hash": "ddc85953a7b0c49d",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/pl/number-puzzles/": {
-  "hash": "f675c74556c8a3f9",
-  "lastmod": "2026-12-26"
+  "hash": "15d5f51d7483a9f9",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pl/shape-and-picture-puzzles/": {
   "hash": "036b9b021e799fba",
@@ -623,12 +623,16 @@
   "hash": "692daa7e6bc1fbd1",
   "lastmod": "2026-12-30"
  },
+ "https://runlumi.app/games/prop-and-cop/": {
+  "hash": "3341bfdd5a40e36a",
+  "lastmod": "2027-01-01"
+ },
  "https://runlumi.app/games/pt-br/": {
-  "hash": "50bdf62fee9aa687",
+  "hash": "7bcc4bac2e37002a",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pt-br/about/": {
-  "hash": "67e963326fbfede1",
+  "hash": "6f62c33a1e260e2b",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pt-br/board-and-dice-games/": {
@@ -640,16 +644,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/pt-br/card-games/": {
-  "hash": "cec9c590ba38a829",
-  "lastmod": "2026-12-27"
+  "hash": "eed6d2b9423a5c3e",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pt-br/logic-puzzles/": {
   "hash": "da53dcf6e1fcb139",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/pt-br/number-puzzles/": {
-  "hash": "107aeef416cce619",
-  "lastmod": "2026-12-26"
+  "hash": "69b82da732d47291",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pt-br/shape-and-picture-puzzles/": {
   "hash": "9704c98804ecf7ca",
@@ -664,7 +668,7 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/pyramid-table/": {
-  "hash": "d90c5756c6a431d4",
+  "hash": "07fb8213394a2a7d",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/quiet-camp/": {
@@ -688,11 +692,11 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ru/": {
-  "hash": "6841888822052441",
+  "hash": "6e34f1076324e421",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ru/about/": {
-  "hash": "c70dc2aa00e0ced3",
+  "hash": "8380879d8ae00ca4",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ru/board-and-dice-games/": {
@@ -704,16 +708,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ru/card-games/": {
-  "hash": "424f0cb67c7795f3",
-  "lastmod": "2026-12-27"
+  "hash": "61938757bb8c0686",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ru/logic-puzzles/": {
   "hash": "0a08b5db1fb1b84b",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/ru/number-puzzles/": {
-  "hash": "cc23a7166ae035a5",
-  "lastmod": "2026-12-26"
+  "hash": "c26eaeeea92640ac",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/ru/shape-and-picture-puzzles/": {
   "hash": "f02421b8a320157c",
@@ -752,7 +756,7 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/spades-table/": {
-  "hash": "f4a711c28de9f4d8",
+  "hash": "7789616f0eb8ee66",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/star-atlas/": {
@@ -792,11 +796,11 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/tr/": {
-  "hash": "183c721cfaee8ce4",
+  "hash": "12533a0b41d1e808",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/tr/about/": {
-  "hash": "c395e9d387cea8af",
+  "hash": "7d1cf0a72c027deb",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/tr/board-and-dice-games/": {
@@ -808,16 +812,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/tr/card-games/": {
-  "hash": "050c319db90f51da",
-  "lastmod": "2026-12-27"
+  "hash": "e458ec88a780049c",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/tr/logic-puzzles/": {
   "hash": "f863571a99a5fe8f",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/tr/number-puzzles/": {
-  "hash": "65af420e03d31ef6",
-  "lastmod": "2026-12-26"
+  "hash": "1b108f8a37137c70",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/tr/shape-and-picture-puzzles/": {
   "hash": "6b6e28facc38567c",
@@ -828,7 +832,7 @@
   "lastmod": "2026-12-26"
  },
  "https://runlumi.app/games/tripeaks-table/": {
-  "hash": "23d20bfe29a3ec36",
+  "hash": "de488d2b04ecd1ec",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/turncoat-shogi/": {
@@ -840,11 +844,11 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/vi/": {
-  "hash": "55f5bcaec5a89f19",
+  "hash": "45096d94bd790017",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/vi/about/": {
-  "hash": "e66a90290caebe16",
+  "hash": "3221d105f0e410db",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/vi/board-and-dice-games/": {
@@ -856,16 +860,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/vi/card-games/": {
-  "hash": "bc2bcf25d81e1a3e",
-  "lastmod": "2026-12-27"
+  "hash": "d15b68e0534076d8",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/vi/logic-puzzles/": {
   "hash": "1a11f3e131cef3be",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/vi/number-puzzles/": {
-  "hash": "762f7c93626434e8",
-  "lastmod": "2026-12-26"
+  "hash": "d2e101d7b2f9a207",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/vi/shape-and-picture-puzzles/": {
   "hash": "a87b9c7d8f3652d7",
@@ -904,11 +908,11 @@
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/zh-cn/": {
-  "hash": "63493ef7feef3ccf",
+  "hash": "b8eac01202cfe32d",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/zh-cn/about/": {
-  "hash": "bea23409c20c0835",
+  "hash": "1b2d16eccd2071ae",
   "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/zh-cn/board-and-dice-games/": {
@@ -920,16 +924,16 @@
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/zh-cn/card-games/": {
-  "hash": "b631e2d5db5c553e",
-  "lastmod": "2026-12-27"
+  "hash": "365575d55637fdba",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/zh-cn/logic-puzzles/": {
   "hash": "6632a0ec68cd15c8",
   "lastmod": "2026-12-23"
  },
  "https://runlumi.app/games/zh-cn/number-puzzles/": {
-  "hash": "405413a4be2da354",
-  "lastmod": "2026-12-26"
+  "hash": "0e11526648d7dc4e",
+  "lastmod": "2027-01-01"
  },
  "https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/": {
   "hash": "e809ee16e1352966",

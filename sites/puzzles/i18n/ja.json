@@ -1301,6 +1301,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "1人で1〜3人のコンピュータープレイヤーと対戦する、無料でオフラインのブラフダイスです。"
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "ソロ・ホイスト"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "コンピュータの3人を相手に一人で遊ぶ、無料でオフラインのソロ・ホイスト。"
   }
  }
 }

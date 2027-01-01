@@ -1336,6 +1336,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Ein kostenloses Lügenwürfeln, offline, für eine Person gegen einen bis drei Computerspieler."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Solo Whist"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Ein kostenloses Solo-Whist-Spiel, das offline läuft, für eine Person gegen drei Computerspieler."
   }
  }
 }

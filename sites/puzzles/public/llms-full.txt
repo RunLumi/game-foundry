@@ -216,6 +216,43 @@ Questions:
 - What happens if two players share the lowest score? The game does not end on a tie for lowest. Play goes on until one player has the lowest score alone.
 - Is the game in my language? The menus and help are offered in 75 languages. Every language other than English is a machine draft that a native speaker has not yet checked.
 
+### Prop & Cop (Solo whist)
+
+URL: https://runlumi.app/games/prop-and-cop/
+Available: not available to download yet
+
+Prop & Cop is a free, offline game of solo whist for one person against three computer players. Each bid is a railway ticket that shows how many tricks it needs: prop and cop, solo, misère, abundance, open misère or all thirteen. The others know only their own cards, the bids and what was played. A hint names a move and says why. No ads, betting, clock or account.
+
+How to play:
+1. Everybody gets thirteen cards. The last one dealt is turned up and shows the trumps.
+2. Bid in turn or pass. The highest bid is played, usually by one player against three.
+3. Play a card of the suit that is led if you have one.
+4. The highest card takes the trick, but any trump beats the other suits.
+5. Win the tricks you promised. In a misère, win none.
+
+What are prop and cop? A prop is a proposal to win eight tricks with a partner. Whoever says cop accepts and becomes the partner for that hand.
+
+What is a misère? A promise to win no trick at all, without trumps. In an open misère your cards are laid on the table after the first trick.
+
+How is it scored? Each of the three others pays or gets 1 point for a solo, 2 for a misère, 3 for an abundance, 4 for an open misère and 6 for all thirteen. With a partner each of you wins or loses 1. Overtricks do not count.
+
+Tips:
+- For a solo, count sure tricks: high trumps, aces, and kings that are guarded.
+- Low cards in every suit make a misère. One lone high card can lose it.
+- When you defend, lead through the soloist's weak suits rather than trumps.
+
+Questions:
+- Is Prop & Cop free? Prop & Cop will be free. There are no ads, no in-app purchases and no subscription.
+- Does Prop & Cop work offline? Yes. Prop & Cop plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Prop & Cop on? Prop & Cop is not available to download yet.
+- Does Prop & Cop collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Prop & Cop has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Prop & Cop? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can I play against other people? No. Prop & Cop is for one person against three computer players.
+- Do the computer players see my cards? No. Each is given its own cards, the bids and what was played. In an open misère everybody sees the cards that lie open.
+- Is there betting or money in the game? No. Points are counted, nothing else.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Gin Rummy Table (Gin Rummy)
 
 URL: https://runlumi.app/games/gin-rummy-table/
@@ -686,14 +723,16 @@ What does Check as I go do? It is an optional switch in the menu and is off by d
 What do the Help and Why? buttons show? The "?" button opens the rules in three short steps, a key to every mark on the board, and a "Why?" sentence for the last hint you used.
 
 Features:
+- Expert: 300 boards with no number given, made for the rule of 45. None of them needs a guess
 - Sixty numbered boards in Easy, Medium and Hard, then endless new ones. Every board is checked by a solver to have exactly one solution and to fall to logic alone
 - Dots: a white dot joins numbers one apart, a black dot joins a number and its double, and no dot is a clue too. Sixty boards, then endless new ones
 - Operators: cages that use + − × ÷ to make their corner number. Sixty boards, then endless new ones
 - Today's board: one fresh board each day, the same for everyone, kept apart from your journey
-- Cage sums: select a square and the number sets that still fit its cage appear under the board. Switch it off in the menu
-- Hints light the next square first; tap ? to see why in one plain sentence
+- The ruler: draw a finger along a row, a column or a box, and the game takes the whole cages away from 45 for you
+- Number sets: select a square and every set that fits its cage appears under the board. Tap a set to cross it out. Switch this off in the menu
+- Hints show the next step, also which numbers cannot go in a square; tap ? to see why in one plain sentence
 - Pencil notes, unlimited undo and redo, and an optional check as you go
-- Badges at 10, 25, 50, 100 and 150 boards, and for finishing all 180
+- Badges at 10, 25, 50, 100, 150 and 200 boards, and for finishing all 480
 - Large numbers, Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - Menus, rules and hints in 75 languages
 
@@ -765,6 +804,19 @@ How to play:
 How does each cage operation work? A sum cage adds its digits, and a product cage multiplies them. A difference cage takes the gap between its two digits. A quotient cage needs the larger digit divided by the smaller to give the target exactly. A single-value cage holds its number.
 
 Does every board have one answer? Yes. The build's solver is required to show exactly one valid solution on every board, and the scene tests solve the first board with real taps on the keypad.
+
+Features:
+- 480 boards in four books: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7
+- Every board has one solution, and reasoning alone finds it
+- Every board is open from the start. Go straight to Expert if you like
+- The light bulb shows where to look and says why, one thought at a time. You decide how much you want to hear
+- The "?" sheet keeps the whole line of thought
+- Pencil notes that tidy themselves when you set a number
+- Tap a cage and read which number sets can fill it. Switch this off if you prefer to work it out
+- Undo takes back every change, even a restart
+- 5×5 on Monday and Tuesday, 6×6 in midweek, 7×7 at the weekend
+- Large numbers and keys, Larger text, High contrast, Reduce motion, and switches for sound and vibration
+- Finished cages have a pattern as well as a color
 
 Tips:
 - Start with the cages that have only one answer. A single-value cage is already fixed, and a difference of 3 in two squares can only be 1 and 4.

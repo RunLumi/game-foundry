@@ -1330,6 +1330,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "Un jeu de dés du menteur gratuit et hors ligne, pour une personne contre un à trois joueurs gérés par l’ordinateur."
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "Whist solo"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "Un jeu de whist solo gratuit et hors ligne, pour une personne contre trois joueurs gérés par l’ordinateur."
   }
  }
 }

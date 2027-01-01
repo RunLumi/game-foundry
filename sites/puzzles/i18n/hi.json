@@ -1297,6 +1297,14 @@
   "game.this-big.blurb": {
    "en": "A free, offline game of liar's dice for one person against one to three computer players.",
    "text": "एक व्यक्ति के लिए मुफ़्त, ऑफ़लाइन ब्लफ़ वाला पासा खेल, एक से तीन कंप्यूटर खिलाड़ियों के ख़िलाफ़।"
+  },
+  "game.prop-and-cop.type": {
+   "en": "Solo whist",
+   "text": "सोलो व्हिस्ट"
+  },
+  "game.prop-and-cop.blurb": {
+   "en": "A free, offline game of solo whist for one person against three computer players.",
+   "text": "एक मुफ़्त, ऑफ़लाइन सोलो व्हिस्ट गेम, जिसमें एक व्यक्ति कंप्यूटर के तीन खिलाड़ियों के ख़िलाफ़ खेलता है।"
   }
  }
 }
