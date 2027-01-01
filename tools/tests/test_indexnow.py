@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest import mock
 
@@ -122,6 +123,22 @@ class ChangeTests(unittest.TestCase):
         self.web.pages.pop(BASE + "gone/")  # a dropped page passes once it 404s
         stale = ix.wait_live(self.site, [BASE + "edited/", BASE + "gone/"], self.web, timeout=0)
         self.assertEqual(stale, [BASE + "edited/"])
+
+    def test_dropped_page_may_redirect_to_its_replacement(self):
+        # The fetcher follows redirects, so the old address answers 200 with the replacement's bytes.
+        moved = replace(self.site, moved=(("gone/", "edited/"),))
+        url = BASE + "gone/"
+        self.web.pages[url] = (200, b"<html>new</html>")
+        self.assertTrue(ix.serves_build(moved, url, self.web))
+        self.assertFalse(ix.serves_build(self.site, url, self.web))  # only for addresses listed as moved
+        self.web.pages[url] = (200, b"<html>gone</html>")
+        self.assertFalse(ix.serves_build(moved, url, self.web))  # still the old page
+
+    def test_games_site_expects_old_vietnamese_pages_in_english(self):
+        games = ix.SITES["games"]
+        self.assertEqual(games.replacement(games.base + "vi/card-games/"), games.base + "card-games/")
+        self.assertEqual(games.replacement(games.base + "vi/"), games.base)
+        self.assertIsNone(games.replacement(games.base + "card-games/"))
 
     def test_deploy_builds_then_deploys_then_submits_what_changed(self):
         commands: list[list[str]] = []

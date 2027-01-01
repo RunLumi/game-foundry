@@ -42,7 +42,12 @@ mode: new
 Any phone, tablet or simulator, so also how dragging feels and how long the search takes there; Android; sound and haptics; VoiceOver and TalkBack; High contrast by eye; airplane mode; players of any age; how hard the gardens feel; the review prompt; native review of 35 languages (least sure: Potting Yard, Lantern light, the word for garden in fi, it, pt); search keywords against real search data. Return reminders are not built.
 
 ## Stores
-Filled in after the merge, see `publishing_status.json` and `store/release-status.csv`.
+[RunLumi/game-foundry#792](https://github.com/RunLumi/game-foundry/pull/792) merged as bce547291 with 8 of 8 checks green on 9be0335e2. Both packages were built from 9be0335e2 and read back: ID, 1.0.0 (1), distribution signature, privacy manifest, iPhone only, statistics configured, no tests or tools inside, no advertising ID permission. SHA-256: IPA b8578482fff9c39ad47aa4449178abefd29a8a2a98ce27e6a2af51f6743c6b8b, AAB 2835ce397fc50b9405608e69ec4073ecafa2a45379bd95af4c1de5982d765337, both in `$STORE_OUT/pumpkin-cellar/`.
+- **App Store: submitted, WAITING_FOR_REVIEW, not approved.** Record 6854992104, made in this run. Submitted 2027-01-01 at 12:36 (UTC+7), submission 3d8f1f6f-bd18-46c0-92ae-efe14f93364f. Read back: 1.0.0, automatic release, 4+, free, Puzzle and Family, 38 locales, eight pictures, all territories except mainland China. Content rights: no third-party content. Encryption: exempt, as the owner answered before. App Privacy published and read back after a reload: Product Interaction, Device ID, Coarse Location, for analytics, not linked, no tracking.
+- **Banners** placed on the version and looked at in Apple's Preview on iPhone: search results in light, product page in light and dark. Not looked at: iPad, other languages.
+- `asc_listing.py` names the version 1.0.1 unless `STORE_VERSION` is set, and its review notes say "no analytics". Both were corrected before the submission (`review_notes.py`).
+- **Web page:** https://runlumi.app/games/pumpkin-cellar/ answers 200 since about 12:35; Worker version 920bc1e3-a3d5-498e-b29f-c3cccdbc7f35, IndexNow 200 for 58 addresses. The site is deployed only after main has been verified, about 18 minutes after the merge.
+- **Google Play:** not tried, Play Console not opened. Weekly limit for new apps (last refusal 2026-12-30), older games first. Signed bundle ready.
 
 ## Next
 Read Apple's answer; after a 4.3(a) rejection stop and tell the owner. Somebody should play five gardens on a phone. Google Play after the older games, from about 2027-01-02.

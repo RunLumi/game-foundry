@@ -34,6 +34,9 @@ export const SECURITY_HEADERS = {
   "Cross-Origin-Opener-Policy": "same-origin",
 };
 
+// Vietnamese pages were removed on 2027-01-01 (owner's decision). Old links go to the same page in English.
+const REMOVED_LANGUAGE = /^\/vi(?:\/|$)/;
+
 const LONG_CACHE = "public, max-age=604800, stale-while-revalidate=86400";
 const PAGE_CACHE = "public, max-age=300, stale-while-revalidate=3600";
 const TEXT_CACHE = "public, max-age=3600";
@@ -82,6 +85,9 @@ export default {
     }
 
     const inner = url.pathname.slice(MOUNT.length);
+    if (REMOVED_LANGUAGE.test(inner)) {
+      return Response.redirect(`${ORIGIN}${MOUNT}${inner.replace(REMOVED_LANGUAGE, "/")}${url.search}`, 301);
+    }
     const lastSegment = inner.split("/").pop();
     if (!inner.endsWith("/") && !lastSegment.includes(".")) {
       return Response.redirect(`${ORIGIN}${MOUNT}${inner}/${url.search}`, 301);

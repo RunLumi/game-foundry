@@ -1,4 +1,4 @@
-"""Games and store listings do not support Vietnamese (owner, 2026-12-31; AGENTS.md, Localization)."""
+"""No Vietnamese in games, store listings or landing pages (owner, 2026-12-31 and 2027-01-01; AGENTS.md)."""
 import csv
 import json
 import re
@@ -49,6 +49,24 @@ class NoVietnameseTests(unittest.TestCase):
             if isinstance(stores, dict):
                 codes |= {code for group in stores.values() for code in group}
         self.assertFalse(CODES & codes)
+
+    def test_not_on_the_landing_site(self):
+        site = ROOT / "sites" / "puzzles"
+        self.assertFalse((site / "i18n" / "vi.json").exists())
+        self.assertFalse((site / "public" / "vi").exists())
+        locales = (ROOT / "tools/store_catalog/site_locales.py").read_text(encoding="utf-8")
+        self.assertIsNone(PICKER_ENTRY.search(locales))
+        pages = [p for p in (site / "public").rglob("*") if p.suffix in {".html", ".xml", ".txt"}]
+        self.assertGreater(len(pages), 100)
+        mark = re.compile(r'/games/vi/|(?:hreflang|lang)="vi(?:-VN)?"|Tiếng Việt')
+        self.assertEqual(rel(p for p in pages if mark.search(p.read_text(encoding="utf-8"))), [])
+
+    def test_vietnamese_games_stay_closed_in_the_queue(self):
+        with (ROOT / "docs/portfolio/top-250.csv").open(encoding="utf-8", newline="") as fh:
+            rows = [r for r in csv.DictReader(fh) if r["source"] in {"IR-159", "IR-160"}]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            self.assertTrue(row["proposed_difference"].startswith("Do not build"), row["game"])
 
 
 if __name__ == "__main__":

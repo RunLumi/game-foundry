@@ -78,7 +78,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 77,Reserve,Card / board / dice,39,Durak (Throw-In & Transfer),New concept,,,durak offline,,,Attack and defend with cards until one player remains,Supports throw-in and transfer rules.,IR-161
 78,Reserve,Other,13,Ice Curling Curl & Sweep,New concept,,,curling game offline,,,Deliver stones toward the house and sweep to tune distance,Control spin and sweep speed.,IR-311
 79,Reserve,Word / logic,27,Proverb & Idiom Restorer,New concept,phrasebridge,,idiom puzzle offline,,,Rebuild scrambled proverbs and sayings,Includes sayings from different cultures.,IR-269
-80,Reserve,Card / board / dice,40,Tiến Lên Miền Nam,New concept,,,tien len mien nam offline,,,Shed Vietnamese card combinations before opponents,Offline play without coin prompts.,IR-159
+80,Reserve,Card / board / dice,40,Tiến Lên Miền Nam,New concept,,,tien len mien nam offline,,,Shed Vietnamese card combinations before opponents,Do not build: closed by the owner on 2027-01-01 (no Vietnamese games).,IR-159
 81,Reserve,Word / logic,28,Prefix-Suffix Word Factory,New concept,,,vocabulary builder game offline,,,Attach affixes to word stems before the conveyor fills,A light word-building time challenge.,IR-271
 82,Reserve,Card / board / dice,41,Belote,Suite candidate,,,belote hors ligne,,,Declare trump and score tricks in pairs.,Explain mandatory overtrumps.,IR-020
 83,Reserve,Other,14,Offline Snooker Sim,New concept,,,snooker offline,,,Clear reds and colors under snooker scoring rules,Fifteen-red table with safety-aware AI.,IR-303
@@ -90,7 +90,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 89,Reserve,Word / logic,31,Latin & Greek Root Matcher,New concept,,,etymology word game,,,Combine roots and affixes to infer definitions,Unlock uncommon word meanings through morphology.,IR-270
 90,Reserve,Card / board / dice,44,Schnapsen / Sixty-Six,New concept,,,schnapsen offline,,,Play a fast two-player duel with a 20-card deck,A compact Austrian/German ruleset.,IR-170
 91,Reserve,Word / logic,32,Rhyme & Meter Verse Puzzle,New concept,,,rhyming word game,,,Complete rhyming lines and meter patterns,Offline poem and limerick puzzles.,IR-272
-92,Reserve,Card / board / dice,45,Phỏm (Tá Lả),New concept,,,phom ta la offline,,,Draw and discard to form melds and minimize unmatched cards,Clean offline Vietnamese meld strategy.,IR-160
+92,Reserve,Card / board / dice,45,Phỏm (Tá Lả),New concept,,,phom ta la offline,,,Draw and discard to form melds and minimize unmatched cards,Do not build: closed by the owner on 2027-01-01 (no Vietnamese games).,IR-160
 93,Reserve,Other,16,Pass-and-Play Trivia Deck,New concept,,,trivia game offline 2 player,,,Take turns answering trivia questions on one device.,Curated offline packs for couples and groups.,IR-039
 94,Reserve,Word / logic,33,Bilingual Word-Pair Match,New concept,,,bilingual word match,,,Match equivalent words across two languages,"Offline language pairs include EN/ES, EN/JP, and EN/FR.",IR-274
 95,Reserve,Card / board / dice,46,Cassino (Fishing Card),New concept,,,cassino card game offline,,,Capture cards and build table sums,Clear visual stacks for capture decisions.,IR-172
