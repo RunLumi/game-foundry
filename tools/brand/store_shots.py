@@ -24,7 +24,7 @@ from brand_kit import BRANDS, backdrop, font, hexc, rounded  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 GODOT = os.environ.get("GODOT", "/Volumes/SSD/godot-4.7.2/Godot.app/Contents/MacOS/Godot")
-SHOTS = json.loads((Path(__file__).parent / "shots.json").read_text())
+SHOTS = json.loads((Path(__file__).parent / "shots.json").read_text(encoding="utf-8"))
 W, H, K = 430, 932, 3
 
 
