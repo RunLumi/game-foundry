@@ -1,115 +1,137 @@
 extends RefCounted
-## Standard nonogram: row/column clues specify lengths of consecutive
-## filled blocks, separated by one or more empty cells. Mark every
-## square as filled (1) or empty (2) to finish. Boards are square, 5 to 6 per side.
-const MIN_SIDE:int=5
-const MAX_SIDE:int=6
+## The rules of the game and nothing else. A board is square; its state is one list with a number for each
+## square: 0 nothing, 1 painted, 2 marked as staying empty. The picture is done when the painted squares
+## are right; marks are notes and never needed.
 
-static func side(level:Dictionary)->int:
-    return int(level.get("size",-1))
+const PAINT := 1
+const MARK := 2
 
-static func blank(level:Dictionary)->Array:
-    var out:Array=[]
-    var total:int=side(level)*side(level)
-    if total<=0:return out
-    out.resize(total)
-    out.fill(0)
-    return out
 
-static func valid_level(level:Dictionary)->bool:
-    var n:int=side(level)
-    if n<MIN_SIDE or n>MAX_SIDE or typeof(level.get("rows"))!=TYPE_ARRAY or typeof(level.get("cols"))!=TYPE_ARRAY:return false
-    if level["rows"].size()!=n or level["cols"].size()!=n:return false
-    for sequence in level["rows"]+level["cols"]:
-        var occupied:int=0
-        for v in sequence:
-            if int(v)<1 or int(v)>n:return false
-            occupied+=int(v)
-        if not sequence.is_empty() and occupied+sequence.size()-1>n:return false
-    return true
+static func blank(board: Dictionary) -> Array:
+	var out := []
+	out.resize(int(board["n"]) * int(board["n"]))
+	out.fill(0)
+	return out
 
-static func valid_entries(level:Dictionary,raw:Variant)->bool:
-    var total:int=side(level)*side(level)
-    if total<=0 or typeof(raw)!=TYPE_ARRAY or raw.size()!=total:return false
-    for v in raw:
-        if typeof(v) not in [TYPE_INT,TYPE_FLOAT]:return false
-        var n:float=float(v)
-        if not is_finite(n) or floorf(n)!=n or n<0.0 or n>2.0:return false
-    return true
 
-static func runs(items:Array)->Array:
-    var groups:Array=[]
-    var active:int=0
-    for mark in items:
-        if int(mark)==1:
-            active+=1
-        elif active>0:
-            groups.append(active)
-            active=0
-    if active>0:groups.append(active)
-    return groups
+## The lengths of the painted stretches, in order.
+static func runs(line_state: Array) -> Array:
+	var out := []
+	var length := 0
+	for v in line_state:
+		if v == PAINT:
+			length += 1
+		elif length > 0:
+			out.append(length)
+			length = 0
+	if length > 0:
+		out.append(length)
+	return out
 
-static func _line(entries:Array,index:int,vertical:bool,n:int)->Array:
-    var out:Array=[]
-    for j in range(n):
-        out.append(entries[j*n+index] if vertical else entries[index*n+j])
-    return out
 
-static func complete(level:Dictionary,entries:Array)->bool:
-    if not valid_entries(level,entries) or entries.has(0):return false
-    var n:int=side(level)
-    for i in range(n):
-        if runs(_line(entries,i,false,n))!=level["rows"][i]:return false
-        if runs(_line(entries,i,true,n))!=level["cols"][i]:return false
-    return true
+static func squares(k: int, down: bool, n: int) -> Array:
+	return range(k, n * n, n) if down else range(k * n, k * n + n)
 
-## Translated through the game's string table (QA Z4); English when no table matches.
-static func _t(text:String)->String:
-    return str(TranslationServer.translate(text))
 
-static func status(level:Dictionary,entries:Array)->String:
-    if complete(level,entries):return _t("Every row and column matches. Picture revealed.")
-    var n:int=side(level)
-    var valid_lines:int=0
-    for i in range(n):
-        var row:Array=_line(entries,i,false,n)
-        var col:Array=_line(entries,i,true,n)
-        if not row.has(0) and runs(row)==level["rows"][i]:valid_lines+=1
-        if not col.has(0) and runs(col)==level["cols"][i]:valid_lines+=1
-    return _t("%d of %d clue lines match.")%[valid_lines,2*n]
+static func line(state: Array, k: int, down: bool, n: int) -> Array:
+	return squares(k, down, n).map(func(i: int) -> int: return state[i])
 
-static func count_solutions(level:Dictionary,limit:int=2)->int:
-    if not valid_level(level):return 0
-    var out:Dictionary={"count":0}
-    _search(level,blank(level),0,out,limit)
-    return int(out["count"])
 
-static func _search(level:Dictionary,entries:Array,row:int,out:Dictionary,limit:int)->void:
-    var n:int=side(level)
-    if int(out["count"])>=limit:return
-    if row==n:
-        if complete(level,entries):out["count"]=int(out["count"])+1
-        return
-    for mask in range(1<<n):
-        var seq:Array=[]
-        for col in range(n):
-            seq.append(1 if (mask&(1<<col))!=0 else 2)
-        if runs(seq)!=level["rows"][row]:continue
-        var consistent:bool=true
-        for col in range(n):
-            entries[row*n+col]=seq[col]
-            # Any finished partial run cannot exceed its target's run.
-            var prefix:Array=[]
-            for r in range(row+1):prefix.append(entries[r*n+col])
-            var packed:Array=runs(prefix)
-            var wanted:Array=level["cols"][col]
-            if packed.size()>wanted.size():consistent=false
-            else:
-                for j in range(packed.size()):
-                    if packed[j]>wanted[j]:
-                        consistent=false
-                        break
-            if not consistent:break
-        if consistent:_search(level,entries,row+1,out,limit)
-        for col in range(n):entries[row*n+col]=0
-        if int(out["count"])>=limit:return
+static func line_done(board: Dictionary, state: Array, k: int, down: bool) -> bool:
+	return runs(line(state, k, down, board["n"])) == board["cols" if down else "rows"][k]
+
+
+static func complete(board: Dictionary, state: Array) -> bool:
+	for k in int(board["n"]):
+		if not line_done(board, state, k, false) or not line_done(board, state, k, true):
+			return false
+	return true
+
+
+## The state as a person reads it: in a line whose numbers are all painted, the rest counts as marked.
+static func understood(board: Dictionary, state: Array) -> Array:
+	var n: int = board["n"]
+	var out := state.duplicate()
+	for down in [false, true]:
+		for k in n:
+			if line_done(board, state, k, down):
+				for i in squares(k, down, n):
+					if out[i] == 0:
+						out[i] = MARK
+	return out
+
+
+static func lines_done(board: Dictionary, state: Array) -> int:
+	var count := 0
+	for k in int(board["n"]):
+		count += int(line_done(board, state, k, false)) + int(line_done(board, state, k, true))
+	return count
+
+
+## Which numbers of a line can be ticked off: read from both ends for as long as every square is decided,
+## and all of them once the line is right.
+static func ticked(numbers: Array, line_state: Array) -> Array:
+	var out := numbers.map(func(_x: int) -> bool: return false)
+	if runs(line_state) == numbers:
+		return out.map(func(_x: bool) -> bool: return true)
+	for back in [false, true]:
+		var squares_: Array = line_state.duplicate()
+		var wanted: Array = numbers.duplicate()
+		if back:
+			squares_.reverse()
+			wanted.reverse()
+		var at := 0
+		for i in wanted.size():
+			while at < squares_.size() and squares_[at] == MARK:
+				at += 1
+			var length := 0
+			while at < squares_.size() and squares_[at] == PAINT:
+				at += 1
+				length += 1
+			if length != wanted[i] or at < squares_.size() and squares_[at] == 0:
+				break
+			out[wanted.size() - 1 - i if back else i] = true
+	return out
+
+
+## One stroke of a finger: from the square where it began straight to the row or column of the square where
+## it is. `tool` is PAINT or MARK. Beginning on a square that already has it takes it away instead. Only
+## squares like the first one change, so a brush never runs over a mark.
+static func stroke(board: Dictionary, before: Array, tool: int, from: int, to: int) -> Dictionary:
+	var n: int = board["n"]
+	var was: int = before[from]
+	var put := 0 if was == tool else tool
+	var a := Vector2i(from % n, from / n)
+	var b := Vector2i(to % n, to / n)
+	var gap := b - a
+	var step := Vector2i(signi(gap.x), 0) if absi(gap.x) >= absi(gap.y) else Vector2i(0, signi(gap.y))
+	var state := before.duplicate()
+	var touched := []
+	for i in maxi(absi(gap.x), absi(gap.y)) + 1:
+		var at := a + step * i
+		var cell := at.y * n + at.x
+		if before[cell] == was:
+			state[cell] = put
+			touched.append(cell)
+	return {"state": state, "touched": touched, "put": put, "down": step.x == 0 and step.y != 0}
+
+
+## A state from a save, or [] when it does not belong to this board.
+static func checked(board: Dictionary, raw: Variant) -> Array:
+	var size: int = int(board["n"]) * int(board["n"])
+	var values: Array = []
+	if raw is String:
+		for ch in raw:
+			values.append(int(ch) if ch in "012" else -1)
+	elif raw is Array:
+		for v in raw:
+			values.append(int(v) if typeof(v) in [TYPE_INT, TYPE_FLOAT] and float(v) in [0.0, 1.0, 2.0] else -1)
+	return values if values.size() == size and not values.has(-1) else []
+
+
+static func packed(state: Array) -> String:
+	return "".join(PackedStringArray(state.map(func(v: int) -> String: return str(v))))
+
+
+static func is_blank(state: Array) -> bool:
+	return state.all(func(v: int) -> bool: return v == 0)
