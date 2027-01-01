@@ -535,6 +535,15 @@
     <image:image><image:loc>https://runlumi.app/games/kuromasu-windows/shot-1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/goodnight-row/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/goodnight-row/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/goodnight-row/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/goodnight-row/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/goodnight-row/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/goodnight-row/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/numberlink-paths/</loc>
     <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/numberlink-paths/icon.png</image:loc></image:image>

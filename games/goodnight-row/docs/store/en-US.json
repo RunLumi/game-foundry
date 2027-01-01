@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "game_slug": "goodnight-row",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Goodnight Row: Lights Out",
+  "subtitle": "Calm window puzzle, no ads",
+  "promotional_text": "Every house on the row has its lights on. Press a window and its neighbours switch too. 180 houses, the fewest presses worked out for each, and no ads.",
+  "description": "Every house on Goodnight Row has its lights on, and the wiring is old: press a window and it switches, and so do the windows right above, below and beside it.\n\nGoodnight Row is the classic lights out puzzle on the fronts of 180 houses. Close every shutter and the house goes to sleep. Then the moon comes out.\n\nWhat is different here:\n\n• Houses, not squares. A front can have a tower, a gable, a door or a bricked-up window, and every gap changes what a press does. Five by five is only one of many shapes.\n\n• The list of houses is the street itself. Six streets, each built its own way: thatched cottages, mill roofs, stone gables, striped awnings, painted boards, a station clock. Every window stands there as you left it, so you watch a whole street go to sleep.\n\n• The fewest presses are known. The game works them out exactly for every house and shows them beside your own count. A house done in the fewest presses gets a moon.\n\n• Flower pots keep your place. A pot stands on every window you have pressed, because in this puzzle a second press takes the first one back. You see at a glance what you have done.\n\n• A hint from a shortest way. It points at a window that a shortest way to darkness needs and says how many presses are still needed. Ask again and it presses the window for you. When a shortest way means taking one of your presses back, it points at that window. Hints are free and there is no limit.\n\n• Undo, step by step, and start a house again at any time.\n\n180 houses in six streets, from Cottage Lane (three windows wide) to Station Road (six wide, seven high). Every house can be put to sleep. All of them are open from the start, so you can begin wherever you like.\n\nNo ads. No coins, no lives, no clock, no purchases, no account. Plays offline.\n\nEarly evening or midnight colours. Larger text, high contrast and reduced motion are built in. Menus and help are in 36 languages.\n\nEvery house stays as you leave it. Your progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+  "keywords": "puzzle,logic,offline,no wifi,brain,teaser,relaxing,cozy,night,window,house,toggle,flip,switch",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/goodnight-row/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_PUZZLE",
+  "review_items": {
+   "purpose": "Goodnight Row is an original offline logic puzzle of the lights out kind. A house front has lit and dark windows; pressing a window switches it and the windows directly above, below, left and right of it. The house is done when every window is dark. There are 180 houses in six streets.",
+   "setup": "no account, login, sample file or configuration. The first launch opens the first house: press the middle window and the house is done. The street sign at the top opens the list of all houses, and every house is open from the start.",
+   "material": "all pictures inside the game are drawn by our own code; the short interface sounds are CC0 and the fonts are SIL OFL."
+  }
+ },
+ "google_play": {
+  "title": "Goodnight Row: Lights Out",
+  "short_description": "Lights out on 180 house fronts, each with its fewest presses. No ads. Offline.",
+  "full_description": "Every house on Goodnight Row has its lights on, and the wiring is old: press a window and it switches, and so do the windows right above, below and beside it.\n\nGoodnight Row is the classic lights out puzzle on the fronts of 180 houses. Close every shutter and the house goes to sleep. Then the moon comes out.\n\nWhat is different here:\n\n• Houses, not squares. A front can have a tower, a gable, a door or a bricked-up window, and every gap changes what a press does. Five by five is only one of many shapes.\n\n• The list of houses is the street itself. Six streets, each built its own way: thatched cottages, mill roofs, stone gables, striped awnings, painted boards, a station clock. Every window stands there as you left it, so you watch a whole street go to sleep.\n\n• The fewest presses are known. The game works them out exactly for every house and shows them beside your own count. A house done in the fewest presses gets a moon.\n\n• Flower pots keep your place. A pot stands on every window you have pressed, because in this puzzle a second press takes the first one back. You see at a glance what you have done.\n\n• A hint from a shortest way. It points at a window that a shortest way to darkness needs and says how many presses are still needed. Ask again and it presses the window for you. When a shortest way means taking one of your presses back, it points at that window. Hints are free and there is no limit.\n\n• Undo, step by step, and start a house again at any time.\n\n180 houses in six streets, from Cottage Lane (three windows wide) to Station Road (six wide, seven high). Every house can be put to sleep. All of them are open from the start, so you can begin wherever you like.\n\nNo ads. No coins, no lives, no clock, no purchases, no account. Plays offline.\n\nEarly evening or midnight colours. Larger text, high contrast and reduced motion are built in. Menus and help are in 36 languages.\n\nEvery house stays as you leave it. Your progress is saved on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.",
+  "support_url": "https://runlumi.app/games/goodnight-row/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "apple_id": "6855176633",
+  "bundle_id": "com.streamentry.goodnightrow",
+  "package_id": "com.streamentry.goodnightrow",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Puzzle (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'lights out puzzle' and 'lights out'; rival listings and the one rival with public reviews read 2027-01-01; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

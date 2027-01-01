@@ -1401,6 +1401,14 @@
   "game.every-field-once.blurb": {
    "en": "An offline loop logic puzzle with the Country Road rules.",
    "text": "Country Road kurallarıyla çevrimdışı bir döngü mantık bulmacası."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Işıkları söndürme bulmacası"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Ev cephelerinde oynanan ücretsiz, çevrimdışı bir ışıkları söndürme bulmacası."
   }
  }
 }

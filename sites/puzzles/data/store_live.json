@@ -716,6 +716,16 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.halfturn"
    }
   },
+  "goodnight-row": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.goodnightrow",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.goodnightrow"
+   }
+  },
   "hanafuda-garden": {
    "apple": {
     "content_rating": "4+",

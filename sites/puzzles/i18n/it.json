@@ -1406,6 +1406,14 @@
   "game.every-field-once.blurb": {
    "en": "An offline loop logic puzzle with the Country Road rules.",
    "text": "Un rompicapo logico ad anello, offline, con le regole di Country Road."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Rompicapo Lights Out"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Un rompicapo Lights Out gratuito e offline sulle facciate delle case."
   }
  }
 }

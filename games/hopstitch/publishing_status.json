@@ -5,31 +5,31 @@
   "version": "1.0.0",
   "build": "2",
   "commit": "1cf10561dcf965f43a04323955696f94ef0ced92",
-  "stage": "submitted",
+  "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-30T14:40:00+07:00",
+  "updated_at": "2027-01-02T00:56:00+07:00",
   "stores": {
     "app_store": {
-      "status": "in_review",
-      "published": false,
+      "status": "live",
+      "published": true,
       "store_id": "6853948196",
       "reason_code": null,
-      "reason": "1.0.0 (2) from 1cf10561d submitted 2026-12-30, submission 1c88676f-8d43-4eba-aef3-e225a50faaf8, WAITING_FOR_REVIEW, automatic release. App Privacy published the same day: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as the build's privacy manifest says. Not approved. Not checked: any device or simulator, VoiceOver, airplane mode, players, native review of translations.",
-      "next_action": "Read Apple's answer.",
+      "reason": "Live: Apple's public lookup shows 1.0.0 in the US store, released 2027-01-02 at 00:44 (UTC+7). Not run on a phone by us.",
+      "next_action": "Watch first downloads and ratings; test in TestFlight.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-30T14:40:00+07:00"
+      "checked_at": "2027-01-02T00:56:00+07:00"
     },
     "google_play": {
-      "status": "in_review",
-      "published": false,
+      "status": "live",
+      "published": true,
       "store_id": "com.streamentry.hopstitch",
       "reason_code": null,
-      "reason": "Record created 2026-12-26 (app 4974006545205181965). 1.0.0 (2) from 1cf10561d sent for review at 17:08 as one change set of 99: full rollout, 177 countries and regions and the rest of the world, 87 listings, eight pictures, header, all 11 declarations. Rated Everyone / PEGI 3. Managed publishing off, so it goes live on approval. Not approved, not live (read again 2026-12-30: no public page). Not checked: any device, TalkBack, airplane mode, players, native review of translations.",
-      "next_action": "Wait for Google (up to 7 days or more).",
+      "reason": "Live: the public Google Play page answers (US, 2027-01-02). First read live by store-publisher on 2027-01-01 at 21:37.",
+      "next_action": "Watch first downloads and ratings.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-30T10:30:00+07:00"
+      "checked_at": "2027-01-02T00:56:00+07:00"
     }
   }
 }

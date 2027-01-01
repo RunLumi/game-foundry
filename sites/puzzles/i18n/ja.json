@@ -1373,6 +1373,14 @@
   "game.every-field-once.blurb": {
    "en": "An offline loop logic puzzle with the Country Road rules.",
    "text": "「カントリーロード」のルールで遊ぶ、オフラインのループ型ロジックパズルです。"
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "ライツアウト(パズル)"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "家の正面で遊ぶ、無料・オフラインのライツアウトパズルです。"
   }
  }
 }

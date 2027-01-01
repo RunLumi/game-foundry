@@ -1404,6 +1404,14 @@
   "game.every-field-once.blurb": {
    "en": "An offline loop logic puzzle with the Country Road rules.",
    "text": "Un casse-tête logique à boucle, hors ligne, avec les règles de Country Road."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Casse-tête Lights Out"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Un casse-tête Lights Out gratuit et hors ligne, sur des façades de maisons."
   }
  }
 }

@@ -1369,6 +1369,14 @@
   "game.every-field-once.blurb": {
    "en": "An offline loop logic puzzle with the Country Road rules.",
    "text": "컨트리 로드 규칙을 따르는 오프라인 루프 논리 퍼즐입니다."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "라이츠 아웃 퍼즐"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "집 정면에서 즐기는 무료 오프라인 라이츠 아웃 퍼즐입니다."
   }
  }
 }

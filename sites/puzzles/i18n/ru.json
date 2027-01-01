@@ -1370,6 +1370,14 @@
   "game.every-field-once.blurb": {
    "en": "An offline loop logic puzzle with the Country Road rules.",
    "text": "Логическая офлайн-головоломка с замкнутой петлёй по правилам Country Road."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Головоломка «Выключи свет»"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Бесплатная офлайн-головоломка «Выключи свет» на фасадах домов."
   }
  }
 }
