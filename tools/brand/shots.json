@@ -314,7 +314,7 @@
   ],
   [
    "language",
-   "76 languages"
+   "75 languages"
   ]
  ],
  "good-eye": [
@@ -348,7 +348,7 @@
   ],
   [
    "large+aim128",
-   "Larger text, 76 languages"
+   "Larger text, 75 languages"
   ]
  ],
  "tangram-atelier": [
@@ -574,7 +574,7 @@
   ],
   [
    "language",
-   "76 languages"
+   "75 languages"
   ]
  ],
  "tripeaks-table": [
@@ -686,7 +686,7 @@
   ],
   [
    "mid@ja",
-   "Menus and hints in 76 languages"
+   "Menus and hints in 75 languages"
   ]
  ],
  "dominoes-table": [
@@ -754,7 +754,7 @@
   ],
   [
    "language",
-   "76 languages"
+   "75 languages"
   ]
  ],
  "crazy-eights-table": [
@@ -814,7 +814,7 @@
   ],
   [
    "mid@ja",
-   "Menus and hints in 76 languages"
+   "Menus and hints in 75 languages"
   ]
  ],
  "canasta-table": [
@@ -988,7 +988,7 @@
   ],
   [
    "menu",
-   "Three neighbours, 37 languages"
+   "Three neighbours, 36 languages"
   ]
  ],
  "number-pyramid": [
@@ -1260,7 +1260,7 @@
   ],
   [
     "room30+ja+day",
-    "Menus and help in 37 languages"
+    "Menus and help in 36 languages"
   ]
   ],
  "sixgate": [
@@ -1331,7 +1331,7 @@
    "Larger text and no clock"
   ]
  ],
-  "akari-evening": [["mid61", "Light the whole lane"], ["solved43", "Every window on"], ["hint88", "Hints that tell you why"], ["mid146", "Houses without a number"], ["clash30", "See what went wrong"], ["map47", "150 boards, no guessing"], ["daily", "One new board a day"], ["large+mid20", "Larger text, 76 languages"]],
+  "akari-evening": [["mid61", "Light the whole lane"], ["solved43", "Every window on"], ["hint88", "Hints that tell you why"], ["mid146", "Houses without a number"], ["clash30", "See what went wrong"], ["map47", "150 boards, no guessing"], ["daily", "One new board a day"], ["large+mid20", "Larger text, 75 languages"]],
   "star-atlas": [
     ["begun358", "The Queens puzzle, never a guess"],
     ["solved420", "Solve it and night falls"],
