@@ -526,11 +526,12 @@ func _draw_hint() -> void:
 		if int(entries[cell]) in hint_tiles:
 			var box := StyleBoxFlat.new()
 			box.bg_color = P.CLEAR
-			box.border_color = P.RING
-			box.set_border_width_all(4)
+			var plain := Display.high_contrast and face == "numbers"  # white would be lost on white
+			box.border_color = P.RING_EDGE if plain else P.RING
+			box.set_border_width_all(6 if plain else 4)
 			box.set_corner_radius_all(roundi(p * 0.1))
 			box.shadow_color = P.RING_EDGE
-			box.shadow_size = 3
+			box.shadow_size = 0 if plain else 3
 			box.draw_center = false
 			draw_style_box(box, _at(cell).grow(-_groove() - 1.0))
 	if hint_push >= 0 and not Rules.line(n, entries, hint_push).is_empty():
