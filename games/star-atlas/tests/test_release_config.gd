@@ -28,11 +28,16 @@ func _initialize() -> void:
 	check(presets.count('include_filter="telemetry.cfg"') == 2, "both store builds carry the statistics settings")
 	# The iPhone keeps the icon it is live with; Android shows a queen, as the store icon does.
 	check(presets.contains('launcher_icons/main_192x192="res://icon_android.png"'), "Android has its own icon")
-	check(presets.count("icon_android.png, ") == 2, "the icon picture itself is not packed with the game")
+	check(presets.count("icon_android.png, icon_mono.png, ") == 2, "the icon picture itself is not packed with the game")
 	var shown := Image.load_from_file(ProjectSettings.globalize_path("res://icon_android.png"))
 	check(shown != null and shown.get_size() == Vector2i(192, 192), "the Android icon is 192 pixels wide")
 	var layer := Image.load_from_file(ProjectSettings.globalize_path("res://icon_bg.png"))
 	check(layer != null and layer.get_size() == Vector2i(432, 432), "the adaptive layer is 432 pixels wide")
+	check(presets.contains('launcher_icons/adaptive_monochrome_432x432="res://icon_mono.png"'),
+		"themed icons show our crown, not the robot of the engine")
+	var mono := Image.load_from_file(ProjectSettings.globalize_path("res://icon_mono.png"))
+	check(mono != null and mono.get_size() == Vector2i(432, 432) and mono.get_pixel(0, 0).a == 0.0 and mono.get_pixel(216, 240).a == 1.0,
+		"the themed icon is a shape on nothing")
 	if shown != null and layer != null:
 		var blue_icon := shown.get_pixel(40, 48)
 		var blue_layer := layer.get_pixel(132, 144)
