@@ -13,16 +13,15 @@ const GOODNIGHT_FEWEST := "Goodnight. Nobody could do it in fewer presses."
 const GOODNIGHT := "Goodnight. Presses: %d. Fewest possible: %d."
 const GOODNIGHT_HELPED := "Goodnight. The hint pressed a window for you."
 const HINT := "Presses still needed: %d. This window is one of them."
-const HINT_BACK := "This window is better left alone. Press it again to take the press back."
+const HINT_BACK := "A shortest way from here takes this press back. Press the window again."
 
 
 static func sentence(h) -> String:
 	if h.solved:
-		match int(h.data["done"].get(str(h.index), 0)) if h.last_grade == 0 else h.last_grade:
-			Save.FEWEST:
-				return I18n.t(GOODNIGHT_FEWEST)
-			Save.HELPED:
-				return I18n.t(GOODNIGHT_HELPED)
+		if h.last_grade == Save.HELPED:
+			return I18n.t(GOODNIGHT_HELPED)
+		if h.presses <= int(h.house["par"]):
+			return I18n.t(GOODNIGHT_FEWEST)
 		return I18n.t(GOODNIGHT) % [h.presses, h.house["par"]]
 	if h.ring >= 0:
 		if h.pressed >> h.ring & 1:

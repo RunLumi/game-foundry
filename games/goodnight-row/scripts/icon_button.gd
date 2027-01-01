@@ -17,10 +17,10 @@ func _draw() -> void:
 			draw_arc(c + Vector2(1, 2) * u, 10.0 * u, deg_to_rad(-200), deg_to_rad(70), 24, col, 3.0 * u, true)
 			var tip := c + Vector2(1, 2) * u + Vector2.from_angle(deg_to_rad(-200)) * 10.0 * u
 			draw_colored_polygon(PackedVector2Array([tip + Vector2(-7, -1) * u, tip + Vector2(5, -6) * u, tip + Vector2(3, 7) * u]), col)
-		"again":
-			draw_arc(c, 10.0 * u, deg_to_rad(40), deg_to_rad(330), 28, col, 3.0 * u, true)
-			var tip2 := c + Vector2.from_angle(deg_to_rad(330)) * 10.0 * u
-			draw_colored_polygon(PackedVector2Array([tip2 + Vector2(-6, -5) * u, tip2 + Vector2(6, -3) * u, tip2 + Vector2(-1, 7) * u]), col)
+		"again":  # back to the beginning: a bar and two arrowheads
+			draw_rect(Rect2(c + Vector2(-13, -9) * u, Vector2(3.5, 18) * u), col)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-8, 0) * u, c + Vector2(2, -9) * u, c + Vector2(2, 9) * u]), col)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(3, 0) * u, c + Vector2(13, -9) * u, c + Vector2(13, 9) * u]), col)
 		"hint":  # a street lantern
 			if on and not disabled:
 				draw_circle(c + Vector2(0, -2) * u, 15.0 * u, Color(glow.r, glow.g, glow.b, 0.45))

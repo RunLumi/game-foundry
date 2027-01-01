@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "शुभ रात्रि। दबाने की गिनती: %d। सबसे कम संभव: %d।",
  "Goodnight. The hint pressed a window for you.": "शुभ रात्रि। इशारे ने आपके लिए एक खिड़की दबाई।",
  "Presses still needed: %d. This window is one of them.": "अभी और दबाना है: %d। यह खिड़की उनमें से एक है।",
- "This window is better left alone. Press it again to take the press back.": "इस खिड़की को न छेड़ना बेहतर है। दबाना वापस लेने के लिए इसे फिर दबाएँ।",
+ "A shortest way from here takes this press back. Press the window again.": "यहाँ से सबसे छोटा रास्ता यह दबाना वापस लेता है। खिड़की दोबारा दबाएँ।",
  "Sound": "आवाज़",
  "Vibration": "कंपन",
  "Larger text": "बड़ा टेक्स्ट",

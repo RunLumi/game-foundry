@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Noapte bună. Apăsări: %d. Minimul posibil: %d.",
  "Goodnight. The hint pressed a window for you.": "Noapte bună. Indiciul a apăsat o fereastră în locul tău.",
  "Presses still needed: %d. This window is one of them.": "Apăsări încă necesare: %d. Fereastra asta e una dintre ele.",
- "This window is better left alone. Press it again to take the press back.": "Fereastra asta e mai bine s-o lași în pace. Apas-o din nou ca să anulezi apăsarea.",
+ "A shortest way from here takes this press back. Press the window again.": "Drumul cel mai scurt de aici anulează această apăsare. Apasă din nou fereastra.",
  "Sound": "Sunet",
  "Vibration": "Vibrație",
  "Larger text": "Text mai mare",

@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Hyvää yötä. Painalluksia: %d. Vähimmillään: %d.",
  "Goodnight. The hint pressed a window for you.": "Hyvää yötä. Vihje painoi yhtä ikkunaa puolestasi.",
  "Presses still needed: %d. This window is one of them.": "Painalluksia vielä tarvitaan: %d. Tämä ikkuna on yksi niistä.",
- "This window is better left alone. Press it again to take the press back.": "Tämän ikkunan olisi parempi antaa olla. Paina sitä uudestaan, niin painallus perutaan.",
+ "A shortest way from here takes this press back. Press the window again.": "Lyhin tie tästä peruu tämän painalluksen. Paina ikkunaa uudestaan.",
  "Sound": "Äänet",
  "Vibration": "Värinä",
  "Larger text": "Suurempi teksti",

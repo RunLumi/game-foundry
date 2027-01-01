@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "안녕히 주무세요. 누른 횟수: %d. 최소: %d.",
  "Goodnight. The hint pressed a window for you.": "안녕히 주무세요. 힌트가 창문 하나를 대신 눌렀습니다.",
  "Presses still needed: %d. This window is one of them.": "더 눌러야 할 횟수: %d. 이 창문이 그중 하나입니다.",
- "This window is better left alone. Press it again to take the press back.": "이 창문은 그냥 두는 편이 좋습니다. 다시 누르면 취소됩니다.",
+ "A shortest way from here takes this press back. Press the window again.": "여기서 가장 짧은 길은 이 창문을 누른 것을 취소합니다. 창문을 다시 누르세요.",
  "Sound": "소리",
  "Vibration": "진동",
  "Larger text": "큰 글씨",

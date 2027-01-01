@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "İyi geceler. Basış: %d. Mümkün olan en az: %d.",
  "Goodnight. The hint pressed a window for you.": "İyi geceler. İpucu sizin yerinize bir pencereye bastı.",
  "Presses still needed: %d. This window is one of them.": "Kalan basış: %d. Bu pencere de onlardan.",
- "This window is better left alone. Press it again to take the press back.": "Bu pencereye dokunmamak daha iyi. Basışı geri almak için bir daha basın.",
+ "A shortest way from here takes this press back. Press the window again.": "Buradan en kısa yol bu basışı geri alır. Pencereye bir daha basın.",
  "Sound": "Ses",
  "Vibration": "Titreşim",
  "Larger text": "Büyük metin",

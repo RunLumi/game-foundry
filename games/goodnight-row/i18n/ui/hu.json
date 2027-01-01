@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Jó éjszakát. Koppintások: %d. Lehető legkevesebb: %d.",
  "Goodnight. The hint pressed a window for you.": "Jó éjszakát. A tipp rákoppintott helyetted egy ablakra.",
  "Presses still needed: %d. This window is one of them.": "Még szükséges koppintások: %d. Ez az ablak az egyik.",
- "This window is better left alone. Press it again to take the press back.": "Ezt az ablakot jobb békén hagyni. Koppints rá újra, hogy visszavond a koppintást.",
+ "A shortest way from here takes this press back. Press the window again.": "Innen a legrövidebb út visszavonja ezt a koppintást. Koppints újra az ablakra.",
  "Sound": "Hang",
  "Vibration": "Rezgés",
  "Larger text": "Nagyobb szöveg",

@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "На добраніч. Натискань: %d. Мінімум: %d.",
  "Goodnight. The hint pressed a window for you.": "На добраніч. Одне вікно за вас натиснула підказка.",
  "Presses still needed: %d. This window is one of them.": "Залишилося натискань: %d. Це вікно — одне з потрібних.",
- "This window is better left alone. Press it again to take the press back.": "Це вікно краще не чіпати. Натисніть на нього ще раз, щоб скасувати натискання.",
+ "A shortest way from here takes this press back. Press the window again.": "Найкоротший шлях звідси скасовує це натискання. Натисніть на вікно ще раз.",
  "Sound": "Звук",
  "Vibration": "Вібрація",
  "Larger text": "Більший текст",

@@ -79,9 +79,9 @@ func _draw() -> void:
 			var tip := c + Vector2(1, 2) + Vector2.from_angle(deg_to_rad(-200)) * 10.0
 			draw_colored_polygon(PackedVector2Array([tip + Vector2(-7, -1), tip + Vector2(5, -6), tip + Vector2(3, 7)]), ink)
 		"again":
-			draw_arc(c, 10.0, deg_to_rad(40), deg_to_rad(330), 28, ink, 3.0, true)
-			var tip2 := c + Vector2.from_angle(deg_to_rad(330)) * 10.0
-			draw_colored_polygon(PackedVector2Array([tip2 + Vector2(-6, -5), tip2 + Vector2(6, -3), tip2 + Vector2(-1, 7)]), ink)
+			draw_rect(Rect2(c + Vector2(-13, -9), Vector2(3.5, 18)), ink)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-8, 0), c + Vector2(2, -9), c + Vector2(2, 9)]), ink)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(3, 0), c + Vector2(13, -9), c + Vector2(13, 9)]), ink)
 		"hint":
 			draw_colored_polygon(PackedVector2Array([c + Vector2(-8, -8), c + Vector2(8, -8), c + Vector2(5, 6), c + Vector2(-5, 6)]), ink)
 			draw_colored_polygon(PackedVector2Array([c + Vector2(-5.5, -6), c + Vector2(5.5, -6), c + Vector2(3.3, 4), c + Vector2(-3.3, 4)]), pal["lit"])

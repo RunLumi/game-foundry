@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Спокойной ночи. Нажатий: %d. Минимум: %d.",
  "Goodnight. The hint pressed a window for you.": "Спокойной ночи. Одно окно за вас нажала подсказка.",
  "Presses still needed: %d. This window is one of them.": "Осталось нажатий: %d. Это окно — одно из нужных.",
- "This window is better left alone. Press it again to take the press back.": "Это окно лучше не трогать. Нажмите на него ещё раз, чтобы отменить нажатие.",
+ "A shortest way from here takes this press back. Press the window again.": "Кратчайший путь отсюда отменяет это нажатие. Нажмите на окно ещё раз.",
  "Sound": "Звук",
  "Vibration": "Вибрация",
  "Larger text": "Крупный текст",

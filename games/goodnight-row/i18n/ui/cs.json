@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Dobrou noc. Ťuknutí: %d. Nejmenší možný počet: %d.",
  "Goodnight. The hint pressed a window for you.": "Dobrou noc. Tip ťukl na jedno okno za vás.",
  "Presses still needed: %d. This window is one of them.": "Zbývá ťuknutí: %d. Tohle okno k nim patří.",
- "This window is better left alone. Press it again to take the press back.": "Tohle okno je lepší nechat být. Ťukněte na něj znovu a ťuknutí se vezme zpět.",
+ "A shortest way from here takes this press back. Press the window again.": "Nejkratší cesta odsud bere tohle ťuknutí zpět. Ťukněte na okno znovu.",
  "Sound": "Zvuk",
  "Vibration": "Vibrace",
  "Larger text": "Větší text",

@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Лека нощ. Натискания: %d. Най-малко възможни: %d.",
  "Goodnight. The hint pressed a window for you.": "Лека нощ. Жокерът натисна един прозорец вместо теб.",
  "Presses still needed: %d. This window is one of them.": "Оставащи натискания: %d. Този прозорец е едно от тях.",
- "This window is better left alone. Press it again to take the press back.": "Този прозорец е по-добре да не се пипа. Натисни го пак, за да отмениш натискането.",
+ "A shortest way from here takes this press back. Press the window again.": "Най-краткият път оттук отменя това натискане. Натисни прозореца пак.",
  "Sound": "Звук",
  "Vibration": "Вибрация",
  "Larger text": "По-едър текст",

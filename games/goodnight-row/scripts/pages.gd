@@ -185,8 +185,10 @@ func switch_row(v: Control, node_name: String, label: String, is_on: bool, actio
 ## Focus a page's control once the page has its size. A page to read (`top`) stays at its first line.
 func focus_later(b: Control, top: bool = false) -> void:
 	for _i in 2:
+		if not is_instance_valid(host) or not host.is_inside_tree():
+			return
 		await host.get_tree().process_frame
-	if not is_instance_valid(b) or not b.is_inside_tree():
+	if not is_instance_valid(b) or not b.is_inside_tree() or not is_instance_valid(host) or not host.is_inside_tree():
 		return
 	b.grab_focus(not host.using_keys)
 	await host.get_tree().process_frame

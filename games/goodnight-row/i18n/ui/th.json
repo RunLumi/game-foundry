@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "ราตรีสวัสดิ์ กดไป: %d น้อยที่สุดที่เป็นไปได้: %d",
  "Goodnight. The hint pressed a window for you.": "ราตรีสวัสดิ์ คำใบ้กดหน้าต่างให้คุณหนึ่งบาน",
  "Presses still needed: %d. This window is one of them.": "ต้องกดอีก: %d หน้าต่างบานนี้เป็นหนึ่งในนั้น",
- "This window is better left alone. Press it again to take the press back.": "หน้าต่างบานนี้ไม่ควรแตะ กดอีกครั้งเพื่อยกเลิกการกด",
+ "A shortest way from here takes this press back. Press the window again.": "ทางที่สั้นที่สุดจากตรงนี้ต้องยกเลิกการกดครั้งนี้ กดหน้าต่างบานนี้อีกครั้ง",
  "Sound": "เสียง",
  "Vibration": "การสั่น",
  "Larger text": "ตัวอักษรใหญ่ขึ้น",

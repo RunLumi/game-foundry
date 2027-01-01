@@ -79,9 +79,11 @@ class Picture extends Control:
 		var cell := wide / 0.7
 		var f := Rect2(c.x - wide * 0.5, c.y - wide * 0.56, wide, wide * 1.12)
 		var g: Color = pal["glow"]
-		g.a = 0.045
-		for i in 9:
-			_rr(f.grow(cell * (0.03 + 0.022 * i)), g, cell * (0.08 + 0.022 * i))
+		# many thin layers, each a little smaller: the light falls off smoothly, with no band to see
+		g.a = 0.008
+		for i in 64:
+			var out := cell * 0.24 * (1.0 - i / 64.0)
+			_rr(f.grow(out), g, cell * 0.07 + out)
 		_rr(f, pal["frame"], cell * 0.07)
 		var pane := f.grow(-cell * 0.05)
 		_rr(pane, pal["lit"], cell * 0.035)

@@ -21,8 +21,8 @@
         "metric": "'lights out puzzle' (US): eight of the first nine results are this game and none has more than two ratings. 'lights out': the first result has 38 ratings at 4.5. No search volume, no download figure, no grossing rank",
         "value": null,
         "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; prices inside the apps not checked; Google Play not observed",
-        "competitor_audit": "Five rivals listed in DESIGN.md, by their listing text only: Lights Off (38 ratings at 4.5), Lights Out - Game (7 at 4.1), Lights Out Puzzle - Lumio (0), Cross Flip (0), Grid Nite (1 at 5). Only Lights Off has public reviews: 40 read (2009 to 2023), 12 with one to three stars; they repeat taps that land on the wrong button or are not taken (5), a paid version after ten levels (1), no hint (1), levels that run out (2). The sample is one app and mostly old; no recurring complaint about today's rivals was observed.",
-        "gap": "Small and untested. By the listings we lead on: house outlines instead of a full square, the exact fewest presses always on the screen, a pot on every pressed window, a hint from a shortest way, every house open, no ads or purchases, 36 languages (rivals: 1 to 9). Behind or level: Lumio already has a par, boards that can always be solved, offline play and more levels; Grid Nite already gives a moon for the fewest moves; we have 180 houses, the largest 6 by 7, no themes to unlock, no music, no daily board, phone layout only, no ratings or player evidence. Low rating counts everywhere may mean low demand."
+        "competitor_audit": "Nine rivals, by their listing text only (nothing installed). The first five were chosen before building: Lights Off (38 ratings at 4.5), Lights Out - Game (7 at 4.1), Lights Out Puzzle - Lumio (0), Cross Flip (0), Grid Nite (1 at 5). The independent review found four more that the brief had missed: Lights Out Infinity (0 ratings; a solver-proven minimum on every level, a hint on an optimal path, 300 levels with hexagon boards, grids to 10 by 10, a daily board), Lights Out Arcade (1 rating; 44 languages), Dusk Grid (0; a dusk look, undo and hints without limit, a par) and Lumen (0; a minimum for every board, a daily puzzle). Only Lights Off has public reviews: 40 read (2009 to 2023), 12 with one to three stars; they repeat taps on the wrong button (5), ten levels and then a paid version (1), no hint (1), levels that run out (2). One app, mostly old: no recurring complaint about today's rivals was observed.",
+        "gap": "Not shown to be better than the strongest rival. Lights Out Infinity already offers an exact minimum, a hint from an optimal path, more boards (300, and hexagons), larger grids, a daily board and an iPad layout; Lights Out Arcade lists 44 languages. What no rival's listing shows, by the nine listings: house outlines instead of a full grid, a pot on every pressed window, and every board open from the start together with no ads or purchases. These are untested hypotheses; nobody has played the game."
       },
       "metadata_file": "games/goodnight-row/docs/store/en-US.json",
       "native_review": {
@@ -39,7 +39,7 @@
       "test_evidence": "tests/test_lights.gd; tests/test_flow.gd"
     },
     {
-      "claim": "The fewest presses are exact for every house and always shown",
+      "claim": "The fewest presses are exact for every house and shown beside the player's count",
       "build_evidence": "tools/make_houses.py; data/houses.json; scripts/lights.gd shortest(); scripts/words.gd COUNT",
       "test_evidence": "tests/test_lights.gd"
     },
@@ -54,12 +54,12 @@
       "test_evidence": "tests/test_flow.gd"
     },
     {
-      "claim": "Hint: points at a window of a shortest way and counts the presses still needed, points back at a press to no purpose, presses the window when asked again; no limit",
+      "claim": "Hint: points at a window of a shortest way and counts the presses still needed; when a shortest way takes one of the player's presses back it points at that window, and pressing it then takes the press and its count back; presses the window when asked again; no limit",
       "build_evidence": "scripts/main.gd on_hint(); scripts/words.gd HINT, HINT_BACK",
       "test_evidence": "tests/test_flow.gd; tests/test_help_sheet.gd"
     },
     {
-      "claim": "Undo as far back as wanted, start again, and every house stays as it is left; progress can be copied as text",
+      "claim": "Undo step by step (up to 300 steps, within one visit to a house), start again, and every house stays as it is left; progress can be copied as text",
       "build_evidence": "scripts/main.gd on_undo(), on_again(); scripts/save.gd",
       "test_evidence": "tests/test_flow.gd; tests/test_save.gd"
     },

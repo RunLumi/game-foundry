@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Selamat malam. Tekanan: %d. Paling sedikit: %d.",
  "Goodnight. The hint pressed a window for you.": "Selamat malam. Petunjuk menekan satu jendela untuk Anda.",
  "Presses still needed: %d. This window is one of them.": "Tekanan yang masih diperlukan: %d. Jendela ini salah satunya.",
- "This window is better left alone. Press it again to take the press back.": "Jendela ini sebaiknya dibiarkan. Tekan lagi untuk membatalkan tekanan itu.",
+ "A shortest way from here takes this press back. Press the window again.": "Jalan terpendek dari sini membatalkan tekanan ini. Tekan jendela itu lagi.",
  "Sound": "Suara",
  "Vibration": "Getaran",
  "Larger text": "Teks lebih besar",

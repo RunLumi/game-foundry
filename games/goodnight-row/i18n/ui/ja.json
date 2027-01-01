@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "おやすみなさい。押した回数：%d。最少：%d。",
  "Goodnight. The hint pressed a window for you.": "おやすみなさい。ヒントが窓をひとつ押しました。",
  "Presses still needed: %d. This window is one of them.": "あと必要な回数：%d。この窓はそのひとつです。",
- "This window is better left alone. Press it again to take the press back.": "この窓は押さないほうがよい窓です。もう一度押すと取り消せます。",
+ "A shortest way from here takes this press back. Press the window again.": "ここからの最短の道では、この一回を取り消します。この窓をもう一度押してください。",
  "Sound": "効果音",
  "Vibration": "バイブ",
  "Larger text": "大きな文字",

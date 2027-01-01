@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "تصبح على خير. الضغطات: %d. أقل عدد ممكن: %d.",
  "Goodnight. The hint pressed a window for you.": "تصبح على خير. التلميح ضغط نافذة عنك.",
  "Presses still needed: %d. This window is one of them.": "الضغطات الباقية: %d. هذه النافذة واحدة منها.",
- "This window is better left alone. Press it again to take the press back.": "الأفضل ترك هذه النافذة. اضغطها مرة أخرى لإلغاء الضغطة.",
+ "A shortest way from here takes this press back. Press the window again.": "أقصر طريق من هنا يلغي هذه الضغطة. اضغط النافذة مرة أخرى.",
  "Sound": "الصوت",
  "Vibration": "الاهتزاز",
  "Larger text": "نص أكبر",

@@ -8,7 +8,7 @@
     "All lights off puzzle"
   ],
   "seo_title": "Lights Out Puzzle Offline, No Ads | Goodnight Row",
-  "meta_description": "Goodnight Row is a free, offline lights out puzzle on 180 house fronts. The fewest presses are always shown. Free hints, no ads, no timer.",
+  "meta_description": "Goodnight Row is a free, offline lights out puzzle on 180 house fronts. The fewest presses are worked out for every house. Free hints, no ads, no timer.",
   "answer": "Goodnight Row is a free, offline lights out puzzle on the fronts of houses. Pressing a window switches it and the windows directly above, below and beside it, and a house is done when every window is dark. The fronts have towers, gables, doors and bricked-up windows, so most are not a plain square. The game works out the fewest presses for each of its 180 houses and shows them beside your own count. No ads, no timer.",
   "how_to_play": [
     "Press a window. It switches between lit and dark, and so do the windows directly above, below, left and right of it.",
@@ -51,7 +51,7 @@
     },
     {
       "q": "How does the hint work?",
-      "a": "It frames a window that belongs to a shortest way to darkness and says how many presses are still needed. Ask again and it presses that window. If you pressed a window that no shortest way needs, it points back at that one first. Hints are free and have no limit."
+      "a": "It frames a window that belongs to a shortest way to darkness and says how many presses are still needed. Ask again and it presses that window. When a shortest way means taking one of your presses back, it points at that window first. Hints are free and have no limit."
     },
     {
       "q": "Can the hint show why that window?",

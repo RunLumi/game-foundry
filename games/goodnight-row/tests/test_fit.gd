@@ -95,6 +95,15 @@ func _check(size: Vector2i, house: int, large: bool, what: String = "") -> void:
 	var screen := Rect2(Vector2.ZERO, vp).grow(0.5)
 	var scale := minf(size.x / vp.x, size.y / vp.y)
 	expect(absf(vp.x * scale - size.x) < 1.0 and absf(vp.y * scale - size.y) < 1.0, "%s: the canvas fills the phone (%s at %.3f)" % [label, str(vp), scale])
+	# The moon, when it is out, stands whole in the sky: inside the picture, above the roof under it, at least 16 across.
+	if app.solved:
+		var hv = app.house_view
+		var m: Rect2 = hv.moon_rect()
+		var w := int(hv.front["w"])
+		var roof: float = hv.origin.y + float(hv._tops[w - 1]) * hv.cell - hv.cell * 0.54
+		expect(m.position.y >= 0.0 and m.end.x <= hv.size.x and m.position.x >= 0.0, "%s: the moon is inside the picture (%s)" % [label, str(m)])
+		expect(m.end.y <= roof + 0.5, "%s: the moon is above the roof (%.1f against %.1f)" % [label, m.end.y, roof])
+		expect(m.size.x >= 16.0, "%s: the moon is at least 16 across (%.1f)" % [label, m.size.x])
 	# Nothing visible passes the edge of the screen.
 	var out: Array[String] = []
 	var seen := 0

@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Buenas noches. Pulsaciones: %d. Mínimo posible: %d.",
  "Goodnight. The hint pressed a window for you.": "Buenas noches. La pista ha pulsado una ventana por ti.",
  "Presses still needed: %d. This window is one of them.": "Pulsaciones que faltan: %d. Esta ventana es una de ellas.",
- "This window is better left alone. Press it again to take the press back.": "Esta ventana es mejor no tocarla. Púlsala otra vez para deshacer la pulsación.",
+ "A shortest way from here takes this press back. Press the window again.": "El camino más corto desde aquí deshace esta pulsación. Vuelve a pulsar la ventana.",
  "Sound": "Sonido",
  "Vibration": "Vibración",
  "Larger text": "Texto más grande",

@@ -12,6 +12,7 @@ const CHANGE_S := 0.16
 const MOST_CELL := 80.0
 const SIDE := 14.0
 const GROUND := 10.0
+const SKY := 22.0  # kept free above the highest roof, for the moon
 
 var pal: Dictionary = {}
 var number_font: Font
@@ -76,7 +77,7 @@ func _layout() -> void:
 		return
 	var w := float(front["w"])
 	var h := float(front["h"])
-	cell = floorf(minf(MOST_CELL, minf((size.x - 2.0 * SIDE) / (w + 0.3), (size.y - GROUND - 4.0) / (h + 0.75))))
+	cell = floorf(minf(MOST_CELL, minf((size.x - 2.0 * SIDE) / (w + 0.3), (size.y - GROUND - SKY) / (h + 0.75))))
 	origin = Vector2(floorf((size.x - w * cell) / 2.0), floorf(size.y - GROUND - h * cell - cell * 0.1))
 	for k in buttons.size():
 		var c: Vector2i = front["cells"][k]
@@ -130,8 +131,6 @@ func _draw() -> void:
 	var h := int(front["h"])
 	var base := origin.y + h * cell + cell * 0.1
 	_neighbours(base)
-	if moon > 0.0:
-		_moon()
 	var pad := cell * 0.15
 	# walls, column by column
 	for x in w:
@@ -149,6 +148,7 @@ func _draw() -> void:
 		_roof(x0, x1, w)
 		x0 = x1 + 1
 	# what stands in each square
+	var numbered := false
 	for y in h:
 		for x in w:
 			if y < int(_tops[x]):
@@ -158,9 +158,12 @@ func _draw() -> void:
 			if front["at"].has(at):
 				_window(r, int(front["at"][at]))
 			elif y == h - 1:
-				_door(r)
+				_door(r, not numbered)
+				numbered = true
 			else:
 				_blind(r)
+	if moon > 0.0:
+		_moon()
 	draw_rect(Rect2(0, base, size.x, size.y - base), pal["ground"])
 	draw_rect(Rect2(0, base, size.x, 3), pal["kerb"])
 	# what the held window would switch, and the hint, over everything
@@ -190,14 +193,25 @@ func _neighbours(base: float) -> void:
 		x += wide + rng.randf_range(2.0, 10.0)
 
 
+## Where the moon stands when it is out: over the right-hand edge of the house, clear of the roof below it.
+func moon_rect() -> Rect2:
+	var w := int(front["w"])
+	var roof: float = origin.y + float(_tops[w - 1]) * cell - cell * 0.54
+	var r := clampf((roof - 6.0) / 2.0, 8.0, 17.0)
+	var c := Vector2(minf(size.x - r - 8.0, origin.x + w * cell - r), maxf(r + 2.0, roof - r - 4.0))
+	return Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0)
+
+
 func _moon() -> void:
-	var c := Vector2(size.x - 46.0, 34.0 + (1.0 - moon) * 18.0)
+	var at := moon_rect()
+	var r := at.size.x / 2.0
+	var c := at.get_center() + Vector2(0, (1.0 - moon) * 10.0)
 	var col: Color = pal["moon"]
 	col.a = moon
-	draw_circle(c, 17.0, col)
-	var sky: Color = pal["sky_top"].lerp(pal["sky_low"], clampf(c.y / maxf(1.0, size.y), 0.0, 1.0) * 0.5)
+	draw_circle(c, r, col)
+	var sky: Color = pal["sky_top"].lerp(pal["sky_low"], 0.25)
 	sky.a = moon
-	draw_circle(c + Vector2(8, -5), 14.0, sky)
+	draw_circle(c + Vector2(r * 0.45, -r * 0.3), r * 0.82, sky)
 
 
 func _bricks(w: int, h: int, base: float) -> void:
@@ -280,14 +294,14 @@ func _pot(foot: Vector2) -> void:
 	draw_colored_polygon(PackedVector2Array([foot + Vector2(-u * 1.0, -u * 1.55), foot + Vector2(u * 1.0, -u * 1.55), foot + Vector2(u * 0.68, -u * 0.18), foot + Vector2(-u * 0.68, -u * 0.18)]), pal["pot"])
 
 
-func _door(r: Rect2) -> void:
+func _door(r: Rect2, with_number: bool) -> void:
 	var d := Rect2(r.position.x + cell * 0.22, r.position.y + cell * 0.14, cell * 0.56, cell * 0.96)
 	_rr(Rect2(d.position - Vector2(3, 3), d.size + Vector2(6, 3)), pal["frame"], cell * 0.26)
 	draw_rect(Rect2(d.position.x - 3, d.position.y + d.size.y * 0.4, d.size.x + 6, d.size.y * 0.6), pal["frame"])
 	_rr(d, pal["door"], cell * 0.22)
 	draw_rect(Rect2(d.position.x, d.position.y + d.size.y * 0.4, d.size.x, d.size.y * 0.6), pal["door"])
 	draw_circle(Vector2(d.end.x - cell * 0.1, d.position.y + d.size.y * 0.58), maxf(2.0, cell * 0.035), pal["lit"])
-	if number_font != null:
+	if number_font != null and with_number:
 		var text := str(index % 30 + 1)
 		var px := int(maxf(12.0, cell * 0.24))
 		var wide := number_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x

@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Καληνύχτα. Πατήματα: %d. Ελάχιστα δυνατά: %d.",
  "Goodnight. The hint pressed a window for you.": "Καληνύχτα. Η βοήθεια πάτησε ένα παράθυρο για σένα.",
  "Presses still needed: %d. This window is one of them.": "Πατήματα που απομένουν: %d. Αυτό το παράθυρο είναι ένα από αυτά.",
- "This window is better left alone. Press it again to take the press back.": "Αυτό το παράθυρο καλύτερα να μείνει όπως ήταν. Πάτα το ξανά για να πάρεις πίσω το πάτημα.",
+ "A shortest way from here takes this press back. Press the window again.": "Ένας συντομότερος δρόμος από εδώ παίρνει πίσω αυτό το πάτημα. Πάτα ξανά το παράθυρο.",
  "Sound": "Ήχος",
  "Vibration": "Δόνηση",
  "Larger text": "Μεγαλύτερο κείμενο",

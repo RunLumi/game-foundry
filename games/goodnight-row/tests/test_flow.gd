@@ -61,6 +61,9 @@ func _run() -> void:
 	along_the_row()
 	await coming_back()
 	await asleep_when_reopened()
+	await the_sentence_is_true_later()
+	the_row_shows_today()
+	the_first_frame()
 	await a_real_finger()
 	await the_moon_rises()
 	random_moves()
@@ -281,11 +284,24 @@ func astray() -> void:
 	expect(app.index == 40 and app.presses == 1 and Lights.count(app.pressed) == 1, "one press to no purpose")
 	var w := _lowest(app.pressed)
 	expect(app.ring == w and bool(app.pressed >> app.ring & 1), "the hint points back at the pressed window (%d, pressed %d)" % [app.ring, w])
-	expect(app.sentence.text == Words.HINT_BACK, "and says to leave it alone: %s" % app.sentence.text)
+	expect(app.sentence.text == Words.HINT_BACK, "and says that a shortest way takes it back: %s" % app.sentence.text)
 	expect(app.ring_left == int(app.house["par"]) + 1, "one press more than the house needs is left (%d)" % app.ring_left)
 	app.on_hint()
-	expect(app.pressed == 0 and app.presses == 2 and app.lit == int(app.house["start"]), "asked again, it takes the press back")
-	expect(app.data["helped"].has("40"), "that was the hint's press")
+	expect(app.pressed == 0 and app.presses == 0 and app.lit == int(app.house["start"]), "asked again, it takes the press back, and its count too (%d)" % app.presses)
+	expect(app.data["helped"].has("40"), "that was the hint's doing")
+	# The player follows the advice alone: the press is taken back, not counted again, and the moon is still to be had.
+	app.qa_mode("astray")
+	var back: int = app.ring
+	app.on_press(back)
+	expect(app.pressed == 0 and app.presses == 0 and not app.data["helped"].has("40"), "pressing the shown window oneself takes the press back (%d presses)" % app.presses)
+	_press_the_way()
+	expect(app.solved and app.presses == int(app.house["par"]) and app.last_grade == Save.FEWEST, "and the house can still be done in the fewest")
+	expect(app.sentence.text == Words.GOODNIGHT_FEWEST, "which it then says")
+	# Without the hint pointing there, a second press on a pressed window is an ordinary press and counts.
+	QaStage.stage(app, 40, 0)
+	app.on_press(0)
+	app.on_press(0)
+	expect(app.pressed == 0 and app.presses == 2, "two presses on one window count as two")
 	# Pointing back comes first, whatever else is on the way.
 	QaStage.stage(app, 100, 0)
 	var idle := _idle_window()
@@ -441,6 +457,64 @@ func asleep_when_reopened() -> void:
 	expect(app.index == 40 and app.solved and app.next_btn.visible and app.sentence.text == Words.GOODNIGHT_FEWEST, "also after a restart")
 	app.on_again()
 	expect(not app.solved and app.presses == 0 and app.data["done"]["40"] == Save.FEWEST, "it can be played again, and stays done in the row")
+
+
+## Done in the fewest, started again, done worse, left and found again: it must not say "nobody could do it in fewer".
+func the_sentence_is_true_later() -> void:
+	QaStage.stage(app, 40, 99)
+	var par := int(app.house["par"])
+	expect(app.solved and app.presses == par and app.sentence.text == Words.GOODNIGHT_FEWEST, "house 40 in the fewest")
+	app.on_again()
+	var idle := _idle_window()
+	app.on_press(idle)
+	app.on_press(idle)
+	_press_the_way()
+	expect(app.solved and app.presses == par + 2 and app.sentence.text == Words.GOODNIGHT % [par + 2, par], "done again with two presses too many: it says so")
+	expect(int(app.data["done"]["40"]) == Save.FEWEST, "the moon once earned stays in the row")
+	app.open_house(41)
+	app.open_house(40)
+	expect(app.solved and app.last_grade == 0 and app.sentence.text == Words.GOODNIGHT % [par + 2, par], "found again, it still counts the presses that are on the board: %s" % app.sentence.text)
+	app.persist()
+	await _close()
+	await _open()
+	expect(app.index == 40 and app.solved and app.sentence.text == Words.GOODNIGHT % [par + 2, par], "and after a restart too: %s" % app.sentence.text)
+	# A house the hint finished says so once; found again, it only counts.
+	QaStage.stage(app, 41, 0)
+	while not app.solved:
+		app.on_hint()
+	expect(app.sentence.text == Words.GOODNIGHT_HELPED, "the hint's house says the hint helped")
+	app.open_house(42)
+	app.open_house(41)
+	expect(app.sentence.text == Words.GOODNIGHT_FEWEST and app.presses == int(app.house["par"]), "found again, it says what is true of the presses on the board")
+
+
+## The list of all houses shows a house as it stands now: started again and lit, it is awake.
+func the_row_shows_today() -> void:
+	QaStage.stage(app, 40, 99)
+	app.on_again()
+	app.on_press(0)
+	app.open_house(41)
+	app.pages.open_houses()
+	var thumb = app.page_layer.find_child("House_40", true, false)
+	expect(thumb != null and thumb.how == 0 and thumb.accessibility_name.ends_with(Words.standing(0)), "a house started again is drawn lit and read as lit")
+	var other = app.page_layer.find_child("House_5", true, false)
+	expect(other != null and other.how == int(app.data["done"]["5"]), "a sleeping house keeps its mark")
+	app.pages.close()
+
+
+## The very first house, before anything is pressed, shows where to press; nowhere else and never again.
+func the_first_frame() -> void:
+	app.qa_mode("first")
+	expect(app.ring == -1 and app.first_press() == 4 and app.house_view.ring == 4, "a frame on the middle window of the first house")
+	expect(not Words.window(app, 4).contains(I18n.t("the hint points here")), "it is not called a hint")
+	app.on_press(0)
+	expect(app.first_press() == -1 and app.house_view.ring == -1, "gone after the first press")
+	app.on_undo()
+	expect(app.first_press() == 4, "back when the press is undone")
+	app.open_house(1)
+	expect(app.first_press() == -1, "not on the second house")
+	QaStage.stage(app, 0, 0)
+	expect(app.first_press() == -1, "and not for somebody who has put a house to sleep before")
 
 
 func _mouse(canvas_at: Vector2, down: bool) -> void:

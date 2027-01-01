@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Godnat. Tryk: %d. Færrest mulige: %d.",
  "Goodnight. The hint pressed a window for you.": "Godnat. Tippet trykkede på et vindue for dig.",
  "Presses still needed: %d. This window is one of them.": "Tryk, der mangler: %d. Dette vindue er et af dem.",
- "This window is better left alone. Press it again to take the press back.": "Dette vindue er bedst at lade være. Tryk på det igen for at tage trykket tilbage.",
+ "A shortest way from here takes this press back. Press the window again.": "En korteste vej herfra tager dette tryk tilbage. Tryk på vinduet igen.",
  "Sound": "Lyd",
  "Vibration": "Vibration",
  "Larger text": "Større tekst",

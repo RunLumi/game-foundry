@@ -9,7 +9,7 @@ Lights out on the fronts of houses: press a window and it switches, and so do th
 - A house is done when every window is dark. Every house can be done: each start was made by pressing windows of a dark house.
 - The fewest presses are worked out exactly for every house and stand beside the player's own count. A house done in the fewest presses gets a moon.
 - A flower pot stands on every window pressed an odd number of times.
-- A hint frames a window of a shortest way and says how many presses are still needed; asked again, it presses the window, and the house then counts as done with help. A press that no shortest way needs is pointed out first. No limit.
+- A hint frames a window of a shortest way and says how many presses are still needed; asked again, it presses the window, and the house then counts as done with help. When a shortest way takes one of the player's presses back, the hint points at that window, and pressing it then takes the press and its count back.
 - Undo, start again (which can be undone); every house stays as it was left. All houses are open from the start.
 - No clock, no coins, no ads.
 - Larger text, high contrast, reduce motion, early evening and midnight, backup as text. 36 languages in the game; all but English are machine drafts, native review pending.

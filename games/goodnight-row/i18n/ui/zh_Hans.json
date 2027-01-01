@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "晚安。已按：%d。最少需要：%d。",
  "Goodnight. The hint pressed a window for you.": "晚安。提示替你按了一扇窗。",
  "Presses still needed: %d. This window is one of them.": "还需要按：%d。这扇窗是其中之一。",
- "This window is better left alone. Press it again to take the press back.": "这扇窗最好别动。再按一次，收回这次按动。",
+ "A shortest way from here takes this press back. Press the window again.": "从这里出发的最短路线要收回这次按动。请再按一次这扇窗。",
  "Sound": "声音",
  "Vibration": "振动",
  "Larger text": "更大字体",

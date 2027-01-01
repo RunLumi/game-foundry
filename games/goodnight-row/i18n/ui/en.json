@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Goodnight. Presses: %d. Fewest possible: %d.",
  "Goodnight. The hint pressed a window for you.": "Goodnight. The hint pressed a window for you.",
  "Presses still needed: %d. This window is one of them.": "Presses still needed: %d. This window is one of them.",
- "This window is better left alone. Press it again to take the press back.": "This window is better left alone. Press it again to take the press back.",
+ "A shortest way from here takes this press back. Press the window again.": "A shortest way from here takes this press back. Press the window again.",
  "Sound": "Sound",
  "Vibration": "Vibration",
  "Larger text": "Larger text",

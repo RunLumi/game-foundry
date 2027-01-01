@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Dobrú noc. Stlačenia: %d. Najmenší možný počet: %d.",
  "Goodnight. The hint pressed a window for you.": "Dobrú noc. Jedno okno za vás stlačil tip.",
  "Presses still needed: %d. This window is one of them.": "Ešte potrebné stlačenia: %d. Toto okno k nim patrí.",
- "This window is better left alone. Press it again to take the press back.": "Toto okno je lepšie nechať tak. Stlačte ho znova a stlačenie sa vezme späť.",
+ "A shortest way from here takes this press back. Press the window again.": "Najkratšia cesta odtiaľto berie toto stlačenie späť. Stlačte okno znova.",
  "Sound": "Zvuk",
  "Vibration": "Vibrácie",
  "Larger text": "Väčší text",

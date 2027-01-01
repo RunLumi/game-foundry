@@ -3,7 +3,7 @@ extends SceneTree
 ## steps, a key row with its own drawing for every mark the board can show, and "Why this window?", which repeats
 ## the hint's sentence only while a hint is showing; no paragraph is over 25 words; one tap on the close button
 ## closes it and gives focus back to the "?" button. With the page closed, the play screen shows only the sign, one
-## sentence of at most 25 words and the words on its buttons. Prints checks=N failures=M.
+## sentence of at most 14 words and the words on its buttons. Prints checks=N failures=M.
 
 const Save = preload("res://scripts/save.gd")
 const HelpPage = preload("res://scripts/help_page.gd")
@@ -16,9 +16,9 @@ const STATES := ["first", "mid", "big", "tower", "hint", "astray", "done", "done
 ## Everything the house front itself can show, and every drawn button: each needs a row in the key.
 const MARKS := ["lit", "dark", "pot", "ring", "moon", "hint", "undo", "again", "sign"]
 const MAX_PARAGRAPH := 25
-const MAX_SENTENCE := 25
-## The sign ("Harbour Road · 30": 4), the sentence (25), "?" (1) and the main button ("Next house": 2).
-const MAX_VISIBLE := 32
+const MAX_SENTENCE := 14
+## The sign ("Harbour Road · 30": 4), the sentence (14), "?" (1) and the main button ("Next house": 2).
+const MAX_VISIBLE := 30
 
 var checks := 0
 var failures := 0
@@ -200,13 +200,13 @@ func test_why_now(scene: Node) -> void:
 func test_sentences(scene: Node) -> void:
 	for line in [Words.FIRST, Words.SECOND, Words.GOODNIGHT_FEWEST, Words.GOODNIGHT_HELPED, Words.HINT_BACK,
 			Words.COUNT % [9999, 16], Words.GOODNIGHT % [9999, 16], Words.HINT % 16]:
-		expect(_words(line) <= MAX_SENTENCE, "at most 25 words (%d): %s" % [_words(line), line])
+		expect(_words(line) <= MAX_SENTENCE, "at most 14 words (%d): %s" % [_words(line), line])
 	var said := {}
 	for state in STATES:
 		scene.qa_mode(state)
 		scene.pages.close()
 		said[scene.sentence.text] = true
-		expect(_words(scene.sentence.text) <= MAX_SENTENCE and scene.sentence.text != "", "%s: the sentence is at most 25 words: %s" % [state, scene.sentence.text])
+		expect(_words(scene.sentence.text) <= MAX_SENTENCE and scene.sentence.text != "", "%s: the sentence is at most 14 words: %s" % [state, scene.sentence.text])
 	expect(said.size() >= 7, "the states say different things (%d)" % said.size())
 
 

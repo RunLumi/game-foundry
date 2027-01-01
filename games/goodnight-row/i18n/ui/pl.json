@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Dobranoc. Naciśnięcia: %d. Możliwe minimum: %d.",
  "Goodnight. The hint pressed a window for you.": "Dobranoc. Wskazówka nacisnęła jedno okno za ciebie.",
  "Presses still needed: %d. This window is one of them.": "Potrzebne jeszcze naciśnięcia: %d. To okno jest jednym z nich.",
- "This window is better left alone. Press it again to take the press back.": "To okno lepiej zostawić w spokoju. Naciśnij je ponownie, by cofnąć naciśnięcie.",
+ "A shortest way from here takes this press back. Press the window again.": "Najkrótsza droga stąd cofa to naciśnięcie. Naciśnij to okno ponownie.",
  "Sound": "Dźwięk",
  "Vibration": "Wibracje",
  "Larger text": "Większy tekst",

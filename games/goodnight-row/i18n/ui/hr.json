@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Laku noć. Pritisaka: %d. Najmanje moguće: %d.",
  "Goodnight. The hint pressed a window for you.": "Laku noć. Savjet je pritisnuo jedan prozor umjesto vas.",
  "Presses still needed: %d. This window is one of them.": "Još potrebnih pritisaka: %d. Ovaj je prozor jedan od njih.",
- "This window is better left alone. Press it again to take the press back.": "Ovaj je prozor bolje ostaviti na miru. Pritisnite ga opet da poništite pritisak.",
+ "A shortest way from here takes this press back. Press the window again.": "Najkraći put odavde poništava ovaj pritisak. Pritisnite prozor opet.",
  "Sound": "Zvuk",
  "Vibration": "Vibracija",
  "Larger text": "Veći tekst",

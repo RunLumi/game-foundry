@@ -140,7 +140,7 @@ func _enter(i: int) -> void:
 	last_grade = 0
 	_look()
 	if solved and not data["done"].has(str(index)):  # a backup written by hand: a dark house counts as asleep
-		data["done"][str(index)] = Save.HELPED
+		data["done"][str(index)] = Save.FEWEST if presses <= int(house["par"]) else Save.ALONE
 
 
 func _look() -> void:
@@ -184,16 +184,23 @@ func on_press(i: int) -> void:
 	if solved or i < 0 or i >= int(house["front"]["n"]) or presses >= Save.MOST_PRESSES:
 		return
 	_remember()
-	pressed ^= 1 << i
-	presses += 1
-	ring = -1
-	_look()
+	_switch(i)
 	if solved:
 		_finish()
 	else:
 		Feedback.play("place", self)
 	persist()
 	render(true)
+
+
+## Presses window `i`. When the hint points at a window that is pressed, pressing it takes that press back:
+## the count goes down by one, as Undo would have done.
+func _switch(i: int) -> void:
+	var back := ring == i and bool(pressed >> i & 1) and presses > 0
+	pressed ^= 1 << i
+	presses += -1 if back else 1
+	ring = -1
+	_look()
 
 
 func on_undo() -> void:
@@ -245,12 +252,12 @@ func on_hint() -> void:
 		if way >> i & 1 and (at < 0 or (pressed >> i & 1 and not pressed >> at & 1)):
 			at = i
 	if ring == at:
+		if presses >= Save.MOST_PRESSES:
+			return
 		_remember()
 		data["helped"][str(index)] = true
-		pressed ^= 1 << at
-		presses += 1
-		ring = -1
-		_look()
+		ring = at
+		_switch(at)
 		if solved:
 			_finish()
 		else:
@@ -290,11 +297,22 @@ func at_rest() -> void:
 	review.maybe_request_review(RELEASE, solved)
 
 
+## On the very first house, before anything is pressed, a frame shows the window to press. -1 otherwise.
+func first_press() -> int:
+	if index != 0 or presses != 0 or solved or not data["done"].is_empty():
+		return -1
+	var way := Lights.shortest(house["front"], lit)
+	for i in int(house["front"]["n"]):
+		if way >> i & 1:
+			return i
+	return -1
+
+
 # ── render ──────────────────────────────────────────────────────────────────
 func render(moving: bool = true) -> void:
 	if house_view == null or not is_inside_tree():
 		return
-	house_view.show_state(lit, pressed, ring, solved, moving and not instant and not motion.reduced_motion)
+	house_view.show_state(lit, pressed, ring if ring >= 0 else first_press(), solved, moving and not instant and not motion.reduced_motion)
 	for i in house_view.buttons.size():
 		house_view.buttons[i].accessibility_name = Words.window(self, i)
 		house_view.buttons[i].disabled = solved

@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "לילה טוב. לחיצות: %d. המינימום האפשרי: %d.",
  "Goodnight. The hint pressed a window for you.": "לילה טוב. הרמז לחץ על חלון בשבילכם.",
  "Presses still needed: %d. This window is one of them.": "לחיצות שעוד נדרשות: %d. החלון הזה הוא אחת מהן.",
- "This window is better left alone. Press it again to take the press back.": "עדיף להניח לחלון הזה. לחצו עליו שוב כדי לבטל את הלחיצה.",
+ "A shortest way from here takes this press back. Press the window again.": "דרך קצרה ביותר מכאן מבטלת את הלחיצה הזאת. לחצו שוב על החלון.",
  "Sound": "צלילים",
  "Vibration": "רטט",
  "Larger text": "טקסט גדול יותר",

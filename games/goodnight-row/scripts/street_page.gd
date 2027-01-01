@@ -3,6 +3,7 @@ extends RefCounted
 ## and a moon hangs over a house that went to sleep in the fewest presses. Any house can be opened at any time.
 
 const Houses = preload("res://scripts/houses.gd")
+const Lights = preload("res://scripts/lights.gd")
 const Save = preload("res://scripts/save.gd")
 const Words = preload("res://scripts/words.gd")
 const HouseThumb = preload("res://scripts/house_thumb.gd")
@@ -39,6 +40,9 @@ func open() -> void:
 			b.name = "House_%d" % i
 			b.mask = str(Houses.all()[i]["mask"])
 			b.how = int(host.data["done"].get(str(i), 0))
+			var kept := Save.board(host.data["boards"].get(str(i)), i)
+			if not kept.is_empty() and Lights.lights(Houses.all()[i]["front"], Houses.all()[i]["start"], kept[0]) != 0:
+				b.how = 0  # started again and lit: awake, whatever it was before
 			b.here = i == host.index
 			b.number = k + 1
 			b.pal = pages.pal

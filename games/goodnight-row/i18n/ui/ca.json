@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Bona nit. Pulsacions: %d. Mínim possible: %d.",
  "Goodnight. The hint pressed a window for you.": "Bona nit. La pista ha premut una finestra per tu.",
  "Presses still needed: %d. This window is one of them.": "Pulsacions que falten: %d. Aquesta finestra n'és una.",
- "This window is better left alone. Press it again to take the press back.": "Aquesta finestra val més no tocar-la. Prem-la un altre cop per desfer la pulsació.",
+ "A shortest way from here takes this press back. Press the window again.": "El camí més curt des d'aquí desfà aquesta pulsació. Torna a prémer la finestra.",
  "Sound": "So",
  "Vibration": "Vibració",
  "Larger text": "Text més gran",

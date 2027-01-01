@@ -71,7 +71,7 @@
  "Goodnight. Presses: %d. Fewest possible: %d.": "Gute Nacht. Züge: %d. Mindestens nötig: %d.",
  "Goodnight. The hint pressed a window for you.": "Gute Nacht. Der Tipp hat ein Fenster für dich gedrückt.",
  "Presses still needed: %d. This window is one of them.": "Noch nötige Züge: %d. Dieses Fenster gehört dazu.",
- "This window is better left alone. Press it again to take the press back.": "Dieses Fenster lässt du besser in Ruhe. Drück es noch einmal, um den Zug zurückzunehmen.",
+ "A shortest way from here takes this press back. Press the window again.": "Ein kürzester Weg von hier nimmt diesen Zug zurück. Drück das Fenster noch einmal.",
  "Sound": "Ton",
  "Vibration": "Vibration",
  "Larger text": "Größere Schrift",
