@@ -34,7 +34,7 @@ func _close() -> void:
 
 func _run() -> void:
 	Display.clear_saved()
-	for f in [Save.PATH, Save.OLD_PATH]:
+	for f in [Save.PATH, Save.OLD_PATH, "user://foundry_review_gate.json"]:  # the review request counts papers, too
 		if FileAccess.file_exists(f):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
 	root.size = Vector2i(390, 844)
