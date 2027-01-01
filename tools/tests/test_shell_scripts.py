@@ -15,7 +15,7 @@ class ShellScriptHygieneTests(unittest.TestCase):
             text=True,
         )
         files = [line for line in out.splitlines() if line.strip()]
-        self.assertGreaterEqual(len(files), 31)
+        self.assertGreaterEqual(len(files), 40)
         issues: list[str] = []
         for rel in files:
             # Inspect the git index blob so Windows core.autocrlf checkouts do not false-positive.

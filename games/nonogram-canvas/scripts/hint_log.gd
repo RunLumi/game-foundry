@@ -82,6 +82,13 @@ static func step(level_key: String, fingerprint: String, hint: Dictionary) -> St
 	return "nudge"
 
 
+## The board is begun anew: hints used before no longer count for it.
+static func forget(level_key: String) -> void:
+	_load()
+	if _counts.erase(level_key):
+		_save()
+
+
 ## Forget a pending nudge (call on level change or restart).
 static func reset_pending() -> void:
 	_pending = {}

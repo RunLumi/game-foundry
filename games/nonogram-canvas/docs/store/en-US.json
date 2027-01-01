@@ -1,34 +1,39 @@
 {
   "schema_version": 1,
   "game_slug": "nonogram-canvas",
-  "source_commit": "5dc8efa8",
-  "source_note": "Listing master drafted from the current build's README, design notes and scripts; describes only implemented behavior.",
+  "source_commit": "pending",
+  "source_note": "Describes only behavior in version 1.1.0 (12).",
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Nonogram Canvas: Offline",
-    "subtitle": "Picture Logic Puzzles, No Ads",
-    "description": "Fill a small grid so each row and column matches its clue numbers, and a pixel picture appears. Each number is a block of filled squares, in order, with at least one empty square between blocks.\n\nTap a square to fill it, tap again to cross it out, and again to clear it. A Tap setting lets you fill or cross with a single tap instead. Finished rows and columns mark their clues as done, and the clues for the square you just tapped are outlined.\n\nStuck? Hint first shows the line to look at, then fills one square. The \"?\" button opens the rules in three steps, a key to every mark on the board, and a plain \"Why?\" for your last hint.\n\n130 original boards (5×5 and 6×6), each with one answer found by logic alone, plus one shared board each day. My pictures collects every picture you have drawn. Larger text, high contrast, reduce motion, sound and vibration switches are built in.\n\nUndo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "picross,griddler,hanjie,paint by numbers,pixel,grid,daily,untimed,cross,brain,relax,art",
+    "name": "Nonogram Canvas: No Ads",
+    "subtitle": "Offline Picture Cross Puzzles",
+    "description": "Paint the squares the numbers ask for, and a picture appears. First in one color. Then, when everything is right, the real colors run in and the picture hangs in its frame.\n\n358 PICTURES, NO TWO ALIKE\n• Small, Medium and Large, from 5x5 to 15x15\n• Six murals of 30x40 squares. You paint each one panel by panel, twelve panels in all, and watch it grow\n• Every picture has exactly one answer. You never have to guess\n• Everything is open from the start\n\nA TILE FOR EVERY DAY\n• Each day brings a new painted tile for your wall, large ones at the weekend\n• Missed a day? Earlier days stay open\n\nLARGE SQUARES, EVEN ON A SMALL PHONE\n• Close-up makes the squares as wide as a fingertip. A small view of the whole picture shows where you are\n• Draw with your finger to paint several squares at once. The line counts them for you\n• Numbers are ticked off when they are done\n• Undo takes back a whole stroke. Even starting again can be undone\n\nHINTS THAT EXPLAIN\n• The light bulb shows a row or column, the squares in it, and why they are certain. Press again and it makes the step for you\n• Made a mistake? The hint shows where\n\nLarger text, High contrast, Reduce motion, and switches for sound and vibration.\n\nNo timer, no lives, no coins, no purchases.\n\nAlso known as picture cross, hanjie or griddlers.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "hanjie,griddler,logic,number,grid,pixel,art,paint,daily,mural,brain,large,print,relaxing,adults",
     "support_url": "https://runlumi.app/games/nonogram-canvas/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "release_notes": "Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default.",
-    "promotional_text": "130 picture logic puzzles with big squares, clues that mark themselves done, and hints that explain why. No ads, no timer, plays offline."
+    "release_notes": "• New look: every board is now a small painting. When it is right, its real colors run in.\n• 228 new pictures, 358 in all: Medium (10x10), Large (15x15) and six murals painted panel by panel.\n• A new tile every day for your wall. Earlier days stay open.\n• Close-up for large squares on small phones.\n• Draw with your finger to paint several squares at once.\n• Hints now explain why the squares are certain.\n• Every board is open. What you solved before stays solved.\n• The game now speaks 75 languages.",
+    "promotional_text": "Picture puzzles that turn into paintings: 358 pictures, six large murals and a new tile every day. Hints that explain. No timer, no ads.",
+    "review_items": {
+      "purpose": "Nonogram Canvas is an original, offline picture-logic puzzle (nonogram) for adults. The player paints squares by the numbers beside each row and column; when they are right, the one-color underpainting turns into a colored picture in a frame. 358 pictures, all drawn for this app: 130 small ones, 96 of 10x10, 60 of 15x15 and six murals of 30x40 squares that are painted in twelve panels each; and 371 ornament tiles, one for each day, that fill a wall. What sets it apart: murals that grow panel by panel, a wall of daily tiles, a close-up view with a small map for large squares on small phones, and hints that name the row or column and give the reason. Every picture is solved by logic alone. No ads, purchases or timers.",
+      "setup": "no account, login, sample file or configuration. Launch the app and the first board is ready; a pointer shows the first stroke. Draw along squares to paint them. The crossed square is a tool for notes, the magnifier is close-up, the light bulb gives a hint and its reason, ? explains every sign. The board's name at the top opens all pictures, the murals and the wall of tiles. The menu has settings and 75 languages. Progress is saved on the device only.",
+      "material": "not applicable. All pictures and art are original to this app; painting squares by numbers on the rim is a generic puzzle type."
+    }
   },
   "google_play": {
-    "title": "Nonogram Canvas: Offline",
-    "short_description": "Picture logic puzzles with big squares. No ads, no timer, plays offline.",
-    "full_description": "Fill a small grid so each row and column matches its clue numbers, and a pixel picture appears. Each number is a block of filled squares, in order, with at least one empty square between blocks.\n\nTap a square to fill it, tap again to cross it out, and again to clear it. A Tap setting lets you fill or cross with a single tap instead. Finished rows and columns mark their clues as done, and the clues for the square you just tapped are outlined.\n\nStuck? Hint first shows the line to look at, then fills one square. The \"?\" button opens the rules in three steps, a key to every mark on the board, and a plain \"Why?\" for your last hint.\n\n130 original boards (5×5 and 6×6), each with one answer found by logic alone, plus one shared board each day. My pictures collects every picture you have drawn. Larger text, high contrast, reduce motion, sound and vibration switches are built in.\n\nUndo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Nonogram Canvas: Picture Cross",
+    "short_description": "Paint by logic: 358 pictures, 6 large murals, a tile a day. Offline, no timer.",
+    "full_description": "Paint the squares the numbers ask for, and a picture appears. First in one color. Then, when everything is right, the real colors run in and the picture hangs in its frame.\n\n358 PICTURES, NO TWO ALIKE\n• Small, Medium and Large, from 5x5 to 15x15\n• Six murals of 30x40 squares. You paint each one panel by panel, twelve panels in all, and watch it grow\n• Every picture has exactly one answer. You never have to guess\n• Everything is open from the start\n\nA TILE FOR EVERY DAY\n• Each day brings a new painted tile for your wall, large ones at the weekend\n• Missed a day? Earlier days stay open\n\nLARGE SQUARES, EVEN ON A SMALL PHONE\n• Close-up makes the squares as wide as a fingertip. A small view of the whole picture shows where you are\n• Draw with your finger to paint several squares at once. The line counts them for you\n• Numbers are ticked off when they are done\n• Undo takes back a whole stroke. Even starting again can be undone\n\nHINTS THAT EXPLAIN\n• The light bulb shows a row or column, the squares in it, and why they are certain. Press again and it makes the step for you\n• Made a mistake? The hint shows where\n\nLarger text, High contrast, Reduce motion, and switches for sound and vibration.\n\nNo timer, no lives, no coins, no purchases.\n\nAlso known as picture cross, hanjie or griddlers.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/nonogram-canvas/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com",
-    "release_notes": "Settings now include a link to the privacy policy and a switch for anonymous usage statistics, which are on by default."
+    "release_notes": "• New look: every board becomes a small painting when it is right.\n• 228 new pictures, 358 in all: 10x10, 15x15 and six murals painted panel by panel.\n• A new tile every day for your wall. Earlier days stay open.\n• Close-up for small phones. Paint several squares with one stroke.\n• Hints now explain why.\n• Every board is open. What you solved before stays solved.\n• 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.nonogramcanvas",
     "package_id": "com.streamentry.nonogramcanvas",
-    "version_name": "1.0.4",
-    "version_code": 11,
+    "version_name": "1.1.0",
+    "version_code": 12,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",

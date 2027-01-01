@@ -1,214 +1,128 @@
 extends RefCounted
-## Pure hint logic for Nonogram Canvas (contract in hint_log.gd).
-## Mistakes first: a filled square that should be empty, or a cross on a filled
-## square. Otherwise a line solver runs on every row and column: a square is forced
-## when every arrangement of that line's clue that agrees with the marks already
-## placed gives it the same value. The hint reveals one forced square in the line
-## that forces the most new squares. If no line forces anything, it reveals a
-## square in the row or column with the fewest open squares.
+## The next step a person could find, with its reason. One row or column at a time: every way of placing its
+## numbers is tried, and what all of them agree on is certain. Every board can be finished like this.
+## Returns {"kind": "mistake" | "reveal" | "none", "cells", "value", "line", "down", "text", "reveal_text"}.
 
-const FILLED := 1
-const CROSS := 2
+const Rules = preload("res://scripts/rules.gd")
+const I18n = preload("res://scripts/i18n.gd")
+
+static var _ways := {}
 
 
-@warning_ignore("integer_division")
-static func next_hint(level: Dictionary, entries: Array, solution: Array) -> Dictionary:
-    var n: int = int(level["size"])
-    var solved := true
-    for i in range(entries.size()):
-        var value := int(entries[i])
-        if value != int(solution[i]):
-            solved = false
-        if value == 0 or value == int(solution[i]):
-            continue
-        if value == FILLED:
-            return {"kind": "mistake", "cells": [i], "area": [i],
-                "text": _t("This square should be empty. Tap it to change it."),
-                "why": _t("Filling this square gives its row or column more filled squares than its clue allows.")}
-        return {"kind": "mistake", "cells": [i], "area": [i],
-            "text": _t("This cross sits on a filled square. Tap it to change it."),
-            "why": _t("This square is part of the picture: its row and column clues need it filled.")}
-    if solved:
-        return {"kind": "none", "cells": [], "area": [], "text": _t("Every square is in place."),
-            "why": _t("Every square is in place.")}
-
-    var best_k := -1
-    var best_count := 0
-    var best_forced: Array = []
-    var best_known: Array = []
-    var open_k := -1
-    var open_count := 1 << 30
-    for k in range(2 * n):
-        var line := _line(n, k)
-        var known: Array = []
-        var unknown := 0
-        for cell in line:
-            known.append(int(entries[cell]))
-            if int(entries[cell]) == 0:
-                unknown += 1
-        var forced := _forced(_clue(level, k), known)
-        var count := 0
-        for j in range(n):
-            if int(forced[j]) != 0 and int(known[j]) == 0:
-                count += 1
-        if count > best_count:
-            best_count = count
-            best_k = k
-            best_forced = forced
-            best_known = known
-        if unknown > 0 and unknown < open_count:
-            open_count = unknown
-            open_k = k
-
-    if best_count > 0:
-        var j := _first_forced(best_forced, best_known)
-        var value := int(best_forced[j])
-        var cell := int(_line(n, best_k)[j])
-        var same := 0
-        for m in range(n):
-            if int(best_forced[m]) == value and int(best_known[m]) == 0:
-                same += 1
-        var kind_word := _t("filled") if value == FILLED else _t("empty")
-        var text: String
-        if _has_marks(best_known):
-            text = _t("Look at %s: its clue %s in %d squares, with your marks, fixes %d %s %s. Tap Hint again to see one.") % [
-                _line_name(n, best_k), _clue_text(_clue(level, best_k)), n, same, kind_word, _plural(same)]
-        else:
-            text = _t("Look at %s: its clue %s in %d squares fixes %d %s %s. Tap Hint again to see one.") % [
-                _line_name(n, best_k), _clue_text(_clue(level, best_k)), n, same, kind_word, _plural(same)]
-        var why_template := _t("Every way to fit the clue %s into %s agrees on %d %s %s, so they are certain.")
-        if _has_marks(best_known):
-            why_template = _t("Every way to fit the clue %s into %s around your marks agrees on %d %s %s, so they are certain.")
-        var why := why_template % [
-            _clue_text(_clue(level, best_k)), _line_name(n, best_k), same, kind_word, _plural(same)]
-        return _reveal(n, cell, value, _line(n, best_k), text, why)
-
-    var line_cells := _line(n, open_k)
-    var target := -1
-    for c in line_cells:
-        if int(entries[c]) == 0:
-            target = c
-            break
-    var fallback := _t("Look at %s: only %d %s still open there. Tap Hint again to see one.") % [
-        _line_name(n, open_k), open_count, _plural(open_count)]
-    var why_open := _t("No line forces a square yet, so the hint uses %s, the line with the fewest open squares.") % _line_name(n, open_k)
-    return _reveal(n, target, int(solution[target]), line_cells, fallback, why_open)
+## Every placement of the numbers on n squares, each as the list of where its numbers begin.
+static func ways(numbers: Array, n: int) -> Array:
+	var key := "%s/%d" % [str(numbers), n]
+	if not _ways.has(key):
+		_ways[key] = _place(numbers, 0, 0, n)
+	return _ways[key]
 
 
-## Translated through the game's string table (QA Z4); English when no table matches.
-static func _t(text: String) -> String:
-    return str(TranslationServer.translate(text))
+static func _place(numbers: Array, i: int, from: int, n: int) -> Array:
+	if i == numbers.size():
+		return [[]]
+	var rest := 0
+	for k in range(i + 1, numbers.size()):
+		rest += int(numbers[k]) + 1
+	var out := []
+	for at in range(from, n - rest - int(numbers[i]) + 1):
+		for more in _place(numbers, i + 1, at + int(numbers[i]) + 1, n):
+			out.append([at] + more)
+	return out
 
 
-static func _reveal(n: int, cell: int, value: int, area: Array, text: String, why: String) -> Dictionary:
-    return {"kind": "reveal", "cells": [cell], "value": value, "area": area, "text": text,
-        "reveal_text": _reveal_text(n, cell, value), "why": why}
+## What is certain in one line: {"on": places to paint, "off": places that stay empty, "count": ways that
+## fit, "by": for each place to paint the one number that always covers it, or -1}. {} when nothing fits.
+static func read_line(numbers: Array, line_state: Array) -> Dictionary:
+	var n := line_state.size()
+	var hits := []
+	hits.resize(n)
+	hits.fill(0)
+	var by := []
+	by.resize(n)
+	by.fill(-2)
+	var count := 0
+	for way in ways(numbers, n):
+		var cover := []
+		cover.resize(n)
+		cover.fill(-1)
+		for i in numbers.size():
+			for p in range(way[i], way[i] + int(numbers[i])):
+				cover[p] = i
+		var fits := true
+		for p in n:
+			if line_state[p] == Rules.PAINT and cover[p] < 0 or line_state[p] == Rules.MARK and cover[p] >= 0:
+				fits = false
+				break
+		if not fits:
+			continue
+		count += 1
+		for p in n:
+			if cover[p] >= 0:
+				hits[p] += 1
+				by[p] = cover[p] if by[p] in [-2, cover[p]] else -1
+	if count == 0:
+		return {}
+	var open := range(n).filter(func(p: int) -> bool: return line_state[p] == 0)
+	return {"on": open.filter(func(p: int) -> bool: return hits[p] == count), "off": open.filter(func(p: int) -> bool: return hits[p] == 0),
+		"count": count, "by": by}
 
 
-## One plain sentence for the help sheet's "Why?": the deduction behind a hint.
-static func why(hint: Dictionary) -> String:
-    return str(hint.get("why", hint.get("text", "")))
+static func wrong_squares(board: Dictionary, state: Array) -> Array:
+	return range(state.size()).filter(func(i: int) -> bool:
+		return state[i] == Rules.PAINT and board["answer"][i] == 0 or state[i] == Rules.MARK and board["answer"][i] == 1)
 
 
-@warning_ignore("integer_division")
-static func _reveal_text(n: int, cell: int, value: int) -> String:
-    var place := _t("Row %d, column %d") % [cell / n + 1, cell % n + 1]
-    if value == FILLED:
-        return _t("%s is filled.") % place
-    return _t("%s is empty, so mark it with a cross.") % place
+static func next_hint(board: Dictionary, state: Array) -> Dictionary:
+	var wrong := wrong_squares(board, state)
+	if not wrong.is_empty():
+		return {"kind": "mistake", "cells": wrong, "value": 0, "line": -1, "down": false,
+			"text": I18n.t("The ringed squares are not right. Press again to clear them."), "reveal_text": I18n.t("Cleared. Go on from here.")}
+	if Rules.complete(board, state):
+		return {"kind": "none"}
+	state = Rules.understood(board, state)
+	var best := {}
+	for down in [false, true]:
+		for k in int(board["n"]):
+			var step := _step(board, state, k, down)
+			if not step.is_empty() and (best.is_empty() or step["rank"] < best["rank"]):
+				best = step
+	return best if not best.is_empty() else {"kind": "none"}
 
 
-## For one line: the value each square must take in every arrangement of `clue` that
-## agrees with the marks already placed (0 when the square is not forced).
-static func _forced(clue: Array, known: Array) -> Array:
-    var n := known.size()
-    var can_fill: Array = []
-    var can_cross: Array = []
-    can_fill.resize(n)
-    can_cross.resize(n)
-    can_fill.fill(false)
-    can_cross.fill(false)
-    for mask in range(1 << n):
-        var pattern: Array = []
-        var agrees := true
-        for j in range(n):
-            var value := FILLED if (mask & (1 << j)) != 0 else CROSS
-            if int(known[j]) != 0 and int(known[j]) != value:
-                agrees = false
-                break
-            pattern.append(value)
-        if not agrees or _runs(pattern) != clue:
-            continue
-        for j in range(n):
-            if int(pattern[j]) == FILLED:
-                can_fill[j] = true
-            else:
-                can_cross[j] = true
-    var out: Array = []
-    for j in range(n):
-        if can_fill[j] and not can_cross[j]:
-            out.append(FILLED)
-        elif can_cross[j] and not can_fill[j]:
-            out.append(CROSS)
-        else:
-            out.append(0)
-    return out
+## The best step in one line, or {}. Lower rank: easier to see.
+static func _step(board: Dictionary, state: Array, k: int, down: bool) -> Dictionary:
+	var n: int = board["n"]
+	var numbers: Array = board["cols" if down else "rows"][k]
+	var line_state := Rules.line(state, k, down, n)
+	if Rules.runs(line_state) == numbers:
+		return {}  # the rest stays empty, and no mark is needed for that
+	var seen := read_line(numbers, line_state)
+	if seen.is_empty() or seen["on"].is_empty() and seen["off"].is_empty():
+		return {}
+	var known := line_state.count(0) < n
+	if seen["count"] == 1 and not seen["on"].is_empty():
+		return _hint(board, k, down, seen["on"], Rules.PAINT, 1.0 if known else 0.0, _say(down, "Row %d: the numbers fit in only one way.", "Column %d: the numbers fit in only one way.") % (k + 1))
+	var groups := {}
+	for p in seen["on"]:
+		if seen["by"][p] >= 0:
+			groups.get_or_add(seen["by"][p], []).append(p)
+	if not groups.is_empty():
+		var keys := groups.keys()
+		keys.sort_custom(func(a: int, b: int) -> bool: return groups[a].size() > groups[b].size())
+		var places: Array = groups[keys[0]]
+		return _hint(board, k, down, places, Rules.PAINT, (3.0 if known else 2.0) - places.size() * 0.01,
+			_say(down, "Row %d: wherever the %d goes, it covers these squares.", "Column %d: wherever the %d goes, it covers these squares.") % [k + 1, numbers[keys[0]]])
+	if not seen["on"].is_empty():
+		return _hint(board, k, down, seen["on"], Rules.PAINT, 5.0, _say(down, "Row %d: these squares are painted whichever way the numbers go.", "Column %d: these squares are painted whichever way the numbers go.") % (k + 1))
+	return _hint(board, k, down, seen["off"], Rules.MARK, 4.0 - seen["off"].size() * 0.01,
+		_say(down, "Row %d: no number reaches these squares. They stay empty.", "Column %d: no number reaches these squares. They stay empty.") % (k + 1))
 
 
-static func _runs(pattern: Array) -> Array:
-    var groups: Array = []
-    var run := 0
-    for value in pattern:
-        if int(value) == FILLED:
-            run += 1
-        elif run > 0:
-            groups.append(run)
-            run = 0
-    if run > 0:
-        groups.append(run)
-    return groups
+static func _say(down: bool, row: String, column: String) -> String:
+	return I18n.t(column) if down else I18n.t(row)
 
 
-## Cell indices of line k: rows 0..n-1 first, then columns.
-@warning_ignore("integer_division")
-static func _line(n: int, k: int) -> Array:
-    var out: Array = []
-    for j in range(n):
-        out.append(k * n + j if k < n else j * n + (k - n))
-    return out
-
-
-static func _clue(level: Dictionary, k: int) -> Array:
-    var n := int(level["size"])
-    return level["rows"][k] if k < n else level["cols"][k - n]
-
-
-static func _line_name(n: int, k: int) -> String:
-    return _t("row %d") % (k + 1) if k < n else _t("column %d") % (k - n + 1)
-
-
-static func _clue_text(clue: Array) -> String:
-    if clue.is_empty():
-        return "0"
-    var text := ""
-    for value in clue:
-        text += (" " if not text.is_empty() else "") + str(int(value))
-    return text
-
-
-static func _first_forced(forced: Array, known: Array) -> int:
-    for j in range(forced.size()):
-        if int(forced[j]) != 0 and int(known[j]) == 0:
-            return j
-    return -1
-
-
-static func _has_marks(known: Array) -> bool:
-    for value in known:
-        if int(value) != 0:
-            return true
-    return false
-
-
-static func _plural(count: int) -> String:
-    return _t("square") if count == 1 else _t("squares")
+static func _hint(board: Dictionary, k: int, down: bool, places: Array, value: int, rank: float, text: String) -> Dictionary:
+	var at := Rules.squares(k, down, board["n"])
+	return {"kind": "reveal", "cells": places.map(func(p: int) -> int: return at[p]), "value": value, "line": k, "down": down, "rank": rank,
+		"text": text, "reveal_text": I18n.t("Painted. Go on from here.") if value == Rules.PAINT else I18n.t("Marked. Go on from here.")}
