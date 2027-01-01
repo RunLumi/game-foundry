@@ -17,6 +17,9 @@ const LEAK_SHARE := 0.35
 var checks := 0
 var failures := 0
 
+## Scripts whose letters come from the device's own fonts.
+const DEVICE_FONT := ["ar", "he", "hi", "ja", "ko", "th"]
+var fell_back: Array = []
 
 func expect(ok: bool, message: String) -> void:
 	checks += 1
@@ -154,6 +157,14 @@ func _language(main: Node, code: String) -> void:
 	main.set_language(code)
 	main.qa_mode("mid")
 	for i in 3: await process_frame
+	if TranslationServer.get_locale() == "en" and code != "en":
+		# A machine without a font for this script (a bare CI image): English by design, and
+		# only for scripts that come from the device. Latin, Cyrillic, Greek and Chinese are bundled.
+		expect(code in DEVICE_FONT, "%s is applied: its letters are bundled, so it may not fall back to English" % code)
+		expect(Fonts.relink(), "%s: English is drawn after the fallback" % code)
+		expect(main.data["lang"] == code, "%s: the choice stays saved after the fallback" % code)
+		fell_back.append(code)
+		return
 	expect(TranslationServer.get_locale() == code, "%s is applied (%s)" % [code, TranslationServer.get_locale()])
 	expect(Fonts.relink(), "%s: the fonts can draw its text" % code)
 	var status: String = main.stage.status.text
@@ -194,4 +205,5 @@ func _run() -> void:
 	await process_frame
 	Save.clear()
 	print("PENDING translation (tables still in English, leak check not applied): %d of 35: %s" % [pending.size(), ", ".join(pending)])
+	print("NO DEVICE FONT on this machine (shown in English by design, not checked further): %d: %s" % [fell_back.size(), ", ".join(fell_back)])
 	_done()

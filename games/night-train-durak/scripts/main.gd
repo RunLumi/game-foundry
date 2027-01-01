@@ -54,8 +54,7 @@ func _ready() -> void:
 	Feedback.load_settings()
 	Display.load_settings()
 	data = Save.read()
-	I18n.apply(data["lang"])
-	Fonts.relink()
+	_apply_language()
 	_build()
 	motion.owner = self
 	motion.reduced_motion = data["reduce_motion"]
@@ -602,10 +601,18 @@ func set_nudge(kind: String, on: bool) -> void:
 	_save()
 
 
+## A device without a font for the language's script gets English, not empty boxes.
+## The choice stays saved, so the language comes back where a font exists.
+func _apply_language() -> void:
+	I18n.apply(data["lang"])
+	if not Fonts.relink():
+		TranslationServer.set_locale("en")
+		Fonts.relink()
+
+
 func set_language(code: String) -> void:
 	data["lang"] = code if I18n.is_known(code) else ""
-	I18n.apply(data["lang"])
-	Fonts.relink()
+	_apply_language()
 	_save()
 	for node in stage.find_children("*", "Button", true, false):
 		if node.has_method("rename"):

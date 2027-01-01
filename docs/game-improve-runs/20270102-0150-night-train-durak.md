@@ -26,6 +26,7 @@ mode: new
 - **The number of glasses on the table was wrong after changing the number of players** (104 of 300 tries): the table was laid out only when the window changed size.
 - **Table cards were 37 to 40 px glyphs under a full hand, and tall phones showed a mostly empty table.** Table cards are now full faces of at least 44 px; on tall screens the deck and the pile move above the six places. With one or two pairs played the lower half of a tall table is still empty.
 - **"Start a new journey" wiped the record with one tap;** it now asks for a second tap.
+- **CI found what Windows hid: no font for Hindi and Japanese on a machine that has none.** Arabic, Hebrew, Hindi, Japanese, Korean and Thai are drawn with the device's fonts (only Latin, Cyrillic, Greek and Chinese are bundled). The first CI run failed the language test for Hindi and Japanese; on the Windows PC system fonts had filled in. The game then had no answer for a device without such a font and would have drawn empty boxes. It now shows English there and keeps the chosen language saved, as the sibling games do; the test accepts English only for those six languages and prints which ones fell back. The fallback itself runs only on a machine without the fonts (CI), not on this PC.
 - Printing Russian review text crashed Python on this PC (cp1252), which is why the Russian reviews were not read; set `PYTHONUTF8=1` first next time.
 
 ## Independent review (fresh context, own referee in Python, before the fixes)
