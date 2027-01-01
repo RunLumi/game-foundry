@@ -1329,6 +1329,14 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "주사위 게임 Shut the Box의 무료 오프라인 버전입니다."
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "빅 투(Big Two)"
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "한 사람이 컴퓨터 세 명과 겨루는 무료 오프라인 빅 투 게임입니다."
   }
  }
 }

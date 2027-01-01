@@ -105,6 +105,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `reversi-table`          | Reversi Table: Offline         | `com.streamentry.reversitable`       | 6851992769 | `reversi-table`                  |
 | `ricochet-cove` (new)    | Ricochet Cove                  | `com.streamentry.ricochetcove`       | 6854800729 | `ricochet-cove`                  |
 | `ripple-rooms`           | Ripple Rooms                   | `com.streamentry.ripplerooms`        | 6840300629 | `streamentry-ripple-rooms`       |
+| `rooftop-two`            | Big 2 Offline: Rooftop Two     | `com.streamentry.rooftoptwo`         | 6855036684 | `rooftop-two`                    |
 | `second-arrow`           | The Second Arrow               | `com.streamentry.secondarrow`        | 6842235097 | `second-arrow`                   |
 | `shikaku-garden`         | Shikaku Garden: Box Logic      | `com.streamentry.shikakugarden`      | 6840299526 | `streamentry-shikaku-garden`     |
 | `sixgate`                | Sixgate: Ludo                  | `com.streamentry.sixgate`            | 6854563361 | `sixgate`                        |

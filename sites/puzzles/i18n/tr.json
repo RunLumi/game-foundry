@@ -1360,6 +1360,15 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "Shut the Box zar oyununun ücretsiz, çevrimdışı bir sürümü."
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "Big Two",
+   "keep": true
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "Bir kişinin üç bilgisayar oyuncusuna karşı oynadığı, ücretsiz ve çevrimdışı bir Big Two oyunu."
   }
  }
 }

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "category": "card-games",
+  "game_type": "Big Two",
+  "also_called": [
+    "Big 2",
+    "Pusoy Dos",
+    "Deuces",
+    "Dai Di",
+    "Da Lao Er"
+  ],
+  "seo_title": "Big Two Offline, No Ads | Rooftop Two",
+  "meta_description": "Rooftop Two is a free, offline game of Big Two (Pusoy Dos) against three computer players who cannot see your cards. Hong Kong or Manila rules, no ads.",
+  "answer": "Rooftop Two is a free, offline game of Big Two for one person against three computer players. The game is also called Big 2 or Pusoy Dos. Every play is a storey of a house, so you see who played what. Hong Kong and Manila rules are spelled out. After a hand you can play the same deal again with another player's cards. No ads, betting, clock or account.",
+  "how_to_play": [
+    "Everybody gets thirteen cards. Who holds the lowest card begins and has to play it.",
+    "Play a single card, a pair, three of a kind or five cards that belong together.",
+    "The next player needs as many cards, but higher ones, or passes. Three is the lowest card, two the highest.",
+    "When nobody goes higher, whoever played last starts again with anything.",
+    "The first without cards wins the hand. The others get points for the cards they still hold."
+  ],
+  "rules_notes": [
+    {
+      "heading": "Which five-card plays are there?",
+      "text": "From low to high: straight, flush, full house, four of a kind with any other card, straight flush. A higher kind beats every lower kind."
+    },
+    {
+      "heading": "What is the difference between Hong Kong and Manila rules?",
+      "text": "In the Hong Kong rules spades are the highest suit, the flush with the highest card wins and ace to five is the highest straight. In the Manila rules diamonds are the highest suit, a flush in the higher suit wins and jack to two is the highest straight."
+    },
+    {
+      "heading": "How is it scored?",
+      "text": "Each card you still hold costs 1 point. With ten, eleven or twelve cards each costs 2, and all thirteen cost 39. The match ends at 15, 30 or 60 points, and the fewest points win."
+    }
+  ],
+  "tips": [
+    "Play low single cards early, while you have the lead.",
+    "A two that is left at the end costs as much as a three. Use it to win a lead.",
+    "When somebody has one card left, lead a pair or more."
+  ],
+  "faq": [
+    {
+      "q": "Can I play against other people?",
+      "a": "No. Rooftop Two is for one person against three computer players."
+    },
+    {
+      "q": "Do the computer players see my cards?",
+      "a": "No. Each is given its own cards, what was played and how many cards everybody holds."
+    },
+    {
+      "q": "Are the cards dealt fairly?",
+      "a": "The pack is shuffled without looking at anybody's cards. The score sheet counts the twos and aces everybody was dealt, and you can play a deal again with another player's cards."
+    },
+    {
+      "q": "Is there betting or money in the game?",
+      "a": "No. Points are counted, nothing else."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/rooftop-two/scripts/combo.gd"
+    },
+    {
+      "claim": "passing, scoring, other cards",
+      "file": "games/rooftop-two/scripts/deal.gd"
+    },
+    {
+      "claim": "computer players know only what their seat can see",
+      "file": "games/rooftop-two/scripts/brain.gd"
+    },
+    {
+      "claim": "hint",
+      "file": "games/rooftop-two/scripts/main.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/rooftop-two/README.md"
+    }
+  ]
+}

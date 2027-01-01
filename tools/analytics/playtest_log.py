@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import statistics
 import sys
 from collections import defaultdict
@@ -24,22 +25,28 @@ VALID_PLATFORMS = {"ios", "android"}
 def validate_session(session: dict) -> list[str]:
     errs = []
     for req in ("session_id", "date", "game_slug", "platform", "device_model", "age_band"):
-        if not str(session.get(req, "")).strip():
+        val = session.get(req)
+        if not isinstance(val, str) or not val.strip():
             errs.append(f"missing {req}")
-    raw_date = str(session.get("date", "")).strip()
-    if raw_date:
+    raw_date = session.get("date")
+    if isinstance(raw_date, str) and raw_date.strip():
         try:
-            if date.fromisoformat(raw_date) > date.today():
-                errs.append(f"future date {raw_date}")
+            if date.fromisoformat(raw_date.strip()) > date.today():
+                errs.append(f"future date {raw_date.strip()}")
         except ValueError:
-            errs.append(f"invalid date {raw_date}")
+            errs.append(f"invalid date {raw_date.strip()}")
     if session.get("platform") not in VALID_PLATFORMS:
         errs.append(f"invalid platform {session.get('platform')!r}")
     if session.get("age_band") not in VALID_AGE_BANDS:
         errs.append(f"invalid age_band {session.get('age_band')!r}")
     for num_field in ("time_to_first_move_sec", "mis_taps"):
         val = session.get(num_field)
-        if val is not None and (isinstance(val, bool) or not isinstance(val, (int, float)) or val < 0):
+        if val is not None and (
+            isinstance(val, bool)
+            or not isinstance(val, (int, float))
+            or not math.isfinite(val)
+            or val < 0
+        ):
             errs.append(f"invalid {num_field}: {val!r}")
     for bool_field in ("unaided_completion", "voluntary_replay", "large_text_used"):
         val = session.get(bool_field)
@@ -74,16 +81,26 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("path", type=Path, help="JSON file containing {'sessions': [...]}")
     args = parser.parse_args(argv)
     data = json.loads(args.path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        print("ERROR: root JSON value must be an object")
+        return 1
     sessions = data.get("sessions", [])
     if not isinstance(sessions, list):
         print("ERROR: 'sessions' must be a list")
         return 1
     errors = []
+    seen_ids: set[str] = set()
     for idx, s in enumerate(sessions):
         if not isinstance(s, dict):
             errors.append(f"session[{idx}] must be an object")
             continue
         errors.extend(f"session[{idx}]: {e}" for e in validate_session(s))
+        sid = s.get("session_id")
+        if isinstance(sid, str) and sid.strip():
+            norm = sid.strip()
+            if norm in seen_ids:
+                errors.append(f"session[{idx}]: duplicate session_id {norm!r}")
+            seen_ids.add(norm)
     if errors:
         for e in errors:
             print("ERROR:", e)
