@@ -2,6 +2,8 @@
 
 Because the App Store Connect API key currently returns `HTTP 403` for Analytics endpoints (`docs/research/aso-daily/20261219.md`) and Google Play Console reporting is web-based, Game Foundry uses **read-only browser automation (`browser-use` / authenticated Chrome)** to capture daily/weekly store performance into [`store/metrics-daily.csv`](../../store/metrics-daily.csv).
 
+**Without a sign-in:** `python3 tools/store_catalog/play_installs.py read` records the installs since release that each public Google Play page carries, in `store/play-installs.csv`; `report` shows the change and which games had 30 installs within 30 days. It is a close reading, not Play Console data: all countries, no source, possibly our own test devices. Never copy it into `first_time_downloads`.
+
 ## Security & Truth Rules
 1. **Owner-signed-in session only:** never store App Store Connect or Google Play passwords, session cookies, or 2FA codes in git or prompts.
 2. **Strictly read-only:** never modify listings, pricing, releases, or account settings during an analytics capture pass.
