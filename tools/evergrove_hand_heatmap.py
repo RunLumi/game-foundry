@@ -50,7 +50,7 @@ def reachable(x, y, w, h):
 
 def read_log(path):
     hands = {"left": [], "right": []}
-    for line in path.read_text(errors="replace").splitlines():
+    for line in path.read_text(errors="replace", encoding="utf-8").splitlines():
         match = LINE.search(line)
         if match:
             side, name, x, y, w, h = match.groups()
