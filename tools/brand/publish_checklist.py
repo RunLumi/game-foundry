@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TEN = ["daily-fill-in", "farkle-table", "daily-logic-mystery", "cribbage-table", "bridge-isles",
        "codeword-press", "hanafuda-garden", "acrostic-notes", "kakuro-compass", "pinochle-parlor"]
-LOCALES = json.loads((ROOT / "store/metadata/store-locales.json").read_text())
+LOCALES = json.loads((ROOT / "store/metadata/store-locales.json").read_text(encoding="utf-8"))
 LOCALES.pop("_note", None)
 QA_TESTS = ["test_contrast.gd", "test_text_size.gd", "test_ui_sweep.gd", "test_safe_area.gd"]
 HUMAN = [
@@ -41,16 +41,16 @@ def ok(flag: bool) -> str:
 def build(slug: str) -> str:
     g = ROOT / "games" / slug
     store = g / "docs" / "store"
-    master = json.loads((store / "en-US.json").read_text()) if (store / "en-US.json").exists() else {}
+    master = json.loads((store / "en-US.json").read_text(encoding="utf-8")) if (store / "en-US.json").exists() else {}
     i18n = sorted(p.stem for p in (store / "i18n").glob("*.json")) if (store / "i18n").exists() else []
     translated = [l for l in i18n if l != "en"]
-    proj = (g / "project.godot").read_text()
-    presets = (g / "export_presets.cfg").read_text() if (g / "export_presets.cfg").exists() else ""
+    proj = (g / "project.godot").read_text(encoding="utf-8")
+    presets = (g / "export_presets.cfg").read_text(encoding="utf-8") if (g / "export_presets.cfg").exists() else ""
     assets = ROOT / "store" / "assets" / slug
     shots = sorted((assets / "v1" / "screenshots" / "raw").glob("*.png")) if (assets / "v1" / "screenshots").exists() else []
     fonts = list((g / "fonts").glob("*.ttf")) if (g / "fonts").exists() else []
     licences = list((g / "fonts").glob("OFL*")) if (g / "fonts").exists() else []
-    gates = json.loads((store / "gates.json").read_text()) if (store / "gates.json").exists() else {}
+    gates = json.loads((store / "gates.json").read_text(encoding="utf-8")) if (store / "gates.json").exists() else {}
     kit = (g / "scripts" / "kit").exists()
     rel = master.get("release_decisions", {})
     discovery = subprocess.run([sys.executable, str(ROOT / 'tools/check_discovery.py'), '--release', slug], cwd=ROOT, capture_output=True, text=True, check=False)
@@ -91,7 +91,7 @@ def main(argv: list[str]) -> int:
     for slug in argv or TEN:
         out = ROOT / "games" / slug / "docs" / "store"
         out.mkdir(parents=True, exist_ok=True)
-        (out / "CHECKLIST.md").write_text(build(slug))
+        (out / "CHECKLIST.md").write_text(build(slug), encoding="utf-8")
         print(f"checklist {slug}")
     return 0
 

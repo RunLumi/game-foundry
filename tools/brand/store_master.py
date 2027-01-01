@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-COPY = json.loads((Path(__file__).parent / "store_copy.json").read_text())
+COPY = json.loads((Path(__file__).parent / "store_copy.json").read_text(encoding="utf-8"))
 SITE = "https://runlumi.app/games"
 # Owner decision 2026-12-19: first-party usage telemetry, on by default, switch in Settings.
 PRIVACY = ("Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. "
@@ -42,7 +42,7 @@ def write(slug: str) -> None:
     pkg = "com.streamentry." + slug.replace("-", "")
     store = ROOT / "games" / slug / "docs" / "store"
     (store / "i18n").mkdir(parents=True, exist_ok=True)
-    prev = json.loads((store / "en-US.json").read_text()) if (store / "en-US.json").exists() else {}
+    prev = json.loads((store / "en-US.json").read_text(encoding="utf-8")) if (store / "en-US.json").exists() else {}
     prev_rel = prev.get("release_decisions", {})
     master = {
         "schema_version": 1, "game_slug": slug, "source_commit": "pending",
@@ -66,11 +66,11 @@ def write(slug: str) -> None:
             **{k: v for k, v in prev_rel.items() if k.endswith("_note")}},
         "keyword_status": "draft terms; no keyword-demand evidence",
         "english_review": "not yet reviewed by the account owner"}
-    (store / "en-US.json").write_text(json.dumps(master, ensure_ascii=False, indent=2) + "\n")
+    (store / "en-US.json").write_text(json.dumps(master, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     en = {"lang": "en", "status": "source English (en-US master)", "subtitle": c["subtitle"], "keywords": c["keywords"],
           "short_description": c["short_description"], "description": c["description"],
           "promotional_text": c["promotional_text"], "release_notes": c["release_notes"]}
-    (store / "i18n" / "en.json").write_text(json.dumps(en, ensure_ascii=False, indent=1) + "\n")
+    (store / "i18n" / "en.json").write_text(json.dumps(en, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"master {slug}: ok (keywords {len(c['keywords'].encode())} B, short {len(c['short_description'])})")
 
 

@@ -22,7 +22,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-BRANDS = json.loads((Path(__file__).parent / "brands.json").read_text())
+BRANDS = json.loads((Path(__file__).parent / "brands.json").read_text(encoding="utf-8"))
 
 
 def hexc(c: str) -> tuple[int, int, int]:
