@@ -20,14 +20,14 @@ class ConfigTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.game = Path(self.tmp.name)
-        (self.game / "export_presets.cfg").write_text(PRESETS)
+        (self.game / "export_presets.cfg").write_text(PRESETS, encoding="utf-8")
 
     def test_app_id_prefers_android_package_and_is_lowercase(self):
         self.assertEqual(cfg.app_id_from_presets(self.game), "com.example.game")
 
     def test_config_is_written_without_echoing_the_key(self):
         out = cfg.write(self.game, ENV, "v1", "production", None)
-        text = out.read_text()
+        text = out.read_text(encoding="utf-8")
         self.assertIn('app="com.example.game"', text)
         self.assertIn(KEY, text)  # the file holds the key; stdout/stderr never do
         if os.name != "nt":
@@ -54,7 +54,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_override_app_for_intentional_grouping(self):
         out = cfg.write(self.game, ENV, "v1", "staging", "com.example.group")
-        self.assertIn('app="com.example.group"', out.read_text())
+        self.assertIn('app="com.example.group"', out.read_text(encoding="utf-8"))
 
 
 class EnvironmentTests(unittest.TestCase):
@@ -129,11 +129,13 @@ class SyncTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.game = self.root / "games" / "demo"
         (self.game / "scripts").mkdir(parents=True)
-        (self.game / "project.godot").write_text(GODOT_PROJECT)
-        (self.game / "export_presets.cfg").write_text(GAME_PRESETS)
+        (self.game / "project.godot").write_text(GODOT_PROJECT, encoding="utf-8")
+        (self.game / "export_presets.cfg").write_text(GAME_PRESETS, encoding="utf-8")
         (self.game / "scripts" / "main.gd").write_text(
             'extends Control\nconst Telemetry := preload("res://scripts/telemetry/telemetry.gd")\n'
-            "func _ready() -> void:\n\tTelemetry.switch_in(self)\n\tTelemetry.privacy_link_in(self)\n")
+            "func _ready() -> void:\n\tTelemetry.switch_in(self)\n\tTelemetry.privacy_link_in(self)\n",
+            encoding="utf-8",
+        )
 
     def test_render_keeps_extends_first_and_adds_provenance(self):
         for src in sync.kit_files():
@@ -149,14 +151,14 @@ class SyncTests(unittest.TestCase):
         self.assertIn("autoload", sync.wire("demo", self.root, {}))
         self.assertEqual(sync.problems("demo", self.root), [])
         self.assertEqual(sync.wire("demo", self.root, {}), [])
-        proj = (self.game / "project.godot").read_text()
+        proj = (self.game / "project.godot").read_text(encoding="utf-8")
         # Godot keeps sections sorted: [autoload] sits between [application] and [display].
         self.assertLess(proj.index("[application]"), proj.index("[autoload]"))
         self.assertLess(proj.index(sync.AUTOLOAD_LINE), proj.index("[display]"))
 
     def test_native_presets_ship_config_and_android_gets_internet_web_stays_dark(self):
         sync.wire("demo", self.root, {})
-        presets = (self.game / "export_presets.cfg").read_text()
+        presets = (self.game / "export_presets.cfg").read_text(encoding="utf-8")
         web, ios, android = presets.split("[preset.1]")[0], *presets.split("[preset.1]")[1].split("[preset.2]")
         self.assertIn('include_filter=""', web)  # web builds never carry the key
         self.assertIn('include_filter="telemetry.cfg"', ios)
@@ -165,15 +167,15 @@ class SyncTests(unittest.TestCase):
 
     def test_drift_missing_autoload_and_missing_switch_are_reported(self):
         sync.wire("demo", self.root, {})
-        (self.game / "scripts" / "telemetry" / "telemetry_core.gd").write_text("extends RefCounted\n")
-        (self.game / "project.godot").write_text(GODOT_PROJECT)
-        (self.game / "scripts" / "main.gd").write_text("extends Control\n")
+        (self.game / "scripts" / "telemetry" / "telemetry_core.gd").write_text("extends RefCounted\n", encoding="utf-8")
+        (self.game / "project.godot").write_text(GODOT_PROJECT, encoding="utf-8")
+        (self.game / "scripts" / "main.gd").write_text("extends Control\n", encoding="utf-8")
         found = " ".join(sync.problems("demo", self.root))
         for needle in ("telemetry_core.gd", "autoload", "Settings switch"):
             self.assertIn(needle, found)
 
     def privacy_problems(self, code: str) -> list[str]:
-        (self.game / "scripts" / "main.gd").write_text(code)
+        (self.game / "scripts" / "main.gd").write_text(code, encoding="utf-8")
         return sync.privacy_link_problems(self.game)
 
     def test_a_game_without_a_privacy_link_is_reported(self):
@@ -195,7 +197,7 @@ class SyncTests(unittest.TestCase):
 
     def test_the_vendored_toggle_code_alone_is_not_a_switch_or_a_link(self):
         kit = 'extends RefCounted\nconst N := "DisplayHighContrastToggle"\nstatic func attach_toggles(root):\n\tDisplay.attach_toggles(root)\n'
-        (self.game / "scripts" / "feedback.gd").write_text(kit)
+        (self.game / "scripts" / "feedback.gd").write_text(kit, encoding="utf-8")
         self.assertNotEqual(self.privacy_problems("extends Control\n"), [])
         self.assertNotEqual(sync.switch_problems(self.game), [])
         used = "extends Control\nfunc f():\n\tFeedback.attach_toggles(self)\n"
@@ -208,7 +210,7 @@ class SyncTests(unittest.TestCase):
         self.assertIn("second one", " ".join(self.privacy_problems(code)))
 
     def test_kit_and_tool_agree_on_the_link(self):
-        kit = (sync.KIT / "telemetry.gd").read_text()
+        kit = (sync.KIT / "telemetry.gd").read_text(encoding="utf-8")
         self.assertIn(f'PRIVACY_URL := "{sync.PRIVACY_URL}"', kit)
         self.assertIn(f'PRIVACY_LABEL := "{sync.PRIVACY_LABEL}"', kit)
         missing = [loc for loc, table in sync.translations().items() if not table.get(sync.PRIVACY_LABEL)]
@@ -222,9 +224,11 @@ class SyncTests(unittest.TestCase):
     def test_english_string_table_gets_the_switch_and_loses_the_old_footer(self):
         (self.game / "i18n").mkdir()
         (self.game / "i18n" / "strings.csv").write_text(
-            "keys,en\n\"No ads, no account, no tracking. Plays offline.\",\"No ads, no account, no tracking. Plays offline.\"\n")
+            "keys,en\n\"No ads, no account, no tracking. Plays offline.\",\"No ads, no account, no tracking. Plays offline.\"\n",
+            encoding="utf-8",
+        )
         sync.wire("demo", self.root, sync.translations())
-        table = (self.game / "i18n" / "strings.csv").read_text()
+        table = (self.game / "i18n" / "strings.csv").read_text(encoding="utf-8")
         self.assertIn(sync.SWITCH_LABEL, table)
         self.assertNotIn("no tracking. Plays offline.", table)
         self.assertEqual(sync.string_problems(self.game), [])
@@ -234,11 +238,11 @@ class SyncTests(unittest.TestCase):
         root = Path(tmp)
         game = root / "games/demo"
         game.mkdir(parents=True)
-        (game / "project.godot").write_text(f"[autoload]\n\n{sync.AUTOLOAD_LINE}\n\n[display]\n")
+        (game / "project.godot").write_text(f"[autoload]\n\n{sync.AUTOLOAD_LINE}\n\n[display]\n", encoding="utf-8")
         if platforms:
             (game / "export_presets.cfg").write_text("\n".join(
                 f'[preset.{n}]\n\nplatform="{name}"\ninclude_filter=""\n\n[preset.{n}.options]\n\nsome/option=true\n'
-                for n, name in enumerate(platforms)))
+                for n, name in enumerate(platforms)), encoding="utf-8")
         return root, game
 
     def test_a_game_without_an_iphone_build_needs_no_apple_addon(self):
@@ -258,7 +262,7 @@ class SyncTests(unittest.TestCase):
             self.assertIn("Apple add-on", sync.wire("demo", root, sync.translations()))
             self.assertEqual(sync.apple_problems("demo", root), [])
             self.assertEqual(sync.wire("demo", root, sync.translations()), [])
-            presets = (game / "export_presets.cfg").read_text()
+            presets = (game / "export_presets.cfg").read_text(encoding="utf-8")
             for _start, _end, platform in sync.preset_sections(presets):
                 block = presets[_start:_end]
                 self.assertEqual("privacy/collected_data" in block, platform == "iOS", platform)
@@ -268,12 +272,18 @@ class SyncTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root, game = self.apple_root(tmp, ("iOS",))
             presets = game / "export_presets.cfg"
-            presets.write_text(presets.read_text() + 'application/min_ios_version="14.0"\nprivacy/collected_data/device_id/collected=false\n')
+            presets.write_text(
+                presets.read_text(encoding="utf-8") + 'application/min_ios_version="14.0"\nprivacy/collected_data/device_id/collected=false\n',
+                encoding="utf-8",
+            )
             sync.wire("demo", root, sync.translations())
             self.assertEqual(sync.apple_problems("demo", root), [])
-            self.assertEqual(presets.read_text().count("device_id/collected="), 1)
-            self.assertEqual(presets.read_text().count("min_ios_version="), 1)
-            presets.write_text(presets.read_text().replace("device_id/linked_to_user=false", "device_id/linked_to_user=true"))
+            self.assertEqual(presets.read_text(encoding="utf-8").count("device_id/collected="), 1)
+            self.assertEqual(presets.read_text(encoding="utf-8").count("min_ios_version="), 1)
+            presets.write_text(
+                presets.read_text(encoding="utf-8").replace("device_id/linked_to_user=false", "device_id/linked_to_user=true"),
+                encoding="utf-8",
+            )
             self.assertEqual(len(sync.apple_problems("demo", root)), 1)
 
     def test_a_newer_minimum_ios_is_kept(self):
@@ -286,12 +296,12 @@ class SyncTests(unittest.TestCase):
             project = game / "project.godot"
             sync.wire("demo", root, sync.translations())
             sync.wire("demo", root, sync.translations())
-            self.assertEqual(project.read_text().count("FoundryAppleNet="), 1)
-            (game / sync.APPLE_ADDON / "apple_net.gd").write_text("extends Node\n")
+            self.assertEqual(project.read_text(encoding="utf-8").count("FoundryAppleNet="), 1)
+            (game / sync.APPLE_ADDON / "apple_net.gd").write_text("extends Node\n", encoding="utf-8")
             self.assertEqual(len(sync.apple_problems("demo", root)), 1)
             sync.wire("demo", root, sync.translations())
             self.assertEqual(sync.apple_problems("demo", root), [])
-            project.write_text(f"[autoload]\n\n{sync.APPLE_AUTOLOAD}\n{sync.AUTOLOAD_LINE}\n")
+            project.write_text(f"[autoload]\n\n{sync.APPLE_AUTOLOAD}\n{sync.AUTOLOAD_LINE}\n", encoding="utf-8")
             self.assertEqual(len(sync.apple_problems("demo", root)), 1)
 
     def test_unity_game_is_refused(self):

@@ -575,7 +575,7 @@ def fresh_main(argv):
     shipped_duplicates = sum(1 for b in boards
         if canonical(b["tubes"], b["rows"], b["cols"], b["solution"]) in shipped_keys)
     if out_path:
-        with open(out_path, "w") as handle:
+        with open(out_path, "w", encoding="utf-8") as handle:
             json.dump({"seed": seed, "boards": boards}, handle, indent=1)
     print("shipped boards rejected as duplicates: %d" % rejected_shipped, file=sys.stderr)
     print("FRESH thermometer-studio seed=%d made=%d verified=%d shipped_duplicates=%d seconds=%d" % (

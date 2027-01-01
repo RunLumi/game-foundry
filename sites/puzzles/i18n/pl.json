@@ -1115,8 +1115,8 @@
    "text": "Przesuwanka"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Darmowa przesuwanka offline dla jednego gracza."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Darmowa piętnastka, która działa w pełni offline, bez reklam, bez limitu czasu i bez konta."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
