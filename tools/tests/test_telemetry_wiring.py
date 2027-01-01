@@ -33,7 +33,7 @@ class GodotGamesTests(unittest.TestCase):
 
     def test_web_presets_never_ship_the_key(self):
         for presets in sorted((ROOT / "games").glob("*/export_presets.cfg")):
-            for _start, _end, body in sync.preset_sections(presets.read_text()):
+            for _start, _end, body in sync.preset_sections(presets.read_text(encoding="utf-8")):
                 if 'platform="Web"' in body:
                     self.assertNotIn("telemetry.cfg", body, presets.parent.name)
 

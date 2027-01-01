@@ -150,7 +150,7 @@ def main() -> int:
         print(g.slug, "done", file=sys.stderr)
     OUT.mkdir(parents=True, exist_ok=True)
     csv_path = OUT / "competitors-2026-12-01.csv"
-    with csv_path.open("w", newline="") as fh:
+    with csv_path.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
