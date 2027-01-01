@@ -1393,6 +1393,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Heyawake adlı mantık bulmacasının ücretsiz, çevrimdışı bir sürümü."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Country Road döngü bulmacası"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Country Road kurallarıyla çevrimdışı bir döngü mantık bulmacası."
   }
  }
 }

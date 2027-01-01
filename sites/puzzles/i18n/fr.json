@@ -1396,6 +1396,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Une version gratuite et hors ligne du casse-tête logique appelé Heyawake."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Casse-tête à boucle Country Road"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Un casse-tête logique à boucle, hors ligne, avec les règles de Country Road."
   }
  }
 }

@@ -1361,6 +1361,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "نسخة مجانية تعمل بلا إنترنت من اللغز المنطقي المعروف باسم Heyawake."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "لغز الحلقة «كانتري رود»"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "لغز منطقي بحلقة مغلقة يعمل بلا إنترنت، بقواعد Country Road."
   }
  }
 }

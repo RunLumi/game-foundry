@@ -1742,6 +1742,59 @@ Questions:
 - Are there ads or purchases? No.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Every Field Once (Country Road loop puzzle)
+
+URL: https://runlumi.app/games/every-field-once/
+Available: not available to download yet
+
+Every Field Once is an offline loop logic puzzle with the Country Road rules. You drag one closed road across a map of fields so that it enters and leaves every field exactly once, passes through as many squares of a field as its number says, and never leaves two squares empty on both sides of a hedge. It has 180 boards from 4 by 4 to 7 by 8, and each has exactly one road. No ads, no timer.
+
+How to play:
+1. Drag from a square to the next to lay a stretch of road, and drag on. Tap a laid stretch to lift it.
+2. Bring the road into every field and out again exactly once. It must end as one closed loop that never forks or crosses itself.
+3. Read the milestones: a number says how many squares of that field the road passes through. A field without a number takes any count, at least one.
+4. Mind the hedges: two squares that face each other across a hedge may not both be left empty.
+5. When the road keeps all the rules, the board is done. It is checked against the rules, not against a stored answer.
+
+Does the road have to pass through every square? No. Squares may be left empty, but never two that face each other across a hedge.
+
+Can a field be left out? No. The road enters and leaves every field exactly once, so every field has at least one square on the road, with or without a number.
+
+Is there more than one answer? No. Every board has exactly one road; the program that makes the boards checks this for each of them.
+
+Do I ever have to guess? Every board can be reasoned out. The first two parishes need direct steps. Most later ones ask you to suppose a stretch, follow it to a contradiction and conclude the opposite.
+
+What happens when I break a rule? Nothing is refused. A fork, a field entered twice, a number passed or a ring closed too early is shown on the board and said in the status line. An unfinished road is not a mistake.
+
+Features:
+- The road is one closed loop. It never forks and never crosses itself.
+- It enters and leaves every field exactly once.
+- A number says how many squares of that field the road passes through. A field without a number takes any count, at least one.
+- Two squares that face each other across a hedge may not both be left empty.
+- Drag to draw, tap to lift. Drag on to lay a longer stretch; tap a laid stretch to take it up again. You can also choose a square and then a square beside it.
+- Nothing is refused. A fork, a field called at twice, a number passed or a ring closed too early is shown on the board and said in the status line, and you carry on. There is no mistake limit.
+- A hint with a reason. The first press outlines the next stretch and says why it must be there. Press again and it is laid for you; the board then counts as done with help. If your road is one the reasoning cannot go on from, the hint gives a stretch and claims no reason.
+- Undo, step by step, and start a board again at any time.
+
+Tips:
+- A field with one square is on the road for certain: the road has to call at every field.
+- When a field's number equals its number of squares, the road passes through all of them.
+- When a square beside a hedge is certainly empty, the square facing it across the hedge is on the road.
+- A square on the road has exactly two stretches. In a corner of the board those two can only run along the two edges.
+
+Questions:
+- Is Every Field Once free? Every Field Once will be free. There are no ads, no in-app purchases and no subscription.
+- Does Every Field Once work offline? Yes. Every Field Once plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Every Field Once on? Every Field Once is not available to download yet.
+- Does Every Field Once collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Every Field Once has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Every Field Once? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to finish one parish before the next? No. All 180 boards are open from the start.
+- How does the hint work? The first press outlines the next stretch, and the status line says why it must be there. Press again and the stretch is laid; the board then counts as done with help. A stretch of yours that is not part of the road is pointed at first.
+- Does the hint give a reason every time? No. If your road is one the reasoning cannot go on from, the hint gives a stretch and claims no reason.
+- Is there a timer or a limit on mistakes? No. There is no timer and no mistake limit, and undo takes steps back one at a time.
+- Are there ads or purchases? No.
+- Which languages is the game in? The game's text comes in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed. The puzzles themselves have no words.
+
 ### Kuromasu Windows (Kuromasu)
 
 URL: https://runlumi.app/games/kuromasu-windows/
