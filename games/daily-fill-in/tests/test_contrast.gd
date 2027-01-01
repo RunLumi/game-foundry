@@ -30,7 +30,7 @@ func _initialize() -> void:
 ## A switch draws its label in another colour when it is on, hovered or focused. Every one of
 ## them must read on the menu sheet, not only the resting colour.
 func _check_switch_labels(scene: Node) -> void:
-	scene._open_menu()
+	scene.sheets.open_menu()
 	for i in range(6):
 		await process_frame
 	var switches := scene.find_children("*", "CheckButton", true, false)
@@ -51,6 +51,8 @@ func _run() -> void:
 	root.add_child(scene)
 	for i in range(6):
 		await process_frame
+	scene.qa_mode("medium")
+	await process_frame
 	var low := Display.contrast_failures(scene, NORMAL, LARGE)
 	expect(low.is_empty(), "text contrast >= %.1f:1 (large %.1f:1); low: %s" % [NORMAL, LARGE, "; ".join(low)])
 	Display.set_high_contrast(true)

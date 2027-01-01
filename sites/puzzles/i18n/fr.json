@@ -945,11 +945,11 @@
    "text": "Des mots mêlés en anglais, gratuits et en gros caractères, entièrement jouables hors ligne, sans publicité, sans chronomètre et sans compte."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "Mots casés"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "Un jeu de mots casés gratuit, entièrement jouable hors ligne, sans publicité, sans chronomètre et sans compte."
   },
   "game.codeword-press.type": {
@@ -1371,6 +1371,15 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Un jeu de Big Two gratuit et hors ligne, pour une personne contre trois joueurs de l'ordinateur."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "Carrom",
+   "keep": true
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "Un jeu de carrom gratuit, jouable hors ligne."
   },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",

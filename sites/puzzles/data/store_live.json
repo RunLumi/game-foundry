@@ -1605,6 +1605,17 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.pyramidtable"
    }
   },
+  "queen-and-cover": {
+   "apple": {
+    "id": "6855067360",
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.queenandcover",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.queenandcover"
+   }
+  },
   "quiet-camp": {
    "apple": {
     "content_rating": "4+",

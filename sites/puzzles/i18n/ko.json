@@ -923,11 +923,11 @@
    "text": "광고, 타이머, 계정 없이 완전히 오프라인으로 즐기는 무료 큰 글씨 영어 단어 찾기입니다."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "채우기 크로스워드"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "광고, 타이머, 계정 없이 완전히 오프라인으로 즐기는 무료 채우기 크로스워드입니다."
   },
   "game.codeword-press.type": {
@@ -1337,6 +1337,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "한 사람이 컴퓨터 세 명과 겨루는 무료 오프라인 빅 투 게임입니다."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "캐롬"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "무료 오프라인 캐롬 게임입니다."
   },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",

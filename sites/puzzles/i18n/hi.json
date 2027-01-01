@@ -923,11 +923,11 @@
    "text": "अंग्रेज़ी में बड़े अक्षरों वाली मुफ़्त वर्ड सर्च, जो पूरी तरह ऑफ़लाइन चलती है, न विज्ञापन, न टाइमर, न अकाउंट।"
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "फ़िल-इन क्रॉसवर्ड"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "मुफ़्त फ़िल-इन क्रॉसवर्ड, जो पूरी तरह ऑफ़लाइन चलता है, न विज्ञापन, न टाइमर, न अकाउंट।"
   },
   "game.codeword-press.type": {
@@ -1337,6 +1337,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "एक व्यक्ति के लिए, कंप्यूटर के तीन खिलाड़ियों के ख़िलाफ़, बिग टू का मुफ़्त ऑफ़लाइन खेल।"
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "कैरम"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "कैरम का मुफ़्त ऑफ़लाइन खेल।"
   },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",

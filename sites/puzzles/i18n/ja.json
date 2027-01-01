@@ -926,11 +926,11 @@
    "text": "完全オフラインで遊べる、大きな文字の無料英語ワードサーチです。広告もタイマーもアカウントもありません。"
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "スケルトンパズル"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "完全オフラインで遊べる無料のスケルトン（穴埋めクロスワード）です。広告もタイマーもアカウントもありません。"
   },
   "game.codeword-press.type": {
@@ -1341,6 +1341,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "1人でコンピューター3人と遊ぶ、無料・オフラインのビッグツー（大老二）です。"
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "キャロム"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "無料・オフラインのキャロムです。"
   },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",

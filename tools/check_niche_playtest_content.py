@@ -3,6 +3,7 @@ from itertools import permutations, product
 from pathlib import Path
 import json
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,30 +26,31 @@ def crossings(words, slots, given=None):
     return board
 
 def check_fill():
-    slots = constant("daily-fill-in", "SLOTS")
-    levels = constant("daily-fill-in", "LEVELS")
-    assert len(levels) == 24
-    assert len({p["answer"][0] for p in levels}) == 24
-    assert len({tuple(p["words"]) for p in levels}) == 24
-    for p in levels:
-        solutions = [w for w in permutations(p["words"]) if crossings(w, slots, p["given"])]
-        assert len(solutions) == 1 and list(solutions[0]) == p["answer"]
-    expanded = constant("daily-fill-in", "EDITIONS")
-    assert len(expanded) == 46
-    for p in expanded:
-        def valid(words):
-            board = [""] * 25
-            for i, c in p["givens"]:
-                board[i] = c
-            for word, slot in zip(words, p["slots"]):
-                for c, i in zip(word, slot):
-                    if board[i] and board[i] != c:
-                        return False
-                    board[i] = c
-            return True
-        solutions = [w for w in permutations(p["words"]) if valid(w)]
-        assert len(solutions) == 1 and list(solutions[0]) == p["answer"]
-    return len(levels) + len(expanded)
+    """Daily Fill-In: the 390 papers of version 1.0 and the sets of 1.1, each with exactly one answer."""
+    sys.path.insert(0, str(ROOT / "tools/levelgen"))
+    import fill_in_papers as papers
+    text = (ROOT / "games/daily-fill-in/scripts/old_papers.gd").read_text(encoding="utf-8")
+    old = json.loads(text[text.index("PAPERS := ") + 10:].replace(",\n]", "\n]"))
+    assert len(old) == 390 and len({bank for _, bank, _ in old}) == 390
+    for grid, bank, printed in old:
+        slots = papers.slots(grid, 5)
+        words = ["".join(grid[c] for c in s) for s in slots]
+        assert sorted(words) == bank.split()
+        given = {ord(c) - 97: grid[ord(c) - 97] for c in printed}
+        fits = [order for order in permutations(words) if _agree(order, slots, given)]
+        assert fits == [tuple(words)]
+    total = len(old)
+    for name in papers.SETS:
+        _, count, bad = papers.verify(name)
+        assert count == 538 and not bad, (name, bad[:3])
+        total += count
+    return total
+
+
+def _agree(words, slots, given):
+    board = dict(given)
+    return all(board.setdefault(c, ch) == ch for word, slot in zip(words, slots) for ch, c in zip(word, slot))
+
 
 def check_logic():
     cases = constant("daily-logic-mystery", "CASES")

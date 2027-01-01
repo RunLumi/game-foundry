@@ -955,11 +955,11 @@
    "text": "Game cari kata bahasa Inggris berhuruf besar, gratis dan sepenuhnya offline, tanpa iklan, timer, atau akun."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "Teka-teki Silang Isian"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "Teka-teki silang isian gratis yang sepenuhnya offline, tanpa iklan, timer, atau akun."
   },
   "game.codeword-press.type": {
@@ -1382,6 +1382,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Permainan Big Two (Capsa Banting) gratis dan offline untuk satu orang melawan tiga pemain komputer."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "Karambol"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "Permainan karambol gratis yang bisa dimainkan offline."
   },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",

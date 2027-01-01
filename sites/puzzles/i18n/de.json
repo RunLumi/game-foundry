@@ -952,11 +952,11 @@
    "text": "Eine kostenlose englischsprachige Wortsuche in großer Schrift, die vollständig offline funktioniert, ohne Werbung, Timer oder Konto."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "Einsetzrätsel"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "Ein kostenloses Kreuzwort-Einsetzrätsel, das vollständig offline funktioniert, ohne Werbung, Timer oder Konto."
   },
   "game.codeword-press.type": {
@@ -1377,6 +1377,15 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Ein kostenloses Big-Two-Spiel, das offline läuft, für eine Person gegen drei Computerspieler."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "Carrom",
+   "keep": true
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "Ein kostenloses Carrom-Spiel, das offline läuft."
   },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",

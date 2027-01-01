@@ -923,11 +923,11 @@
    "text": "لعبة بحث عن الكلمات بالإنجليزية بحروف كبيرة، مجانية وتعمل دون إنترنت تمامًا، بلا إعلانات ولا مؤقّت ولا حساب."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "كلمات متقاطعة بالتعبئة"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "لعبة كلمات متقاطعة بالتعبئة مجانية تعمل دون إنترنت تمامًا، بلا إعلانات ولا مؤقّت ولا حساب."
   },
   "game.codeword-press.type": {
@@ -1337,6 +1337,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "لعبة بيغ تو مجانية تعمل دون اتصال، لشخص واحد ضد ثلاثة لاعبين من الحاسوب."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "كيرم"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "لعبة كيرم مجانية تعمل دون إنترنت."
   },
   "game.still-house.type": {
    "en": "Heyawake logic puzzle",
