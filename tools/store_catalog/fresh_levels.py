@@ -72,7 +72,7 @@ def main(argv: list[str]) -> int:
                      f"{r.get('dups', '–')} | {r.get('seconds', '–')} | {r['note']} |")
         print(f"{'PASS' if r['ok'] else 'FAIL'} {r['slug']} {r['note']}", flush=True)
     report = ROOT / "docs" / "qa" / f"fresh-levels-{today}.md"
-    report.write_text("\n".join(lines) + "\n")
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{good}/{len(results)} generators pass; report {report}")
     return 0 if good == len(results) else 1
 

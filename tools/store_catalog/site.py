@@ -46,7 +46,7 @@ def quality_gates(slugs: list[str]) -> dict[str, int]:
         files = list((ROOT / "games" / slug / "tests").glob(pattern))
         if needle is None:
             return bool(files)
-        return any(re.search(needle, f.read_text(errors="replace")) for f in files)
+        return any(re.search(needle, f.read_text(errors="replace", encoding="utf-8")) for f in files)
     return {
         "rules": sum(has(s, "test_rules*.gd") for s in slugs),
         "contrast": sum(has(s, "test_contrast.gd", r"4\.5") for s in slugs),
@@ -58,7 +58,7 @@ def quality_gates(slugs: list[str]) -> dict[str, int]:
 
 def write(path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
 
 
 def clean_public(slugs: list[str], category_keys: list[str], indexnow_file: str, lang_paths: list[str]) -> None:
@@ -118,7 +118,7 @@ def local_file(url: str):
 def lastmod_for(pages: dict[str, str], images: dict[str, list[str]]) -> dict[str, str]:
     """Keep each page's lastmod until its text or its own images change. The store check date
     sits between CHECKED_MARK comments and is left out, so a routine store refresh moves nothing."""
-    old = json.loads(LASTMOD.read_text()) if LASTMOD.is_file() else {}
+    old = json.loads(LASTMOD.read_text(encoding="utf-8")) if LASTMOD.is_file() else {}
     today = dt.date.today().isoformat()
     stamp, new = {}, {}
     marked = re.compile(re.escape(render.CHECKED_MARK) + ".*?" + re.escape(render.CHECKED_MARK), re.S)
@@ -131,7 +131,7 @@ def lastmod_for(pages: dict[str, str], images: dict[str, list[str]]) -> dict[str
         date = previous.get("lastmod") if previous.get("hash") == digest else today
         new[url] = {"hash": digest, "lastmod": date}
         stamp[url] = date
-    LASTMOD.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n")
+    LASTMOD.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return stamp
 
 
@@ -167,7 +167,7 @@ def main(argv: list[str]) -> int:
     snapshot = store_live()
     checked = snapshot["checked"]
     PUBLIC.mkdir(parents=True, exist_ok=True)
-    key = (THEME / "indexnow-key.txt").read_text().strip()
+    key = (THEME / "indexnow-key.txt").read_text(encoding="utf-8").strip()
     clean_public(site_slugs(), [c.key for c in load_categories()], f"{key}.txt", [loc.path for loc in published()
                                                                                if not loc.is_source])
     shutil.copytree(THEME / "fonts", PUBLIC / "fonts", dirs_exist_ok=True)

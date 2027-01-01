@@ -140,12 +140,12 @@ class Category:
 
 
 def project_name(slug: str) -> str:
-    text = (ROOT / "games" / slug / "project.godot").read_text()
+    text = (ROOT / "games" / slug / "project.godot").read_text(encoding="utf-8")
     return re.search(r'^config/name="(.*)"', text, re.M).group(1)
 
 
 def store_live() -> dict:
-    return json.loads((DATA / "store_live.json").read_text())
+    return json.loads((DATA / "store_live.json").read_text(encoding="utf-8"))
 
 
 def load_categories() -> list[Category]:
@@ -167,7 +167,7 @@ def load_games(categories: list[Category], shots: dict[str, tuple[Shot, ...]] | 
             content = load(slug)
             if content is None:
                 raise SystemExit(f"{slug}: missing docs/web/en.json (run site_content.py)")
-            copy = json.loads((ROOT / "games" / slug / "docs" / "store" / "en-US.json").read_text())
+            copy = json.loads((ROOT / "games" / slug / "docs" / "store" / "en-US.json").read_text(encoding="utf-8"))
             entry = live.get(slug, {"apple": {"live": False}, "play": {"live": False}})
             games[slug] = Game(slug=slug, name=project_name(slug), category=category.key,
                                content=content, store_copy=copy.get("apple", {}),

@@ -52,7 +52,7 @@ class Result:
 def player_strings(game_dir: Path) -> list[tuple[str, int, str]]:
     out = []
     for script in sorted((game_dir / "scripts").glob("*.gd")):
-        for n, line in enumerate(script.read_text().splitlines(), 1):
+        for n, line in enumerate(script.read_text(encoding="utf-8").splitlines(), 1):
             code = line.split("#", 1)[0] if '"' not in line.split("#", 1)[0] or line.count('"') % 2 == 0 else line
             for m in STRING.finditer(code):
                 text = m.group(1)
@@ -63,7 +63,7 @@ def player_strings(game_dir: Path) -> list[tuple[str, int, str]]:
 
 def level_count(game_dir: Path) -> int | None:
     for script in (game_dir / "scripts").glob("*.gd"):
-        m = COUNT.search(script.read_text())
+        m = COUNT.search(script.read_text(encoding="utf-8"))
         if m:
             return int(m.group(1))
     return None
@@ -81,7 +81,7 @@ def check_game(slug: str, store_out: Path | None) -> Result:
         r.notes.append("no store copy (not a store game)")
         store = {}
     else:
-        store = json.loads(store_file.read_text())
+        store = json.loads(store_file.read_text(encoding="utf-8"))
     apple = store.get("apple", {})
     copy = " ".join(str(apple.get(k, "")) for k in ("subtitle", "promotional_text", "description"))
     if not store:
@@ -97,7 +97,7 @@ def check_game(slug: str, store_out: Path | None) -> Result:
         parts = set(script.relative_to(game).parts)
         if parts & {"telemetry", "tests", "tools", ".godot", "addons"}:
             continue
-        for n, line in enumerate(script.read_text().splitlines(), 1):
+        for n, line in enumerate(script.read_text(encoding="utf-8").splitlines(), 1):
             if NETWORK.search(line.split("#", 1)[0]):
                 r.problems.append(f"T4 {script.relative_to(game)}:{n} network API outside the telemetry kit: {line.strip()[:60]}")
     for problem in sync_foundry_telemetry.problems(slug):
@@ -129,7 +129,7 @@ def asset_register(slugs: list[str]) -> str:
                 else "generated for this studio with Codex image generation, installed by `apply_logos.py`")
         sfx = sorted(p.name for p in (game / "assets/sfx").glob("*.wav"))
         sounds = f"{len(sfx)} WAV from Kenney CC0 packs via `sfx.py` (clips in `assets/sfx/sources.json`)" if sfx else "none"
-        uses_system = any("SystemFont" in p.read_text() for p in (game / "scripts").glob("*.gd"))
+        uses_system = any("SystemFont" in p.read_text(encoding="utf-8") for p in (game / "scripts").glob("*.gd"))
         fonts = "device system font (Georgia/Times/serif via SystemFont), not bundled" if uses_system \
             else "Godot built-in default font (open source, MIT-licensed engine)"
         gen = ROOT / "tools/levelgen" / f"{slug}.py"
@@ -171,7 +171,7 @@ def main(argv: list[str]) -> int:
             print(f"    {p}")
     if write:
         (ROOT / "docs/qa").mkdir(parents=True, exist_ok=True)
-        (ROOT / "docs/qa/asset-register.md").write_text(asset_register(slugs))
+        (ROOT / "docs/qa/asset-register.md").write_text(asset_register(slugs), encoding="utf-8")
         contact_sheet(slugs, ROOT / "docs/qa/icon-contact-sheet-60px.png")
         print("wrote docs/qa/asset-register.md and docs/qa/icon-contact-sheet-60px.png")
     print(f"{len(slugs) - failed}/{len(slugs)} games pass R1, Z2, T4, R4, T7")
