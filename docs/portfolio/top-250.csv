@@ -64,7 +64,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 63,Reserve,Other,10,Offline Carrom Striker,New concept,,,carrom offline,,,Flick a striker to pocket discs and cover the queen,Powder-friction physics and smooth aim guides.,IR-180
 64,Reserve,Word / logic,21,Tentai Show (Galaxies),New concept,,,spiral galaxies puzzle,,,Partition a grid into rotationally symmetric regions,Each dot is the center of a symmetric galaxy.,IR-114
 65,Reserve,Card / board / dice,34,Truco (Argentine & Brazilian),New concept,,,truco offline,,,Bluff and bid across envido and truco rounds,AI behavior tailored to regional rules.,IR-165
-66,Reserve,Word / logic,22,Heyawake (Shaded Rooms),New concept,,,heyawake logic,,,Shade cells within rooms while preserving valid paths,Room clues and connectivity constrain the shaded pattern.,IR-106
+66,Reserve,Word / logic,22,Heyawake (Shaded Rooms),New concept,still-house,,heyawake logic,,,Shade cells within rooms while preserving valid paths,Room clues and connectivity constrain the shaded pattern.,IR-106
 67,Reserve,Card / board / dice,35,Poker Squares,Suite candidate,cribbage-table,,poker squares offline,,,Place 25 cards into a 5x5 grid to score poker hands,Maximize ten row and column poker hands.,IR-144
 68,Reserve,Other,11,Tabletop Shuffleboard,New concept,,,shuffleboard offline,,,Slide pucks toward scoring zones and knock rivals away,Board friction and knockout strategy against a bot.,IR-310
 69,Reserve,Word / logic,23,Country Road,New concept,loop-lantern,,country road puzzle,,,Draw one loop through the regions under adjacency rules,Visit every region once without leaving empty gaps.,IR-113

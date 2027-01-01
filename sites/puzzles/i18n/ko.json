@@ -1337,6 +1337,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "한 사람이 컴퓨터 세 명과 겨루는 무료 오프라인 빅 투 게임입니다."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "헤야와케 논리 퍼즐"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "헤야와케라는 논리 퍼즐의 무료 오프라인 버전입니다."
   }
  }
 }

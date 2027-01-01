@@ -1337,6 +1337,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "एक व्यक्ति के लिए, कंप्यूटर के तीन खिलाड़ियों के ख़िलाफ़, बिग टू का मुफ़्त ऑफ़लाइन खेल।"
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Heyawake तर्क पहेली"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Heyawake नाम की तर्क पहेली का मुफ़्त, ऑफ़लाइन संस्करण।"
   }
  }
 }

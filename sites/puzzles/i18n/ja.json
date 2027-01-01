@@ -1341,6 +1341,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "1人でコンピューター3人と遊ぶ、無料・オフラインのビッグツー（大老二）です。"
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "へやわけ(ロジックパズル)"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "「へやわけ」と呼ばれるロジックパズルの、無料・オフライン版です。"
   }
  }
 }

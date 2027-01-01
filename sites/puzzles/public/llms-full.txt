@@ -1632,6 +1632,55 @@ Questions:
 - How many boards are in Hitori Grove? 84 original boards, from 4×4 to 7×7, arranged in themed chapters of ten rounds. Each board unlocks the next once it is solved.
 - Does the game tell me when a rule is broken? Yes. A status line under the board names the first rule that is broken, such as two shaded squares sharing an edge. The board is complete when all the rules hold together.
 
+### Still House (Heyawake logic puzzle)
+
+URL: https://runlumi.app/games/still-house/
+Available: not available to download yet
+
+Still House is a free, offline version of the logic puzzle called Heyawake. A floor plan is cut into rooms, and you stand screens on squares: a room with a number holds exactly that many, two screens never stand side by side, the open floor stays in one piece, and no straight line of open floor passes through three rooms. The game draws every line that still breaks the last rule as a streak of wind. 180 boards, one answer each, no ads, no timer.
+
+How to play:
+1. Tap a square to stand a screen there. Tap it again to take it away.
+2. Stop every wind: a white streak shows open floor that runs in a straight line through three rooms.
+3. Give every numbered room exactly its number of screens.
+4. Keep the open floor in one piece. Two screens never stand side by side.
+
+What counts as wind? A straight line of open floor, along a row or a column, that passes through three rooms or more. A screen anywhere on it cuts it in two; each part is wind only if it still passes three rooms.
+
+Why will a screen not go down? A screen already stands beside that square. Screens may touch at corners, never along a side. The game says so.
+
+What do the lines across the floor mean? That part of the floor is shut in: screens have cut it off from the rest. Take one of them away.
+
+What about rooms without a number? They may hold any number of screens, also none. The other rules still apply to them.
+
+Is there really only one answer? Yes. Every board was searched completely by a program when it was made, and the game's tests search every board again.
+
+Features:
+- a room with a number holds exactly that many screens
+- two screens never stand side by side
+- the open floor stays in one piece
+- no straight line of open floor passes through three rooms
+- Cottages, Lodges, Farmhouses, Inns, Manors and Halls, thirty of each
+- every house has exactly one answer, checked by computer
+- all houses are open from the start
+
+Tips:
+- Start with rooms whose number leaves only one way to stand the screens, such as a 2 in a row of three squares.
+- A room with a 0 is all open floor, so wind through it has to be stopped in a room next door.
+- Squares beside a screen stay open. The game marks them with a faint dot.
+- Before standing a screen near the edge, check that it does not shut a corner in.
+
+Questions:
+- Is Still House free? Still House will be free. There are no ads, no in-app purchases and no subscription.
+- Does Still House work offline? Yes. Still House plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Still House on? Still House is not available to download yet.
+- Does Still House collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Still House has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Still House? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to finish the small boards first? No. All 180 boards are open from the start.
+- How does the hint work? It first frames a room or a line to look at, then rings the square and says why, and on the next tap it stands the screen. A screen in the wrong place is pointed out first. On harder boards it sometimes can only say that a screen belongs on a square. Hints are free.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Kuromasu Windows (Kuromasu)
 
 URL: https://runlumi.app/games/kuromasu-windows/

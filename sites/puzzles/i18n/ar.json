@@ -1337,6 +1337,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "لعبة بيغ تو مجانية تعمل دون اتصال، لشخص واحد ضد ثلاثة لاعبين من الحاسوب."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "لغز منطقي «هياواكي»"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "نسخة مجانية تعمل بلا إنترنت من اللغز المنطقي المعروف باسم Heyawake."
   }
  }
 }

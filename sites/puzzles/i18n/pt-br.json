@@ -1370,6 +1370,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Um jogo de Big Two gratuito e offline, para uma pessoa contra três jogadores do computador."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Quebra-cabeça lógico Heyawake"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Uma versão gratuita e offline do quebra-cabeça lógico chamado Heyawake."
   }
  }
 }

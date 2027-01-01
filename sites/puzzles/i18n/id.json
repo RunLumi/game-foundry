@@ -1382,6 +1382,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Permainan Big Two (Capsa Banting) gratis dan offline untuk satu orang melawan tiga pemain komputer."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Teka-teki logika Heyawake"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Versi gratis dan offline dari teka-teki logika bernama Heyawake."
   }
  }
 }

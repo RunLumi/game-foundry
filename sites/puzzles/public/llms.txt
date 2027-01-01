@@ -1,6 +1,6 @@
 # Streamentry Puzzles
 
-> 94 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
+> 95 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
 
 Facts that apply to every game on this site:
 - Price: free. No ads, no in-app purchases, no subscriptions.
@@ -76,6 +76,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Shikaku Garden](https://runlumi.app/games/shikaku-garden/): Shikaku. Shikaku Garden is a free Shikaku puzzle game that plays fully offline, with no ads, no timer and no account. Available: not available to download yet.
 - [Star Atlas](https://runlumi.app/games/star-atlas/): Star Battle. Star Atlas is a free Star Battle puzzle game that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840301027).
 - [Hitori Grove](https://runlumi.app/games/hitori-grove/): Hitori. Hitori Grove is a free Hitori logic puzzle that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840299337); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.hitorigrove).
+- [Still House](https://runlumi.app/games/still-house/): Heyawake logic puzzle. Still House is a free, offline version of the logic puzzle called Heyawake. Available: not available to download yet.
 - [Kuromasu Windows](https://runlumi.app/games/kuromasu-windows/): Kuromasu. Kuromasu Windows is a free Kuromasu (Kurodoko) logic puzzle that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840299733); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.kuromasuwindows).
 - [Numberlink Paths](https://runlumi.app/games/numberlink-paths/): Numberlink. Numberlink Paths is a free Numberlink puzzle that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840300222); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.numberlinkpaths).
 - [Skyline Steps](https://runlumi.app/games/skyline-steps/): Skyscrapers. Skyline Steps is a free Skyscrapers puzzle that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840300869).

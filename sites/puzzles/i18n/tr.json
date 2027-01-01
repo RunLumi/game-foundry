@@ -1369,6 +1369,14 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "Bir kişinin üç bilgisayar oyuncusuna karşı oynadığı, ücretsiz ve çevrimdışı bir Big Two oyunu."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Heyawake mantık bulmacası"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Heyawake adlı mantık bulmacasının ücretsiz, çevrimdışı bir sürümü."
   }
  }
 }
