@@ -477,11 +477,11 @@ def main():
     fixtures_text = "\n".join(["const FIXTURES: Array = ["] + [",\n".join(entries), "]"])
 
     if write:
-        text = FACTORY.read_text()
+        text = FACTORY.read_text(encoding="utf-8")
         text = re.sub(r"const COUNT: int = \d+", "const COUNT: int = %d" % TARGET_COUNT, text)
         text = re.sub(r"const FIXTURES: Array = \[.*?^\]\n",
                       lambda _m: fixtures_text + "\n", text, count=1, flags=re.S | re.M)
-        FACTORY.write_text(text)
+        FACTORY.write_text(text, encoding="utf-8")
         print("wrote %s" % FACTORY, file=sys.stderr)
     else:
         print(fixtures_text)
@@ -489,7 +489,7 @@ def main():
 
 def shipped_levels():
     """Boards as shipped in level_factory.gd (one JSON object per FIXTURES line)."""
-    text = FACTORY.read_text()
+    text = FACTORY.read_text(encoding="utf-8")
     count = int(re.search(r"const COUNT: int = (\d+)", text).group(1))
     rows = re.findall(r'^\s*(\{"name".*\})\s*,?\s*$', text, flags=re.M)
     levels = [json.loads(row) for row in rows]
@@ -587,7 +587,7 @@ def fresh_main(argv):
             return 2
         out.write_text(json.dumps([{"name": lv["name"], "givens": lv["givens"], "inequalities": lv["inequalities"],
                                     "solution": lv["solution"], "effort": lv["effort"]}
-                                   for lv in boards], separators=(",", ":")) + "\n")
+                                   for lv in boards], separators=(",", ":")) + "\n", encoding="utf-8")
     made = len(boards)
     print("FRESH futoshiki-terrace seed=%d made=%d verified=%d shipped_duplicates=%d seconds=%.1f" % (
         args.fresh, made, verified, duplicates, time.time() - start))

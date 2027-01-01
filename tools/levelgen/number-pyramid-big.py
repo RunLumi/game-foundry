@@ -353,7 +353,7 @@ def write_factory(boards):
               "static func reference_solution(index: int) -> Array:",
               '    return LEVELS[index]["solution"].duplicate(true)',
               ""]
-    FACTORY.write_text("\n".join(lines))
+    FACTORY.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {FACTORY}", file=sys.stderr)
 
 

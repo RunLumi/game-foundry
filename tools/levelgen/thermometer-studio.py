@@ -526,7 +526,7 @@ def main():
         COUNT, COUNT * 4, COUNT * MINUTES_PER_BOARD, MINUTES_PER_BOARD), file=sys.stderr)
     text = factory_text(final)
     if "--write" in sys.argv:
-        FACTORY.write_text(text)
+        FACTORY.write_text(text, encoding="utf-8")
         print("wrote %s" % FACTORY, file=sys.stderr)
     else:
         sys.stdout.write(text)
