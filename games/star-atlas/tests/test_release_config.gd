@@ -26,5 +26,17 @@ func _initialize() -> void:
 	check(profile.search(presets) != null, "the iOS build names its App Store profile")
 	check(presets.contains("permissions/internet=true"), "Android may send the usage statistics")
 	check(presets.count('include_filter="telemetry.cfg"') == 2, "both store builds carry the statistics settings")
+	# The iPhone keeps the icon it is live with; Android shows a queen, as the store icon does.
+	check(presets.contains('launcher_icons/main_192x192="res://icon_android.png"'), "Android has its own icon")
+	check(presets.count("icon_android.png, ") == 2, "the icon picture itself is not packed with the game")
+	var shown := Image.load_from_file(ProjectSettings.globalize_path("res://icon_android.png"))
+	check(shown != null and shown.get_size() == Vector2i(192, 192), "the Android icon is 192 pixels wide")
+	var layer := Image.load_from_file(ProjectSettings.globalize_path("res://icon_bg.png"))
+	check(layer != null and layer.get_size() == Vector2i(432, 432), "the adaptive layer is 432 pixels wide")
+	if shown != null and layer != null:
+		var blue_icon := shown.get_pixel(40, 48)
+		var blue_layer := layer.get_pixel(132, 144)
+		for colour: Color in [blue_icon, blue_layer]:
+			check(colour.b > 0.6 and colour.b > colour.r + 0.3, "the queen lies on the blue square in both icons")
 	print("test_release_config failures = ", failures)
 	quit(1 if failures else 0)
