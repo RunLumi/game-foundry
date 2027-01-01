@@ -7,7 +7,7 @@ headings and body. The source is the variable Geist from github.com/google/fonts
 vendored in sites/puzzles/theme/font-sources/. The weight axis is limited to 400–700, the
 range the stylesheet uses; the licence is copied next to the font.
 
-Latin Extended (Polish, Turkish, Vietnamese) and Cyrillic (Russian) are separate files with their own
+Latin Extended (Polish, Turkish) and Cyrillic (Russian) are separate files with their own
 unicode-range in site.css, so an English page downloads no more than before. Keep the ranges here and
 in site.css the same (test_puzzle_site.py checks). Other scripts use the reader's system fonts.
 

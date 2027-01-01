@@ -5,7 +5,8 @@ the RunLumi workspace) and match windows-foundry/site/src/data/locales.ts, so a 
 between the four runlumi.app sites with the same language paths.
 
 Phase 1 (owner decision, 2026-12-19) publishes the home page, the category hubs, about and 404
-in the first 15 languages. Game pages, privacy and terms stay English. Every translation is
+in the first 15 languages. Vietnamese was removed on 2027-01-01 (owner: no Vietnamese on the games
+landing pages); src/worker.js sends its old addresses to the English pages. Game pages, privacy and terms stay English. Every translation is
 an AI draft (`review="machine"`): each translated page says so in its own language and links
 to the English page. Nothing is re-checked by a person until `review` says "human".
 
@@ -67,7 +68,6 @@ LOCALES: tuple[Locale, ...] = (
     Locale("de", "de-DE", "ltr", "Deutsch", ("de",), "de_DE", "machine", True),
     Locale("ko", "ko-KR", "ltr", "한국어", ("ko",), "ko_KR", "machine", True, script=r"\uac00-\ud7af"),
     Locale("tr", "tr-TR", "ltr", "Türkçe", ("tr",), "tr_TR", "machine", True, font="latin-ext"),
-    Locale("vi", "vi-VN", "ltr", "Tiếng Việt", ("vi",), "vi_VN", "machine", True, font="latin-ext"),
     Locale("it", "it-IT", "ltr", "Italiano", ("it",), "it_IT", "machine", True),
     Locale("pl", "pl-PL", "ltr", "Polski", ("pl",), "pl_PL", "machine", True, font="latin-ext"),
 )

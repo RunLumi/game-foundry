@@ -19,6 +19,17 @@ What this does not change (the agent's reading of the owner's words; ask the own
 - Signing in, passwords, 2FA codes, CAPTCHAs, payments and new account agreements stay with the owner.
 - Tell the owner about every new rejection or account warning. Resubmit a rejected product only with a changed build or changed store information that answers the store's point.
 
+## No Vietnamese games and no Vietnamese language (owner, 2027-01-01)
+
+**We do not build Vietnamese games, and nothing we make for players is in Vietnamese.** The owner's words, in chat on 2027-01-01: "remove vietnamese version in @game-foundry and note clearly in agents.md we don't build vnese games and remove vietnamese game landing language". This extends the owner's rule of 2026-12-31: "we don't support Vietnamese language, in games and store description/title".
+
+- **Games:** do not propose, research, build or upgrade a game made for the Vietnamese market or a traditional Vietnamese game (for example Tiến Lên, Phỏm / Tá Lả, Nối Từ, Ô ăn quan, Chắn). Do not pick Vietnam as a target market.
+- **Queue:** skip ranks 80 (Tiến Lên Miền Nam) and 92 (Phỏm) in `docs/portfolio/top-250.csv`. They keep their rank and are closed by the owner; "complete all 250" below does not include them.
+- **In the game:** no Vietnamese text, language-picker entry, voice or screenshot. A device set to Vietnamese shows English.
+- **Stores:** no Vietnamese App Store or Google Play listing. The upload tools remove it (`tools/store_catalog/unsupported_locales.py`).
+- **Landing pages:** no Vietnamese on runlumi.app/games: no `/games/vi/` pages, footer link, `hreflang` or sitemap entry. `sites/puzzles/src/worker.js` sends the old addresses to the English pages; keep that redirect.
+- "Every supported language" anywhere in this repo means every one except Vietnamese. `tools/tests/test_no_vietnamese.py` fails if it comes back.
+
 ## App Store banners and screenshots must be superb (owner, 2026-12-31)
 
 The owner's words, in chat on 2026-12-31: "ios app have new banners in app connect, please note into agents.md files to MUST HAVE these banners , make sure banners and screenshot are superb, insanely beautiful , using codex img gen skill . visual are keys to have good download".

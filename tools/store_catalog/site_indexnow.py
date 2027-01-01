@@ -59,6 +59,7 @@ class Site:
     cwd: Path
     deploy: tuple[str, ...]
     prebuild: tuple[str, ...] = ()
+    moved: tuple[tuple[str, str], ...] = ()  # dropped path prefix -> prefix the Worker redirects it to
 
     @property
     def host(self) -> str:
@@ -79,6 +80,11 @@ class Site:
         rel = url.removeprefix(self.base)
         return self.build / (rel + "index.html" if rel == "" or rel.endswith("/") else rel)
 
+    def replacement(self, url: str) -> str | None:
+        """Where a dropped address redirects, or None when it should be gone."""
+        rel = url.removeprefix(self.base)
+        return next((self.base + new + rel.removeprefix(old) for old, new in self.moved if rel.startswith(old)), None)
+
     def sitemap(self) -> list[str]:
         urls = sitemap_locs((self.build / "sitemap.xml").read_bytes())
         outside = [u for u in urls if not u.startswith(self.base)]
@@ -89,18 +95,24 @@ class Site:
 
 SITES = {
     "games": Site("games", "https://runlumi.app/games/", ROOT / "sites" / "puzzles" / "public",
-                  ROOT / "sites" / "puzzles" / "public", ROOT / "sites" / "puzzles", (WRANGLER, "deploy")),
+                  ROOT / "sites" / "puzzles" / "public", ROOT / "sites" / "puzzles", (WRANGLER, "deploy"),
+                  moved=(("vi/", ""),)),  # Vietnamese removed 2027-01-01; the redirect is in src/worker.js
     "mosselora": Site("mosselora", "https://mosselora.com/", MOSSELORA / "dist", MOSSELORA / "public", MOSSELORA,
                       (WRANGLER, "deploy", "--strict"), prebuild=(str(MOSSELORA / "node_modules" / ".bin" / "astro"), "build")),
 }
 
 
 def serves_build(site: Site, url: str, fetch: Fetch = get) -> bool:
-    """True when the live URL serves the build: the same bytes, or 404/410 for a dropped page."""
+    """True when the live URL serves the build: the same bytes; for a dropped page 404/410 or its replacement."""
     code, _, page = fetch(url)
     path = site.local_file(url)
     if not path.exists():
-        return code in (404, 410)
+        target = site.replacement(url)
+        if target is None:
+            return code in (404, 410)
+        path = site.local_file(target)
+        if not path.exists():
+            return False
     return code == 200 and strip_zone(page) == path.read_bytes()
 
 
