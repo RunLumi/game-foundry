@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 # Differed when this check was added; not compared line by line. Remove a game once its text is aligned.
 OLDER = {"cribbage-table", "crazy-eights-table", "hopstitch", "ledger-math", "mine-sweep-table",
-         "nonogram-canvas", "number-pyramid", "odd-bloom", "one-path", "quiet-camp", "quiet-shot", "sliding-tiles",
+         "nonogram-canvas", "odd-bloom", "one-path", "quiet-camp", "quiet-shot", "sliding-tiles",
          "tangram-atelier", "unfollow", "word-search-shores"}
 
 
