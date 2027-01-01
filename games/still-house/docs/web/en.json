@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "category": "logic-puzzles",
+  "game_type": "Heyawake logic puzzle",
+  "also_called": [
+    "Heyawake",
+    "Shaded rooms",
+    "Divided rooms puzzle"
+  ],
+  "seo_title": "Heyawake Puzzle Offline, No Ads | Still House",
+  "meta_description": "Still House is a free, offline Heyawake puzzle in a windy old house: every broken line is drawn as wind. 180 boards, one answer each, no ads.",
+  "answer": "Still House is a free, offline version of the logic puzzle called Heyawake. A floor plan is cut into rooms, and you stand screens on squares: a room with a number holds exactly that many, two screens never stand side by side, the open floor stays in one piece, and no straight line of open floor passes through three rooms. The game draws every line that still breaks the last rule as a streak of wind. 180 boards, one answer each, no ads, no timer.",
+  "how_to_play": [
+    "Tap a square to stand a screen there. Tap it again to take it away.",
+    "Stop every wind: a white streak shows open floor that runs in a straight line through three rooms.",
+    "Give every numbered room exactly its number of screens.",
+    "Keep the open floor in one piece. Two screens never stand side by side."
+  ],
+  "rules_notes": [
+    {
+      "heading": "What counts as wind?",
+      "text": "A straight line of open floor, along a row or a column, that passes through three rooms or more. A screen anywhere on it cuts it in two; each part is wind only if it still passes three rooms."
+    },
+    {
+      "heading": "Why will a screen not go down?",
+      "text": "A screen already stands beside that square. Screens may touch at corners, never along a side. The game says so."
+    },
+    {
+      "heading": "What do the lines across the floor mean?",
+      "text": "That part of the floor is shut in: screens have cut it off from the rest. Take one of them away."
+    },
+    {
+      "heading": "What about rooms without a number?",
+      "text": "They may hold any number of screens, also none. The other rules still apply to them."
+    },
+    {
+      "heading": "Is there really only one answer?",
+      "text": "Yes. Every board was searched completely by a program when it was made, and the game's tests search every board again."
+    }
+  ],
+  "tips": [
+    "Start with rooms whose number leaves only one way to stand the screens, such as a 2 in a row of three squares.",
+    "A room with a 0 is all open floor, so wind through it has to be stopped in a room next door.",
+    "Squares beside a screen stay open. The game marks them with a faint dot.",
+    "Before standing a screen near the edge, check that it does not shut a corner in."
+  ],
+  "faq": [
+    {
+      "q": "Do I have to finish the small boards first?",
+      "a": "No. All 180 boards are open from the start."
+    },
+    {
+      "q": "How does the hint work?",
+      "a": "It first frames a room or a line to look at, then rings the square and says why, and on the next tap it stands the screen. A screen in the wrong place is pointed out first. On harder boards it sometimes can only say that a screen belongs on a square. Hints are free."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/still-house/scripts/board.gd"
+    },
+    {
+      "claim": "180 boards, one answer each",
+      "file": "games/still-house/tools/boards/make_boards.py"
+    },
+    {
+      "claim": "hint",
+      "file": "games/still-house/scripts/main.gd"
+    },
+    {
+      "claim": "all boards open",
+      "file": "games/still-house/scripts/boards_sheet.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/still-house/README.md"
+    }
+  ]
+}

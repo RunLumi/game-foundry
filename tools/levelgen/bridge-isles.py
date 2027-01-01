@@ -616,7 +616,7 @@ def main(check_only=False):
     verify(ordered)
     if check_only:
         return 0
-    FACTORY.write_text(factory_text(ordered))
+    FACTORY.write_text(factory_text(ordered), encoding="utf-8")
     idea_of = dict(schedule_new)
     for index, level in enumerate(ordered, 1):
         total, doubles = sum(level["bridges"]), sum(1 for s in level["bridges"] if s == 2)
@@ -632,7 +632,7 @@ def main(check_only=False):
 def shipped_boards():
     """The boards in level_factory.gd, read back from its one-line FIXTURES entries."""
     boards = []
-    for line in FACTORY.read_text().splitlines():
+    for line in FACTORY.read_text(encoding="utf-8").splitlines():
         text = line.strip()
         if text.startswith('{"name"'):
             boards.append(json.loads(text.rstrip(",")))
@@ -708,7 +708,7 @@ def fresh(seed, count=20, out=None):
     shipped_duplicates = sum(1 for lv in boards if canonical(lv["nodes"], lv["clues"]) in shipped_keys)
     if out:
         Path(out).write_text(json.dumps([{k: lv[k] for k in ("name", "nodes", "clues", "edges", "bridges")}
-                                         for lv in boards], indent=1) + "\n")
+                                         for lv in boards], indent=1) + "\n", encoding="utf-8")
     seconds = time.time() - started
     print("FRESH bridge-isles seed=%d made=%d verified=%d shipped_duplicates=%d seconds=%.1f"
           % (seed, made, verified, shipped_duplicates, seconds))

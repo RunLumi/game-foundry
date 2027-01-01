@@ -1,4 +1,4 @@
-"""Top-level tools/ and tools/browser_trio/ scripts must specify encoding='utf-8' on text I/O."""
+"""Top-level tools/, analytics/, browser_trio/, levelgen/, and templates_2d/ scripts must use encoding='utf-8'."""
 from __future__ import annotations
 
 import ast
@@ -16,8 +16,13 @@ CHECK_DIRS = (
 
 class ToolsUtf8Tests(unittest.TestCase):
     def test_all_tool_scripts_specify_utf8_for_text_io(self) -> None:
-        scripts = sorted(p for folder in CHECK_DIRS for p in folder.glob("*.py"))
-        self.assertGreaterEqual(len(scripts), 45)
+        scripts = sorted(
+            {
+                *(p for folder in CHECK_DIRS for p in folder.glob("*.py")),
+                *(ROOT / "tools" / "levelgen").rglob("*.py"),
+            }
+        )
+        self.assertGreaterEqual(len(scripts), 65)
         issues: list[str] = []
         for path in scripts:
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))

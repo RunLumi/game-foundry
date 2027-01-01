@@ -687,7 +687,7 @@ def main() -> int:
     ]
     text = "\n".join(lines) + "\n"
     if write:
-        FACTORY.write_text(text)
+        FACTORY.write_text(text, encoding="utf-8")
         print(f"wrote {FACTORY}", file=sys.stderr)
     else:
         sys.stdout.write(text)

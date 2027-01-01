@@ -696,6 +696,16 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.goodeye"
    }
   },
+  "half-turn": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.halfturn",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.halfturn"
+   }
+  },
   "goodnight-row": {
    "apple": {
     "live": false
@@ -2048,18 +2058,89 @@
     "id": "6846759209",
     "ipad": true,
     "languages": [
-     "EN"
+     "AF",
+     "AM",
+     "AR",
+     "AZ",
+     "BE",
+     "BG",
+     "BN",
+     "CA",
+     "CS",
+     "DA",
+     "DE",
+     "EL",
+     "EN",
+     "ES",
+     "ET",
+     "EU",
+     "FA",
+     "FI",
+     "FR",
+     "GL",
+     "GU",
+     "HE",
+     "HI",
+     "HR",
+     "HU",
+     "HY",
+     "ID",
+     "IS",
+     "IT",
+     "JA",
+     "KA",
+     "KK",
+     "KM",
+     "KN",
+     "KO",
+     "KY",
+     "LO",
+     "LT",
+     "LV",
+     "MK",
+     "ML",
+     "MN",
+     "MR",
+     "MS",
+     "MY",
+     "NB",
+     "NE",
+     "NL",
+     "OR",
+     "PA",
+     "PL",
+     "PT",
+     "RM",
+     "RO",
+     "RU",
+     "SI",
+     "SK",
+     "SL",
+     "SQ",
+     "SR",
+     "SV",
+     "SW",
+     "TA",
+     "TE",
+     "TH",
+     "TR",
+     "UK",
+     "UR",
+     "VI",
+     "ZH",
+     "ZH",
+     "ZU"
     ],
     "live": true,
     "minimum_os": "15.0",
     "price": 0.0,
     "rating_count": 0,
     "released": "2026-12-13",
-    "size_bytes": 67220480,
+    "size_bytes": 74646528,
     "store_name": "Ten Pair: Offline",
-    "updated": "2026-12-13",
+    "updated": "2026-12-30",
     "url": "https://apps.apple.com/us/app/id6846759209",
-    "version": "1.0.0"
+    "version": "1.1.0"
    },
    "play": {
     "live": false,
@@ -2267,6 +2348,16 @@
     "live": false,
     "package": "com.streamentry.wakethecat",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.wakethecat"
+   }
+  },
+  "still-house": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.stillhouse",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.stillhouse"
    }
   },
   "whimwood": {

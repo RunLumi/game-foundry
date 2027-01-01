@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "game_slug": "half-turn",
+  "stage": "draft",
+  "player_job": "Solve one quiet logic puzzle at a time on a phone, offline: split a grid into regions that look the same after a half turn, without drawing thin lines by hand.",
+  "distinctness": "Our only game about symmetry, and the only one in which squares arrive in pairs. Shikaku Garden also cuts a grid into regions, but into rectangles by area numbers. One exhaustively checked answer for each board, a hint in three steps with a reason. Risk: shared menu, saving and language code, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "galaxies puzzle",
+      "secondary_queries": [
+        "spiral galaxies puzzle",
+        "tentai show"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US); Apple public customer review feed (US, GB) for the two rivals with ratings",
+        "observed_on": "2027-01-01",
+        "metric": "'spiral galaxies puzzle': Spiral Galaxies Puzzle 12 ratings at 4.8 first, Galaxies: Spiral Puzzle (no ratings) eighth, the rest unrelated. 'galaxies puzzle': three direct rivals with 12, 0 and 0 ratings among the first five. 'tentai show': no results. Simon Tatham's Puzzles (collection with Galaxies): 252 at 4.79. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Five rivals listed in DESIGN.md. The review feed returned no reviews for the two with ratings, so no recurring complaint was observed.",
+        "gap": "Hypothesis, untested: no lines to draw (a square and its twin in one tap); square-sized targets; one checked answer; a hint with a reason; every board open; no ads. Behind: a fixed set of 180 boards, largest 7 by 9, iPhone only, no ratings or player evidence. Low rating counts everywhere may mean low demand."
+      },
+      "metadata_file": "games/half-turn/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Every board has exactly one answer",
+      "build_evidence": "tools/boards/make_boards.py; data/boards.json",
+      "test_evidence": "tests/test_board.gd (Board.solve on all 180)"
+    },
+    {
+      "claim": "180 boards in six sizes, all open from the start",
+      "build_evidence": "scripts/boards.gd; scripts/boards_sheet.gd",
+      "test_evidence": "tests/test_board.gd; tests/test_menu_links.gd"
+    },
+    {
+      "claim": "A square brings its twin; a paper cannot be lopsided",
+      "build_evidence": "scripts/board.gd with(), without()",
+      "test_evidence": "tests/test_board.gd; tests/test_flow.gd random moves"
+    },
+    {
+      "claim": "Hint: a square, then its pin and why, then the paper; a wrong square first; no limit",
+      "build_evidence": "scripts/main.gd on_hint(); scripts/board.gd advice()",
+      "test_evidence": "tests/test_flow.gd"
+    },
+    {
+      "claim": "Every board stays as it is left",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd; tests/test_save.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

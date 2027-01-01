@@ -454,6 +454,15 @@
     <image:image><image:loc>https://runlumi.app/games/loop-lantern/shot-1.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/half-turn/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/half-turn/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/mine-sweep-table/</loc>
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/mine-sweep-table/icon.png</image:loc></image:image>
@@ -500,6 +509,15 @@
     <lastmod>2027-01-01</lastmod>
     <image:image><image:loc>https://runlumi.app/games/hitori-grove/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/hitori-grove/shot-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://runlumi.app/games/still-house/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/still-house/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/still-house/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/still-house/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/still-house/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/still-house/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/kuromasu-windows/</loc>
