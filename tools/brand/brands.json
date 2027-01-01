@@ -924,6 +924,7 @@
    "weight": 700
   }
  },
+  "numberlink-paths": {"name": "Numberlink Paths", "tagline": "Connect the dots, no ads", "icon": "icon-live.png", "apply_to_game": false, "bg": "#DCE9D2", "bg2": "#A9CBB0", "ink": "#1D2F38", "muted": "#3E5058", "accent": "#AD480C", "display": {"path": "games/numberlink-paths/fonts/Jost-Variable.ttf", "weight": 600}, "text": {"path": "games/numberlink-paths/fonts/Commissioner-Variable.ttf", "weight": 500}},
   "one-path": {
    "name": "One Path",
    "tagline": "Light the sign with one line",

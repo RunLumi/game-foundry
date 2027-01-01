@@ -23,7 +23,7 @@ static func state_for(date: String) -> Dictionary:
 ## True when the daily board for `date` was on screen at the last save.
 static func was_open(date: String) -> bool:
 	var data := _read()
-	return str(data.get("date", "")) == date and data.get("open", false) == true \
+	return str(data.get("date", "")) == date and data.get("open") is bool and data["open"] \
 		and typeof(data.get("state")) == TYPE_DICTIONARY
 
 

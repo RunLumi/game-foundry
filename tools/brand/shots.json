@@ -1349,6 +1349,16 @@
     ["day+greenmid+bigtext", "Larger text, no clock, no ads"]
   ],
  "lemon-court": [["day+mid", "Rummy tiles you can read"], ["day+look", "Never miss a play by accident"], ["day+hint", "A hint whenever you want one"], ["day+lemon", "The lemon stands for any tile"], ["day+results", "Same bag, other seat"], ["day+crowded", "Take the table apart"], ["dusk+laid", "No clock, no coins, no ads"], ["day+chosen+bigtext", "Larger text built in"]],
+  "numberlink-paths": [
+    ["drag400", "Connect the dots, never cross"],
+    ["solved356", "Fill the town and the trams run"],
+    ["cross420", "Hints that tell you why"],
+    ["done24+book0", "660 boards, all open"],
+    ["mid600", "Expert boards up to 8x10"],
+    ["level230", "One answer, never a guess"],
+    ["daily", "A new board every day"],
+    ["large+contrast+mid250", "Larger text, high contrast"]
+  ],
   "one-path": [
    [
     "mid193",
