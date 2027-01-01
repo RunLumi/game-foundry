@@ -996,5 +996,6 @@
       "path": "games/prop-and-cop/fonts/Commissioner-Variable.ttf",
       "weight": 700
     }
-  }
+  },
+  "kropki-pairs": {"name": "Kropki Pairs", "tagline": "Swap beads, never a guess", "icon": "icon-live.png", "apply_to_game": false, "photo": "store/assets/kropki-pairs/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#17343E", "bg2": "#0A1B21", "ink": "#F4F9F8", "muted": "#C3D6D9", "accent": "#FFC44D", "display": {"path": "games/kropki-pairs/fonts/Piazzolla-Variable.ttf", "weight": 760}, "text": {"path": "games/kropki-pairs/fonts/Commissioner-Variable.ttf", "weight": 500}}
 }

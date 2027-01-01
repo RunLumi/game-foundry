@@ -1413,5 +1413,6 @@
     ["day+score", "See that the deal is fair"],
     ["night+misere", "No ads, no timer, offline"],
     ["day+hintbid+bigtext", "Larger text built in"]
-  ]
+  ],
+  "kropki-pairs": [["most330", "Swap beads until the light comes through"], ["solved100", "Right beads turn clear"], ["pick260", "Two taps. No keypad."], ["hint390", "Hints that tell you why"], ["books", "450 boards, all open"], ["most430", "Up to 7 × 7, never a guess"], ["daily", "A new board every day"], ["large+contrast+mid240", "Larger text, high contrast"]]
 }

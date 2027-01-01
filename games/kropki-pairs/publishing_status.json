@@ -1,13 +1,13 @@
 {
-  "product": "Kropki Pairs",
+  "product": "Kropki Pairs: Number Puzzle",
   "type": "game",
   "bundle_id": "com.streamentry.kropkipairs",
-  "version": "1.0.0",
-  "build": "4",
-  "commit": null,
+  "version": "1.1.0",
+  "build": "10",
+  "commit": "ce9307c2c",
   "stage": "live",
   "demand_validated": false,
-  "updated_at": "2026-12-23T12:45:22+07:00",
+  "updated_at": "2027-01-01T10:39:00+07:00",
   "stores": {
     "app_store": {
       "status": "rejected",
@@ -15,21 +15,21 @@
       "store_id": "6840299344",
       "reason_code": "rejected",
       "reason": "Guideline 4.3(a) Spam (2026-12-16): duplicates another app we submitted, offered in the same storefronts. Apple suggests storefronts that do not overlap. Apple adds that accounts that repeatedly submit such apps face removal from the Developer Program.",
-      "next_action": "Owner decides: retire it, merge it into another game, or make it genuinely different. No resubmission and no new submissions by the launch-factory task until then.",
+      "next_action": "Owner decides: may 1.1.0 (10) answer the 4.3(a) rejection of 1.0.0? If yes: upload, App Privacy, both banners, review notes, submit.",
       "owner_action_required": true,
       "retry_after": null,
-      "checked_at": "2026-12-23T12:45:22+07:00"
+      "checked_at": "2027-01-01T10:39:00+07:00"
     },
     "google_play": {
       "status": "live",
       "published": true,
       "store_id": "com.streamentry.kropkipairs",
       "reason_code": null,
-      "reason": "Not checked in this run. The repo's public store snapshot (sites/puzzles/data/store_live.json) lists it as live.",
-      "next_action": "None recorded.",
+      "reason": "1.1.0 (10) sent to production 2027-01-01 at full rollout; the public page still shows 1.0.1 until Google has reviewed it. Not checked: any device, players, native review of translations.",
+      "next_action": "Check the public page, then deploy the site.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-01T10:39:00+07:00"
     }
   }
 }
