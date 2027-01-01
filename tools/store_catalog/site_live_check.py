@@ -50,7 +50,7 @@ for name in ["robots.txt", "llms.txt", "llms-full.txt", "star-atlas/shot-1.webp"
     code, hdrs, data = get(BASE + name)
     expect(code == 200 and data == (PUBLIC / name).read_bytes(), f"{name} 200 and identical ({hdrs.get('content-type')})")
 
-key = (PUBLIC.parent / "theme" / "indexnow-key.txt").read_text().strip()
+key = (PUBLIC.parent / "theme" / "indexnow-key.txt").read_text(encoding="utf-8").strip()
 code, _, data = get(f"{BASE}{key}.txt")
 expect(code == 200 and data.decode().strip() == key, "IndexNow key file served")
 

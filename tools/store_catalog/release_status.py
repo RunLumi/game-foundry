@@ -93,7 +93,7 @@ def play_row(game: Game) -> dict:
 
 
 def main(argv: list[str]) -> int:
-    apps = json.loads(Path(argv[0]).read_text())
+    apps = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     today = date.today().isoformat()
     rows = []
     for g in select(argv[1:]):

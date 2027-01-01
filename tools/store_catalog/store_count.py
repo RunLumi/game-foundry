@@ -20,7 +20,7 @@ COUNT = re.compile(r"const\s+COUNT\s*(?::\s*int)?\s*:?=\s*(\d+)")
 
 def game_count(game_dir: Path) -> int | None:
     for script in sorted((game_dir / "scripts").glob("*.gd")):
-        m = COUNT.search(script.read_text())
+        m = COUNT.search(script.read_text(encoding="utf-8"))
         if m:
             return int(m.group(1))
     return None

@@ -12,7 +12,7 @@ import sys
 
 from catalog import ROOT, Game, select
 
-LOCALES = json.loads((ROOT / "store" / "metadata" / "store-locales.json").read_text())
+LOCALES = json.loads((ROOT / "store" / "metadata" / "store-locales.json").read_text(encoding="utf-8"))
 LOCALES.pop("_note", None)
 LIMITS = "App Store: name/subtitle ≤ 30, keywords ≤ 100 bytes, description ≤ 4000. " \
          "Google Play: title ≤ 30, short description ≤ 80, full description ≤ 4000."

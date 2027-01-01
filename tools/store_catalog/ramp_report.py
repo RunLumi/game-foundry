@@ -114,7 +114,7 @@ def main(argv: list[str]) -> int:
              "their first new idea on board 2 or 3.**", "",
              "| Game | Boards | Spikes | Worst ratio to next five | L4 | First new idea (board) | H4 |",
              "|---|---|---|---|---|---|---|", *rows]
-    (ROOT / "docs" / "qa" / f"level-ramp-{today}.md").write_text("\n".join(lines) + "\n")
+    (ROOT / "docs" / "qa" / f"level-ramp-{today}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return 0 if l4 == h4 == len(results) else 1
 
 

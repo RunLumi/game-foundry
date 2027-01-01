@@ -248,10 +248,10 @@ def main(argv: list[str]) -> int:
         result = build(game.slug)
         for kind, samples in result["sounds"].items():
             write_wav(out / f"{kind}.wav", samples)
-        (out / "CREDITS.txt").write_text(CREDITS)
+        (out / "CREDITS.txt").write_text(CREDITS, encoding="utf-8")
         (out / "sources.json").write_text(json.dumps(
             {"license": "CC0-1.0", "author": "Kenney (kenney.nl)", "family": THEME.get(game.slug, "studio"),
-             "clips": result["used"]}, indent=2) + "\n")
+             "clips": result["used"]}, indent=2) + "\n", encoding="utf-8")
         lengths = {k: round(len(v) / SR, 2) for k, v in result["sounds"].items()}
         print(f"{game.slug} {THEME.get(game.slug, 'studio')} {lengths}", flush=True)
     return 0

@@ -59,7 +59,7 @@ def ensure_price(app_id: str) -> None:
 def main(argv: list[str]) -> int:
     if len(argv) < 2:
         raise SystemExit(__doc__)
-    apps = json.loads(Path(argv[0]).read_text())
+    apps = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     contact = review_contact()
     territories = [t["id"] for t in asc.get("/v1/territories?limit=200")["data"]]
     failed = 0
