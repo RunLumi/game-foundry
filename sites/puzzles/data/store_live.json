@@ -1097,6 +1097,16 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.ledgermath"
    }
   },
+  "lemon-court": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.lemoncourt",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.lemoncourt"
+   }
+  },
   "long-acre": {
    "apple": {
     "id": "6852078164",
@@ -1504,6 +1514,36 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.pneuma"
    }
   },
+  "prop-and-cop": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.propandcop",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.propandcop"
+   }
+  },
+  "puffin-pier": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.puffinpier",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.puffinpier"
+   }
+  },
+  "pumpkin-cellar": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.pumpkincellar",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.pumpkincellar"
+   }
+  },
   "pyramid-table": {
    "apple": {
     "content_rating": "4+",
@@ -1661,6 +1701,17 @@
     "live": false,
     "package": "com.streamentry.ripplerooms",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.ripplerooms"
+   }
+  },
+  "rooftop-two": {
+   "apple": {
+    "id": "",
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.rooftoptwo",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.rooftoptwo"
    }
   },
   "second-arrow": {
@@ -2020,6 +2071,16 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.thermometerstudio"
    }
   },
+  "this-big": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.thisbig",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.thisbig"
+   }
+  },
   "tripeaks-table": {
    "apple": {
     "content_rating": "4+",
@@ -2177,6 +2238,26 @@
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.vowelgarden"
    }
   },
+  "wake-the-cat": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.wakethecat",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.wakethecat"
+   }
+  },
+  "whimwood": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.whimwood",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.whimwood"
+   }
+  },
   "word-ladder-lane": {
    "apple": {
     "id": "6840301964",
@@ -2261,76 +2342,6 @@
     "live": false,
     "package": "com.streamentry.yatzyveranda",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.yatzyveranda"
-   }
-  },
-  "puffin-pier": {
-   "apple": {
-    "live": false
-   },
-   "play": {
-    "live": false,
-    "package": "com.streamentry.puffinpier",
-    "url": "https://play.google.com/store/apps/details?id=com.streamentry.puffinpier"
-   }
-  },
-  "whimwood": {
-   "apple": {
-    "live": false
-   },
-   "play": {
-    "live": false,
-    "package": "com.streamentry.whimwood",
-    "url": "https://play.google.com/store/apps/details?id=com.streamentry.whimwood"
-   }
-  },
-  "lemon-court": {
-   "apple": {
-    "live": false
-   },
-   "play": {
-    "live": false,
-    "package": "com.streamentry.lemoncourt",
-    "url": "https://play.google.com/store/apps/details?id=com.streamentry.lemoncourt"
-   }
-  },
-  "this-big": {
-   "apple": {
-    "live": false
-   },
-   "play": {
-    "live": false,
-    "package": "com.streamentry.thisbig",
-    "url": "https://play.google.com/store/apps/details?id=com.streamentry.thisbig"
-   }
-  },
-  "wake-the-cat": {
-   "apple": {
-    "live": false
-   },
-   "play": {
-    "live": false,
-    "package": "com.streamentry.wakethecat",
-    "url": "https://play.google.com/store/apps/details?id=com.streamentry.wakethecat"
-   }
-  },
-  "prop-and-cop": {
-   "apple": {
-    "live": false
-   },
-   "play": {
-    "live": false,
-    "package": "com.streamentry.propandcop",
-    "url": "https://play.google.com/store/apps/details?id=com.streamentry.propandcop"
-   }
-  },
-  "pumpkin-cellar": {
-   "apple": {
-    "live": false
-   },
-   "play": {
-    "live": false,
-    "package": "com.streamentry.pumpkincellar",
-    "url": "https://play.google.com/store/apps/details?id=com.streamentry.pumpkincellar"
    }
   }
  }

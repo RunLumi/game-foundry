@@ -1361,6 +1361,15 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "Darmowa wersja offline gry w kości Shut the Box."
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "Big Two",
+   "keep": true
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "Darmowa gra w Big Two offline dla jednej osoby przeciw trzem graczom komputerowym."
   }
  }
 }

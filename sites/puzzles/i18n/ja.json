@@ -1333,6 +1333,14 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "サイコロゲーム「Shut the Box」を無料・オフラインで遊べます。"
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "ビッグツー（大老二）"
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "1人でコンピューター3人と遊ぶ、無料・オフラインのビッグツー（大老二）です。"
   }
  }
 }

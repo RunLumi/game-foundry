@@ -1374,6 +1374,14 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "Versi gratis dan offline dari permainan dadu Shut the Box."
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "Big Two (Capsa Banting)"
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "Permainan Big Two (Capsa Banting) gratis dan offline untuk satu orang melawan tiga pemain komputer."
   }
  }
 }

@@ -1329,6 +1329,14 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "पासे के खेल Shut the Box का मुफ़्त, ऑफ़लाइन संस्करण।"
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "बिग टू (Big Two)"
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "एक व्यक्ति के लिए, कंप्यूटर के तीन खिलाड़ियों के ख़िलाफ़, बिग टू का मुफ़्त ऑफ़लाइन खेल।"
   }
  }
 }
