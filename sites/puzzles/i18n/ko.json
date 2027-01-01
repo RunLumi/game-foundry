@@ -1087,8 +1087,8 @@
    "text": "슬라이딩 퍼즐"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "혼자 즐기는 무료 오프라인 슬라이딩 퍼즐입니다."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "완전히 오프라인으로 즐기는 무료 15 퍼즐입니다. 광고도, 시간제한도, 계정도 없습니다."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1361,6 +1361,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "헤야와케라는 논리 퍼즐의 무료 오프라인 버전입니다."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "컨트리 로드 루프 퍼즐"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "컨트리 로드 규칙을 따르는 오프라인 루프 논리 퍼즐입니다."
   },
   "game.goodnight-row.type": {
    "en": "Lights out puzzle",

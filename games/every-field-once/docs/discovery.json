@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "game_slug": "every-field-once",
+  "stage": "draft",
+  "player_job": "Do a loop puzzle of the pencil kind on a phone, one that can be reasoned out, with no advertisement, no three-mistakes rule and no timer. The player in mind is an adult of 40 or older who does such puzzles on paper; nobody of that age has been observed playing it. Age fit not validated.",
+  "distinctness": "Not shown to players. Our only game with the Country Road rules: one closed road that enters and leaves every field once. Nearest sibling: Loop Lantern (Slitherlink, a prototype that was never released), which has the same kind of answer but different clues and a different way to play (it picks sides of a square with four buttons; here a finger draws the road). Still House (Heyawake) also has rooms with numbers, but there squares are shaded and nothing is drawn. If Loop Lantern is ever released the two belong in one loop-puzzle app; that decision is the owner's. The game shares the kits (display, feedback, telemetry, review, languages) with our other games, so an Apple 4.3(a) rejection remains possible. No independent review of likeness has been made.",
+  "stop_test": "If 30 days after going live on a store the listing has fewer than 30 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "loop logic puzzle",
+      "secondary_queries": [
+        "country road puzzle",
+        "road puzzle",
+        "logic puzzle offline"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "Apple's public search API (US), desk screen recorded in games/every-field-once/DESIGN.md",
+        "observed_on": "2027-01-01",
+        "metric": "'country road puzzle' (US): the results are traffic and jigsaw games and no app with these rules, which most likely also means almost nobody types the phrase. Search volume: unknown. No download figure, no grossing rank. Demand not validated",
+        "value": null,
+        "coverage": "US App Store, English, one day. Nothing installed or played; prices inside the apps not checked; low reviews not read; Google Play not observed",
+        "competitor_audit": "Five rivals, by listing or record only (nothing installed), all observed 2027-01-01, all free to download. Slitherlink: Loop the Snake (Conceptis, 5.5, 2026-11-19; 482 ratings at 4.8; the leader for loop logic; free with paid packs) https://apps.apple.com/us/app/slitherlink-loop-the-snake/id605918324 . Connect Tracks: Logic Puzzle (Oakever, 1.12.0, 2026-12-04; 1,999 ratings at 4.7; train tracks with row and column counts; its own listing says 'only 3 mistakes' and 'non-intrusive ads') https://apps.apple.com/us/app/connect-tracks-logic-puzzle/id6793115010 . Train Tracks Puzzle (1.3, 2026-04-08; 380 ratings at 4.9; train tracks) https://apps.apple.com/us/app/train-tracks-puzzle/id6746467206 . Simon Tatham's Puzzles (1.3.2, 2020-09-21; 252 ratings at 4.8; the free collection with Loopy, Pearl and Tracks; generated boards without end; not updated since 2020) https://apps.apple.com/us/app/simon-tathams-puzzles/id622220631 . Masyu Classic (3.0.0, 2026-12-29; 11 ratings at 4.9; Masyu) https://apps.apple.com/us/app/masyu-classic/id6744591087 . Low reviews were not read in this run, so no recurring complaint is established; the only complaint-like fact observed is in a rival's own listing (a limit of three mistakes, and ads).",
+        "gap": "Not shown to be better than the strongest rival. For a player who wants any loop puzzle, Conceptis is the safer choice; we are better only for someone who wants this rule set, and nobody has been observed wanting it. Where we trail: Conceptis and Simon Tatham's collection have far more boards and bigger grids (ours end at 7 by 8); no daily board; phone layout only; a rule set that needs four sentences is harder to start than Slitherlink's one; no ratings, installs or player evidence of any kind. Hypotheses, untested: (1) no app with the Country Road rules came back from the US App Store search of 2027-01-01; (2) every one of the 180 boards has exactly one road and is reached by reasoning, and the hint gives the next stretch with the reason taken from the same reasoning; (3) no mistake limit, no timer, no ads or purchases, every board open, 36 languages, Larger text and high contrast."
+      },
+      "metadata_file": "games/every-field-once/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "One closed road that never forks or crosses itself; it enters and leaves every field exactly once; a field's number is how many of its squares the road passes through, and a field without a number takes any count of at least one; two squares facing each other across a hedge may not both be empty",
+      "build_evidence": "scripts/rules.gd is_done(), problems(), count_in(), gates_in()",
+      "test_evidence": "tests/test_rules.gd (not run by the writer of this record)"
+    },
+    {
+      "claim": "180 boards in six parishes of thirty, from 4 by 4 to 7 by 8; every board has exactly one road and is reached by reasoning",
+      "build_evidence": "tools/make_fields.py make(), solve(), main(); data/fields.json (180 boards and six parishes counted in the file on 2027-01-01)",
+      "test_evidence": "tools/make_fields.py main() asserts for every board that the stored road keeps the rules and that the reasoning reaches it; tests/test_rules.gd. Neither was run by the writer of this record"
+    },
+    {
+      "claim": "Drag to draw a stretch, tap a laid stretch to lift it; or choose a square and then a square beside it",
+      "build_evidence": "DESIGN.md (Play); the screens were being built when this record was written, so this is not yet checked against the build",
+      "test_evidence": "none named yet: add the screen test when the screens exist"
+    },
+    {
+      "claim": "Nothing is refused: a fork, a field entered twice, a number passed or a ring closed too early is shown on the board and said in the status line; no mistake limit and no timer",
+      "build_evidence": "scripts/rules.gd problems() names the four cases; how they are shown: DESIGN.md (Play); the screens were being built when this record was written, so this is not yet checked against the build",
+      "test_evidence": "tests/test_rules.gd for problems(); for the screen, none named yet: add the screen test when the screens exist"
+    },
+    {
+      "claim": "Hint: the first press outlines the next stretch and says why it must be there; the second press lays it and the board then counts as done with help; where the player's road is one the reasoning cannot go on from, the hint gives a stretch and claims no reason",
+      "build_evidence": "scripts/rules.gd hint(), reason(), think(); the two presses and the sentence: DESIGN.md (Play); the screens were being built when this record was written, so this is not yet checked against the build",
+      "test_evidence": "tests/test_rules.gd for hint(); for the screen, none named yet: add the screen test when the screens exist"
+    },
+    {
+      "claim": "Undo step by step (300 steps) and start a board again; all boards open from the start",
+      "build_evidence": "DESIGN.md (Play); the screens were being built when this record was written, so this is not yet checked against the build",
+      "test_evidence": "none named yet: add the screen test when the screens exist"
+    },
+    {
+      "claim": "The game's text is in 36 languages; Larger text, high contrast and reduced motion",
+      "build_evidence": "DESIGN.md (Brief, Look); the shared display and language kits were not yet in the game folder when this record was written",
+      "test_evidence": "none named yet: the locale and fit tests of the kits must pass for this game. Translations other than English are machine drafts, native review pending"
+    },
+    {
+      "claim": "No ads, no purchases, no account; plays offline; anonymous usage statistics can be switched off in Settings",
+      "build_evidence": "DESIGN.md (Brief); the telemetry kit and its Settings switch were not yet in the game folder when this record was written",
+      "test_evidence": "not tested in airplane mode on a device; the telemetry wiring check was not run for this game"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings of rivals are not install data. The thresholds are the portfolio's experiment goals, not a forecast. The product's own stop rule is 30 first downloads in 30 days."
+  }
+}

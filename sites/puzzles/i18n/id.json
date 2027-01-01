@@ -1128,8 +1128,8 @@
    "text": "Teka-teki Geser"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Teka-teki geser gratis dan offline untuk satu pemain."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Teka-teki geser 15 gratis yang sepenuhnya bisa dimainkan offline, tanpa iklan, tanpa penghitung waktu, dan tanpa akun."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1406,6 +1406,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Versi gratis dan offline dari teka-teki logika bernama Heyawake."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Teka-teki lintasan tertutup Country Road"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Teka-teki logika lintasan tertutup offline dengan aturan Country Road."
   },
   "game.goodnight-row.type": {
    "en": "Lights out puzzle",

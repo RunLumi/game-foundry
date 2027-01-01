@@ -1742,6 +1742,59 @@ Questions:
 - Are there ads or purchases? No.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Every Field Once (Country Road loop puzzle)
+
+URL: https://runlumi.app/games/every-field-once/
+Available: not available to download yet
+
+Every Field Once is an offline loop logic puzzle with the Country Road rules. You drag one closed road across a map of fields so that it enters and leaves every field exactly once, passes through as many squares of a field as its number says, and never leaves two squares empty on both sides of a hedge. It has 180 boards from 4 by 4 to 7 by 8, and each has exactly one road. No ads, no timer.
+
+How to play:
+1. Drag from a square to the next to lay a stretch of road, and drag on. Tap a laid stretch to lift it.
+2. Bring the road into every field and out again exactly once. It must end as one closed loop that never forks or crosses itself.
+3. Read the milestones: a number says how many squares of that field the road passes through. A field without a number takes any count, at least one.
+4. Mind the hedges: two squares that face each other across a hedge may not both be left empty.
+5. When the road keeps all the rules, the board is done. It is checked against the rules, not against a stored answer.
+
+Does the road have to pass through every square? No. Squares may be left empty, but never two that face each other across a hedge.
+
+Can a field be left out? No. The road enters and leaves every field exactly once, so every field has at least one square on the road, with or without a number.
+
+Is there more than one answer? No. Every board has exactly one road; the program that makes the boards checks this for each of them.
+
+Do I ever have to guess? Every board can be reasoned out. The first two parishes need direct steps. Most later ones ask you to suppose a stretch, follow it to a contradiction and conclude the opposite.
+
+What happens when I break a rule? Nothing is refused. A fork, a field entered twice, a number passed or a ring closed too early is shown on the board and said in the status line. An unfinished road is not a mistake.
+
+Features:
+- The road is one closed loop. It never forks and never crosses itself.
+- It enters and leaves every field exactly once.
+- A number says how many squares of that field the road passes through. A field without a number takes any count, at least one.
+- Two squares that face each other across a hedge may not both be left empty.
+- Drag to draw, tap to lift. Drag on to lay a longer stretch; tap a laid stretch to take it up again. You can also choose a square and then a square beside it.
+- Nothing is refused. A fork, a field called at twice, a number passed or a ring closed too early is shown on the board and said in the status line, and you carry on. There is no mistake limit.
+- A hint with a reason. The first press outlines the next stretch and says why it must be there. Press again and it is laid for you; the board then counts as done with help. If your road is one the reasoning cannot go on from, the hint gives a stretch and claims no reason.
+- Undo, step by step, and start a board again at any time.
+
+Tips:
+- A field with one square is on the road for certain: the road has to call at every field.
+- When a field's number equals its number of squares, the road passes through all of them.
+- When a square beside a hedge is certainly empty, the square facing it across the hedge is on the road.
+- A square on the road has exactly two stretches. In a corner of the board those two can only run along the two edges.
+
+Questions:
+- Is Every Field Once free? Every Field Once will be free. There are no ads, no in-app purchases and no subscription.
+- Does Every Field Once work offline? Yes. Every Field Once plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Every Field Once on? Every Field Once is not available to download yet.
+- Does Every Field Once collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Every Field Once has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Every Field Once? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to finish one parish before the next? No. All 180 boards are open from the start.
+- How does the hint work? The first press outlines the next stretch, and the status line says why it must be there. Press again and the stretch is laid; the board then counts as done with help. A stretch of yours that is not part of the road is pointed at first.
+- Does the hint give a reason every time? No. If your road is one the reasoning cannot go on from, the hint gives a stretch and claims no reason.
+- Is there a timer or a limit on mistakes? No. There is no timer and no mistake limit, and undo takes steps back one at a time.
+- Are there ads or purchases? No.
+- Which languages is the game in? The game's text comes in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed. The puzzles themselves have no words.
+
 ### Kuromasu Windows (Kuromasu)
 
 URL: https://runlumi.app/games/kuromasu-windows/
@@ -3334,23 +3387,40 @@ Questions:
 URL: https://runlumi.app/games/sliding-tiles/
 Available: App Store (https://apps.apple.com/us/app/id6840301246)
 
-Sliding Tiles is a free, offline sliding puzzle for one player. It has 180 original 3×3 boards, each with a verified shortest solution, and the next board unlocks once you solve the current one. Undo and Restart are always available, there is no timer, and no ads.
+Sliding Tiles is a free 15 puzzle that plays fully offline, with no ads, no timer and no account. Tiles slide in a tray with one empty place until they are in order. It has 540 boards on 3x3, 4x4, 5x5 and 6x6, and a new one every day. The tiles show numbers, one of 24 wood inlay pictures, or both, and a whole row moves with one push.
 
 How to play:
-1. The board holds eight numbered tiles and one empty square. The goal is to read 1 to 8 in order, with the empty square last in the bottom right corner.
-2. Tap a tile that sits next to the empty square to slide it into the gap. Only tiles beside the gap can move.
-3. Each board starts from a scramble whose shortest solution runs from 6 to 26 moves. Solve it to unlock the next board.
-4. Undo steps back one slide at a time, and Restart returns the board to its starting arrangement.
+1. The tray holds numbered tiles and one empty place. Bring the tiles into the order of the small plan at the top, with the gap at the bottom right.
+2. Tap a tile beside the gap, or pull it in with your finger.
+3. Tap a tile further off, in line with the gap, and the whole line moves by one place.
+4. A brass pin shows that a tile is home. Neighbors that are both home close the groove between them.
+5. The key with the picture switches the tiles between numbers, a picture, and both.
 
-Is every board solvable? Yes. Every start is an original reversible arrangement with a verified shortest solution. The game contains no hidden or impossible scrambles.
+Can every board be solved? Yes. Half of all random arrangements of a 15 puzzle can never be solved. Each of the 540 boards was checked by parity, and the game's own hints finish every one of them in our tests.
 
-What does the IN ORDER stamp show? When a board is solved, an IN ORDER stamp appears with your move count and the fewest moves you have made on that board. The game also notes whether you found the shortest route.
+What are the other orders? 80 boards of 15 tiles end in columns, backwards, as a snake or as a snail instead of the usual rows. The plan at the top always shows the order.
+
+Features:
+- 8 tiles on 3×3, 15 on 4×4, 24 on 5×5 and 35 on 6×6
+- 540 boards in five books, all open from the start, and a new one every day
+- Every board can be solved. Each one was checked
+- Tap a tile beside the gap, or pull it in with your finger
+- Tap further off and the whole line moves at once
+- 24 pictures in wood inlay: a heron, a fox, a lighthouse, a violin
+- Show numbers, the picture, or both, on any board
+- Neighbors that are home close the groove between them. When the last one is in, the board is one piece of wood again
+- The light bulb shows the next tile, where it belongs and the push that brings it closer
+- On the larger boards it follows one simple method: top row, left column, and so on. After a few boards you can do it alone
+- 80 boards of 15 that end in columns, backwards, as a snake or as a snail
+- Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration
+- Undo takes back up to 400 pushes, even after a break
+- Your fewest slides are remembered. Nobody counts the seconds
 
 Tips:
-- Work from the outside in. Set the top row and the left column first, and leave the last two tiles of the bottom row for the end.
-- Watch the count of tiles already home. The board shows how many are in place, so you can see progress even when a slide looks like a step back.
-- Hint names the next tile to slide on the first press, without changing the board. Press Hint again to make that slide, so Undo still works afterwards.
-- Today's board is one shared board for each local date. It is kept apart from your journey, so solving it never unlocks or skips a journey board.
+- Finish the top row first, then the left column, then the next row. Do not touch what is done until only 3x3 is left.
+- The last two tiles of a row go in together: put the last one where the one before it belongs, the other right below it, then turn both in.
+- Push whole lines. Moving three tiles at once is one push.
+- On a picture, look at the grain and the dark lines between the woods: they run on into the true neighbor.
 
 Questions:
 - Is Sliding Tiles free? Yes. Sliding Tiles is free to download and play. There are no ads, no in-app purchases and no subscription.
@@ -3358,8 +3428,9 @@ Questions:
 - Which devices can I play Sliding Tiles on? Sliding Tiles is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
 - Does Sliding Tiles collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Sliding Tiles has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Sliding Tiles? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
-- How many boards are there? 180 original boards, arranged in eighteen themed chapters of ten. Shortest solutions run from 6 to 26 moves, and each board unlocks the next once it is solved.
-- Is there a timer? No. There is no timer and no countdown. The game keeps your move count and the fewest moves you have made on each board, and you can always undo or restart.
+- How many boards are there? 540 in five books: 180 of 3x3, 160 of 4x4, 80 of 4x4 with other orders, 80 of 5x5 and 40 of 6x6. All are open from the start, and there is a board for every day.
+- What does Hint do? The light bulb shows the next tile, the place where it belongs and the push that brings it closer. Each further press makes one push. On boards above 3x3 it follows a method that you can learn; on 3x3 it shows the shortest way.
+- Is there a timer? No. The game remembers your fewest slides for each board, never your time.
 
 ### Mind the Piano (Sliding block puzzle)
 

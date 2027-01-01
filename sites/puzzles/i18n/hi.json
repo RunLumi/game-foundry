@@ -1087,8 +1087,8 @@
    "text": "स्लाइडिंग पज़ल"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "एक खिलाड़ी के लिए मुफ़्त, ऑफ़लाइन स्लाइडिंग पज़ल।"
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "15 टाइलों की मुफ़्त पहेली, जो पूरी तरह ऑफ़लाइन चलती है: न विज्ञापन, न टाइमर, न खाता।"
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1361,6 +1361,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Heyawake नाम की तर्क पहेली का मुफ़्त, ऑफ़लाइन संस्करण।"
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Country Road लूप पहेली"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Country Road के नियमों वाली ऑफ़लाइन लूप तर्क पहेली।"
   },
   "game.goodnight-row.type": {
    "en": "Lights out puzzle",

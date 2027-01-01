@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "game_slug": "every-field-once",
+ "source_commit": "",
+ "source_note": "Checked against the build of 2027-01-02 by an independent reviewer; the sentence on switching off statistics holds for builds with the statistics configuration, which the store builds have.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Every Field Once: Road Puzzle",
+  "subtitle": "Loop logic, no ads, offline",
+  "promotional_text": "Drag one lane through a parish: every field once, then home. 180 boards, each with exactly one road that can be reasoned out. No ads, no timer, no mistake limit.",
+  "description": "Drag a finger from one square to the next and a lane appears. Keep going until it has called at every field once and come home.\n\nEvery Field Once is a Country Road puzzle: a loop logic puzzle of the pencil-and-paper kind. The board is a parish seen from above, with fields, hedges between them, and a number on a milestone in some of the fields.\n\nThe four rules:\n\n• The road is one closed loop. It never forks and never crosses itself.\n\n• It enters and leaves every field exactly once.\n\n• A number says how many squares of that field the road passes through. A field without a number takes any count, at least one.\n\n• Two squares that face each other across a hedge may not both be left empty.\n\nHow it plays:\n\n• Drag to draw, tap to lift. Drag on to lay a longer stretch; tap a laid stretch to take it up again. You can also choose a square and then a square beside it.\n\n• Nothing is refused. A fork, a field called at twice, a number passed or a ring closed too early is shown on the board and said in the status line, and you carry on. There is no mistake limit.\n\n• A hint with a reason. The first press outlines the next stretch and says why it must be there. Press again and it is laid for you; the board then counts as done with help. If your road is one the reasoning cannot go on from, the hint gives a stretch and claims no reason.\n\n• Undo, step by step, and start a board again at any time.\n\n180 boards. Six parishes, thirty in each, from Low Meadow (4 by 4) to Far Acres (7 by 8). Every board has exactly one road, and every board can be reasoned out. The first two parishes need direct steps; most later ones ask you to suppose a stretch and see where it leads. All of them are open from the start, so you can begin wherever you like.\n\nNo ads. No timer, no mistake limit, no purchases, no account. Plays offline.\n\nLarger text, high contrast and reduced motion are built in. The game's text is in 36 languages; the puzzles themselves have no words.\n\nAnonymous usage statistics can be switched off in Settings.",
+  "keywords": "country,lane,path,line,draw,grid,pencil,deduction,untimed,calm,farm,hedge,numbers,rooms,closed,map",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/every-field-once/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_PUZZLE",
+  "review_items": {
+   "purpose": "Every Field Once is an original offline logic puzzle with the Country Road rules. A board is a grid cut into fields by hedges; the player draws one closed road that enters and leaves every field exactly once, passes through as many squares of a field as its number says, and never leaves two squares empty on both sides of a hedge. There are 180 boards in six parishes.",
+   "setup": "no account, login, sample file or configuration. Every board is open from the start. The parish name and board number at the lower left open the map of all boards; the ? at the top right opens the rules, and its third tab the settings.",
+   "material": "the 180 boards are made by our own program (tools/make_fields.py); the fonts are SIL OFL; the short interface sounds are the shared kit's."
+  },
+  "review_notes": "Every Field Once is an original offline logic puzzle with the Country Road rules. No sign-in, ads or purchases. Drag from square to square to draw one closed road that enters and leaves every field once; tap a laid stretch to lift it. The signpost button gives a hint with its reason: press it again and it lays the stretch, so any map can be finished that way. \"?\" at the top right opens the rules; its third tab is Settings. The name of the map at the lower left opens all 180 maps, all unlocked.\n\nThe game plays fully offline. It sends anonymous usage statistics (app opens, play time, coarse gameplay events, a random install ID; our server keeps the country of a request) to our own server, used only for analytics, not linked to the user and not used for tracking. They can be switched off in Settings (\"Share anonymous usage statistics\").\n\nAll 180 maps were made with our own program; each has exactly one answer. Map art, icon and screens were made for this game."
+ },
+ "google_play": {
+  "title": "Every Field Once: Road Puzzle",
+  "short_description": "Draw one road through every field once. 180 loop logic boards. No ads. Offline.",
+  "full_description": "Drag a finger from one square to the next and a lane appears. Keep going until it has called at every field once and come home.\n\nEvery Field Once is a Country Road puzzle: a loop logic puzzle of the pencil-and-paper kind. The board is a parish seen from above, with fields, hedges between them, and a number on a milestone in some of the fields.\n\nThe four rules:\n\n• The road is one closed loop. It never forks and never crosses itself.\n\n• It enters and leaves every field exactly once.\n\n• A number says how many squares of that field the road passes through. A field without a number takes any count, at least one.\n\n• Two squares that face each other across a hedge may not both be left empty.\n\nHow it plays:\n\n• Drag to draw, tap to lift. Drag on to lay a longer stretch; tap a laid stretch to take it up again. You can also choose a square and then a square beside it.\n\n• Nothing is refused. A fork, a field called at twice, a number passed or a ring closed too early is shown on the board and said in the status line, and you carry on. There is no mistake limit.\n\n• A hint with a reason. The first press outlines the next stretch and says why it must be there. Press again and it is laid for you; the board then counts as done with help. If your road is one the reasoning cannot go on from, the hint gives a stretch and claims no reason.\n\n• Undo, step by step, and start a board again at any time.\n\n180 boards. Six parishes, thirty in each, from Low Meadow (4 by 4) to Far Acres (7 by 8). Every board has exactly one road, and every board can be reasoned out. The first two parishes need direct steps; most later ones ask you to suppose a stretch and see where it leads. All of them are open from the start, so you can begin wherever you like.\n\nNo ads. No timer, no mistake limit, no purchases, no account. Plays offline.\n\nLarger text, high contrast and reduced motion are built in. The game's text is in 36 languages; the puzzles themselves have no words.\n\nAnonymous usage statistics can be switched off in Settings.",
+  "support_url": "https://runlumi.app/games/every-field-once/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.everyfieldonce",
+  "package_id": "com.streamentry.everyfieldonce",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (proposed; answer from the store build)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Puzzle (primary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'loop logic puzzle' and 'country road puzzle'; rival listings read 2027-01-01 through Apple's public search API (US), nothing installed, low reviews not read; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

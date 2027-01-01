@@ -1118,8 +1118,8 @@
    "text": "Puzzle a scorrimento"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Un puzzle a scorrimento gratuito e offline per un giocatore."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Un gioco del 15 gratuito che funziona completamente offline, senza pubblicità, senza timer e senza account."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1398,6 +1398,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Una versione gratuita e offline del rompicapo logico chiamato Heyawake."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Rompicapo ad anello Country Road"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Un rompicapo logico ad anello, offline, con le regole di Country Road."
   },
   "game.goodnight-row.type": {
    "en": "Lights out puzzle",

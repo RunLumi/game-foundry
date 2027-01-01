@@ -1087,8 +1087,8 @@
    "text": "滑块拼图"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "免费离线的单人滑块拼图。"
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "一款免费的数字华容道（15 拼图），完全离线可玩，没有广告、没有计时，也无需账号。"
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1361,6 +1361,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "逻辑谜题 Heyawake 的免费离线版本。"
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Country Road 环路谜题"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "采用 Country Road 规则的离线环路逻辑谜题。"
   },
   "game.goodnight-row.type": {
    "en": "Lights out puzzle",

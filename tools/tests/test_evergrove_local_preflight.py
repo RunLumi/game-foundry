@@ -142,17 +142,17 @@ class PreflightShellContractTests(unittest.TestCase):
         ).strip()
         record = self._single_run(sha, "smoke")
         self.assertIn("PROVISIONAL_GENERATED_INPUTS_NOT_IN_GIT",
-                      (record / "probe-context.txt").read_text())
-        generated = (record / "untracked-unity-inputs.after.sha256").read_text()
+                      (record / "probe-context.txt").read_text(encoding="utf-8"))
+        generated = (record / "untracked-unity-inputs.after.sha256").read_text(encoding="utf-8")
         self.assertIn("Mock.cs.meta", generated)
         self.assertIn("packages-lock.json", generated)
         self.assertIn("GeneratedSettings.asset", generated)
         self.assertEqual(
-            (self.root / "games" / "evergrove" / "ProjectSettings" / "ProjectSettings.asset").read_text(),
+            (self.root / "games" / "evergrove" / "ProjectSettings" / "ProjectSettings.asset").read_text(encoding="utf-8"),
             "original settings\n",
         )
         self.assertTrue((record / "ProjectSettings.asset.effective-build-input").is_file())
-        self.assertIn("effective_project_settings_sha256", (record / "probe-context.txt").read_text())
+        self.assertIn("effective_project_settings_sha256", (record / "probe-context.txt").read_text(encoding="utf-8"))
         self.assertIn("WARNING", first.stderr)
 
         # A real first Unity import generates .meta and project settings:
@@ -162,14 +162,14 @@ class PreflightShellContractTests(unittest.TestCase):
         android_run = self._single_run(sha, "Android")
         manifest = android_run / "local-export-manifest.json"
         self.assertTrue(manifest.is_file())
-        self.assertIn("effective_project_settings_sha256", manifest.read_text())
-        self.assertIn("FAKE", (android_run / "output" / "Android" / "Evergrove-Playtest.apk").read_text())
+        self.assertIn("effective_project_settings_sha256", manifest.read_text(encoding="utf-8"))
+        self.assertIn("FAKE", (android_run / "output" / "Android" / "Evergrove-Playtest.apk").read_text(encoding="utf-8"))
         expected_output = str(android_run / "output")
         if os.name == "nt":
             expected_output = subprocess.check_output(
                 ["bash", "-c", 'cd "$1" && pwd', "_", expected_output], text=True
             ).strip()
-        self.assertIn(expected_output, (android_run / "unity-editor.log").read_text())
+        self.assertIn(expected_output, (android_run / "unity-editor.log").read_text(encoding="utf-8"))
 
     def test_release_candidate_android_uses_aab_and_channel_marker(self) -> None:
         result = self._run("Android", EVERGROVE_BUILD_CHANNEL="release-candidate")
@@ -180,8 +180,8 @@ class PreflightShellContractTests(unittest.TestCase):
         run = self._single_run(sha, "Android")
         artifact = run / "output" / "Android" / "Mosselora.aab"
         self.assertTrue(artifact.is_file())
-        self.assertIn("release-candidate", (run / "local-export-manifest.json").read_text())
-        self.assertIn("EVERGROVE_BUILD_SUCCEEDED release-candidate", (run / "unity-editor.log").read_text())
+        self.assertIn("release-candidate", (run / "local-export-manifest.json").read_text(encoding="utf-8"))
+        self.assertIn("EVERGROVE_BUILD_SUCCEEDED release-candidate", (run / "unity-editor.log").read_text(encoding="utf-8"))
 
     def test_untracked_unrecognized_source_blocks_run(self) -> None:
         file = self.root / "games" / "evergrove" / "Assets" / "Scripts" / "Unexpected.cs"

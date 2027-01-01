@@ -1116,8 +1116,8 @@
    "text": "Rompecabezas deslizante"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Un rompecabezas deslizante para un jugador, gratis y sin conexión."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Un juego del 15 gratuito que funciona totalmente sin conexión, sin anuncios, sin temporizador y sin cuenta."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1395,6 +1395,14 @@
   "game.still-house.blurb": {
    "en": "A free, offline version of the logic puzzle called Heyawake.",
    "text": "Una versión gratuita y sin conexión del rompecabezas lógico llamado Heyawake."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Rompecabezas de circuito Country Road"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Un rompecabezas lógico de circuito cerrado, sin conexión, con las reglas de Country Road."
   },
   "game.goodnight-row.type": {
    "en": "Lights out puzzle",
