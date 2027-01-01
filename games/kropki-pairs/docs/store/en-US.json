@@ -2,30 +2,33 @@
   "schema_version": 1,
   "game_slug": "kropki-pairs",
   "source_commit": "5dc8efa8",
-  "source_note": "Listing master drafted from the current build's README, design notes and scripts; describes only implemented behavior.",
+  "source_note": "Listing master for 1.1.0, written from the build of run 20270101-0804.",
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Kropki Pairs",
-    "subtitle": "Dot-clue number puzzles",
-    "description": "Fill a 4×4 grid with 1 to 4 so each digit appears once in every row and column. A white dot between two squares means the digits are consecutive; a black dot means one is exactly double the other. Edges without a dot carry no clue.\n\nTap an editable square, then a digit on the large four-key pad. Labels inside the squares and an inspector help you read each dot.\n\n120 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "dots,black dot,white dot,consecutive,ratio,latin square,number,logic,puzzle",
-    "support_url": "https://runlumi.app/games/kropki-pairs/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/"
-  },
-  "google_play": {
-    "title": "Kropki Pairs",
-    "short_description": "Fill a 4×4 grid with 1 to 4, guided by white and black dots.",
-    "full_description": "Fill a 4×4 grid with 1 to 4 so each digit appears once in every row and column. A white dot between two squares means the digits are consecutive; a black dot means one is exactly double the other. Edges without a dot carry no clue.\n\nTap an editable square, then a digit on the large four-key pad. Labels inside the squares and an inspector help you read each dot.\n\n120 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "name": "Kropki Pairs: Number Puzzle",
+    "subtitle": "Swap Beads, Offline, No Ads",
+    "description": "Every row is a string of amber beads that already holds all its numbers. They only hang in the wrong order. Swap two beads, and two more, until every pearl between them tells the truth.\n\nTHE RULES TAKE A MINUTE\n• A white pearl joins numbers one apart, like 3 and 4\n• A black pearl joins a number and its double, like 2 and 4\n• No pearl: neither of the two\n• No number is twice in a column\n\nLogic fans know these dots as kropki. Here you never type a number: tap two beads of a row, or pull one along its string.\n\nAMBER THAT CLEARS\n• A bead is cloudy while something around it is wrong. When all is right it turns clear, and you see what it holds: a fern, a gnat, a feather\n• Broken rings show where two numbers would need a pearl\n• Tie a knot on a bead you are sure of, and it stays\n\nNEVER A GUESS\n• 450 boards in four books: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7\n• Every board has one solution, and reasoning alone finds it\n• Every board is open from the start\n• The light bulb says why, one thought at a time\n\nA BOARD FOR EVERY DAY\n• 5×5 on Monday and Tuesday, 6×6 in midweek, 7×7 at the weekend\n\nEASY ON THE EYES\n• Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration\n• Undo takes back every step, even a restart\n\nNo timer, no lives, no coins, nothing to buy.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "sudoku,dots,logic,latin square,amber,brain,daily,large print,seniors,consecutive,no wifi,relax,grid",
     "support_url": "https://runlumi.app/games/kropki-pairs/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "promotional_text": "Swap amber beads until every pearl is right. 450 kropki boards from 4×4 to 7×7, all open, none needs a guess. No timer, no ads, nothing to buy.",
+    "release_notes": "• A new way to play: each row already holds its numbers, and you swap beads until every pearl is right. No keypad.\n• 392 new boards up to 7×7. No board needs a guess.\n• Beads of amber that turn clear when everything around them is right.\n• Hints that give their reasons, one thought at a time.\n• Every board is open, and there is a new one every day. Boards you have solved stay solved.\n• 75 languages."
+  },
+  "google_play": {
+    "title": "Kropki Pairs: Number Puzzle",
+    "short_description": "Kropki with amber beads: swap them until every pearl is right. No ads, offline.",
+    "full_description": "Every row is a string of amber beads that already holds all its numbers. They only hang in the wrong order. Swap two beads, and two more, until every pearl between them tells the truth.\n\nTHE RULES TAKE A MINUTE\n• A white pearl joins numbers one apart, like 3 and 4\n• A black pearl joins a number and its double, like 2 and 4\n• No pearl: neither of the two\n• No number is twice in a column\n\nLogic fans know these dots as kropki. Here you never type a number: tap two beads of a row, or pull one along its string.\n\nAMBER THAT CLEARS\n• A bead is cloudy while something around it is wrong. When all is right it turns clear, and you see what it holds: a fern, a gnat, a feather\n• Broken rings show where two numbers would need a pearl\n• Tie a knot on a bead you are sure of, and it stays\n\nNEVER A GUESS\n• 450 boards in four books: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7\n• Every board has one solution, and reasoning alone finds it\n• Every board is open from the start\n• The light bulb says why, one thought at a time\n\nA BOARD FOR EVERY DAY\n• 5×5 on Monday and Tuesday, 6×6 in midweek, 7×7 at the weekend\n\nEASY ON THE EYES\n• Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration\n• Undo takes back every step, even a restart\n\nNo timer, no lives, no coins, nothing to buy.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "support_url": "https://runlumi.app/games/kropki-pairs/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "support_email": "hi@mosselora.com",
+    "release_notes": "• A new way to play: each row already holds its numbers, and you swap beads until every pearl is right. No keypad.\n• 392 new boards up to 7×7. No board needs a guess.\n• Beads of amber that turn clear when everything around them is right.\n• Hints that give their reasons, one thought at a time.\n• Every board is open, and there is a new one every day. Boards you have solved stay solved.\n• 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.kropkipairs",
     "package_id": "com.streamentry.kropkipairs",
-    "version_name": "1.0.1",
-    "version_code": 8,
+    "version_name": "1.1.0",
+    "version_code": 10,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",

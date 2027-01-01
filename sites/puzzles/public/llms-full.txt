@@ -686,14 +686,16 @@ What does Check as I go do? It is an optional switch in the menu and is off by d
 What do the Help and Why? buttons show? The "?" button opens the rules in three short steps, a key to every mark on the board, and a "Why?" sentence for the last hint you used.
 
 Features:
+- Expert: 300 boards with no number given, made for the rule of 45. None of them needs a guess
 - Sixty numbered boards in Easy, Medium and Hard, then endless new ones. Every board is checked by a solver to have exactly one solution and to fall to logic alone
 - Dots: a white dot joins numbers one apart, a black dot joins a number and its double, and no dot is a clue too. Sixty boards, then endless new ones
 - Operators: cages that use + − × ÷ to make their corner number. Sixty boards, then endless new ones
 - Today's board: one fresh board each day, the same for everyone, kept apart from your journey
-- Cage sums: select a square and the number sets that still fit its cage appear under the board. Switch it off in the menu
-- Hints light the next square first; tap ? to see why in one plain sentence
+- The ruler: draw a finger along a row, a column or a box, and the game takes the whole cages away from 45 for you
+- Number sets: select a square and every set that fits its cage appears under the board. Tap a set to cross it out. Switch this off in the menu
+- Hints show the next step, also which numbers cannot go in a square; tap ? to see why in one plain sentence
 - Pencil notes, unlimited undo and redo, and an optional check as you go
-- Badges at 10, 25, 50, 100 and 150 boards, and for finishing all 180
+- Badges at 10, 25, 50, 100, 150 and 200 boards, and for finishing all 480
 - Large numbers, Larger text, High contrast, Reduce motion, and Sound and Vibration switches
 - Menus, rules and hints in 75 languages
 
@@ -766,6 +768,19 @@ How does each cage operation work? A sum cage adds its digits, and a product cag
 
 Does every board have one answer? Yes. The build's solver is required to show exactly one valid solution on every board, and the scene tests solve the first board with real taps on the keypad.
 
+Features:
+- 480 boards in four books: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7
+- Every board has one solution, and reasoning alone finds it
+- Every board is open from the start. Go straight to Expert if you like
+- The light bulb shows where to look and says why, one thought at a time. You decide how much you want to hear
+- The "?" sheet keeps the whole line of thought
+- Pencil notes that tidy themselves when you set a number
+- Tap a cage and read which number sets can fill it. Switch this off if you prefer to work it out
+- Undo takes back every change, even a restart
+- 5×5 on Monday and Tuesday, 6×6 in midweek, 7×7 at the weekend
+- Large numbers and keys, Larger text, High contrast, Reduce motion, and switches for sound and vibration
+- Finished cages have a pattern as well as a color
+
 Tips:
 - Start with the cages that have only one answer. A single-value cage is already fixed, and a difference of 3 in two squares can only be 1 and 4.
 - A sum of 7 in two squares must be 3 and 4 in some order, and a product of 8 in two squares must be 2 and 4.
@@ -821,24 +836,40 @@ Questions:
 URL: https://runlumi.app/games/kropki-pairs/
 Available: Google Play (https://play.google.com/store/apps/details?id=com.streamentry.kropkipairs)
 
-Kropki Pairs is a free Kropki puzzle game that plays fully offline, with no ads, no timer and no account. Fill a 4x4 grid with the numbers 1 to 4 so each number appears once in every row and column. A white dot means two neighbouring digits are consecutive, and a black dot means one is double the other. It has 120 original boards, and each board unlocks the next once it is solved.
+Kropki Pairs is a free Kropki puzzle game that plays fully offline, with no ads, no timer and no account. You never type a number: every row already holds all its numbers as amber beads in the wrong order, and you swap two beads of a row at a time. A white pearl joins numbers one apart, a black pearl joins a number and its double, and no pearl means neither. It has 450 boards from 4x4 to 7x7 and a new one every day.
 
 How to play:
-1. Fill the 4x4 grid with the numbers 1 to 4. Each number appears exactly once in every row and every column.
-2. A white dot between two squares means their digits are consecutive, so 2 and 3, or 3 and 4, in either order.
-3. A black dot between two squares means one digit is exactly double the other, so 1 and 2, or 2 and 4, in either order.
-4. An edge with no dot carries no clue. Tap an open square, then a digit on the four-key pad.
-5. The board is solved when every row, every column and every dot is correct.
+1. Every row already holds the numbers 1 to n. Tap two beads of a row, or pull one along its string, and they swap.
+2. A white pearl between two beads means the numbers are one apart, like 3 and 4.
+3. A black pearl means one number is double the other, like 2 and 4. 1 and 2 can have either pearl.
+4. No pearl means the two numbers are neither one apart nor double. No number may repeat in a column.
+5. A bead turns clear when everything around it is right. The board is solved when all of them are clear.
 
-How is Kropki Pairs different from classic Kropki? This build uses only the positive dots. A white dot must be consecutive and a black dot must be a 2 to 1 ratio. An empty edge says nothing, so the two squares may or may not be consecutive. The classic game also uses dots that mark pairs which must not be consecutive or doubled, and this build does not.
+Does a missing pearl mean something? Yes, as in classic kropki: every pair that is one apart or double is marked. Where there is no pearl, the two numbers are neither. A broken ring shows where two beads would need a pearl that is not there.
 
-What does Hint show? The first Hint gives a short reason, naming the dot or the row or column rule it uses, and tells you to tap again. The second Hint fills in the square.
+Does every board need only logic? Yes. Every board has exactly one solution, and the build's solver finishes each of them by reasons alone, without trying. A second, plain search confirms the single solution.
+
+Features:
+- A white pearl joins numbers one apart, like 3 and 4
+- A black pearl joins a number and its double, like 2 and 4
+- No pearl: neither of the two
+- No number is twice in a column
+- A bead is cloudy while something around it is wrong. When all is right it turns clear, and you see what it holds: a fern, a gnat, a feather
+- Broken rings show where two numbers would need a pearl
+- Tie a knot on a bead you are sure of, and it stays
+- 450 boards in four books: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7
+- Every board has one solution, and reasoning alone finds it
+- Every board is open from the start
+- The light bulb says why, one thought at a time
+- 5×5 on Monday and Tuesday, 6×6 in midweek, 7×7 at the weekend
+- Large numbers, Larger text, High contrast, Reduce motion, and switches for sound and vibration
+- Undo takes back every step, even a restart
 
 Tips:
-- A white dot beside a 1 can only hold a 2, and a white dot beside a 4 can only hold a 3.
-- A black dot can only join 1 with 2, or 2 with 4. So the squares on either side of a black dot are never 3.
-- Once a row holds three numbers, the fourth is forced. Check the dots on that square last, because they often confirm the answer.
-- If you are stuck, press Hint once to read the reason before it fills a square, so you can check the dot yourself.
+- Look for a black pearl on a board of 5x5 or 6x6: 5 can never touch one, because neither its half nor its double is on the board.
+- A bead with silver ends is right from the start. Work outwards from it.
+- Tie a knot on a bead once you are sure of it. Hints build on tied beads.
+- Two white pearls in a row mean three numbers that follow each other, upwards or downwards.
 
 Questions:
 - Is Kropki Pairs free? Yes. Kropki Pairs is free to download and play. There are no ads, no in-app purchases and no subscription.
@@ -846,9 +877,9 @@ Questions:
 - Which devices can I play Kropki Pairs on? Kropki Pairs is available for Android from Google Play. It is not on the App Store yet.
 - Does Kropki Pairs collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Kropki Pairs has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Kropki Pairs? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
-- Who do I play against in Kropki Pairs? No one. It is a single-player puzzle. You solve each board at your own pace, with no countdown and no opponent.
-- How many boards are there? There are 120 original 4x4 boards, arranged in chapters of ten. Each board unlocks the next once it is solved.
-- Are there dots that forbid a pair? No. Only white and black dots are used, and each one says what a pair must be. An edge without a dot has no clue at all.
+- Who do I play against in Kropki Pairs? No one. It is a single-player puzzle without countdown, lives or opponent.
+- How many boards are there? 450 in four books: 60 of 4x4, 140 of 5x5, 150 of 6x6 and 100 of 7x7. All are open from the start, and there is a board for every day.
+- What does Hint do? Each press of the light bulb gives one thought and marks the places it speaks of. The last press puts the bead in its place.
 
 ### Renzoku Meadow (Renzoku)
 

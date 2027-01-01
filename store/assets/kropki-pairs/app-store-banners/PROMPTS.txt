@@ -1,0 +1,20 @@
+Made with Codex, built-in imagegen, 2027-01-01 (run 20270101-0804). Chosen of two directions each.
+
+== header_a
+Use the imagegen skill in its built-in image_gen mode to make exactly one picture, then copy the finished PNG to ./header_a.png in the current folder. Do nothing else. Largest landscape size available.
+
+Very wide landscape. Strings of amber beads lie in gentle parallel curves on wet black slate at the edge of a cold northern sea; low morning sun comes from behind and lights one string so that it glows like lamps, while the strings near it are still cloudy and dull. Main subject in the middle third, both outer thirds quiet slate, sea foam and mist.
+
+Photographic still life, macro lens, natural light, true materials. Real Baltic amber beads: softly squared, polished, about 2 cm, some clear honey-gold with light passing through them and a tiny old inclusion inside (a fern tip, a gnat, air bubbles), others cloudy butterscotch and opaque. Small round white pearls and small round black pearls sit between the beads on a thin thread. Cool palette of sea fog grey-green and wet dark slate against the warm glow of the amber. Absolutely no text, letters, digits, logos, watermarks, people or hands. No user interface.
+
+== search_b
+Use the imagegen skill in its built-in image_gen mode to make exactly one picture, then copy the finished PNG to ./search_b.png in the current folder. Do nothing else. Largest landscape size available.
+
+Landscape 3:2. One single large clear amber bead in the centre, lit from behind by a low sun so that a small fern shows inside it, hanging on a thread between one white pearl and one black pearl; blurred rows of more amber beads behind it, dark sea and fog in the background. Very simple, strong, reads at thumbnail size.
+
+Photographic still life, macro lens, natural light, true materials. Real Baltic amber beads: softly squared, polished, about 2 cm, some clear honey-gold with light passing through them and a tiny old inclusion inside (a fern tip, a gnat, air bubbles), others cloudy butterscotch and opaque. Small round white pearls and small round black pearls sit between the beads on a thin thread. Cool palette of sea fog grey-green and wet dark slate against the warm glow of the amber. Absolutely no text, letters, digits, logos, watermarks, people or hands. No user interface.
+
+== icon_a
+Use your built-in image_gen tool (imagegen skill, built-in mode, not the CLI) to create ONE square 1024x1024 mobile app icon, then copy the finished PNG to ./icon_a.png in the current folder. Do nothing else.
+
+Two large softly squared polished Baltic amber beads side by side on a thin gold thread, joined by one round white pearl exactly between them. The left bead is cloudy butterscotch, the right bead is clear honey-gold and glows with light from behind, with a tiny fern inside near its edge. Background: plain wet dark slate, blue-green, slight vignette. Photographic macro render, strong simple shapes, fills the square with a safe margin, readable at 60 pixels. Full-bleed square, no rounded corners, no border. Absolutely no text, letters, digits or logos.
