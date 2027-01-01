@@ -169,7 +169,7 @@ def main() -> None:
         OUT.write_text("extends RefCounted\n"
                        "## Boards 101 to 150, 7x7. A house with -1 carries no number. Written by\n"
                        "## tools/levelgen/akari_late.py --write (deterministic); do not edit by hand.\n"
-                       f"const FIXTURES:Array=[\n{rows}\n]\n")
+                       f"const FIXTURES:Array=[\n{rows}\n]\n", encoding="utf-8")
         print(f"wrote {OUT}")
 
 

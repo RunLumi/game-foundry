@@ -134,6 +134,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `word-search-shores`     | Large Print Word Search Shores | `com.streamentry.wordsearchshores`   | 6840302076 | `streamentry-word-search-shores` |
 | `word-square-studio`     | Word Square Studio             | `com.streamentry.wordsquarestudio`   | 6840301933 | `streamentry-word-square-studio` |
 | `yatzy-veranda`          | Yatzy Veranda: Offline         | `com.streamentry.yatzyveranda`       | 6842456089 | `yatzy-veranda`                  |
+| `queen-and-cover`        | Carrom Offline: Queen & Cover  | `com.streamentry.queenandcover`      | 6855067360 | `queen-and-cover`                |
 
 ## No record yet
 

@@ -104,7 +104,7 @@ Short, plain, adult. The status line holds at most 10 words ("Tiles left: 18", "
 - Return reminders are not built.
 - Tiles are 46 pt wide at 375 pt wide and 44.7 pt at 360 pt; below about 352 pt wide they fall under 44 pt.
 - The scroll bar shows only when the grid scrolls; its strip is always kept free.
-- The live icon is unchanged: a live icon is replaced only by the owner. Seen at 1024 px it has thin white outlines at the foot of both tiles, which is worth a decision.
+- The live App Store icon (`icon.png`) is unchanged: a live icon is replaced only by the owner. Seen at 1024 px it has thin white outlines at the foot of both tiles. The Google Play icon and the Android launcher layer (`icon_bg.png`) are drawn without them by `tools/make_icon.py`; the launcher layer is drawn at 76 % so that a round launcher mask keeps both tiles whole.
 
 ## Languages
 Game text in 75 languages (`scripts/i18n.gd`, `i18n/ui/*.json`, built by `tools/i18n_build.py`). All 74 translations are machine drafts, **native review pending**. Lora and Atkinson Hyperlegible draw Latin; the bundled Lato Bold subset adds the rest of Latin, Greek and Cyrillic; Noto Sans SC/TC subsets draw Chinese; other scripts use the device's own fonts. Arabic, Hebrew, Persian and Urdu mirror the page; the grid and sums stay left to right.

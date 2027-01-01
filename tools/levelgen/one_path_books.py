@@ -461,8 +461,8 @@ def read(line):
 def again(name, seed, seconds):
     """Draws one book and its days anew before it has shipped; every other board stays."""
     day = "DAY_" + name
-    source = OUT.read_text()
-    first = (OUT.parent / "first_trails.gd").read_text()
+    source = OUT.read_text(encoding="utf-8")
+    first = (OUT.parent / "first_trails.gd").read_text(encoding="utf-8")
     lists = {m[1]: re.findall(r'"([^"]+)"', m[2]) for m in re.finditer(r"const (\w+) := \[\n(.*?)\n\]", source + first, re.S)}
     keys = {shape_key(read(row)) for other, rows in lists.items() if other not in (name, day) for row in rows}
     book = [b[0] for b in BOOKS].index(name)
@@ -481,7 +481,7 @@ def again(name, seed, seconds):
     for n, part in rows.items():
         source = re.sub(r"const %s := \[\n.*?\n\]" % n, lambda _: "const %s := [\n%s\n]" % (n, "\n".join('\t"%s",' % text(d, path) for _, d, path in part)), source, flags=re.S)
         source = re.sub(r"const %s_SHARE := \[.*?\]" % n, lambda _: "const %s_SHARE := [%s]" % (n, ", ".join("%d" % round(p * 100) for p, _, _ in part)), source)
-    OUT.write_text(source)
+    OUT.write_text(source, encoding="utf-8")
     return 0
 
 
@@ -544,7 +544,7 @@ def main():
             lines += ['\t"%s",' % text(d, path) for _, d, path in rows]
             lines += ["]", "## Share of 400 blind walks that finish each board, in percent.",
                       "const %s_SHARE := [%s]" % (name, ", ".join("%d" % round(p * 100) for p, _, _ in rows)), ""]
-        OUT.write_text("\n".join(lines))
+        OUT.write_text("\n".join(lines), encoding="utf-8")
         print("wrote", OUT, OUT.stat().st_size)
     return 0
 

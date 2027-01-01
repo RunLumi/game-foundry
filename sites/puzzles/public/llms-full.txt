@@ -1177,7 +1177,9 @@ How to play:
 
 How do Add rows and the spare add work? Add rows copies every remaining tile, in order, onto the end of the board. A board allows four add-row presses. After those, one free spare add is offered when no pair is left.
 
-What does Hint show? Hint shows a pair and says why it works. The question mark button opens the rules in three steps, a key to every mark on the board, and a Why? sentence for the last hint you used.
+What does Hint show? Hint shows the next move of a way to clear the board and draws the line between the two tiles. If the game finds no way on from where you are, one button takes you back to the last place that has one. The question mark button opens the rules in four steps and a key to every mark.
+
+What is the board of the day? One extra board each day, the same for everyone. Your numbered board waits where you left it. There is no streak to lose: a calm row shows the week, and a missed day costs nothing.
 
 Features:
 - Every board can be cleared: each one was solved before it was dealt
@@ -1196,7 +1198,8 @@ Tips:
 - The pairs that add to ten are 1 with 9, 2 with 8, 3 with 7, 4 with 6, and 5 with 5. Look for those before matching equal digits.
 - Cleared tiles are see-through, so clearing one tile can open a new pair between the tiles on either side of it. Clear the tiles that block a view first.
 - Use Undo when a clear leaves you stuck. It steps back one move, so you can try the other pair.
-- If you are stuck, press Hint to see a pair and its reason, then decide for yourself whether to add rows.
+- If you are stuck, press Hint for the next move of a way to clear the board, or go back to the last place where it could still be cleared.
+- If a pair is refused, look at the tile the game marks: it is the one in the way.
 
 Questions:
 - Is Ten Pair Table free? Yes. Ten Pair Table is free to download and play. There are no ads, no in-app purchases and no subscription.
@@ -1374,6 +1377,50 @@ Questions:
 - How many puzzles are there, and how big are they? There are 100 original boards, from 3×3 to 7×7 squares, arranged in chapters of ten. Each board unlocks the next once it is solved.
 - Does Hint solve the board for me? No. The first press points to a clue and explains the next move in a sentence. The next press draws one side, and the rest is yours to work out.
 - Does Loop Lantern have a timer? No. There is no timer and no countdown. Undo, Restart and Next are always available.
+
+### Half Turn (Galaxies (Tentai Show) logic puzzle)
+
+URL: https://runlumi.app/games/half-turn/
+Available: not available to download yet
+
+Half Turn is a free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show. You split a grid into papers so that each has exactly one pin, is in one piece and looks the same after half a turn round its pin. You do not draw lines: tap a pin, then a square, and its twin on the other side of the pin is added too. 180 boards, one answer each, no ads, no timer.
+
+How to play:
+1. Tap a pin to choose it.
+2. Tap an empty square, or pull your finger across several. Each square brings its twin, the square half a turn round the pin.
+3. Tap a square of the chosen paper to take it and its twin away.
+4. Cover the whole board. Every paper keeps exactly one pin and stays in one piece.
+
+Where can a pin sit? In the middle of a square, on the line between two squares, or on the corner of four. The squares it touches belong to it from the start.
+
+Why will a square not go down? Its twin on the other side of the pin would be off the board, or the square or its twin lies under another pin. The game says which.
+
+What do the lines across a square mean? That piece of paper does not hang together with its pin. Join it up or take it away.
+
+Is there really only one answer? Yes. Every board was searched completely by a program when it was made, and the game's tests search every board again.
+
+Features:
+- Tickets, Postcards, Letters, Posters, Maps and Plans, thirty of each
+- pins in squares, on lines and on corners
+- every board has exactly one answer, checked by computer
+- all boards are open from the start
+
+Tips:
+- Start at the edges: a pin close to an edge cannot reach far, because the twin would fall off the board.
+- Look for a square that only one pin has room for.
+- A square between two pins belongs to the one whose twin square is still free.
+- Long thin papers run straight through their pin.
+
+Questions:
+- Is Half Turn free? Half Turn will be free. There are no ads, no in-app purchases and no subscription.
+- Does Half Turn work offline? Yes. Half Turn plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Half Turn on? Half Turn is not available to download yet.
+- Does Half Turn collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Half Turn has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Half Turn? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to finish the small boards first? No. All 180 boards are open from the start.
+- How does the hint work? It shows a square to think about, then the pin it belongs to, and on the next tap it lays the paper. When only one pin has room for the square, it says so. A square on the wrong paper is pointed out first. Hints are free.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Mine Sweep Table (Minesweeper)
 
@@ -1631,6 +1678,55 @@ Questions:
 - What does a kept note do? A kept note marks a square you want to keep white. It counts as unshaded, so it must still obey the no-repeat rule. A note does not count as a win.
 - How many boards are in Hitori Grove? 84 original boards, from 4×4 to 7×7, arranged in themed chapters of ten rounds. Each board unlocks the next once it is solved.
 - Does the game tell me when a rule is broken? Yes. A status line under the board names the first rule that is broken, such as two shaded squares sharing an edge. The board is complete when all the rules hold together.
+
+### Still House (Heyawake logic puzzle)
+
+URL: https://runlumi.app/games/still-house/
+Available: not available to download yet
+
+Still House is a free, offline version of the logic puzzle called Heyawake. A floor plan is cut into rooms, and you stand screens on squares: a room with a number holds exactly that many, two screens never stand side by side, the open floor stays in one piece, and no straight line of open floor passes through three rooms. The game draws every line that still breaks the last rule as a streak of wind. 180 boards, one answer each, no ads, no timer.
+
+How to play:
+1. Tap a square to stand a screen there. Tap it again to take it away.
+2. Stop every wind: a white streak shows open floor that runs in a straight line through three rooms.
+3. Give every numbered room exactly its number of screens.
+4. Keep the open floor in one piece. Two screens never stand side by side.
+
+What counts as wind? A straight line of open floor, along a row or a column, that passes through three rooms or more. A screen anywhere on it cuts it in two; each part is wind only if it still passes three rooms.
+
+Why will a screen not go down? A screen already stands beside that square. Screens may touch at corners, never along a side. The game says so.
+
+What do the lines across the floor mean? That part of the floor is shut in: screens have cut it off from the rest. Take one of them away.
+
+What about rooms without a number? They may hold any number of screens, also none. The other rules still apply to them.
+
+Is there really only one answer? Yes. Every board was searched completely by a program when it was made, and the game's tests search every board again.
+
+Features:
+- a room with a number holds exactly that many screens
+- two screens never stand side by side
+- the open floor stays in one piece
+- no straight line of open floor passes through three rooms
+- Cottages, Lodges, Farmhouses, Inns, Manors and Halls, thirty of each
+- every house has exactly one answer, checked by computer
+- all houses are open from the start
+
+Tips:
+- Start with rooms whose number leaves only one way to stand the screens, such as a 2 in a row of three squares.
+- A room with a 0 is all open floor, so wind through it has to be stopped in a room next door.
+- Squares beside a screen stay open. The game marks them with a faint dot.
+- Before standing a screen near the edge, check that it does not shut a corner in.
+
+Questions:
+- Is Still House free? Still House will be free. There are no ads, no in-app purchases and no subscription.
+- Does Still House work offline? Yes. Still House plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Still House on? Still House is not available to download yet.
+- Does Still House collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Still House has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Still House? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Do I have to finish the small boards first? No. All 180 boards are open from the start.
+- How does the hint work? It first frames a room or a line to look at, then rings the square and says why, and on the next tap it stands the screen. A screen in the wrong place is pointed out first. On harder boards it sometimes can only say that a screen belongs on a square. Hints are free.
+- Are there ads or purchases? No.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Kuromasu Windows (Kuromasu)
 
@@ -2800,6 +2896,44 @@ Questions:
 - Does it have 13x13 or 19x19 boards? No. Every game is on the 9x9 board.
 - Can two people play? Yes, on one phone, taking turns. There is no online play.
 - What are the small positions? There are 60 in six chapters. You are black and move first, and one first move works. After any other move the other side shows on the board how it answers, and you can take your move back.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
+### Queen & Cover (Carrom)
+
+URL: https://runlumi.app/games/queen-and-cover/
+Available: not available to download yet
+
+Queen & Cover is a free, offline carrom game. You play against one of three computer players, with somebody else on the same phone, or alone for the fewest strokes. Every stroke leaves its lines in the powder on the board, and you can take it back and try again. You set place, line and strength in peace and then tap a button. No ads, no strikers to buy, no clock and no account.
+
+How to play:
+1. Slide the striker along its line and touch the board where it should go.
+2. Set the strength and tap Shoot.
+3. Pocket an own piece and you play again. Who begins has the cream pieces, the other side the black ones.
+4. After your first piece you may pocket the red queen, but you have to cover her with one of your pieces in the same or the next stroke.
+5. Be the first to pocket your nine pieces, once the queen is covered.
+
+What happens when the striker falls into a pocket? The pieces you pocketed with it and one more come back to the middle, and your turn is over. If you have not pocketed any yet, you lose only the turn.
+
+What if I pocket a piece of the other side? It stays down and helps them. If you pocket nothing of your own with it, your turn is over.
+
+How is it scored? The winner gets one point for each piece the other side still has on the board, and three more for the queen if the winner covered her. A match is one board, 12 points or 25 points.
+
+Tips:
+- Take the queen while you still have several pieces to cover her.
+- Miss once, take it back and look at the old line before you turn the new one.
+- Most strokes need less strength than you think.
+
+Questions:
+- Is Queen & Cover free? Queen & Cover will be free. There are no ads, no in-app purchases and no subscription.
+- Does Queen & Cover work offline? Yes. Queen & Cover plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Queen & Cover on? Queen & Cover is not available to download yet.
+- Does Queen & Cover collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Queen & Cover has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Queen & Cover? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can two people play? Yes, on one phone. Pass it across; the board turns round for the other side. Online play is not in the game.
+- Is there an aiming line? Yes: long, short or none. It shows which piece the striker meets, also off one rail.
+- Do the computer players cheat? They use the same striker and the same board. Their aim strays by a fixed amount, more for Nilu, less for Tara.
+- Do I have to flick? No. You set the stroke and tap a button, so the same stroke can be repeated.
+- Are there ads or purchases? No.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
 ### Puffin Pier (Air hockey)

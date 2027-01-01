@@ -635,7 +635,7 @@ def main(argv: list[str]) -> int:
     print(f"  runway: {N} boards, {runway} minutes (estimate)", file=sys.stderr)
     text = render(levels)
     if "--write" in argv:
-        FACTORY.write_text(text)
+        FACTORY.write_text(text, encoding="utf-8")
         print(f"wrote {FACTORY}", file=sys.stderr)
     else:
         print(text)

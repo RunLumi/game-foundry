@@ -566,7 +566,7 @@ FRESH_ATTEMPT_LIMIT = 400000
 
 def shipped_fixtures() -> list[dict]:
     """Shipped boards, read from the FIXTURES list in level_factory.gd (one JSON object a line)."""
-    text = FACTORY.read_text()
+    text = FACTORY.read_text(encoding="utf-8")
     start = text.index("const FIXTURES: Array = [") + len("const FIXTURES: Array = [")
     end = text.index("\n]", start)
     boards = []
@@ -667,7 +667,7 @@ def fresh_main(argv):
         if canonical([tuple(g) for g in e["givens"]], [tuple(d) for d in e["dots"]]) in shipped_keys)
     if args.out is not None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(verified, indent=1) + "\n")
+        args.out.write_text(json.dumps(verified, indent=1) + "\n", encoding="utf-8")
         print("wrote %s" % args.out, file=sys.stderr)
 
     seconds = time.monotonic() - started
@@ -697,13 +697,13 @@ def main():
     print(f"total boards: {TARGET_COUNT}")
 
     if write:
-        text = FACTORY.read_text()
+        text = FACTORY.read_text(encoding="utf-8")
         new_text = re.sub(r"const COUNT: int = \d+", f"const COUNT: int = {TARGET_COUNT}", text)
         new_text = re.sub(FIXTURES_RE, lambda _: fixtures_block(entries) + "\n", new_text, count=1, flags=re.S)
         new_text = re.sub(r"^## Original 4x4 Latin/Kropki positive-dot variant, \w+ unique fixtures\.",
                           "## Original 4x4 Latin/Kropki positive-dot variant, one hundred twenty unique fixtures.",
                           new_text, count=1, flags=re.M)
-        FACTORY.write_text(new_text)
+        FACTORY.write_text(new_text, encoding="utf-8")
         print(f"wrote {FACTORY}")
 
 

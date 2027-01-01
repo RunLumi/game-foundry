@@ -627,10 +627,10 @@ def main():
         "solution": lv["solution"]}, separators=(",", ":")) for lv in levels)
     fixtures_line = "const FIXTURES: Array = [\n" + body + "\n]"
     if "--write" in sys.argv:
-        text = FACTORY.read_text()
+        text = FACTORY.read_text(encoding="utf-8")
         text = re.sub(r"^const COUNT: int = \d+", "const COUNT: int = %d" % TOTAL_LEVELS, text, flags=re.M)
         text = re.sub(r"^const FIXTURES: Array = \[\n.*?\n\]", lambda _m: fixtures_line, text, flags=re.M | re.S)
-        FACTORY.write_text(text)
+        FACTORY.write_text(text, encoding="utf-8")
         sys.stderr.write("wrote %s\n" % FACTORY)
     else:
         print(fixtures_line)

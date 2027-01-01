@@ -1337,6 +1337,30 @@
   "game.rooftop-two.blurb": {
    "en": "A free, offline game of Big Two for one person against three computer players.",
    "text": "एक व्यक्ति के लिए, कंप्यूटर के तीन खिलाड़ियों के ख़िलाफ़, बिग टू का मुफ़्त ऑफ़लाइन खेल।"
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "कैरम"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "कैरम का मुफ़्त ऑफ़लाइन खेल।"
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "गैलेक्सीज़ (Tentai Show) तर्क पहेली"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "गैलेक्सीज़, स्पाइरल गैलेक्सीज़ या Tentai Show नाम की तर्क पहेली का मुफ़्त, ऑफ़लाइन संस्करण।"
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Heyawake तर्क पहेली"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Heyawake नाम की तर्क पहेली का मुफ़्त, ऑफ़लाइन संस्करण।"
   }
  }
 }

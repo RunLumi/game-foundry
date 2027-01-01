@@ -22,9 +22,9 @@ def run(cmd, cwd=ROOT):
     return r.stdout
 
 def sync_preview():
-    P_HTML.write_text(HTML.read_text())
-    P_CSS.write_text(CSS.read_text())
-    P_JS.write_text(JS.read_text())
+    P_HTML.write_text(HTML.read_text(encoding="utf-8"), encoding="utf-8")
+    P_CSS.write_text(CSS.read_text(encoding="utf-8"), encoding="utf-8")
+    P_JS.write_text(JS.read_text(encoding="utf-8"), encoding="utf-8")
 
 def verify():
     run(f"npm test", cwd=SITE)
@@ -32,7 +32,7 @@ def verify():
 
 def commit_push(num, slug, msg):
     doc_path = DOCS / f"I{num:03d}-{slug}.md"
-    doc_path.write_text(msg)
+    doc_path.write_text(msg, encoding="utf-8")
     run(f'git add -A && git commit -m "feat(evergrove): I{num:03d} {msg.splitlines()[0]}"')
     run("git push origin main")
     print(f"✓ I{num:03d} done")
@@ -40,15 +40,15 @@ def commit_push(num, slug, msg):
 # ─────────────────────────── I112 ───────────────────────────
 def i112():
     """Animated breathing sun: the sun in the village SVG gently pulses, alive."""
-    html = HTML.read_text()
+    html = HTML.read_text(encoding="utf-8")
     # Replace static sun circles with animated version
     old = '<circle cx="482" cy="58" r="28" fill="#F7D69B"/>\n      <circle cx="482" cy="58" r="17" fill="#FCE6BB"/>'
     new = ('<circle cx="482" cy="58" r="28" fill="#F7D69B" class="sun-outer"/>'
            '\n      <circle cx="482" cy="58" r="17" fill="#FCE6BB" class="sun-inner"/>')
     html = html.replace(old, new)
-    HTML.write_text(html)
+    HTML.write_text(html, encoding="utf-8")
 
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I112: breathing sun animation */
     @media (prefers-reduced-motion: no-preference) {
@@ -60,7 +60,7 @@ def i112():
       }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(112, "breathing-sun",
@@ -69,7 +69,7 @@ def i112():
 # ─────────────────────────── I113 ───────────────────────────
 def i113():
     """Drift clouds: two slow-drifting cloud shapes cross the sky."""
-    html = HTML.read_text()
+    html = HTML.read_text(encoding="utf-8")
     old = '<rect width="600" height="280" fill="url(#sky-gradient)"/>'
     new = ('<rect width="600" height="280" fill="url(#sky-gradient)"/>'
            '\n      <g class="clouds" aria-hidden="true">'
@@ -79,9 +79,9 @@ def i113():
            '\n        <ellipse cx="438" cy="47" rx="18" ry="9" fill="white" opacity=".45" class="cloud cloud-b"/>'
            '\n      </g>')
     html = html.replace(old, new)
-    HTML.write_text(html)
+    HTML.write_text(html, encoding="utf-8")
 
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I113: drifting clouds */
     @media (prefers-reduced-motion: no-preference) {
@@ -97,7 +97,7 @@ def i113():
       }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(113, "drifting-clouds",
@@ -106,7 +106,7 @@ def i113():
 # ─────────────────────────── I114 ───────────────────────────
 def i114():
     """Firefly sparks after solve: tiny yellow lights appear in the garden on completion."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I114: firefly dots appear on solve */
     .firefly {
@@ -127,9 +127,9 @@ def i114():
       }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
 
-    js = JS.read_text()
+    js = JS.read_text(encoding="utf-8")
     # Add firefly spawner after revealWorld call. Find "revealWorld();" and append after it.
     old_line = "    revealWorld();"
     new_lines = old_line + "\n    spawnFireflies();"
@@ -153,7 +153,7 @@ def i114():
 """)
     # Insert before spawnSplash function
     js = js.replace("  function spawnSplash(", ff_fn + "  function spawnSplash(", 1)
-    JS.write_text(js)
+    JS.write_text(js, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(114, "firefly-sparks-on-solve",
@@ -162,7 +162,7 @@ def i114():
 # ─────────────────────────── I115 ───────────────────────────
 def i115():
     """Warmer tile paper texture: dry tiles gain a subtle linen crosshatch via CSS."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I115: linen crosshatch on dry tiles */
     .tile:not(.tile--wet) {
@@ -171,7 +171,7 @@ def i115():
         repeating-linear-gradient(-45deg, rgba(140,120,80,.04) 0px, rgba(140,120,80,.04) 1px, transparent 1px, transparent 6px);
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(115, "linen-tile-texture",
@@ -180,7 +180,7 @@ def i115():
 # ─────────────────────────── I116 ───────────────────────────
 def i116():
     """Water fill ripple ring: a ring ripples outward from the garden when stream connects."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I116: water-arrival ring ripple */
     .water-ring {
@@ -198,9 +198,9 @@ def i116():
       }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
 
-    js = JS.read_text()
+    js = JS.read_text(encoding="utf-8")
     ring_fn = textwrap.dedent("""
   function spawnWaterRing() {
     const world = node("world");
@@ -218,7 +218,7 @@ def i116():
     js = js.replace("  function spawnFireflies(", ring_fn + "  function spawnFireflies(", 1)
     old_line = "    spawnFireflies();"
     js = js.replace(old_line, old_line + "\n    spawnWaterRing();", 1)
-    JS.write_text(js)
+    JS.write_text(js, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(116, "water-arrival-rings",
@@ -227,7 +227,7 @@ def i116():
 # ─────────────────────────── I117 ───────────────────────────
 def i117():
     """Autumn color mode: when time-of-day is Oct/Nov, leaves turn orange."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I117: seasonal autumn palette overlay */
     body.season--autumn {
@@ -238,9 +238,9 @@ def i117():
     body.season--autumn .tile--wet { background: #d6e8e7; }
     body.season--autumn h1 em { color: #c46a28; }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
 
-    js = JS.read_text()
+    js = JS.read_text(encoding="utf-8")
     season_code = textwrap.dedent("""
   /* I117: apply seasonal class based on month */
   (function applySeasonalTheme() {
@@ -253,7 +253,7 @@ def i117():
         "\n}(window));",
         season_code + "\n}(window));"
     )
-    JS.write_text(js)
+    JS.write_text(js, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(117, "seasonal-autumn-palette",
@@ -262,7 +262,7 @@ def i117():
 # ─────────────────────────── I118 ───────────────────────────
 def i118():
     """Tile solve sparkle: when a tile reaches its solution rotation, a star sparkle appears."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I118: per-tile solve sparkle */
     .tile-sparkle {
@@ -284,9 +284,9 @@ def i118():
       }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
 
-    js = JS.read_text()
+    js = JS.read_text(encoding="utf-8")
     # After rotate, check if tile is now at solution rotation, spawn sparkle
     old_click = "      if (!model.rotate(i)) return;\n      button.classList.remove(\"tile--turned\");\n      void button.offsetWidth;\n      button.classList.add(\"tile--turned\"); spawnSplash(button);"
     new_click = ("      if (!model.rotate(i)) return;\n"
@@ -308,7 +308,7 @@ def i118():
   }
 """)
     js = js.replace("  function spawnWaterRing(", sparkle_fn + "  function spawnWaterRing(", 1)
-    JS.write_text(js)
+    JS.write_text(js, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(118, "per-tile-solve-sparkle",
@@ -317,7 +317,7 @@ def i118():
 # ─────────────────────────── I119 ───────────────────────────
 def i119():
     """Soft vignette frame: dark edges around the board to focus gaze inward."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I119: soft focus vignette on the puzzle panel */
     .puzzle-panel {
@@ -335,7 +335,7 @@ def i119():
     }
     .board { position: relative; }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(119, "puzzle-vignette-frame",
@@ -344,7 +344,7 @@ def i119():
 # ─────────────────────────── I120 ───────────────────────────
 def i120():
     """Stream glow trail: wet tiles gain a cyan glow halo."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I120: flowing-water glow on wet tiles */
     .tile--wet {
@@ -361,7 +361,7 @@ def i120():
       }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(120, "wet-tile-glow-halo",
@@ -370,7 +370,7 @@ def i120():
 # ─────────────────────────── I121 ───────────────────────────
 def i121():
     """Solve fanfare banner: a brief centered toast appears on the world scene."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I121: solve fanfare banner */
     .solve-banner {
@@ -400,9 +400,9 @@ def i121():
       }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
 
-    js = JS.read_text()
+    js = JS.read_text(encoding="utf-8")
     banner_fn = textwrap.dedent("""
   function showSolveBanner() {
     const b = document.createElement("div");
@@ -416,7 +416,7 @@ def i121():
     js = js.replace("  function spawnTileSparkle(", banner_fn + "  function spawnTileSparkle(", 1)
     old_line = "    spawnFireflies();\n    spawnWaterRing();"
     js = js.replace(old_line, old_line + "\n    showSolveBanner();", 1)
-    JS.write_text(js)
+    JS.write_text(js, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(121, "solve-fanfare-banner",
@@ -425,11 +425,11 @@ def i121():
 # ─────────────────────────── I122 ───────────────────────────
 def i122():
     """Moss-green focus rings: replace blue focus outlines with on-brand moss color."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     old_focus = "  outline: 3px solid #176995;"
     new_focus  = "  outline: 3px solid #3a7d5c;"
     css = css.replace(old_focus, new_focus)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(122, "moss-focus-rings",
@@ -438,7 +438,7 @@ def i122():
 # ─────────────────────────── I123 ───────────────────────────
 def i123():
     """Wider touch targets on mobile: board gap increases on small screens."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I123: larger board gaps on small phones for 40+ ergonomics */
     @media (max-width: 380px) {
@@ -450,7 +450,7 @@ def i123():
       .tile  { min-height: 80px; }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(123, "wider-touch-targets-board",
@@ -459,7 +459,7 @@ def i123():
 # ─────────────────────────── I124 ───────────────────────────
 def i124():
     """Organic board border-radius variation: each tile corner is slightly unique."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I124: organic per-tile border radii so the board looks hand-cut */
     .tile:nth-child(1) { border-radius: 18px 15px 17px 16px; }
@@ -472,7 +472,7 @@ def i124():
     .tile:nth-child(8) { border-radius: 16px 15px 17px 18px; }
     .tile:nth-child(9) { border-radius: 15px 17px 16px 18px; }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(124, "organic-tile-radii",
@@ -481,7 +481,7 @@ def i124():
 # ─────────────────────────── I125 ───────────────────────────
 def i125():
     """World caption gentle reveal: caption fades in with a slight upward drift on scroll into view."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I125: world caption fades up on scroll into view */
     .world-caption {
@@ -497,9 +497,9 @@ def i125():
       .world-caption { opacity: 1; transform: none; transition: none; }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
 
-    js = JS.read_text()
+    js = JS.read_text(encoding="utf-8")
     observe_code = textwrap.dedent("""
   /* I125: IntersectionObserver reveals the world caption */
   (function observeCaption() {
@@ -517,7 +517,7 @@ def i125():
         "\n}(window));",
         observe_code + "\n}(window));"
     )
-    JS.write_text(js)
+    JS.write_text(js, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(125, "world-caption-scroll-reveal",
@@ -526,14 +526,14 @@ def i125():
 # ─────────────────────────── I126 ───────────────────────────
 def i126():
     """Pipe channel weight: thicker stroke on straight pipes (I-tiles) for visual hierarchy."""
-    js = JS.read_text()
+    js = JS.read_text(encoding="utf-8")
     # Update tileIcon to use thicker stroke for I-type tiles
     old_svg = ("'<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\">' +\n"
                "      '<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"18\" stroke-linecap=\"round\">' +")
     new_svg = ("'<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\">' +\n"
                "      '<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"' + (FIXTURE.layout[i] === 'I' ? '20' : '17') + '\" stroke-linecap=\"round\">' +")
     js = js.replace(old_svg, new_svg, 1)
-    JS.write_text(js)
+    JS.write_text(js, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(126, "pipe-channel-weight-hierarchy",
@@ -542,7 +542,7 @@ def i126():
 # ─────────────────────────── I127 ───────────────────────────
 def i127():
     """Choice panel icon size boost: choice icons grow to 32px for legibility."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I127: larger choice icons for 40+ legibility */
     .choice-button > span:first-child {
@@ -555,7 +555,7 @@ def i127():
       gap: 6px;
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(127, "choice-icon-size-boost",
@@ -564,7 +564,7 @@ def i127():
 # ─────────────────────────── I128 ───────────────────────────
 def i128():
     """Masthead sticky on scroll: the brand header stays pinned on tablet and up."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I128: sticky masthead on tablet+ */
     @media (min-width: 480px) {
@@ -581,7 +581,7 @@ def i128():
       }
     }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(128, "sticky-masthead-tablet",
@@ -590,7 +590,7 @@ def i128():
 # ─────────────────────────── I129 ───────────────────────────
 def i129():
     """Leafy divider between world and choices: a subtle botanical separator SVG."""
-    html = HTML.read_text()
+    html = HTML.read_text(encoding="utf-8")
     divider = textwrap.dedent("""
   <div class="botanical-divider" aria-hidden="true">
     <svg viewBox="0 0 320 24" class="divider-svg">
@@ -603,15 +603,15 @@ def i129():
 """)
     old = '\n  <section id="choices"'
     html = html.replace(old, "\n" + divider + "\n  <section id=\"choices\"", 1)
-    HTML.write_text(html)
+    HTML.write_text(html, encoding="utf-8")
 
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I129: botanical divider */
     .botanical-divider { text-align: center; margin: 20px 0 10px; opacity: .7; }
     .divider-svg { width: 100%; max-width: 320px; height: 24px; }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(129, "botanical-divider",
@@ -620,7 +620,7 @@ def i129():
 # ─────────────────────────── I130 ───────────────────────────
 def i130():
     """Memory card warm tint: the memory panel gets a warmer background wash."""
-    css = CSS.read_text()
+    css = CSS.read_text(encoding="utf-8")
     css += textwrap.dedent("""
     /* I130: memory panel warm parchment tint */
     .memory-panel {
@@ -635,7 +635,7 @@ def i130():
     #memory-text  { color: #4a3e28; line-height: 1.65; }
     .memory-footnote { color: #7a6a44; font-size: .82rem; border-top: 1px solid #d8c99a; padding-top: 12px; margin-top: 16px; }
     """)
-    CSS.write_text(css)
+    CSS.write_text(css, encoding="utf-8")
     sync_preview()
     verify()
     commit_push(130, "memory-panel-parchment-tint",
