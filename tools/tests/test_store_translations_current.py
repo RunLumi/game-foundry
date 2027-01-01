@@ -25,7 +25,6 @@ OLDER: dict[str, set[str] | None] = {
     "ledger-math": None,
     "loop-lantern": {"zu"},
     "mine-sweep-table": {"be"},
-    "number-pyramid": {"en"},
     "nurikabe-bay": {"zu"},
     "pinochle-parlor": {"fa"},
     "pipe-garden": {"zu"},
