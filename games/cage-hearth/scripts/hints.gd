@@ -1,104 +1,69 @@
 extends RefCounted
-## Pure hint logic for Cage Hearth (contract in hint_log.gd).
-## A digit that differs from the solution comes first. Otherwise the empty square
-## with the fewest digits still allowed by its row, its column and its cage's clue
-## (a single-square cage wins a tie). Its cage is named in the nudge.
+## Puts the line of thought of logic.gd into words, one sentence for each step.
 
+const I18n = preload("res://scripts/i18n.gd")
 const Rules = preload("res://scripts/rules.gd")
+const Logic = preload("res://scripts/logic.gd")
+const REASONS := {
+	"mistake": "This number does not belong here. Press again to take it out.",
+	"given": "A cage of one square: its number is the clue.",
+	"basic": "Its row and column already have every other number.",
+	"single": "Only one number is left for this square.",
+	"line_row": "In this row only one square can still take %d.",
+	"line_column": "In this column only one square can still take %d.",
+	"clue_never": "With the clue %s, this square can never be %s.",
+	"clue_now": "With the numbers around it, the clue %s leaves no room for %s here.",
+	"lock_row": "This cage needs %d in this row. No other square of the row can have it.",
+	"lock_column": "This cage needs %d in this column. No other square of the column can have it.",
+	"group_row": "These squares share %s. No other square of the row can have them.",
+	"group_column": "These squares share %s. No other square of the column can have them.",
+}
 
 
-@warning_ignore("integer_division")
-static func next_hint(level: Dictionary, entries: Array, solution: Array) -> Dictionary:
-    for i in range(solution.size()):
-        var placed: int = int(entries[i])
-        if placed != 0 and placed != int(solution[i]):
-            return {"kind": "mistake", "cells": [i], "area": [i],
-                "text": _t("The %d here does not fit the solution. Tap the square and choose another number.") % placed}
-    var best_cell := -1
-    var best_options: Array = []
-    var best_empty := 1 << 30
-    for cell in range(entries.size()):
-        if int(entries[cell]) != 0:
-            continue
-        var options: Array = _options(level, entries, cell)
-        var cell_cage: Dictionary = _cage_of(level, cell)
-        var empty: int = _empty_in(cell_cage, entries)
-        if best_cell < 0 or options.size() < best_options.size() \
-                or (options.size() == best_options.size() and empty < best_empty):
-            best_cell = cell
-            best_options = options
-            best_empty = empty
-    if best_cell < 0:
-        return {"kind": "none", "cells": [], "area": [], "text": _t("Every square is in place.")}
-    var cage: Dictionary = _cage_of(level, best_cell)
-    var cage_cells: Array = []
-    for id in cage["cells"]:
-        cage_cells.append(int(id))
-    var anchor: int = 16
-    for id in cage_cells:
-        anchor = mini(anchor, id)
-    var label := "%d%s" % [int(cage["target"]), str(cage["op"])]
-    var count_text := _t("only one number still fits") if best_options.size() == 1 \
-        else _t("%d numbers still fit") % best_options.size()
-    var value: int = int(solution[best_cell])
-    return {"kind": "reveal", "cells": [best_cell], "value": value, "area": cage_cells,
-        "text": _t("Look at the cage marked %s in the %s: %s. Tap Hint again to see it.") % [
-            label, _where(anchor), count_text],
-        "reveal_text": _t("Row %d, column %d is %d.") % [best_cell / 4 + 1, best_cell % 4 + 1, value]}
+## What to say and show, first thought first: [{"text", "cells", "area"}, ...]. The last one also has
+## "cell" and "value": the number that goes down. [] when the board is done.
+static func thoughts(level: Dictionary, entries: Array, solution: Array) -> Array:
+	for cell in entries.size():
+		if int(entries[cell]) > 0 and int(entries[cell]) != int(solution[cell]):
+			return [{"text": I18n.t(REASONS["mistake"]), "cells": [cell], "area": [], "cell": cell, "value": 0}]
+	var steps := Logic.explain(level, entries)
+	var out: Array = []
+	for step in steps:
+		var cells: Array = [step["cell"]] if step.has("cell") else step["cuts"].map(func(cut: Array) -> int: return cut[0])
+		var thought := {"text": _say(level, step, steps.size()), "cells": cells,
+			"area": step["area"].filter(func(c: int) -> bool: return not cells.has(c))}
+		if step.has("cell"):
+			thought["cell"] = step["cell"]
+			thought["value"] = step["value"]
+		out.append(thought)
+	return out
 
 
-## Digits 1-4 that keep the board free of conflicts and leave the cell's cage completable.
-static func _options(level: Dictionary, entries: Array, cell: int) -> Array:
-    var out: Array = []
-    var cage: Dictionary = _cage_of(level, cell)
-    for digit in range(1, 5):
-        var trial: Array = entries.duplicate()
-        trial[cell] = digit
-        if Rules.has_conflict(level, trial):
-            continue
-        var empties: Array = []
-        for id in cage["cells"]:
-            if int(trial[int(id)]) == 0:
-                empties.append(int(id))
-        if _cage_can_finish(cage, trial, empties, 0):
-            out.append(digit)
-    return out
+static func _say(level: Dictionary, step: Dictionary, steps: int) -> String:
+	var way := "row" if int(step["line"]) < int(level["size"]) else "column"
+	match step["kind"]:
+		"given":
+			return I18n.t(REASONS["given"])
+		"single":
+			return I18n.t(REASONS["basic" if steps == 1 else "single"])
+		"line":
+			return I18n.t(REASONS["line_" + way]) % step["value"]
+		"lock":
+			return I18n.t(REASONS["lock_" + way]) % step["digit"]
+		"group":
+			return I18n.t(REASONS["group_" + way]) % list(step["mask"])
+	var cage: Dictionary = level["cages"][step["cage"]]
+	return I18n.t(REASONS["clue_never" if _never(level, cage, step["cuts"]) else "clue_now"]) % [I18n.clue(Rules.label(cage)), list(step["cuts"][0][1])]
 
 
-## True when the cage's empty squares can take values that satisfy its clue.
-static func _cage_can_finish(cage: Dictionary, entries: Array, empties: Array, at: int) -> bool:
-    if at == empties.size():
-        return Rules.cage_done(cage, entries)
-    for digit in range(1, 5):
-        var trial: Array = entries.duplicate()
-        trial[int(empties[at])] = digit
-        if _cage_can_finish(cage, trial, empties, at + 1):
-            return true
-    return false
+static func list(mask: int) -> String:
+	return ", ".join(Logic.digits(mask).map(func(d: int) -> String: return str(d)))
 
 
-static func _cage_of(level: Dictionary, cell: int) -> Dictionary:
-    for cage in level["cages"]:
-        if cage["cells"].has(cell):
-            return cage
-    return {}
-
-
-static func _empty_in(cage: Dictionary, entries: Array) -> int:
-    var count := 0
-    for id in cage["cells"]:
-        if int(entries[int(id)]) == 0:
-            count += 1
-    return count
-
-
-## Position words for a square, e.g. "top left" for the first row and column.
-@warning_ignore("integer_division")
-static func _where(cell: int) -> String:
-    var vertical := _t("top") if cell / 4 < 2 else _t("bottom")
-    var horizontal := _t("left") if cell % 4 < 2 else _t("right")
-    return "%s %s" % [vertical, horizontal]
-
-
-static func _t(text: String) -> String:
-    return str(TranslationServer.translate(text))
+## Whether the clue alone rules these numbers out, whatever stands around the cage.
+static func _never(level: Dictionary, cage: Dictionary, cuts: Array) -> bool:
+	for fill in Logic.fills(cage, int(level["size"])):
+		for cut in cuts:
+			if int(cut[1]) & (1 << (int(fill[cage["cells"].find(cut[0])]) - 1)):
+				return false
+	return true

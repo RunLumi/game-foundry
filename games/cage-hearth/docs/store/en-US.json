@@ -2,30 +2,33 @@
   "schema_version": 1,
   "game_slug": "cage-hearth",
   "source_commit": "5dc8efa8",
-  "source_note": "Listing master drafted from the current build's README, design notes and scripts; describes only implemented behavior.",
+  "source_note": "Listing master for 1.1.0, written from the build of run 20270101-0449.",
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Cage Hearth",
-    "subtitle": "Arithmetic cage puzzles",
-    "description": "Fill a 4×4 grid with 1 to 4 so that no digit repeats in any row or column. Each coloured cage shows a target built from a sum, product, difference, quotient or single value, and the digits inside must reach it.\n\nTap a cell, then enter a digit on the large keypad. Erase clears a cell.\n\n130 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "kenken,calcudoku,cages,arithmetic,math,latin square,number,puzzle,logic",
-    "support_url": "https://runlumi.app/games/cage-hearth/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/"
-  },
-  "google_play": {
-    "title": "Cage Hearth",
-    "short_description": "Fill a 4×4 grid so every cage reaches its arithmetic target.",
-    "full_description": "Fill a 4×4 grid with 1 to 4 so that no digit repeats in any row or column. Each coloured cage shows a target built from a sum, product, difference, quotient or single value, and the digits inside must reach it.\n\nTap a cell, then enter a digit on the large keypad. Erase clears a cell.\n\n130 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "name": "Cage Hearth: Calcudoku",
+    "subtitle": "Math Cage Puzzles, No Ads",
+    "description": "Calcudoku, the number puzzle with sums in its cages, on the tiles of an old stove. Fill the grid so that no number repeats in a row or a column and the numbers in every cage make its clue: 12× is 3 and 4, or 2 and 6. A cage that is right is fired like clay and shines in its glaze.\n\nNEVER GUESS\n• 480 boards in four books: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7\n• Every board has one solution, and reasoning alone finds it\n• Every board is open from the start. Go straight to Expert if you like\n\nHINTS THAT EXPLAIN\n• The light bulb shows where to look and says why, one thought at a time. You decide how much you want to hear\n• The \"?\" sheet keeps the whole line of thought\n\nTOOLS FOR THINKING\n• Pencil notes that tidy themselves when you set a number\n• Tap a cage and read which number sets can fill it. Switch this off if you prefer to work it out\n• Undo takes back every change, even a restart\n\nA BOARD FOR EVERY DAY\n• 5×5 on Monday and Tuesday, 6×6 in midweek, 7×7 at the weekend\n\nEASY ON THE EYES\n• Large numbers and keys, Larger text, High contrast, Reduce motion, and switches for sound and vibration\n• Finished cages have a pattern as well as a color\n\nNo timer, no lives, no coins, nothing to buy.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "mathdoku,sudoku,offline,logic,number,killer,latin square,arithmetic,brain,daily,large print,seniors",
     "support_url": "https://runlumi.app/games/cage-hearth/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
+    "promotional_text": "480 calcudoku boards from 4×4 to 7×7, all open and none needs a guess. Hints explain their reasons. No timer, no ads, nothing to buy.",
+    "release_notes": "• 350 new boards: 5×5, 6×6 and 7×7. No board needs a guess.\n• Hints now give their reasons, one thought at a time.\n• Pencil notes, and the number sets that can fill a cage.\n• New look: finished cages are fired and glazed.\n• Every board is open, and there is a new board every day. Your progress is kept.\n• 75 languages."
+  },
+  "google_play": {
+    "title": "Cage Hearth: Calcudoku",
+    "short_description": "Calcudoku: 480 number puzzles up to 7×7. No guessing, no ads, plays offline.",
+    "full_description": "Calcudoku, the number puzzle with sums in its cages, on the tiles of an old stove. Fill the grid so that no number repeats in a row or a column and the numbers in every cage make its clue: 12× is 3 and 4, or 2 and 6. A cage that is right is fired like clay and shines in its glaze.\n\nNEVER GUESS\n• 480 boards in four books: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7\n• Every board has one solution, and reasoning alone finds it\n• Every board is open from the start. Go straight to Expert if you like\n\nHINTS THAT EXPLAIN\n• The light bulb shows where to look and says why, one thought at a time. You decide how much you want to hear\n• The \"?\" sheet keeps the whole line of thought\n\nTOOLS FOR THINKING\n• Pencil notes that tidy themselves when you set a number\n• Tap a cage and read which number sets can fill it. Switch this off if you prefer to work it out\n• Undo takes back every change, even a restart\n\nA BOARD FOR EVERY DAY\n• 5×5 on Monday and Tuesday, 6×6 in midweek, 7×7 at the weekend\n\nEASY ON THE EYES\n• Large numbers and keys, Larger text, High contrast, Reduce motion, and switches for sound and vibration\n• Finished cages have a pattern as well as a color\n\nNo timer, no lives, no coins, nothing to buy.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "support_url": "https://runlumi.app/games/cage-hearth/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "support_email": "hi@mosselora.com",
+    "release_notes": "• 350 new boards: 5×5, 6×6 and 7×7. No board needs a guess.\n• Hints now give their reasons, one thought at a time.\n• Pencil notes, and the number sets that can fill a cage.\n• New look: finished cages are fired and glazed.\n• Every board is open, and there is a new board every day. Your progress is kept.\n• 75 languages."
   },
   "release_decisions": {
     "bundle_id": "com.streamentry.cagehearth",
     "package_id": "com.streamentry.cagehearth",
-    "version_name": "1.0.1",
-    "version_code": 8,
+    "version_name": "1.1.0",
+    "version_code": 10,
     "price": "free",
     "territories": "all available",
     "age_rating": "4+ / Everyone (no objectionable content) — owner to confirm",
