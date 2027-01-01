@@ -40,9 +40,9 @@ Everything on the screen is drawn by code: the land, hedges, lane, milestones an
 
 ## Not verified
 - Players: nobody has played it. How hard the later parishes feel, and whether a drag on a 7 by 8 map is comfortable for a thumb: unknown. The smallest square measured by `tests/test_fit.gd` is 44.4 pt on a phone 320 points wide.
-- Phone, tablet or simulator: not run on any. Touch was simulated with mouse events. iOS and Android builds: none. VoiceOver and TalkBack: not tried; the spoken names are tested as text only.
+- Phone, tablet or simulator: not run on any. Touch was simulated with mouse events. The signed iOS and Android packages were built but never run. VoiceOver and TalkBack: not tried; the spoken names are tested as text only.
 - Languages: the 35 translations are machine drafts that no native speaker has read.
-- App Store and Google Play: no record, no signed build, nothing submitted. Store pictures and banners: missing.
+- App Store: in review since 2027-01-02, not live. Google Play: not started, signed bundle ready. Current state: `publishing_status.json`.
 - Return reminders: written and tested, not shipped (no native notification bridge in this build); the lines have not been read by a person.
-- Usage statistics: the kit is wired and its switch and privacy link are in the menu; a build without `telemetry.cfg` sends nothing, and none has been made with it.
+- Usage statistics: the kit is wired and its switch and privacy link are on the settings sheet; the store packages have the configuration, a build without `telemetry.cfg` sends nothing. The switch has not been seen on a device.
 - Search volume for "loop logic puzzle" and "country road puzzle": unknown.

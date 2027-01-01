@@ -74,3 +74,10 @@ The owner decides on distinctness: this game and Goodnight Row, one of them, or 
 **Still open, and not a gate under the rule of 2026-12-25:** not shown to be better than the strongest loop puzzle (Conceptis has far more and larger boards). For the Country Road rules themselves no rival was found.
 
 **Learned.** A drawing that skips work when nothing moved must compare everything it depends on, also a setting. Headless tests have no notch: a test has to make one.
+
+**Signed and submitted.** Packages from `ef633c45e` (CI 8 of 8 on that commit; 19 of 19 game test files; tool tests pass): IPA SHA-256 `a2fe137e9cf7c563f6e0850369db9e229325f1dc7409f4b67c7facb4efec00ea`, AAB `dbef6d79bfa4d488625b359201acfb1fae8b96210f8e3b8581aff3c339b6158b`. Read from the IPA: bundle ID, 1.0.0 (1), distribution signature, privacy manifest with the three statistics types, no tracking.
+- **App Store:** record 6855219764 created, 38 locales (no Vietnamese), 8 pictures, both banners (the real map Mill Bottom 11, painted; `store/assets/every-field-once/app-store-banners/README.md`), looked at in Apple's Preview on iPhone: search in light, product page in light and dark; landscape is not offered there. App Privacy published and read back. Submitted on 2027-01-02 at 02:57, submission `f90f7f79`, read back WAITING_FOR_REVIEW, automatic release, 174 countries (not mainland China). **Not live.**
+- The review note names the usage statistics. The support link is https://runlumi.app/games/about/ in all languages, because the game's own page answers 404 until the merge.
+- **Google Play:** not tried; older finished games come first. Signed bundle ready.
+
+**Not verified:** any phone, tablet or simulator, the signed builds running, whether a finger can draw the road comfortably on the 7 by 8 map, sound and haptics, VoiceOver and TalkBack, airplane mode, players, rivals in play, native review of 35 languages, the name on Google Play and in a trademark register, iPad preview, `qa_checks.py`, `check_discovery.py --release`.

@@ -19,7 +19,8 @@
    "purpose": "Every Field Once is an original offline logic puzzle with the Country Road rules. A board is a grid cut into fields by hedges; the player draws one closed road that enters and leaves every field exactly once, passes through as many squares of a field as its number says, and never leaves two squares empty on both sides of a hedge. There are 180 boards in six parishes.",
    "setup": "no account, login, sample file or configuration. Every board is open from the start. The parish name and board number at the lower left open the map of all boards; the ? at the top right opens the rules, and its third tab the settings.",
    "material": "the 180 boards are made by our own program (tools/make_fields.py); the fonts are SIL OFL; the short interface sounds are the shared kit's."
-  }
+  },
+  "review_notes": "Every Field Once is an original offline logic puzzle with the Country Road rules. No sign-in, ads or purchases. Drag from square to square to draw one closed road that enters and leaves every field once; tap a laid stretch to lift it. The signpost button gives a hint with its reason: press it again and it lays the stretch, so any map can be finished that way. \"?\" at the top right opens the rules; its third tab is Settings. The name of the map at the lower left opens all 180 maps, all unlocked.\n\nThe game plays fully offline. It sends anonymous usage statistics (app opens, play time, coarse gameplay events, a random install ID; our server keeps the country of a request) to our own server, used only for analytics, not linked to the user and not used for tracking. They can be switched off in Settings (\"Share anonymous usage statistics\").\n\nAll 180 maps were made with our own program; each has exactly one answer. Map art, icon and screens were made for this game."
  },
  "google_play": {
   "title": "Every Field Once: Road Puzzle",

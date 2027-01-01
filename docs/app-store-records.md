@@ -48,6 +48,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `empty-boat`             | Empty Boat: River Run          | `com.streamentry.emptyboat`          | 6842235613 | `empty-boat`                     |
 | `euchre-table`           | Euchre Table: Offline          | `com.streamentry.euchretable`        | 6846702721 | `euchre-table`                   |
 | `evergrove`              | Mosselora                      | `com.streamentry.evergrove`          | 6838015597 | `GF-EVERGROVE-IOS-20261122`      |
+| `every-field-once` | Every Field Once: Road Puzzle | `com.streamentry.everyfieldonce` | 6855219764 | `every-field-once` |
 | `farkle-table`           | Farkle Table                   | `com.streamentry.farkletable`        | 6841286740 | `farkle-table`                   |
 | `four-in-a-row-table`    | Four in a Row Table: Offline   | `com.streamentry.fourinarowtable`    | 6846748381 | `four-in-a-row-table`            |
 | `freecell-table`         | FreeCell Table: No Ads         | `com.streamentry.freecelltable`      | 6846711531 | `freecell-table`                 |
