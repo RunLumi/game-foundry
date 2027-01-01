@@ -17,7 +17,6 @@ const GAME := "Sliding Tiles"
 const VERSION := 2
 const MAX_TEXT := 3000000  # all 540 boards begun stay far below it
 const MOST_BACK := 400
-const LEFT_BACK := 100      # steps back that a board keeps when another one is opened
 const MANY := 99999999
 const FACES := ["numbers", "picture", "both"]
 const OLD_COUNT := 180
@@ -362,17 +361,14 @@ static func with_board(state: Dictionary, index: int, part: Dictionary) -> Dicti
 	return state.merged({"boards": boards}, true)
 
 
-## The state when the open board is left for another: a finished board is put away, a begun one
-## keeps its last steps back. This keeps the file small.
+## The state when the open board is left for another: a finished board is put away. A begun one keeps
+## its tiles and all its steps back.
 static func leave(state: Dictionary, index: int) -> Dictionary:
-	var boards: Dictionary = state["boards"].duplicate()
-	var kept: Dictionary = boards.get(str(index), {})
-	if kept.is_empty():
+	var kept: Dictionary = state["boards"].get(str(index), {})
+	if kept.is_empty() or not Rules.complete(kept["entries"], Trays.make(index)["goal"]):
 		return state
-	if Rules.complete(kept["entries"], Trays.make(index)["goal"]):
-		boards.erase(str(index))
-	else:
-		boards[str(index)] = kept.merged({"back": kept["back"].slice(maxi(0, kept["back"].size() - LEFT_BACK))}, true)
+	var boards: Dictionary = state["boards"].duplicate()
+	boards.erase(str(index))
 	return state.merged({"boards": boards}, true)
 
 

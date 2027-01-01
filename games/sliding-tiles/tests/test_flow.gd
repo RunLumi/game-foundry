@@ -86,6 +86,7 @@ func _second_press(g: Node) -> void:
 	await place(g, start)
 	var first: int = legal_cells(g)[0]
 	await touch(g, center(g, first), center(g, first), 0)
+	expect(g.board._slide != null and g.board._slide.is_running(), "the first slide is still running when the second press comes")
 	var second := -1
 	for cell in legal_cells(g):
 		if cell != g.part["back"][-1]:

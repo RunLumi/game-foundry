@@ -82,6 +82,11 @@ func _check_scene(label: String) -> void:
 	root.add_child(scene)
 	for i in range(6):
 		await process_frame
+	# The scene takes the language from the save, which resets the locale; the page is built again in "zz".
+	TranslationServer.set_locale("zz")
+	scene.relocalize()
+	for i in range(6):
+		await process_frame
 	var exempt: Array = []
 	if scene.has_method("localization_exempt"):
 		exempt = scene.call("localization_exempt")

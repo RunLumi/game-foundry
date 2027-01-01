@@ -35,7 +35,7 @@ Ratios: `tests/test_colours.gd`.
 | Token | Hex | Use |
 | --- | --- | --- |
 | `WALL`, `WALL_LOW` | `#EBC9B8`, `#DFB5A1` | old pink plaster |
-| `BENCH`, `KEY` | `#0F4650`, `#1D5D68` | workbench and tools |
+| `BENCH`, `KEY` | `#0F4650`, `#1B5863` | workbench and tools |
 | `WALNUT`, `WELL` | `#5A3524`, `#22110B` | tray, its floor |
 | `INK`, `MUTED` | `#2B1310`, `#5E342B` | text |
 | `BRASS` | `#F2C14E` | pin, corners, Next |

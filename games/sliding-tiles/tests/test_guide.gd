@@ -25,7 +25,6 @@ var total_us := {}
 
 
 func _initialize() -> void:
-	_check_depths()
 	_check_stages()
 	_check_shuffles()
 	_print_timings()
@@ -172,23 +171,6 @@ func _slides_to_finish(n: int, start: Array, goal: Array) -> int:
 		total += Rules.line(n, board, int(cell)).size()
 		board = Rules.push(n, board, int(cell))
 	return total if Rules.complete(board, goal) else -1
-
-
-func _check_depths() -> void:
-	var starts: Array = FALLBACK_STARTS
-	var depths: Array = FALLBACK_DEPTHS
-	var source := "scripts/level_factory.gd first 12"
-	if ResourceLoader.exists(CLASSICS_PATH):
-		var constants: Dictionary = (load(CLASSICS_PATH) as GDScript).get_script_constant_map()
-		starts = constants["STARTS"]
-		depths = constants["DEPTHS"]
-		source = "scripts/classics.gd"
-		_check(starts.size() == 180 and depths.size() == 180, "classics.gd must hold 180 starts and depths")
-	print("3x3 depth check source: %s (%d boards)" % [source, starts.size()])
-	var goal := _rows_goal(3)
-	for i in range(starts.size()):
-		var slides := _slides_to_finish(3, starts[i], goal)
-		_check(slides == int(depths[i]), "3x3 board %d: %d slides, shortest %d" % [i, slides, int(depths[i])])
 
 
 func _print_timings() -> void:

@@ -139,3 +139,24 @@ func gap_and_neighbor(g: Node) -> Array:
 		if cell >= 0 and cell < n * n and not Rules.line(n, g.part["entries"], cell).is_empty():
 			return [gap, cell]
 	return []
+
+
+## Solves the open board with the guide's pushes, tapped one by one as a player would.
+func solve_by_route(g: Node) -> void:
+	var guard := 0
+	while not g.is_solved() and guard < 300:
+		guard += 1
+		var route: Dictionary = Guide.route(g.tray["n"], g.part["entries"], g.tray["goal"])
+		for cell in route["pushes"]:
+			tap(g, cell)
+
+
+## `count` slides to random legal cells, none of them undoing the slide before.
+func random_pushes(g: Node, count: int, rng: RandomNumberGenerator) -> void:
+	for i in count:
+		var options := legal_cells(g)
+		if not g.part["back"].is_empty():
+			options.erase(g.part["back"][-1])
+		if options.is_empty() or g.is_solved():
+			return
+		tap(g, options[rng.randi_range(0, options.size() - 1)])

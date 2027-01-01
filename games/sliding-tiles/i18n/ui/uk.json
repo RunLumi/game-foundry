@@ -87,7 +87,7 @@
  "The tiles show a picture and their numbers.": "На плитках картинка й цифри.",
  "The tiles show numbers.": "На плитках цифри.",
  "Tap a tile beside the gap, or pull it in.": "Торкніться плитки біля порожнього місця чи потягніть.",
- "A whole line moves too: tap a tile further off, in line with the gap.": "Рухається й увесь ряд: торкніться дальньої плитки в лінії з порожнім місцем.",
+ "A whole line moves too: tap a tile further off, in line with the gap.": "Рухається й увесь ряд: торкніться дальшої плитки в ньому.",
  "A brass pin means: this tile is home.": "Латунний цвяшок означає: плитка на місці.",
  "This is the shortest way from here. Pushes left: %d": "Це найкоротший шлях звідси. Лишилося ходів: %d",
  "%d and %d go in together. Pushes left: %d": "%d і %d стають разом. Лишилося ходів: %d",
