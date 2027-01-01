@@ -55,7 +55,7 @@
   "sources": [
     {
       "claim": "130 original boards: 60 at 5x5 (boards 1-60), 70 at 6x6 (61-130)",
-      "file": "games/nonogram-canvas/scripts/level_factory.gd"
+      "file": "games/nonogram-canvas/scripts/boards.gd"
     },
     {
       "claim": "130 boards, 5x5 and 6x6, no timer, no ads, offline, Undo and Restart, Tap setting, Why sentence, Hint, My pictures",
@@ -71,7 +71,7 @@
     },
     {
       "claim": "chapters of ten boards",
-      "file": "games/nonogram-canvas/scripts/chapters.gd"
+      "file": "games/nonogram-canvas/scripts/boards.gd"
     },
     {
       "claim": "Hint first press shows the line, second press fills one square; mistakes first; Why sentence",
@@ -87,7 +87,7 @@
     },
     {
       "claim": "tap cycle: unknown, filled, crossed empty; Fill and Cross tap modes",
-      "file": "games/nonogram-canvas/scripts/tap_mode.gd"
+      "file": "games/nonogram-canvas/scripts/rules.gd"
     },
     {
       "claim": "Today's board is the same for everyone on a local date and never unlocks or skips the journey",

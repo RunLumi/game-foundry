@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "category": "logic-puzzles",
+  "game_type": "Nonogram",
+  "also_called": [
+    "Hanjie",
+    "Picture cross",
+    "Griddlers"
+  ],
+  "seo_title": "Nonogram Offline, Picture Cross, No Ads | Nonogram Canvas",
+  "meta_description": "Nonogram Canvas is a free nonogram game with 358 pictures, six large murals and a new tile every day. No ads, no timer, and hints that say why.",
+  "answer": "Nonogram Canvas is a free nonogram (picture cross) game that plays fully offline, with no ads, no timer and no account. You paint squares by the numbers beside each row and column. When they are right, the real colors run in and the picture hangs in its frame. It has 358 pictures from 5×5 to 15×15, six of them large murals painted in twelve panels each, and a new painted tile every day.",
+  "how_to_play": [
+    "Each row and each column has numbers. A number says how many squares side by side to paint. Two numbers are two stretches, with at least one empty square between them.",
+    "Draw along a row or column to paint several squares at once. Begin on a painted square to take paint away.",
+    "The crossed square is a tool for notes: it marks squares that stay empty. You never have to use it.",
+    "Stuck? The light bulb frames a row or column, shows the squares and says why they are certain. Press it again and it makes the step."
+  ],
+  "rules_notes": [
+    {
+      "heading": "Does every picture have one answer?",
+      "text": "Yes. All 358 pictures and all daily tiles are solved by looking at one row or column at a time, so you never have to guess."
+    },
+    {
+      "heading": "Why do the colors come at the end?",
+      "text": "You paint in a single color first. It is the underpainting. When all numbers are right, every square gets its real color, also some that stayed empty while you were solving."
+    },
+    {
+      "heading": "What is a mural?",
+      "text": "A large painting of 30×40 squares, cut into twelve boards of 10×10. Each board you finish fills its place in the mural."
+    }
+  ],
+  "tips": [
+    "Start with lines whose numbers nearly fill them. In a row of 10, an 8 always covers the six squares in the middle.",
+    "A row whose numbers and gaps add up to its length fits in only one way. Paint it at once.",
+    "Mark squares that no number can reach. What is left is often small enough for the next number.",
+    "On a small phone, use close-up for the large canvases. Pull the small picture in the corner to look at another part."
+  ],
+  "faq": [
+    {
+      "q": "How big are the boards?",
+      "a": "130 small ones of 5×5 and 6×6, 96 of 10×10, 60 of 15×15, and six murals of 30×40 squares in twelve panels each. All of them are open from the start."
+    },
+    {
+      "q": "What happens if I miss a day?",
+      "a": "Nothing is lost. The tiles of earlier days stay open, and you can paint them whenever you like."
+    },
+    {
+      "q": "Can I play a 15×15 board on a small phone?",
+      "a": "Yes. Close-up shows part of the canvas with large squares, and a small view of the whole picture shows where you are."
+    },
+    {
+      "q": "Is this version on both stores?",
+      "a": "This page describes version 1.1.0. Google Play gets it first. The App Store may still show an older version, which has 130 small boards and no murals or tiles."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "358 pictures: 130, 96, 60 and 72 panels; 371 tiles; all solvable line by line",
+      "file": "games/nonogram-canvas/scripts/picture_books.gd"
+    },
+    {
+      "claim": "shelves, sizes, six murals of twelve panels, daily tile by date",
+      "file": "games/nonogram-canvas/scripts/boards.gd"
+    },
+    {
+      "claim": "strokes along a row or column, notes, one answer",
+      "file": "games/nonogram-canvas/scripts/rules.gd"
+    },
+    {
+      "claim": "reasons of the hints; first press shows, second makes the step",
+      "file": "games/nonogram-canvas/scripts/hints.gd"
+    },
+    {
+      "claim": "colors at the end, frame, close-up with the small picture",
+      "file": "games/nonogram-canvas/scripts/easel.gd"
+    },
+    {
+      "claim": "earlier days stay open; everything is open",
+      "file": "games/nonogram-canvas/scripts/sheets.gd"
+    },
+    {
+      "claim": "no ads, no timer, no account, offline",
+      "file": "games/nonogram-canvas/docs/store/en-US.json"
+    }
+  ]
+}
