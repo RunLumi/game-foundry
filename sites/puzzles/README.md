@@ -86,4 +86,4 @@ Changes to the committed `/games/` site build deploy from `main` through `.githu
 
 ## Production deployment
 
-Changes to the committed `/games/` site deploy from `main` after the Verify Foundry workflow passes. The deploy workflow checks whether the verified commit changed site files, deploys the Worker, verifies live bytes, then submits changed URLs to IndexNow. Pull requests do not receive production credentials.
+Changes to the committed `/games/` site deploy from `main` after the Verify Foundry workflow passes. The deploy workflow (`tools/store_catalog/site_deploy_gate.py`) compares the verified commit with the last commit it deployed, so a site change whose own checks were cancelled goes out with the next verified commit, and an older commit never replaces a newer one. It then deploys the Worker, verifies live bytes and submits changed URLs to IndexNow. Only `public/`, `src/` and `wrangler.jsonc` reach the live site: after changing the generator or its content, rebuild and commit `public/`. The workflow does not know about a manual `npm run deploy`. Pull requests do not receive production credentials.
