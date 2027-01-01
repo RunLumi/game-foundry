@@ -15,9 +15,9 @@
   "support_url": "https://runlumi.app/games/killer-sudoku-table/",
   "privacy_policy_url": "https://runlumi.app/games/privacy/",
   "review_items": {
-   "purpose": "Killer Sudoku Table: Offline is an original, offline single-player logic puzzle game with large on-screen controls and no ads, purchases or sign-in.",
+   "purpose": "Version 1.1.0 was rejected under guideline 4.3(a). This build changes the game itself, not only its listing. New in 1.2.0: (a) Expert, a book of 300 boards that give no starting number and each need the rule of 45; we generated them with our own tool, and a second solver confirmed that each has one answer. (b) A ruler: drag along a row, column or box and the game adds up its cages against 45. (c) Number sets under the board that the player can cross out. (d) Hints that remove candidates step by step and give the reason in a sentence. (e) A new board drawn as a table of inlaid wood, where each cage is one piece of veneer, with a new icon and new pictures. To see it: tap the books button at the top, choose Expert, open a board, drag along a row, then tap Hint and ?. The game is not built from a purchased template or another developer's source code. It shares our own small kit for settings, sound and statistics with our other games. It is for adults who like logic puzzles without ads, purchases or sign-in.",
    "setup": "no account, login, sample file or configuration. Launch the app and a game starts with a short guide.",
-   "material": "not applicable. Traditional public-domain game. No real money, wagering, prizes or purchases. All art and text are original to this app."
+   "material": "not applicable. Traditional public-domain game rules. No real money, wagering, prizes or purchases. Boards, art and text are our own; sound effects are built from Kenney's CC0 public-domain packs, and fonts are under the SIL Open Font License."
   }
  },
  "google_play": {
