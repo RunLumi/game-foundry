@@ -55,6 +55,7 @@ func run() -> void:
 	await two_players()
 	alone()
 	await closing()
+	await settings_meanwhile()
 	await moving_pictures()
 	await random_moves()
 	app.queue_free()
@@ -164,6 +165,8 @@ func hints_come_true() -> void:
 				"break", "none":
 					ok = d["own"] == 0 or d["foul"] or d["kept"]
 			expect(ok, "the hint said %s and the stroke did %s" % [said, str(d)])
+			if not app.board.goal.is_empty():
+				expect(t.sim.fell.is_empty() or app.board.goal[0] in t.sim.fell, "the ring is round a piece that goes down")
 			app.on_go()
 	print("hints: ", seen)
 	expect(seen.get("in", 0) > 10 and seen.has("queen") and seen.has("cover"), "many kinds of hints")
@@ -245,10 +248,30 @@ func two_players() -> void:
 	expect(near < 2.5, "player 2's striker went where the line went (%.1f)" % near)
 	await _start(Save.read())
 	expect(app.is_two(), "and it goes on after closing")
+	for _k in 12:
+		if app.phase == "over":
+			break
+		app.on_hint()
+		var goal: Array = app.board.goal.duplicate()
+		if not goal.is_empty():
+			var t2 = Table.from_dict(app.table.to_dict())
+			t2.strike(app._to_board(app.x), app.angle, app.power)
+			t2.sim.finish()
+			expect(goal[0] in t2.sim.fell and t2.sim.pos[goal[0]].distance_to(Sim.pockets()[goal[1]]) < 0.1, "side %d: the ringed piece goes to the ringed corner" % app.table.turn)
+		app.on_go()
+	if app.can_go_back():
+		var who: int = app.data["back"][-1]["board"]["turn"]
+		app.on_back()
+		expect(app.table.turn == who and app.sentence.text.begins_with("Player %d plays." % (who + 1)), "taking back says whose stroke it is")
 
 
 func alone() -> void:
 	app.qa_mode("alone")
+	var strokes: int = app.table.strokes
+	app.on_aim(0.05)
+	app.on_go()
+	app.on_back()
+	expect(app.table.strokes == strokes + 1, "alone a stroke that is taken back still counts")
 	app.data["best"] = 0
 	var n := 0
 	while app.phase != "over" and n < 300:
@@ -281,6 +304,39 @@ func closing() -> void:
 	else:
 		app.on_back()
 		expect(app.table.strokes == t.strokes - 1, "and can be taken back")
+
+
+## Settings may be changed while discs are moving: the save keeps the board from before the stroke.
+func settings_meanwhile() -> void:
+	app.qa_mode("hintqueen")
+	var was: Dictionary = app.table.to_dict()
+	var t = Table.from_dict(was)
+	t.strike(Save.exact(app.x), Save.exact(app.angle), Save.exact(app.power))
+	t.sim.finish()
+	t.settle()
+	expect(t.last["queen"] == "up", "a stroke that takes the queen")
+	app.instant = false
+	app.on_go()
+	var until := Time.get_ticks_msec() + 9000
+	while not Sim.QUEEN in app.table.sim.fell and app.phase == "roll" and Time.get_ticks_msec() < until:
+		await process_frame
+	app.sheets._choose("guide", "short", "Guide_short")
+	app.sheets._set_look("night")
+	expect(app.phase == "roll", "the discs are still moving")
+	var saved := Save.read()
+	expect(saved["board"] == was and saved["shot"].size() == 3 and saved["guide"] == "short" and saved["points"] == [5, 3], "the board from before, the stroke and the new settings")
+	await _start(saved)
+	expect(app.table.to_dict() == t.to_dict(), "and the stroke ends as it would have")
+	app.data["guide"] = "long"
+	app.instant = false
+	app.on_hint()
+	app.on_slide(20.0)
+	app.on_aim(1.0)
+	app.on_strength(10.0)
+	for _k in 120:
+		await process_frame
+	expect(app.angle == 1.0 and absf(app.power - 0.1) < 0.001 and app.said == "", "a hint that comes late changes nothing")
+	app.instant = true
 
 
 func moving_pictures() -> void:

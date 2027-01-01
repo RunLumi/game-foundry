@@ -45,7 +45,8 @@ After the laws of carrom as commonly described, simplified; a test for each line
 - Who pockets the other side's last piece after that loses.
 - Points: one for each piece the other side still has, three for the queen if the winner covered her, at least one. A match is one board, 12 or 25 points.
 - The striker may be sent in any direction; there is no rule about pieces behind the line.
-- Alone: all eighteen pieces are one's own; fewest strokes count.
+- Alone: all eighteen pieces are one's own; fewest strokes count, and a stroke that is taken back still counts.
+- For two, taking back gives the last stroke to whoever played it; the sentence says who. Either of the two can tap it: a matter for the table, not for the app.
 
 ## The board (`scripts/sim.gd`)
 74 by 74 units, as a real board has centimetres; pieces, striker and pockets are about a third larger than real ones, for the eye. Dry friction (the same loss of speed at any speed), rails keep 74 % of the speed towards them, blows 93 %, the striker weighs 2.3 pieces, no spin. Steps follow the fastest disc, never the device's frame rate: the same stroke always ends the same way (`tests/test_sim.gd`), and a blow is worked out at the moment of the touch, so the aiming line (`scripts/aim.gd`) is right on all of 600 random boards except touches thinner than a hundredth of a piece (`tests/test_aim.gd`).
@@ -62,7 +63,7 @@ They see the board as it is, look for lines by geometry and play the most promis
 **Measured** on 2027-01-01 with `tools/measure.gd`, 60 boards each, the break changing: Homi against Nilu 54 of 60, Tara against Homi 55 of 60, Tara against herself 29 of 60. They pocket something with about a third, a half and two thirds of their strokes. An early version lost nearly every board from the far seat because left and right were not exchanged there; `both_sides_alike()` watches that now. Against people: unknown.
 
 ## The hint
-Considers 34 strokes, sets the best one and says what it does, as it was played through to the end: "This piece goes in and covers the queen." `tests/test_flow.gd` presses Shoot and checks. When nothing goes in, it says so.
+Considers 34 strokes, sets the best one and says what it does, as it was played through to the end: "This piece goes in and covers the queen." `tests/test_flow.gd` presses Shoot and checks. The ring is round the piece and the corner of that played-through stroke, not of the guess before it. When nothing good is found, it says so.
 
 ## First 30 seconds
 Straight to a fresh board with the striker in place: "Drag on the board to aim. Then tap Shoot." One tap is a real opening stroke.

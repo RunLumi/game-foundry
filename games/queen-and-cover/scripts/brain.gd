@@ -18,9 +18,11 @@ const PLACES := 15
 
 var wants: Array = []  # [promise, x, angle, power, piece, corner, off the rail]
 var tried := 0
+var opening := false  # the circle is still whole
 var best_value := -INF
 var best := []  # [x, angle, power, piece, corner, off the rail]
 var best_does := {}  # what it does on the board in mind
+var best_goal := []  # [the piece that goes down in it, its corner on the board]
 var _table
 var _mind
 var _who: Dictionary
@@ -34,9 +36,11 @@ func begin(table, who: Dictionary, seed_value: int) -> void:
 	_rng.seed = seed_value
 	wants.clear()
 	tried = 0
+	opening = false
 	best_value = -INF
 	best = []
 	best_does = {}
+	best_goal = []
 	_mind = Table.from_dict(table.to_dict())
 	_seat.copy_from(table.sim)
 	if table.turn == 1:
@@ -65,13 +69,25 @@ func step() -> void:
 	_mind.winner = -1
 	_mind.strike(w[1], w[2], w[3])
 	_mind.sim.finish()
+	var goal := _goes_down()
 	_mind.settle()
 	var v: float = _worth(_mind) * (0.55 + 0.45 * clampf(w[0] * 40.0, 0.0, 1.0)) + w[0]
 	if v > best_value:
 		best_value = v
 		best = w.slice(1)
 		best_does = _mind.last.duplicate()
+		best_goal = goal
 		best_does["won"] = _mind.over and _mind.winner == _table.turn
+
+
+## The first own piece that goes down in mind and its corner, or the queen when only she does.
+func _goes_down() -> Array:
+	var out: Array = []
+	for i in _mind.sim.fell:
+		if _table.owns(_table.turn, i) or i == Sim.QUEEN and out.is_empty():
+			if out.is_empty() or out[0] == Sim.QUEEN:
+				out = [i, range(4).filter(func(c: int) -> bool: return Sim.pockets()[c].distance_to(_mind.sim.pos[i]) < 0.1)[0]]
+	return out
 
 
 ## The stroke as this hand plays it: [x, angle, power].
@@ -102,7 +118,9 @@ func _worth(t) -> float:
 # ── looking ─────────────────────────────────────────────────────────────────
 func _look() -> void:
 	var side: int = _table.turn
-	if _table.strokes == 0:
+	# Nothing has moved yet, or the opening was taken back.
+	if _table.sim.on.count(1) == Sim.COUNT - 1 and _seat.pos[Sim.QUEEN] == Vector2(Sim.SIZE, Sim.SIZE) / 2.0 and _seat.pos[1].distance_to(_seat.pos[Sim.QUEEN]) < 4.3 and _seat.pos[Sim.FIRST_BLACK].distance_to(_seat.pos[Sim.QUEEN]) < 4.3:
+		opening = true
 		for row in [[37.0, 0.0, 1.0], [34.0, 0.02, 0.95], [41.0, -0.05, 0.95], [30.0, 0.27, 1.0], [44.0, -0.27, 1.0]]:
 			wants.append([0.01, row[0], row[1], row[2], -1, -1, false])
 		return

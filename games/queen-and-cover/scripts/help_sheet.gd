@@ -14,11 +14,11 @@ const STEPS := [
 const QUEEN := [
 	["queen_free", "The queen: after your first piece you may pocket her."],
 	["queen_cover", "Then cover her: your next stroke has to pocket one of your pieces. Without a cover she comes back."],
-	["queen_last", "Nobody can finish before the queen is covered. Until then the last piece comes back."],
+	["queen_last", "Nobody can finish before the queen is covered. Until then the last piece comes back and the turn is over."],
 ]
 const TROUBLE := [
 	["foul", "Striker in a pocket: what you just pocketed and one piece more come back, and your turn is over."],
-	["other", "A piece of the other side stays down. That helps them."],
+	["other", "A piece of the other side stays down. If it was their last one, they win the board."],
 ]
 const KEY := [
 	["ghost", "Circle on the line: where the striker meets a piece. The arrow shows where the piece goes."],

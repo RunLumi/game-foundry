@@ -16,7 +16,7 @@ const HINTS := {
 	"bank": "Off the far side and in. Leave the line as it is.",
 	"in": "This piece goes in. Leave the line as it is.",
 	"break": "Straight at the circle, and hard.",
-	"none": "Nothing goes in from here. This only moves a piece.",
+	"none": "No good stroke from here. This one only changes the board.",
 }
 
 
@@ -35,6 +35,8 @@ static func sentence(h) -> String:
 	if h.phase == "aim":
 		if h.said != "":
 			return I18n.t(HINTS[h.said])
+		if h.took_back and h.is_two():
+			return whose(h)  # it is the turn of whoever played that stroke
 		if h.took_back:
 			return I18n.t("All back. Your last line is still in the powder.")
 		if t.strokes == 0:
@@ -111,7 +113,7 @@ static func reason(brain) -> String:
 		return "two"
 	if d["own"] == 1 and not d["foul"] and not d["kept"]:
 		return "bank" if brain.best[5] else "in"
-	return "break" if brain.best[3] < 0 and brain.best[4] < 0 and d["side"] >= 0 and brain._table.strokes == 0 else "none"
+	return "break" if brain.best[3] < 0 and brain.best[4] < 0 and d["side"] >= 0 and brain.opening else "none"
 
 
 ## The main button.

@@ -250,6 +250,7 @@ func _game_choices(v: Control) -> void:
 	var lengths := flow(v)
 	for n in Save.TARGETS:
 		button(lengths, I18n.t("One board") if n == 1 else I18n.t("%d points") % n, func() -> void: _choose("next_target", n, "Target_%d" % n), false, host.data["next_target"] == n).name = "Target_%d" % n
+	text(v, I18n.t("Counts from the next match. To begin it now, tap New match."), 16)
 	button(v, I18n.t("New match"), func() -> void:
 		if host.is_match_over() or host.table.strokes == 0 and host.data["points"] == [0, 0]:
 			_restart()

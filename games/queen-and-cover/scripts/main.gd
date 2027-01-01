@@ -79,6 +79,7 @@ var _run := 0  # raised with every new board and every step back: what waits for
 var _fitted := 0  # what the page was last laid out for, see _fit_page()
 var _settling := 0  # frames in which it is laid out once more
 var _asked := 0  # raised when the player does something: a hint still being thought about is dropped
+var _placed := -1.0  # where one of the regulars has put the striker down, before the stroke
 var _clock := 0.0  # time the moving discs are behind
 
 
@@ -129,8 +130,11 @@ func is_new() -> bool:
 	return int(data["boards"]) == 0 and table.strokes == 0 and data["points"] == [0, 0]
 
 
+## While discs are moving the saved board stays the one from before the stroke, which is saved beside it: a setting
+## may be changed meanwhile, and the app may be closed.
 func persist() -> void:
-	data["board"] = table.to_dict()
+	if phase != "roll":
+		data["board"] = table.to_dict()
 	data["power"] = power
 	data["reduced_motion"] = motion.reduced_motion
 	Save.write(data)
@@ -321,6 +325,7 @@ func _free(seat_x: float) -> float:
 ## One of the regulars looks for a line, puts the striker down and plays.
 func _rival() -> void:
 	var run := _run
+	_placed = -1.0
 	var brain := Brain.new()
 	brain.begin(table, Brain.WHO[rival()], hash([table.strokes, int(data["boards"]), str(table.to_dict()["at"])]))
 	if instant:
@@ -335,10 +340,9 @@ func _rival() -> void:
 				brain.step()
 			if placed == 0 and brain.is_done() and Time.get_ticks_msec() - from > (PAUSE - SHOW) * 1000.0:
 				placed = Time.get_ticks_msec()
-				board.x = brain.stroke()[0]
+				_placed = brain.stroke()[0]
 				brain._rng.seed = hash([table.strokes, 7])  # looking at the stroke used up chance: start again
-				board.show_striker = true
-				board.queue_redraw()
+				_render_board()
 			await get_tree().process_frame  # nobody plays behind an open sheet
 			if run != _run or not is_inside_tree():
 				return
@@ -352,6 +356,7 @@ func _stroke(at: float, way: float, hard: float) -> void:
 	at = Save.exact(at)
 	way = Save.exact(way)
 	hard = Save.exact(hard)
+	_placed = -1.0
 	data["shot"] = [at, way, hard]
 	persist()
 	phase = "roll"
@@ -440,12 +445,14 @@ func on_turn(steps: float) -> void:
 
 func on_strength(value: float) -> void:
 	power = clampf(value / 100.0, 0.0, 1.0)
+	_asked += 1
 	if is_mine() and said != "":
 		_forget()
 		render()
 
 
 func _touched() -> void:
+	_asked += 1  # a hint still being thought about must not undo what the player sets now
 	if said != "" or not board.goal.is_empty():
 		_forget()
 		render()
@@ -482,7 +489,7 @@ func on_hint() -> void:
 	strength.set_value_no_signal(power * 100.0)
 	strength.queue_redraw()
 	said = Words.reason(brain)
-	board.goal = [brain.best[3], brain.best[4]] if brain.best[3] >= 0 else []
+	board.goal = brain.best_goal if said != "none" else []
 	render()
 
 
@@ -494,7 +501,10 @@ func on_back() -> void:
 	var was: Dictionary = back[-1]
 	_run += 1
 	_forget()
+	var played: int = table.strokes
 	table = Table.from_dict(was["board"])
+	if is_alone():
+		table.strokes = played  # alone every stroke counts, also one that is taken back
 	x = was["x"]
 	angle = was["angle"]
 	power = was["power"]
@@ -599,7 +609,9 @@ func _render_board() -> void:
 	board.turned = is_two() and table.turn == 1
 	board.active = is_mine()
 	board.moving = phase == "roll"
-	board.show_striker = is_mine()
+	board.show_striker = is_mine() or phase == "think" and _placed >= 0.0
+	if phase == "think" and _placed >= 0.0:
+		board.x = _placed
 	board.guide_kind = data["guide"]
 	if is_mine():
 		board.x = x
@@ -663,10 +675,8 @@ func _notification(what: int) -> void:
 					nudges.offer(not table.over, Words.NAMES["nilu"], int(data["boards"]), ReviewBridge.local_day_ordinal() + 2)
 
 
-## While discs are moving the board from before the stroke is already saved, with the stroke.
 func _keep() -> void:
-	if phase != "roll":
-		persist()
+	persist()
 
 
 # ── QA hooks (tests, tools/qa_shot.gd, store capture): see qa_stage.gd ──────
