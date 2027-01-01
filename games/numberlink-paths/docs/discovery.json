@@ -2,29 +2,31 @@
   "schema_version": 1,
   "game_slug": "numberlink-paths",
   "stage": "draft",
-  "player_job": "Connect matching numbered pairs with non-crossing routes that fill every square of a 4x4-7x7 grid, offline with no ads or timer.",
-  "distinctness": "Our standalone Numberlink pair-connecting grid puzzle; differs from One Path (Eulerian edge trail) and Pipe Garden (rotating pipe tiles). Original numbered pen chips, continuous glowing route lines and 110 handcrafted boards; no competitor names or assets used.",
-  "stop_test": "If 28 days after the next store update is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'numberlink puzzles' in the iTunes Search API, stop investing in this intent and revisit.",
+  "player_job": "Connect the dots without crossing, on boards that never repeat and get truly harder, by finger, offline and without ads.",
+  "distinctness": "Our only number-joining (Numberlink) game; One Path draws one trail through all lines, Pipe Garden turns tiles. Every board is a small town with tram lines; lines grow from both ends; a track drawn over by mistake is whole again when the finger slides back; hints give their reason and cross out what will not do; no two of the 1,031 boards are the same, also turned or mirrored. No competitor names or assets used.",
+  "stop_test": "Outside the top 30 on Google Play (US, not signed in) for both 'connect dots no ads' and 'connect the dots without crossing' 30 days after 1.1.0 is live there: stop investing in this intent.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "numberlink puzzles",
+      "primary_query": "connect the dots puzzle",
       "secondary_queries": [
-        "connect matching pairs",
-        "numberlink offline",
-        "grid route logic puzzle"
+        "connect dots without crossing",
+        "connect dots no ads",
+        "line connect puzzle",
+        "number link",
+        "numberlink"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "status": "observed",
+        "source": "https://itunes.apple.com/search?term=connect%20the%20dots%20puzzle&entity=software&country=us&limit=200",
+        "observed_on": "2027-01-01",
+        "metric": "U.S. results; rating counts of the top ten (competition, not demand)",
+        "value": 182,
+        "coverage": "iTunes Search API approximates App Store order; Apple search hints suggest 'connect dots without crossing' first for 'connect dots'; no search volume",
+        "competitor_audit": "docs/research/aso-daily/20270101b.md",
+        "gap": "ads after every board, boards that are too easy or repeat, tracing that loses the finger, colors without numbers"
       },
       "metadata_file": "games/numberlink-paths/docs/store/en-US.json",
       "native_review": {
@@ -37,20 +39,23 @@
       "platform": "google_play",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "numberlink puzzles",
+      "primary_query": "connect the dots puzzle",
       "secondary_queries": [
-        "connect matching pairs",
-        "numberlink offline"
+        "connect dots without crossing",
+        "connect dots no ads",
+        "line connect puzzle",
+        "number link",
+        "numberlink"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
-        "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "status": "observed",
+        "source": "https://play.google.com/store/search?q=connect%20the%20dots%20puzzle&c=apps&hl=en_US&gl=US",
+        "observed_on": "2027-01-01",
+        "metric": "first results page",
+        "value": 30,
+        "coverage": "not signed in; order only; we are 20th for 'numberlink' and absent for the rest",
+        "competitor_audit": "docs/research/aso-daily/20270101b.md",
+        "gap": "ads after every board, boards that are too easy or repeat, tracing that loses the finger, colors without numbers"
       },
       "metadata_file": "games/numberlink-paths/docs/store/en-US.json",
       "native_review": {
@@ -67,9 +72,9 @@
       "test_evidence": "tools/tests/test_telemetry_wiring.py"
     },
     {
-      "claim": "110 original non-crossing pair-connecting boards with route sealing, undo/restart, high contrast and safe-area layout",
+      "claim": "660 boards, no two the same (also turned or mirrored), exactly one answer each; each book asks for more looking ahead, measured; hints with reasons in the four new books; draw from both ends; a cut track mends when sliding back; taps; numbers as well as colors; a board for every day; every board open; 75 languages",
       "build_evidence": "games/numberlink-paths/scripts/",
-      "test_evidence": "games/numberlink-paths/tests/test_rules.gd, test_levels.gd, test_links.gd, test_joined.gd, test_route_seal.gd, test_contrast.gd, test_text_size.gd, test_safe_area.gd"
+      "test_evidence": "games/numberlink-paths/tests/test_boards.gd, test_hints.gd, test_rules.gd, test_scene.gd, test_hint_flow.gd, test_daily.gd, test_books.gd, test_locales.gd; tools/levelgen/numberlink_books.cpp (one answer)"
     }
   ],
   "web": {

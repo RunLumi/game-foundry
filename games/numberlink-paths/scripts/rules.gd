@@ -1,294 +1,186 @@
 extends RefCounted
-## Multi-pair Numberlink, full coverage. Each pair of matching endpoints (colour 1..k)
-## is joined by one route of orthogonal steps; every square is covered; a route is
-## induced (it touches itself only along its own steps); routes never share squares.
-## Boards are square, MIN_SIZE to MAX_SIZE cells on a side, indexed row * n + col.
-## Between 2 and MAX_PAIRS pairs.
+## Connect the numbers: every line joins its two stops, no square holds two tracks, and every square
+## has one. A line grows from both stops: `lines[k]` is [arm from stop A, arm from stop B], each a
+## list of squares that begins with its stop. When the arms meet, the first holds the whole line and
+## the second is []. Nothing here changes what it is given.
 
-const MIN_SIZE: int = 4
-const MAX_SIZE: int = 7
-const MAX_PAIRS: int = 5
-
-static func side(level: Dictionary) -> int:
-    return int(level.get("size", -1))
-
-static func pair_count(level: Dictionary) -> int:
-    return int(level["endpoints"].size()) / 2
-
-static func endpoint_map(level: Dictionary) -> Dictionary:
-    var map: Dictionary = {}
-    for pair in level["endpoints"]:
-        map[int(pair[0])] = int(pair[1])
-    return map
 
 static func blank(level: Dictionary) -> Array:
-    var out: Array = []
-    out.resize(side(level) * side(level))
-    out.fill(0)
-    for pair in level["endpoints"]:
-        out[int(pair[0])] = int(pair[1])
-    return out
+	return level["stops"].map(func(pair: Array) -> Array: return [[pair[0]], [pair[1]]])
 
-static func valid_level(level: Dictionary) -> bool:
-    var n: int = side(level)
-    if n < MIN_SIZE or n > MAX_SIZE or typeof(level.get("endpoints")) != TYPE_ARRAY:
-        return false
-    var endpoints: Array = level["endpoints"]
-    var k: int = endpoints.size() / 2
-    if endpoints.size() % 2 != 0 or k < 2 or k > MAX_PAIRS:
-        return false
-    var used: Dictionary = {}
-    var totals: Dictionary = {}
-    for colour in range(1, k + 1):
-        totals[colour] = 0
-    for pair in endpoints:
-        if typeof(pair) != TYPE_ARRAY or pair.size() != 2:
-            return false
-        var p: int = int(pair[0])
-        var colour: int = int(pair[1])
-        if p < 0 or p >= n * n or not totals.has(colour) or used.has(p):
-            return false
-        used[p] = true
-        totals[colour] += 1
-    for colour in totals:
-        if totals[colour] != 2:
-            return false
-    return true
 
-static func valid_entries(level: Dictionary, raw: Variant) -> bool:
-    var n: int = side(level)
-    if typeof(raw) != TYPE_ARRAY or raw.size() != n * n:
-        return false
-    var top: float = float(pair_count(level))
-    for item in raw:
-        if typeof(item) not in [TYPE_INT, TYPE_FLOAT]:
-            return false
-        var v: float = float(item)
-        if not is_finite(v) or floorf(v) != v or v < 0.0 or v > top:
-            return false
-    for p in endpoint_map(level):
-        if int(raw[p]) != int(endpoint_map(level)[p]):
-            return false
-    return true
+static func is_joined(line: Array) -> bool:
+	return line[1].is_empty()
 
-static func neighbors(index: int, n: int) -> Array:
-    var out: Array = []
-    if index >= n: out.append(index - n)
-    if index < n * (n - 1): out.append(index + n)
-    if index % n > 0: out.append(index - 1)
-    if index % n < n - 1: out.append(index + 1)
-    return out
 
-static func _side_of(entries: Array) -> int:
-    return int(round(sqrt(float(entries.size()))))
+static func joined_count(lines: Array) -> int:
+	return lines.filter(is_joined).size()
 
-static func _degree(entries: Array, index: int) -> int:
-    var degree: int = 0
-    for other in neighbors(index, _side_of(entries)):
-        if int(entries[other]) == int(entries[index]):
-            degree += 1
-    return degree
 
-## One colour is a single induced route from its own two endpoints.
-static func _is_single_route(entries: Array, fixed: Dictionary, color: int) -> bool:
-    var n: int = _side_of(entries)
-    var source: int = -1
-    var expected_count: int = 0
-    for index in range(entries.size()):
-        if int(entries[index]) != color:
-            continue
-        expected_count += 1
-        var required: int = 1 if int(fixed.get(index, 0)) == color else 2
-        if _degree(entries, index) != required:
-            return false
-        if source < 0:
-            source = index
-    if source < 0:
-        return false
-    var seen: Dictionary = {}
-    var stack: Array = [source]
-    while not stack.is_empty():
-        var here: int = int(stack.pop_back())
-        if seen.has(here): continue
-        seen[here] = true
-        for next in neighbors(here, n):
-            if int(entries[next]) == color and not seen.has(next):
-                stack.append(next)
-    return seen.size() == expected_count
+static func adjacent(level: Dictionary, a: int, b: int) -> bool:
+	var w: int = level["w"]
+	return absi(a % w - b % w) + absi(a / w - b / w) == 1
 
-static func complete(level: Dictionary, entries: Array) -> bool:
-    if not valid_entries(level, entries):
-        return false
-    for value in entries:
-        if int(value) == 0:
-            return false
-    var fixed: Dictionary = endpoint_map(level)
-    for colour in range(1, pair_count(level) + 1):
-        if not _is_single_route(entries, fixed, colour):
-            return false
-    return true
 
-## Translated through the game's string table (QA Z4); English when no table matches.
-static func _t(text: String) -> String:
-    return str(TranslationServer.translate(text))
+## Up, right, down, left, without what is off the board.
+static func near(level: Dictionary, cell: int) -> Array:
+	return level["near"][cell]
 
-static func status(level: Dictionary, entries: Array) -> String:
-    if complete(level, entries):
-        return _t("All %d pairs joined, every square covered.") % pair_count(level)
-    var known: Dictionary = endpoint_map(level)
-    for index in range(entries.size()):
-        if int(entries[index]) == 0:
-            continue
-        if _degree(entries, index) > (1 if known.has(index) else 2):
-            return _t("A route branches or loops back into a matching number. Clear a square.")
-    return ""  # the progress line above the board already counts the decided squares
 
-## Read-only queries for feedback (motion and conflict colour). They never change
-## what counts as a solution; `complete` and `status` remain the only verdicts.
-static func branches_at(level: Dictionary, entries: Array, index: int) -> bool:
-    if index < 0 or index >= entries.size() or int(entries[index]) == 0:
-        return false
-    return _degree(entries, index) > (1 if endpoint_map(level).has(index) else 2)
+## For every square the line on it, or -1.
+static func owners(level: Dictionary, lines: Array) -> PackedInt32Array:
+	var at := PackedInt32Array()
+	at.resize(int(level["w"]) * int(level["h"]))
+	at.fill(-1)
+	for k in lines.size():
+		for arm in lines[k]:
+			for cell in arm:
+				at[cell] = k
+	return at
 
-static func route_complete(level: Dictionary, entries: Array, color: int) -> bool:
-    if not valid_entries(level, entries):
-        return false
-    return _is_single_route(entries, endpoint_map(level), color)
 
-## How many pairs are currently joined by a complete single route (0 to pair_count).
-static func joined_count(level: Dictionary, entries: Array) -> int:
-    var count: int = 0
-    for colour in range(1, pair_count(level) + 1):
-        if route_complete(level, entries, colour):
-            count += 1
-    return count
+static func used(lines: Array) -> int:
+	var total := 0
+	for line in lines:
+		total += line[0].size() + line[1].size()
+	return total
 
-## Exhaustive count of full-coverage solutions, stopping at `limit`.
-## Routes are placed pair by pair. Every endpoint is occupied from the start, so no
-## route passes another pair's endpoint. A placement continues only when every free
-## square is still reachable from an unrouted endpoint (so it can be covered) and
-## every unrouted pair can still reach its partner through free squares.
-static func count_solutions(level: Dictionary, limit: int = 2) -> int:
-    if not valid_level(level):
-        return 0
-    var n: int = side(level)
-    var pairs: Array = []
-    var endpoints: Array = level["endpoints"]
-    for i in range(0, endpoints.size(), 2):
-        pairs.append([int(endpoints[i][0]), int(endpoints[i + 1][0])])
-    var used: Array = []
-    used.resize(n * n)
-    used.fill(false)
-    for pair in pairs:
-        used[pair[0]] = true
-        used[pair[1]] = true
-    var search: Dictionary = {"n": n, "pairs": pairs, "used": used,
-        "found": 0, "limit": limit}
-    if not _prune_ok(search, 0):
-        return 0
-    _start(search, 0)
-    return int(search["found"])
 
-static func _prune_ok(search: Dictionary, next_i: int) -> bool:
-    var n: int = int(search["n"])
-    var pairs: Array = search["pairs"]
-    var used: Array = search["used"]
-    var total: int = n * n
-    var free_count: int = 0
-    for p in range(total):
-        if not used[p]:
-            free_count += 1
-    if free_count == 0:
-        return next_i == pairs.size()
-    var seen: Dictionary = {}
-    var stack: Array = []
-    for j in range(next_i, pairs.size()):
-        for s in pairs[j]:
-            for q in neighbors(int(s), n):
-                if not used[q] and not seen.has(q):
-                    seen[q] = true
-                    stack.append(q)
-    while not stack.is_empty():
-        var p: int = int(stack.pop_back())
-        for q in neighbors(p, n):
-            if not used[q] and not seen.has(q):
-                seen[q] = true
-                stack.append(q)
-    if seen.size() != free_count:
-        return false
-    for j in range(next_i, pairs.size()):
-        var a: int = int(pairs[j][0])
-        var b: int = int(pairs[j][1])
-        var reachable: bool = false
-        for q in neighbors(a, n):
-            if q == b or (not used[q] and seen.has(q)):
-                reachable = true
-                break
-        if not reachable:
-            return false
-    return true
+static func complete(level: Dictionary, lines: Array) -> bool:
+	return joined_count(lines) == lines.size() and used(lines) == int(level["w"]) * int(level["h"])
 
-static func _start(search: Dictionary, i: int) -> void:
-    var a: int = int(search["pairs"][i][0])
-    _route(search, i, a, [a], {a: true})
 
-static func _route(search: Dictionary, i: int, head: int, path: Array, inpath: Dictionary) -> void:
-    if int(search["found"]) >= int(search["limit"]):
-        return
-    var n: int = int(search["n"])
-    var pairs: Array = search["pairs"]
-    var used: Array = search["used"]
-    var b: int = int(pairs[i][1])
-    for q in neighbors(head, n):
-        if int(search["found"]) >= int(search["limit"]):
-            return
-        if q == b:
-            if _touches_other(q, head, inpath, n):
-                continue
-            path.append(q)
-            if i + 1 == pairs.size():
-                if _all_used(used):
-                    search["found"] = int(search["found"]) + 1
-            elif _prune_ok(search, i + 1):
-                _start(search, i + 1)
-            path.pop_back()
-            continue
-        if used[q] or _touches_other(q, head, inpath, n):
-            continue
-        path.append(q)
-        inpath[q] = true
-        used[q] = true
-        _route(search, i, q, path, inpath)
-        path.pop_back()
-        inpath.erase(q)
-        used[q] = false
+## What a finger takes hold of: {"line", "arm", "path"}, or {} on an empty square. In the middle of a
+## track it holds the part back to the stop.
+static func grab(lines: Array, cell: int) -> Dictionary:
+	for k in lines.size():
+		if is_joined(lines[k]) and cell == lines[k][0][-1]:
+			return {"line": k, "arm": 1, "path": [cell]}
+		for arm in 2:
+			var at: int = lines[k][arm].find(cell)
+			if at >= 0:
+				return {"line": k, "arm": arm, "path": lines[k][arm].slice(0, at + 1)}
+	return {}
 
-## True when square q touches a square of this route other than its head.
-static func _touches_other(q: int, head: int, inpath: Dictionary, n: int) -> bool:
-    for x in neighbors(q, n):
-        if x != head and inpath.has(x):
-            return true
-    return false
 
-## Orthogonally adjacent squares painted with the same non-zero pen, as [a, b, colour]
-## with a < b. Each pair appears once, in row-major order (right neighbour, then below).
-static func links(level: Dictionary, entries: Array) -> Array:
-    var n: int = side(level)
-    var out: Array = []
-    if n <= 0 or entries.size() != n * n:
-        return out
-    for a in range(entries.size()):
-        var value: int = int(entries[a])
-        if value == 0:
-            continue
-        if a % n < n - 1 and int(entries[a + 1]) == value:
-            out.append([a, a + 1, value])
-        if a + n < entries.size() and int(entries[a + n]) == value:
-            out.append([a, a + n, value])
-    return out
+## The other end of a line as it lies while one arm is drawn anew.
+static func _other(lines: Array, k: int, arm: int) -> Array:
+	if is_joined(lines[k]):
+		return [lines[k][0][-1]] if arm == 0 else [lines[k][0][0]]
+	return lines[k][1 - arm]
 
-static func _all_used(used: Array) -> bool:
-    for value in used:
-        if not value:
-            return false
-    return true
+
+## The drawn path after the finger has come to `cell`: longer, shorter (sliding back) or the same.
+static func extend(level: Dictionary, lines: Array, k: int, arm: int, path: Array, cell: int) -> Array:
+	var at := path.find(cell)
+	if at >= 0:
+		return path.slice(0, at + 1)
+	var last: int = path[-1]
+	if path.size() > 1 and last in _other(lines, k, arm):
+		return path  # the line is joined
+	if adjacent(level, last, cell):
+		return path if _is_foreign_stop(level, k, cell) else path + [cell]
+	var w: int = level["w"]
+	if absi(last % w - cell % w) != 1 or absi(last / w - cell / w) != 1:
+		return path
+	# A finger that cuts a corner: go round it by the free square, if there is one.
+	var at_owner := owners(level, lines)
+	var corners := [last / w * w + cell % w, cell / w * w + last % w]
+	corners.sort_custom(func(a: int, b: int) -> bool: return at_owner[a] < 0 and at_owner[b] >= 0)
+	for corner in corners:
+		if not _is_foreign_stop(level, k, corner) and not corner in path and not corner in _other(lines, k, arm):
+			return path + [corner] if _is_foreign_stop(level, k, cell) else path + [corner, cell]
+	return path
+
+
+static func _is_foreign_stop(level: Dictionary, k: int, cell: int) -> bool:
+	var owner: int = level["stop_at"].get(cell, -1)
+	return owner >= 0 and owner != k
+
+
+## All lines with one arm replaced by `path`. Tracks in the way are cut; both their ends stay.
+static func draw(level: Dictionary, lines: Array, k: int, arm: int, path: Array) -> Array:
+	var out := lines.duplicate()
+	for j in lines.size():
+		if j != k:
+			out[j] = _cut(lines[j], path)
+	var rest := _other(lines, k, arm)
+	var meets := rest.find(path[-1]) if path.size() > 1 else -1
+	if meets >= 0:
+		var back := rest.slice(0, meets)
+		back.reverse()
+		var whole: Array = path + back
+		if arm == 1:
+			whole.reverse()
+		out[k] = [whole, []]
+	else:
+		out[k] = [path.duplicate(), rest.duplicate()] if arm == 0 else [rest.duplicate(), path.duplicate()]
+	return out
+
+
+static func _cut(line: Array, path: Array) -> Array:
+	var hits: Array = range(line[0].size()).filter(func(i: int) -> bool: return line[0][i] in path)
+	if is_joined(line):
+		if hits.is_empty():
+			return line
+		var tail: Array = line[0].slice(hits[-1] + 1)
+		tail.reverse()
+		return [line[0].slice(0, hits[0]), tail]
+	var others: Array = range(line[1].size()).filter(func(i: int) -> bool: return line[1][i] in path)
+	return [line[0] if hits.is_empty() else line[0].slice(0, hits[0]), line[1] if others.is_empty() else line[1].slice(0, others[0])]
+
+
+## The squares from the end of an arm straight to `cell`, [] when something is in the way.
+static func straight(level: Dictionary, lines: Array, k: int, arm: int, cell: int) -> Array:
+	var w: int = level["w"]
+	var path: Array = lines[k][arm]
+	var from := Vector2i(path[-1] % w, path[-1] / w)
+	var to := Vector2i(cell % w, cell / w)
+	if (from.x != to.x) == (from.y != to.y):
+		return []
+	var way := (to - from).sign()
+	var at := owners(level, lines)
+	var out := path.duplicate()
+	while from != to:
+		from += way
+		var c := from.y * w + from.x
+		var meets: bool = from == to and at[c] == k and c in _other(lines, k, arm)
+		if at[c] >= 0 and not meets:
+			return []
+		out.append(c)
+	return out
+
+
+## Reads a saved game: whole numbers, arms that begin at their stops and go from square to square,
+## no square twice. Returns [] when anything is wrong.
+static func checked(level: Dictionary, raw: Variant) -> Array:
+	if typeof(raw) != TYPE_ARRAY or raw.size() != level["stops"].size():
+		return []
+	var out: Array = []
+	var seen := {}
+	var count: int = level["w"] * level["h"]
+	for k in raw.size():
+		if typeof(raw[k]) != TYPE_ARRAY or raw[k].size() != 2:
+			return []
+		var line: Array = []
+		for arm in 2:
+			if typeof(raw[k][arm]) != TYPE_ARRAY:
+				return []
+			var cells: Array = []
+			for value in raw[k][arm]:
+				if not typeof(value) in [TYPE_INT, TYPE_FLOAT] or not is_finite(value) or value != floorf(value) or value < 0 or value >= count:
+					return []
+				var cell := int(value)
+				if seen.has(cell) or not cells.is_empty() and not adjacent(level, cells[-1], cell):
+					return []
+				if not cells.is_empty() and level["stop_at"].has(cell) and not (arm == 0 and cell == level["stops"][k][1]):
+					return []
+				seen[cell] = true
+				cells.append(cell)
+			line.append(cells)
+		var whole: bool = not line[0].is_empty() and line[0][0] == level["stops"][k][0]
+		var ends: bool = whole and (line[0][-1] == level["stops"][k][1] if line[1].is_empty() else line[1][0] == level["stops"][k][1])
+		if not ends or not line[1].is_empty() and line[0].has(level["stops"][k][1]):
+			return []
+		out.append(line)
+	return out

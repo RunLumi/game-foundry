@@ -58,7 +58,7 @@
     },
     {
       "claim": "COUNT 110 boards",
-      "file": "games/numberlink-paths/scripts/level_factory.gd"
+      "file": "games/numberlink-paths/scripts/level_books.gd"
     },
     {
       "claim": "mistake-first hint: a square painted with a pen other than the solution's pen, then the next square of the correct trail",
