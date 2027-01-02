@@ -4,7 +4,9 @@ Every game here that already has an app record at Apple. **Look here before crea
 the bundle ID and Apple ID from this table, and do not create a second record.
 
 Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them created that day as empty placeholders
-(marked "new") on the owner's request.
+(marked "new") on the owner's request. Added on 2027-01-02, read in App Store Connect in the
+browser: the placeholders Still House and Night Train Durak (marked "new", created that day on the owner's request), and the existing
+records of Lemon Court and This Big.
 
 ## What a placeholder is
 
@@ -70,6 +72,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `kuromasu-windows`       | Kuromasu Windows               | `com.streamentry.kuromasuwindows`    | 6840299733 | `streamentry-kuromasu-windows`   |
 | `lacquer-river`          | Lacquer River: Chinese Chess   | `com.streamentry.lacquerriver`       | 6854219131 | `lacquer-river`                  |
 | `ledger-math`            | Math Crossword Puzzle: Ledger  | `com.streamentry.ledgermath`         | 6842456006 | `ledger-math`                    |
+| `lemon-court`            | Lemon Court: Rummy Tiles       | `com.streamentry.lemoncourt`         | 6854811459 | `lemon-court`                    |
 | `long-acre`              | Long Acre: Dots and Boxes      | `com.streamentry.longacre`           | 6852078164 | `long-acre`                      |
 | `loop-lantern`           | Loop Lantern                   | `com.streamentry.looplantern`        | 6840299895 | `streamentry-loop-lantern`       |
 | `made-by-hand` (new)     | Made by Hand: Merge Puzzle     | `com.streamentry.madebyhand`         | 6854801810 | `made-by-hand`                   |
@@ -80,6 +83,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `mind-the-piano`         | Mind the Piano: Slide Puzzle   | `com.streamentry.mindthepiano`       | 6854301839 | `mind-the-piano`                 |
 | `mine-sweep-table`       | Minesweeper Table: No Ads      | `com.streamentry.minesweeptable`     | 6846751544 | `mine-sweep-table`               |
 | `monsoon-arcology`       | Monsoon Arcology               | `com.streamentry.monsoonarcology`    | 6840933359 | `GF-MONSOONARCOLOGY-IOS`         |
+| `night-train-durak` (new) | Durak Offline: Night Train     | `com.streamentry.nighttraindurak`    | 6855338153 | `night-train-durak`              |
 | `nonogram-canvas`        | Nonogram Canvas: Offline       | `com.streamentry.nonogramcanvas`     | 6840299854 | `streamentry-nonogram-canvas`    |
 | `note-and-dissolve`      | Note & Dissolve                | `com.streamentry.noteanddissolve`    | 6842235354 | `note-and-dissolve`              |
 | `number-pyramid`         | Number Pyramid: Sum Stack      | `com.streamentry.numberpyramid`      | 6840300200 | `streamentry-number-pyramid`     |
@@ -117,6 +121,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `spades-table`           | Spades Table: Offline          | `com.streamentry.spadestable`        | 6846689756 | `spades-table`                   |
 | `star-atlas`             | Star Atlas: Queens Puzzle      | `com.streamentry.staratlas`          | 6840301027 | `streamentry-star-atlas`         |
 | `stickwright` (new)      | Stickwright: Matchstick Puzzle | `com.streamentry.stickwright`        | 6854802246 | `stickwright`                    |
+| `still-house` (new)      | Still House: Heyawake Puzzle   | `com.streamentry.stillhouse`         | 6855338135 | `still-house`                    |
 | `stillness-detective`    | Stillness Detective            | `com.streamentry.stillnessdetective` | 6842236316 | `stillness-detective`            |
 | `stomplands`             | Stomplands                     | `com.streamentry.stomplands`         | 6840933609 | `GF-STOMPLANDS-IOS`              |
 | `stone-passage` (new)    | Stone Passage                  | `com.streamentry.stonepassage`       | 6854800824 | `stone-passage`                  |
@@ -124,6 +129,7 @@ Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them 
 | `tangram-atelier`        | Tangram Atelier: Shape Puzzle  | `com.streamentry.tangramatelier`     | 6842456618 | `tangram-atelier`                |
 | `ten-pair-table`         | Ten Pair: Offline              | `com.streamentry.tenpairtable`       | 6846759209 | `ten-pair-table`                 |
 | `thermometer-studio`     | Thermometer Studio             | `com.streamentry.thermometerstudio`  | 6840301650 | `streamentry-thermometer-studio` |
+| `this-big`               | This Big: Liar's Dice          | `com.streamentry.thisbig`            | 6854832961 | `com.streamentry.thisbig`        |
 | `tile-relay` (new)       | Tile Relay: Mahjong Connect    | `com.streamentry.tilerelay`          | 6854802453 | `tile-relay`                     |
 | `tripeaks-table`         | TriPeaks Table: Offline        | `com.streamentry.tripeakstable`      | 6846724131 | `tripeaks-table`                 |
 | `turncoat-shogi`         | Turncoat Shogi: Japanese Chess | `com.streamentry.turncoatshogi`      | 6854015651 | `turncoat-shogi`                 |
