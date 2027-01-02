@@ -127,24 +127,7 @@
    "No ads, no timer, no account"
   ]
  ],
- "acrostic-notes": [
-  [
-   "launch",
-   "Answer clues. Reveal a note."
-  ],
-  [
-   "mid",
-   "Letters fly into the note"
-  ],
-  [
-   "win",
-   "Kept in your Notebook"
-  ],
-  [
-   "menu",
-   "Large keys, no timer"
-  ]
- ],
+ "acrostic-notes": [["full", "Full acrostic puzzles, no ads"], ["fullwin", "A hidden title down the side"], ["mid", "Answers fly into the note"], ["help", "Every mark explained"]],
  "daily-logic-mystery": [
   [
    "launch",
