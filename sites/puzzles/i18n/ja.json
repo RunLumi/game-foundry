@@ -1211,8 +1211,8 @@
    "text": "歩いて描くゲーム"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "足が着くたびにStepをタップし、一歩ごとに水墨の風景に筆の跡を描く、オフラインの歩行ゲームです。"
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "ゆっくりと一定の歩みで、一枚の水墨画が少しずつ現れるオフラインゲームです。"
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1381,6 +1381,23 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "家の正面で遊ぶ、無料・オフラインのライツアウトパズルです。"
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "コンピュータープレイヤー1人を相手に、1人で遊ぶ無料・オフラインのSchnapsenです。"
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "ドゥラーク"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "1人でコンピューター1〜3人と遊ぶ、無料・オフラインのドゥラークです。"
   },
   "game.kitchen-cassino.type": {
    "en": "Cassino",

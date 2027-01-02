@@ -1207,8 +1207,8 @@
    "text": "行走绘画游戏"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "离线行走绘画游戏，每只脚落地时点按Step，每一步都会在水墨风景上留下一道笔触。"
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "一款离线游戏：缓慢而均匀的步子，让一幅水墨画渐渐显现。"
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1377,6 +1377,23 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "一款免费、可离线游玩的关灯解谜游戏,在房屋的正面进行。"
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "一款免费、可离线游玩的 Schnapsen,由一人对战一名电脑玩家。"
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "杜拉克"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "免费、可离线的杜拉克纸牌游戏，一个人对一到三位电脑玩家。"
   },
   "game.kitchen-cassino.type": {
    "en": "Cassino",

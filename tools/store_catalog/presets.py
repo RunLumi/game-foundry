@@ -4,6 +4,7 @@ Keeps the existing Web Playtest preset as preset.0 and replaces any native
 presets. Native presets ship the git-ignored telemetry.cfg written at release by tools/telemetry_config.py
 and declare the Android INTERNET permission it needs; the game is wired with tools/sync_foundry_telemetry.py. Signing secrets are not written here: the Android keystore comes
 from GODOT_ANDROID_KEYSTORE_RELEASE_* environment variables at export time.
+The one-color icon they name (icon_mono.png) comes from tools/store_catalog/mono_icons.py.
 Usage: python3 tools/store_catalog/presets.py <profiles.tsv> [slug ...]
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ dedicated_server=false
 custom_features=""
 export_filter="all_resources"
 include_filter="telemetry.cfg"
-exclude_filter="tests/*, tools/*, icon_fg.png, icon_bg.png"
+exclude_filter="tests/*, tools/*, icon_fg.png, icon_bg.png, icon_mono.png"
 export_path=""
 encrypt_pck=false
 encrypt_directory=false
@@ -90,6 +91,7 @@ package/retain_data_on_uninstall=false
 launcher_icons/main_192x192="res://icon.png"
 launcher_icons/adaptive_foreground_432x432="res://icon_fg.png"
 launcher_icons/adaptive_background_432x432="res://icon_bg.png"
+launcher_icons/adaptive_monochrome_432x432="res://icon_mono.png"
 permissions/internet=true
 '''
 

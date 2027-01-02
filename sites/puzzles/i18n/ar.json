@@ -1207,8 +1207,8 @@
    "text": "لعبة المشي والرسم"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "لعبة مشي ورسم دون إنترنت، تنقر فيها على Step مع نزول كل قدم، وترسم كل خطوة ضربة فرشاة على منظر طبيعي بالحبر."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "لعبة بلا إنترنت تكشف فيها الخطوات البطيئة المنتظمة لوحةً مرسومة بالحبر."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1377,6 +1377,22 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "لغز مجاني لإطفاء الأنوار على واجهات البيوت، يعمل دون اتصال."
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "شنابسن (Schnapsen)"
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "لعبة شنابسن مجانية تعمل دون اتصال، لشخص واحد ضد لاعب حاسوبي واحد."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "دوراك (Durak)"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "لعبة دوراك مجانية تعمل دون اتصال، لشخص واحد ضد لاعب إلى ثلاثة لاعبين من الحاسوب."
   },
   "game.kitchen-cassino.type": {
    "en": "Cassino",

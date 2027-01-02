@@ -60,6 +60,7 @@ def build(slug: str) -> str:
         (len(translated) >= 60, f"Store translations: {len(translated)} languages (target ≥ 60 of {len(LOCALES)} mapped)"),
         ((g / "icon.png").exists() and 'config/icon="res://icon.png"' in proj, "App icon 1024 wired in project.godot"),
         ((g / "icon_bg.png").exists() and (g / "icon_fg.png").exists(), "Android adaptive icon layers"),
+        ((g / "icon_mono.png").exists() and "launcher_icons/adaptive_monochrome_432x432=\"res://" in presets, "Android one-color icon for themed icons"),
         ((assets / "v1" / "play-feature-1024x500.png").exists(), "Google Play feature graphic 1024×500"),
         (len(shots) >= 3, f"Store screenshots captured from the real build: {len(shots)}"),
         (bool(re.search(r'config/version="\d', proj)), "Version set in project.godot"),

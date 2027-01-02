@@ -1207,8 +1207,8 @@
    "text": "चलकर चित्र बनाने का गेम"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "चलते हुए चित्र बनाने वाला ऑफ़लाइन गेम: हर कदम पड़ते ही आप Step टैप करते हैं, और हर कदम स्याही से बने प्राकृतिक दृश्य पर ब्रश का एक निशान छोड़ता है।"
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "एक ऑफ़लाइन गेम जिसमें धीमे, एक-से क़दम स्याही की एक पेंटिंग को उजागर करते हैं।"
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1377,6 +1377,22 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "घरों के सामने के हिस्सों पर खेली जाने वाली एक मुफ़्त, ऑफ़लाइन लाइट्स आउट पहेली।"
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "श्नाप्सन (Schnapsen)"
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "एक व्यक्ति के लिए, एक कंप्यूटर खिलाड़ी के सामने, श्नाप्सन का मुफ़्त ऑफ़लाइन खेल।"
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "दुराक (Durak)"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "दुराक का मुफ़्त, ऑफ़लाइन खेल, एक व्यक्ति के लिए, एक से तीन कंप्यूटर खिलाड़ियों के सामने।"
   },
   "game.kitchen-cassino.type": {
    "en": "Cassino",

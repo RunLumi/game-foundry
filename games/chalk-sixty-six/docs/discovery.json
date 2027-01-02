@@ -1,0 +1,147 @@
+{
+ "schema_version": 1,
+ "game_slug": "chalk-sixty-six",
+ "stage": "draft",
+ "player_job": "Play a Bummerl of Schnapsen alone on a phone, offline, against a computer player that is given only its own seat's cards, and be able to look at the whole pack after every hand, without coins, advertisements or an account.",
+ "distinctness": "Our only Schnapsen: 20 cards, two players, marriages of 20 and 40, a talon that can be closed, a count down from 7. Pinochle Parlor and Cribbage Table score differently and have no closing; the other card games are for tables of three or four or are solitaire. A tally of the deal is not new in our catalogue: Gin Rummy Table, Prop and Cop and Rooftop Two each have an \"Is the deal fair?\" tally. New here are the pack laid out in shuffle order after a hand and a fingerprint of the pack shown before the first card. Slate, table, cards, court figures and icon are drawn for this game. Risk: saving, language and telemetry code is vendored from the same kits as our other games, and Apple rejected some of our games under 4.3(a).",
+ "stop_test": "If 60 days after going live the listing has fewer than 30 installs, or Apple or Google call it repetitive, it gets no further work and the deal record moves into an existing card game as a feature.",
+ "intents": [
+  {
+   "platform": "apple",
+   "market": "AT",
+   "locale": "de-DE",
+   "primary_query": "schnapsen",
+   "secondary_queries": [
+    "schnapsen offline",
+    "66 kartenspiel"
+   ],
+   "evidence": {
+    "status": "unknown",
+    "source": "Apple's public search and customer review feeds, Austrian storefront, as recorded in games/chalk-sixty-six/docs/CONTRACT.md",
+    "observed_on": "2027-01-02",
+    "metric": "'schnapsen' (AT): five rivals recorded; ratings 14,802 at 4.78 (updated 2026-12-30), 2,241 at 4.55 (updated 2026-12-16), 168 at 3.22 (updated 2026-05-18), 384 at 4.9 (the four-player game) and 4. No search volume, no download figure",
+    "value": null,
+    "coverage": "Austrian App Store, German. Only the newest reviews, one storefront, one reading. Nothing installed or played; Google Play and the German storefront not observed; the secondary queries were not searched. The metadata file named here is the English master: the German listing (docs/store/i18n/de.json) is a machine draft made by a later step and has had no native review",
+    "competitor_audit": "Of the 150 newest Austrian reviews of the most-rated rival, 119 have three stars or fewer; of 111 for the second, 76. Most of those read say the cards are not dealt at random. Older reviews of a third say marriages were not counted, the trump exchange and closing did not work, and advertisements were aggressive. Whether any rival's deal is in fact unfair is unknown and is not claimed. The independent review of 2027-01-02 read 31 listings and found that rivals already show related things: schnapsen.at shows a shuffle fingerprint before the first card and publishes its algorithm; another shows a shuffle number after each game; one has a luck meter; several say the computer sees only its own cards. The fixer did not re-read those listings.",
+    "gap": "Hypothesis, untested. Not found in the 31 listings read on 2027-01-02: the whole pack laid out in shuffle order with where each card went, and a tally per side of dealt trump aces and marriages. Not a lead: schnapsen.at's published, checkable fingerprint was stronger on verifiability than this game at review; the build now shows its own fingerprint before the first card with the shuffle and the format published, which closes that gap without going past it, and nobody has compared the two in play. Also ours: a computer player limited to its seat's view (a tested property), no coins, ads or account. Behind: ratings, online play, tournaments, German-suited cards, the four-player game, any player evidence."
+   },
+   "metadata_file": "games/chalk-sixty-six/docs/store/en-US.json",
+   "native_review": {
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+   }
+  },
+  {
+   "platform": "apple",
+   "market": "US",
+   "locale": "en-US",
+   "primary_query": "sixty six card game",
+   "secondary_queries": [
+    "schnapsen"
+   ],
+   "evidence": {
+    "status": "unknown",
+    "source": "Apple's public search feed, US storefront, as recorded in games/chalk-sixty-six/docs/CONTRACT.md",
+    "observed_on": "2027-01-02",
+    "metric": "'sixty six card game' (US): the leader has 142 US ratings. No search volume, no download figure",
+    "value": null,
+    "coverage": "US App Store, English; one figure only. No reviews read, nothing installed or played, Google Play not observed",
+    "competitor_audit": "Not done for the US storefront.",
+    "gap": "Unknown. US demand looks small; the English listing exists because English is the master, not because demand was seen."
+   },
+   "metadata_file": "games/chalk-sixty-six/docs/store/en-US.json",
+   "native_review": {
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+   }
+  }
+ ],
+ "claim_trace": [
+  {
+   "claim": "The pack is shuffled once before the first card and its order is not touched again",
+   "build_evidence": "scripts/deal.gd shuffle(), os_seed(); scripts/rules.gd new_hand(); scripts/bout.gd follows_from_pack() (a saved hand is replayed from its shuffle number at every load)",
+   "test_evidence": "tests/test_deal.gd (200,000 deals; the dealing path reads no score, level or history); tests/test_rules.gd; tests/test_save.gd (54 kinds of edited save file; more than 2,000 played positions pass and each fails with two cards exchanged)"
+  },
+  {
+   "claim": "After a hand, Open the pack shows all 20 cards in order and where each went, with the fingerprint and the shuffle number",
+   "build_evidence": "scripts/deal.gd report(); scripts/pack_view.gd",
+   "test_evidence": "tests/test_deal.gd (3,000 hands for the report); tests/test_flow.gd; tests/test_capture_states.gd (all twenty on one screen); capture 04-pack_mid"
+  },
+  {
+   "claim": "Before the first card of a hand a fingerprint of the shuffled pack is shown; it can be checked against the opened pack",
+   "build_evidence": "scripts/deal.gd fingerprint(); scripts/table.gd deal_out(); scripts/slate.gd; scripts/rule_card.gd (the recipe); tools/check_pack.py (Python, without the game)",
+   "test_evidence": "tests/test_deal.gd (seven fingerprints pinned from Python's hashlib); tools/check_pack.py --self-test; tests/test_table_talk.gd (on the table before any card is face up, already in the save file, equal to the recomputed value, with and without reduced motion); tests/test_flow.gd (the opened pack shows the recomputed value)"
+  },
+  {
+   "claim": "A tally since install of what each side was dealt in its first five cards",
+   "build_evidence": "scripts/tally.gd; scripts/ledger.gd; scripts/slate.gd",
+   "test_evidence": "tests/test_flow.gd; tests/test_save.gd (a hand counted once); capture 05-tally_many"
+  },
+  {
+   "claim": "The computer player is given only what its seat can see",
+   "build_evidence": "scripts/seat_view.gd; scripts/bout.gd (AI.choose with SeatView.of)",
+   "test_evidence": "tests/test_ai.gd (5,399 view comparisons)"
+  },
+  {
+   "claim": "Marriages of 20 and 40, trump jack swap, closing the talon, a Bummerl from 7 with chalk dots and Schneider",
+   "build_evidence": "scripts/rules.gd; scripts/table.gd; scripts/slate.gd",
+   "test_evidence": "tests/test_rules.gd (200,000 random hands against a second referee); tests/test_scene.gd; tests/test_flow.gd"
+  },
+  {
+   "claim": "The trump suit stays in view for the whole hand and the pack shows how many cards are left",
+   "build_evidence": "scripts/table.gd (trump mark in the header, count on the pack)",
+   "test_evidence": "tests/test_table_talk.gd (talon open, closed and used up)"
+  },
+  {
+   "claim": "Three computer players; the sharp one plays the rest of the hand exactly once the talon is used up",
+   "build_evidence": "scripts/ai.gd; scripts/endgame.gd; scripts/words.gd",
+   "test_evidence": "tests/test_ai.gd (270 exact-end positions; 2,000 Bummerls per pairing, numbers in docs/RULES-NOTES.md)"
+  },
+  {
+   "claim": "The hint marks a move and gives its reason in one sentence on the ? card, beside the rules in three steps and the rules that decide a hand",
+   "build_evidence": "scripts/hint.gd; scripts/reasons.gd; scripts/rule_card.gd",
+   "test_evidence": "tests/test_hint.gd (89,434 hints); tests/test_help_sheet.gd"
+  },
+  {
+   "claim": "Count my points for me can be switched off; a wrong call then loses the hand and a 66 nobody calls counts for nothing",
+   "build_evidence": "scripts/rules.gd (auto_claim); scripts/slate.gd",
+   "test_evidence": "tests/test_rules.gd (built positions and 200,000 random hands against the referee); tests/test_scene.gd; tests/test_table_talk.gd"
+  },
+  {
+   "claim": "Four-colour suits, larger text, high contrast, reduced motion",
+   "build_evidence": "scripts/deck_art.gd; scripts/kit/display.gd; scripts/slate.gd",
+   "test_evidence": "tests/test_card_deck.gd; tests/test_text_size.gd; tests/test_contrast.gd; tests/test_ui_sweep.gd; capture 08-large_home"
+  },
+  {
+   "claim": "Saved after every move",
+   "build_evidence": "scripts/ledger.gd; scripts/bout.gd",
+   "test_evidence": "tests/test_save.gd; tests/test_flow.gd (kill and resume)"
+  },
+  {
+   "claim": "No ads, purchases, coins or account; anonymous usage statistics with a switch in Settings",
+   "build_evidence": "scripts/telemetry/; scripts/slate.gd (the switch appears only in a build that carries the telemetry settings file; this engineering build carries none)",
+   "test_evidence": "tests/test_release_config.gd; tests/test_menu_links.gd (the footer speaks of statistics only in a build that sends them); the switch itself was not seen in a build with the settings file"
+  },
+  {
+   "claim": "Plays offline",
+   "build_evidence": "no network use except the optional usage statistics",
+   "test_evidence": "not tested in airplane mode on a device"
+  }
+ ],
+ "web": {
+  "canonical_url": "",
+  "status": "draft",
+  "reviewer": "",
+  "reviewed_on": "",
+  "evidence": ""
+ },
+ "measurement": {
+  "d7_min_percent": 15,
+  "min_cohort": 100,
+  "organic_installs_60d": 1000,
+  "review_date": "2027-04-02",
+  "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 30 installs in 60 days."
+ }
+}

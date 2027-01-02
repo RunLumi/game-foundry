@@ -210,8 +210,8 @@ def _canonical_game_name(root: Path, slug: str, platform: str) -> str:
                 name = (master.get("google_play") or {}).get("title") or (master.get("apple") or {}).get("name")
             if name:
                 return str(name)
-        except (OSError, json.JSONDecodeError):
-            pass
+        except (OSError, json.JSONDecodeError) as err:
+            print(f"warning: {slug}: could not read {master_path}: {err}", file=sys.stderr)
     return slug.replace("-", " ").title()
 
 

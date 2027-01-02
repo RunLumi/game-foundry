@@ -2,28 +2,56 @@
   "schema_version": 1,
   "game_slug": "farkle-table",
   "stage": "draft",
-  "player_job": "Play a familiar dice scoring game at a comfortable pace.",
-  "distinctness": "Our only push-your-luck six-dice Farkle game (3,000/10,000 matches, solo vs three transparent CPU temperaments or pass-and-play); differs from Yatzy Veranda (five-dice score card). Original green-felt/walnut visual system and Alegreya + Figtree type pairing; no casino chrome, wagers or competitor art used.",
-  "stop_test": "If 28 days after 1.0.1 is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'farkle dice game' in the iTunes Search API, or brings fewer than 300 installs in 60 days, stop investing in this intent and revisit.",
+  "player_job": "Play Farkle offline under the family's own rules, or let the phone keep score while real dice are rolled.",
+  "distinctness": "Our only Farkle. One rule engine serves the game, the hints, the computers and a score sheet for real dice. Exact odds, an account of dice against choices, and the same match again with the other player's dice. Original 3D dice and paper sheet.",
+  "stop_test": "Outside the U.S. App Store top 50 for both 'farkle scorekeeper' and 'farkle no ads', or not among the first 30 on Google Play for 'farkle scorekeeper', 30 days after 1.1.0 is live in that store: stop investing in this intent.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "farkle dice game",
+      "primary_query": "farkle scorekeeper",
       "secondary_queries": [
-        "farkle offline",
-        "dice scoring game"
+        "farkle no ads",
+        "farkle",
+        "10000 dice game",
+        "farkle score"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
+        "status": "observed",
+        "source": "https://itunes.apple.com/search?term=farkle%20scorekeeper&entity=software&country=us&limit=200 ; Apple search hints for 'farkle' (storefront 143441)",
+        "observed_on": "2027-01-02",
+        "metric": "autocomplete: 'farkle scorekeeper' is the first suggestion for 'farkle', 'farkle no ads' the only one for 'farkle no'; no volume figure",
         "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "coverage": "US App Store, English; one observation",
+        "competitor_audit": "docs/research/aso-daily/20270102.md: top 10 for 'farkle scorekeeper' = 2581, 1, 87, 300, 1, 5, 1, 7, 2, 1 ratings; the leader was last updated 2023-08-10. Low reviews: dice not trusted, ads, crashes, rules that differ",
+        "gap": "Score sheet that adds up the dice by the house rules and a full game in one app, no ads."
+      },
+      "metadata_file": "games/farkle-table/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    },
+    {
+      "platform": "google_play",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "farkle scorekeeper",
+      "secondary_queries": [
+        "farkle offline",
+        "farkle score"
+      ],
+      "evidence": {
+        "status": "observed",
+        "source": "https://play.google.com/store/search?q=farkle%20scorekeeper&c=apps&hl=en_US&gl=US",
+        "observed_on": "2027-01-02",
+        "metric": "install bands of the first ten: 10K+, 1K+, 10+, 10K+, 100+, 50+, 10+, 5+, 50+, 100+",
+        "value": null,
+        "coverage": "US Google Play, English, not signed in; one observation",
+        "competitor_audit": "docs/research/aso-daily/20270102.md: five of the first ten have 50 installs or fewer. We are not among the first 29.",
+        "gap": "The same, free and offline."
       },
       "metadata_file": "games/farkle-table/docs/store/en-US.json",
       "native_review": {
@@ -35,19 +63,29 @@
   ],
   "claim_trace": [
     {
-      "claim": "Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-      "build_evidence": "No ads or third-party analytics SDKs; first-party usage telemetry with Settings switch in games/farkle-table/project.godot, export_presets.cfg, scripts/telemetry/",
-      "test_evidence": "tools/run_game_tests.sh games/farkle-table"
+      "claim": "The pad adds up real dice by your rules, one to eight players, every step can be taken back",
+      "build_evidence": "scripts/pad.gd",
+      "test_evidence": "tests/test_pad.gd"
     },
     {
-      "claim": "Fair six-dice scoring rules, hot dice, optional no-score odds and three computer temperaments (plus pass-and-play)",
-      "build_evidence": "games/farkle-table/scripts/rules.gd, scripts/main.gd, scripts/table.gd",
-      "test_evidence": "games/farkle-table/tests/test_rules.gd, tests/test_exhaustive.gd, tests/test_scene.gd"
+      "claim": "The computers, hints and score sheet follow the house rules",
+      "build_evidence": "scripts/rules.gd, odds.gd, match.gd",
+      "test_evidence": "tests/test_rules.gd (229,006 checks against a second scorer), test_odds.gd, test_match.gd"
     },
     {
-      "claim": "Larger text, High contrast, Reduce motion and safe-area layout",
-      "build_evidence": "games/farkle-table/scripts/palette.gd, scripts/sheets.gd, scripts/main.gd",
-      "test_evidence": "games/farkle-table/tests/test_contrast.gd, tests/test_text_size.gd, tests/test_safe_area.gd, tests/test_ui_sweep.gd"
+      "claim": "All dice of a match are fixed before the first roll; computers never get better ones",
+      "build_evidence": "scripts/dice.gd; match.gd decide() sees only dice on the table",
+      "test_evidence": "tests/test_dice.gd"
+    },
+    {
+      "claim": "Points brought by the dice and given away by choices",
+      "build_evidence": "scripts/match.gd",
+      "test_evidence": "tests/test_match.gd _account"
+    },
+    {
+      "claim": "Offline, no ads, no account",
+      "build_evidence": "no ad or account code; statistics can be switched off",
+      "test_evidence": "tests/test_release_config.gd"
     }
   ],
   "web": {

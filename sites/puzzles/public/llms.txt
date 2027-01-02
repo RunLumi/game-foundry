@@ -1,6 +1,6 @@
 # Streamentry Puzzles
 
-> 99 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
+> 101 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
 
 Facts that apply to every game on this site:
 - Price: free. No ads, no in-app purchases, no subscriptions.
@@ -40,6 +40,8 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Hearts Table](https://runlumi.app/games/hearts-table/): Hearts. Hearts Table is a free, offline Hearts card game for one player. Available: App Store (https://apps.apple.com/us/app/id6846689784); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.heartstable).
 - [Prop & Cop](https://runlumi.app/games/prop-and-cop/): Solo whist. Prop & Cop is a free, offline game of solo whist for one person against three computer players. Available: not available to download yet.
 - [Rooftop Two](https://runlumi.app/games/rooftop-two/): Big Two. Rooftop Two is a free, offline game of Big Two for one person against three computer players. Available: not available to download yet.
+- [Chalk Sixty-Six](https://runlumi.app/games/chalk-sixty-six/): Schnapsen. Chalk Sixty-Six is a free, offline game of Schnapsen for one person against one computer player. Available: not available to download yet.
+- [Night Train Durak](https://runlumi.app/games/night-train-durak/): Durak. Night Train Durak is a free, offline game of Durak for one person against one to three computer players. Available: not available to download yet.
 - [Gin Rummy Table](https://runlumi.app/games/gin-rummy-table/): Gin Rummy. Gin Rummy Table is a free, offline gin rummy game for one player against the computer. Available: App Store (https://apps.apple.com/us/app/id6846735723).
 - [Canasta Table](https://runlumi.app/games/canasta-table/): Canasta. Canasta Table is a free, offline two-player canasta game. Available: App Store (https://apps.apple.com/us/app/id6846770148).
 - [Pinochle Parlor](https://runlumi.app/games/pinochle-parlor/): Two-hand pinochle. Pinochle Parlor is a free, offline two-hand pinochle practice game for one player. Available: App Store (https://apps.apple.com/us/app/id6841287404); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.pinochleparlor).
@@ -147,7 +149,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Dust & Gold](https://runlumi.app/games/dust-and-gold/): Tile placement puzzle. Dust and Gold is an offline tile placement puzzle with 60 gardens, no ads, no account and no timers. Available: App Store (https://apps.apple.com/us/app/id6842234830).
 - [Pneuma](https://runlumi.app/games/pneuma/): Kite flying game. Pneuma is a free, offline kite flying game with 60 original courses, no ads and no account. Available: App Store (https://apps.apple.com/us/app/id6842235142).
 - [Empty Boat](https://runlumi.app/games/empty-boat/): Boat steering game. Empty Boat is an offline boat steering game in which you guide a small boat down a river through sixty stretches, with no ads and no account. Available: App Store (https://apps.apple.com/us/app/id6842235613).
-- [Slowstep](https://runlumi.app/games/slowstep/): Walking drawing game. Slowstep is an offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape. Available: App Store (https://apps.apple.com/us/app/id6842236429).
+- [Slowstep](https://runlumi.app/games/slowstep/): Walking drawing game. Slowstep is an offline game in which slow, even steps uncover an ink painting. Available: App Store (https://apps.apple.com/us/app/id6842236429).
 - [Note and Dissolve](https://runlumi.app/games/note-and-dissolve/): Sorting puzzle game. Note & Dissolve is an offline sorting puzzle game set in a quiet courtyard, with no account and no ads. Available: App Store (https://apps.apple.com/us/app/id6842235354).
 - [The Second Arrow](https://runlumi.app/games/second-arrow/): Tap reaction puzzle. The Second Arrow is an offline tap puzzle with 60 stages, no account and no ads. Available: App Store (https://apps.apple.com/us/app/id6842235097).
 - [UNFOLLOW](https://runlumi.app/games/unfollow/): Crowd walking game. UNFOLLOW is a free, offline 60-second walking game set on a fictional night-market street, with no ads, no purchases and no account. Available: App Store (https://apps.apple.com/us/app/id6840959152); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.unfollow).
