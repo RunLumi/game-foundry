@@ -1208,8 +1208,8 @@
    "text": "Ходьба и рисование"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Офлайн-игра о ходьбе и рисовании: нажимайте Step с каждым шагом, и на пейзаже тушью появится новый мазок кисти."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Офлайн-игра, в которой медленные ровные шаги открывают картину тушью."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",

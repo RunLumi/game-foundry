@@ -1211,8 +1211,8 @@
    "text": "歩いて描くゲーム"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "足が着くたびにStepをタップし、一歩ごとに水墨の風景に筆の跡を描く、オフラインの歩行ゲームです。"
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "ゆっくりと一定の歩みで、一枚の水墨画が少しずつ現れるオフラインゲームです。"
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",

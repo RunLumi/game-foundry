@@ -49,8 +49,8 @@ jobs:
             godot --headless --path games/slowstep --script "res://tests/$name" 2>&1 | tee "$log"
             status=${PIPESTATUS[0]}
             echo "::endgroup::"
-            # The iPhone-only add-on has no Linux library, so Godot reports it missing here.
-            if [ "$status" -ne 0 ] || grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$log" | grep -vF "foundry_apple_net.gdextension"; then
+            # The two iPhone-only add-ons have no Linux library, so Godot reports them missing here.
+            if [ "$status" -ne 0 ] || grep -E 'SCRIPT ERROR|Parse Error|^ERROR:' "$log" | grep -vF -e "foundry_apple_net.gdextension" -e "foundry_review.gdextension"; then
               echo "::error::$name failed (exit $status)"
               exit 1
             fi

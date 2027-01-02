@@ -1234,8 +1234,8 @@
    "text": "Jogo de caminhar e desenhar"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Um jogo offline de caminhar e desenhar em que você toca em Step quando cada pé toca o chão, e cada passo pinta uma pincelada em uma paisagem a nanquim."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Um jogo offline em que passos lentos e regulares revelam uma pintura a nanquim."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",

@@ -1236,8 +1236,8 @@
    "text": "Jeu de marche et de dessin"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Un jeu de marche et de dessin hors ligne : vous touchez Step à chaque pas, et chaque pas trace un coup de pinceau sur un paysage à l’encre."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Un jeu hors ligne où des pas lents et réguliers font apparaître une peinture à l’encre."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",

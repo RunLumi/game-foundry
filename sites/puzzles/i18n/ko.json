@@ -1207,8 +1207,8 @@
    "text": "걸으며 그리는 게임"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "발이 땅에 닿을 때마다 Step을 누르면 걸음마다 수묵 풍경에 붓 자국이 남는 오프라인 걷기 그림 게임입니다."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "느리고 고른 걸음으로 수묵화 한 점을 조금씩 드러내는 오프라인 게임입니다."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
