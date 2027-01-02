@@ -97,18 +97,18 @@ def read(phrases: list[Row], names: dict[str, str], country: str, today: dt.date
         if entry["slug"] not in names:
             problems.append(f"{entry['slug']}: not on sale in {country}")
             continue
-        for wait in (20, 60, None):  # Apple answers 403 or 429 when it has had enough
-            started = time.monotonic()
-            status, _, body = fetch(search_url(entry["phrase"], country))
-            sleep(max(0.0, PAUSE - (time.monotonic() - started)))
-            if status not in (403, 429) or wait is None:
-                break
-            sleep(wait)
         try:
+            for wait in (20, 60, None):  # Apple answers 403 or 429 when it has had enough
+                started = time.monotonic()
+                status, _, body = fetch(search_url(entry["phrase"], country))
+                sleep(max(0.0, PAUSE - (time.monotonic() - started)))
+                if status not in (403, 429) or wait is None:
+                    break
+                sleep(wait)
             if status != 200:
                 raise ValueError(f"HTTP {status}")
             position, results, ratings = measure(entry["slug"], body)
-        except (KeyError, ValueError) as error:
+        except (OSError, KeyError, ValueError) as error:
             problems.append(f"{entry['phrase']}: {error}")
             continue
         rows.append({"date": today.isoformat(), "country": country, **entry, "live_name": names[entry["slug"]],
