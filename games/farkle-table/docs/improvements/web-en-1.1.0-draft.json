@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "category": "board-and-dice-games",
+ "game_type": "Farkle",
+ "also_called": [],
+ "seo_title": "Farkle Scorekeeper and Offline Dice Game, No Ads | Farkle Table",
+ "meta_description": "Score your real Farkle dice by your own house rules, or play Farkle offline against the computer. Free, no ads, fair dice you can check.",
+ "answer": "Farkle Table is a free app that does two things. It keeps the score when you roll real Farkle dice: one to eight players tap the dice they set aside, and the pad adds them up by your house rules. And it plays Farkle offline, against one to three computers or with up to four people passing one phone. Hints say why, every die is counted, and after a match you see what the dice brought and what your choices cost. There are no ads, no account and no purchases.",
+ "how_to_play": [
+  "Roll six dice. Tap the dice that score to keep them, at least one each time. A single 1 is worth 100 and a single 5 is worth 50.",
+  "Under the table rules three alike are worth 100 times their number, and three ones are 1,000. Four, five and six alike are worth two, three and four times as much. A straight from 1 to 6 or three pairs is 1,500. You can change all of this in House rules.",
+  "Roll the dice you have left for more, or bank the points of this turn.",
+  "A roll without a score is a farkle, and the points of this turn are gone. When all six dice have scored, you roll six again.",
+  "The first player to reach 3,000, 5,000 or 10,000 wins, or has to hold the lead through one last turn of the others, if your house plays it that way."
+ ],
+ "rules_notes": [
+  {
+   "heading": "How do I keep score for real Farkle dice?",
+   "text": "Open \"Score real dice\", enter the names, and tap the dice each player sets aside. Tap \"Next roll\" when they roll again, then \"Bank\" or \"Farkle\". The pad adds up by your house rules. You can also type the points. Every step can be taken back, and the finished sheet can be copied as text."
+  },
+  {
+   "heading": "Which house rules can I set?",
+   "text": "The goal, the opening score, a last turn for the others, the value of three ones, four to six alike, a straight, three pairs, two triplets, four alike and a pair, and a penalty for three farkles in a row. Two ready sets are included. The computers, the hints and the score pad follow your rules."
+  },
+  {
+   "heading": "Are the dice fair?",
+   "text": "All dice of a match are fixed by chance before the first roll, and the computers never get better ones. The app counts every die and every farkle since version 1.1 beside what the odds say. After a match you can play it again with the other player's dice."
+  }
+ ],
+ "tips": [
+  "With one die left a roll misses 67 times in 100, with two dice 44 times, with six dice about 2 times.",
+  "You do not have to keep every die that scores. One 5 and five dice to roll is often worth more than two 5s and four dice.",
+  "Under the table rules an average turn, played as well as possible, brings about 580 points.",
+  "Press the light bulb for the best choice and the number that decides. Press it again to take those dice."
+ ],
+ "faq": [
+  {
+   "q": "Can I use it only as a Farkle scorekeeper?",
+   "a": "Yes. The score sheet works on its own for one to eight players, and the app opens where you left it."
+  },
+  {
+   "q": "Can several people play on one phone?",
+   "a": "Yes. Up to four people can pass the phone around, with or without computers at the table."
+  },
+  {
+   "q": "What happens if I leave in the middle of a turn?",
+   "a": "The dice stay where they were. Leaving does not roll again."
+  },
+  {
+   "q": "Who are the computers?",
+   "a": "Cora stops early, Sam takes some risk, Ben rolls on, and Vera plays the exact odds."
+  },
+  {
+   "q": "Can I move to a new phone?",
+   "a": "Yes. Backup in the menu gives you a text to copy to the new phone. It holds your match, score sheet, rules and records."
+  }
+ ],
+ "sources": [
+  {
+   "claim": "scoring, house rules and their values, ready sets",
+   "file": "games/farkle-table/scripts/rules.gd"
+  },
+  {
+   "claim": "score pad for one to eight players, next roll, undo, copy as text",
+   "file": "games/farkle-table/scripts/pad.gd"
+  },
+  {
+   "claim": "dice fixed before the first roll",
+   "file": "games/farkle-table/scripts/dice.gd"
+  },
+  {
+   "claim": "computers, last turn, same match with other dice, account",
+   "file": "games/farkle-table/scripts/match.gd"
+  },
+  {
+   "claim": "average turn and farkle chances",
+   "file": "games/farkle-table/tests/test_odds.gd"
+  },
+  {
+   "claim": "backup text",
+   "file": "games/farkle-table/scripts/records.gd"
+  }
+ ]
+}
