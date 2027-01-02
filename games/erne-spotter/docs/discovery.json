@@ -1,0 +1,82 @@
+{
+ "schema_version": 1,
+ "game_slug": "erne-spotter",
+ "stage": "draft",
+ "player_job": "Learn the short words that English crosswords reuse, a few minutes at a time, so that fewer puzzles stall on them. The player in mind is an adult of 40 or older who solves crosswords; nobody of that age has been observed playing it. Age fit not validated.",
+ "distinctness": "Not shown to players. Our only game that teaches words by spaced repetition: small crossing grids built from the words that are due. No screen is reused from our other word games. It shares the kits (display, feedback, telemetry, review, languages) with our other games, so an Apple 4.3(a) rejection remains possible.",
+ "stop_test": "If 30 days after going live on a store the listing has fewer than 30 first downloads, do not expand it.",
+ "intents": [
+  {
+   "platform": "apple",
+   "market": "US",
+   "locale": "en-US",
+   "primary_query": "crosswordese",
+   "secondary_queries": [
+    "crossword words practice",
+    "crossword vocabulary trainer"
+   ],
+   "evidence": {
+    "status": "unknown",
+    "source": "Apple's public search and review feed (US), desk screen recorded in games/erne-spotter/DESIGN.md",
+    "observed_on": "2027-01-02",
+    "metric": "'crosswordese' (US): the results are crossword games and no app that teaches these words. Search volume: unknown. No download figure, no grossing rank. Demand not validated",
+    "value": null,
+    "coverage": "US App Store, English, one day. Nothing installed or played; prices inside the apps not checked; Google Play not observed",
+    "competitor_audit": "Alternatives by listing only, all observed 2027-01-02, all free to download. NYT Games (6.53.0, 2026-12-22; 307,785 ratings at 4.8) https://apps.apple.com/us/app/id307569751 . Crossword Puzzle Redstone (1.7.7, 2026-11-13; 117,179 at 4.8) https://apps.apple.com/us/app/id957848865 . Crosswords With Friends (2026-12-01; 62,917 at 4.5) https://apps.apple.com/us/app/id1184083151 . Crossword by puzzling.com (5.0.2, 2026-12-08; 43,635 at 4.5) https://apps.apple.com/us/app/id859866568 . The 1-3 star reviews read (puzzling.com 100 newest, NYT Games 50, Crosswords With Friends 50) are about crashes, advertisements and payments; no recurring complaint about crosswordese was found.",
+    "gap": "Where we would lead (untested): a word that was missed is offered again within a few corners, each with an original clue, and it is typed rather than read. Where we trail: 378 words is a fraction of what crosswords use; one clue a word; no real crossword and no daily puzzle; no ratings, installs or player evidence."
+   },
+   "metadata_file": "games/erne-spotter/docs/store/en-US.json",
+   "native_review": {
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+   }
+  }
+ ],
+ "claim_trace": [
+  {
+   "claim": "378 short words with original clues in ten groups",
+   "build_evidence": "data/words.json",
+   "test_evidence": "tests/test_words.gd"
+  },
+  {
+   "claim": "Each corner is a small crossword of about six words",
+   "build_evidence": "scripts/grid.gd build()",
+   "test_evidence": "tests/test_grid.gd (2,500 random corners; mean 5.9 words)"
+  },
+  {
+   "claim": "A word typed without help waits longer; a word wrong or peeked comes back soon; new words join, common first",
+   "build_evidence": "scripts/spotter.gd, scripts/corner.gd outcome()",
+   "test_evidence": "tests/test_spotter.gd, tests/test_corner.gd"
+  },
+  {
+   "claim": "After each corner the words are listed with clues and field notes; the field guide keeps unmet words hidden",
+   "build_evidence": "scripts/sheets.gd",
+   "test_evidence": "tests/test_flow.gd, tests/test_help_sheet.gd"
+  },
+  {
+   "claim": "No timer, no lives, no ads, no purchases, no account; plays offline; statistics can be switched off",
+   "build_evidence": "scripts/main.gd, shared telemetry kit",
+   "test_evidence": "not tested in airplane mode on a device"
+  },
+  {
+   "claim": "Larger text, high contrast, night colours, reduced motion; backup, restore and text export; menus in 36 languages",
+   "build_evidence": "scripts/sheets.gd, scripts/save.gd, i18n/",
+   "test_evidence": "tests/test_fit.gd, test_contrast.gd, test_help_sheet.gd, test_flow.gd, test_locales*.gd. Translations are machine drafts, native review pending"
+  }
+ ],
+ "web": {
+  "canonical_url": "",
+  "status": "draft",
+  "reviewer": "",
+  "reviewed_on": "",
+  "evidence": ""
+ },
+ "measurement": {
+  "d7_min_percent": 15,
+  "min_cohort": 100,
+  "organic_installs_60d": 1000,
+  "review_date": "2027-04-01",
+  "attribution_limitations": "No demand volume observed. Rival ratings are not install data. The thresholds are the portfolio's experiment goals, not a forecast. The product's own stop rule is 30 first downloads in 30 days."
+ }
+}

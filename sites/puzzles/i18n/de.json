@@ -1445,6 +1445,14 @@
   "game.kitchen-cassino.blurb": {
    "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
    "text": "Cassino, das Kartenspiel mit Summen und Bauten, für eine Person gegen den Computer. Kostenlos und offline."
+  },
+  "game.erne-spotter.type": {
+   "en": "Crosswordese word drill",
+   "text": "Kreuzworträtsel-Wörter üben"
+  },
+  "game.erne-spotter.blurb": {
+   "en": "An offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again.",
+   "text": "Ein Offline-Spiel zum Lernen der kurzen Wörter, die englische Kreuzworträtsel immer wieder verwenden, etwa erne, etui und olio."
   }
  }
 }
