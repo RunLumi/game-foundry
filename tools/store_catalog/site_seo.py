@@ -24,7 +24,7 @@ def esc(text: str) -> str:
 def head(*, title: str, description: str, url: str, image: str, image_alt: str,
          og_type: str = "website", large_image: bool = True, noindex: bool = False,
          graph: list[dict] | None = None, og_locale: str = "en_US",
-         alternates: list[tuple[str, str]] | None = None, og_alternates: list[str] | None = None) -> str:
+         alternates: list[tuple[str, str]] | None = None, og_alternates: list[str] | None = None, apple_app_id: str = "") -> str:
     """`alternates` is the page set's (hreflang code, URL) list, the same on every page of the set."""
     hreflang = [f'<link rel="alternate" hreflang="{code}" href="{esc(href)}">' for code, href in alternates or []]
     lines = [
@@ -45,6 +45,8 @@ def head(*, title: str, description: str, url: str, image: str, image_alt: str,
         *[f'<meta property="og:locale:alternate" content="{other}">' for other in og_alternates or []],
         f'<meta name="twitter:card" content="{"summary_large_image" if large_image else "summary"}">',
     ]
+    if apple_app_id:
+        lines.append(f'<meta name="apple-itunes-app" content="app-id={esc(apple_app_id)}">')
     if graph:
         body = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False,
                           separators=(",", ":")).replace("<", "\\u003c")

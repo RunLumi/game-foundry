@@ -155,6 +155,18 @@ def spades_table(m: Mono) -> None:
     m.spade(7.5, 6, 23, 0)
 
 
+def kitchen_cassino(m: Mono) -> None:
+    _card(m, -17, 12, 17, 26, -13)
+    m.poly([(-23, 5), (-16, 16), (-23, 27), (-30, 16)], 0)
+    m.turn()
+    _card(m, 17, 12, 17, 26, 13)
+    m.spade(22, 18, 10, 0)
+    m.turn()
+    m.poly([(-9, -43), (9, -43), (10, -19), (5, -14), (5, -10), (10, -4), (8, 8), (-8, 8), (-10, -4), (-5, -10), (-5, -14), (-10, -19)], halo=3.5)
+    m.line([(0, -43), (0, -23)], 3.5, 0)
+    m.line([(-11, -12), (11, -12)], 4, 0)
+
+
 def lacquer_river(m: Mono) -> None:
     """The gold horse on its scalloped lacquer piece, traced by eye from the color icon."""
     for a in arc(0, 0, 36, 0, 315):

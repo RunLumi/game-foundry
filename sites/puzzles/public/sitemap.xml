@@ -318,6 +318,15 @@
     <image:image><image:loc>https://runlumi.app/games/hanafuda-garden/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/kitchen-cassino/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/freecell-table/</loc>
     <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/freecell-table/icon.png</image:loc></image:image>
@@ -346,7 +355,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/kakuro-compass/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/kakuro-compass/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/kakuro-compass/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/kakuro-compass/shot-2.webp</image:loc></image:image>
@@ -355,7 +364,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/killer-sudoku-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/killer-sudoku-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/killer-sudoku-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/killer-sudoku-table/shot-2.webp</image:loc></image:image>
@@ -364,7 +373,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/futoshiki-terrace/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/futoshiki-terrace/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/futoshiki-terrace/shot-1.webp</image:loc></image:image>
   </url>
@@ -379,7 +388,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/hidato-walk/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/hidato-walk/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/hidato-walk/shot-1.webp</image:loc></image:image>
   </url>
@@ -394,20 +403,20 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/renzoku-meadow/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/renzoku-meadow/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/renzoku-meadow/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/takuzu-lab/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/takuzu-lab/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/takuzu-lab/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/takuzu-lab/shot-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/ripple-rooms/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/ripple-rooms/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/ripple-rooms/shot-1.webp</image:loc></image:image>
   </url>
@@ -422,7 +431,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ledger-math/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/ledger-math/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/ledger-math/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/ledger-math/shot-2.webp</image:loc></image:image>
@@ -431,7 +440,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ten-pair-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/ten-pair-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/ten-pair-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/ten-pair-table/shot-2.webp</image:loc></image:image>
@@ -877,7 +886,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/tangram-atelier/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/tangram-atelier/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/tangram-atelier/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/tangram-atelier/shot-2.webp</image:loc></image:image>
@@ -886,7 +895,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/sliding-tiles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/sliding-tiles/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/sliding-tiles/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/sliding-tiles/shot-2.webp</image:loc></image:image>
@@ -922,7 +931,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pipe-garden/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/pipe-garden/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pipe-garden/shot-1.webp</image:loc></image:image>
   </url>
@@ -937,7 +946,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/good-eye/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/good-eye/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/good-eye/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/good-eye/shot-2.webp</image:loc></image:image>
@@ -952,62 +961,62 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/monsoon-arcology/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/monsoon-arcology/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/monsoon-arcology/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/orbit-decay/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/orbit-decay/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/orbit-decay/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/stomplands/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/stomplands/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/stomplands/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/stillness-detective/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/stillness-detective/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/stillness-detective/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/stillness-detective/shot-2.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/difficult-guest/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/difficult-guest/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/difficult-guest/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/gateless-gate/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/gateless-gate/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/gateless-gate/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/karma-ripples/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/karma-ripples/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/karma-ripples/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/dust-and-gold/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/dust-and-gold/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/dust-and-gold/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/pneuma/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/pneuma/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pneuma/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/empty-boat/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/empty-boat/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/empty-boat/shot-1.webp</image:loc></image:image>
   </url>
@@ -1022,13 +1031,13 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/note-and-dissolve/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/note-and-dissolve/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/note-and-dissolve/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/second-arrow/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/second-arrow/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/second-arrow/shot-1.webp</image:loc></image:image>
   </url>

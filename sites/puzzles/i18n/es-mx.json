@@ -1430,6 +1430,15 @@
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "Un juego de Durak gratis y sin conexión, para una persona contra uno a tres jugadores de la computadora."
   },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "Cassino",
+   "keep": true
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "Cassino, el juego de cartas de sumas y grupos, para una persona contra la computadora. Gratis y sin conexión."
+  },
   "game.erne-spotter.type": {
    "en": "Crosswordese word drill",
    "text": "Práctica de palabras de crucigrama"

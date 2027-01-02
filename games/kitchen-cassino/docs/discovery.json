@@ -1,0 +1,82 @@
+{
+ "schema_version": 1,
+ "game_slug": "kitchen-cassino",
+ "stage": "draft",
+ "player_job": "Play Cassino alone on a phone, offline, against a computer player that is held to the same rules and given only its own seat's cards, with every capture written out as a sum and every point listed after the hand, without ads, purchases or an account.",
+ "distinctness": "Our only Cassino: a fishing game where cards are captured by matching and adding, with builds. Hanafuda Garden is also a capture game but matches flower months on a 48-card pack and scores combinations; no game of ours has sums or builds. The table, oilcloth, clothes peg, receipt, cards, court figures and icon are drawn for this game, and the screens were written for it. Risk: saving, language, review and telemetry code is vendored from the same kits as our other games, card games from this account already include several of the kind, and Apple rejected some of our games under 4.3(a).",
+ "stop_test": "If 60 days after going live the listing has fewer than 30 installs, or Apple or Google call it repetitive, it gets no further work.",
+ "intents": [
+  {
+   "platform": "apple",
+   "market": "US",
+   "locale": "en-US",
+   "primary_query": "cassino card game",
+   "secondary_queries": [
+    "cassino",
+    "cassino offline"
+   ],
+   "evidence": {
+    "status": "unknown",
+    "source": "Apple's public search, listing and customer review feeds, US storefront, as recorded in games/kitchen-cassino/docs/CONTRACT.md",
+    "observed_on": "2027-01-02",
+    "metric": "'cassino card game' (US): the leader 'Cassino!' has 311 ratings at 3.74 (updated 2026-11-21); 'Cassino: Classic Card Game' has 15; two further Cassino apps have 10 and 5. No search volume, no download figure; three more found by the review: 'Cassino Card Game' (no ratings, 2026-12-20), 'Cassino Royale' (1 rating), 'Cassinito' (4 ratings, 2026-12-22)",
+    "value": null,
+    "coverage": "US App Store, English, one reading. Nothing installed or played. Google Play not observed.",
+    "competitor_audit": "Of the newest 130 US reviews of the leader on the public feed, 92 have three stars or fewer. Most of those say the computer cheats (it always has the card, builds without holding the card although a switch forbids it), that the deal is not believed, that the rules differ from the ones they know, or that ads cover the running count. Whether any of it is true of that app is unknown and is not claimed. Its listing states 1 to 3 computer players at four levels, local and online multiplayer and a tutorial. The second app's listing puts its two harder levels and other targets behind a one-time purchase.",
+    "gap": "Hypothesis, untested against rivals in play. Not a lead: other listings read on 2027-01-02 already state that moves are explained, builds are held to the rules, the computer sees only its own seat, and there are no ads. Not claimed by another listing that was read: every take written card by card as a sum, a receipt that names the card behind each point, and the whole pack opened after the hand. Behind: ratings, multiplayer, more than one opponent, partnerships, rule variants, Game Center, any player evidence."
+   },
+   "metadata_file": "games/kitchen-cassino/docs/store/en-US.json",
+   "native_review": {
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+   }
+  }
+ ],
+ "claim_trace": [
+  {
+   "claim": "Every move is written out as a sum, and a build is only allowed when its owner holds the card that takes it, the same for both sides",
+   "build_evidence": "scripts/rules.gd check(), apply(), explain()",
+   "test_evidence": "tests/test_rules.gd (random hands against a second referee)"
+  },
+  {
+   "claim": "The computer player is given only what its seat can see",
+   "build_evidence": "scripts/seat_view.gd; scripts/ai.gd",
+   "test_evidence": "tests/test_ai.gd"
+  },
+  {
+   "claim": "After each hand every point is listed with the cards that earned it",
+   "build_evidence": "scripts/rules.gd score()",
+   "test_evidence": "tests/test_rules.gd; tests/test_scene.gd"
+  },
+  {
+   "claim": "A fingerprint of the shuffled pack is shown before the first card, and the whole pack can be opened after the hand",
+   "build_evidence": "scripts/deal.gd",
+   "test_evidence": "tests/test_deal.gd"
+  },
+  {
+   "claim": "Three computer players, no ads, no purchases, no account, saved after every move",
+   "build_evidence": "scripts/ai.gd and the screens",
+   "test_evidence": "tests/test_ai.gd; tests/test_save.gd; tests/test_release_config.gd"
+  },
+  {
+   "claim": "Plays offline",
+   "build_evidence": "no network use except the optional usage statistics",
+   "test_evidence": "not tested in airplane mode on a device"
+  }
+ ],
+ "web": {
+  "canonical_url": "",
+  "status": "draft",
+  "reviewer": "",
+  "reviewed_on": "",
+  "evidence": ""
+ },
+ "measurement": {
+  "d7_min_percent": 15,
+  "min_cohort": 100,
+  "organic_installs_60d": 1000,
+  "review_date": "2027-04-02",
+  "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 30 installs in 60 days."
+ }
+}
