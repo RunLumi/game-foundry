@@ -32,7 +32,14 @@ A separate reviewer with its own referee, written from the sources before readin
 - **Better than the strongest rival: not shown.** By the listings it leads on no ads and on what it shows of the deal, and loses on German-suited cards, online play, tournaments and the four-player game. Nothing was played side by side.
 
 ## Checks
-@@CHECKS@@
+Build PC, Windows, Godot 4.7.2 headless, 2027-01-02, after all translations and the merge of main:
+- Game suite 22 of 22 files (18 shared, 4 independent). Engine tests at default sizes: rules 31,600,061 checks over 200,000 hands against a second referee, deal 34,260, computer players 27,735, hints 89,549; counted in the run before the translations. Strength, 2,000 Bummerls per pairing: Resi beats Poldi 86.5 %, Franz beats Resi 79.8 %, Franz beats Poldi 94.5 %.
+- The sibling list was synced after that run; the four files it can touch were run again and pass.
+- Tool tests 470 pass (1 skipped); discovery, kit, telemetry, languages, release audit and site checks pass. `check_discovery.py --release` fails, as it must: demand not measured, no native review.
+- Found while looking at the translated screens and fixed with tests: a sentence in the old language stayed on the table after a change of language; the second of two marriages shown by the computer lay under its cards; two button texts (French, Malay) were too wide for the smallest phone.
+- Looked at on screen: German, Arabic, French, Hindi and Chinese, eight pictures at 375 by 667. The other 30 languages only through the tests.
+- CI: see the pull request.
+- The site build also refreshed the pages of Odd Bloom, Quiet Camp and Vowel Garden, whose store taglines changed on main earlier the same day.
 
 ## Not verified
 Any phone, tablet or simulator; iOS and Android builds of any kind; sound and haptics; motion; VoiceOver and TalkBack; high contrast by eye; airplane mode; players of any age; rivals in play; the review prompt; the statistics switch (it appears only in a build with the telemetry settings file, and this build has none); native review of 35 languages; search keywords against real search data; the name on Google Play and in a trademark register; speed on a phone. Return reminders are not in this build (no native bridge), so nothing is asked or sent; the note lines have not been read by a person.

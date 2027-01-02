@@ -78,7 +78,7 @@ No state is shown by colour alone: the turn is a dot under a number, the closer 
 | Caveat (variable, wght) | `Caveat-Variable.ttf` | https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf | SIL OFL 1.1 (`OFL-Caveat.txt`) | 0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988 |
 | Source Sans 3 (variable, wght) | `SourceSans3-Variable.ttf` | https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf | SIL OFL 1.1 (`OFL-SourceSans3.txt`) | 042fe2cc0b933e328410d7acbd0aa6a1873dca5aef81875f4bc214b08825c7b9 |
 
-Downloaded 2027-01-02; the originals are kept in `.ssd/fonts/caveat/` and `.ssd/fonts/sourcesans3/`. Caveat covers Latin and Cyrillic, Source Sans 3 Latin, Greek and Cyrillic. Letters the chalk hand lacks come from the sans first, then from the device (`scripts/i18n.gd`). **Chinese subsets are not built yet:** `scripts/i18n.gd` expects `fonts/NotoSansSC-Chalk.ttf` and `fonts/NotoSansTC-Chalk.ttf` (Noto Sans SC/TC, OFL) once the translations exist; until then Chinese relies on device fonts, which draw nothing on iOS. Arabic, Hebrew, Hindi, Japanese, Korean and Thai come from the device's fonts; a device without one shows English and keeps the choice.
+Downloaded 2027-01-02; the originals are kept in `.ssd/fonts/caveat/` and `.ssd/fonts/sourcesans3/`. Caveat covers Latin and Cyrillic, Source Sans 3 Latin, Greek and Cyrillic. Letters the chalk hand lacks come from the sans first, then from the device (`scripts/i18n.gd`). Chinese: subsets of Noto Sans SC and TC (SIL OFL 1.1, github.com/google/fonts; originals SHA-256 `a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da` and `864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f`) built by `tools/make_cjk_fonts.py`; build them again after any change to the Chinese texts. Arabic, Hebrew, Hindi, Japanese, Korean and Thai come from the device's fonts; a device without one shows English and keeps the choice.
 
 ## The cards (`scripts/deck_art.gd`, `scripts/card.gd`)
 
@@ -153,7 +153,7 @@ The round "?" in the header opens the rule card: three drawn steps (beat the car
 
 ## Languages
 
-English is the master (`i18n/ui/en.json`; the key is the English text; the count is in README.md). 36 languages are registered, no Vietnamese. **Only English is written:** the other 35 tables are copies of the English one, apart from the statistics kit's three strings, until they are translated. `tests/test_locales.gd` prints them as PENDING.
+English is the master (`i18n/ui/en.json`; the key is the English text; the count is in README.md). 36 languages are registered, no Vietnamese. The other 35 are machine drafts, native review pending; no native speaker has read them. `tests/test_locales.gd` prints them as PENDING.
 
 ## Screenshot story (for the later store agent; captures from the real build only)
 
