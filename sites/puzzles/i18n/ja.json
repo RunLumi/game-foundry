@@ -1381,6 +1381,15 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "家の正面で遊ぶ、無料・オフラインのライツアウトパズルです。"
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "コンピュータープレイヤー1人を相手に、1人で遊ぶ無料・オフラインのSchnapsenです。"
   }
  }
 }
