@@ -205,16 +205,25 @@ func _walk(main: Node) -> void:
 ## no longer follows from its pack. None may crash a screen; none may be played on as edited; and
 ## the sentence "Shuffled once ... not touched again" may stand only over a pack that passed.
 func _edited_files() -> void:
-	fresh()
-	var main: Node = await launch()
-	play_hand_out(main)
-	await settle()
-	(main.slate.page.find_child("NextButton", true, false) as Button).pressed.emit()
-	await settle()
-	# A hand with a swap or a marriage in it, if the first few moves bring one; any hand will do.
-	for i in 3:
-		if main.bout.my_turn():
-			move(main, main.bout.hint()["action"])
+	# A hand with a swap or a marriage in it, if the first few moves bring one; any hand that is
+	# still running will do. The cards are random, and about one hand in 40 ends within these
+	# moves: then 1 to 7 is a true score and the hand on the table is the last hand, so start again.
+	var main: Node = null
+	for attempt in 20:
+		if main != null:
+			await quit_scene(main)
+		fresh()
+		main = await launch()
+		play_hand_out(main)
+		await settle()
+		(main.slate.page.find_child("NextButton", true, false) as Button).pressed.emit()
+		await settle()
+		for i in 3:
+			if main.bout.my_turn():
+				move(main, main.bout.hint()["action"])
+		if not main.bout.hand_over():
+			break
+	expect(not main.bout.hand_over(), "the hand to edit is still running")
 	main.table.hint_btn.pressed.emit()
 	main.save()
 	var good: Dictionary = JSON.parse_string(JSON.parse_string(FileAccess.get_file_as_string(Ledger.FILE))["body"])
