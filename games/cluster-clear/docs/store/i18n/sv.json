@@ -1,0 +1,10 @@
+{
+ "lang": "sv",
+ "status": "machine draft; native review pending",
+ "subtitle": "Tryck på grupper, töm brickan",
+ "keywords": "samegame,bubblor,poppa,klossar,färger,grupper,offline,avkopplande,logik,pussel,utan tid",
+ "short_description": "Havsglas i burken. Varje bricka går att tömma. Inga annonser, ingen tidtagning.",
+ "description": "Bitar av havsglas ligger på en bricka. Tryck på två eller fler av samma sort som rör varandra, tryck på dem igen, och de faller ner i din burk. Det som låg ovanför faller. Tomma kolumner sluts ihop. Målet är en tom bricka.\n\nEN BRICKA DU KAN KLARA\nI sådana här spel delas det ofta ut spelplaner som ingen skulle kunna tömma. Här byggs varje bricka baklänges från en tom, så det finns minst en ordning av tryck som tömmer den. Hundra numrerade brickor växer från 5 gånger 7 med tre sorter till 7 gånger 9 med fem, och det finns en ny bricka för varje dag.\n\nNÄR DU ÄR OSÄKER\nDet första trycket tänder bara en grupp och visar vad den är värd. Om du genom att ta den skulle lämna kvar en bit som aldrig kan försvinna, säger spelet det innan du tar den. Andra återvändsgränder varnar det inte för.\n”Visa en väg” ringar in ett nästa tryck som fortfarande leder till en tom bricka. När din bricka inte längre kan tömmas, eller spelet inte kan avgöra det, säger det så och erbjuder att ta dig tillbaka till ett läge som fungerar.\n”Ångra” går ända till början, så ofta du vill.\n\nSKÖNT FÖR ÖGONEN\nStora bitar och ett eget märke på varje sort, så att färgen aldrig är den enda ledtråden. ”Större text”, ”Hög kontrast” och ”Minska rörelser” finns i Inställningar.\n\nRAKA BESKED\nGratis, utan annonser, utan köp och utan konto. Ingen tidtagning. Det går att spela utan uppkoppling, och spelet sparar efter varje tryck. Det skickar anonym användningsstatistik till vår egen server, och du kan stänga av det i Inställningar. Menyer och hjälp finns på 36 språk.\n\nINTE I DEN HÄR VERSIONEN\nOnlinespel, topplistor, teman och påminnelser.",
+ "promotional_text": "Varje bricka här är byggd så att den kan tömmas. Har du kört fast? Ångra dina tryck, eller be att få se en väg.",
+ "release_notes": "Första versionen."
+}

@@ -1426,6 +1426,14 @@
   "game.spare-buttons.blurb": {
    "en": "An offline puzzle of five in a line, often called color lines.",
    "text": "한 줄에 다섯 개를 맞추는 오프라인 퍼즐로, 흔히 컬러 라인즈라고 부릅니다."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "세임게임"
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "무료 오프라인 SameGame 퍼즐: 맞닿은 바다유리 두 개 이상을 눌러 병에 담으며 쟁반을 비우세요."
   }
  }
 }

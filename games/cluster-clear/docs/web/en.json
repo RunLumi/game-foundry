@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "category": "shape-and-picture-puzzles",
+ "game_type": "SameGame",
+ "also_called": [
+  "Clickomania",
+  "Bubble Breaker"
+ ],
+ "seo_title": "SameGame Offline | Sea Glass Trays You Can Empty",
+ "meta_description": "A free, offline SameGame with sea glass. Tap groups into a jar; every tray was built so that it can be emptied. No ads, no account, no timer.",
+ "answer": "Cluster Clear is a free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty. Every tray is built backwards, so there is always at least one order of taps that empties it. No ads, purchases, account or timer.",
+ "how_to_play": [
+  "Tap a piece that touches another of the same kind, side by side or one above the other. The whole group lights up.",
+  "Tap it again to collect it. The pieces above fall and empty columns close to the left.",
+  "A single piece cannot be collected, so plan so that no kind is left with one piece.",
+  "A group of n pieces scores n times n minus one; an emptied tray adds 100.",
+  "Take back as many taps as you like, or ask to be shown a way."
+ ],
+ "rules_notes": [
+  {
+   "heading": "Can every tray really be emptied?",
+   "text": "Yes, from the start: each one was built so that at least one order of taps empties it. Your own taps can still lead to a position that cannot be emptied, and then Take back returns you."
+  },
+  {
+   "heading": "What does Show a way do?",
+   "text": "It rings a next tap that still leads to an empty tray. If the tray can no longer be emptied, or the game cannot tell in the time it allows itself, it says so."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does it need a connection?",
+   "a": "No. The game plays offline and saves after every tap. It sends anonymous usage statistics when it can, and you can switch that off."
+  },
+  {
+   "q": "Is it free?",
+   "a": "Yes, with no advertisements and nothing to buy."
+  }
+ ],
+ "tips": [
+  "Look for the kind with the fewest pieces first: it is the one most easily stranded.",
+  "Taking a group from low down changes what touches above it, so work from the top when you can.",
+  "When a tap would leave just one piece of a kind, the game says so first. Other dead ends are not warned: ask to be shown a way."
+ ],
+ "sources": [
+  {
+   "claim": "rules and scoring",
+   "file": "games/cluster-clear/scripts/rules.gd"
+  },
+  {
+   "claim": "every tray can be emptied",
+   "file": "games/cluster-clear/scripts/builder.gd"
+  },
+  {
+   "claim": "show a way",
+   "file": "games/cluster-clear/scripts/solver.gd"
+  },
+  {
+   "claim": "offline, no ads, no account, languages",
+   "file": "games/cluster-clear/README.md"
+  },
+  {
+   "claim": "one hundred trays",
+   "file": "games/cluster-clear/scripts/levels.gd"
+  }
+ ]
+}

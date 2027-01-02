@@ -1462,6 +1462,15 @@
   "game.spare-buttons.blurb": {
    "en": "An offline puzzle of five in a line, often called color lines.",
    "text": "Un rompecabezas sin conexión de cinco en línea, conocido a menudo como color lines."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "Un SameGame gratis y sin conexión: toca dos o más piezas de vidrio de mar que estén juntas para que caigan en un frasco, hasta vaciar la bandeja."
   }
  }
 }

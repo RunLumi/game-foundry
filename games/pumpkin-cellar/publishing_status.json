@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "build": "1",
   "commit": "9be0335e2564652d05b9a0158a4926032190d777",
-  "stage": "submitted",
+  "stage": "live",
   "demand_validated": false,
-  "updated_at": "2027-01-01T12:40:00+07:00",
+  "updated_at": "2027-01-03T02:03:00+07:00",
   "stores": {
     "app_store": {
-      "status": "submitted",
-      "published": false,
+      "status": "live",
+      "published": true,
       "store_id": "6854992104",
       "reason_code": null,
-      "reason": "Not live yet: waiting for App Review. Build 1 from 9be0335e2 (CI 8 of 8), submitted at 12:36, submission 3d8f1f6f-bd18-46c0-92ae-efe14f93364f. Read back WAITING_FOR_REVIEW for the version and both banners, automatic release.",
-      "next_action": "Read Apple's answer.",
+      "reason": "Read through the App Store Connect API at about 02:03 on 2027-01-03: READY_FOR_SALE.",
+      "next_action": "Read the first installs and reviews.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-01T12:36:30+07:00"
+      "checked_at": "2027-01-03T02:03:00+07:00"
     },
     "google_play": {
       "status": "not_started",

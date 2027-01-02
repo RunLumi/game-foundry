@@ -1426,6 +1426,14 @@
   "game.spare-buttons.blurb": {
    "en": "An offline puzzle of five in a line, often called color lines.",
    "text": "Офлайн-головоломка «пять в ряд», которую часто называют «цветные линии»."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "Головоломка SameGame"
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "Бесплатная головоломка SameGame без интернета: касайтесь двух и более соседних кусочков морского стекла, чтобы они падали в банку, пока лоток не опустеет."
   }
  }
 }

@@ -1426,6 +1426,14 @@
   "game.spare-buttons.blurb": {
    "en": "An offline puzzle of five in a line, often called color lines.",
    "text": "一款离线的五子连线益智游戏，常被称为彩色连珠。"
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame 消除"
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "免费离线的 SameGame 消除游戏：点按两块或更多相连的海玻璃，让它们落进罐子，直到托盘清空。"
   }
  }
 }

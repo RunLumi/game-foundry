@@ -1,0 +1,10 @@
+{
+ "lang": "da",
+ "status": "machine draft; native review pending",
+ "subtitle": "Tryk på grupper, tøm bakken",
+ "keywords": "samegame,bobler,clickomania,blokke,farver,grupper,offline,afslappende,logik,puslespil,intet ur",
+ "short_description": "Saml strandglas i en krukke. Alle bakker kan tømmes. Ingen reklamer, intet ur.",
+ "description": "Stykker af strandglas ligger i en bakke. Tryk på to eller flere af samme slags, der rører hinanden, tryk på dem igen, og de falder ned i din krukke. Det, der lå ovenover, falder ned. Tomme søjler lukkes. Målet er en tom bakke.\n\nEN BAKKE, DU KAN GØRE FÆRDIG\nSpil af denne slags giver ofte plader, som ingen kunne tømme. Her bygges hver bakke baglæns fra en tom, så der findes mindst én rækkefølge af træk, der tømmer den. Hundrede nummererede bakker vokser fra 5 gange 7 med tre slags til 7 gange 9 med fem, og der er en ny bakke til hver dag.\n\nNÅR DU ER I TVIVL\nDet første tryk lyser kun en gruppe op og viser, hvad den er værd. Hvis du ville efterlade en brik, der aldrig kan fjernes, ved at tage gruppen, siger spillet det, før du tager den. Andre blindgyder advarer det ikke om.\n”Vis en vej” ringer et næste træk ind, som stadig fører til en tom bakke. Når din bakke ikke længere kan tømmes, eller spillet ikke kan afgøre det, får du det at vide og tilbydes at komme tilbage til en stilling, der virker.\n”Fortryd” går helt tilbage til start, så ofte du vil.\n\nSKÅNSOMT FOR ØJNENE\nStore brikker og et forskelligt mærke på hver slags, så farven aldrig er det eneste kendetegn. ”Større tekst”, ”Høj kontrast” og ”Reducer bevægelse” findes under ”Indstillinger”.\n\nKORT OG KLART\nGratis, uden reklamer, uden køb og uden konto. Intet stopur. Spillet virker uden forbindelse og gemmer efter hvert træk. Det sender anonym brugsstatistik til vores egen server, og det kan du slå fra under ”Indstillinger”. Menuer og hjælp findes på 36 sprog.\n\nIKKE MED I DENNE VERSION\nOnlinespil, ranglister, temaer og påmindelser.",
+ "promotional_text": "Alle bakker her er bygget, så de kan tømmes. Kørt fast? Fortryd dine træk, eller bed om at få vist en vej.",
+ "release_notes": "Første udgave."
+}

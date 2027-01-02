@@ -5,30 +5,30 @@
   "version": "1.0.0",
   "build": "1",
   "commit": "ca9be3b8dee2c8ece7ed62990d4715eb2ccd49c7",
-  "stage": "uploaded",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-03T01:16:00+07:00",
+  "updated_at": "2027-01-03T02:03:00+07:00",
   "stores": {
     "app_store": {
-      "status": "uploaded",
+      "status": "in_review",
       "published": false,
       "store_id": "6855459655",
-      "reason_code": "signin_required",
-      "reason": "Everything the API can set is ready and was read back: build 1.0.0 (1) VALID and attached, 38 locales, 8 screenshots, both banners in the Asset Library (PREPARE_FOR_SUBMISSION), review notes, free price, all countries except mainland China, automatic release. CI was green on the build commit. Not submitted: the App Privacy answers can only be read and published in the browser, and no record says they were. App Store Connect asked for a sign-in in the built-in browser at about 00:35 on 2027-01-03. Not checked: any phone, tablet or simulator, players, rivals in play, native review of the translations, the banners in App Store Connect Preview.",
-      "next_action": "Owner signs in to App Store Connect in the built-in browser; then publish and read back App Privacy (Product Interaction, Device ID, Coarse Location; analytics, not linked, no tracking), choose both banners for the version, and submit.",
-      "owner_action_required": true,
+      "reason_code": null,
+      "reason": "1.0.0 (1) from ca9be3b8d submitted for App Review on 2027-01-03 at 01:45 (UTC+7), submission 58ddb14e-9ab6-498f-8ae2-2484737d2413; read back WAITING_FOR_REVIEW, build 1, automatic release. CI was green on the build commit. App Privacy published and read back: Product Interaction, Device ID, Coarse Location; analytics, not linked, no tracking. Both banners are in the version. Not in mainland China. Not approved, not live. Not checked: any phone, tablet or simulator, players, rivals in play, native review of the translations, and the banners in Apple's Preview.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-03T01:14:00+07:00"
+      "checked_at": "2027-01-03T02:03:00+07:00"
     },
     "google_play": {
       "status": "blocked",
       "published": false,
       "store_id": null,
-      "reason_code": "signin_required",
-      "reason": "Signed bundle built on the Mac from ca9be3b8d (SHA-256 3c228a7f802536b38f74a78db6e6efcb3c4a5310f5b921d6c18e0ae7532281a8), not uploaded. No app record seen by this run: Play Console was signed out in the built-in browser at about 00:37 on 2027-01-03, so the weekly new-app limit, which refused a new app on 2027-01-02, could not be read again. Older finished games come first for new-app slots.",
-      "next_action": "Owner signs in to Play Console in the built-in browser; then create the app after the older waiting games and send it for review.",
-      "owner_action_required": true,
-      "retry_after": null,
+      "reason_code": "quota",
+      "reason": "Signed bundle built on the Mac from ca9be3b8d (SHA-256 3c228a7f802536b38f74a78db6e6efcb3c4a5310f5b921d6c18e0ae7532281a8), not uploaded. No app record. Google refused a new app on 2027-01-02 at 16:36 (weekly limit), so this run did not try; the retry date assumes seven days. Older finished games come first for new-app slots.",
+      "next_action": "When the weekly limit allows it and the older waiting games are done: create the app and send it for review.",
+      "owner_action_required": false,
+      "retry_after": "2027-01-09",
       "checked_at": null
     }
   }

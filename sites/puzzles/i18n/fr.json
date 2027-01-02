@@ -1463,6 +1463,15 @@
   "game.spare-buttons.blurb": {
    "en": "An offline puzzle of five in a line, often called color lines.",
    "text": "Un casse-tête hors ligne où l’on aligne cinq pièces, souvent appelé color lines."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "Un SameGame gratuit et hors ligne : touchez deux pièces de verre poli ou plus qui se touchent pour les faire tomber dans un bocal, jusqu’à vider le plateau."
   }
  }
 }

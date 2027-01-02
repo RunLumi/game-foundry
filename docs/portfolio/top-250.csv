@@ -142,7 +142,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 141,Reserve,Word / logic,52,Lines 98 (Color Lines Retro),New concept,spare-buttons,,lines 98 offline,,,Move balls through open paths to form lines,Classic five-in-a-row clearing.,IR-565
 142,Reserve,Card / board / dice,65,Alquerque,New concept,,,alquerque board game,,,Jump and capture opposing pieces on a cross-pattern board,Medieval Spanish precursor to checkers.,IR-193
 143,Reserve,Other,26,Mediterranean Patio Mosaic,New concept,,,mosaic designer offline,,,Arrange colored tiles into a patio mosaic,"Terracotta, cobalt, and grout sound design.",IR-431
-144,Reserve,Word / logic,53,SameGame / Clickomania,New concept,,,samegame block pop offline,,,Remove connected same-color clusters,Plan clears to empty the board.,IR-566
+144,Reserve,Word / logic,53,SameGame / Clickomania,New concept,cluster-clear,,samegame block pop offline,,,Remove connected same-color clusters,Plan clears to empty the board.,IR-566
 145,Reserve,Card / board / dice,66,Senet,New concept,,,senet ancient game,,,Race pieces across an ancient Egyptian board,Throwing-stick outcomes drive movement probability.,IR-177
 146,Reserve,Word / logic,54,Chain-Reaction Orb Grid,New concept,,,chain reaction game offline,,,Overload cells to trigger cascading captures,Corner and edge positions change propagation.,IR-567
 147,Reserve,Card / board / dice,67,Halma Square,New concept,,,halma board game,,,Jump chains of pieces from one corner to the other,Victorian corner-to-corner board strategy.,IR-182

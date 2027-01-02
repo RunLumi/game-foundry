@@ -1425,6 +1425,15 @@
   "game.spare-buttons.blurb": {
    "en": "An offline puzzle of five in a line, often called color lines.",
    "text": "لغز يعمل دون اتصال: خمسة في صف واحد، ويُعرف غالبًا باسم الخطوط الملوّنة."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "لعبة SameGame مجانية تعمل دون اتصال: المس قطعتين أو أكثر متلاصقتين من زجاج البحر لتسقط في المرطبان، حتى تفرغ الصينية."
   }
  }
 }

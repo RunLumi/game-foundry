@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://runlumi.app/games/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -655,7 +655,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/acrostic-notes/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/acrostic-notes/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/acrostic-notes/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/acrostic-notes/shot-2.webp</image:loc></image:image>
@@ -895,7 +895,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/whimwood/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/whimwood/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/whimwood/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/whimwood/shot-2.webp</image:loc></image:image>
@@ -904,7 +904,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/tangram-atelier/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/tangram-atelier/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/tangram-atelier/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/tangram-atelier/shot-2.webp</image:loc></image:image>
@@ -931,7 +931,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/wake-the-cat/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/wake-the-cat/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/wake-the-cat/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/wake-the-cat/shot-2.webp</image:loc></image:image>
@@ -940,7 +940,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pumpkin-cellar/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/pumpkin-cellar/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pumpkin-cellar/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pumpkin-cellar/shot-2.webp</image:loc></image:image>
@@ -949,13 +949,13 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pipe-garden/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/pipe-garden/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pipe-garden/shot-1.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/quiet-shot/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/quiet-shot/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/quiet-shot/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/quiet-shot/shot-2.webp</image:loc></image:image>
@@ -964,7 +964,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/good-eye/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/good-eye/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/good-eye/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/good-eye/shot-2.webp</image:loc></image:image>
@@ -973,9 +973,18 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/odd-bloom/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <image:image><image:loc>https://runlumi.app/games/odd-bloom/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/odd-bloom/shot-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://runlumi.app/games/cluster-clear/</loc>
+    <lastmod>2027-01-03</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/cluster-clear/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/cluster-clear/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/cluster-clear/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/cluster-clear/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/cluster-clear/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/monsoon-arcology/</loc>
@@ -1067,7 +1076,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -1100,7 +1109,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/zh-cn/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -1250,7 +1259,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -1300,7 +1309,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/zh-cn/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -1325,7 +1334,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/es-mx/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -1475,7 +1484,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/es-mx/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -1525,7 +1534,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/es-mx/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -1550,7 +1559,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/hi/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -1700,7 +1709,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/hi/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -1750,7 +1759,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/hi/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -1775,7 +1784,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ar/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -1925,7 +1934,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ar/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -1975,7 +1984,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ar/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -2000,7 +2009,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pt-br/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -2150,7 +2159,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pt-br/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -2200,7 +2209,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pt-br/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -2225,7 +2234,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/id/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -2375,7 +2384,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/id/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -2425,7 +2434,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/id/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -2450,7 +2459,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/fr/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -2600,7 +2609,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/fr/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -2650,7 +2659,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/fr/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -2675,7 +2684,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ja/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -2825,7 +2834,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ja/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -2875,7 +2884,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ja/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -2900,7 +2909,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ru/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -3050,7 +3059,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ru/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -3100,7 +3109,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ru/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -3125,7 +3134,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/de/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -3275,7 +3284,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/de/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -3325,7 +3334,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/de/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -3350,7 +3359,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ko/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -3500,7 +3509,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ko/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -3550,7 +3559,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ko/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -3575,7 +3584,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/tr/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -3725,7 +3734,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/tr/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -3775,7 +3784,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/tr/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -3800,7 +3809,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/it/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -3950,7 +3959,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/it/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -4000,7 +4009,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/it/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>
@@ -4025,7 +4034,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pl/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/"/>
@@ -4175,7 +4184,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pl/shape-and-picture-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/shape-and-picture-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/shape-and-picture-puzzles/"/>
@@ -4225,7 +4234,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pl/about/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/about/"/>

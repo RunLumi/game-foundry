@@ -5,20 +5,20 @@
   "version": "1.0.0",
   "build": "1",
   "commit": "77e04538fa0ea866b7f16f92811836067c890d22",
-  "stage": "submitted",
+  "stage": "live",
   "demand_validated": false,
-  "updated_at": "2027-01-01T01:55:00+07:00",
+  "updated_at": "2027-01-03T02:03:00+07:00",
   "stores": {
     "app_store": {
-      "status": "in_review",
-      "published": false,
+      "status": "live",
+      "published": true,
       "store_id": "6854802708",
       "reason_code": null,
-      "reason": "1.0.0 (1) built from 77e04538f (PR 763 on main, CI green), submission df42dc08-1b05-4f51-b492-a2bfdeeac3fd, read back WAITING_FOR_REVIEW, automatic release. 38 locales, eight pictures, header and search banners placed on the version and waiting too, truthful review notes, free, 4+, iPhone only, all territories except mainland China. App Privacy published and read back: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking, as in the build. The support address is https://runlumi.app/games/about/ until the game's own page is deployed. Not checked: any device or simulator, sound, VoiceOver and TalkBack, airplane mode, players, native review of translations.",
-      "next_action": "Read Apple's answer. After a 4.3(a) rejection stop and tell the owner.",
+      "reason": "Read through the App Store Connect API at about 02:03 on 2027-01-03: READY_FOR_SALE.",
+      "next_action": "Read the first installs and reviews.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-01T01:52:51+07:00"
+      "checked_at": "2027-01-03T02:03:00+07:00"
     },
     "google_play": {
       "status": "not_started",

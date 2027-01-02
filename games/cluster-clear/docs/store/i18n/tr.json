@@ -1,0 +1,10 @@
+{
+ "lang": "tr",
+ "status": "machine draft; native review pending",
+ "subtitle": "Dokunun, tepsiyi boşaltın",
+ "keywords": "samegame,balon,patlatma,blok,renk,grup,internetsiz,rahatlatıcı,mantık,bulmaca,süre yok",
+ "short_description": "Deniz camlarını kavanoza toplayın. Her tepsi boşaltılabilir. Reklam ve süre yok.",
+ "description": "Bir tepside deniz camı parçaları duruyor. Birbirine değen aynı türden iki veya daha fazla parçaya dokunun, sonra yeniden dokunun; parçalar kavanozunuza düşsün. Üsttekiler aşağı iner. Boş sütunlar kapanır. Amacınız tepsiyi boşaltmak.\n\nBİTİREBİLECEĞİNİZ BİR TEPSİ\nBu tür oyunlar çoğu zaman kimsenin temizleyemeyeceği tahtalar dağıtır. Burada her tepsi boş bir tepsiden geriye doğru kurulur; bu yüzden onu boşaltan en az bir dokunuş sırası vardır. Numaralı yüz tepsi, üç türlü 5'e 7'den beş türlü 7'ye 9'a kadar büyür ve her gün için yeni bir tepsi vardır.\n\nEMİN OLAMADIĞINIZDA\nİlk dokunuş yalnızca bir grubu aydınlatır ve kaç puan ettiğini gösterir. Grubu almak, bir daha asla gidemeyecek tek bir parça bırakacaksa oyun bunu siz almadan önce söyler. Diğer çıkmazlar için uyarı vermez.\n“Yol göster”, yine boş tepsiye götüren sıradaki bir dokunuşu işaretler. Tepsiniz artık boşaltılamıyorsa ya da oyun bunu bilemiyorsa, bunu söyler ve sizi işe yarayan bir konuma geri götürmeyi önerir.\n“Geri al” dilediğiniz kadar, en başa kadar döner.\n\nGÖZ DOSTU\nBüyük parçalar ve her türde farklı bir işaret; böylece renk hiçbir zaman tek ipucu değildir. “Daha büyük yazı”, “Yüksek karşıtlık” ve “Hareketi azalt” seçenekleri “Ayarlar” bölümündedir.\n\nAÇIK KOŞULLAR\nÜcretsiz; reklam yok, satın alma yok, hesap yok. Süre sayacı yok. Bağlantı olmadan oynanır ve her dokunuştan sonra kaydeder. Anonim kullanım istatistiklerini kendi sunucumuza gönderir; bunu “Ayarlar” bölümünden kapatabilirsiniz. Menüler ve yardım 36 dilde.\n\nBU SÜRÜMDE OLMAYANLAR\nÇevrimiçi oyun, skor tabloları, temalar ve hatırlatıcılar.",
+ "promotional_text": "Buradaki her tepsi boşaltılabilecek şekilde kuruldu. Takıldınız mı? Dokunuşları geri alın ya da size bir yol gösterilmesini isteyin.",
+ "release_notes": "İlk sürüm."
+}

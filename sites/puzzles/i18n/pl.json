@@ -1462,6 +1462,15 @@
   "game.spare-buttons.blurb": {
    "en": "An offline puzzle of five in a line, often called color lines.",
    "text": "Łamigłówka offline z układaniem pięciu w rzędzie, często nazywana color lines."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "Darmowa gra SameGame działająca offline: dotknij co najmniej dwóch stykających się kawałków szkła morskiego, by wpadły do słoika, aż taca będzie pusta."
   }
  }
 }

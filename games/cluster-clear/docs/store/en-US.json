@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "game_slug": "cluster-clear",
+ "source_commit": "",
+ "source_note": "Written against the build of 2027-01-02 on the Windows PC.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Cluster Clear: Sea Glass",
+  "subtitle": "Tap groups, empty the tray",
+  "promotional_text": "Every tray here was built so that it can be emptied. Stuck? Take taps back, or ask to be shown a way.",
+  "description": "Pieces of sea glass lie in a tray. Tap two or more of one kind that touch, tap them again, and they drop into your jar. What was above falls. Empty columns close up. Your aim is an empty tray.\n\nA TRAY YOU CAN FINISH\nGames like this often deal boards that no one could clear. Here every tray is built backwards from an empty one, so there is at least one order of taps that empties it. A hundred numbered trays grow from 5 by 7 with three kinds to 7 by 9 with five, and there is a new tray for each day.\n\nWHEN YOU ARE UNSURE\nThe first tap only lights a group and shows what it is worth. If taking it would leave just one piece of some kind, which could never be collected, the game says so first. Other dead ends are not warned.\nShow a way rings a next tap that still leads to an empty tray. When your tray can no longer be emptied, or the game cannot tell, it says so and offers to take you back to a position that works.\nTake back goes as far as the start, as often as you like.\n\nEASY ON THE EYES\nLarge pieces, and a different mark on every kind, so colour is never the only clue. Larger text, high contrast and reduced motion are in Settings.\n\nPLAIN TERMS\nFree, with no ads, no purchases and no account. No timer. It plays without a connection and saves after every tap. It sends anonymous usage statistics to our own server, and you can switch that off in Settings. Menus and help are in 36 languages.\n\nNOT IN THIS VERSION\nOnline play, leaderboards, themes and reminders.",
+  "keywords": "samegame,bubble,pop,clickomania,block,color,groups,offline,relaxing,logic,puzzle,no timer",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/cluster-clear/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_PUZZLE",
+  "review_items": {
+   "purpose": "An offline tap-to-collect puzzle for one player, in the long-known family of SameGame puzzles. Nothing is staked or won and there is nothing to buy. No ads and no sign-in.",
+   "setup": "No account, login, sample file or configuration. The first launch opens tray 1 with a three-step lesson: tap a lit piece, tap it again, empty the tray. The grid button opens all trays, ? opens the rules and the key, and the gear opens settings.",
+   "material": "Tray, sea-glass pieces, marks, jar and icon are drawn by our own code and scripts; the short interface sounds are CC0 and the fonts (Literata, Sofia Sans) are SIL OFL; the two App Store banners use original artwork made for this game with an AI image model."
+  },
+  "review_notes": "Cluster Clear is an offline puzzle for one player in the SameGame family. No sign-in, ads or purchases. Tap a group of two or more matching pieces, tap it again to collect it, and try to empty the tray. \"Show a way\" rings a tap that still works; \"Take back\" undoes any number of taps. The grid button at the top left opens all 100 trays, \"?\" opens the rules, and the gear opens Settings.\n\nThe game plays fully offline. It sends anonymous usage statistics (app opens, play time, coarse gameplay events, a random install ID; our server keeps the country of a request) to our own server, used only for analytics, not linked to the user and not used for tracking. They can be switched off in Settings (\"Share anonymous usage statistics\")."
+ },
+ "google_play": {
+  "title": "Cluster Clear: Sea Glass",
+  "short_description": "Tap groups of sea glass into a jar. Every tray can be emptied. No ads, no timer.",
+  "full_description": "Pieces of sea glass lie in a tray. Tap two or more of one kind that touch, tap them again, and they drop into your jar. What was above falls. Empty columns close up. Your aim is an empty tray.\n\nA TRAY YOU CAN FINISH\nGames like this often deal boards that no one could clear. Here every tray is built backwards from an empty one, so there is at least one order of taps that empties it. A hundred numbered trays grow from 5 by 7 with three kinds to 7 by 9 with five, and there is a new tray for each day.\n\nWHEN YOU ARE UNSURE\nThe first tap only lights a group and shows what it is worth. If taking it would leave just one piece of some kind, which could never be collected, the game says so first. Other dead ends are not warned.\nShow a way rings a next tap that still leads to an empty tray. When your tray can no longer be emptied, or the game cannot tell, it says so and offers to take you back to a position that works.\nTake back goes as far as the start, as often as you like.\n\nEASY ON THE EYES\nLarge pieces, and a different mark on every kind, so colour is never the only clue. Larger text, high contrast and reduced motion are in Settings.\n\nPLAIN TERMS\nFree, with no ads, no purchases and no account. No timer. It plays without a connection and saves after every tap. It sends anonymous usage statistics to our own server, and you can switch that off in Settings. Menus and help are in 36 languages.\n\nNOT IN THIS VERSION\nOnline play, leaderboards, themes and reminders.",
+  "support_url": "https://runlumi.app/games/cluster-clear/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.clusterclear",
+  "package_id": "com.streamentry.clusterclear",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (a colour and shape puzzle; nothing is staked or won)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account. The Android build adds Google's Play In-App Review library; no other third-party SDK.",
+  "category": "Games › Puzzle (primary), Games › Board (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'samegame' (US); rival listings and public reviews read 2027-01-02; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

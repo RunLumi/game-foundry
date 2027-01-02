@@ -1,0 +1,82 @@
+{
+ "schema_version": 1,
+ "game_slug": "cluster-clear",
+ "stage": "draft",
+ "player_job": "Take groups of one kind off a tray until it is empty, at their own pace, offline, knowing that it can be done, without advertisements.",
+ "distinctness": "Our only game where connected groups are collected from a falling tray. Screens, pieces, jar and icon are drawn for it. It shares vendored display, sound, review and telemetry code with our other games, and Apple has rejected some of our games under 4.3(a).",
+ "stop_test": "If 60 days after going live the listing has fewer than 30 installs, or Apple or Google call it repetitive, it gets no further work.",
+ "intents": [
+  {
+   "platform": "apple",
+   "market": "US",
+   "locale": "en-US",
+   "primary_query": "samegame",
+   "secondary_queries": [
+    "bubble pop puzzle",
+    "clickomania"
+   ],
+   "evidence": {
+    "status": "unknown",
+    "source": "Apple's public search, lookup and customer review feeds, US storefront, as recorded in games/cluster-clear/DESIGN.md",
+    "observed_on": "2027-01-02",
+    "metric": "'samegame' (US): apps with 48, 15, 7, 3 and 1 ratings; 'bubble breaker': 18,685, 527, 322 and 43. No search volume, no download figure.",
+    "value": null,
+    "coverage": "US App Store, English, one reading. Only the newest reviews, many of them years old. Nothing installed or played; Google Play not observed.",
+    "competitor_audit": "Newest US reviews of eight apps, 1 to 3 stars: advertisements that cover the board or remain after paying (Bubble Explode, Bubble Pops, Bubble Breaker Bubble Pop, Same Game Mobile), no take back or no word when no move is left (SameGame), colours too alike (SameGame), sound that cannot be turned off (Bubble Breaker 1.0), progress lost (Bubble Pops).",
+    "gap": "Hypothesis, untested: trays that can always be emptied, a warning before a tap strands a piece, a hint that says when the tray can no longer be emptied, a mark for every kind, no advertisements. Not checked whether a rival already guarantees solvable boards. Behind: ratings, modes, themes, online scores, any player evidence."
+   },
+   "metadata_file": "games/cluster-clear/docs/store/en-US.json",
+   "native_review": {
+    "reviewer": "",
+    "date": "",
+    "evidence": ""
+   }
+  }
+ ],
+ "claim_trace": [
+  {
+   "claim": "Every tray was built so that it can be emptied",
+   "build_evidence": "scripts/builder.gd; scripts/levels.gd",
+   "test_evidence": "tests/test_builder.gd (all 100 numbered trays and 100 of 400 daily trays played out)"
+  },
+  {
+   "claim": "A warning appears before a tap that would leave one piece of a kind",
+   "build_evidence": "scripts/main.gd _say_choice()",
+   "test_evidence": "tests/test_screens.gd"
+  },
+  {
+   "claim": "Show a way rings a next tap that still leads to an empty tray, or says it cannot",
+   "build_evidence": "scripts/state.gd show_way(); scripts/solver.gd",
+   "test_evidence": "tests/test_solver.gd (500 small trays against a search of every order); tests/test_screens.gd"
+  },
+  {
+   "claim": "Take back goes as far as the start",
+   "build_evidence": "scripts/state.gd take_back()",
+   "test_evidence": "tests/test_state.gd"
+  },
+  {
+   "claim": "Every kind has its own mark; larger text, high contrast and reduced motion",
+   "build_evidence": "scripts/glass.gd; scripts/sheets.gd; scripts/kit/display.gd",
+   "test_evidence": "tests/test_contrast.gd; tests/test_fit.gd"
+  },
+  {
+   "claim": "Saved after every tap",
+   "build_evidence": "scripts/main.gd _collect(); scripts/state.gd save()",
+   "test_evidence": "tests/test_state.gd; tests/test_screens.gd"
+  }
+ ],
+ "web": {
+  "canonical_url": "",
+  "status": "draft",
+  "reviewer": "",
+  "reviewed_on": "",
+  "evidence": ""
+ },
+ "measurement": {
+  "d7_min_percent": 15,
+  "min_cohort": 100,
+  "organic_installs_60d": 1000,
+  "review_date": "2027-04-02",
+  "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 30 installs in 60 days."
+ }
+}

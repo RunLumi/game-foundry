@@ -1425,6 +1425,15 @@
   "game.spare-buttons.blurb": {
    "en": "An offline puzzle of five in a line, often called color lines.",
    "text": "एक पंक्ति में पाँच वाली ऑफ़लाइन पहेली, जिसे अक्सर कलर लाइन्स कहा जाता है।"
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "मुफ़्त, ऑफ़लाइन SameGame पहेली: आपस में सटे समुद्री काँच के दो या अधिक टुकड़ों को छूकर जार में डालें, जब तक ट्रे खाली न हो जाए।"
   }
  }
 }
