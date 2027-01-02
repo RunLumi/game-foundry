@@ -6,18 +6,18 @@
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Ripple Rooms",
+    "name": "Ripple Rooms: Ripple Effect",
     "subtitle": "Number rooms with spacing",
-    "description": "Fill each irregular room with the numbers 1 up to its size. If the same number k appears twice in a row or column, at least k squares must lie between the two.\n\nTap a square and enter a digit from 1 to 4 on the large buttons. Each square shows its room letter and room size beside the number.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "regions,spacing,distance,number,logic,grid,puzzle",
+    "description": "The Ripple Effect logic puzzle: fill each irregular room with the numbers 1 up to its size. If the same number k appears twice in a row or column, at least k squares must lie between the two.\n\nTap a square and enter a digit from 1 to 4 on the large buttons. Each square shows its room letter and room size beside the number.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "regions,distance,logic,grid,puzzle,offline,digits,japanese,pencil",
     "support_url": "https://runlumi.app/games/ripple-rooms/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "release_notes": "Squares that break a rule now carry a ! mark until fixed. Select a number to see the squares it keeps clear, marked ~. A house plan shows your progress through the ten chapters, and a short guide walks through the first board."
   },
   "google_play": {
-    "title": "Ripple Rooms",
-    "short_description": "Fill irregular rooms so repeated numbers keep their distance.",
-    "full_description": "Fill each irregular room with the numbers 1 up to its size. If the same number k appears twice in a row or column, at least k squares must lie between the two.\n\nTap a square and enter a digit from 1 to 4 on the large buttons. Each square shows its room letter and room size beside the number.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Ripple Rooms: Ripple Effect",
+    "short_description": "Ripple Effect puzzle: fill the rooms so repeated numbers keep their distance.",
+    "full_description": "The Ripple Effect logic puzzle: fill each irregular room with the numbers 1 up to its size. If the same number k appears twice in a row or column, at least k squares must lie between the two.\n\nTap a square and enter a digit from 1 to 4 on the large buttons. Each square shows its room letter and room size beside the number.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/ripple-rooms/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com"

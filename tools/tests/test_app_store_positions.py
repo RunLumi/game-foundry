@@ -81,6 +81,28 @@ class ReadTests(unittest.TestCase):
         rows, problems, _ = self.read((200, b"<html>"))
         self.assertEqual((rows, len(problems)), ([], 1))
 
+    def test_a_network_error_is_reported_without_stopping_other_phrases(self) -> None:
+        answers: list[tuple[int, bytes] | OSError] = [
+            OSError("tls reset"),
+            (200, answer(("com.streamentry.heartstable", 3))),
+        ]
+        entries = [
+            {"slug": "hearts-table", "phrase": "offline hearts"},
+            {"slug": "hearts-table", "phrase": "hearts card game"},
+        ]
+
+        def fetch(url: str) -> tuple[int, dict[str, str], bytes]:
+            self.urls.append(url)
+            item = answers.pop(0)
+            if isinstance(item, OSError):
+                raise item
+            return item[0], {}, item[1]
+
+        rows, problems = positions.read(entries, self.names, "us", TODAY, fetch, lambda _s: None)
+        self.assertEqual(problems, ["offline hearts: tls reset"])
+        self.assertEqual([r["phrase"] for r in rows], ["hearts card game"])
+        self.assertEqual([r["position"] for r in rows], ["1"])
+
 
 class ReportTests(unittest.TestCase):
     def test_a_second_reading_replaces_the_first_of_that_day_and_country_only(self) -> None:
