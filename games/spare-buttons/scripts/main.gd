@@ -131,6 +131,8 @@ func rebuild() -> void:
 	for b in [back_button, hint_button, new_button]:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.add_child(b)
+	for b in [back_button, hint_button, new_button]:
+		b.custom_minimum_size.x = _longest_word(b) + 14.0
 	sheets = Sheets.new(self)
 	sheets.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(sheets)
@@ -213,18 +215,37 @@ func _build_card(column: VBoxContainer) -> void:
 	row.add_child(next_art)
 
 
+## How many places of the card in hand are filled: 20 when one has just been completed.
+static func _on_card(sewn: int) -> int:
+	return 0 if sewn == 0 else (sewn - 1) % Tray.CARD + 1
+
+
 ## The card the sewn buttons go onto: twenty places, filled as they are earned.
 func _draw_card() -> void:
-	var sewn := int(data["tray"]["sewn"])
-	var on_card := sewn % Tray.CARD
+	var on_card := _on_card(int(data["tray"]["sewn"]))
 	var rect := Rect2(0, 2, CARD_WIDTH, card_meter.size.y - 4)
 	card_meter.draw_style_box(Look.box(Palette.LINEN, 8, Palette.BRASS, 2), rect)
 	for i in Tray.CARD:
 		var at := Vector2(12 + (i % 10) * 12.9, rect.position.y + rect.size.y * (0.31 if i < 10 else 0.69))
 		if i < on_card:
-			ButtonArt.draw(card_meter, 0, at, 5.4)
+			# A cross-stitch, whatever kind was sewn.
+			for d in [Vector2(3.8, 3.8), Vector2(3.8, -3.8)]:
+				card_meter.draw_line(at - d, at + d, Palette.THREAD, 2.2, true)
 		else:
 			card_meter.draw_circle(at, 2.3, Color(Palette.INK, 0.45), true, -1.0, true)
+
+
+func _longest_word(b: Button) -> float:
+	# Chinese, Japanese and Thai may break between any letters.
+	var locale := TranslationServer.get_locale()
+	if locale.begins_with("zh") or locale.begins_with("ja") or locale.begins_with("th"):
+		return 48.0
+	var font := b.get_theme_font("font")
+	var px := b.get_theme_font_size("font_size")
+	var widest := 48.0
+	for word in I18n.t(b.text).split(" ", false):
+		widest = maxf(widest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+	return ceilf(widest)
 
 
 # --- the words and buttons every screen uses ---
@@ -290,7 +311,8 @@ func refresh() -> void:
 	# The best score earned without a take-back; the other is on the new tray sheet.
 	best_label.text = I18n.t("Best %d") % int(best["own"])
 	best_label.accessibility_name = best_label.text + ", " + I18n.t("Best with take-backs %d") % int(best["helped"])
-	card_meter.accessibility_name = I18n.t("Card %d: %d of 20 buttons") % [Tray.cards(int(tray["sewn"])) + 1, int(tray["sewn"]) % Tray.CARD]
+	var done := int(tray["sewn"])
+	card_meter.accessibility_name = I18n.t("Card %d: %d of 20 buttons") % [maxi(done - 1, 0) / Tray.CARD + 1, _on_card(done)]
 	var names: Array = tray["next"].map(func(e: Array) -> String: return I18n.t(Palette.NAMES[int(e[0])]))
 	next_art.accessibility_name = ", ".join(PackedStringArray(names))
 	back_button.disabled = data["back"].is_empty()
@@ -332,13 +354,18 @@ func _spoken_square(i: int, kind: int, mark: int, can: bool) -> String:
 func on_square(i: int) -> void:
 	if sheets.is_open():
 		return
+	# The last button is still settling: the end sheet follows by itself.
+	if data["tray"]["over"] and board.busy():
+		return
 	board.finish()
 	_turns += 1
 	var tray: Dictionary = data["tray"]
 	if tray["over"]:
 		sheets.over()
 		return
-	hint = {}
+	# A hint stays while the player follows it.
+	if not hint.is_empty() and i != hint["from"] and i != hint["to"]:
+		hint = {}
 	status = ""
 	if int(tray["board"][i]) != Tray.EMPTY:
 		if picked == i:
@@ -375,6 +402,8 @@ func _move(from: int, to: int) -> void:
 	data["moves_ever"] = int(data["moves_ever"]) + 1
 	picked = -1
 	reach = PackedInt32Array()
+	hint = {}
+	why = ""
 	# What lay where just before any sewing, to know the kinds that leave.
 	seen[from] = Tray.EMPTY
 	seen[to] = kind
@@ -385,12 +414,14 @@ func _move(from: int, to: int) -> void:
 		sewn.append([int(seen[cell]), cell])
 	_keep()
 	if r["card"]:
-		status = "A card is full. A fresh one is on the table."
+		status = "A card is full."
 	elif r["points"] > 0:
 		status = ""
 	refresh()
 	if r["points"] > 0 and not r["card"]:
 		status_label.text = I18n.t("Sewn: %d buttons, %d points.") % [sewn.size(), r["points"]]
+	# The card sits on the other side in right-to-left languages.
+	board.home = card_meter.get_global_rect().get_center() - board.global_position
 	board.play(r["path"], kind, sewn, r["runs"], r["arrived"])
 	Feedback.play("chime" if r["points"] > 0 else "place", self)
 	var t := Telemetry.instance()
@@ -437,6 +468,7 @@ func on_take_back() -> void:
 	picked = -1
 	reach = PackedInt32Array()
 	hint = {}
+	why = ""
 	if Play.take_back(data):
 		status = "Taken back."
 		Feedback.play("page", self)
@@ -462,7 +494,7 @@ func on_hint() -> void:
 		"build":
 			why = I18n.t("This puts %d of one kind in a line with room for more.") % int(hint["count"])
 		_:
-			why = I18n.t("No line is near. This keeps the free squares together.")
+			why = I18n.t("This keeps the free squares together.")
 	status = "Move the stitched button to the stitched square."
 	Feedback.play("tap", self)
 	var t := Telemetry.instance()
@@ -553,6 +585,13 @@ func restore_backup() -> void:
 		settings_note = I18n.t("That is not a Spare Buttons backup.")
 		sheets.settings()
 		return
+	if int(restored["tray"]["size"]) == 9 and not wide_enough(9):
+		settings_note = I18n.t("Needs a wider screen, such as a tablet.")
+		sheets.settings()
+		return
+	for side in data["best"]:
+		for column in data["best"][side]:
+			restored["best"][side][column] = maxi(int(restored["best"][side][column]), int(data["best"][side][column]))
 	data = restored
 	settings_note = I18n.t("Restored.")
 	why = ""

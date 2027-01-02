@@ -102,7 +102,32 @@ func _misfits(app: Node) -> Array[String]:
 		elif c is Button and not c is OptionButton:
 			if c.get_combined_minimum_size().x > c.size.x + 1.0:
 				out.append("button too narrow: %s" % text.left(30))
+		var word := _broken_word(c, text)
+		if word != "":
+			out.append("word broken across lines: %s" % word)
 	return out
+
+
+## A word wider than the box that wraps it would be cut in the middle. Chinese, Japanese and Thai
+## may break between any letters.
+func _broken_word(c: Control, text: String) -> String:
+	var locale := TranslationServer.get_locale()
+	if locale.begins_with("zh") or locale.begins_with("ja") or locale.begins_with("th"):
+		return ""
+	var wraps: bool = (c is Label and (c as Label).autowrap_mode != TextServer.AUTOWRAP_OFF) \
+		or (c is Button and (c as Button).autowrap_mode != TextServer.AUTOWRAP_OFF)
+	if not wraps or c is CheckButton:
+		return ""
+	var room := c.size.x
+	if c is Button:
+		var box := c.get_theme_stylebox("normal")
+		room -= box.get_margin(SIDE_LEFT) + box.get_margin(SIDE_RIGHT)
+	var font := c.get_theme_font("font")
+	var px := c.get_theme_font_size("font_size")
+	for part in tr(text).replace("\n", " ").split(" ", false):
+		if font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room + 1.0:
+			return part
+	return ""
 
 
 func _show(app: Node, state: String) -> void:

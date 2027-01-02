@@ -18,14 +18,16 @@ static func fresh(size: int, kinds: int, seed_number: int) -> Dictionary:
 	var board: Array = []
 	board.resize(size * size)
 	board.fill(EMPTY)
+	# Two numbers to draw from: one for squares, one for kinds. The kinds then come in the same
+	# order whatever the player does, so today's tray deals everyone the same buttons.
 	var s := {"size": size, "kinds": kinds, "board": board, "next": [], "rng": _start(seed_number),
-		"score": 0, "sewn": 0, "lines": 0, "moves": 0, "undone": 0, "over": false, "daily": ""}
-	# Five to start, dealt again if they happen to make a line (they cannot at five
-	# of one kind only when in a row, which is rare but possible).
+		"mix": _start(seed_number * 31 + 7), "score": 0, "sewn": 0, "lines": 0, "moves": 0, "undone": 0,
+		"over": false, "daily": ""}
+	# Five to start, dealt again in the rare case that they are five of a kind in a row.
 	while true:
 		board.fill(EMPTY)
 		for i in START:
-			board[_free_square(s, [])] = _draw(s, kinds)
+			board[_free_square(s, [])] = _draw_kind(s)
 		if find_lines(board, size).is_empty():
 			break
 	_announce(s)
@@ -174,6 +176,12 @@ static func move(s: Dictionary, from: int, to: int) -> Dictionary:
 		_arrive(s, result)
 		_sew(s, result)
 		_announce(s)
+	# A tray swept clean would leave nothing to move: the coming buttons drop in at once.
+	if board.count(EMPTY) == board.size():
+		if s["next"].is_empty():
+			_announce(s)
+		_arrive(s, result)
+		_announce(s)
 	_settle(s)
 	return result
 
@@ -228,7 +236,7 @@ static func _announce(s: Dictionary) -> void:
 		if cell < 0:
 			break
 		taken.append(cell)
-		next.append([_draw(s, int(s["kinds"])), cell])
+		next.append([_draw_kind(s), cell])
 	s["next"] = next
 
 
@@ -246,7 +254,7 @@ static func _settle(s: Dictionary) -> void:
 			if cell < 0:
 				break
 			taken.append(cell)
-			s["next"].append([_draw(s, int(s["kinds"])), cell])
+			s["next"].append([_draw_kind(s), cell])
 
 
 static func _free_square(s: Dictionary, taken: Array) -> int:
@@ -263,9 +271,13 @@ static func _start(seed_number: int) -> int:
 	return (absi(seed_number) % 2147483646) + 1
 
 
-static func _draw(s: Dictionary, below: int) -> int:
-	s["rng"] = (int(s["rng"]) * 48271) % 2147483647
-	return (int(s["rng"]) >> 7) % below
+static func _draw(s: Dictionary, below: int, from: String = "rng") -> int:
+	s[from] = (int(s[from]) * 48271) % 2147483647
+	return (int(s[from]) >> 7) % below
+
+
+static func _draw_kind(s: Dictionary) -> int:
+	return _draw(s, int(s["kinds"]), "mix")
 
 
 ## A tray read back from a file, checked field by field; {} when anything is wrong.
@@ -273,7 +285,7 @@ static func restore(data: Variant) -> Dictionary:
 	if typeof(data) != TYPE_DICTIONARY:
 		return {}
 	var d: Dictionary = data
-	for key in ["size", "kinds", "board", "next", "rng", "score", "sewn", "lines", "moves", "undone", "over", "daily"]:
+	for key in ["size", "kinds", "board", "next", "rng", "mix", "score", "sewn", "lines", "moves", "undone", "over", "daily"]:
 		if not d.has(key):
 			return {}
 	var size := _whole(d["size"])
@@ -300,18 +312,21 @@ static func restore(data: Variant) -> Dictionary:
 			return {}
 		next.append([k, cell])
 	var out := {"size": size, "kinds": kinds, "board": board, "next": next}
-	for key in ["rng", "score", "sewn", "lines", "moves", "undone"]:
+	for key in ["rng", "mix", "score", "sewn", "lines", "moves", "undone"]:
 		var n := _whole(d[key])
 		if n < 0:
 			return {}
 		out[key] = n
-	if out["rng"] < 1 or typeof(d["over"]) != TYPE_BOOL or typeof(d["daily"]) != TYPE_STRING:
+	if out["rng"] < 1 or out["mix"] < 1 or typeof(d["over"]) != TYPE_BOOL or typeof(d["daily"]) != TYPE_STRING:
+		return {}
+	# A tray is over exactly when no square is free.
+	if d["over"] != (not board.has(EMPTY)):
 		return {}
 	out["over"] = d["over"]
 	out["daily"] = d["daily"]
 	# The same key order as fresh(), so that a saved and a live tray compare equal.
 	return {"size": out["size"], "kinds": out["kinds"], "board": out["board"], "next": out["next"], "rng": out["rng"],
-		"score": out["score"], "sewn": out["sewn"], "lines": out["lines"], "moves": out["moves"],
+		"mix": out["mix"], "score": out["score"], "sewn": out["sewn"], "lines": out["lines"], "moves": out["moves"],
 		"undone": out["undone"], "over": out["over"], "daily": out["daily"]}
 
 

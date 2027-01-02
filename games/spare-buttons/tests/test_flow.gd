@@ -148,6 +148,52 @@ func _run() -> void:
 	app.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	expect(not app.sheets.is_open(), "back closes the sheet")
 
+	# A hint stays while it is followed, and goes with the move.
+	var stage := _stage_line()
+	app.on_hint()
+	var from: int = app.hint["from"]
+	var to: int = app.hint["to"]
+	app.on_square(to)
+	expect(not app.hint.is_empty(), "tapping where it should go keeps the hint")
+	app.on_square(from)
+	expect(app.picked == from and not app.hint.is_empty() and app.board.squares[to].hint == 2, "picking the button up keeps it too")
+	app.on_square(to)
+	expect(app.hint.is_empty() and app.why == "" and int(app.data["tray"]["score"]) == 10, "the move clears the hint and its reason")
+
+	# A card filled exactly stays full until the next button goes on.
+	expect(app._on_card(0) == 0 and app._on_card(5) == 5 and app._on_card(20) == 20 and app._on_card(21) == 1, "places filled")
+
+	# Restoring never lowers a best score.
+	var low: String = Save.backup(app.data)
+	app.data["best"]["8"]["own"] = 900
+	app.clipboard_get = func() -> String: return low
+	app.restore_backup()
+	expect(int(app.data["best"]["8"]["own"]) == 900, "the higher best is kept")
+	app.sheets.close()
+
+	# Right-to-left languages mirror the chrome but never what moves over the tray.
+	app.set_language("ar")
+	app.sheets.close()
+	await _settle(4)
+	for moving in [app.board._mover, app.board._thread]:
+		expect(moving.global_position.is_equal_approx(app.board.global_position), "moving things start at the tray: %s" % str(moving.global_position))
+	app.set_language("en")
+	app.sheets.close()
+	await _settle(4)
+
+	# The ways out of a sheet are on screen without scrolling.
+	for open_sheet in [app.on_help, app.sheets.settings, app.on_new]:
+		open_sheet.call()
+		await _settle(4)
+		var shown := Rect2(Vector2.ZERO, app.get_viewport_rect().size)
+		var inside := 0
+		for b in app.sheets.footer.find_children("*", "Button", true, false):
+			if shown.encloses((b as Button).get_global_rect()):
+				inside += 1
+		expect(inside >= 1, "%s: its buttons are in view" % app.sheets.kind)
+		app.sheets.close()
+		await _settle(2)
+
 	# Backup and restore through the clipboard.
 	var board_text := ""
 	var held := {"text": ""}

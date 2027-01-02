@@ -51,6 +51,7 @@ Queue rank 141, idea IR-565 ("Lines 98 / Color Lines"). Built by the launch-fact
 - Five or more of one kind in a straight line (across, down or diagonal) are sewn onto the card and leave the tray.
 - If your move sewed nothing, the three announced buttons arrive on their chalk marks. Then the next three are announced.
 - A marked square that is no longer free when the buttons arrive sends that button to another free square.
+- A tray swept clean by a line gets the three coming buttons at once.
 - Buttons that arrive can complete a line too; it is sewn.
 - The game ends when no square is free.
 - Points: a line of 5 gives 10, 6 gives 12, 7 gives 18, 8 gives 28, 9 or more 42. Lines sewn at once add up.
@@ -63,15 +64,15 @@ Queue rank 141, idea IR-565 ("Lines 98 / Color Lines"). Built by the launch-fact
 | Small | 7 x 7 | 5 | every phone |
 | Wide | 8 x 8 | 6 | every phone |
 | Classic | 9 x 9 | 7 | only where a square is at least 44 points: tablets |
-| Today's tray | 8 x 8 | 6 | same buttons for everyone on a date, from the date alone |
+| Today's tray | 8 x 8 | 6 | from the date alone: the same start and the same kinds in the same order; where later buttons land depends on the moves |
 
 ## Looks
 
 - Tailor's table: denim cloth `#1E3450`, linen squares `#E9E1CF`, chalk `#F7F3E8`, red thread `#C2413B`, brass `#C9A24B`. Text on cloth is chalk; text on linen is ink `#1B2433`.
 - Type: Fraunces for the name and numbers (OFL), Atkinson Hyperlegible for everything read (OFL).
 - Seven buttons, each its own outline and holes: coral **round** with four holes, cobalt **square** with four, green **flower** with two, mustard **hexagon** with three, plum **toggle** (horn capsule) with two slots, charcoal **triangle** with three, rose **heart** with two.
-- Signature moment: a red thread runs through the finished line, then the buttons lift to the card at the top.
-- Motion: slide along the path (about 90 ms a square), stitch (0.35 s), arrivals pop. Reduce motion jumps to the end state.
+- Signature moment: a red thread runs through the finished line, then the buttons lift to the card at the top. The card marks each one with the same red cross-stitch, whatever its kind, and stays full until the next button goes on.
+- Motion: slide along the path (55 ms a square, 0.45 s at most), then the stitch and lift (0.5 s). Reduce motion jumps to the end state.
 
 ## Screens
 

@@ -62,9 +62,11 @@ func _draw() -> void:
 		# A chalk mark: a small button inside a broken ring.
 		for i in 10:
 			draw_arc(mid, r * 0.86, TAU * i / 10.0, TAU * i / 10.0 + TAU / 20.0, 4, Color(Palette.INK, 0.6), 1.5, true)
-		ButtonArt.draw(self, coming, mid, r * 0.46)
+		ButtonArt.draw(self, coming, mid, r * 0.56)
 	if can_reach:
-		draw_circle(mid, r * 0.2, Color(Palette.INK, 0.55), true, -1.0, true)
+		var marked := coming != Tray.EMPTY and kind == Tray.EMPTY
+		var dot := mid + (Vector2(r, r) * 0.78 if marked else Vector2.ZERO)
+		draw_circle(dot, r * (0.17 if marked else 0.2), Color(Palette.INK, 0.6), true, -1.0, true)
 	if picked:
 		_ring(inner.grow(-1.0), Palette.THREAD, 3.0)
 	if hint == 1:

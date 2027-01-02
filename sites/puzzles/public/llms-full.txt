@@ -2269,12 +2269,12 @@ Features:
 - The next three buttons are shown, with their squares, before you move.
 - Take back a move and the tray returns exactly as it was, the same three coming buttons included. Scores made with and without take-backs are listed apart.
 - A hint shows a move and, if you want it, the reason.
-- A small tray of 7 by 7, a wide tray of 8 by 8, the classic 9 by 9 on tablets, and a tray of the day that is the same for everyone.
+- A small tray of 7 by 7, a wide tray of 8 by 8, the classic 9 by 9 on tablets, and a tray of the day that deals everyone the same buttons.
 
 Tips:
 - Keep the middle open so buttons can still cross the tray.
 - Look at the chalk marks before you move: they show what arrives and where.
-- Two lines of three that meet are easier to finish than one line of four.
+- A button that sits in two lines can finish both at once.
 
 Questions:
 - Is Spare Buttons free? Spare Buttons will be free. There are no ads, no in-app purchases and no subscription.
@@ -2285,7 +2285,7 @@ Questions:
 - What is color lines? A puzzle in which you move pieces on a square grid to line up five of a kind, while new pieces keep arriving.
 - Is there a timer? No. There is no timer and no lives.
 - Does it work offline? Yes. Anonymous usage statistics are sent when a connection is there, and can be switched off in Settings.
-- I cannot tell colors apart well. Can I play? Yes. Every kind of button has its own shape, and High contrast and Larger text are in Settings.
+- I cannot tell colors apart well. Can I play? Yes. Every kind of button has its own shape, so color is never the only clue.
 - Are there ads or purchases? No.
 
 ## Word puzzles

@@ -16,6 +16,7 @@ const SEW := 0.5
 var side := 0
 var squares: Array = []
 var still := false  # Reduce motion, or a headless test
+var home := Vector2.ZERO  # where the card is, in this view's own points
 var _mover: Control
 var _thread: Control
 var _tween: Tween
@@ -29,6 +30,8 @@ var _arriving := PackedInt32Array()
 
 
 func build(n: int) -> void:
+	# The tray is a map of rows and columns: right-to-left languages must not mirror what moves on it.
+	layout_direction = Control.LAYOUT_DIRECTION_LTR
 	finish()
 	for c in get_children():
 		remove_child(c)
@@ -98,7 +101,8 @@ func play(path: PackedInt32Array, kind: int, sewn: Array, runs: Array, arrived: 
 		_stitches.append([middle(run[0]), middle(run[run.size() - 1])])
 	_sewn = []
 	for e in sewn:
-		_sewn.append([e[0], middle(e[1])])
+		# The moved button and the arrivals are shown by others until the slide has landed.
+		_sewn.append([e[0], middle(e[1]), e[1] == target or _arriving.has(e[1])])
 	var slide := minf(STEP * (path.size() - 1), MAX_SLIDE)
 	_tween = create_tween()
 	_tween.tween_method(_set_slide, 0.0, 1.0, slide)
@@ -144,6 +148,7 @@ func _land(target: int) -> void:
 		squares[i].queue_redraw()
 	_path = PackedVector2Array()
 	_mover.queue_redraw()
+	_thread.queue_redraw()
 
 
 func _set_progress(v: float) -> void:
@@ -167,8 +172,9 @@ func _draw_thread() -> void:
 	var cell := cell_size()
 	var run := clampf(_progress / 0.55, 0.0, 1.0)
 	var lift := clampf((_progress - 0.55) / 0.45, 0.0, 1.0)
-	var home := Vector2(cell, -cell * 1.6)
 	for e in _sewn:
+		if e[2] and not _path.is_empty():
+			continue
 		var at: Vector2 = (e[1] as Vector2).lerp(home, lift * lift)
 		ButtonArt.draw(_thread, e[0], at, cell * 0.39 * (1.0 - 0.6 * lift), 1.0 - 0.7 * lift)
 	if lift < 1.0:

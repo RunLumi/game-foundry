@@ -35,8 +35,12 @@ static func write(path: String, data: Dictionary) -> bool:
 	var file := FileAccess.open(temp, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(JSON.stringify(data))
+	var text := JSON.stringify(data)
+	file.store_string(text)
 	file.close()
+	# A full phone can cut a write short: keep the old file then.
+	if FileAccess.get_file_as_string(temp) != text:
+		return false
 	return DirAccess.rename_absolute(ProjectSettings.globalize_path(temp), ProjectSettings.globalize_path(path)) == OK
 
 
@@ -50,7 +54,7 @@ static func parse(text: String) -> Dictionary:
 	if text.length() > 600000 or json.parse(text) != OK or typeof(json.data) != TYPE_DICTIONARY:
 		return {}
 	var d: Dictionary = json.data
-	if d.get("game") != GAME or Tray._whole(d.get("version")) != VERSION:
+	if typeof(d.get("game")) != TYPE_STRING or d["game"] != GAME or Tray._whole(d.get("version")) != VERSION:
 		return {}
 	var tray := Tray.restore(d.get("tray"))
 	if tray.is_empty():

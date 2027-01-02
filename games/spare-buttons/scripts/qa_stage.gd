@@ -1,14 +1,15 @@
 extends RefCounted
 ## Sets the real screen up in a known state for captures (tools/qa_shot.gd calls main.qa_mode).
 ## Every state is reached by playing hints, the same calls the keys make. The mode is a list joined
-## by "+": bigtext, contrast, wide, and one of first, play, picked, walled, hint, help, settings,
-## new, over, classic, small.
+## by "+": bigtext, contrast, and one of first, line, play, picked, hint, help, settings, new, over,
+## classic, small.
 
 const Tray = preload("res://scripts/tray.gd")
 const Play = preload("res://scripts/play.gd")
 const Save = preload("res://scripts/save.gd")
 const Hint = preload("res://scripts/hint.gd")
 const Display = preload("res://scripts/kit/display.gd")
+const LINE_SEED := 5
 
 
 static func run(app, mode: String) -> void:
@@ -33,7 +34,14 @@ static func run(app, mode: String) -> void:
 		app.refresh()
 		app.sheets.over()
 		return
-	_play(app, 38)
+	if parts.has("line"):
+		# A deal in which following the hints reaches a line early, on an open tray.
+		Play.new_tray(app.data, Tray.fresh(8, Tray.TRAYS[8], LINE_SEED))
+		_play_to_line(app)
+		app.refresh()
+		app.on_hint()
+		return
+	_play(app, 16)
 	app.refresh()
 	if parts.has("picked"):
 		_pick(app)
@@ -59,6 +67,15 @@ static func _play(app, turns: int) -> void:
 			break
 		Play.move(app.data, h["from"], h["to"])
 		app.data["moves_ever"] = int(app.data["moves_ever"]) + 1
+
+
+## Plays on until the hint has a line to finish, on a tray with something to look at.
+static func _play_to_line(app) -> void:
+	for i in 60:
+		var h := Hint.find(app.data["tray"])
+		if h.is_empty() or (i >= 9 and h["reason"] == "line" and int(app.data["tray"]["sewn"]) >= 5):
+			return
+		_play(app, 1)
 
 
 ## Fills the tray with the first move that does not sew, until no square is free.

@@ -2,6 +2,7 @@ extends SceneTree
 ## The rules (scripts/tray.gd). Written before the engine. Prints checks=N failures=M.
 
 const Tray = preload("res://scripts/tray.gd")
+const ButtonArt = preload("res://scripts/button_art.gd")
 var checks := 0
 var failures := 0
 
@@ -54,6 +55,9 @@ func _initialize() -> void:
 	_test_over()
 	_test_seeded()
 	_test_daily()
+	_test_same_buttons()
+	_test_swept()
+	_test_shapes()
 	_test_round_trip()
 	_test_random_games()
 	print("checks=%d failures=%d" % [checks, failures])
@@ -250,6 +254,67 @@ func _test_daily() -> void:
 	expect(int(a["size"]) == 8 and int(a["kinds"]) == 6 and a["daily"] == "2027-01-02", "8 by 8, six kinds, dated")
 
 
+## Two players of today's tray, one of whom keeps moving onto chalk marks: the kinds announced
+## still come in the same order for both.
+func _test_same_buttons() -> void:
+	for date in ["2027-01-02", "2027-03-14", "2027-07-01"]:
+		var a := Tray.fresh_daily(date)
+		var b := Tray.fresh_daily(date)
+		var told_a: Array = a["next"].map(func(e: Array) -> int: return e[0])
+		var told_b: Array = told_a.duplicate()
+		var displaced := 0
+		for turn in 60:
+			for who in 2:
+				var s: Dictionary = a if who == 0 else b
+				var told: Array = told_a if who == 0 else told_b
+				if s["over"]:
+					continue
+				var m := _some_move(s, turn * (1 + who * 2) + who)
+				if who == 0:
+					for from in s["board"].size():
+						var mark := int(s["next"][0][1])
+						if int(s["board"][from]) != Tray.EMPTY and Tray.reachable(s, from).has(mark):
+							m = [from, mark]
+							displaced += 1
+							break
+				if m.is_empty():
+					continue
+				var r := Tray.move(s, m[0], m[1])
+				if not r["arrived"].is_empty():
+					for e in s["next"]:
+						told.append(e[0])
+		var shared := mini(told_a.size(), told_b.size())
+		expect(displaced > 10, "%s: marks were stood on (%d)" % [date, displaced])
+		expect(shared > 30 and told_a.slice(0, shared) == told_b.slice(0, shared), "%s: the same kinds in the same order (%d)" % [date, shared])
+
+
+func _test_swept() -> void:
+	var s := bare(7, 5)
+	put(s, 1, [[0, 0], [1, 0], [2, 0], [3, 0], [4, 2]])
+	s["next"] = [[0, at(s, 0, 6)], [2, at(s, 1, 6)], [3, at(s, 2, 6)]]
+	var r := Tray.move(s, at(s, 4, 2), at(s, 4, 0))
+	expect(r["sewn"].size() == 5 and r["arrived"].size() == 3, "a swept tray gets the coming three at once")
+	expect(occupied(s) == 3 and s["next"].size() == 3 and not s["over"], "three to move, three more announced")
+	expect(not _some_move(s).is_empty(), "play can go on")
+
+
+## Color is never the only cue: no two kinds share an outline.
+func _test_shapes() -> void:
+	var seen: Array = []
+	for kind in 7:
+		var outline := ButtonArt.outline(kind, 1.0)
+		var cells := PackedByteArray()
+		for y in 20:
+			for x in 20:
+				cells.append(1 if Geometry2D.is_point_in_polygon(Vector2(-1.1 + x * 0.116, -1.1 + y * 0.116), outline) else 0)
+		for other in seen.size():
+			var differ := 0
+			for i in cells.size():
+				differ += int(cells[i] != seen[other][i])
+			expect(differ >= 20, "kinds %d and %d differ in outline (%d places)" % [other, kind, differ])
+		seen.append(cells)
+
+
 func _test_round_trip() -> void:
 	var s := Tray.fresh(8, 6, 99)
 	for i in 5:
@@ -263,7 +328,7 @@ func _test_round_trip() -> void:
 		_broken(s, "size", 6), _broken(s, "size", 12), _broken(s, "kinds", 2), _broken(s, "kinds", 20),
 		_broken(s, "board", []), _broken(s, "board", "x"), _broken(s, "next", [[99, 0]]),
 		_broken(s, "next", [[0, -5]]), _broken(s, "score", -1), _broken(s, "score", "ten"),
-		_broken(s, "rng", "no"),
+		_broken(s, "rng", "no"), _broken(s, "mix", 0), _broken(s, "over", true),
 	]
 	for d in bad:
 		expect(Tray.restore(d).is_empty(), "refused: %s" % str(d).left(70))

@@ -4,6 +4,7 @@ extends RefCounted
 ## joined. It knows nothing the player cannot see.
 
 const Tray = preload("res://scripts/tray.gd")
+const SHORT_LIST := 24
 
 
 ## {from, to, reason: "line" | "build" | "space", count} or {} when nothing can move.
@@ -12,8 +13,7 @@ static func find(s: Dictionary) -> Dictionary:
 		return {}
 	var board: Array = s["board"]
 	var size := int(s["size"])
-	var best := {}
-	var best_score := -1.0e18
+	var ranked: Array = []  # [score without the room left, from, to, reason, count]
 	var room_before := _largest_room(board, size)
 	var kinds := int(s["kinds"])
 	var cut := {}
@@ -30,28 +30,40 @@ static func find(s: Dictionary) -> Dictionary:
 			after[from] = Tray.EMPTY
 			after[to] = kind
 			var line := _line_through(after, size, to)
-			var score := 0.0
-			var reason := "space"
-			var count := 0
-			if line >= Tray.LINE:
-				score = 100000.0 + line
-				reason = "line"
-				count = line
-			else:
-				var there := _promise(after, size, to, kind)
-				score = (there["value"] - held["value"]) * 10.0
-				score += (_largest_room(after, size) - room_before) * 1.5
-				var key: int = to * 8 + kind
-				if not cut.has(key):
-					cut[key] = _blocks(board, size, to, kind, kinds)
-				score -= cut[key] * 4.0
-				if there["most"] >= 3 and there["most"] > held["most"]:
-					reason = "build"
-					count = there["most"]
-			if score > best_score:
-				best_score = score
-				best = {"from": from, "to": to, "reason": reason, "count": count}
-	return best
+			if line["total"] >= Tray.LINE:
+				ranked.append([100000.0 + line["total"], from, to, "line", line["longest"]])
+				continue
+			var there := _promise(after, size, to, kind)
+			var score: float = (there["value"] - held["value"]) * 10.0
+			var key: int = to * 8 + kind
+			if not cut.has(key):
+				cut[key] = _blocks(board, size, to, kind, kinds)
+			score -= cut[key] * 4.0
+			var builds: bool = there["most"] >= 3 and there["most"] > held["most"]
+			ranked.append([score, from, to, "build" if builds else "space", there["most"] if builds else 0])
+	if ranked.is_empty():
+		return {}
+	ranked.sort_custom(_better)
+	# Counting the room left is the slow part: done only for the strongest few.
+	var best: Array = ranked[0]
+	var best_score := -1.0e18
+	for entry in ranked.slice(0, SHORT_LIST):
+		var score: float = entry[0]
+		if entry[3] != "line":
+			var after := board.duplicate()
+			after[entry[2]] = after[entry[1]]
+			after[entry[1]] = Tray.EMPTY
+			score += (_largest_room(after, size) - room_before) * 1.5
+		if score > best_score:
+			best_score = score
+			best = entry
+	return {"from": best[1], "to": best[2], "reason": best[3], "count": best[4]}
+
+
+static func _better(a: Array, b: Array) -> bool:
+	if a[0] != b[0]:
+		return a[0] > b[0]
+	return a[1] < b[1] if a[1] != b[1] else a[2] < b[2]
 
 
 ## How promising a button's place is: over every stretch of five through it that holds only its
@@ -87,11 +99,13 @@ static func _promise(board: Array, size: int, cell: int, kind: int) -> Dictionar
 	return {"value": value, "most": most}
 
 
-static func _line_through(board: Array, size: int, cell: int) -> int:
+## The buttons in lines through `cell` (`total`) and the longest of those lines (`longest`).
+static func _line_through(board: Array, size: int, cell: int) -> Dictionary:
 	var kind := int(board[cell])
 	var col := cell % size
 	var row := cell / size
 	var total := 0
+	var longest := 0
 	for d in Tray.DIRECTIONS:
 		var length := 1
 		for way in [1, -1]:
@@ -103,7 +117,8 @@ static func _line_through(board: Array, size: int, cell: int) -> int:
 				y += d.y * way
 		if length >= Tray.LINE:
 			total += length
-	return total
+			longest = maxi(longest, length)
+	return {"total": total, "longest": longest}
 
 
 ## How many near-lines of another kind (three with room for five) this square would cut off.

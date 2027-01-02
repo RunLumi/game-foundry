@@ -96,7 +96,7 @@ func _initialize() -> void:
 	var healed := Save.load_from(PATH)
 	expect(healed["tray"]["board"].size() == 64 and healed["damaged"] == true, "a fresh tray, and it says so")
 	expect(FileAccess.file_exists(PATH + ".bad"), "the bad file is kept")
-	for junk in ["", "[1,2]", "not json", "{\"version\": 99}"]:
+	for junk in ["", "[1,2]", "not json", "{\"version\": 99}", "{\"game\": 1}", "{\"game\": []}", "{\"game\": true}"]:
 		expect(Save.parse(junk).is_empty(), "refused: %s" % junk)
 
 	# A backup is the whole save, and only a real one is accepted.

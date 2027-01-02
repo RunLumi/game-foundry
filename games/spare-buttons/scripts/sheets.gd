@@ -16,6 +16,7 @@ const GUARD_MS := 400
 var app  # the main screen
 var kind := ""  # "", "help", "settings", "new", "over"
 var column: VBoxContainer
+var footer: VBoxContainer  # stays in sight below whatever scrolls
 var _panel: PanelContainer
 var _scroll: ScrollContainer
 var _opened := 0
@@ -25,6 +26,14 @@ var _return_to: Control
 func _init(owner_screen) -> void:
 	app = owner_screen
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	gui_input.connect(_outside)
+
+
+## A tap beside the panel closes the sheet, except at the end of a tray.
+func _outside(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
+			and kind != "" and kind != "over" and not guarded():
+		close()
 
 
 func is_open() -> bool:
@@ -68,14 +77,25 @@ func _open(new_kind: String) -> void:
 	_panel.add_theme_stylebox_override("panel", Look.box(Palette.SHEET, 16, Palette.BRASS, 2, Color(0, 0, 0, 0.3), 12, Vector2(0, 4), Vector4(14, 12, 14, 12)))
 	_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	margin.add_child(_panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 10)
+	_panel.add_child(stack)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_panel.add_child(_scroll)
+	stack.add_child(_scroll)
+	footer = VBoxContainer.new()
+	footer.add_theme_constant_override("separation", 8)
+	stack.add_child(footer)
 	column = VBoxContainer.new()
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation", 10)
 	_scroll.add_child(column)
+	# A drag that starts on a switch or a button must still scroll the sheet.
+	column.child_entered_tree.connect(func(node: Node) -> void:
+		if node is BaseButton:
+			(node as BaseButton).mouse_filter = Control.MOUSE_FILTER_PASS)
 	column.minimum_size_changed.connect(_fit)
+	footer.minimum_size_changed.connect(_fit)
 	_fit.call_deferred()
 
 
@@ -83,7 +103,7 @@ func _open(new_kind: String) -> void:
 func _fit() -> void:
 	if kind == "" or not is_instance_valid(column):
 		return
-	var room: float = size.y - 24.0 - 28.0
+	var room: float = size.y - 24.0 - 28.0 - footer.get_combined_minimum_size().y - 10.0
 	_scroll.custom_minimum_size.y = minf(column.get_combined_minimum_size().y, room)
 
 
@@ -100,13 +120,13 @@ func _line(text: String, size_px: int = 17, color: Color = Palette.INK) -> Label
 	return l
 
 
-func _button(text: String, action: Callable, main: bool = false) -> Button:
+func _button(text: String, action: Callable, main: bool = false, into: Control = null) -> Button:
 	var b: Button = app.key_button(text, main)
 	b.pressed.connect(func() -> void:
 		if not guarded():
 			Feedback.play("tap", self)
 			action.call())
-	column.add_child(b)
+	(into if into != null else column).add_child(b)
 	return b
 
 
@@ -121,9 +141,13 @@ func _focus(button: Control) -> void:
 func help(why: String) -> void:
 	_open("help")
 	_title(I18n.t("How to play"))
+	if why != "":
+		_line(I18n.t("Why that hint?"), 19).add_theme_font_override("font", app.f_bold)
+		_line(why)
 	_step(0, I18n.t("Tap a button, then a marked square. It slides along free squares only."))
 	_step(1, I18n.t("Line up five of one kind, across, down or slanting, and they are sewn onto your card."))
 	_step(2, I18n.t("A move that sews nothing brings three more buttons, on the chalk marks."))
+	_line(I18n.t("The game ends when no square is free. A card holds 20 buttons."))
 	_line(I18n.t("The buttons"), 19).add_theme_font_override("font", app.f_bold)
 	var shown: int = Tray.TRAYS[int(app.data["tray"]["size"])]
 	for k in shown:
@@ -131,10 +155,19 @@ func help(why: String) -> void:
 	_picture_row("mark", I18n.t("Chalk mark: a button comes here"))
 	_picture_row("dot", I18n.t("Dot: the picked button can go here"))
 	_picture_row("stitch", I18n.t("Stitched border: the hint"))
-	_line(I18n.t("Why that hint?"), 19).add_theme_font_override("font", app.f_bold)
-	_line(why if why != "" else I18n.t("Press Hint on the table, then read why here."))
-	_button(I18n.t("Settings"), settings)
-	_focus(_button(I18n.t("Close"), close, true))
+	if why == "":
+		_line(I18n.t("Why that hint?"), 19).add_theme_font_override("font", app.f_bold)
+		_line(I18n.t("Press Hint on the table, then read why here."))
+	var ways := HBoxContainer.new()
+	ways.add_theme_constant_override("separation", 8)
+	footer.add_child(ways)
+	var to_settings := _button(I18n.t("Settings"), func() -> void:
+		app.settings_note = ""
+		settings(), false, ways)
+	var out := _button(I18n.t("Close"), close, true, ways)
+	for b in [to_settings, out]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_focus(out)
 
 
 func _step(which: int, text: String) -> void:
@@ -252,11 +285,13 @@ func settings() -> void:
 	column.add_child(pick)
 	_button(I18n.t("Copy a backup"), app.copy_backup)
 	_button(I18n.t("Restore from the clipboard"), app.restore_backup)
-	var note := _line(app.settings_note, 15, Palette.SHEET_SOFT)
-	note.name = "Note"
-	note.visible = app.settings_note != ""
 	_line("Fraunces, Atkinson Hyperlegible, Source Sans 3, Noto Sans: SIL Open Font License.", 13, Palette.SHEET_SOFT).auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_focus(_button(I18n.t("Close"), close, true))
+	if app.settings_note != "":
+		var note: Label = app.label(app.settings_note, app.f_bold, 16, Palette.INK)
+		note.name = "Note"
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		footer.add_child(note)
+	_focus(_button(I18n.t("Close"), close, true, footer))
 
 
 func _style_toggle(t: CheckButton) -> void:
@@ -275,7 +310,7 @@ func new_tray(wide_enough: bool) -> void:
 	_title(I18n.t("New tray"))
 	var tray: Dictionary = app.data["tray"]
 	if int(tray["moves"]) > 0 and not tray["over"]:
-		_line(I18n.t("The tray you are playing is put away."), 16, Palette.SHEET_SOFT)
+		_line(I18n.t("The tray you are playing will be cleared."), 16, Palette.SHEET_SOFT)
 	var first: Button = null
 	var names := {7: "Small: 7 by 7, five kinds", 8: "Wide: 8 by 8, six kinds", 9: "Classic: 9 by 9, seven kinds"}
 	for n in [7, 8, 9]:
@@ -290,7 +325,7 @@ func new_tray(wide_enough: bool) -> void:
 			_line(I18n.t("Best on your own: %d. With take-backs: %d.") % [int(best["own"]), int(best["helped"])], 14, Palette.SHEET_SOFT)
 	_button(I18n.t("Today's tray"), app.start_tray.bind(8, true))
 	_line(I18n.t("The same buttons for everyone today."), 14, Palette.SHEET_SOFT)
-	_button(I18n.t("Keep playing"), close)
+	_button(I18n.t("Keep playing"), close, false, footer)
 	_focus(first)
 
 
