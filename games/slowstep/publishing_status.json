@@ -7,18 +7,18 @@
   "commit": "092c402b868aee72fb579c893e71d901b1bcef36",
   "stage": "live",
   "demand_validated": false,
-  "updated_at": "2027-01-02T12:25:00+07:00",
+  "updated_at": "2027-01-02T13:49:00+07:00",
   "stores": {
     "app_store": {
       "status": "live",
       "published": true,
       "store_id": "6842236429",
       "reason_code": null,
-      "reason": "1.0.2 (9) is live. 1.1.0 (10) is built and signed, not uploaded: updates of live games wait for the owner's yes since the 4.3(a) rejection of Killer Sudoku Table 1.1.0.",
-      "next_action": "After the yes: upload, add both banners, submit.",
-      "owner_action_required": true,
+      "reason": "1.0.2 (9) is live. 1.1.0 (10) was submitted on 2027-01-02 at 13:49 (UTC+7) with both banners, after the owner's yes for this game, and is waiting for review (App Store Connect API). Not checked: any iPhone, players, native review of translations.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-02T12:25:00+07:00"
+      "checked_at": "2027-01-02T13:49:00+07:00"
     },
     "google_play": {
       "status": "in_review",

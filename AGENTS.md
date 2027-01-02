@@ -1,5 +1,9 @@
 # AGENTS.md — Game Foundry
 
+## Older adults and free access
+
+Apply the [portfolio experiment](strategy.md#older-adults-and-free-access) when choosing a mode or changing billing. Preserve queue order. Test the free path from a clean install in airplane mode and after relaunch. A player must be able to finish, replay and resume a full game without paying. Check download prices with `python3 tools/store_catalog/release_audit.py --json` and verify missing prices in the store. Keep paid rights and existing data intact. Record untested paths as unknown.
+
 ## Submit after the automated tests (owner, 2026-12-25)
 
 The owner's words, in chat on 2026-12-25: "submit all games", then "update agents.md files to submit apps/games into store after automation test, after apps are reviewed by app/android to check for complaint we will continue upgrade and test the app in testflight".
