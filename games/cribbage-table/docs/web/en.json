@@ -33,12 +33,12 @@
     "Keep cards that work together for fifteens: fives with tens and face cards, and sevens with eights.",
     "When the crib is yours, it is safer to give it fives and pairs. When it is the computer's, avoid throwing it a five or two touching cards.",
     "While pegging, try not to bring the count to 5 or 21, since a ten-value card makes 15 or 31 for the other player.",
-    "Turn on Practice hints in the menu to see what the computer would throw to the crib and get a suggested pegging card with the reason."
+    "Press the lamp for a hint, then tap ? to read why. A hint at every turn in the menu shows one each time."
   ],
   "faq": [
     {
       "q": "Who do I play against in Cribbage Table?",
-      "a": "A computer opponent on your device. It chooses its crib cards by scoring its remaining hand against every possible starter, and it never looks at your hidden cards."
+      "a": "A computer opponent on your device. It weighs the four cards it keeps against every possible starter, and what its two cards are worth in the crib, yours or its own. It never looks at your hidden cards."
     },
     {
       "q": "Does Cribbage Table explain the scoring?",
@@ -46,11 +46,19 @@
     },
     {
       "q": "Can I stop in the middle of a game?",
-      "a": "Yes. The game saves after every deal, and relaunching resumes the hand in progress."
+      "a": "Yes. The game saves after every card, and opening it again resumes the hand in progress."
     },
     {
       "q": "Is Cribbage Table easy to read?",
       "a": "Cards show rank and suit as both text and symbol, with optional four-colour suits. The menu has Larger text, High contrast, Reduce motion, and Sound and Vibration switches."
+    },
+    {
+      "q": "Can I see whether my throw to the crib was good?",
+      "a": "Yes. After a hand, open Last hand. It places your throw among all 15 possible ones and shows the top three, with what each is worth on average in your hand and in the crib."
+    },
+    {
+      "q": "Can I take a card back?",
+      "a": "Yes, during the play toward 31. A throw to the crib stays, because the starter has been seen."
     }
   ],
   "sources": [
@@ -67,20 +75,24 @@
       "file": "games/cribbage-table/scripts/sheets.gd"
     },
     {
-      "claim": "computer discards by scoring over all starters, does not use your hidden hand",
-      "file": "games/cribbage-table/README.md"
+      "claim": "computer weighs the kept cards over all starters and the crib by whose it is, and sees only its own cards",
+      "file": "games/cribbage-table/scripts/thinking.gd"
     },
     {
-      "claim": "Practice hints switch",
+      "claim": "A hint at every turn switch",
       "file": "games/cribbage-table/scripts/sheets.gd"
     },
     {
-      "claim": "saves after every deal, resumes the hand",
-      "file": "games/cribbage-table/README.md"
+      "claim": "saves after every card, last hand with your throw among 15",
+      "file": "games/cribbage-table/docs/store/en-US.json"
     },
     {
       "claim": "no ads, no timer, no wagers, four-colour suits, display switches",
       "file": "games/cribbage-table/docs/store/en-US.json"
+    },
+    {
+      "claim": "undo only in the pegging",
+      "file": "games/cribbage-table/scripts/main.gd"
     }
   ]
 }
