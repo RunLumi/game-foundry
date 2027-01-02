@@ -117,9 +117,11 @@ def smoke_test(directory: Path) -> None:
     thread.start()
     try:
         root = f"http://127.0.0.1:{server.server_address[1]}/"
+        # This probe targets only our loopback server, even on hosts with an HTTP proxy.
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
         for name in ("", *ASSETS):
             url = root + name
-            with urllib.request.urlopen(url, timeout=15) as response:
+            with opener.open(url, timeout=15) as response:
                 if response.status != 200:
                     raise BundleError(f"HTTP {response.status} loading {name or '/'}")
                 suffix = ".html" if name == "" else Path(name).suffix.lower()
