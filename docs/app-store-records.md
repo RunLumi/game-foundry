@@ -42,6 +42,7 @@ bundle IDs and SKUs are as entered when each record was created. Kitchen Cassino
 | `chalk-sixty-six`         | Chalk Sixty-Six: Schnapsen     | `com.streamentry.chalksixtysix`      | 6855403704 | `chalk-sixty-six`                |
 | `checkers-porch`          | Checkers Porch: Offline        | `com.streamentry.checkersporch`      | 6842455421 | `checkers-porch`                 |
 | `chess-puzzles-table`     | Chess Puzzles Table: Offline   | `com.streamentry.chesspuzzlestable`  | 6846772157 | `chess-puzzles-table`            |
+| `cluster-clear`           | Cluster Clear: Sea Glass       | `com.streamentry.clusterclear`       | 6855365399 | `cluster-clear`                  |
 | `codeword-press`          | Codeword Press: Cryptograms    | `com.streamentry.codewordpress`      | 6841287037 | `codeword-press`                 |
 | `crazy-eights-table`      | Crazy Eights Table: Offline    | `com.streamentry.crazyeightstable`   | 6846762259 | `crazy-eights-table`             |
 | `cribbage-table`          | Cribbage Table: Offline        | `com.streamentry.cribbagetable`      | 6841287356 | `cribbage-table`                 |
@@ -122,6 +123,7 @@ bundle IDs and SKUs are as entered when each record was created. Kitchen Cassino
 | `right-of-way` (new)      | Right of Way: Merge Puzzle     | `com.streamentry.rightofway`         | 6855340842 | `right-of-way`                   |
 | `ripple-rooms`            | Ripple Rooms                   | `com.streamentry.ripplerooms`        | 6840300629 | `streamentry-ripple-rooms`       |
 | `rooftop-two`             | Big 2 Offline: Rooftop Two     | `com.streamentry.rooftoptwo`         | 6855036684 | `rooftop-two`                    |
+| `royal-ur`                | Royal Game of Ur: Open Dice    | `com.streamentry.royalur`            | 6855559348 | `royal-ur`                       |
 | `second-arrow`            | The Second Arrow               | `com.streamentry.secondarrow`        | 6842235097 | `second-arrow`                   |
 | `shikaku-garden`          | Shikaku Garden: Box Logic      | `com.streamentry.shikakugarden`      | 6840299526 | `streamentry-shikaku-garden`     |
 | `sixgate`                 | Sixgate: Ludo                  | `com.streamentry.sixgate`            | 6854563361 | `sixgate`                        |
@@ -129,6 +131,7 @@ bundle IDs and SKUs are as entered when each record was created. Kitchen Cassino
 | `sliding-tiles`           | Sliding Tiles: Quiet Slide     | `com.streamentry.slidingtiles`       | 6840301246 | `streamentry-sliding-tiles`      |
 | `slowstep`                | Slowstep: Ink Walks            | `com.streamentry.slowstep`           | 6842236429 | `slowstep`                       |
 | `spades-table`            | Spades Table: Offline          | `com.streamentry.spadestable`        | 6846689756 | `spades-table`                   |
+| `spare-buttons`           | Spare Buttons: Color Lines     | `com.streamentry.sparebuttons`       | 6855559086 | `spare-buttons`                  |
 | `spark-and-ore` (new)     | Spark & Ore                    | `com.streamentry.sparkandore`        | 6855340873 | `spark-and-ore`                  |
 | `star-atlas`              | Star Atlas: Queens Puzzle      | `com.streamentry.staratlas`          | 6840301027 | `streamentry-star-atlas`         |
 | `stickwright` (new)       | Stickwright: Matchstick Puzzle | `com.streamentry.stickwright`        | 6854802246 | `stickwright`                    |
@@ -228,7 +231,6 @@ check the overlap with the released games first.
 | `cipher-desk`            | Cipher Desk: Morse and Codes   | `com.streamentry.cipherdesk`           | 6855362515 | `cipher-desk`            |
 | `city-on-paper`          | City on Paper: Roll and Write  | `com.streamentry.cityonpaper`          | 6855416846 | `city-on-paper`          |
 | `clockface-patience`     | Clockface Patience             | `com.streamentry.clockfacepatience`    | 6855409604 | `clockface-patience`     |
-| `cluster-clear`          | Cluster Clear: Color Groups    | `com.streamentry.clusterclear`         | 6855365399 | `cluster-clear`          |
 | `coil-garden`            | Coil Garden: Retro Snake       | `com.streamentry.coilgarden`           | 6855426320 | `coil-garden`            |
 | `coins-of-the-world`     | Coins of the World: Money Quiz | `com.streamentry.coinsoftheworld`      | 6855509917 | `coins-of-the-world`     |
 | `composer-by-ear`        | Composer by Ear: Music Quiz    | `com.streamentry.composerbyear`        | 6855364361 | `composer-by-ear`        |

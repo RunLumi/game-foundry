@@ -4,31 +4,31 @@
   "bundle_id": "com.streamentry.sparebuttons",
   "version": "1.0.0",
   "build": "1",
-  "commit": null,
-  "stage": "built",
+  "commit": "0a22d2eb4cc5a9a26bdf0d41f1a66bccc5efc94e",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-02T20:11:09+07:00",
+  "updated_at": "2027-01-03T02:03:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "technical",
-      "reason": "Needs a Mac: built and tested on the Windows PC by launch-factory run 20270102-193135-117778, which has no macOS, Xcode, Android SDK, keystore, store keys or image generator, so no signed build exists (\"commit\" is null for that reason), both App Store banners are missing (store screenshots are captured and committed, not uploaded), no App Store provisioning profile is set, no store record was created and this product's store state was not read. Not checked and not passed: any phone, tablet or simulator, players of any age, native review of 35 languages, rivals in play. Demand is not validated. Other games of this account (Cage Hearth, Kropki Pairs) are recorded as rejected under guideline 4.3(a); the launch task stops new submissions after such a rejection until the owner responds, while the workspace rule of 2026-12-24 says other products may go on.",
-      "next_action": "On the Mac: merge after CI, sign a build of that commit, make both App Store banners, create the App Store record, upload, and submit with release type AFTER_APPROVAL.",
+      "store_id": "6855559086",
+      "reason_code": null,
+      "reason": "1.0.0 (1) from 0a22d2eb4 submitted for App Review on 2027-01-03 at 02:02 (UTC+7), submission 50289e9d-d6cf-4dee-a620-306d17e50a14; read back WAITING_FOR_REVIEW, build 1, automatic release. CI was green on the build commit. App Privacy published and read back: Product Interaction, Device ID, Coarse Location; analytics, not linked, no tracking. Both banners are in the version. Not in mainland China. Not approved, not live. Not checked: any phone, tablet or simulator, players, rivals in play, native review of the translations, and the banners in landscape and on iPad. They were seen in Apple's Preview on iPhone.",
+      "next_action": "Read Apple's answer.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-03T02:03:00+07:00"
     },
     "google_play": {
       "status": "blocked",
       "published": false,
       "store_id": null,
-      "reason_code": "technical",
-      "reason": "Needs a Mac: built and tested on the Windows PC, which has no Android SDK or upload keystore, so no signed bundle exists, no store record was created and Play Console was not read. Older finished games come first for new-app slots, and Google refused a new app on 2027-01-02 (weekly limit, as recorded for Kitchen Table Cassino).",
-      "next_action": "On the Mac: build the signed bundle from the merged commit, then create the app in Play Console after the older waiting games and send it for review.",
+      "reason_code": "quota",
+      "reason": "Signed bundle built on the Mac from 0a22d2eb4 (SHA-256 c4a7a56505ed7fca9e929b7f49a26bb5d5fb9b29dca072ea0973301404cc1799), not uploaded. No app record. Google refused a new app on 2027-01-02 at 16:36 (weekly limit), so this run did not try; the retry date assumes seven days. Older finished games come first for new-app slots.",
+      "next_action": "When the weekly limit allows it and the older waiting games are done: create the app and send it for review.",
       "owner_action_required": false,
-      "retry_after": null,
+      "retry_after": "2027-01-09",
       "checked_at": null
     }
   }
