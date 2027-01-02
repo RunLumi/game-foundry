@@ -75,7 +75,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 74,Reserve,Word / logic,25,Offline Crossword Board vs. Bot,New concept,,,crossword board game offline,,,Place words on a premium-square board against AI,Adjustable AI lexicon.,IR-264
 75,Reserve,Card / board / dice,38,Okey 101 Offline,New concept,,,okey 101 offline,,,Play numbered tile runs and sets across rounds,A clean Turkish ruleset without fake-chip paywalls.,IR-238
 76,Reserve,Word / logic,26,Syllacrostic (Syllable Tiles),New concept,,,syllable word puzzle,,,Arrange syllable tiles to answer clues,Use two- and three-letter syllable chunks.,IR-275
-77,Reserve,Card / board / dice,39,Durak (Throw-In & Transfer),New concept,,,durak offline,,,Attack and defend with cards until one player remains,Supports throw-in and transfer rules.,IR-161
+77,Reserve,Card / board / dice,39,Durak (Throw-In & Transfer),New concept,night-train-durak,,durak offline,,,Attack and defend with cards until one player remains,Supports throw-in and transfer rules.,IR-161
 78,Reserve,Other,13,Ice Curling Curl & Sweep,New concept,,,curling game offline,,,Deliver stones toward the house and sweep to tune distance,Control spin and sweep speed.,IR-311
 79,Reserve,Word / logic,27,Proverb & Idiom Restorer,New concept,phrasebridge,,idiom puzzle offline,,,Rebuild scrambled proverbs and sayings,Includes sayings from different cultures.,IR-269
 80,Reserve,Card / board / dice,40,Tiến Lên Miền Nam,New concept,,,tien len mien nam offline,,,Shed Vietnamese card combinations before opponents,Do not build: closed by the owner on 2027-01-01 (no Vietnamese games).,IR-159
