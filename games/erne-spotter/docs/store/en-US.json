@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "game_slug": "erne-spotter",
+ "source_commit": "",
+ "source_note": "Written from the build of 2027-01-02 by the agent that built it.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Crosswordese: Erne Spotter",
+  "subtitle": "Short words crosswords reuse",
+  "promotional_text": "The short words crosswords lean on, learned by typing them into tiny grids. Missed words come back soon. No timer, no ads, no account.",
+  "description": "ERNE. ETUI. ADIT. OLIO. You meet them in crosswords and hardly anywhere else.\n\nErne Spotter teaches these regulars by having you use them. Each corner is a small crossword of about six words. Read the clue, type the word, and watch the letters cross.\n\nHow it works:\n\n• A word you type without help counts as spotted, and it waits longer before it comes back.\n\n• A word you get wrong, or peek at, comes back soon.\n\n• New words join as you go, the most common ones first.\n\n• After each corner you see its words again with their clues, and for some a field note worth remembering.\n\nWhat is in it:\n\n• 378 short words with original clues, in ten groups: wild things, kitchen and table, shore and sea, old words, on the map, music and page, green things, bits and pieces, myths and small talk.\n\n• A field guide of the words you have met. Words you have not met stay hidden.\n\n• No timer, no lives, no ads, no purchases, no account. Plays offline.\n\n• Larger text, high contrast, night colours and reduced motion.\n\n• Back up your notebook, restore it, or copy your field notes as text.\n\nThe menus come in 36 languages. The words and clues are in English, like the crosswords they belong to.\n\nAnonymous usage statistics can be switched off in Settings.",
+  "keywords": "clue,practice,vocabulary,drill,trainer,study,fill,puzzle,learn,quiz,offline",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/erne-spotter/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_WORD",
+  "review_items": {
+   "purpose": "Erne Spotter is an original offline word game that teaches the short words English crosswords reuse. The player fills small crossing grids from original clues; words typed wrong or revealed come back sooner. There are 378 words in ten groups.",
+   "setup": "no account, login, sample file or configuration. The first grid is on screen at launch. The book at the top left opens the field guide; the ? at the top right opens the rules, and its second tab the settings.",
+   "material": "the words are ordinary English words; every clue and field note was written for this game; the fonts are SIL OFL; the short interface sounds are the shared kit's; the icon and the eagle are drawn by our own code."
+  },
+  "review_notes": "Erne Spotter is an original offline word game. No sign-in, ads or purchases. Tap a square or use the arrows beside the clue, then type on the letter keys; the eye key reveals one letter, so any grid can be finished that way. When every word is in, a list of the words opens; 'Next corner' gives the next grid. The \"?\" at the top right opens the rules and Settings; the book at the top left lists the words already met.\n\nThe game plays fully offline. It sends anonymous usage statistics (app opens, play time, coarse gameplay events, a random install ID; our server keeps the country of a request) to our own server, used only for analytics, not linked to the user and not used for tracking. They can be switched off in Settings (\"Share anonymous usage statistics\")."
+ },
+ "google_play": {
+  "title": "Crosswordese: Erne Spotter",
+  "short_description": "Learn the short words crosswords reuse. Tiny grids, no ads, plays offline.",
+  "full_description": "ERNE. ETUI. ADIT. OLIO. You meet them in crosswords and hardly anywhere else.\n\nErne Spotter teaches these regulars by having you use them. Each corner is a small crossword of about six words. Read the clue, type the word, and watch the letters cross.\n\nHow it works:\n\n• A word you type without help counts as spotted, and it waits longer before it comes back.\n\n• A word you get wrong, or peek at, comes back soon.\n\n• New words join as you go, the most common ones first.\n\n• After each corner you see its words again with their clues, and for some a field note worth remembering.\n\nWhat is in it:\n\n• 378 short words with original clues, in ten groups: wild things, kitchen and table, shore and sea, old words, on the map, music and page, green things, bits and pieces, myths and small talk.\n\n• A field guide of the words you have met. Words you have not met stay hidden.\n\n• No timer, no lives, no ads, no purchases, no account. Plays offline.\n\n• Larger text, high contrast, night colours and reduced motion.\n\n• Back up your notebook, restore it, or copy your field notes as text.\n\nThe menus come in 36 languages. The words and clues are in English, like the crosswords they belong to.\n\nAnonymous usage statistics can be switched off in Settings.",
+  "support_url": "https://runlumi.app/games/erne-spotter/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.ernespotter",
+  "package_id": "com.streamentry.ernespotter",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "To be answered from the store build. A few words are drinks (ALE, MEAD, SAKE, OUZO, KVASS): answer the alcohol-references question truthfully (infrequent/mild). All else is none.",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Word (primary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'crosswordese'; no app with the word in its name came back from Apple's public search (US) on 2027-01-02, and no search volume is known: demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

@@ -318,6 +318,15 @@
     <image:image><image:loc>https://runlumi.app/games/hanafuda-garden/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/kitchen-cassino/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/freecell-table/</loc>
     <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/freecell-table/icon.png</image:loc></image:image>
@@ -669,6 +678,15 @@
     <image:image><image:loc>https://runlumi.app/games/vowel-garden/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/erne-spotter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/backgammon-table/</loc>
     <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/backgammon-table/icon.png</image:loc></image:image>
@@ -856,6 +874,15 @@
     <image:image><image:loc>https://runlumi.app/games/turncoat-shogi/shot-2.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/turncoat-shogi/shot-3.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/turncoat-shogi/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://runlumi.app/games/royal-ur/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/royal-ur/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/royal-ur/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/royal-ur/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/royal-ur/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/royal-ur/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/whimwood/</loc>

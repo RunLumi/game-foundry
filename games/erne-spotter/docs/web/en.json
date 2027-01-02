@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "category": "word-puzzles",
+  "game_type": "Crosswordese word drill",
+  "also_called": [
+    "Crosswordese",
+    "Crossword words practice",
+    "Short fill words"
+  ],
+  "seo_title": "Crosswordese Practice Offline, No Ads | Erne Spotter",
+  "meta_description": "Erne Spotter teaches crosswordese: 378 short words crosswords reuse, learned by filling tiny grids. Missed words come back soon. No timer, no ads.",
+  "answer": "Erne Spotter is an offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again. You read an original clue and type the word into a small crossing grid. Words you get wrong or peek at come back soon. It holds 378 words, with no timer and no ads.",
+  "how_to_play": [
+    "Tap a square, or use the arrows beside the clue, to choose a word.",
+    "Type the word on the letter keys. A full word that is right stays in the grid.",
+    "Press the eye key to see one letter when you are stuck. That word will come back sooner.",
+    "Fill every word to finish the corner and read the list of its words and notes.",
+    "Open the field guide with the book button to look through the words you have met."
+  ],
+  "rules_notes": [
+    {
+      "heading": "When does a word come back?",
+      "text": "A word typed without help waits longer each time. A word you got wrong or peeked at is offered again within a few corners."
+    },
+    {
+      "heading": "Does a wrong letter cost anything?",
+      "text": "No. Change the letter and carry on. The word is simply marked to come back sooner."
+    },
+    {
+      "heading": "Are the words in my language?",
+      "text": "No. The words and clues are in English, like the crosswords they belong to. The menus are in 36 languages."
+    }
+  ],
+  "tips": [
+    "Crossing letters often give away a word you only half remember.",
+    "Read the field note after a corner: one odd fact is usually enough to keep a word.",
+    "Try the word before you peek, even a wrong guess helps it stick."
+  ],
+  "faq": [
+    {
+      "q": "What is crosswordese?",
+      "a": "The short, vowel-rich words that crossword makers use often because they fit a grid well, though few people meet them elsewhere."
+    },
+    {
+      "q": "Is there a timer?",
+      "a": "No. There is no timer and there are no lives."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes. All the words are in the app. Anonymous usage statistics are sent when a connection is there, and can be switched off in Settings."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Will it solve my crossword for me?",
+      "a": "No. It teaches a list of common short words; it does not look up answers to other puzzles."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "378 words with original clues",
+      "file": "games/erne-spotter/data/words.json"
+    },
+    {
+      "claim": "missed and peeked words come back soon",
+      "file": "games/erne-spotter/scripts/spotter.gd"
+    },
+    {
+      "claim": "small crossing grids, peek, no timer",
+      "file": "games/erne-spotter/scripts/corner.gd"
+    },
+    {
+      "claim": "no ads, no purchases, offline, 36 languages as machine drafts",
+      "file": "games/erne-spotter/DESIGN.md"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Streamentry Puzzles
 
-> 101 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
+> 104 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
 
 Facts that apply to every game on this site:
 - Price: free. No ads, no in-app purchases, no subscriptions.
@@ -47,6 +47,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Pinochle Parlor](https://runlumi.app/games/pinochle-parlor/): Two-hand pinochle. Pinochle Parlor is a free, offline two-hand pinochle practice game for one player. Available: App Store (https://apps.apple.com/us/app/id6841287404); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.pinochleparlor).
 - [Crazy Eights Table](https://runlumi.app/games/crazy-eights-table/): Crazy Eights. Crazy Eights Table is a free, offline Crazy Eights card game for you against one to three computer players. Available: App Store (https://apps.apple.com/us/app/id6846762259); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.crazyeightstable).
 - [Hanafuda Garden](https://runlumi.app/games/hanafuda-garden/): Hanafuda. Hanafuda Garden is a free, offline hanafuda card game in a koi-koi style. Available: App Store (https://apps.apple.com/us/app/id6841286913); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.hanafudagarden).
+- [Kitchen Table Cassino](https://runlumi.app/games/kitchen-cassino/): Cassino. Kitchen Table Cassino is Cassino, the card game of sums and builds, for one person against the computer, free and offline. Available: not available to download yet.
 - [FreeCell Table](https://runlumi.app/games/freecell-table/): FreeCell. FreeCell Table is a free, offline FreeCell solitaire game. Available: App Store (https://apps.apple.com/us/app/id6846711531); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.freecelltable).
 - [Pyramid Table](https://runlumi.app/games/pyramid-table/): Pyramid Solitaire. Pyramid Table is a free, offline Pyramid solitaire game for one player. Available: App Store (https://apps.apple.com/us/app/id6846721044); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.pyramidtable).
 - [TriPeaks Table](https://runlumi.app/games/tripeaks-table/): TriPeaks Solitaire. TriPeaks Table is a free, offline card game for one player with two solitaires: TriPeaks and Golf. Available: App Store (https://apps.apple.com/us/app/id6846724131); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.tripeakstable).
@@ -99,6 +100,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Word Ladder Lane](https://runlumi.app/games/word-ladder-lane/): Word Ladder. Word Ladder Lane is a free word ladder puzzle, also called Doublets, that plays fully offline, with no ads, no timer and no account. Available: Google Play (https://play.google.com/store/apps/details?id=com.streamentry.wordladderlane).
 - [Word Square Studio](https://runlumi.app/games/word-square-studio/): Word Square. Word Square Studio is a free word square puzzle that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840301933).
 - [Vowel Garden](https://runlumi.app/games/vowel-garden/): Missing Vowels. Vowel Garden is a free missing vowels puzzle that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840301785).
+- [Erne Spotter](https://runlumi.app/games/erne-spotter/): Crosswordese word drill. Erne Spotter is an offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again. Available: not available to download yet.
 
 ## Board and dice games (https://runlumi.app/games/board-and-dice-games/)
 
@@ -123,6 +125,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Sixgate](https://runlumi.app/games/sixgate/): Ludo. Sixgate is a free, offline Ludo game set in a walled garden courtyard. Available: not available to download yet.
 - [This Big](https://runlumi.app/games/this-big/): Liar's dice. This Big is a free, offline game of liar's dice for one person against one to three computer players. Available: not available to download yet.
 - [Turncoat Shogi](https://runlumi.app/games/turncoat-shogi/): Shogi. Turncoat Shogi is a free, offline game of shogi, or Japanese chess, for people who do not read Japanese. Available: not available to download yet.
+- [Royal Ur](https://runlumi.app/games/royal-ur/): Royal Game of Ur. Royal Ur is a free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone. Available: not available to download yet.
 
 ## Shape and picture puzzles (https://runlumi.app/games/shape-and-picture-puzzles/)
 

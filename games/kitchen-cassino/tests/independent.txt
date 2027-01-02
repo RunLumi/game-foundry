@@ -1,0 +1,5 @@
+# The engine's tests: no scene and nothing saved, so each can run on its own.
+test_ai.gd
+test_deal.gd
+test_hint.gd
+test_rules.gd

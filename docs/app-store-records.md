@@ -35,6 +35,7 @@ records of Lemon Court and This Big.
 | `bridge-isles`           | Bridge Isles                   | `com.streamentry.bridgeisles`        | 6840299138 | `streamentry-bridge-isles`       |
 | `cage-hearth`            | Cage Hearth                    | `com.streamentry.cagehearth`         | 6840299254 | `streamentry-cage-hearth`        |
 | `canasta-table`          | Canasta Table: Offline         | `com.streamentry.canastatable`       | 6846770148 | `canasta-table`                  |
+| `chalk-sixty-six`        | Chalk Sixty-Six: Schnapsen     | `com.streamentry.chalksixtysix`      | 6855403704 | `chalk-sixty-six`                |
 | `checkers-porch`         | Checkers Porch: Offline        | `com.streamentry.checkersporch`      | 6842455421 | `checkers-porch`                 |
 | `chess-puzzles-table`    | Chess Puzzles Table: Offline   | `com.streamentry.chesspuzzlestable`  | 6846772157 | `chess-puzzles-table`            |
 | `codeword-press`         | Codeword Press: Cryptograms    | `com.streamentry.codewordpress`      | 6841287037 | `codeword-press`                 |

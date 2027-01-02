@@ -1,0 +1,35 @@
+{
+  "product": "Cassino Offline: Kitchen Table",
+  "type": "game",
+  "bundle_id": "com.streamentry.kitchencassino",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "a01694bc5",
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T18:16:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "6855424592",
+      "reason_code": null,
+      "reason": "1.0.0 (1) from a01694bc5 submitted 2027-01-02, submission 39a66038-2cd4-4014-b24d-72fdf8572ff9, WAITING_FOR_REVIEW, automatic release. App Privacy published: Product Interaction, Coarse Location, Device ID; analytics; not linked; no tracking. Both banners in the version. China mainland excluded. Not approved. Not checked: any device or simulator, VoiceOver, airplane mode, players, native review of translations, rivals in play.",
+      "next_action": "Read Apple's answer.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T18:15:00+07:00"
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "technical",
+      "reason": "No app created and nothing sent. A signed AAB from 54dc66389 exists (SHA-256 2085293e...c7ef5b). Google refused a new app on 2027-01-02 (weekly limit), so it was not tried again; older finished games come first. Not checked: a real phone, TalkBack.",
+      "next_action": "When the weekly new-app limit opens, create the app in Play Console after the older waiting games, upload the bundle and send it for review.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

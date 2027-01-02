@@ -1394,6 +1394,22 @@
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "दुराक का मुफ़्त, ऑफ़लाइन खेल, एक व्यक्ति के लिए, एक से तीन कंप्यूटर खिलाड़ियों के सामने।"
   },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "कासीनो"
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "कासीनो, योग और जोड़ का ताश खेल, एक खिलाड़ी के लिए कंप्यूटर के ख़िलाफ़। मुफ़्त और ऑफ़लाइन।"
+  },
+  "game.erne-spotter.type": {
+   "en": "Crosswordese word drill",
+   "text": "क्रॉसवर्ड शब्दों का अभ्यास"
+  },
+  "game.erne-spotter.blurb": {
+   "en": "An offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again.",
+   "text": "एक ऑफ़लाइन खेल, जिससे आप वे छोटे शब्द सीखते हैं जो अंग्रेज़ी क्रॉसवर्ड में बार-बार आते हैं, जैसे erne, etui और olio।"
+  },
   "game.royal-ur.type": {
    "en": "Royal Game of Ur",
    "text": "ऊर का शाही खेल"

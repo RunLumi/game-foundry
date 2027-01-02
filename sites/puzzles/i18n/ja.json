@@ -1399,6 +1399,22 @@
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "1人でコンピューター1〜3人と遊ぶ、無料・オフラインのドゥラークです。"
   },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "カシノ"
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "足し算と組み札のトランプ遊び、カシノを、ひとりでコンピュータと対戦。無料で、オフラインで遊べます。"
+  },
+  "game.erne-spotter.type": {
+   "en": "Crosswordese word drill",
+   "text": "クロスワード頻出語の練習"
+  },
+  "game.erne-spotter.blurb": {
+   "en": "An offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again.",
+   "text": "erne、etui、olioなど、英語のクロスワードによく出る短い単語をオフラインで覚えるゲームです。"
+  },
   "game.royal-ur.type": {
    "en": "Royal Game of Ur",
    "text": "ウルの王朝ゲーム"
