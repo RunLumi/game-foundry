@@ -1,6 +1,12 @@
+import sys
 import unittest
+from pathlib import Path
 
-from tools.store_catalog.release_audit import download_prices
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.store_catalog.release_audit import download_prices  # noqa: E402
 
 
 class DownloadPriceTests(unittest.TestCase):
@@ -19,3 +25,7 @@ class DownloadPriceTests(unittest.TestCase):
                                                    "play": {"live": True}}})
                 for groups in report.values():
                     self.assertEqual(groups["unknown"], ["game"])
+
+
+if __name__ == "__main__":
+    unittest.main()
