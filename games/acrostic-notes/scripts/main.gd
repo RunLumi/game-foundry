@@ -12,6 +12,7 @@ const Look = preload("res://scripts/kit/skin.gd")
 const Dock = preload("res://scripts/dock.gd")
 const ClueList = preload("res://scripts/clue_list.gd")
 const Help = preload("res://scripts/help_sheet.gd")
+const ReviewBridge = preload("res://scripts/foundry/review_bridge.gd")
 
 # ── tokens (DESIGN.md §Visual system) ───────────────────────────────────────
 const LINEN := Color("#F4ECE6")
@@ -24,6 +25,10 @@ const MUTED := Color("#6E5A6C")
 const SHADOW := Color(0.25, 0.13, 0.26, 0.16)
 
 const SAVE := "user://playtest_v1.json"
+## Rises with every store build; the store's review request is made at most once per release.
+const RELEASE := 10
+## A revealed note has to rest this long, untouched, before the review request.
+const REVIEW_REST_SECONDS := 2.5
 const COACH := [
 	"Answer a clue to reveal letters in the note above.",
 	"Type with the keyboard — letters travel up into the note.",
@@ -43,6 +48,8 @@ var coach_step := 0
 var reduced_motion := false
 var note := ""
 var last_hint := ""
+## This round of the open note is already counted, so undo and redo do not count it again.
+var counted := false
 var wrong: Dictionary = {}     # "item:letter" -> true after Check
 var link: Array = []           # per phrase position: [item, letter] or []
 var linked_order: Array = []   # linked phrase positions, in reading order
@@ -50,6 +57,8 @@ var word_of: Array = []        # per phrase position: 1-based word number
 
 # ── nodes and fonts ─────────────────────────────────────────────────────────
 var motion := Motion.new()
+var review := ReviewBridge.new()
+var _review_rest := Timer.new()
 var page: VBoxContainer
 var scroll: ScrollContainer
 var margin: MarginContainer
@@ -82,6 +91,11 @@ func _ready() -> void:
 	Display.watch(self)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+	review.load_state()
+	_review_rest.one_shot = true
+	_review_rest.wait_time = REVIEW_REST_SECONDS
+	_review_rest.timeout.connect(_ask_for_review)
+	add_child(_review_rest)
 
 
 func puzzle() -> Dictionary:
@@ -138,14 +152,16 @@ func _load() -> void:
 				if not int(n) in solved:
 					solved.append(int(n))
 	reduced_motion = s.get("reduced_motion", false) == true
+	counted = s.get("counted", false) == true
 	var c: Variant = s.get("coach", 0 if s.is_empty() else COACH.size())
 	coach_step = clampi(int(c), 0, COACH.size()) if (c is int or c is float) else COACH.size()
 
 
-func persist() -> void:
+func persist() -> bool:
 	if R.complete(puzzle(), a) and not index in solved:
 		solved.append(index)
-	save_data({"level": index, "a": a, "solved": solved, "coach": coach_step, "reduced_motion": reduced_motion})
+	return save_data({"level": index, "a": a, "solved": solved, "coach": coach_step, "reduced_motion": reduced_motion,
+		"counted": counted})
 
 
 func save_data(v: Dictionary) -> bool:
@@ -712,7 +728,13 @@ func _settle_letter(i: int, j: int, fallback: String) -> void:
 		note = fallback
 	if newly_done:
 		_coach_to(2)
-	persist()
+	# A letter into a blank note starts a new round.
+	if history.back()["a"] == R.blank(p):
+		counted = false
+	var new_finish: bool = solved_now and not counted
+	if new_finish:
+		counted = true
+	var saved := persist()
 	render()
 	_pop_letter(i, j)
 	if newly_done and not solved_now:
@@ -723,6 +745,8 @@ func _settle_letter(i: int, j: int, fallback: String) -> void:
 		_reveal.call_deferred(slot_nodes[_pos_of(selected, cursor)])
 	if solved_now:
 		_ceremony()
+	if new_finish and saved:
+		_round_finished()
 
 
 func undo() -> void:
@@ -902,6 +926,7 @@ func _show_revealed() -> void:
 	if not is_inside_tree() or not R.complete(puzzle(), a):
 		return
 	var card := _sheet(false)
+	card.name = "RevealedCard"
 	var title := Look.label(card, "The note is revealed.", f_serif_bold, 26, PLUM, HORIZONTAL_ALIGNMENT_CENTER)
 	title.accessibility_name = "The note is revealed"
 	var passage := Look.label(card, sentence(puzzle()["phrase"]), f_serif, 22, PLUM, HORIZONTAL_ALIGNMENT_CENTER)
@@ -919,6 +944,32 @@ func _show_revealed() -> void:
 		var tw := create_tween()
 		tw.tween_property(passage, "modulate:a", 1.0, 0.5).set_delay(0.1)
 	Feedback.play("chime", self)
+	# The pause is counted from the card, not from the last letter.
+	if not _review_rest.is_stopped():
+		_review_rest.start()
+
+
+# ── review request ──────────────────────────────────────────────────────────
+## Every finished note counts. Only counts and days are kept, on the device.
+func _round_finished() -> void:
+	review.record_completion(review.completions() + 1)
+	_review_rest.start()
+
+
+## A tap or key means the player is busy; the request then waits for the next finished note.
+func _input(event: InputEvent) -> void:
+	if event.is_pressed():
+		_review_rest.stop()
+
+
+## The store's own review prompt, only at a pause over a finished note (foundry/review_gate.gd).
+func _ask_for_review() -> void:
+	if not R.complete(puzzle(), a):
+		return
+	# The finished note's own card may stay up; the Menu and the Notebook may not.
+	if sheet_layer.get_child_count() > 0 and sheet_layer.find_child("RevealedCard", true, false) == null:
+		return
+	review.maybe_request_review(RELEASE, true)
 
 
 ## Words that keep their capital inside a sentence.
