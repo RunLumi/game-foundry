@@ -40,7 +40,7 @@ func run() -> void:
 		for answer in ["collected=true", "linked_to_user=false", "used_for_tracking=false", "collection_purposes=1"]:
 			expect(presets.contains("privacy/collected_data/%s/%s" % [kind, answer]), "privacy manifest: %s %s" % [kind, answer])
 	expect(presets.contains('application/min_ios_version="15.0"'), "iOS 15 or newer")
-	expect(presets.count('exclude_filter="tests/*, tools/*, art/*, icon_fg.png, icon_bg.png, docs/*"') == 2, "tests, tools, art sources and docs stay out of the store builds")
+	expect(presets.count('exclude_filter="tests/*, tools/*, art/*, icon_fg.png, icon_bg.png, icon_mono.png, docs/*"') == 2, "tests, tools, art sources and docs stay out of the store builds")
 	var slate := FileAccess.get_file_as_string("res://scripts/slate.gd")
 	expect(slate.contains("Telemetry.switch_in(box)") and slate.contains('"PrivacyButton"') and slate.contains('"TermsButton"'), "the settings place the statistics switch and the two legal buttons")
 	var chalk := FileAccess.get_file_as_string("res://scripts/chalk.gd")
