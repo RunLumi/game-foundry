@@ -58,6 +58,7 @@ var hint_btn: Button
 var again_btn: Button
 var next_btn: Button
 var quit_app: Callable  # replaced by tests, so no test really quits
+var _back_frame := -9
 var _guarded := 0  # until when Next house is deaf, in ms
 
 
@@ -347,8 +348,11 @@ func _notification(what: int) -> void:
 			if is_node_ready() and data.get("look") == "auto" and pal != Palette.tokens("auto") and page_layer.get_child_count() == 0:
 				rebuild()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
-			# Android's Back closes the page on top first, then saves and leaves.
-			if is_node_ready() and not pages.back():
+			# Android's Back closes the page on top first, then saves and leaves. Android 16 reports a
+			# Back key twice within a frame (a swipe or the button on the screen only once).
+			var again := Engine.get_process_frames() - _back_frame <= 1
+			_back_frame = Engine.get_process_frames()
+			if not again and is_node_ready() and not pages.back():
 				persist()
 				quit_app.call()
 		NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED:

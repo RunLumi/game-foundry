@@ -1,160 +1,199 @@
 extends RefCounted
-const TARGET = 10000
-# Exact number of non-scoring outcomes among 6^n ordered fair rolls.
-const BUST_COUNTS = [0,4,16,60,204,600,1080]
-const TARGETS = [3000,10000]
-static func bust_probability(n: int) -> float:
-    if n<1 or n>6:
-        return 0.0
-    return float(BUST_COUNTS[n])/pow(6,n)
-## Farkle message with the exact no-score odds. lost_text is the formatted lost amount.
-static func farkle_text(n: int, lost: int, lost_text: String) -> String:
-    var word := "die" if n == 1 else "dice"
-    var odds := 100.0 * bust_probability(n)
-    if lost > 0:
-        return "Farkle — %d %s had a %.1f%% chance of no score. This turn's %s is lost." % [n, word, odds, lost_text]
-    return "Farkle — %d %s had a %.1f%% chance of no score. Nothing was lost this time." % [n, word, odds]
-static func has_score(dice: Array) -> bool:
-    var counts=[0,0,0,0,0,0,0]
-    for d in dice:
-        if not d is int or d<1 or d>6:
-            return false
-        counts[d]+=1
-    if counts[1]>0 or counts[5]>0:
-        return true
-    for n in counts:
-        if n>=3:
-            return true
-    return dice.size()==6 and counts.count(2)==3
-static func explain(dice: Array) -> String:
-    if dice.is_empty():
-        return "Select one or more scoring dice."
-    if score(dice)==0:
-        return "Every selected die must belong to a scoring combination."
-    var counts=[0,0,0,0,0,0,0]
-    for d in dice:
-        counts[d]+=1
-    if dice.size()==6 and counts.count(1)==6:
-        return "Straight · 1,500"
-    if dice.size()==6 and counts.count(2)==3:
-        return "Three pairs · 1,500"
-    var parts: Array[String]=[]
-    for d in range(1,7):
-        var n=counts[d]
-        if n>=3:
-            var p=(1000 if d==1 else d*100)*(n-2)
-            parts.append("%d × %d = %d" % [n,d,p])
-        elif n>0:
-            parts.append("%d × %d = %d" % [n,d,n*(100 if d==1 else 50)])
-    return " + ".join(parts)
-static func bank_threshold(personality: int,n: int,remaining_to_win: int) -> int:
-    var base=[350,550,800][clampi(personality,0,2)]
-    if n<=2:
-        base=int(base*0.55)
-    elif n>=5:
-        base=int(base*1.5)
-    return maxi(1,mini(base,remaining_to_win))
-static func valid_round(s: Dictionary) -> bool:
-    if not valid_save(s):
-        return false
-    for key in ["left","mask","points"]:
-        var v=s.get(key)
-        if not (v is int or v is float) or v!=int(v):
-            return false
-    var n=int(s["left"])
-    var mask=int(s["mask"])
-    var pts=int(s["points"])
-    var d=s.get("dice")
-    if n<1 or n>6 or pts<0 or pts>100000 or not d is Array or (not d.is_empty() and d.size()!=n):
-        return false
-    if mask<0 or mask>=(1<<d.size()):
-        return false
-    for v in d:
-        if not (v is int or v is float) or v!=int(v) or v<1 or v>6:
-            return false
-    return true
+## Scoring for Farkle Table under any family's rules. Pure functions; `house` is a Dictionary from
+## preset() or clean(). The computers, the hint, the odds and the score pad all use this file, so a
+## changed rule changes everything at once.
 
-static func score(dice: Array) -> int:
-    if dice.is_empty() or dice.size()>6:
-        return 0
-    var counts = [0,0,0,0,0,0,0]
-    for d in dice:
-        if not d is int or d<1 or d>6:
-            return 0
-        counts[d]+=1
-    if dice.size()==6:
-        var pairs = 0
-        var straight = true
-        for i in range(1,7):
-            straight = straight and counts[i]==1
-            if counts[i]==2:
-                pairs+=1
-        if straight or pairs==3:
-            return 1500
-    var result = 0
-    for i in range(1,7):
-        var n = counts[i]
-        if n>=3:
-            result+=(1000 if i==1 else i*100)*(n-2)
-        elif n>0:
-            if i!=1 and i!=5:
-                return 0
-            result+=n*(100 if i==1 else 50)
-    return result
+## Exact number of rolls without a score among the 6^n rolls, under rules that score 1s, 5s, three
+## of a kind, a straight and three pairs (tests/test_rules.gd counts them again).
+const BUST_COUNTS := [0, 4, 16, 60, 204, 600, 1080]
+const STEP := 50  # every score is a multiple of this
+const MAX_SCORE := 100000
+
+## What each rule may be set to. The first value is not always the default: see PRESETS.
+const CHOICES := {
+	"goal": [3000, 5000, 10000],
+	"open": [0, 300, 350, 500, 1000],
+	"last": [0, 1],
+	"ones": [1000, 300],
+	"more": ["add", "double", "fixed"],
+	"straight": [0, 1000, 1500, 2500, 3000],
+	"pairs": [0, 500, 750, 1000, 1500],
+	"triplets": [0, 1500, 2500],
+	"fourtwo": [0, 750, 1500],
+	"strikes": [0, 500, 1000],
+}
+## "table" is what version 1.0 played. "bonus" is the other common way: 500 to get on the board, flat
+## bonuses for four, five and six alike, and one last turn for everybody.
+const PRESETS := {
+	"table": {"goal": 10000, "open": 0, "last": 0, "ones": 1000, "more": "add", "straight": 1500, "pairs": 1500, "triplets": 0, "fourtwo": 0, "strikes": 0},
+	"bonus": {"goal": 10000, "open": 500, "last": 1, "ones": 300, "more": "fixed", "straight": 1500, "pairs": 1500, "triplets": 2500, "fourtwo": 1500, "strikes": 0},
+}
+const FIXED := [0, 0, 0, 0, 1000, 2000, 3000]
+
+
+static func preset(name: String) -> Dictionary:
+	return (PRESETS[name] as Dictionary).duplicate()
+
+
+## A saved or shared rule set with everything unknown replaced by the table's rule.
+static func clean(v: Variant) -> Dictionary:
+	var out := preset("table")
+	if v is Dictionary:
+		for key in CHOICES:
+			var x: Variant = v.get(key)
+			if x is float and x == int(x):
+				x = int(x)
+			if typeof(x) == typeof(out[key]) and x in CHOICES[key]:
+				out[key] = x
+	return out
+
+
+## The preset these rules are, whatever the goal; "" when they are somebody's own.
+static func preset_of(house: Dictionary) -> String:
+	for name in PRESETS:
+		var same := true
+		for key in CHOICES:
+			same = same and (key == "goal" or house[key] == PRESETS[name][key])
+		if same:
+			return name
+	return ""
+
+
+## How often each number shows; index 0 is unused. Empty when a value is no die.
+static func counts(dice: Array) -> Array:
+	var out := [0, 0, 0, 0, 0, 0, 0]
+	for d in dice:
+		if not d is int or d < 1 or d > 6:
+			return []
+		out[d] += 1
+	return out
+
+
+## n dice of one number, all of them used as one combination.
+static func alike(face: int, n: int, house: Dictionary) -> int:
+	if n < 3:
+		return 0
+	var three: int = house["ones"] if face == 1 else face * 100
+	match String(house["more"]):
+		"double":
+			return three << (n - 3)
+		"fixed":
+			return three if n == 3 else FIXED[n]
+	return three * (n - 2)
+
+
+## The most points these dice give when every one of them has to score; 0 when one does not.
+static func score(dice: Array, house: Dictionary) -> int:
+	return int(best_split(dice, house)["points"])
+
+
+## The same with its parts: {"points", "parts": [{"kind", "face", "n", "points"}]}.
+static func best_split(dice: Array, house: Dictionary) -> Dictionary:
+	var none := {"points": 0, "parts": []}
+	if dice.is_empty() or dice.size() > 6:
+		return none
+	var c := counts(dice)
+	if c.is_empty():
+		return none
+	var found := none
+	if dice.size() == 6:
+		for special in _specials(c, house):
+			if special["points"] > found["points"]:
+				found = {"points": special["points"], "parts": [special]}
+	var total := 0
+	var parts: Array = []
+	for face in range(1, 7):
+		var split := _face_split(face, c[face], house)
+		if c[face] > 0 and split.is_empty():
+			return found
+		for part in split:
+			total += int(part["points"])
+			parts.append(part)
+	return {"points": total, "parts": parts} if total >= int(found["points"]) else found
+
+
+static func _specials(c: Array, house: Dictionary) -> Array:
+	var out: Array = []
+	if c.count(1) == 6:
+		out.append({"kind": "straight", "face": 0, "n": 6, "points": house["straight"]})
+	if c.count(2) == 3:
+		out.append({"kind": "pairs", "face": 0, "n": 6, "points": house["pairs"]})
+	if c.count(3) == 2:
+		out.append({"kind": "triplets", "face": 0, "n": 6, "points": house["triplets"]})
+	if c.count(4) == 1 and c.count(2) == 1:
+		out.append({"kind": "fourtwo", "face": 0, "n": 6, "points": house["fourtwo"]})
+	return out
+
+
+## The best use of n dice of one number on their own; [] when they cannot all score.
+static func _face_split(face: int, n: int, house: Dictionary) -> Array:
+	var single := 100 if face == 1 else (50 if face == 5 else 0)
+	var best: Array = []
+	var points := 0
+	if single > 0 and n > 0:
+		best = [{"kind": "single", "face": face, "n": n, "points": single * n}]
+		points = single * n
+	for k in range(3, n + 1):
+		if single == 0 and k != n:
+			continue
+		var total := alike(face, k, house) + single * (n - k)
+		if total >= points:
+			points = total
+			best = [{"kind": "alike", "face": face, "n": k, "points": alike(face, k, house)}]
+			if n > k:
+				best.append({"kind": "single", "face": face, "n": n - k, "points": single * (n - k)})
+	return best
+
+
 static func subset(dice: Array, mask: int) -> Array:
-    var result: Array = []
-    for i in range(dice.size()):
-        if mask & (1<<i):
-            result.append(dice[i])
-    return result
-static func best(dice: Array) -> Dictionary:
-    var result = {"mask":0,"score":0}
-    for mask in range(1,1<<dice.size()):
-        var pts = score(subset(dice,mask))
-        if pts>result["score"]:
-            result = {"mask":mask,"score":pts}
-    return result
+	var out: Array = []
+	for i in dice.size():
+		if mask & (1 << i):
+			out.append(dice[i])
+	return out
+
+
+static func has_score(dice: Array, house: Dictionary) -> bool:
+	var c := counts(dice)
+	if c.is_empty():
+		return false
+	if c[1] > 0 or c[5] > 0:
+		return true
+	if c.max() >= 3:
+		return true
+	return score(dice, house) > 0
+
+
+## Which dice can be part of a scoring choice.
+static func scoring(dice: Array, house: Dictionary) -> Array:
+	var c := counts(dice)
+	var out: Array = []
+	var whole := dice.size() == 6 and score(dice, house) > 0
+	for d in dice:
+		out.append(whole or d == 1 or d == 5 or c[d] >= 3)
+	return out
+
+
+## The choice with the most points: {"mask", "score"}.
+static func best(dice: Array, house: Dictionary) -> Dictionary:
+	var out := {"mask": 0, "score": 0}
+	for mask in range(1, 1 << dice.size()):
+		var points := score(subset(dice, mask), house)
+		if points > out["score"]:
+			out = {"mask": mask, "score": points}
+	return out
+
+
+## Dice for the next roll: all six again when every die scored.
 static func remaining(total: int, kept: int) -> int:
-    return 6 if total==kept else total-kept
-## Optional advice for "Ask the table". Never selects or plays; deterministic.
-static func advise(dice: Array, points: int, remaining_to_win: int) -> Dictionary:
-    var b := best(dice)
-    if b["score"] == 0:
-        return {"mask":0,"score":0,"action":"none","text":"No scoring dice in this roll."}
-    var kept := subset(dice, b["mask"])
-    var n := remaining(dice.size(), kept.size())
-    var total := points + int(b["score"])
-    var threshold := bank_threshold(1, n, remaining_to_win)
-    var action := "bank" if total >= remaining_to_win or total >= threshold else "roll"
-    var faces := PackedStringArray()
-    for d in kept:
-        faces.append(str(d))
-    var risk := 100.0 * bust_probability(n)
-    var text := "Most points: set aside %s for %d. " % [", ".join(faces), int(b["score"])]
-    if action == "bank":
-        text += "Banking %d is the steady choice; %d dice left have a %.1f%% no-score risk." % [total, n, risk]
-    else:
-        text += "A steady player would roll %d more (%.1f%% no-score risk)." % [n, risk]
-    return {"mask": b["mask"], "score": b["score"], "action": action, "text": text}
-static func valid_save(s: Dictionary) -> bool:
-    var a = s.get("scores")
-    if not a is Array or a.size()!=2 or not s.get("cpu") is bool:
-        return false
-    for v in a:
-        if not (v is int or v is float) or v!=int(v) or v<0 or v>100000:
-            return false
-    return s.get("turn") in [0,1]
-## Gentle note for the total solo wins at the table. Only a few counts get one.
-static func milestone(total_wins: int) -> String:
-    match total_wins:
-        1:
-            return "First win at the table."
-        5:
-            return "Fifth win at the table."
-        10:
-            return "Tenth win at the table."
-        25:
-            return "Twenty-five wins at the table."
-        50:
-            return "Fifty wins at the table."
-    return ""
+	return 6 if total == kept else total - kept
+
+
+static func bust_probability(n: int, house: Dictionary) -> float:
+	if n < 1 or n > 6:
+		return 0.0
+	if n < 6 or (house["straight"] > 0 and house["pairs"] > 0 and house["fourtwo"] == 0):
+		return BUST_COUNTS[n] / pow(6, n)
+	# With six dice, three pairs without a 1 or 5 (360 rolls) farkle when the house gives them
+	# nothing. A straight always holds a 1, and four of a kind always scores.
+	return (BUST_COUNTS[6] + (0 if house["pairs"] > 0 else 360)) / pow(6, 6)

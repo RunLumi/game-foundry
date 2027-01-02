@@ -17,7 +17,7 @@ domino-quilt,board,domino tile puzzles,US,en-US,hypothesis,backlog
 dust-and-gold,experimental,,,,unassigned,separate-experiment
 empty-boat,experimental,,,,unassigned,separate-experiment
 evergrove,experimental,,,,unassigned,separate-experiment
-farkle-table,dice,farkle dice game,US,en-US,hypothesis,existing-priority
+farkle-table,dice,farkle scorekeeper,US,en-US,hypothesis,existing-priority
 futoshiki-terrace,number,futoshiki number puzzles,US,en-US,hypothesis,backlog
 gateless-gate,experimental,,,,unassigned,separate-experiment
 good-eye,visual,shape cutting puzzle,US,en-US,hypothesis,backlog
@@ -58,7 +58,7 @@ second-arrow,experimental,,,,unassigned,separate-experiment
 shikaku-garden,logic,shikaku rectangle puzzles,US,en-US,hypothesis,backlog
 skyline-steps,logic,skyscraper logic puzzles,US,en-US,hypothesis,backlog
 sliding-tiles,spatial,15 puzzle,US,en-US,hypothesis,backlog
-slowstep,experimental,,,,unassigned,separate-experiment
+slowstep,experimental,walking meditation,US,en-US,hypothesis,backlog
 spades-table,card,spades offline,US,en-US,researched,active
 spark-and-ore,experimental,,,,unassigned,separate-experiment
 star-atlas,logic,queens puzzle,US,en-US,hypothesis,backlog
@@ -119,4 +119,5 @@ half-turn,puzzle,galaxies puzzle,US,en-US,researched,active
 still-house,puzzle,heyawake,US,en-US,researched,active
 goodnight-row,puzzle,lights out puzzle,US,en-US,researched,active
 every-field-once,puzzle,loop logic puzzle,US,en-US,researched,active
+chalk-sixty-six,cards,schnapsen,AT,de-DE,researched,active
 night-train-durak,cards,durak offline,US,en-US,researched,active

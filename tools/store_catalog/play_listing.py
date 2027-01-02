@@ -64,8 +64,8 @@ def push(game: Game) -> str:
     except Exception:
         try:
             play.call("DELETE", f"{play.BASE}/{base}")
-        except play.PlayError:
-            pass
+        except play.PlayError as err:
+            print(f"warning: {game.slug}: failed to delete Play edit {edit}: {err}", file=sys.stderr)
         raise
     shots = len(gfx["phoneScreenshots"])
     return f"committed listings={done} failed={len(failed)} {failed[:3]} screenshots={shots}"

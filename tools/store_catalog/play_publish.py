@@ -58,8 +58,8 @@ def publish(game, out: Path, status: str, version_code: int, name: str = "1.0.0"
     except Exception:
         try:
             play.call("DELETE", f"{play.BASE}/{base}")
-        except play.PlayError:
-            pass
+        except play.PlayError as err:
+            print(f"warning: {game.slug}: failed to delete Play edit {edit}: {err}", file=sys.stderr)
         raise
     read_edit = play.call("POST", f"{play.BASE}/{pkg}/edits", {})["id"]
     try:
@@ -67,8 +67,8 @@ def publish(game, out: Path, status: str, version_code: int, name: str = "1.0.0"
     finally:
         try:
             play.call("DELETE", f"{play.BASE}/{pkg}/edits/{read_edit}")
-        except play.PlayError:
-            pass
+        except play.PlayError as err:
+            print(f"warning: {game.slug}: failed to delete Play read edit {read_edit}: {err}", file=sys.stderr)
     return f"committed versionCodes={codes} track={[(r.get('status'), r.get('versionCodes')) for r in track.get('releases', [])]}"
 
 

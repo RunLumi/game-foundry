@@ -2,20 +2,28 @@ extends RefCounted
 ## Slowstep save file, version 2: settings, the current walk and the gallery,
 ## stored as seeds and event logs only. A walk is rebuilt by replaying its events
 ## through the rules, so a corrupt or impossible record falls back to a fresh
-## start instead of producing a painting. Version 1 files are migrated.
+## start instead of producing a painting. Version 1 files are migrated. 1.1.0 added the pictures
+## found, a rule set for each walk and more settings; a file without them is read as 1.0 wrote it.
 
 const Rules = preload("res://scripts/slowstep_rules.gd")
 const Gallery = preload("res://scripts/gallery.gd")
 const Painting = preload("res://scripts/painting.gd")
+const I18n = preload("res://scripts/i18n.gd")
 
 const VERSION: int = 2
 const FILE_PATH: String = "user://slowstep_save.json"
 const LEGACY_PATH: String = "user://slowstep_v1.json"
+const DAMAGED_PATH: String = "user://slowstep_damaged.json"
 const TEXT_SCALES: Array = [1.0, 1.25, 1.5]
+const BACKUP_MARK: String = "SLOWSTEP1:"
+const BACKUP_MOST: int = 4000000
+
+static var BASE64: RegEx = RegEx.create_from_string("^[A-Za-z0-9+/]+=*$")
 
 
 static func default_settings() -> Dictionary:
-    return {"pace": "normal", "text_scale": 1.0, "reduce_motion": false, "intro_seen": false, "high_contrast": false}
+    return {"pace": "normal", "text_scale": 1.0, "reduce_motion": false, "intro_seen": false, "high_contrast": false,
+        "sound": true, "vibration": true, "circle": true, "lang": ""}
 
 
 static func fresh() -> Dictionary:
@@ -24,7 +32,7 @@ static func fresh() -> Dictionary:
         "settings": default_settings(),
         "length": Rules.DEFAULT_LENGTH,
         "walk_number": 1,
-        "heavy_walks": 0,
+        "found": [],
         "current": Gallery.blank_record(1, "normal", Rules.DEFAULT_LENGTH),
         "walks": [],
     }
@@ -60,15 +68,20 @@ static func _validate(raw: Variant) -> Dictionary:
         walk_number = maxi(walk_number, int(data["walk_number"]))
     if current == null or int(current["n"]) != walk_number:
         current = Gallery.blank_record(walk_number, str(settings["pace"]), length)
-    var heavy: int = 0
-    if _whole(data.get("heavy_walks"), 0, 1000000):
-        heavy = int(data["heavy_walks"])
+    var found: Array = []
+    if typeof(data.get("found")) == TYPE_ARRAY:
+        for picture in data["found"]:
+            if _whole(picture, 0, Painting.COUNT - 1):
+                found = Gallery.with_found(found, int(picture))
+    for record in walks:
+        if (record["events"] as Array).filter(func(e: Dictionary) -> bool: return e["k"] == "s").size() >= int(record["target"]):
+            found = Gallery.with_found(found, Painting.index_for(int(record["seed"])))
     return {"ok": true, "data": {
         "version": VERSION,
         "settings": settings,
         "length": length,
         "walk_number": walk_number,
-        "heavy_walks": heavy,
+        "found": found,
         "current": current,
         "walks": walks,
     }}
@@ -95,21 +108,54 @@ static func load_result() -> Dictionary:
         return {"data": fresh(), "recovered": true}
     var parser := JSON.new()
     if parser.parse(file.get_as_text()) != OK:
+        _keep_aside(path)
         return {"data": fresh(), "recovered": true}
     var checked: Dictionary = _validate(parser.data)
+    if not bool(checked["ok"]):
+        _keep_aside(path)
     return {"data": checked["data"], "recovered": not bool(checked["ok"])}
 
 
+## A save that cannot be read is copied before the next one is written over it.
+static func _keep_aside(path: String) -> void:
+    DirAccess.copy_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(DAMAGED_PATH))
+
+
+## Backup text for the clipboard: packed, because sixty walks are a long read.
+static func to_backup(data: Dictionary) -> String:
+    var raw: PackedByteArray = JSON.stringify(data).to_utf8_buffer()
+    return "%s%d:%s" % [BACKUP_MARK, raw.size(), Marshalls.raw_to_base64(raw.compress(FileAccess.COMPRESSION_DEFLATE))]
+
+
+## The data of a backup text, or {} when it is not one.
+static func from_backup(text: String) -> Dictionary:
+    var parts: PackedStringArray = "".join(text.strip_edges().split("\n")).trim_prefix(BACKUP_MARK).split(":")
+    if not text.strip_edges().begins_with(BACKUP_MARK) or parts.size() != 2 or not parts[0].is_valid_int():
+        return {}
+    var length: int = int(parts[0])
+    if length < 2 or length > BACKUP_MOST or not BASE64.search(parts[1]):
+        return {}
+    var raw: PackedByteArray = Marshalls.base64_to_raw(parts[1]).decompress(length, FileAccess.COMPRESSION_DEFLATE)
+    var parser := JSON.new()
+    if raw.size() != length or parser.parse(raw.get_string_from_utf8()) != OK:
+        return {}
+    var checked: Dictionary = _validate(parser.data)
+    return checked["data"] if checked["ok"] else {}
+
+
+## Writes beside the old file and swaps, so a full phone keeps the last good save.
 static func save(data: Dictionary) -> bool:
     var temporary: String = FILE_PATH + ".tmp"
     var file := FileAccess.open(temporary, FileAccess.WRITE)
     if file == null:
         return false
-    file.store_string(JSON.stringify(data))
+    var text: String = JSON.stringify(data)
+    file.store_string(text)
     file.flush()
     file.close()
-    if FileAccess.file_exists(FILE_PATH):
-        DirAccess.remove_absolute(ProjectSettings.globalize_path(FILE_PATH))
+    if FileAccess.get_file_as_string(temporary) != text:
+        DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary))
+        return false
     var ok: bool = DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary),
         ProjectSettings.globalize_path(FILE_PATH)) == OK
     if ok and FileAccess.file_exists(LEGACY_PATH):
@@ -133,7 +179,7 @@ static func _clean_events(raw: Variant) -> Variant:
         if typeof(entry) != TYPE_DICTIONARY or typeof(entry.get("k")) != TYPE_STRING:
             return null
         var kind: String = entry["k"]
-        if kind not in ["s", "a"]:
+        if kind not in ["s", "p", "a", "n"]:
             return null
         var t: Variant = entry.get("t")
         if typeof(t) not in [TYPE_FLOAT, TYPE_INT]:
@@ -149,7 +195,7 @@ static func _clean_record(raw: Variant) -> Variant:
     var d: Dictionary = raw
     if not _whole(d.get("n"), 1, 1000000000):
         return null
-    if not _whole(d.get("seed"), 0, Painting.SEED_RANGE - 1):
+    if not _whole(d.get("seed"), 0, Rules.SEED_RANGE - 1):
         return null
     if typeof(d.get("pace")) != TYPE_STRING or d["pace"] not in Rules.PACES:
         return null
@@ -158,11 +204,14 @@ static func _clean_record(raw: Variant) -> Variant:
     var events: Variant = _clean_events(d.get("events"))
     if typeof(events) != TYPE_ARRAY:
         return null
+    if d.has("rules") and not _whole(d["rules"], Rules.RULES_OLD, Rules.RULES_NOW):
+        return null
     var record: Dictionary = {
         "n": int(d["n"]),
         "seed": int(d["seed"]),
         "pace": str(d["pace"]),
         "target": int(d["target"]),
+        "rules": int(d.get("rules", Rules.RULES_OLD)),
         "events": events,
     }
     if Gallery.replay(record).is_empty():
@@ -182,12 +231,10 @@ static func _clean_settings(raw: Variant) -> Dictionary:
         for option in TEXT_SCALES:
             if is_equal_approx(float(scale), float(option)):
                 out["text_scale"] = option
-    if typeof(d.get("reduce_motion")) == TYPE_BOOL:
-        out["reduce_motion"] = d["reduce_motion"]
-    if typeof(d.get("intro_seen")) == TYPE_BOOL:
-        out["intro_seen"] = d["intro_seen"]
-    if typeof(d.get("high_contrast")) == TYPE_BOOL:
-        out["high_contrast"] = d["high_contrast"]
+    for key in ["reduce_motion", "intro_seen", "high_contrast", "sound", "vibration", "circle"]:
+        if typeof(d.get(key)) == TYPE_BOOL:
+            out[key] = d[key]
+    out["lang"] = I18n.saved(d.get("lang"))
     return out
 
 
