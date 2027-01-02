@@ -1,0 +1,10 @@
+{
+ "lang": "no",
+ "status": "machine draft; native review pending",
+ "subtitle": "Trykk på grupper, tøm brettet",
+ "keywords": "samegame,bobler,klikk,blokker,farger,grupper,offline,avslappende,logikk,puslespill,hjernetrim",
+ "short_description": "Sjøglass i krukken. Alle brett kan tømmes. Ingen reklame, ingen tidtaker.",
+ "description": "Biter av sjøglass ligger på et brett. Trykk på to eller flere av samme slag som berører hverandre, trykk på dem igjen, og de faller ned i krukken din. Det som lå over, faller ned. Tomme kolonner lukkes. Målet er et tomt brett.\n\nET BRETT DU KAN BLI FERDIG MED\nSpill som dette deler ofte ut brett ingen kunne ha tømt. Her er hvert brett bygd baklengs fra et tomt, så det finnes minst én rekkefølge av trykk som tømmer det. Hundre nummererte brett vokser fra 5 × 7 med tre slag til 7 × 9 med fem, og det er et nytt brett for hver dag.\n\nNÅR DU ER USIKKER\nDet første trykket bare lyser opp en gruppe og viser hva den er verdt. Hvis det å ta den ville etterlate en bit som aldri kan fjernes, sier spillet fra før du tar den. Andre blindveier varsles ikke.\n«Vis en vei» ringer inn et neste trykk som fortsatt fører til et tomt brett. Når brettet ikke lenger kan tømmes, eller spillet ikke kan avgjøre det, sier det fra og tilbyr å ta deg tilbake til en stilling som virker.\n«Angre» går helt tilbake til start, så ofte du vil.\n\nBEHAGELIG FOR ØYNENE\nStore biter og et eget merke på hvert slag, så fargen aldri er det eneste kjennetegnet. «Større tekst», «Høy kontrast» og «Reduser bevegelse» finner du under «Innstillinger».\n\nKLARE VILKÅR\nGratis, uten reklame, uten kjøp og uten konto. Ingen tidtaker. Spillet virker uten nett og lagrer etter hvert trykk. Det sender anonym bruksstatistikk til vår egen server, og du kan slå det av under «Innstillinger». Menyer og hjelp finnes på 36 språk.\n\nIKKE I DENNE VERSJONEN\nSpill på nett, ledertavler, temaer og påminnelser.",
+ "promotional_text": "Alle brettene her er bygd slik at de kan tømmes. Står du fast? Angre trykk, eller be om å få vist en vei.",
+ "release_notes": "Første versjon."
+}

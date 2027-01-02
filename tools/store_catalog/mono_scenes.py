@@ -391,5 +391,13 @@ def royal_ur(m: Mono) -> None:
     m.disc(0, 0, 5, 0)
 
 
+def cluster_clear(m: Mono) -> None:
+    """Three pieces of sea glass that touch, each with a hollow ring: one group."""
+    for x, y in ((-20, 17), (21, 16), (0, -20)):
+        m.disc(x, y, 21.5)
+        m.disc(x, y, 11, 0)
+        m.disc(x, y, 4.5)
+
+
 DESIGNS = {name.replace("_", "-"): fn for name, fn in list(globals().items())
            if callable(fn) and getattr(fn, "__module__", "") == __name__ and not name.startswith("_")}

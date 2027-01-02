@@ -1,0 +1,10 @@
+{
+ "lang": "hr",
+ "status": "machine draft; native review pending",
+ "subtitle": "Dodirnite i ispraznite pladanj",
+ "keywords": "samegame,mjehurići,blokovi,boje,slagalica,logika,opuštanje,offline,mozgalica",
+ "short_description": "Morsko staklo u staklenku. Svaki se pladanj može isprazniti. Bez oglasa i sata.",
+ "description": "Komadići morskog stakla leže na pladnju. Dodirnite dva ili više komadića iste vrste koji se dodiruju, dodirnite ih ponovno i past će u vašu staklenku. Ono što je bilo iznad pada. Prazni se stupci zatvaraju. Cilj je prazan pladanj.\n\nPLADANJ KOJI SE MOŽE DOVRŠITI\nIgre ove vrste često podijele ploče koje nitko ne može očistiti. Ovdje je svaki pladanj složen unatrag, od praznoga, pa postoji barem jedan redoslijed dodira koji ga prazni. Stotinu numeriranih pladnjeva raste od 5 × 7 s tri vrste do 7 × 9 s pet, a za svaki dan postoji novi pladanj.\n\nKADA NISTE SIGURNI\nPrvi dodir samo osvijetli skupinu i pokaže koliko vrijedi. Ako bi nakon njezina skupljanja ostao jedan komadić koji se više nikada ne može ukloniti, igra to kaže prije nego što je skupite. Na druge slijepe ulice ne upozorava.\n„Pokaži put“ zaokružuje sljedeći dodir koji još vodi do praznog pladnja. Kada se vaš pladanj više ne može isprazniti ili igra to ne može utvrditi, kaže vam to i ponudi povratak na položaj iz kojeg se može.\n„Vrati potez“ vraća sve do početka, koliko god puta želite.\n\nUGODNO ZA OČI\nVeliki komadići i drukčija oznaka na svakoj vrsti, tako da boja nikada nije jedini trag. Mogućnosti „Veći tekst“, „Visoki kontrast“ i „Manje pokreta“ nalaze se u izborniku „Postavke“.\n\nJEDNOSTAVNI UVJETI\nBesplatno, bez oglasa, bez kupnji i bez računa. Bez mjerača vremena. Igra radi bez veze i sprema nakon svakog dodira. Anonimne statistike korištenja šalje na naš vlastiti poslužitelj, a to možete isključiti u izborniku „Postavke“. Izbornici i pomoć dostupni su na 36 jezika.\n\nNEMA U OVOJ VERZIJI\nIgra preko interneta, ljestvice, teme i podsjetnici.",
+ "promotional_text": "Svaki je pladanj ovdje složen tako da se može isprazniti. Zapeli ste? Vratite poteze ili zatražite da vam se pokaže put.",
+ "release_notes": "Prvo izdanje."
+}

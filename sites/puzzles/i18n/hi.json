@@ -1417,6 +1417,15 @@
   "game.royal-ur.blurb": {
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "बीस खानों वाली बिसात पर दौड़ के इस खेल का मुफ़्त, ऑफ़लाइन रूप: अकेले कंप्यूटर के ख़िलाफ़ या एक फ़ोन पर दो लोग।"
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "मुफ़्त, ऑफ़लाइन SameGame पहेली: आपस में सटे समुद्री काँच के दो या अधिक टुकड़ों को छूकर जार में डालें, जब तक ट्रे खाली न हो जाए।"
   }
  }
 }

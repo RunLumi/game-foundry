@@ -1417,6 +1417,15 @@
   "game.royal-ur.blurb": {
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "نسخة مجانية تعمل دون إنترنت من لعبة السباق على لوح من عشرين مربعًا، للاعب واحد ضد الحاسوب أو لشخصين على هاتف واحد."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "لعبة SameGame مجانية تعمل دون اتصال: المس قطعتين أو أكثر متلاصقتين من زجاج البحر لتسقط في المرطبان، حتى تفرغ الصينية."
   }
  }
 }

@@ -1,0 +1,35 @@
+{
+  "product": "Cluster Clear: Sea Glass",
+  "type": "game",
+  "bundle_id": "com.streamentry.clusterclear",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T22:14:48+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": "6855365399",
+      "reason_code": "technical",
+      "reason": "Needs a Mac: built and tested on the Windows PC (launch-factory run 20270102-213604), which has no macOS, Xcode, Android SDK, upload keystore, store keys or image generator, so no signed build exists (\"commit\" is null for that reason). Not checked: any phone, tablet or simulator, sound, haptics, animation by feel, screen readers, airplane mode, players, rivals in play, native review of 35 machine translations. Release gates not passed: tools/check_discovery.py --release (no observed demand value, no native review, no web page review). Apple's 4.3(a) rejections of other games are open, and this task's rule holds new submissions until the owner answers. An empty record named \"Cluster Clear: Color Groups\" exists for this bundle id (from the local working list, not read back: App Store Connect was signed out). Both App Store banners are missing.",
+      "next_action": "On the Mac: merge after CI, sign the iOS build, make both banners, rename the record to the store text's name, upload and submit with automatic release.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "technical",
+      "reason": "Needs a Mac: built and tested on the Windows PC (launch-factory run 20270102-213604), which has no macOS, Xcode, Android SDK, upload keystore, store keys or image generator, so no signed build exists (\"commit\" is null for that reason). Not checked: any phone, tablet or simulator, sound, haptics, animation by feel, screen readers, airplane mode, players, rivals in play, native review of 35 machine translations. Release gates not passed: tools/check_discovery.py --release (no observed demand value, no native review, no web page review). Apple's 4.3(a) rejections of other games are open, and this task's rule holds new submissions until the owner answers. No app record; Play Console not read. Older finished games come first for the weekly new-app slots.",
+      "next_action": "On the Mac: build the signed AAB, then create the app after the older waiting games.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

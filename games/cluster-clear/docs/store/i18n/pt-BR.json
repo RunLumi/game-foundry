@@ -1,0 +1,10 @@
+{
+ "lang": "pt-BR",
+ "status": "machine draft; native review pending",
+ "subtitle": "Toque em grupos, esvazie tudo",
+ "keywords": "samegame,bolhas,estourar,blocos,cores,grupos,offline,relaxante,lógica,quebra-cabeça,sem tempo",
+ "short_description": "Junte vidro do mar no pote. Toda bandeja tem solução. Sem anúncios nem relógio.",
+ "description": "Há pedaços de vidro do mar em uma bandeja. Toque em duas ou mais peças iguais que estejam encostadas, toque nelas de novo e elas caem no seu pote. O que estava por cima cai. As colunas vazias se fecham. Seu objetivo é deixar a bandeja vazia.\n\nUMA BANDEJA QUE DÁ PARA TERMINAR\nJogos assim muitas vezes distribuem tabuleiros que ninguém conseguiria limpar. Aqui, cada bandeja é montada de trás para a frente, a partir de uma vazia, então existe pelo menos uma ordem de toques que a esvazia. Cem bandejas numeradas crescem de 5 por 7 com três tipos até 7 por 9 com cinco, e há uma bandeja nova para cada dia.\n\nQUANDO BATER A DÚVIDA\nO primeiro toque só acende um grupo e mostra quanto ele vale. Se, ao recolhê-lo, sobrar uma peça que nunca mais poderá sair, o jogo avisa antes de você recolher. Outros becos sem saída não são avisados.\n“Mostrar caminho” circula um próximo toque que ainda leva a uma bandeja vazia. Quando sua bandeja não pode mais ser esvaziada, ou o jogo não consegue saber, ele avisa e oferece voltar a uma posição que funciona.\n“Desfazer” volta até o começo, quantas vezes você quiser.\n\nFÁCIL DE ENXERGAR\nPeças grandes e uma marca diferente em cada tipo, para que a cor nunca seja a única pista. “Texto maior”, “Alto contraste” e “Reduzir movimento” ficam em Ajustes.\n\nCONDIÇÕES CLARAS\nGrátis, sem anúncios, sem compras e sem conta. Sem cronômetro. Funciona sem conexão e salva depois de cada toque. Envia estatísticas de uso anônimas para o nosso próprio servidor, e você pode desativar isso em Ajustes. Os menus e a ajuda estão em 36 idiomas.\n\nNÃO ESTÁ NESTA VERSÃO\nJogo online, placares, temas e lembretes.",
+ "promotional_text": "Aqui, toda bandeja foi montada para poder ser esvaziada. Travou? Desfaça toques ou peça para ver um caminho.",
+ "release_notes": "Primeira versão."
+}

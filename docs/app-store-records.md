@@ -38,6 +38,7 @@ records of Lemon Court and This Big.
 | `chalk-sixty-six`        | Chalk Sixty-Six: Schnapsen     | `com.streamentry.chalksixtysix`      | 6855403704 | `chalk-sixty-six`                |
 | `checkers-porch`         | Checkers Porch: Offline        | `com.streamentry.checkersporch`      | 6842455421 | `checkers-porch`                 |
 | `chess-puzzles-table`    | Chess Puzzles Table: Offline   | `com.streamentry.chesspuzzlestable`  | 6846772157 | `chess-puzzles-table`            |
+| `cluster-clear` (new)    | Cluster Clear: Color Groups    | `com.streamentry.clusterclear`       | 6855365399 | `cluster-clear`                  |
 | `codeword-press`         | Codeword Press: Cryptograms    | `com.streamentry.codewordpress`      | 6841287037 | `codeword-press`                 |
 | `crazy-eights-table`     | Crazy Eights Table: Offline    | `com.streamentry.crazyeightstable`   | 6846762259 | `crazy-eights-table`             |
 | `cribbage-table`         | Cribbage Table: Offline        | `com.streamentry.cribbagetable`      | 6841287356 | `cribbage-table`                 |
@@ -148,6 +149,8 @@ records of Lemon Court and This Big.
 | `yatzy-veranda`          | Yatzy Veranda: Offline         | `com.streamentry.yatzyveranda`       | 6842456089 | `yatzy-veranda`                  |
 | `queen-and-cover`        | Carrom Offline: Queen & Cover  | `com.streamentry.queenandcover`      | 6855067360 | `queen-and-cover`                |
 | `half-turn`              | Half Turn: Galaxies Puzzle     | `com.streamentry.halfturn`           | 6855162114 | `half-turn`                      |
+
+- `cluster-clear` was added to this table on 2027-01-02 from the local working list of that day's placeholders; the record was not read back in App Store Connect (signed out). The store text names the game "Cluster Clear: Sea Glass": rename the record before the first submission.
 
 ## No record yet
 

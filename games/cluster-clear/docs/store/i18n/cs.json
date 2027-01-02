@@ -1,0 +1,10 @@
+{
+ "lang": "cs",
+ "status": "machine draft; native review pending",
+ "subtitle": "Klepejte a vyprázdněte tác",
+ "keywords": "samegame,bubliny,clickomania,kostky,barvy,skupiny,offline,relaxace,logika,hlavolam,bez času",
+ "short_description": "Mořské sklo do sklenice. Každý tác lze vyprázdnit. Bez reklam a časovače.",
+ "description": "Na tácu leží kousky mořského skla. Klepněte na dvě nebo více dotýkajících se sklíček jednoho druhu, klepněte na ně znovu a spadnou do vaší sklenice. Co bylo nad nimi, spadne dolů. Prázdné sloupce se uzavřou. Cílem je prázdný tác.\n\nTÁC, KTERÝ JDE DOKONČIT\nHry tohoto typu často rozdávají plochy, které by nikdo nevyčistil. Tady se každý tác sestavuje pozpátku od prázdného, takže vždy existuje alespoň jedno pořadí tahů, které ho vyprázdní. Sto očíslovaných táců roste od 5 × 7 se třemi druhy až po 7 × 9 s pěti a na každý den je tu nový tác.\n\nKDYŽ SI NEJSTE JISTÍ\nPrvní klepnutí jen rozsvítí skupinu a ukáže, jakou má cenu. Pokud by po jejím sebrání zůstalo sklíčko, které už nikdy nepůjde odstranit, hra vám to řekne dřív, než ji seberete. Na jiné slepé uličky neupozorňuje.\n„Ukázat cestu“ zakroužkuje další tah, který stále vede k prázdnému tácu. Když už váš tác vyprázdnit nelze nebo to hra nedokáže určit, řekne to a nabídne návrat do pozice, ze které to jde.\n„Vrátit tah“ vrací až na začátek, kolikrát chcete.\n\nŠETRNÉ K OČÍM\nVelká sklíčka a na každém druhu jiná značka, takže barva není nikdy jediným vodítkem. „Větší text“, „Vysoký kontrast“ a „Omezit pohyb“ najdete v „Nastavení“.\n\nBEZ HÁČKŮ\nZdarma, bez reklam, bez nákupů a bez účtu. Žádný časovač. Hraje se bez připojení a ukládá po každém tahu. Odesílá anonymní statistiky používání na náš vlastní server a to můžete vypnout v „Nastavení“. Nabídky a nápověda jsou ve 36 jazycích.\n\nV TÉTO VERZI NENÍ\nHraní online, žebříčky, motivy a připomínky.",
+ "promotional_text": "Každý tác je tu sestaven tak, aby šel vyprázdnit. Nevíte kudy dál? Vraťte tahy zpět, nebo si nechte ukázat cestu.",
+ "release_notes": "První vydání."
+}

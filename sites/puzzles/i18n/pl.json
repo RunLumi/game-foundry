@@ -1454,6 +1454,15 @@
   "game.royal-ur.blurb": {
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "Darmowa, działająca bez sieci wersja gry wyścigowej na planszy z dwudziestu pól, dla jednej osoby przeciw komputerowi lub dwóch na jednym telefonie."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "Darmowa gra SameGame działająca offline: dotknij co najmniej dwóch stykających się kawałków szkła morskiego, by wpadły do słoika, aż taca będzie pusta."
   }
  }
 }

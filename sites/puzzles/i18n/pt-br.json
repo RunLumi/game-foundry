@@ -1453,6 +1453,15 @@
   "game.royal-ur.blurb": {
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "Versão gratuita e off-line do jogo de corrida em um tabuleiro de vinte casas, para uma pessoa contra o computador ou duas no mesmo celular."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "SameGame",
+   "keep": true
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "Um SameGame grátis e offline: toque em duas ou mais peças de vidro do mar encostadas para guardá-las no pote, até esvaziar a bandeja."
   }
  }
 }

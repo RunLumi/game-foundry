@@ -1418,6 +1418,14 @@
   "game.royal-ur.blurb": {
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "스무 칸짜리 판에서 겨루는 경주 놀이를 무료 오프라인으로 즐기세요. 혼자서 컴퓨터와, 또는 휴대전화 한 대로 둘이서 할 수 있습니다."
+  },
+  "game.cluster-clear.type": {
+   "en": "SameGame",
+   "text": "세임게임"
+  },
+  "game.cluster-clear.blurb": {
+   "en": "A free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty.",
+   "text": "무료 오프라인 SameGame 퍼즐: 맞닿은 바다유리 두 개 이상을 눌러 병에 담으며 쟁반을 비우세요."
   }
  }
 }

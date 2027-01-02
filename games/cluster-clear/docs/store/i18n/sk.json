@@ -1,0 +1,10 @@
+{
+ "lang": "sk",
+ "status": "machine draft; native review pending",
+ "subtitle": "Ťukajte a vyprázdnite tácku",
+ "keywords": "samegame,bubliny,bloky,farby,skupiny,offline,oddych,logika,hlavolam,puzzle,bez času",
+ "short_description": "Zbierajte morské sklo do pohára. Každá tácka má riešenie. Bez reklám a časovača.",
+ "description": "V tácke ležia kúsky morského skla. Ťuknite na dve alebo viac rovnakých sklíčok, ktoré sa dotýkajú, ťuknite na ne znova a spadnú do vášho pohára. Čo bolo nad nimi, padne nadol. Medzery po prázdnych stĺpcoch sa uzavrú. Vaším cieľom je prázdna tácka.\n\nTÁCKA, KTORÚ MÔŽETE DOKONČIŤ\nV hrách tohto typu sa často rozdávajú hracie plochy, ktoré by nikto nevyčistil. Tu je každá tácka zostavená odzadu, z prázdnej, takže existuje aspoň jedno poradie ťuknutí, ktoré ju vyprázdni. Sto očíslovaných tácok rastie od 5 krát 7 s tromi druhmi po 7 krát 9 s piatimi a na každý deň je nová tácka.\n\nKEĎ SI NIE STE ISTÍ\nPrvé ťuknutie iba rozsvieti skupinu a ukáže, akú má hodnotu. Ak by po jej zobratí ostalo sklíčko, ktoré už nikdy nepôjde preč, hra to povie skôr, než ju zoberiete. Na iné slepé uličky neupozorňuje.\n„Ukázať cestu“ zakrúžkuje ďalšie ťuknutie, ktoré stále vedie k prázdnej tácke. Keď sa vaša tácka už nedá vyprázdniť alebo to hra nevie určiť, povie to a ponúkne návrat do pozície, z ktorej to ide.\n„Vrátiť ťah“ siaha až na začiatok, koľkokrát chcete.\n\nPRÍJEMNÉ PRE OČI\nVeľké sklíčka a na každom druhu iná značka, takže farba nikdy nie je jedinou pomôckou. „Väčší text“, „Vysoký kontrast“ a „Obmedziť pohyb“ nájdete v časti Nastavenia.\n\nJASNÉ PODMIENKY\nZadarmo, bez reklám, bez nákupov a bez účtu. Bez časovača. Hrá sa bez pripojenia a ukladá sa po každom ťuknutí. Hra posiela anonymné štatistiky používania na náš vlastný server a môžete to vypnúť v časti Nastavenia. Ponuky a pomoc sú v 36 jazykoch.\n\nV TEJTO VERZII NIE SÚ\nHra cez internet, rebríčky, motívy ani pripomienky.",
+ "promotional_text": "Každá tácka je tu zostavená tak, aby sa dala vyprázdniť. Uviazli ste? Vráťte ťahy alebo si nechajte ukázať cestu.",
+ "release_notes": "Prvé vydanie."
+}

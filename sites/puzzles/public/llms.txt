@@ -1,6 +1,6 @@
 # Streamentry Puzzles
 
-> 104 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
+> 105 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
 
 Facts that apply to every game on this site:
 - Price: free. No ads, no in-app purchases, no subscriptions.
@@ -139,6 +139,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Quiet Shot](https://runlumi.app/games/quiet-shot/): Mirror Puzzle. Quiet Shot is a free, offline mirror puzzle for one player. Available: not available to download yet.
 - [Good Eye](https://runlumi.app/games/good-eye/): Shape Splitting Puzzle. Good Eye is a free, offline shape splitting puzzle for one player. Available: App Store (https://apps.apple.com/us/app/id6840299682); Google Play (https://play.google.com/store/apps/details?id=com.streamentry.goodeye).
 - [Odd Bloom](https://runlumi.app/games/odd-bloom/): Odd One Out. Odd Bloom is a free, offline odd one out puzzle for one player. Available: App Store (https://apps.apple.com/us/app/id6840300322).
+- [Cluster Clear](https://runlumi.app/games/cluster-clear/): SameGame. Cluster Clear is a free, offline SameGame puzzle: tap two or more touching pieces of sea glass to drop them into a jar, until the tray is empty. Available: not available to download yet.
 
 ## Calm games (https://runlumi.app/games/calm-games/)
 
