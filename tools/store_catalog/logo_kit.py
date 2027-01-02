@@ -67,8 +67,6 @@ class Logo:
             hd.rounded_rectangle((b[0] + 6 * S, b[1] + 5 * S, b[2] - 6 * S, b[1] + (b[3] - b[1]) * 0.45), r * 0.8,
                                  fill=(255, 255, 255, 34))
             self.layer.alpha_composite(hl)
-            bd = ImageDraw.Draw(self.layer)
-            bd.rounded_rectangle((b[0], b[3] - 10 * S, b[2], b[3]), r, fill=None)
 
     def text(self, cx, cy, s, size, fill=INK, bold=True) -> None:
         ImageDraw.Draw(self.layer).text((cx * S, cy * S), s, font=font(size, bold), fill=fill, anchor="mm")

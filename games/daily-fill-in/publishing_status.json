@@ -1,0 +1,35 @@
+{
+  "product": "Daily Fill-In: Word & Number",
+  "type": "game",
+  "bundle_id": "com.streamentry.dailyfillin",
+  "version": "1.1.0",
+  "build": "10",
+  "commit": "273d019cd",
+  "stage": "live",
+  "demand_validated": false,
+  "updated_at": "2027-01-01T18:40:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "live",
+      "published": true,
+      "store_id": "6841286355",
+      "reason_code": null,
+      "reason": "1.0.1 is live. 1.1.0 (10) is not uploaded: updates of existing games are held at Apple since the 4.3(a) rejection of Killer Sudoku Table 1.1.0 (2026-12-31).",
+      "next_action": "Owner decides whether 1.1.0 may go to Apple. If yes: upload, App Privacy, both banners, review notes, submit.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2027-01-01T18:40:00+07:00"
+    },
+    "google_play": {
+      "status": "live",
+      "published": true,
+      "store_id": "com.streamentry.dailyfillin",
+      "reason_code": null,
+      "reason": "1.1.0 (10) sent to production 2027-01-01 at full rollout; the public page still shows the old name until Google has reviewed it. Not checked: any device, players, native review of words and translations.",
+      "next_action": "Check the public page.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-01T18:40:00+07:00"
+    }
+  }
+}

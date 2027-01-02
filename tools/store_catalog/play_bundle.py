@@ -41,8 +41,8 @@ def stage(game: Game, out: Path) -> str:
     except Exception:
         try:
             play.call("DELETE", f"{play.BASE}/{base}")
-        except play.PlayError:
-            pass
+        except play.PlayError as err:
+            print(f"warning: {game.slug}: failed to delete Play edit {edit}: {err}", file=sys.stderr)
         raise
     return f"draft production release {VERSION_NAME} ({code}) committed"
 

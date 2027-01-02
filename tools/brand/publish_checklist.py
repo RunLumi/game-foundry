@@ -53,13 +53,14 @@ def build(slug: str) -> str:
     gates = json.loads((store / "gates.json").read_text(encoding="utf-8")) if (store / "gates.json").exists() else {}
     kit = (g / "scripts" / "kit").exists()
     rel = master.get("release_decisions", {})
-    discovery = subprocess.run([sys.executable, str(ROOT / 'tools/check_discovery.py'), '--release', slug], cwd=ROOT, capture_output=True, text=True, check=False)
+    discovery = subprocess.run([sys.executable, str(ROOT / 'tools/check_discovery.py'), '--release', slug], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False)
     auto = [
         (discovery.returncode == 0, 'SEO/GEO/ASO discovery contract (run tools/check_discovery.py --release ' + slug + '; manual evidence review still required)'),
         (bool(master), "English store master `docs/store/en-US.json`"),
         (len(translated) >= 60, f"Store translations: {len(translated)} languages (target ≥ 60 of {len(LOCALES)} mapped)"),
         ((g / "icon.png").exists() and 'config/icon="res://icon.png"' in proj, "App icon 1024 wired in project.godot"),
         ((g / "icon_bg.png").exists() and (g / "icon_fg.png").exists(), "Android adaptive icon layers"),
+        ((g / "icon_mono.png").exists() and "launcher_icons/adaptive_monochrome_432x432=\"res://" in presets, "Android one-color icon for themed icons"),
         ((assets / "v1" / "play-feature-1024x500.png").exists(), "Google Play feature graphic 1024×500"),
         (len(shots) >= 3, f"Store screenshots captured from the real build: {len(shots)}"),
         (bool(re.search(r'config/version="\d', proj)), "Version set in project.godot"),

@@ -952,11 +952,11 @@
    "text": "Eine kostenlose englischsprachige Wortsuche in großer Schrift, die vollständig offline funktioniert, ohne Werbung, Timer oder Konto."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "Einsetzrätsel"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "Ein kostenloses Kreuzwort-Einsetzrätsel, das vollständig offline funktioniert, ohne Werbung, Timer oder Konto."
   },
   "game.codeword-press.type": {
@@ -1123,8 +1123,8 @@
    "text": "Schiebepuzzle"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Ein kostenloses Offline-Schiebepuzzle für eine Person."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Ein kostenloses Fünfzehnerspiel, das ganz offline läuft, ohne Werbung, ohne Zeitlimit und ohne Konto."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1243,8 +1243,8 @@
    "text": "Geh- und Zeichenspiel"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Ein Offline-Geh- und Zeichenspiel, bei dem Sie auf Step tippen, wenn ein Fuß aufsetzt, und jeder Schritt einen Pinselstrich auf eine Tuschelandschaft malt."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Ein Offline-Spiel, in dem langsame, gleichmäßige Schritte ein Tuschebild freilegen."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1368,6 +1368,74 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "Eine kostenlose Offline-Version des Würfelspiels Shut the Box."
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "Big Two",
+   "keep": true
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "Ein kostenloses Big-Two-Spiel, das offline läuft, für eine Person gegen drei Computerspieler."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "Carrom",
+   "keep": true
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "Ein kostenloses Carrom-Spiel, das offline läuft."
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "Logikrätsel Galaxien (Tentai Show)"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "Eine kostenlose Offline-Version des Logikrätsels, das Galaxien, Spiralgalaxien oder Tentai Show heißt."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Logikrätsel Heyawake"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Eine kostenlose Offline-Version des Logikrätsels Heyawake."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Schleifenrätsel Country Road"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Ein Offline-Schleifenrätsel mit den Regeln von Country Road."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Lights-Out-Rätsel"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Ein kostenloses Lights-Out-Rätsel auf Hausfassaden, das offline läuft."
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "Ein kostenloses Schnapsen für eine Person gegen einen Computerspieler, das offline läuft."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "Durak",
+   "keep": true
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "Ein kostenloses Durak-Spiel, das offline läuft, für eine Person gegen einen bis drei Computerspieler."
   }
  }
 }

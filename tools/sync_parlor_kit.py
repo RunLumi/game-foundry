@@ -20,7 +20,7 @@ HEADER = f"## Vendored from shared/parlor-kit — {VERSION}. Edit there, then ru
 
 
 def render(src: Path) -> str:
-    text = src.read_text()
+    text = src.read_text(encoding="utf-8")
     lines = text.splitlines(keepends=True)
     # keep `extends` first so Godot parses the class header normally
     if lines and lines[0].startswith("extends"):
@@ -46,11 +46,11 @@ def main(argv: list[str]) -> int:
             want = render(src)
             out = dest / src.name
             if check:
-                if not out.exists() or out.read_text() != want:
+                if not out.exists() or out.read_text(encoding="utf-8") != want:
                     print(f"DRIFT {slug}/{src.name}")
                     drift += 1
             else:
-                out.write_text(want)
+                out.write_text(want, encoding="utf-8")
         if not check:
             # Every game ships factory telemetry (AGENTS.md): a new game gets it with its kit.
             sync_foundry_telemetry.wire(slug)

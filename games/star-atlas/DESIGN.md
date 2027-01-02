@@ -1,4 +1,4 @@
-# Star Atlas: design (1.1.0)
+# Star Atlas: design (1.1.1)
 
 > **Telemetry:** Configured native releases send minimal first-party usage statistics (such as app opens, sessions and active days) to count monthly active installs (a proxy for MAU). Collection is on by default with a Settings off switch; builds without telemetry configuration, Web exports and forks send nothing. No user content is sent. See [Game Foundry telemetry policy](../../docs/TELEMETRY.md).
 
@@ -6,7 +6,7 @@
 
 The Queens puzzle on a hand-colored star chart, for adults who like one honest logic puzzle at a time: one queen in every row, column and color, never touching, and never a guess. For adults 40+ (band to test first: 50 to 64, unverified). No timer, no lives, no claims about memory or health.
 
-**Three words:** painted, exact, nocturnal. **Signature moment:** the last queen is placed and night falls: the colors go dark, the borders turn gold, every crown becomes a star, and a line joins them into a constellation. The solved board is the picture on the icon.
+**Three words:** painted, exact, nocturnal. **Signature moment:** the last queen is placed and night falls: the colors go dark, the borders turn gold, every crown becomes a star, and a line joins them into a constellation. The icon of both stores shows a queen on one painted square (`store/assets/star-atlas/v1/make_icons.py`).
 
 **The unusual choice:** the reward is not a prize on top of the board, it is the board itself, seen at night. The row above the board does the same for ten boards: each is a star of a constellation that joins up as boards are done.
 

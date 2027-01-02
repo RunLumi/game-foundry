@@ -71,7 +71,7 @@ def push(game: Game, app_id: str, video_url: str | None) -> str:
 
 
 def main(argv: list[str]) -> int:
-    apps = json.loads(Path(argv[0]).read_text())
+    apps = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     rest = argv[1:]
     base = None
     if rest[:1] == ["--video-base"]:

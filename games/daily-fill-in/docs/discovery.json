@@ -2,28 +2,29 @@
   "schema_version": 1,
   "game_slug": "daily-fill-in",
   "stage": "draft",
-  "player_job": "Fill given words into a calm crossword.",
-  "distinctness": "Our only word-fit fill-in crossword (no clues, tap-to-place given words into crossing slots); differs from Word Ladder Lane, Word Square Studio and Vowel Garden. Original newsprint/highlighter visual system and Fraunces + Atkinson Hyperlegible type pairing; no competitor names, art or puzzles used.",
-  "stop_test": "If 28 days after 1.0.1 is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'fill in crossword puzzles' in the iTunes Search API, or brings fewer than 300 installs in 60 days, stop investing in this intent and revisit.",
+  "player_job": "Fit given words or numbers into a crossword grid, calmly and without clues.",
+  "distinctness": "Our only fill-in puzzle (all words given, no clues, no keyboard). Differs from Codeword Press (letters behind numbers), Word Search Shores (finding) and Ledger (arithmetic). Words and numbers in one app; hints give reasons; page drawn as newsprint with pen, marker and red pencil.",
+  "stop_test": "60 days after 1.1.0 is public on a store: fewer than 50 first downloads there, or no place in the first 50 for 'fill in puzzles' or 'number fill in puzzles' in the US: fixes only.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "fill in crossword puzzles",
+      "primary_query": "fill in puzzles",
       "secondary_queries": [
-        "word fit puzzles",
-        "crossword without clues"
+        "number fill in puzzles",
+        "word fill in",
+        "kriss kross"
       ],
       "evidence": {
         "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
+        "source": "iTunes Search API and customer review feed, US, en-US, read 2027-01-01",
+        "observed_on": "2027-01-01",
+        "metric": "rating counts of the first results",
         "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "coverage": "first 10 results for 8 US queries, 1 to 2 queries in DE, FR, ES, IT, BR; low reviews of one of six rivals",
+        "competitor_audit": "fill in puzzles: Fill-In Crosswords (3,096 ratings), Word Fit (2,527), Fill-Ins Word Fit (2,009), Number Fit (38), Word Fit Puzzle (3,752). number fill in puzzles: Number Fit (38), Fill In Numbers (0). Listings and reviews only, nothing installed.",
+        "gap": "Dedicated number fill-ins are nearly absent; low reviews name ads, ads covering the words, and repeated words. Search volume unknown."
       },
       "metadata_file": "games/daily-fill-in/docs/store/en-US.json",
       "native_review": {
@@ -36,18 +37,23 @@
   "claim_trace": [
     {
       "claim": "Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-      "build_evidence": "No ads or third-party analytics SDKs; first-party usage telemetry with Settings switch in games/daily-fill-in/project.godot, export_presets.cfg, scripts/telemetry/",
-      "test_evidence": "tools/run_game_tests.sh games/daily-fill-in"
+      "build_evidence": "No ads or third-party SDKs; first-party statistics with a switch, scripts/telemetry/",
+      "test_evidence": "games/daily-fill-in/tests/test_release_config.gd, test_menu_links.gd"
     },
     {
-      "claim": "Today's paper (320 daily editions), 24 warm-ups and 46 classic editions, each saved separately with unique solutions",
-      "build_evidence": "games/daily-fill-in/scripts/rules.gd, scripts/main.gd",
-      "test_evidence": "games/daily-fill-in/tests/test_rules.gd, tests/test_journey.gd"
+      "claim": "More than 1,200 papers in four sizes, one answer each, never a guess, one new paper a day",
+      "build_evidence": "games/daily-fill-in/content/, scripts/papers.gd",
+      "test_evidence": "tests/test_papers*.gd, tools/levelgen/fill_in_papers.py --verify"
     },
     {
-      "claim": "Hints explain which words fit without filling them in; Larger text and High contrast settings",
-      "build_evidence": "games/daily-fill-in/scripts/rules.gd, scripts/main.gd",
-      "test_evidence": "games/daily-fill-in/tests/test_scene.gd, tests/test_contrast.gd, tests/test_text_size.gd"
+      "claim": "Hints say where and why, then which word, and never write it",
+      "build_evidence": "scripts/rules.gd advice(), scripts/words.gd HINTS",
+      "test_evidence": "tests/test_flow.gd hints()"
+    },
+    {
+      "claim": "Large letters, Larger text, High contrast, Reduce motion, dark page",
+      "build_evidence": "scripts/fit.gd, scripts/palette.gd",
+      "test_evidence": "tests/test_fit.gd, test_contrast.gd, test_looks.gd, test_locales*.gd"
     }
   ],
   "web": {

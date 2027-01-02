@@ -29,7 +29,7 @@ def run_game(slug: str, seed: int, count: int) -> dict:
     started = time.time()
     try:
         p = subprocess.run([sys.executable, str(script), "--fresh", str(seed), "--count", str(count)],
-                           cwd=ROOT, capture_output=True, text=True, timeout=TIMEOUT)
+                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
         return {"slug": slug, "ok": False, "note": f"timeout after {TIMEOUT}s"}
     found = LINE.findall(p.stdout + p.stderr)
@@ -72,7 +72,7 @@ def main(argv: list[str]) -> int:
                      f"{r.get('dups', '–')} | {r.get('seconds', '–')} | {r['note']} |")
         print(f"{'PASS' if r['ok'] else 'FAIL'} {r['slug']} {r['note']}", flush=True)
     report = ROOT / "docs" / "qa" / f"fresh-levels-{today}.md"
-    report.write_text("\n".join(lines) + "\n")
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{good}/{len(results)} generators pass; report {report}")
     return 0 if good == len(results) else 1
 

@@ -671,7 +671,7 @@ FIXTURE_RE = re.compile(r'\{"name":"([^"]*)","size":(\d+),"walls":\[(.*?)\],"lam
 def shipped_keys():
     """Canonical keys of the shipped boards, read from the written factory file (fast: the
     full plan takes minutes to regenerate). Refuses to answer if the file is not the 100 boards."""
-    text = FACTORY.read_text()
+    text = FACTORY.read_text(encoding="utf-8")
     keys = set()
     for name, size, walls, _lamps in FIXTURE_RE.findall(text):
         pairs = re.findall(r"\[(\d+),(\d+)\]", walls)
@@ -724,7 +724,7 @@ def fresh_main(argv):
         verified.append(board)
     if args.out is not None:
         args.out.write_text(json.dumps({"slug": "akari-evening", "seed": args.fresh,
-                                        "boards": verified}, indent=1) + "\n")
+                                        "boards": verified}, indent=1) + "\n", encoding="utf-8")
     seconds = time.monotonic() - started
     print("FRESH akari-evening seed=%d made=%d verified=%d shipped_duplicates=%d seconds=%.1f"
           % (args.fresh, len(boards), len(verified), shipped_duplicates, seconds))
@@ -752,7 +752,7 @@ def main():
     print("total boards: %d" % TARGET_COUNT)
 
     if write:
-        FACTORY.write_text(factory_text(entries))
+        FACTORY.write_text(factory_text(entries), encoding="utf-8")
         print("wrote %s" % FACTORY)
 
 

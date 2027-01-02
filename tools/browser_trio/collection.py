@@ -56,7 +56,7 @@ These are English desktop playtests. No account or server is needed.
         for name in names:
             result = subprocess.run([GODOT, "--headless", "--main-pack", name, "--quit-after", "10"],
                                     cwd=tmp / "games", env=dict(os.environ, XDG_DATA_HOME=str(tmp / "user")),
-                                    capture_output=True, text=True, timeout=60)
+                                    capture_output=True, text=True, encoding="utf-8", timeout=60)
             if result.returncode or "ERROR:" in result.stdout+result.stderr:
                 raise RuntimeError((name, result.stdout, result.stderr))
             print("Launched", name, flush=True)

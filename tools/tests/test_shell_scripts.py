@@ -12,10 +12,10 @@ class ShellScriptHygieneTests(unittest.TestCase):
     def test_all_tracked_shell_scripts_are_utf8_lf_with_shebang(self) -> None:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "*.sh"],
-            text=True,
+            text=True, encoding="utf-8",
         )
         files = [line for line in out.splitlines() if line.strip()]
-        self.assertGreaterEqual(len(files), 31)
+        self.assertGreaterEqual(len(files), 45)
         issues: list[str] = []
         for rel in files:
             # Inspect the git index blob so Windows core.autocrlf checkouts do not false-positive.

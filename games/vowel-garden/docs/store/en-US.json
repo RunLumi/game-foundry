@@ -6,18 +6,18 @@
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Vowel Garden",
-    "subtitle": "Restore missing vowels",
-    "description": "Each phrase appears with its vowels removed, leaving only the consonants. Using the topic clue, insert A, E, I, O or U into each blank to restore the phrase.\n\nTap a blank, then choose a letter on the large A, E, I, O, U keypad. Erase clears a blank.\n\nAs you solve, each chapter's garden bed fills with flowers. When every vowel is in but a word is not on the word list, the game names that word so you know where to look. A hardware keyboard works too: type the vowel, and the next blank is selected for you.\n\n120 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "vowels,missing letters,phrases,word puzzle,word game,fill in the blanks,spelling,letters,language",
+    "name": "Vowel Garden: Missing Vowels",
+    "subtitle": "Word puzzle: fill the blanks",
+    "description": "A missing vowels word game: each phrase appears with its vowels removed, leaving only the consonants. Using the topic clue, insert A, E, I, O or U into each blank to restore the phrase.\n\nTap a blank, then choose a letter on the large A, E, I, O, U keypad. Erase clears a blank.\n\nAs you solve, each chapter's garden bed fills with flowers. When every vowel is in but a word is not on the word list, the game names that word so you know where to look. A hardware keyboard works too: type the vowel, and the next blank is selected for you.\n\n120 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "phrases,letters,spelling,language,game,offline,consonants,english,guess",
     "support_url": "https://runlumi.app/games/vowel-garden/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "release_notes": "The next blank is selected for you after each vowel, and a hardware keyboard now works (vowel keys, Backspace, arrows, Ctrl/Cmd+Z). When every vowel is in but a word is not on the word list, the game names it and marks it with a dashed line. Each chapter now has a garden bed that blooms as you solve, and a phrase solved with a different accepted reading shows the garden's own phrase too."
   },
   "google_play": {
-    "title": "Vowel Garden",
+    "title": "Vowel Garden: Missing Vowels",
     "short_description": "Fill in the missing vowels to restore each short phrase.",
-    "full_description": "Each phrase appears with its vowels removed, leaving only the consonants. Using the topic clue, insert A, E, I, O or U into each blank to restore the phrase.\n\nTap a blank, then choose a letter on the large A, E, I, O, U keypad. Erase clears a blank.\n\nAs you solve, each chapter's garden bed fills with flowers. When every vowel is in but a word is not on the word list, the game names that word so you know where to look. A hardware keyboard works too: type the vowel, and the next blank is selected for you.\n\n120 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "full_description": "A missing vowels word game: each phrase appears with its vowels removed, leaving only the consonants. Using the topic clue, insert A, E, I, O or U into each blank to restore the phrase.\n\nTap a blank, then choose a letter on the large A, E, I, O, U keypad. Erase clears a blank.\n\nAs you solve, each chapter's garden bed fills with flowers. When every vowel is in but a word is not on the word list, the game names that word so you know where to look. A hardware keyboard works too: type the vowel, and the next blank is selected for you.\n\n120 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/vowel-garden/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com"

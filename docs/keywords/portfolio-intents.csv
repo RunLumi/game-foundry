@@ -10,14 +10,14 @@ checkers-porch,board,checkers offline,US,en-US,researched,aso-daily-20261230b
 codeword-press,word,codeword puzzle,US,en-US,hypothesis,backlog
 cribbage-table,card,cribbage offline,US,en-US,researched,active
 cutting-room,experimental,,,,unassigned,separate-experiment
-daily-fill-in,word,fill in crossword puzzles,US,en-US,hypothesis,existing-priority
+daily-fill-in,word,fill in puzzles,US,en-US,hypothesis,existing-priority
 daily-logic-mystery,logic,logic grid mysteries,US,en-US,hypothesis,existing-priority
 difficult-guest,experimental,,,,unassigned,separate-experiment
 domino-quilt,board,domino tile puzzles,US,en-US,hypothesis,backlog
 dust-and-gold,experimental,,,,unassigned,separate-experiment
 empty-boat,experimental,,,,unassigned,separate-experiment
 evergrove,experimental,,,,unassigned,separate-experiment
-farkle-table,dice,farkle dice game,US,en-US,hypothesis,existing-priority
+farkle-table,dice,farkle scorekeeper,US,en-US,hypothesis,existing-priority
 futoshiki-terrace,number,futoshiki number puzzles,US,en-US,hypothesis,backlog
 gateless-gate,experimental,,,,unassigned,separate-experiment
 good-eye,visual,shape cutting puzzle,US,en-US,hypothesis,backlog
@@ -36,7 +36,7 @@ mancala-shore,board,mancala offline,US,en-US,hypothesis,aso-daily-20261216
 marble-fork,experimental,,,,unassigned,separate-experiment
 matchstick-post,spatial,matchstick puzzles,US,en-US,hypothesis,backlog
 monsoon-arcology,experimental,,,,unassigned,separate-experiment
-nonogram-canvas,logic,nonogram no ads,US,en-US,hypothesis,aso-daily-20261218c
+nonogram-canvas,logic,nonogram no ads,US,en-US,researched,active
 note-and-dissolve,experimental,,,,unassigned,separate-experiment
 number-pyramid,number,number pyramid puzzles,US,en-US,hypothesis,backlog
 numberlink-paths,logic,connect the dots puzzle,US,en-US,researched,active
@@ -57,8 +57,8 @@ ripple-rooms,number,ripple effect puzzles,US,en-US,hypothesis,backlog
 second-arrow,experimental,,,,unassigned,separate-experiment
 shikaku-garden,logic,shikaku rectangle puzzles,US,en-US,hypothesis,backlog
 skyline-steps,logic,skyscraper logic puzzles,US,en-US,hypothesis,backlog
-sliding-tiles,spatial,sliding tile puzzle,US,en-US,hypothesis,backlog
-slowstep,experimental,,,,unassigned,separate-experiment
+sliding-tiles,spatial,15 puzzle,US,en-US,hypothesis,backlog
+slowstep,experimental,walking meditation,US,en-US,hypothesis,backlog
 spades-table,card,spades offline,US,en-US,researched,active
 spark-and-ore,experimental,,,,unassigned,separate-experiment
 star-atlas,logic,queens puzzle,US,en-US,hypothesis,backlog
@@ -113,3 +113,11 @@ this-big,board,liars dice,US,en-US,researched,active
 wake-the-cat,puzzle,laser mirror puzzle,US,en-US,researched,active
 prop-and-cop,cards,solo whist,GB,en-GB,researched,active
 pumpkin-cellar,puzzle,push box puzzle,US,en-US,researched,active
+rooftop-two,cards,big two card game offline,US,en-US,researched,active
+queen-and-cover,board,carrom offline,US,en-US,researched,active
+half-turn,puzzle,galaxies puzzle,US,en-US,researched,active
+still-house,puzzle,heyawake,US,en-US,researched,active
+goodnight-row,puzzle,lights out puzzle,US,en-US,researched,active
+every-field-once,puzzle,loop logic puzzle,US,en-US,researched,active
+chalk-sixty-six,cards,schnapsen,AT,de-DE,researched,active
+night-train-durak,cards,durak offline,US,en-US,researched,active

@@ -25,7 +25,7 @@ TIMEOUT = 300
 
 def run(cmd: list[str], cwd: Path) -> tuple[int, str]:
     try:
-        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT)
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT)
         return p.returncode, p.stdout + p.stderr
     except subprocess.TimeoutExpired as exc:
         return 124, f"timeout after {TIMEOUT}s\n{exc.stdout or ''}"
@@ -57,7 +57,7 @@ def main(argv: list[str]) -> int:
     slugs = [g.slug for g in select(args)]
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         results = list(pool.map(run_game, slugs))
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout.strip()
     lines = [f"# Godot catalog test run · {dt.date.today().isoformat()}", "",
              f"Godot `{Path(GODOT).parents[3].name}` headless, commit `{commit}` plus working tree. "
              "Every game: `--import`, then every `tests/test_*.gd`. A test passes with exit code 0 and no "
@@ -73,7 +73,7 @@ def main(argv: list[str]) -> int:
         print(f"{'PASS' if r['ok'] else 'FAIL'} {r['slug']} " +
               " ".join(f"{n}={rc}" for n, rc, _ in r["rows"] if rc != 0), flush=True)
     report.parent.mkdir(parents=True, exist_ok=True)
-    report.write_text("\n".join(lines) + "\n")
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{passed}/{total} test files pass; report {report}")
     return 0 if all(r["ok"] for r in results) else 1
 

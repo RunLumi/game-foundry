@@ -923,12 +923,12 @@
    "text": "免费的大字体英文找单词游戏，完全离线可玩，无广告，不计时，无需账号。"
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "填词游戏"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
-   "text": "免费的英文填词游戏，完全离线可玩，无广告，不计时，无需账号。"
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
+   "text": "免费的填词游戏，完全离线可玩，无广告，不计时，无需账号。"
   },
   "game.codeword-press.type": {
    "en": "Codeword",
@@ -1087,8 +1087,8 @@
    "text": "滑块拼图"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "免费离线的单人滑块拼图。"
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "一款免费的数字华容道（15 拼图），完全离线可玩，没有广告、没有计时，也无需账号。"
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1207,8 +1207,8 @@
    "text": "行走绘画游戏"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "离线行走绘画游戏，每只脚落地时点按Step，每一步都会在水墨风景上留下一道笔触。"
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "一款离线游戏：缓慢而均匀的步子，让一幅水墨画渐渐显现。"
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1329,6 +1329,71 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "骰子游戏“关盒子”（Shut the Box）的免费离线版本。"
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "锄大地（大老二）"
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "一人对三名电脑玩家的锄大地（大老二），免费，可离线玩。"
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "克朗棋"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "免费的离线克朗棋游戏。"
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "星系（Tentai Show）逻辑谜题"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "名为星系、螺旋星系或 Tentai Show 的逻辑谜题的免费离线版本。"
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Heyawake 逻辑谜题"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "逻辑谜题 Heyawake 的免费离线版本。"
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Country Road 环路谜题"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "采用 Country Road 规则的离线环路逻辑谜题。"
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "关灯解谜游戏"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "一款免费、可离线游玩的关灯解谜游戏,在房屋的正面进行。"
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "一款免费、可离线游玩的 Schnapsen,由一人对战一名电脑玩家。"
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "杜拉克"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "免费、可离线的杜拉克纸牌游戏，一个人对一到三位电脑玩家。"
   }
  }
 }

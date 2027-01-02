@@ -11,7 +11,7 @@ const MIN_PT := 44.0
 const SIZES := [Vector2i(375, 667), Vector2i(414, 896), Vector2i(430, 932),
 	Vector2i(1024, 1366), Vector2i(1366, 1024), Vector2i(844, 390)]
 const FUZZ_TAPS := 3000
-const SKIP_TEXT := ["Copy challenge", "Share"]
+const SKIP_NAMES := ["PrivacyButton", "SupportButton", "TelemetryPrivacyLink"]  # these open the browser
 var checks: int = 0
 var failures: int = 0
 
@@ -24,7 +24,7 @@ func expect(ok: bool, message: String) -> void:
 
 
 func _initialize() -> void:
-	var watchdog := create_timer(90.0)
+	var watchdog := create_timer(240.0)
 	watchdog.timeout.connect(func() -> void:
 		push_error("ui sweep watchdog")
 		quit(1))
@@ -62,10 +62,16 @@ func _run() -> void:
 
 	# U3: touch targets at phone width.
 	var small: Array[String] = []
-	for b in _visible_buttons(scene):
-		var s: Vector2 = (b as Control).size
-		if s.x + 0.5 < MIN_PT or s.y + 0.5 < MIN_PT:
-			small.append("%s \"%s\" %dx%d" % [b.get_class(), str(b.get("text")).left(20), int(s.x), int(s.y)])
+	var modes: Array = load("res://scripts/qa.gd").MODES
+	for wide in [Vector2i(375, 667), Vector2i(390, 844)]:
+		root.size = wide
+		for mode in modes:
+			scene.qa_mode(mode)
+			await _settle(3)
+			for b in _visible_buttons(scene):
+				var s: Vector2 = (b as Control).size
+				if s.x + 0.5 < MIN_PT or s.y + 0.5 < MIN_PT:
+					small.append("%s %s \"%s\" %dx%d" % [mode, b.get_class(), str(b.get("text")).left(20), int(s.x), int(s.y)])
 	expect(small.is_empty(), "buttons are at least 44x44 pt; small: %s" % ", ".join(small))
 
 	# U5: size sweep, Larger text off and on.
@@ -74,22 +80,26 @@ func _run() -> void:
 		Display.apply(scene)
 		for size in SIZES:
 			root.size = size
-			await _settle(3)
-			# Stretch "expand" scales the canvas, so compare in canvas units.
-			var width: float = scene.get_viewport().get_visible_rect().size.x
-			var out: Array[String] = []
-			for node in scene.find_children("*", "Control", true, false):
-				var c := node as Control
-				if not c.is_visible_in_tree() or c.size.x <= 0.0 or c is ScrollBar:
-					continue
-				if c.get_global_rect().end.x > width + 1.0:
-					out.append("%s %s ends at %d" % [c.get_class(), c.name, int(c.get_global_rect().end.x)])
-			var hbar := false
-			for sc in scene.find_children("*", "ScrollContainer", true, false):
-				hbar = hbar or (sc as ScrollContainer).get_h_scroll_bar().visible
-			var label := "%dx%d%s" % [size.x, size.y, " large text" if large else ""]
-			expect(out.is_empty(), "%s: nothing past the right edge; %s" % [label, ", ".join(out.slice(0, 5))])
-			expect(not hbar, "%s: no horizontal scrolling" % label)
+			for mode in modes:
+				scene.qa_mode(mode)
+				await _settle(3)
+				# Stretch "expand" scales the canvas, so compare in canvas units.
+				var width: float = scene.get_viewport().get_visible_rect().size.x
+				var out: Array[String] = []
+				for node in scene.find_children("*", "Control", true, false):
+					var c := node as Control
+					if not c.is_visible_in_tree() or c.size.x <= 0.0 or c is ScrollBar:
+						continue
+					if scene.sheet_layer.is_ancestor_of(c) and c is PanelContainer and c.get_parent() == scene.sheet_layer:
+						expect(c.get_global_rect().position.y >= -1.0, "%s %dx%d: the sheet stays below the upper edge (%d)" % [mode, size.x, size.y, int(c.get_global_rect().position.y)])
+					if c.get_global_rect().end.x > width + 1.0:
+						out.append("%s %s ends at %d" % [c.get_class(), c.name, int(c.get_global_rect().end.x)])
+				var hbar := false
+				for sc in scene.find_children("*", "ScrollContainer", true, false):
+					hbar = hbar or (sc as ScrollContainer).get_h_scroll_bar().visible
+				var label := "%s %dx%d%s" % [mode, size.x, size.y, " large text" if large else ""]
+				expect(out.is_empty(), "%s: nothing past the right edge; %s" % [label, ", ".join(out.slice(0, 5))])
+				expect(not hbar, "%s: no horizontal scrolling" % label)
 	Display.set_large_text(false)
 	Display.apply(scene)
 	root.size = Vector2i(390, 844)
@@ -101,7 +111,7 @@ func _run() -> void:
 	var taps := 0
 	while taps < FUZZ_TAPS:
 		var buttons := _visible_buttons(scene).filter(func(b: BaseButton) -> bool:
-			return not SKIP_TEXT.has(str(b.get("text"))))
+			return not SKIP_NAMES.has(str(b.name)))
 		if buttons.is_empty():
 			break
 		var b: BaseButton = buttons[rng.randi_range(0, buttons.size() - 1)]

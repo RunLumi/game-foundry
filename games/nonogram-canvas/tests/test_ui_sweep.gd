@@ -47,7 +47,7 @@ func _settle(frames: int = 4) -> void:
 
 ## Random taps may open today's board; leave no open daily board for later tests.
 func _clear_daily_board() -> void:
-	for path in ["user://daily_board.json", "user://daily_board.json.tmp"]:
+	for path in ["user://days.json", "user://days.json.tmp"]:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 

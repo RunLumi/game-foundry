@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "game_slug": "rooftop-two",
+  "stage": "draft",
+  "player_job": "Play Big Two (Big 2, Pusoy Dos) alone on a phone, offline, against three players who cannot see your cards, by rules that are spelled out, without advertisements, coins or an account.",
+  "distinctness": "Our only climbing game: combinations that beat each other until all have passed. Crazy Eights is the only other game of getting rid of cards and matches suits. Each play is a storey of a house, and a deal can be played again with a neighbour's cards. Court cards are our own. Risk: shared menu, saving and language code, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "big two card game offline",
+      "secondary_queries": [
+        "big 2",
+        "pusoy dos offline"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US, PH) and Apple public customer review feed (US, CA, AU, GB, PH, SG, HK), up to two pages per app and country",
+        "observed_on": "2027-01-01",
+        "metric": "'big two' (US): all ten first results under 1,000 US ratings, the most 724; 'pusoy dos' (US): eight of ten. No search volume, no download figure",
+        "value": null,
+        "coverage": "US and Philippine App Store, English. API result order approximates store search. Nothing installed or played; Google Play not observed",
+        "competitor_audit": "Seven rivals, 125 reviews read by a script, 66 with 1 to 3 stars, 57 of them one old app's; 16 or fewer of each read by the agent. Repeated: deals that feel rigged, advertisements (also over the opponents' card counts), flush ranking unlike at home, weak computer players, no end to a game.",
+        "gap": "Hypothesis, untested: all cards open after a hand and the same deal with a neighbour's cards; the round as a house; rules drawn and tested; card counts always in sight; a match that ends. Behind: ratings, play against people, more house rules, iPad, any player evidence."
+      },
+      "metadata_file": "games/rooftop-two/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Two sets of house rules, drawn in the help; who passes may be out for the round",
+      "build_evidence": "scripts/combo.gd; scripts/deal.gd; scripts/help_sheet.gd",
+      "test_evidence": "tests/test_combo.gd; tests/test_deal.gd passing(); tests/test_help_sheet.gd test_drawings()"
+    },
+    {
+      "claim": "Every play is a storey with its player's name and cards",
+      "build_evidence": "scripts/house_view.gd",
+      "test_evidence": "tests/test_fit.gd; captures"
+    },
+    {
+      "claim": "All cards are laid open after a hand; the same deal can be played again with a neighbour's cards",
+      "build_evidence": "scripts/hand_sheet.gd; scripts/main.gd take_chair()",
+      "test_evidence": "tests/test_deal.gd chairs(); tests/test_flow.gd other_cards()"
+    },
+    {
+      "claim": "The others cannot see your cards",
+      "build_evidence": "scripts/brain.gd look()",
+      "test_evidence": "tests/test_brain.gd blind()"
+    },
+    {
+      "claim": "The score sheet counts twos and aces dealt to you and to the others",
+      "build_evidence": "scripts/save.gd logged(); scripts/hand_sheet.gd",
+      "test_evidence": "tests/test_flow.gd"
+    },
+    {
+      "claim": "One button lifts everything you can play, one after another",
+      "build_evidence": "scripts/main.gd on_ways()",
+      "test_evidence": "tests/test_flow.gd hands_on()"
+    },
+    {
+      "claim": "The hint tries your plays in many possible deals, lifts a good one and says why",
+      "build_evidence": "scripts/main.gd on_hint(); scripts/words.gd reason()",
+      "test_evidence": "tests/test_words.gd; tests/test_flow.gd first_hand()"
+    },
+    {
+      "claim": "The last move can be taken back",
+      "build_evidence": "scripts/main.gd on_back()",
+      "test_evidence": "tests/test_flow.gd hands_on()"
+    },
+    {
+      "claim": "Large cards, twelve court cards, two colors or four",
+      "build_evidence": "scripts/cards.gd",
+      "test_evidence": "tests/test_cards.gd; captures"
+    },
+    {
+      "claim": "Matches to 15, 30 or 60 points; three strengths",
+      "build_evidence": "scripts/save.gd; scripts/brain.gd",
+      "test_evidence": "tests/test_menu_links.gd test_choices(); tests/test_flow.gd counting()"
+    },
+    {
+      "claim": "Saved after every move",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_flow.gd; tests/test_save.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-01",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

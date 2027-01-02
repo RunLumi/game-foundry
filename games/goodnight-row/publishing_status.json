@@ -1,0 +1,35 @@
+{
+  "product": "Goodnight Row: Lights Out",
+  "type": "game",
+  "bundle_id": "com.streamentry.goodnightrow",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "9767c84854e8f3f63b9f4274296a314cc59a0db7",
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T13:02:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "6855176633",
+      "reason_code": null,
+      "reason": "Submission 3a469b0f-b6c7-4056-9934-8538d4c608e9 sent on 2027-01-02 at 00:50 (UTC+7), read back WAITING_FOR_REVIEW with build 1, both banners and automatic release. Not approved. CI 8 of 8 on the commit of the build. The earlier gate (not shown to be better than the strongest rival) was answered by building the street: none of nine US rival listings shows anything like it; whether players prefer it is not known. Not checked: any phone, tablet or simulator, rubric scores, players, native review of 35 languages, rivals in play. 58 % of its own script lines equal our three newest games, so a 4.3(a) rejection is possible.",
+      "next_action": "Read Apple's answer. After a 4.3(a) rejection stop and tell the owner.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T13:02:00+07:00"
+    },
+    "google_play": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "4973638634739072516",
+      "reason_code": null,
+      "reason": "First release 1.0.0 (1) sent for review on 2027-01-02 at 13:01 (UTC+7), 57 changes; Play Console reads 'Your changes are now in review'. Not approved. The Android bundle is from c4241a973b50e549a22367277075f4b3d2da14bd (PR 842, CI 8 of 8), SHA-256 aea5535dd68a90f1d621ecce3d114cdfa787a38968a8671774076cee6ff16bc9; the iOS build stays the one from the commit above. 45 listings read back equal to the repository. Not checked: a real phone, TalkBack, players, native review of 35 languages.",
+      "next_action": "Read Google's answer. Managed publishing is off, so an approval puts it live.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T13:02:00+07:00"
+    }
+  }
+}

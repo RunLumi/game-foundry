@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "game_slug": "chalk-sixty-six",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior. Revised 2027-01-02 after the independent review: the fingerprint of the pack, the literal rule for an uncalled 66, the trump mark and the count on the pack.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Chalk Sixty-Six: Schnapsen",
+  "subtitle": "66 card game, no ads, offline",
+  "promotional_text": "Schnapsen against Poldi, Resi or Franz, scored in chalk. A fingerprint of the pack before the first card; after each hand, open the pack and check all twenty cards.",
+  "description": "Schnapsen, the Austrian game of Sixty-Six, for one person against the computer. Twenty cards, a wooden table, and the score in chalk on a slate, the way a tavern keeps it.\n\nThe sealed pack. Before the first card of a hand is dealt, the pack is shuffled once. Its order is not touched again. Before the first card you are shown a fingerprint of the shuffled pack: eight characters. When the hand is over you can open the pack: all twenty cards in the order they lay, numbered 1 to 20, and where each one went. Your five, their five, the card turned up, and the talon with who drew which card. The fingerprint and the hand's shuffle number stand underneath, and the fingerprint can be checked against the opened pack: the \"?\" card says how both are worked out.\n\nThe tally. From the day you install the game it counts what each side was dealt in its first five cards: hands, the ace of trumps, king and queen of a suit, king and queen of trumps, and the average card points. You and the computer, side by side. These are counts, nothing more.\n\nNobody looks at your cards. The computer player is given only what a person in its seat would know: its own hand, the card turned up, the cards played and what you have shown.\n\nThe game. Ace 11, ten 10, king 4, queen 3, jack 2. King and queen of one suit count 20, in trumps 40. Swap the jack of trumps for the card turned up. Close the talon by dragging the trump card onto the pack. The first to 66 wins the hand and takes 1, 2 or 3 off the 7 on the slate. Whoever reaches 0 wins the Bummerl. The loser gets a chalk dot, two for a Schneider.\n\nThree computer players, by name. Poldi is easy-going, Resi is steady, Franz is sharp. Once the talon is used up, Franz works out the rest of the hand exactly.\n\n\"Count my points for me\" is on at first. Switch it off and you call 66 yourself. A wrong call loses the hand, and a 66 nobody calls counts for nothing: the last trick then wins 1 game point.\n\nHelp when you want it. The candle marks a move on the table. Its reason, in one sentence, is on the \"?\" card, next to the rules in three steps and the rules that decide a hand. The trump suit stays in view for the whole hand, and the pack shows how many cards are left.\n\nMade to be read. Large corner indices, court cards drawn for this game, four-colour suits, larger text, high contrast and reduced motion.\n\nFree. No ads, no purchases, no coins, no account. Plays offline. Your hand is saved after every move, on your device. Menus and help are in 36 languages.\n\nThe game sends anonymous usage statistics to our own server. You can switch this off in Settings.\n\nNot in the game: playing against other people, online or on one phone. German-suited cards. The four-player game. Reminders.",
+  "keywords": "66,sechsundsechzig,bummerl,marriage,trump,talon,cards,no wifi,solo,tavern,austrian,classic,slate",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/chalk-sixty-six/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_CARD",
+  "review_items": {
+   "purpose": "Chalk Sixty-Six is an original offline version of the traditional public-domain card game Schnapsen (Sixty-Six), for one person against one computer player. Nothing is staked or won: there is no betting, no currency, no prize and nothing to buy. No ads and no sign-in. Schnapsen is the card game's name; the game shows no alcohol.",
+   "setup": "no account, login, sample file or configuration. The first launch deals a hand with a three-line coach: tap a card to lift it, tap it again to play it. The slate button (top left) opens the score, the house rules, the opened pack of the last hand, the tally and the settings.",
+   "material": "cards, court figures, table, slate and icon are drawn by our own code and scripts; the short interface sounds are CC0 and the fonts (Caveat, Source Sans 3) are SIL OFL. No real money, wagering or prizes."
+  }
+ },
+ "google_play": {
+  "title": "Chalk Sixty-Six: Schnapsen",
+  "short_description": "Schnapsen with a sealed pack you can open after each hand. No ads. Offline.",
+  "full_description": "Schnapsen, the Austrian game of Sixty-Six, for one person against the computer. Twenty cards, a wooden table, and the score in chalk on a slate, the way a tavern keeps it.\n\nThe sealed pack. Before the first card of a hand is dealt, the pack is shuffled once. Its order is not touched again. Before the first card you are shown a fingerprint of the shuffled pack: eight characters. When the hand is over you can open the pack: all twenty cards in the order they lay, numbered 1 to 20, and where each one went. Your five, their five, the card turned up, and the talon with who drew which card. The fingerprint and the hand's shuffle number stand underneath, and the fingerprint can be checked against the opened pack: the \"?\" card says how both are worked out.\n\nThe tally. From the day you install the game it counts what each side was dealt in its first five cards: hands, the ace of trumps, king and queen of a suit, king and queen of trumps, and the average card points. You and the computer, side by side. These are counts, nothing more.\n\nNobody looks at your cards. The computer player is given only what a person in its seat would know: its own hand, the card turned up, the cards played and what you have shown.\n\nThe game. Ace 11, ten 10, king 4, queen 3, jack 2. King and queen of one suit count 20, in trumps 40. Swap the jack of trumps for the card turned up. Close the talon by dragging the trump card onto the pack. The first to 66 wins the hand and takes 1, 2 or 3 off the 7 on the slate. Whoever reaches 0 wins the Bummerl. The loser gets a chalk dot, two for a Schneider.\n\nThree computer players, by name. Poldi is easy-going, Resi is steady, Franz is sharp. Once the talon is used up, Franz works out the rest of the hand exactly.\n\n\"Count my points for me\" is on at first. Switch it off and you call 66 yourself. A wrong call loses the hand, and a 66 nobody calls counts for nothing: the last trick then wins 1 game point.\n\nHelp when you want it. The candle marks a move on the table. Its reason, in one sentence, is on the \"?\" card, next to the rules in three steps and the rules that decide a hand. The trump suit stays in view for the whole hand, and the pack shows how many cards are left.\n\nMade to be read. Large corner indices, court cards drawn for this game, four-colour suits, larger text, high contrast and reduced motion.\n\nFree. No ads, no purchases, no coins, no account. Plays offline. Your hand is saved after every move, on your device. Menus and help are in 36 languages.\n\nThe game sends anonymous usage statistics to our own server. You can switch this off in Settings.\n\nNot in the game: playing against other people, online or on one phone. German-suited cards. The four-player game. Reminders.",
+  "support_url": "https://runlumi.app/games/chalk-sixty-six/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.chalksixtysix",
+  "package_id": "com.streamentry.chalksixtysix",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (card game without betting, currency or prizes; no simulated gambling: nothing is staked or won)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Card (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'schnapsen' (Austria, German) and 'sixty six card game' (US); rival listings and public reviews on the Austrian App Store read 2027-01-02; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

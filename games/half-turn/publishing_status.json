@@ -1,0 +1,35 @@
+{
+  "product": "Half Turn: Galaxies Puzzle",
+  "type": "game",
+  "bundle_id": "com.streamentry.halfturn",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": "665dcceb65b53806992de24878a4db0023e6f840",
+  "stage": "submitted",
+  "demand_validated": false,
+  "updated_at": "2027-01-01T23:58:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "6855162114",
+      "reason_code": null,
+      "reason": "Submission 0992de06-3064-4990-98c1-55751c099702 sent on 2027-01-01 at 23:57 (UTC+7), read back WAITING_FOR_REVIEW with both banners. Automatic release. Not approved. Not run on a phone, tablet or simulator.",
+      "next_action": "Read Apple's answer. After a 4.3(a) rejection stop and tell the owner.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-01T23:58:00+07:00"
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "Not tried. New-app slots are shared by all products, and dozens of older finished ones still wait for a record (76 without one at 13:44). Google accepted five new apps on 2027-01-01 at about 17:44 and refused none. The signed bundle is ready.",
+      "next_action": "Create the app after the older waiting games, then listing, content forms, bundle and first release.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

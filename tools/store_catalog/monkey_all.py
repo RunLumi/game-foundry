@@ -29,11 +29,11 @@ def run(slug: str, seconds: int, logs: Path) -> dict:
     log = logs / f"{slug}.log"
     try:
         p = subprocess.run([GODOT, "--headless", "--script", str(script), "--", str(seconds), "7"],
-                           cwd=game, capture_output=True, text=True, timeout=seconds + 300)
+                           cwd=game, capture_output=True, text=True, encoding="utf-8", timeout=seconds + 300)
         text, rc = p.stdout + p.stderr, p.returncode
     except subprocess.TimeoutExpired as exc:
         text, rc = f"timeout\n{exc.stdout or ''}", 124
-    log.write_text(text)
+    log.write_text(text, encoding="utf-8")
     m = MONKEY.search(text)
     errors = len(BAD.findall(text))
     ok = rc == 0 and m is not None and errors == 0
@@ -69,7 +69,7 @@ def main(argv: list[str]) -> int:
         lines.append(f"| {r['slug']} | {r['actions']:,} | {r['reloads']} | {r['seconds']} | {r['errors']} | {r['rc']} |")
         print(f"{'PASS' if r['ok'] else 'FAIL'} {r['slug']} actions={r['actions']} errors={r['errors']} rc={r['rc']}", flush=True)
     report = ROOT / "docs" / "qa" / f"monkey-{today}.md"
-    report.write_text("\n".join(lines) + "\n")
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{good}/{len(results)} pass; report {report}")
     return 0 if good == len(results) else 1
 

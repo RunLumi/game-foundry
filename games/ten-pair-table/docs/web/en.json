@@ -4,7 +4,7 @@
   "game_type": "Number match",
   "also_called": [],
   "seo_title": "Number Match Offline, No Ads | Ten Pair",
-  "meta_description": "Ten Pair is a free, offline number match puzzle: pair equal tiles or tiles that add to ten. Solver-checked boards and hints that explain. No ads, no timer.",
+  "meta_description": "Ten Pair is a free, offline number match puzzle: pair equal tiles or tiles that add to ten. Hints lead to a win and a way back when stuck. No ads, no timer.",
   "answer": "Ten Pair is a free number match puzzle that plays fully offline, with no ads, no timer and no account. Two tiles clear when their digits are equal or add up to ten, and they must be able to see each other along a row, a column or a diagonal. When no pair is left, Add rows copies the remaining tiles onto the board. Every numbered board is checked by a solver before it is kept.",
   "how_to_play": [
     "The board starts with three rows of eight tiles, and each tile shows a digit from 1 to 9.",
@@ -20,14 +20,19 @@
     },
     {
       "heading": "What does Hint show?",
-      "text": "Hint shows a pair and says why it works. The question mark button opens the rules in three steps, a key to every mark on the board, and a Why? sentence for the last hint you used."
+      "text": "Hint shows the next move of a way to clear the board and draws the line between the two tiles. If the game finds no way on from where you are, one button takes you back to the last place that has one. The question mark button opens the rules in four steps and a key to every mark."
+    },
+    {
+      "heading": "What is the board of the day?",
+      "text": "One extra board each day, the same for everyone. Your numbered board waits where you left it. There is no streak to lose: a calm row shows the week, and a missed day costs nothing."
     }
   ],
   "tips": [
     "The pairs that add to ten are 1 with 9, 2 with 8, 3 with 7, 4 with 6, and 5 with 5. Look for those before matching equal digits.",
     "Cleared tiles are see-through, so clearing one tile can open a new pair between the tiles on either side of it. Clear the tiles that block a view first.",
     "Use Undo when a clear leaves you stuck. It steps back one move, so you can try the other pair.",
-    "If you are stuck, press Hint to see a pair and its reason, then decide for yourself whether to add rows."
+    "If you are stuck, press Hint for the next move of a way to clear the board, or go back to the last place where it could still be cleared.",
+    "If a pair is refused, look at the tile the game marks: it is the one in the way."
   ],
   "faq": [
     {
@@ -53,7 +58,7 @@
       "file": "games/ten-pair-table/scripts/rules.gd"
     },
     {
-      "claim": "Hint and Why? with the question mark help sheet in three steps and a key to marks",
+      "claim": "question mark help sheet in four steps and a key to marks",
       "file": "games/ten-pair-table/scripts/sheets.gd"
     },
     {
@@ -62,6 +67,10 @@
     },
     {
       "claim": "solver-checked boards, unlimited undo, no ads, offline, saved board",
+      "file": "games/ten-pair-table/docs/store/en-US.json"
+    },
+    {
+      "claim": "hints follow a way to clear the board, the way back, lines between tiles, the tile in the way, board of the day without a streak",
       "file": "games/ten-pair-table/docs/store/en-US.json"
     }
   ]

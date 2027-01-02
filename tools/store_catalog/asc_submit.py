@@ -67,7 +67,7 @@ def main(argv: list[str]) -> int:
     argv = [a for a in argv if a != "--cancel"]
     if not argv:
         raise SystemExit(__doc__)
-    apps = json.loads(Path(argv[0]).read_text())
+    apps = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     failed = 0
     for game in select(argv[1:]):
         if cancel:

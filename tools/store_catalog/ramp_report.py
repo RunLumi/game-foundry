@@ -26,7 +26,7 @@ GODOT = os.environ.get("GODOT", "/Volumes/SSD/godot-4.7.2/Godot.app/Contents/Mac
 
 def run(slug: str, test: str) -> str:
     p = subprocess.run([GODOT, "--headless", "--path", ".", "--script", f"res://tests/{test}"],
-                       cwd=ROOT / "games" / slug, capture_output=True, text=True, timeout=1800)
+                       cwd=ROOT / "games" / slug, capture_output=True, text=True, encoding="utf-8", timeout=1800)
     return p.stdout + p.stderr
 
 
@@ -114,7 +114,7 @@ def main(argv: list[str]) -> int:
              "their first new idea on board 2 or 3.**", "",
              "| Game | Boards | Spikes | Worst ratio to next five | L4 | First new idea (board) | H4 |",
              "|---|---|---|---|---|---|---|", *rows]
-    (ROOT / "docs" / "qa" / f"level-ramp-{today}.md").write_text("\n".join(lines) + "\n")
+    (ROOT / "docs" / "qa" / f"level-ramp-{today}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return 0 if l4 == h4 == len(results) else 1
 
 

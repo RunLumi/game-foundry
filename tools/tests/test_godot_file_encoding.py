@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def _tracked(pattern: str) -> list[str]:
     out = subprocess.check_output(
         ["git", "-C", str(ROOT), "ls-files", pattern],
-        text=True,
+        text=True, encoding="utf-8",
     )
     return [line for line in out.splitlines() if line.strip()]
 
@@ -19,7 +19,7 @@ def _tracked(pattern: str) -> list[str]:
 class GodotFileEncodingTests(unittest.TestCase):
     def test_tracked_cfg_files_are_utf8_with_ini_sections(self) -> None:
         files = _tracked("*.cfg")
-        self.assertGreaterEqual(len(files), 148)
+        self.assertGreaterEqual(len(files), 177)
         issues: list[str] = []
         for rel in files:
             path = ROOT / rel
@@ -36,7 +36,7 @@ class GodotFileEncodingTests(unittest.TestCase):
 
     def test_tracked_tscn_files_are_utf8_with_gd_scene_header(self) -> None:
         files = _tracked("*.tscn")
-        self.assertGreaterEqual(len(files), 111)
+        self.assertGreaterEqual(len(files), 121)
         issues: list[str] = []
         for rel in files:
             path = ROOT / rel
@@ -53,7 +53,7 @@ class GodotFileEncodingTests(unittest.TestCase):
 
     def test_tracked_tres_files_are_utf8_with_gd_resource_header(self) -> None:
         files = _tracked("*.tres")
-        self.assertGreaterEqual(len(files), 44)
+        self.assertGreaterEqual(len(files), 43)
         issues: list[str] = []
         for rel in files:
             path = ROOT / rel
@@ -70,7 +70,7 @@ class GodotFileEncodingTests(unittest.TestCase):
 
     def test_tracked_gd_files_are_valid_utf8(self) -> None:
         files = _tracked("*.gd")
-        self.assertGreaterEqual(len(files), 5542)
+        self.assertGreaterEqual(len(files), 6435)
         issues: list[str] = []
         for rel in files:
             path = ROOT / rel

@@ -41,3 +41,15 @@ These are proposed internal thresholds. Before each trial, record the sample flo
 | Contribution | Net proceeds exceed acquisition, content, infrastructure, support and maintenance costs, including founder time at replacement cost. | Reduce upkeep or revisit pricing before adding titles. |
 
 The daily download threshold guides portfolio reviews. It cannot establish that the separate 60-day launch goal was met. Review both alongside player preference and costs before expanding. The long-term catalog target is a planning estimate. Keep paid campaigns, live monetization and store submissions subject to [existing approvals](AGENTS.md).
+
+## Older adults and free access
+
+Test one existing game within the current three-experiment limit. The January 2027 screenshot lists estimated revenue for selected winners. It tells us neither who pays nor what it costs to serve them. Recruit by playing habit and invite adults aged 60+ directly. Do not infer age from device data or collect birth dates.
+
+Start with an existing solitaire or dominoes title. Ask regular players to start a hand, put the phone away halfway through, resume and play another hand. Compare with their usual game. Test “large print” against “offline” in separate outreach only after verifying each claim. If reading cards is the problem, improve the existing table before considering another title.
+
+Use plain labels, large text, 48-point or 48-dp controls, high contrast and status cues beyond colour. Check the smallest supported phone with enlarged text and a screen reader. Watch for mis-taps, clipped labels and confusion about payment. Keep accessibility available to everyone.
+
+**Seven-day pilot.** Invite ten people who already play the genre. Record the source of each invitation, unaided completions, errors and voluntary returns. Ask what they used instead. Continue the experiment if at least eight finish unaided and three return within seven days. These are proposed screening thresholds. With an incomplete cohort, report counts and wait. If a complete cohort misses, fix the main obstacle once and retest before pausing investment. A return shows use. Only actual purchases establish willingness to pay.
+
+**One listing per product.** Offer a complete repeatable offline mode with save, resume and replay. If paid content is approved later, reserve extra packs or variants for it. Never charge for legibility, undo or access to a saved game. Avoid duplicate Lite listings. For an upfront price, confirm the storefront and prior buyers’ rights before any change. Verify purchase restoration, offline access, lapsed access and rollback without losing data. Keep price changes separate from code changes. A zero download price alone does not prove the free path works.

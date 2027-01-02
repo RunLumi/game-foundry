@@ -947,11 +947,11 @@
    "text": "Tamamen çevrimdışı oynanan, büyük harfli, ücretsiz bir İngilizce kelime avı; reklam, süre ve hesap yok."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "Kelime yerleştirme bulmacası"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "Tamamen çevrimdışı oynanan ücretsiz bir kelime yerleştirme bulmacası; reklam, süre ve hesap yok."
   },
   "game.codeword-press.type": {
@@ -1116,8 +1116,8 @@
    "text": "Kaydırmalı bulmaca"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "Tek oyuncu için ücretsiz, çevrimdışı bir kaydırmalı bulmaca."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "Tamamen çevrimdışı oynanan ücretsiz bir 15 bulmacası: reklam yok, süre sınırı yok, hesap yok."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1236,8 +1236,8 @@
    "text": "Yürüyerek çizim oyunu"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Her ayak yere bastığında Step düğmesine dokunduğunuz, her adımın mürekkep bir manzaraya fırça izi bıraktığı çevrimdışı bir yürüme ve çizim oyunu."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Yavaş ve düzenli adımların bir mürekkep resmini ortaya çıkardığı çevrimdışı bir oyun."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1360,6 +1360,73 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "Shut the Box zar oyununun ücretsiz, çevrimdışı bir sürümü."
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "Big Two",
+   "keep": true
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "Bir kişinin üç bilgisayar oyuncusuna karşı oynadığı, ücretsiz ve çevrimdışı bir Big Two oyunu."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "Karrom"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "Ücretsiz, çevrimdışı bir karrom oyunu."
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "Galaksiler (Tentai Show) mantık bulmacası"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "Galaksiler, Sarmal Galaksiler veya Tentai Show adıyla bilinen mantık bulmacasının ücretsiz, çevrimdışı bir sürümü."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "Heyawake mantık bulmacası"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "Heyawake adlı mantık bulmacasının ücretsiz, çevrimdışı bir sürümü."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "Country Road döngü bulmacası"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "Country Road kurallarıyla çevrimdışı bir döngü mantık bulmacası."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "Işıkları söndürme bulmacası"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "Ev cephelerinde oynanan ücretsiz, çevrimdışı bir ışıkları söndürme bulmacası."
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "Tek kişinin tek bir bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı Schnapsen oyunu."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "Durak",
+   "keep": true
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "Bir kişinin bir ila üç bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı Durak oyunu."
   }
  }
 }

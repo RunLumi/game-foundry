@@ -693,7 +693,7 @@ def main():
     sys.stderr.write("verified: every board has exactly one solution (exhaustive), "
                      "no symmetry duplicates, unique names, plan checks pass\n")
     if "--write" in sys.argv[1:]:
-        FACTORY.write_text(text)
+        FACTORY.write_text(text, encoding="utf-8")
         sys.stderr.write("wrote %s\n" % FACTORY)
     else:
         sys.stdout.write(text)

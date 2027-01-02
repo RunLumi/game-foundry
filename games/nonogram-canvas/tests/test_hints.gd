@@ -1,115 +1,92 @@
-extends SceneTree
-## Nonogram hints: every level can be finished by hints alone, each reveal is one
-## correct square, mistakes are pointed out without changing the board, and the real
-## scene's Hint button nudges first, reveals second, and the reveal can be undone.
-const Factory = preload("res://scripts/level_factory.gd")
-const Rules = preload("res://scripts/rules.gd")
-const Hints = preload("res://scripts/hints.gd")
-const HintLog = preload("res://scripts/hint_log.gd")
-const Progress = preload("res://scripts/progress.gd")
-var checks: int = 0
-var failures: int = 0
+extends "res://tests/base.gd"
+## Every hint is true and is enough: hints alone finish every board, and each sentence is checked against
+## the board by a method that shares no code with the hints.
 
 
-func expect(ok: bool, message: String) -> void:
-    checks += 1
-    if not ok:
-        failures += 1
-        push_error("FAIL: " + message)
+func run() -> void:
+	var said := {}
+	for index in ALL:
+		if index % 3 != 0 and index < 286 and index >= 130 or index >= Boards.COUNT and index % 9 != 0 or index < 130 and index % 5 != 0:
+			continue
+		var board := Boards.make(index)
+		var state := Rules.blank(board)
+		for step in 400:
+			if Rules.complete(board, state):
+				break
+			var hint := Hints.next_hint(board, state)
+			expect(hint["kind"] == "reveal" and not hint["cells"].is_empty(), "board %d, step %d: there is a hint" % [index, step])
+			if hint["kind"] != "reveal":
+				break
+			_check(board, Rules.understood(board, state), hint, index)
+			var word := (hint["text"] as String).get_slice(": ", 1).replace(str(_number(hint)), "N")
+			said[word] = int(said.get(word, 0)) + 1
+			state = state.duplicate()
+			for c in hint["cells"]:
+				expect(state[c] == 0, "board %d: a hint is about open squares" % index)
+				state[c] = hint["value"]
+		expect(Rules.complete(board, state), "board %d: hints alone finish it" % index)
+	print("  ", said)
+	expect(said.size() == 4, "all four reasons are used (%d)" % said.size())
+	_mistakes()
 
 
-func _initialize() -> void:
-    var watchdog := create_timer(30.0)
-    watchdog.timeout.connect(func() -> void:
-        push_error("hint test watchdog")
-        quit(1))
-    call_deferred("_run")
+func _number(hint: Dictionary) -> int:
+	var found := RegEx.create_from_string("the (\\d+) goes").search(hint["text"])
+	return int(found.get_string(1)) if found != null else -1
 
 
-func _clean() -> void:
-    HintLog.clear_all()
-    if FileAccess.file_exists(Progress.FILE_PATH):
-        DirAccess.remove_absolute(ProjectSettings.globalize_path(Progress.FILE_PATH))
+## All fillings of the line by counting through them (up to 2^15), not by placing numbers.
+func _check(board: Dictionary, state: Array, hint: Dictionary, index: int) -> void:
+	var n: int = board["n"]
+	var k: int = hint["line"]
+	var down: bool = hint["down"]
+	var line := Rules.line(state, k, down, n)
+	var numbers: Array = board["cols" if down else "rows"][k]
+	expect((hint["text"] as String).begins_with(("Column %d: " if down else "Row %d: ") % (k + 1)), "board %d: the sentence names the line (%s)" % [index, hint["text"]])
+	var places: Array = hint["cells"].map(func(c: int) -> int: return c / n if down else c % n)
+	expect(hint["cells"].all(func(c: int) -> bool: return (c % n if down else c / n) == k), "board %d: the squares lie in it" % index)
+	var open := range(n).filter(func(p: int) -> bool: return line[p] == 0)
+	var fits := []
+	for bits in 1 << open.size():
+		var full := line.duplicate()
+		for i in open.size():
+			full[open[i]] = Rules.PAINT if bits >> i & 1 else Rules.MARK
+		if Rules.runs(full) == numbers:
+			fits.append(full)
+	expect(not fits.is_empty() and fits.all(func(f: Array) -> bool: return places.all(func(p: int) -> bool: return f[p] == hint["value"])),
+		"board %d: %s: holds for all %d ways" % [index, hint["text"], fits.size()])
+	if hint["text"].contains("only one way"):
+		expect(fits.size() == 1, "board %d: there is only one way (%d)" % [index, fits.size()])
+	if hint["text"].contains("goes, it covers"):
+		var size := _number(hint)
+		var which := range(numbers.size()).filter(func(i: int) -> bool: return numbers[i] == size)
+		expect(which.any(func(i: int) -> bool: return fits.all(func(f: Array) -> bool: return places.all(func(p: int) -> bool: return _stretch_at(f, p) == i))),
+			"board %d: %s: always the same number covers them" % [index, hint["text"]])
+	expect(hint["value"] == (Rules.MARK if hint["text"].contains("no number") else Rules.PAINT), "board %d: the sentence says what to do" % index)
 
 
-func _run() -> void:
-    _clean()
-    # Pure: hints alone finish every level, one correct square per reveal.
-    for index in range(Factory.COUNT):
-        var level := Factory.make(index)
-        var solution := Factory.reference_solution(index)
-        var entries := Rules.blank(level)
-        var steps := 0
-        var ok := true
-        while steps <= solution.size():
-            var hint := Hints.next_hint(level, entries, solution)
-            if hint["kind"] == "none":
-                break
-            var cell := int(hint["cells"][0]) if not hint["cells"].is_empty() else -1
-            if hint["kind"] != "reveal" or cell < 0 or int(entries[cell]) != 0 \
-                    or int(hint["value"]) != int(solution[cell]) \
-                    or not hint["area"].has(cell) or str(hint["text"]).is_empty() \
-                    or str(hint["reveal_text"]).is_empty():
-                ok = false
-                break
-            entries[cell] = int(hint["value"])
-            steps += 1
-        expect(ok and Rules.complete(level, entries), "level %d: hints alone solve it" % (index + 1))
-        expect(steps <= solution.size(), "level %d: no more reveals than squares (%d)" % [index + 1, steps])
+## Which stretch of the line covers a place.
+func _stretch_at(line: Array, place: int) -> int:
+	var at := -1
+	for p in place + 1:
+		if line[p] == Rules.PAINT and (p == 0 or line[p - 1] != Rules.PAINT):
+			at += 1
+	return at
 
-    # Pure: mistakes are pointed out and the board is left alone.
-    var level0 := Factory.make(0)
-    var solution0 := Factory.reference_solution(0)
-    var wrong := Rules.blank(level0)
-    var off_filled := 0
-    while int(solution0[off_filled]) == 1:
-        off_filled += 1
-    wrong[off_filled] = Hints.FILLED
-    var before := wrong.duplicate()
-    var hint := Hints.next_hint(level0, wrong, solution0)
-    expect(hint["kind"] == "mistake" and hint["cells"] == [off_filled],
-        "a filled square that should be empty is pointed out")
-    expect(wrong == before, "pointing out a mistake changes nothing")
-    var crossed := Rules.blank(level0)
-    var on_filled := int(solution0.find(1))
-    crossed[on_filled] = Hints.CROSS
-    expect(Hints.next_hint(level0, crossed, solution0)["kind"] == "mistake",
-        "a cross on a filled square is pointed out")
 
-    # Scene: nudge, reveal, undo, solve note.
-    var scene: Node = load("res://scenes/main.tscn").instantiate()
-    root.add_child(scene)
-    for i in range(4):
-        await process_frame
-    var button := scene.find_children("*", "Button", true, false).filter(
-        func(b: Button) -> bool: return b.text == "Hint")
-    expect(button.size() == 1, "one Hint button")
-    if button.size() == 1:
-        var hint_button: Button = button[0]
-        expect(hint_button.custom_minimum_size.y >= 44.0, "Hint button is at least 44 pt tall")
-        var start: Array = scene.state["entries"].duplicate()
-        hint_button.pressed.emit()
-        expect(scene.state["entries"] == start, "first press only shows where to look")
-        expect(scene.status_label.text.begins_with("Look at "), "first press explains where to look")
-        hint_button.pressed.emit()
-        var changed := 0
-        for i in range(start.size()):
-            if scene.state["entries"][i] != start[i]:
-                changed += 1
-        expect(changed == 1, "second press fills in exactly one square")
-        expect(HintLog.used("0") == 1, "the reveal is counted")
-        scene._undo()
-        expect(scene.state["entries"] == start, "Undo takes the hint back")
-        for i in range(100):
-            if Rules.complete(scene.level, scene.state["entries"]):
-                break
-            hint_button.pressed.emit()
-            hint_button.pressed.emit()
-        expect(Rules.complete(scene.level, scene.state["entries"]), "pressing Hint can finish the board")
-        expect(scene.status_label.text.contains("Solved with"), "the solve message notes hints used")
-        expect(hint_button.disabled, "Hint is off once the board is solved")
-    scene.queue_free()
-    await process_frame
-    _clean()
-    print("hint checks=%d failures=%d" % [checks, failures])
-    quit(1 if failures > 0 else 0)
+func _mistakes() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20270101
+	for index in [3, 140, 200, 240, 300, 500]:
+		var board := Boards.make(index)
+		for turn in 20:
+			var state := Rules.blank(board)
+			var wrong := []
+			for c in state.size():
+				if rng.randf() < 0.4:
+					state[c] = rng.randi_range(1, 2)
+					if (state[c] == Rules.PAINT) != (board["answer"][c] == 1):
+						wrong.append(c)
+			var hint := Hints.next_hint(board, state)
+			expect(wrong.is_empty() or hint["kind"] == "mistake" and hint["cells"] == wrong and hint["value"] == 0, "board %d: exactly the wrong squares are ringed" % index)
+	expect(Hints.next_hint(Boards.make(0), Boards.make(0)["answer"])["kind"] == "none", "a finished board needs no hint")

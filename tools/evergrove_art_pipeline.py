@@ -260,7 +260,7 @@ def save(image: Image.Image, name: str, border: int = 0) -> None:
     if border:
         text = text.replace("spriteBorder: {x: 0, y: 0, z: 0, w: 0}",
                             f"spriteBorder: {{x: {border}, y: {border}, z: {border}, w: {border}}}")
-    meta.write_text(text)
+    meta.write_text(text, encoding="utf-8")
     print(f"{target.relative_to(ROOT)}  {image.width}x{image.height}  {image.mode}")
 
 
@@ -605,12 +605,12 @@ def main() -> None:
                     line += "."
             lines.append(line)
         mask_path = OUT.parent / "garden-map-mask.txt"
-        mask_path.write_text("\n".join(lines) + "\n")
+        mask_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         meta = mask_path.with_suffix(".txt.meta")
         if not meta.exists():
             meta.write_text("fileFormatVersion: 2\nguid: " + guid_for("garden-map-mask") +
                             "\nTextScriptImporter:\n  externalObjects: {}\n  userData: \n"
-                            "  assetBundleName: \n  assetBundleVariant: \n")
+                            "  assetBundleName: \n  assetBundleVariant: \n", encoding="utf-8")
         print(mask_path.relative_to(ROOT), "\n" + "\n".join(lines))
 
     sign = master("stream-sign")
@@ -640,7 +640,7 @@ def main() -> None:
         save(paper_tile(paper), "tile-paper", border=26)
         save(page_grain(paper), "page-grain")
         grain_meta = OUT / "page-grain.png.meta"  # tiled Image needs a full-rect mesh
-        grain_meta.write_text(grain_meta.read_text().replace("spriteMeshType: 0", "spriteMeshType: 1"))
+        grain_meta.write_text(grain_meta.read_text(encoding="utf-8").replace("spriteMeshType: 0", "spriteMeshType: 1"), encoding="utf-8")
 
     neighbors = master("neighbors")
     if neighbors:

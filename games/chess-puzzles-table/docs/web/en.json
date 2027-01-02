@@ -48,6 +48,10 @@
     {
       "q": "Can I play a full game of chess?",
       "a": "No. It has puzzles and endings only, and it does not teach how the pieces move."
+    },
+    {
+      "q": "Is the iPhone version the same?",
+      "a": "Not yet. The Android version has all 100 puzzles. The iPhone version is older: it has the 60 mates and forks, without the king and pawn endings and without Show me."
     }
   ],
   "sources": [

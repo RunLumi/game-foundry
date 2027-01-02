@@ -923,11 +923,11 @@
    "text": "광고, 타이머, 계정 없이 완전히 오프라인으로 즐기는 무료 큰 글씨 영어 단어 찾기입니다."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "채우기 크로스워드"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "광고, 타이머, 계정 없이 완전히 오프라인으로 즐기는 무료 채우기 크로스워드입니다."
   },
   "game.codeword-press.type": {
@@ -1087,8 +1087,8 @@
    "text": "슬라이딩 퍼즐"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "혼자 즐기는 무료 오프라인 슬라이딩 퍼즐입니다."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "완전히 오프라인으로 즐기는 무료 15 퍼즐입니다. 광고도, 시간제한도, 계정도 없습니다."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1207,8 +1207,8 @@
    "text": "걸으며 그리는 게임"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "발이 땅에 닿을 때마다 Step을 누르면 걸음마다 수묵 풍경에 붓 자국이 남는 오프라인 걷기 그림 게임입니다."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "느리고 고른 걸음으로 수묵화 한 점을 조금씩 드러내는 오프라인 게임입니다."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1329,6 +1329,71 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "주사위 게임 Shut the Box의 무료 오프라인 버전입니다."
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "빅 투(Big Two)"
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "한 사람이 컴퓨터 세 명과 겨루는 무료 오프라인 빅 투 게임입니다."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "캐롬"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "무료 오프라인 캐롬 게임입니다."
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "갤럭시(텐타이 쇼) 논리 퍼즐"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "갤럭시, 스파이럴 갤럭시 또는 텐타이 쇼라고 불리는 논리 퍼즐의 무료 오프라인 버전입니다."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "헤야와케 논리 퍼즐"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "헤야와케라는 논리 퍼즐의 무료 오프라인 버전입니다."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "컨트리 로드 루프 퍼즐"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "컨트리 로드 규칙을 따르는 오프라인 루프 논리 퍼즐입니다."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "라이츠 아웃 퍼즐"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "집 정면에서 즐기는 무료 오프라인 라이츠 아웃 퍼즐입니다."
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "한 사람이 컴퓨터 플레이어 한 명과 겨루는 무료 오프라인 Schnapsen 게임입니다."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "두라크"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "혼자서 컴퓨터 플레이어 1~3명과 겨루는 무료 오프라인 두라크 게임입니다."
   }
  }
 }

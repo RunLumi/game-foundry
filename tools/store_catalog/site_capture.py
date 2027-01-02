@@ -36,7 +36,7 @@ def capture(slug: str, mode: str, out: Path) -> bool:
                    "--script", str(ROOT / "tools" / "qa_shot.gd"), "--", str(out), mode,
                    str(HEIGHT), str(WIDTH), str(SCALE)]
         result = subprocess.run(command, env={**os.environ, "HOME": home}, capture_output=True,
-                                text=True, timeout=180)
+                                text=True, encoding="utf-8", timeout=180)
     if not out.is_file():
         print(f"{slug} {mode}: no capture (exit {result.returncode})\n{result.stderr[-600:]}")
         return False

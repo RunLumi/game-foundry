@@ -71,7 +71,7 @@ def main() -> int:
              f"**{good}/{len(rows)} games show the playable board within {LIMIT_S:.0f} s.** No game has a sign-up, "
              "consent screen or intro: the first screen is the board, and the first tap is a move.", "",
              "| Game | Seconds to playable board | Within 10 s |", "|---|---|---|", *rows]
-    (ROOT / "docs" / "qa" / f"launch-times-{today}.md").write_text("\n".join(lines) + "\n")
+    (ROOT / "docs" / "qa" / f"launch-times-{today}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return 0 if good == len(rows) else 1
 
 

@@ -75,7 +75,7 @@ class WebPlaytestTests(unittest.TestCase):
 
     def test_wrong_html_name_reference_is_detected(self) -> None:
         (self.directory / "SHA256SUMS.txt").unlink()
-        (self.directory / "index.html").write_text("<h1>Oops</h1>")
+        (self.directory / "index.html").write_text("<h1>Oops</h1>", encoding="utf-8")
         with self.assertRaisesRegex(helper.BundleError, "index.js"):
             helper.check_bundle(self.directory)
 

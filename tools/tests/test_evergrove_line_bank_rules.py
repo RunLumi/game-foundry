@@ -240,7 +240,7 @@ class ShippedBankTests(unittest.TestCase):
     def test_real_en_json_passes_complete(self) -> None:
         result = subprocess.run(
             [sys.executable, str(SCRIPT), "--complete"],
-            cwd=ROOT, capture_output=True, text=True, check=False,
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=False,
         )
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
         self.assertIn("0 problems", result.stdout)

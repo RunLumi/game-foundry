@@ -1,8 +1,8 @@
 {
  "lang": "en",
  "status": "source",
- "subtitle": "Tents and Trees puzzle",
- "keywords": "tents trees,logic puzzle,grid,forest,number puzzle,offline",
- "short_description": "Place tents, match row totals, and avoid touching.",
- "description": "Place exactly one tent next to each tree, satisfy every row and column total, and keep tents from touching, diagonally included. Solve 110 original, uniquely solvable 5×5 and 6×6 boards. Mark grass, undo, restart, and keep your progress on this device. There is no timer or score penalty."
+ "subtitle": "Logic puzzles without a timer",
+ "keywords": "tent,tree,campsite,grid,forest,number,offline,camping,rows,columns,pencil",
+ "short_description": "Tents and Trees puzzle: place tents, match the totals, and avoid touching.",
+ "description": "The Tents and Trees logic puzzle: place exactly one tent next to each tree, satisfy every row and column total, and keep tents from touching, diagonally included. Solve 110 original, uniquely solvable 5×5, 6×6 and 7×7 boards. Mark grass, undo, restart, and keep your progress on this device. There is no timer or score penalty. Sends anonymous usage statistics, which you can turn off in Settings."
 }

@@ -13,10 +13,10 @@ class JsonSyntaxTests(unittest.TestCase):
     def test_all_tracked_json_files_parse(self) -> None:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "*.json"],
-            text=True,
+            text=True, encoding="utf-8",
         )
         files = [line for line in out.splitlines() if line.strip()]
-        self.assertGreaterEqual(len(files), 8434)
+        self.assertGreaterEqual(len(files), 9896)
         invalid: list[str] = []
         for rel in files:
             path = ROOT / rel

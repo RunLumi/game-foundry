@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "game_slug": "rooftop-two",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Big 2 Offline: Rooftop Two",
+  "subtitle": "Pusoy Dos cards, no ads",
+  "promotional_text": "Go higher or pass. Each play builds another storey, and the same deal can be played again with a neighbor's cards. Against Mei, Bo and Rosa, offline.",
+  "description": "Each play builds another storey. Go higher, or let your neighbors win the roof.\n\nRooftop Two is Big Two for one person: the climbing card game also known as Big 2, Deuces, Pusoy Dos, Dai Di or Da Lao Er, played on a Hong Kong rooftop against Mei, Bo and Rosa.\n\nHow it goes. Everybody gets thirteen cards. Play a single card, a pair, three of a kind or five cards that belong together. The next player needs as many cards, but higher ones, or passes. Three is the lowest, two the highest. The first without cards wins the hand.\n\nThe table is a house. Every play becomes a storey with its player's name and cards, so you always see what has to be beaten, who played it and what came before. When nobody goes higher, a flag goes up on the roof.\n\nTwo sets of house rules, spelled out. Hong Kong or Manila (Pusoy Dos): the order of the suits, which flush wins and which straight is highest are drawn in the help. You can also choose whether a player who passes is out for the round.\n\nWas it the cards or the play? After a hand, all cards are laid open. Then play the same deal again with the cards of a neighbor and see if you do better. The score sheet counts the twos and aces dealt to you and to the others.\n\nThe others cannot see your cards. They know what you know: their own hand, what has been played and how many cards everybody holds.\n\nHelp when you want it. One button lifts plays you could make, one after another. The hint tries your best-looking plays in many possible deals, lifts a good one and says why. You can take back your last move.\n\nLarge cards in two rows, with big numbers. Twelve court cards made for this game: a bearded tea master, a lady with a parasol, a grandmother in round glasses. Two colors or four.\n\nMatches to 15, 30 or 60 points. Three strengths of players. No clock, no coins, no betting, no ads, no purchases, no account. Plays offline. Larger text, high contrast, reduced motion and a night look are built in. Menus and help are in 36 languages.\n\nYour game is saved after every move, on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.\n\nPlaying against other people, online or on one phone, is not in the game.",
+  "keywords": "deuces,dai di,da lao er,capsa,banting,shedding,thirteen,hong kong,no wifi,seniors,classic,solo",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/rooftop-two/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_CARD",
+  "review_items": {
+   "purpose": "Rooftop Two is an original offline version of the traditional public-domain card game Big Two (Pusoy Dos), for one person against three computer players. Every play of a round is drawn as a storey of a house, with the player's name and cards. After a hand the same deal can be played again with another player's cards. Points are only counted: there is no betting, no currency, no prize and nothing to buy. No ads and no sign-in.",
+   "setup": "no account, login, sample file or configuration. The first launch begins a hand: tap the lamp button for a hint, then tap Play. The button with three cards lifts, one after another, everything that can be played.",
+   "material": "the twelve court figures, the icon and the store banners were made for this app with image generation and chosen by us; cards, pips, the house and the skyline are drawn by our code; the short interface sounds are CC0 and the fonts are SIL OFL. No real money, wagering or prizes."
+  }
+ },
+ "google_play": {
+  "title": "Big 2 Offline: Rooftop Two",
+  "short_description": "Big Two against three who never see your cards. Hints, no ads. Plays offline.",
+  "full_description": "Each play builds another storey. Go higher, or let your neighbors win the roof.\n\nRooftop Two is Big Two for one person: the climbing card game also known as Big 2, Deuces, Pusoy Dos, Dai Di or Da Lao Er, played on a Hong Kong rooftop against Mei, Bo and Rosa.\n\nHow it goes. Everybody gets thirteen cards. Play a single card, a pair, three of a kind or five cards that belong together. The next player needs as many cards, but higher ones, or passes. Three is the lowest, two the highest. The first without cards wins the hand.\n\nThe table is a house. Every play becomes a storey with its player's name and cards, so you always see what has to be beaten, who played it and what came before. When nobody goes higher, a flag goes up on the roof.\n\nTwo sets of house rules, spelled out. Hong Kong or Manila (Pusoy Dos): the order of the suits, which flush wins and which straight is highest are drawn in the help. You can also choose whether a player who passes is out for the round.\n\nWas it the cards or the play? After a hand, all cards are laid open. Then play the same deal again with the cards of a neighbor and see if you do better. The score sheet counts the twos and aces dealt to you and to the others.\n\nThe others cannot see your cards. They know what you know: their own hand, what has been played and how many cards everybody holds.\n\nHelp when you want it. One button lifts plays you could make, one after another. The hint tries your best-looking plays in many possible deals, lifts a good one and says why. You can take back your last move.\n\nLarge cards in two rows, with big numbers. Twelve court cards made for this game: a bearded tea master, a lady with a parasol, a grandmother in round glasses. Two colors or four.\n\nMatches to 15, 30 or 60 points. Three strengths of players. No clock, no coins, no betting, no ads, no purchases, no account. Plays offline. Larger text, high contrast, reduced motion and a night look are built in. Menus and help are in 36 languages.\n\nYour game is saved after every move, on your device, and you can copy it as text. Anonymous usage statistics can be switched off in the menu.\n\nPlaying against other people, online or on one phone, is not in the game.",
+  "support_url": "https://runlumi.app/games/rooftop-two/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.rooftoptwo",
+  "package_id": "com.streamentry.rooftoptwo",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (card game without betting, currency or prizes; no simulated gambling: nothing is staked or won)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Card (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown",
+  "apple_id": "6855036684"
+ },
+ "keyword_status": "targets 'big 2 offline', 'big two' and 'pusoy dos' (US, PH); rival listings and public reviews read 2027-01-01; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

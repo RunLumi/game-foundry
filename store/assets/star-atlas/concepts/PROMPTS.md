@@ -21,3 +21,13 @@ Wide landscape, 1536x1024. The attached picture is a layout reference: a real so
 Extra-wide cinematic landscape, about 2.4 to 1, largest size available. The attached picture is the reference: keep its style, light, materials, crown, painted board and starry indigo sky, but pull the camera back. The crown is now only 30 percent as tall as the picture, and its middle lies exactly in the middle of the picture, both ways: much calm sky above it, as much below it down to the board. The painted board is a lower strip, about 18 percent of the height. A thin gold thread runs from the crown through gold five-pointed stars on both sides, with a star at every bend. On the board only two small crowns, far apart, on squares of different colors. Nothing important near the edges.
 
 header-c came late: its crown still reaches above the safe area and the board has lost its depth, so it is not used. The header is header-b with the crown made smaller and set in the middle by `../app-store-banners/make_header.py`.
+
+# Android icon (Codex built-in image generation, 2027-01-02)
+
+Used: **icon-c**. The full prompts ask for the world above, one crown, no words, full bleed, shapes that read at 48 pixels.
+
+- **icon-a** (reference `../app-store-banners/source-search.png`): one yellow paper square in the centre with the crown on it, 46 percent as wide as the picture; coral, sky blue and lilac neighbours met by dark navy strips. Good, but gold on yellow is soft at 48 pixels.
+- **icon-b** (same reference): day and night across a diagonal, two stars on a thread. Too much for a small icon, and the crown stands across borders, which the rules do not allow.
+- **icon-c** (reference icon-a): the same picture with the centre square in sky blue and yellow at the upper left.
+
+Export with `../v1/make_icons.py`. Since 1.1.1 it is the iPhone icon too (owner, 2027-01-02); the one before is `icon-live.png`.

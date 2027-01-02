@@ -13,10 +13,10 @@ class PythonSyntaxTests(unittest.TestCase):
     def test_all_tracked_python_files_parse(self) -> None:
         out = subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "*.py"],
-            text=True,
+            text=True, encoding="utf-8",
         )
         files = [line for line in out.splitlines() if line.strip()]
-        self.assertGreaterEqual(len(files), 453)
+        self.assertGreaterEqual(len(files), 560)
         invalid: list[str] = []
         for rel in files:
             path = ROOT / rel

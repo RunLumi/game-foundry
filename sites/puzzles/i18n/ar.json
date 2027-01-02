@@ -923,11 +923,11 @@
    "text": "لعبة بحث عن الكلمات بالإنجليزية بحروف كبيرة، مجانية وتعمل دون إنترنت تمامًا، بلا إعلانات ولا مؤقّت ولا حساب."
   },
   "game.daily-fill-in.type": {
-   "en": "Fill-In Crossword",
+   "en": "Fill-In Puzzle",
    "text": "كلمات متقاطعة بالتعبئة"
   },
   "game.daily-fill-in.blurb": {
-   "en": "A free fill-in crossword that plays fully offline, with no ads, no timer and no account.",
+   "en": "A free fill-in puzzle game that plays fully offline, with no ads, no timer and no account.",
    "text": "لعبة كلمات متقاطعة بالتعبئة مجانية تعمل دون إنترنت تمامًا، بلا إعلانات ولا مؤقّت ولا حساب."
   },
   "game.codeword-press.type": {
@@ -1087,8 +1087,8 @@
    "text": "لغز القطع المنزلقة"
   },
   "game.sliding-tiles.blurb": {
-   "en": "A free, offline sliding puzzle for one player.",
-   "text": "لغز قطع منزلقة مجاني دون إنترنت للاعب واحد."
+   "en": "A free 15 puzzle that plays fully offline, with no ads, no timer and no account.",
+   "text": "لعبة 15 مجانية تعمل بالكامل دون إنترنت، بلا إعلانات ولا مؤقت ولا حساب."
   },
   "game.pipe-garden.type": {
    "en": "Pipe Puzzle",
@@ -1207,8 +1207,8 @@
    "text": "لعبة المشي والرسم"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "لعبة مشي ورسم دون إنترنت، تنقر فيها على Step مع نزول كل قدم، وترسم كل خطوة ضربة فرشاة على منظر طبيعي بالحبر."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "لعبة بلا إنترنت تكشف فيها الخطوات البطيئة المنتظمة لوحةً مرسومة بالحبر."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1329,6 +1329,70 @@
   "game.box-forecast.blurb": {
    "en": "A free, offline version of the dice game Shut the Box.",
    "text": "نسخة مجانية تعمل دون اتصال من لعبة النرد Shut the Box."
+  },
+  "game.rooftop-two.type": {
+   "en": "Big Two",
+   "text": "بيغ تو (Big Two)"
+  },
+  "game.rooftop-two.blurb": {
+   "en": "A free, offline game of Big Two for one person against three computer players.",
+   "text": "لعبة بيغ تو مجانية تعمل دون اتصال، لشخص واحد ضد ثلاثة لاعبين من الحاسوب."
+  },
+  "game.queen-and-cover.type": {
+   "en": "Carrom",
+   "text": "كيرم"
+  },
+  "game.queen-and-cover.blurb": {
+   "en": "A free, offline carrom game.",
+   "text": "لعبة كيرم مجانية تعمل دون إنترنت."
+  },
+  "game.half-turn.type": {
+   "en": "Galaxies (Tentai Show) logic puzzle",
+   "text": "لغز منطقي: المجرّات (Tentai Show)"
+  },
+  "game.half-turn.blurb": {
+   "en": "A free, offline version of the logic puzzle called Galaxies, Spiral Galaxies or Tentai Show.",
+   "text": "نسخة مجانية تعمل دون اتصال من اللغز المنطقي المعروف باسم المجرّات أو المجرّات الحلزونية أو Tentai Show."
+  },
+  "game.still-house.type": {
+   "en": "Heyawake logic puzzle",
+   "text": "لغز منطقي «هياواكي»"
+  },
+  "game.still-house.blurb": {
+   "en": "A free, offline version of the logic puzzle called Heyawake.",
+   "text": "نسخة مجانية تعمل بلا إنترنت من اللغز المنطقي المعروف باسم Heyawake."
+  },
+  "game.every-field-once.type": {
+   "en": "Country Road loop puzzle",
+   "text": "لغز الحلقة «كانتري رود»"
+  },
+  "game.every-field-once.blurb": {
+   "en": "An offline loop logic puzzle with the Country Road rules.",
+   "text": "لغز منطقي بحلقة مغلقة يعمل بلا إنترنت، بقواعد Country Road."
+  },
+  "game.goodnight-row.type": {
+   "en": "Lights out puzzle",
+   "text": "لغز إطفاء الأنوار"
+  },
+  "game.goodnight-row.blurb": {
+   "en": "A free, offline lights out puzzle on the fronts of houses.",
+   "text": "لغز مجاني لإطفاء الأنوار على واجهات البيوت، يعمل دون اتصال."
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "شنابسن (Schnapsen)"
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "لعبة شنابسن مجانية تعمل دون اتصال، لشخص واحد ضد لاعب حاسوبي واحد."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "دوراك (Durak)"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "لعبة دوراك مجانية تعمل دون اتصال، لشخص واحد ضد لاعب إلى ثلاثة لاعبين من الحاسوب."
   }
  }
 }

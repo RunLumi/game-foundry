@@ -2,29 +2,29 @@
   "schema_version": 1,
   "game_slug": "slowstep",
   "stage": "draft",
-  "player_job": "Tap Step in rhythm to paint six ink landscapes across Short, Medium or Long walks and save every finished painting to an on-device gallery, offline with no scores, ads or sensors.",
-  "distinctness": "Our only rhythm-and-ink-painting walking game (MM-009: six named landscapes, numbered seal stamps, High contrast mode and no scores or rankings); differs from our puzzle, word, board and arcade titles. Original brush art and rules; no competitor names or assets used.",
+  "player_job": "Take slow, even steps and uncover an ink painting, offline, with no score to lose.",
+  "distinctness": "Our only game of cadence: a steady beat uncovers one of 24 ink paintings; pale and blotted places stay as a record of the walk. No other game of ours uses timing as play. Own paintings, sounds and rules.",
   "stop_test": "If 28 days after the next store update is live on iOS, App Store Search impressions stay under 100 (owner-read analytics) or the app fails to reach top 50 for 'ink painting walking game' in the iTunes Search API, stop investing in this intent and revisit.",
   "intents": [
     {
       "platform": "apple",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "ink painting walking game",
+      "primary_query": "walking meditation",
       "secondary_queries": [
-        "calm step rhythm art",
-        "landscape gallery game offline",
-        "no score relaxing game"
+        "ink painting walking game",
+        "calm drawing game offline",
+        "slow walking"
       ],
       "evidence": {
-        "status": "unknown",
-        "source": "",
-        "observed_on": "",
-        "metric": "",
+        "status": "observed",
+        "source": "iTunes Search API, US, software, first 8 of up to 50 results",
+        "observed_on": "2027-01-02",
+        "metric": "ratings of the first eight results",
         "value": null,
-        "coverage": "",
-        "competitor_audit": "",
-        "gap": ""
+        "coverage": "US English; search volume unknown",
+        "competitor_audit": "Six of the first eight results have 40 ratings or fewer (Walking Meditation: Breathe 14, Outward 7, Walking Meditations 40, Pilgrim 7, Liminal 0, Mindtrek 9); two are general meditation apps with 451,332 and 143,022. Ours is not among the results (1.0.2).",
+        "gap": "By name the small ones are guided or timed meditation apps. None was installed or played, so this is read from listings only. Ours answers with something to look at: a painting that grows with each step."
       },
       "metadata_file": "games/slowstep/docs/store/en-US.json",
       "native_review": {
@@ -37,10 +37,11 @@
       "platform": "google_play",
       "market": "US",
       "locale": "en-US",
-      "primary_query": "ink painting walking game",
+      "primary_query": "walking meditation",
       "secondary_queries": [
-        "calm step rhythm art",
-        "landscape gallery game offline"
+        "ink painting walking game",
+        "calm drawing game offline",
+        "slow walking"
       ],
       "evidence": {
         "status": "unknown",

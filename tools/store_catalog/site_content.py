@@ -45,7 +45,7 @@ NUMBER = re.compile(r"\d[\d,.]*")
 
 
 def categories() -> dict:
-    return json.loads((DATA / "categories.json").read_text())
+    return json.loads((DATA / "categories.json").read_text(encoding="utf-8"))
 
 
 @dataclass(frozen=True)
@@ -63,7 +63,7 @@ def path_for(slug: str) -> Path:
 
 def load(slug: str) -> dict | None:
     path = path_for(slug)
-    return json.loads(path.read_text()) if path.is_file() else None
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
 def _words(text: str) -> int:
@@ -129,10 +129,10 @@ def _source_text(slug: str, content: dict) -> str:
     parts = []
     store = ROOT / "games" / slug / "docs" / "store" / "en-US.json"
     if store.is_file():
-        parts.append(store.read_text())
+        parts.append(store.read_text(encoding="utf-8"))
     for source in content.get("sources", []):
         if _inside(slug, str(source.get("file", ""))):
-            parts.append((ROOT / source["file"]).read_text(errors="replace"))
+            parts.append((ROOT / source["file"]).read_text(errors="replace", encoding="utf-8"))
     return "\n".join(parts)
 
 

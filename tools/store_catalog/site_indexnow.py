@@ -67,7 +67,7 @@ class Site:
 
     @property
     def key(self) -> str:
-        found = [p.stem for p in self.key_dir.glob("*.txt") if p.read_text().strip() == p.stem]
+        found = [p.stem for p in self.key_dir.glob("*.txt") if p.read_text(encoding="utf-8").strip() == p.stem]
         if len(found) != 1:
             raise SystemExit(f"{self.name}: need exactly one <key>.txt holding its own name in {self.key_dir}, found {found}")
         return found[0]

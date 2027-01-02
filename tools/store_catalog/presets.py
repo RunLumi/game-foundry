@@ -4,6 +4,7 @@ Keeps the existing Web Playtest preset as preset.0 and replaces any native
 presets. Native presets ship the git-ignored telemetry.cfg written at release by tools/telemetry_config.py
 and declare the Android INTERNET permission it needs; the game is wired with tools/sync_foundry_telemetry.py. Signing secrets are not written here: the Android keystore comes
 from GODOT_ANDROID_KEYSTORE_RELEASE_* environment variables at export time.
+The one-color icon they name (icon_mono.png) comes from tools/store_catalog/mono_icons.py.
 Usage: python3 tools/store_catalog/presets.py <profiles.tsv> [slug ...]
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ dedicated_server=false
 custom_features=""
 export_filter="all_resources"
 include_filter="telemetry.cfg"
-exclude_filter="tests/*, tools/*, icon_fg.png, icon_bg.png"
+exclude_filter="tests/*, tools/*, icon_fg.png, icon_bg.png, icon_mono.png"
 export_path=""
 encrypt_pck=false
 encrypt_directory=false
@@ -90,17 +91,18 @@ package/retain_data_on_uninstall=false
 launcher_icons/main_192x192="res://icon.png"
 launcher_icons/adaptive_foreground_432x432="res://icon_fg.png"
 launcher_icons/adaptive_background_432x432="res://icon_bg.png"
+launcher_icons/adaptive_monochrome_432x432="res://icon_mono.png"
 permissions/internet=true
 '''
 
 
 def write(game: Game, profile_uuid: str) -> None:
     cfg = game.path / "export_presets.cfg"
-    text = cfg.read_text()
+    text = cfg.read_text(encoding="utf-8")
     web = re.split(r"\n(?=\[preset\.1\])", text)[0].rstrip() + "\n"
-    cfg.write_text(web + "\n" + ios_preset(game, profile_uuid) + "\n" + android_preset(game))
+    cfg.write_text(web + "\n" + ios_preset(game, profile_uuid) + "\n" + android_preset(game), encoding="utf-8")
     proj = game.path / "project.godot"
-    ptext = proj.read_text()
+    ptext = proj.read_text(encoding="utf-8")
     if "config/icon=" not in ptext:
         ptext = ptext.replace("[application]\n", '[application]\n\nconfig/icon="res://icon.png"\n', 1)
         ptext = re.sub(r"\[application\]\n\n", "[application]\n", ptext, count=1)
@@ -111,12 +113,12 @@ def write(game: Game, profile_uuid: str) -> None:
             ptext = ptext.replace("[rendering]\n", "[rendering]\ntextures/vram_compression/import_etc2_astc=true\n", 1)
         else:
             ptext = ptext.rstrip() + "\n\n[rendering]\ntextures/vram_compression/import_etc2_astc=true\n"
-    proj.write_text(ptext)
+    proj.write_text(ptext, encoding="utf-8")
 
 
 def main(argv: list[str]) -> int:
     uuids = {}
-    for line in Path(argv[0]).read_text().splitlines():
+    for line in Path(argv[0]).read_text(encoding="utf-8").splitlines():
         slug, _app_id, _pk, uuid = line.split("\t")
         uuids[slug] = uuid
     for game in select(argv[1:]):

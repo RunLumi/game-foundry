@@ -183,7 +183,7 @@ def decode(clip: str) -> array.array:
     """Mid-range filtered mono 16-bit samples with a 30 ms fade-out."""
     path = clip_path(clip)
     probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
-                           capture_output=True, text=True, check=True)
+                           capture_output=True, text=True, encoding="utf-8", check=True)
     dur = float(probe.stdout.strip())
     filt = f"highpass=f=150,lowpass=f=6000,afade=t=out:st={max(0.0, dur - 0.03):.3f}:d=0.03"
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-af", filt, "-ac", "1", "-ar", str(SR),
@@ -248,10 +248,10 @@ def main(argv: list[str]) -> int:
         result = build(game.slug)
         for kind, samples in result["sounds"].items():
             write_wav(out / f"{kind}.wav", samples)
-        (out / "CREDITS.txt").write_text(CREDITS)
+        (out / "CREDITS.txt").write_text(CREDITS, encoding="utf-8")
         (out / "sources.json").write_text(json.dumps(
             {"license": "CC0-1.0", "author": "Kenney (kenney.nl)", "family": THEME.get(game.slug, "studio"),
-             "clips": result["used"]}, indent=2) + "\n")
+             "clips": result["used"]}, indent=2) + "\n", encoding="utf-8")
         lengths = {k: round(len(v) / SR, 2) for k, v in result["sounds"].items()}
         print(f"{game.slug} {THEME.get(game.slug, 'studio')} {lengths}", flush=True)
     return 0

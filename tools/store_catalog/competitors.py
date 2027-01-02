@@ -121,7 +121,7 @@ def main() -> int:
     # Only games with a researched genre term; add a TERMS entry to include another game.
     games = [g for g in select([]) if g.slug in TERMS]
     # Our own listings, by their exact App Store names (none were live on 2026-12-01).
-    own = {json.loads((ROOT / "games" / g.slug / "docs/store/en-US.json").read_text())["apple"]["name"]
+    own = {json.loads((ROOT / "games" / g.slug / "docs/store/en-US.json").read_text(encoding="utf-8"))["apple"]["name"]
            for g in games}
     rows = []
     for g in games:
@@ -150,7 +150,7 @@ def main() -> int:
         print(g.slug, "done", file=sys.stderr)
     OUT.mkdir(parents=True, exist_ok=True)
     csv_path = OUT / "competitors-2026-12-01.csv"
-    with csv_path.open("w", newline="") as fh:
+    with csv_path.open("w", encoding="utf-8", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
@@ -196,7 +196,7 @@ def write_md(rows: list[dict], games) -> None:
         lines += ["", f"Across {read} recent reviews of these five:{note} ads mentioned {ads}×, timers {timer}×, "
                   f"small or hard-to-read text {small}×, paywalls or subscriptions {pay}×. "
                   f"Ours: no ads, no timer, no paywall, 16 px+ text with Larger text and High contrast switches.", ""]
-    (OUT / "competitors-2026-12-01.md").write_text("\n".join(lines) + "\n")
+    (OUT / "competitors-2026-12-01.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

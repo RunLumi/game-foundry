@@ -613,19 +613,21 @@
   },
   "nonogram-canvas": {
     "name": "Nonogram Canvas",
-    "tagline": "Picture logic, no ads",
-    "icon": "icon-v1.png",
-    "bg": "#27343D",
-    "bg2": "#1C262D",
-    "ink": "#F7F0E1",
-    "muted": "#C9C2B2",
-    "accent": "#C4452F",
+    "tagline": "Picture cross, no ads",
+    "icon": "icon-live.png",
+    "apply_to_game": false,
+    "bg": "#2C3843",
+    "bg2": "#1E2831",
+    "ink": "#FBF3E2",
+    "muted": "#C2CBCF",
+    "accent": "#BF4230",
     "display": {
-      "path": "games/cribbage-table/fonts/Lora-Variable.ttf",
+      "path": "games/nonogram-canvas/fonts/BricolageGrotesque-Variable.ttf",
       "weight": 700
     },
     "text": {
-      "path": "games/crazy-eights-table/fonts/Lato-Regular.ttf"
+      "path": "games/nonogram-canvas/fonts/Commissioner-Variable.ttf",
+      "weight": 500
     }
   },
   "quiet-shot": {
@@ -979,6 +981,24 @@
       "weight": 700
     }
   },
+  "half-turn": {
+    "name": "Half Turn",
+    "tagline": "Galaxies on a pin board",
+    "icon": "icon-d.png",
+    "bg": "#F1E9DA",
+    "bg2": "#C9975E",
+    "ink": "#1F2A33",
+    "muted": "#4C5C68",
+    "accent": "#0E6464",
+    "display": {
+      "path": "games/half-turn/fonts/Vollkorn-Variable.ttf",
+      "weight": 800
+    },
+    "text": {
+      "path": "games/half-turn/fonts/SofiaSans-Variable.ttf",
+      "weight": 700
+    }
+  },
   "cage-hearth": {"name": "Cage Hearth", "tagline": "Calcudoku, never a guess", "icon": "icon-live.png", "apply_to_game": false, "photo": "store/assets/cage-hearth/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#4A1A10", "bg2": "#2C0F09", "ink": "#FFF3E0", "muted": "#F3D3B8", "accent": "#F0B95A", "display": {"path": "games/cage-hearth/fonts/Vollkorn-Variable.ttf", "weight": 700}, "text": {"path": "games/cage-hearth/fonts/SofiaSans-Variable.ttf", "weight": 500}},
   "prop-and-cop": {
     "name": "Prop & Cop",
@@ -1001,5 +1021,12 @@
   "kropki-pairs": {"name": "Kropki Pairs", "tagline": "Swap beads, never a guess", "icon": "icon-live.png", "apply_to_game": false, "photo": "store/assets/kropki-pairs/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#17343E", "bg2": "#0A1B21", "ink": "#F4F9F8", "muted": "#C3D6D9", "accent": "#FFC44D", "display": {"path": "games/kropki-pairs/fonts/Piazzolla-Variable.ttf", "weight": 760}, "text": {"path": "games/kropki-pairs/fonts/Commissioner-Variable.ttf", "weight": 500}},
   "kropki-pairs": {"name": "Kropki Pairs", "tagline": "Swap beads, never a guess", "icon": "icon-live.png", "apply_to_game": false, "photo": "store/assets/kropki-pairs/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#17343E", "bg2": "#0A1B21", "ink": "#F4F9F8", "muted": "#C3D6D9", "accent": "#FFC44D", "display": {"path": "games/kropki-pairs/fonts/Piazzolla-Variable.ttf", "weight": 760}, "text": {"path": "games/kropki-pairs/fonts/Commissioner-Variable.ttf", "weight": 500}},
   "pumpkin-cellar": {"name": "Pumpkin Cellar", "tagline": "Push puzzles with a badger", "icon": "icon-a.png", "photo": "store/assets/pumpkin-cellar/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#20392B", "bg2": "#12241A", "ink": "#FFF1D6", "muted": "#D5DDB8", "accent": "#F7A83E", "display": {"path": "games/pumpkin-cellar/fonts/Alegreya-Variable.ttf", "weight": 900}, "text": {"path": "games/pumpkin-cellar/fonts/Commissioner-Variable.ttf", "weight": 700}},
- "box-forecast": {"name": "Box Forecast", "tagline": "Shut the Box with honest odds", "icon": "icon-a.png", "photo": "store/assets/box-forecast/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#14466B", "bg2": "#0C2A42", "ink": "#FFF8E8", "muted": "#BFDCE4", "accent": "#FFC21F", "display": {"path": "games/box-forecast/fonts/Bitter-Variable.ttf", "weight": 850}, "text": {"path": "games/box-forecast/fonts/SofiaSans-Variable.ttf", "weight": 700}}
+ "box-forecast": {"name": "Box Forecast", "tagline": "Shut the Box with honest odds", "icon": "icon-a.png", "photo": "store/assets/box-forecast/app-store-banners/header-3840x1646.png", "tall_shade": [238, 150], "bg": "#14466B", "bg2": "#0C2A42", "ink": "#FFF8E8", "muted": "#BFDCE4", "accent": "#FFC21F", "display": {"path": "games/box-forecast/fonts/Bitter-Variable.ttf", "weight": 850}, "text": {"path": "games/box-forecast/fonts/SofiaSans-Variable.ttf", "weight": 700}},
+  "rooftop-two": {"name": "Rooftop Two", "tagline": "Big Two, one storey higher", "icon": "icon-b.png", "bg": "#EAF3EC", "bg2": "#9FD3DC", "ink": "#0F2A2E", "muted": "#3E5558", "accent": "#B23F14", "display": {"path": "games/rooftop-two/fonts/Bungee-Regular.ttf", "weight": 400}, "text": {"path": "games/rooftop-two/fonts/Manrope-Variable.ttf", "weight": 700}},
+  "queen-and-cover": {"name": "Queen & Cover", "tagline": "Carrom with a board that remembers", "icon": "icon-c.png", "bg": "#F7E7C1", "bg2": "#E8B95A", "ink": "#2B1512", "muted": "#654A3E", "accent": "#8A1C2C", "display": {"path": "games/queen-and-cover/fonts/RozhaOne-Regular.ttf", "weight": 400}, "text": {"path": "games/queen-and-cover/fonts/FiraSans-SemiBold.ttf", "weight": 600}},
+  "still-house": {"name": "Still House", "tagline": "Heyawake in a windy house", "icon": "icon-a.png", "bg": "#E4ECEE", "bg2": "#DFC79E", "ink": "#1C2B33", "muted": "#47606B", "accent": "#8A3B12", "display": {"path": "games/still-house/fonts/Vollkorn-Variable.ttf", "weight": 800}, "text": {"path": "games/still-house/fonts/SofiaSans-Variable.ttf", "weight": 700}},
+  "goodnight-row": {"name": "Goodnight Row", "tagline": "Lights out, house by house", "icon": "icon-a.png", "apply_to_game": false, "bg": "#161A45", "bg2": "#2E3570", "ink": "#F6EEDC", "muted": "#BEC3DE", "accent": "#F2C24F", "display": {"path": "games/goodnight-row/fonts/Piazzolla-Variable.ttf", "weight": 800}, "text": {"path": "games/goodnight-row/fonts/Manrope-Variable.ttf", "weight": 700}},
+  "every-field-once": {"name": "Every Field Once", "tagline": "One road through every field", "icon": "icon-a.png", "apply_to_game": false, "bg": "#EFE6CE", "bg2": "#C9DB90", "ink": "#1C2618", "muted": "#46523F", "accent": "#8A2F1A", "display": {"path": "games/every-field-once/fonts/Alegreya-Variable.ttf", "weight": 800}, "text": {"path": "games/every-field-once/fonts/SofiaSans-Variable.ttf", "weight": 700}},
+  "chalk-sixty-six": {"name": "Chalk Sixty-Six", "tagline": "Schnapsen, scored in chalk", "icon": "icon-a.png", "apply_to_game": false, "bg": "#24312D", "bg2": "#18211E", "ink": "#F5F2E9", "muted": "#CDD4CA", "accent": "#E0BC68", "display": {"path": "games/chalk-sixty-six/fonts/Caveat-Variable.ttf", "weight": 700}, "text": {"path": "games/chalk-sixty-six/fonts/SourceSans3-Variable.ttf", "weight": 600}},
+  "night-train-durak": {"name": "Night Train Durak", "tagline": "Durak at the compartment table", "icon": "icon-a.png", "apply_to_game": false, "bg": "#1B2742", "bg2": "#0A101D", "ink": "#F7F1DF", "muted": "#C4CAD0", "accent": "#F2B45A", "display": {"path": "games/night-train-durak/fonts/Oswald-Variable.ttf", "weight": 600}, "text": {"path": "games/night-train-durak/fonts/Commissioner-Variable.ttf", "weight": 600}}
 }

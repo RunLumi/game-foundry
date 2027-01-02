@@ -41,18 +41,18 @@ def apple_ids(slugs: list[str]) -> dict[str, str]:
     """Apple IDs from the store run output, the store copy, or the previous snapshot."""
     ids: dict[str, str] = {}
     if OUT.is_file():
-        for slug, entry in json.loads(OUT.read_text()).get("games", {}).items():
+        for slug, entry in json.loads(OUT.read_text(encoding="utf-8")).get("games", {}).items():
             if entry.get("apple", {}).get("id"):
                 ids[slug] = entry["apple"]["id"]
     for slug in slugs:
         store = ROOT / "games" / slug / "docs" / "store" / "en-US.json"
         if store.is_file():
-            found = json.loads(store.read_text()).get("release_decisions", {}).get("apple_id")
+            found = json.loads(store.read_text(encoding="utf-8")).get("release_decisions", {}).get("apple_id")
             if found:
                 ids[slug] = str(found)
     run = Path(os.environ.get("STORE_OUT", "/Volumes/SSD/game-foundry-store")) / "apple_apps.json"
     if run.is_file():
-        for slug, entry in json.loads(run.read_text()).items():
+        for slug, entry in json.loads(run.read_text(encoding="utf-8")).items():
             if entry.get("apple_id"):
                 ids[slug] = str(entry["apple_id"])
     return {slug: ids[slug] for slug in slugs if slug in ids}
@@ -118,7 +118,7 @@ def delisted(games: dict[str, dict]) -> list[str]:
     """Listings that the previous snapshot had live and this one does not."""
     if not OUT.is_file():
         return []
-    previous = json.loads(OUT.read_text())["games"]
+    previous = json.loads(OUT.read_text(encoding="utf-8"))["games"]
     return sorted(f"{slug} ({store})" for slug, entry in previous.items() for store in ("apple", "play")
                   if entry[store].get("live") and not games.get(slug, {}).get(store, {}).get("live"))
 
@@ -129,7 +129,7 @@ def main() -> None:
     apple = apple_lookup(ids)
     with futures.ThreadPoolExecutor(8) as pool:
         play = dict(pool.map(play_live, slugs))
-    previous = json.loads(OUT.read_text()).get("games", {}) if OUT.is_file() else {}
+    previous = json.loads(OUT.read_text(encoding="utf-8")).get("games", {}) if OUT.is_file() else {}
     games = {}
     for slug in slugs:
         entry = {"apple": apple.get(slug) or {"id": ids.get(slug, ""), "live": False}}
@@ -150,7 +150,7 @@ def main() -> None:
         print("A partial or rate-limited store response looks like this. Re-run later, or pass "
               "--accept-drops if the listings really were removed. Nothing written.")
         raise SystemExit(1)
-    OUT.write_text(json.dumps(snapshot, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
+    OUT.write_text(json.dumps(snapshot, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     print(f"apple live {sum(1 for g in games.values() if g['apple']['live'])}, "
           f"play live {sum(1 for g in games.values() if g['play']['live'])}, of {len(slugs)}")
 
