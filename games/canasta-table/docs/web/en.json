@@ -29,6 +29,10 @@
     {
       "heading": "Which canasta rules does this build use?",
       "text": "Canasta Table plays two players, with two decks and four jokers. Groups are three or more of one rank, with no sequences, and there is no concealed-hand bonus. The One hand only option plays a single hand, and the higher score wins."
+    },
+    {
+      "heading": "How does Hand and Foot work here?",
+      "text": "It is in the Android version; the iPhone version has classic Canasta only so far. Three decks are used, with 11 cards in your hand and 11 face down in your foot. Draw two cards each turn. Going out needs your foot picked up, one clean canasta and one dirty one. Four rounds make a game."
     }
   ],
   "tips": [
@@ -79,6 +83,10 @@
     {
       "claim": "offline, no ads, no timer, no wagers, no account, race to 5,000, one hand, wild cards, canasta, hints, undo, help sheet",
       "file": "games/canasta-table/docs/store/en-US.json"
+    },
+    {
+      "claim": "Hand and Foot: three decks, 11 and 11 cards, draw two, clean and dirty canasta, four rounds (1.1.0)",
+      "file": "games/canasta-table/README.md"
     }
   ]
 }
