@@ -52,6 +52,8 @@ var last_word := ""  # the last word found or peeked, for "Why?" on the help she
 var results: Array = []
 var open_url: Callable = OS.shell_open  # replaced by tests, so none opens a browser
 var clipboard: Callable = DisplayServer.clipboard_get  # replaced by tests
+var quit_app: Callable  # replaced by tests, so no test really quits
+var _back_frame := -9
 
 var frame: MarginContainer
 var sheet_root: Control
@@ -68,6 +70,7 @@ var _wide := false
 
 
 func _ready() -> void:
+	quit_app = get_tree().quit
 	instant = DisplayServer.get_name() == "headless"
 	motion.owner = self
 	review.load_state()
@@ -594,11 +597,17 @@ func _notification(what: int) -> void:
 		return
 	match what:
 		NOTIFICATION_WM_GO_BACK_REQUEST:
+			# Android 16 reports a Back key twice within a frame (a swipe or the button on the screen
+			# only once): the second report is the same press.
+			var again := Engine.get_process_frames() - _back_frame <= 1
+			_back_frame = Engine.get_process_frames()
+			if again:
+				return
 			if sheets != null and sheets.is_open():
 				sheets.back()
 			else:
 				persist()
-				get_tree().quit()
+				quit_app.call()
 		NOTIFICATION_APPLICATION_FOCUS_IN:
 			nudges.scheduler.set_in_session(true)
 		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST:
