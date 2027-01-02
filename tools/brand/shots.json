@@ -2147,5 +2147,6 @@
    "Larger text built in"
   ]
  ],
-  "chalk-sixty-six": [["mid", "Schnapsen, as at the table"], ["marriage40", "King and queen of trumps: 40"], ["closed", "Close the talon yourself"], ["pack_mid", "Every card, in the order it lay"], ["tally_many", "What each side was dealt"], ["home_mid", "A Bummerl, chalked on a slate"], ["help", "The rules in three steps"], ["large_home", "Larger text built in"]]
+  "chalk-sixty-six": [["mid", "Schnapsen, as at the table"], ["marriage40", "King and queen of trumps: 40"], ["closed", "Close the talon yourself"], ["pack_mid", "Every card, in the order it lay"], ["tally_many", "What each side was dealt"], ["home_mid", "A Bummerl, chalked on a slate"], ["help", "The rules in three steps"], ["large_home", "Larger text built in"]],
+  "royal-ur": [["mid", "See the danger before you move"], ["own", "Or throw your own dice"], ["capture", "Send a rival piece back"], ["end", "Check every throw afterwards"], ["moment", "A rosette: throw again"], ["home", "The computer, or a friend"], ["record", "Every throw, counted"], ["help", "The rules in three steps"]]
 }

@@ -1393,6 +1393,14 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "दुराक का मुफ़्त, ऑफ़लाइन खेल, एक व्यक्ति के लिए, एक से तीन कंप्यूटर खिलाड़ियों के सामने।"
+  },
+  "game.royal-ur.type": {
+   "en": "Royal Game of Ur",
+   "text": "ऊर का शाही खेल"
+  },
+  "game.royal-ur.blurb": {
+   "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
+   "text": "बीस खानों वाली बिसात पर दौड़ के इस खेल का मुफ़्त, ऑफ़लाइन रूप: अकेले कंप्यूटर के ख़िलाफ़ या एक फ़ोन पर दो लोग।"
   }
  }
 }

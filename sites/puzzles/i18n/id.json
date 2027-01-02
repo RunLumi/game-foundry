@@ -1440,6 +1440,14 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "Permainan Durak gratis dan offline untuk satu orang melawan satu sampai tiga pemain komputer."
+  },
+  "game.royal-ur.type": {
+   "en": "Royal Game of Ur",
+   "text": "Permainan Kerajaan Ur"
+  },
+  "game.royal-ur.blurb": {
+   "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
+   "text": "Versi gratis dan luring dari permainan balap di papan dua puluh kotak, untuk satu orang melawan komputer atau dua orang di satu ponsel."
   }
  }
 }

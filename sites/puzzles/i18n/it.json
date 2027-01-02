@@ -1432,6 +1432,14 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "Un gioco di Durak gratuito e offline, per una persona contro uno, due o tre giocatori del computer."
+  },
+  "game.royal-ur.type": {
+   "en": "Royal Game of Ur",
+   "text": "Gioco reale di Ur"
+  },
+  "game.royal-ur.blurb": {
+   "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
+   "text": "Versione gratuita e offline del gioco di corsa su un tavoliere di venti caselle, da soli contro il computer o in due su un telefono."
   }
  }
 }

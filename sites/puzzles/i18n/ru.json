@@ -1394,6 +1394,14 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "Бесплатная игра в дурака без интернета: один человек против одного–трёх компьютерных игроков."
+  },
+  "game.royal-ur.type": {
+   "en": "Royal Game of Ur",
+   "text": "Царская игра Ура"
+  },
+  "game.royal-ur.blurb": {
+   "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
+   "text": "Бесплатная игра без интернета: гонка на доске из двадцати клеток, одному против компьютера или вдвоём на одном телефоне."
   }
  }
 }
