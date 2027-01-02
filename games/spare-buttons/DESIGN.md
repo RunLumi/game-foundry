@@ -62,7 +62,7 @@ Queue rank 141, idea IR-565 ("Lines 98 / Color Lines"). Built by the launch-fact
 | --- | --- | --- | --- |
 | Small | 7 x 7 | 5 | every phone |
 | Wide | 8 x 8 | 6 | every phone |
-| Classic | 9 x 9 | 7 | only where a square is at least 44 points (414 points wide and up, tablets) |
+| Classic | 9 x 9 | 7 | only where a square is at least 44 points: tablets |
 | Today's tray | 8 x 8 | 6 | same buttons for everyone on a date, from the date alone |
 
 ## Looks
@@ -81,7 +81,7 @@ Play screen: header (name, "?"), card strip (the card filling, score, best), the
 
 - "?": three illustrated rules, a key of the seven buttons and the marks, "Why?" for the last hint, settings.
 - Hint: shows the move on the board first; the reason is one tap away.
-- Review request: after a finished card or tray, the third distinct day on which that happened, once per version (shared kit gate).
+- Review request: filled cards and full trays are counted; asked only after a full tray, once they fall on three distinct days, once per version (shared kit gate).
 - Return nudges: a bank of hand-written lines tied to the tray left unfinished. **Not sent**: no notification bridge in this build. The lines have not been read by a person.
 
 ## Age fit, ads, data

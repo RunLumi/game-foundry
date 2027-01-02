@@ -1409,6 +1409,14 @@
   "game.erne-spotter.blurb": {
    "en": "An offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again.",
    "text": "एक ऑफ़लाइन खेल, जिससे आप वे छोटे शब्द सीखते हैं जो अंग्रेज़ी क्रॉसवर्ड में बार-बार आते हैं, जैसे erne, etui और olio।"
+  },
+  "game.spare-buttons.type": {
+   "en": "Five-in-a-line button puzzle",
+   "text": "बटन पहेली: एक पंक्ति में पाँच"
+  },
+  "game.spare-buttons.blurb": {
+   "en": "An offline puzzle of five in a line, often called color lines.",
+   "text": "एक पंक्ति में पाँच वाली ऑफ़लाइन पहेली, जिसे अक्सर कलर लाइन्स कहा जाता है।"
   }
  }
 }
