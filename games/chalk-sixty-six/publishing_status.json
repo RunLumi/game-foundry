@@ -4,32 +4,32 @@
   "bundle_id": "com.streamentry.chalksixtysix",
   "version": "1.0.0",
   "build": "1",
-  "commit": null,
-  "stage": "built",
+  "commit": "2feb5d642",
+  "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-02T10:05:27+07:00",
+  "updated_at": "2027-01-02T16:35:00+07:00",
   "stores": {
     "app_store": {
-      "status": "blocked",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "technical",
-      "reason": "Needs a Mac: built and tested on the Windows PC by launch-factory run 20270102-063449-62354, which has no macOS, Xcode, Android SDK, keystore, store keys or image generator, so no signed build exists (\"commit\" is null for that reason), both App Store banners are missing, no store record was created and the store state was not checked. Not checked and not passed: any phone, tablet or simulator, players of any age, native review of 35 languages, rivals in play. Review on 2027-01-02: the rules agree with a second referee and the game was judged distinct from seven sibling games, but it is not shown to be better than its strongest rival: nothing was played side by side, and by the listings it lacks German-suited cards, online play and the four-player game. Two older games of this account (Cage Hearth, Kropki Pairs) are recorded as rejected by Apple; the launch task stops new submissions after a 4.3(a) rejection until the owner responds, while the workspace rule of 2026-12-24 says other products may go on.",
-      "next_action": "On the Mac: first settle the open gate (not shown to be better than the strongest rival) under the owner's rule of 2026-12-25 on submitting after the automated tests. Then merge after CI, sign a build of that commit, make both App Store banners, create the App Store record, upload, and submit with release type AFTER_APPROVAL.",
+      "store_id": "6855403704",
+      "reason_code": null,
+      "reason": "Version 1.0.0 (1) and both banners submitted on 2027-01-02, WAITING_FOR_REVIEW, automatic release. Not live. Not checked and not passed: any phone, tablet or simulator, players, native review of 35 languages, rivals in play. Not shown to be better than the strongest rival.",
+      "next_action": "Read Apple's answer. After a 4.3(a) rejection tell the owner; do not resubmit unchanged.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-02T16:30:00+07:00"
     },
     "google_play": {
       "status": "blocked",
       "published": false,
       "store_id": null,
       "reason_code": "technical",
-      "reason": "Needs a Mac: built and tested on the Windows PC by launch-factory run 20270102-063449-62354, which has no macOS, Xcode, Android SDK, keystore, store keys or image generator, so no signed bundle exists, no store record was created and the store state was not checked. Older finished games come first for new-app slots, and Google last refused a new app on 2026-12-30 (weekly limit, as recorded by earlier runs). Review on 2027-01-02: the rules agree with a second referee and the game was judged distinct from seven sibling games, but it is not shown to be better than its strongest rival: nothing was played side by side, and by the listings it lacks German-suited cards, online play and the four-player game.",
-      "next_action": "On the Mac: build the signed bundle from the merged commit, then create the app in Play Console after the older waiting games and send it for review.",
+      "reason": "Play refused a new app on 2027-01-02: the account's weekly limit for new apps is reached. A signed bundle of commit 2feb5d642 exists.",
+      "next_action": "Next week: create the app in Play Console, send listing, bundle and forms, then send for review.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-02T16:35:00+07:00"
     }
   }
 }
