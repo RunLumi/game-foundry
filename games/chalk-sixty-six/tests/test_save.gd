@@ -237,8 +237,11 @@ func _edited_files() -> void:
 			d["hand"]["closed"] = true
 			d["hand"]["closer"] = 5, "hand"],
 		["closed, though nobody closed", func(d: Dictionary) -> void:
+			# The hand is random: with the player on lead, closing could be a legal move and the file a true one.
+			# Nobody can have 99 points before the last trick, so this file is never a true one.
 			d["hand"]["closed"] = true
-			d["hand"]["closer"] = 0, "hand"],
+			d["hand"]["closer"] = 0
+			d["hand"]["close_points"] = 99, "hand"],
 		["a result on a running hand", func(d: Dictionary) -> void: d["hand"]["result"] = {"junk": 1}, "hand"],
 		["over, with a result of junk", func(d: Dictionary) -> void:
 			d["hand"]["phase"] = "over"
