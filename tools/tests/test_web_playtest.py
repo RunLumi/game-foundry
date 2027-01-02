@@ -52,7 +52,7 @@ class WebPlaytestTests(unittest.TestCase):
             env = {**os.environ, "http_proxy": address, "no_proxy": "example.invalid"}
             result = subprocess.run(
                 [sys.executable, helper.__file__, "--directory", str(self.directory), "--smoke"],
-                env=env, capture_output=True, text=True, timeout=30,
+                env=env, capture_output=True, text=True, encoding="utf-8", timeout=30,
             )
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("byte-perfect GET", result.stdout)
