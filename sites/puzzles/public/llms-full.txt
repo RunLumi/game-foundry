@@ -4094,7 +4094,7 @@ What does the Gallery keep? The last 60 walks, each with its pale places and blo
 What happens if I leave the app during a walk? Nothing is marked. Calls, other apps and the menu only pause the walk, and the beat starts again with your next step.
 
 Features:
-- Tap Step as each foot lands: a walking meditation around the room, or a few quiet minutes in a chair
+- Tap Step as each foot lands: a slow walk around the room, or a few quiet minutes in a chair
 - Even steps leave clear ink, a long pause leaves pale ink, a hurried step makes the ink run
 - A brush circle closes round the button and shows when the next step is due. Switch it off when you have the beat
 - A river boat, a snow village, two deer at dawn, a lighthouse, three cranes, a whale in the bay
