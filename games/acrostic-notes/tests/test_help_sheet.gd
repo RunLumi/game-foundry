@@ -32,6 +32,19 @@ func run() -> void:
 		check(why != null and why.text.begins_with("Letter "), "Why explains the last hint")
 		scene._close_sheets()
 		check(scene.sheet_layer.get_child_count() == 0, "help closes back to play")
+		var quits := [0]
+		scene.quit_app = func() -> void: quits[0] += 1
+		help.pressed.emit()
+		await process_frame
+		await process_frame
+		scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+		scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+		check(scene.sheet_layer.get_child_count() == 0 and quits[0] == 0, "one Back key closes the sheet and does not quit")
+		await process_frame
+		await process_frame
+		await process_frame
+		scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+		check(quits[0] == 1, "Back on the play screen leaves")
 	scene.queue_free()
 	await process_frame
 	print("HELP_FAILURES: ", failures)

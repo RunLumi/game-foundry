@@ -59,6 +59,8 @@ var word_of: Array = []        # per phrase position: 1-based word number
 var motion := Motion.new()
 var review := ReviewBridge.new()
 var _review_rest := Timer.new()
+var quit_app: Callable          # replaced by tests, so no test really quits
+var _back_frame := -9
 var page: VBoxContainer
 var scroll: ScrollContainer
 var margin: MarginContainer
@@ -91,6 +93,8 @@ func _ready() -> void:
 	Display.watch(self)
 	get_viewport().size_changed.connect(_layout)
 	_layout()
+	get_tree().quit_on_go_back = false  # Back closes a sheet first, see _notification
+	quit_app = get_tree().quit
 	review.load_state()
 	_review_rest.one_shot = true
 	_review_rest.wait_time = REVIEW_REST_SECONDS
@@ -100,6 +104,22 @@ func _ready() -> void:
 
 func puzzle() -> Dictionary:
 	return R.PUZZLES[index]
+
+
+## Android's Back closes the open sheet first, then saves and leaves. Android 16 reports a
+## Back key twice within a frame (a swipe or the button on the screen only once).
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
+		return
+	var again := Engine.get_process_frames() - _back_frame <= 1
+	_back_frame = Engine.get_process_frames()
+	if again or not is_node_ready():
+		return
+	if sheet_layer.get_child_count() > 0:
+		_close_sheets()
+	else:
+		persist()
+		quit_app.call()
 
 
 ## Hardware keyboard: letters type, Backspace deletes, arrows move between clues, Enter checks.
