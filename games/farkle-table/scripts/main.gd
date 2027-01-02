@@ -68,6 +68,10 @@ func _ready() -> void:
 	_arm()
 
 
+func _process(_delta: float) -> void:
+	sheets.follow_keyboard()
+
+
 ## Android's Back: a sheet closes first, the pad leads back to the table, then the game leaves.
 func _notification(what: int) -> void:
 	if sheets == null:

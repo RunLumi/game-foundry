@@ -25,6 +25,13 @@ var page := ""
 var open_url: Callable = OS.shell_open
 var people: Array = []
 var came := ""              # the sheet House rules was opened from
+## Height of the system keyboard in pixels of the window; a test puts its own number here.
+var keyboard: Callable = func() -> int:
+	return DisplayServer.virtual_keyboard_get_height() if DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD) else 0
+var _panel: PanelContainer
+var _lift := 0.0
+var _settling := 0
+var _full := 0.0           # height of the scrolling part without a keyboard
 var _scroll: ScrollContainer
 var _return_focus: Control
 var _told: Label
@@ -48,6 +55,8 @@ func close_all() -> void:
 		g.font_fallbacks()  # the list borrowed fonts for every script
 	page = ""
 	_scroll = null
+	_panel = null
+	_lift = 0.0
 	_told = null
 	var to := _return_focus
 	_return_focus = null
@@ -85,6 +94,7 @@ func _sheet(name: String, heading: String, animate: bool, share: float = 0.78) -
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", Look.box(P.FELT_DEEP, 16, P.WALNUT, 4, P.SHADOW, 20, Vector2(0, 6), Vector4(14, 12, 14, 12)))
 	g.sheet_layer.add_child(panel)
+	_panel = panel
 	var view: Vector2 = g.get_viewport_rect().size
 	var width := minf(view.x - 16.0, 560.0)
 	panel.anchor_left = 0.5
@@ -121,7 +131,12 @@ func _sheet(name: String, heading: String, animate: bool, share: float = 0.78) -
 	var fit := func() -> void:
 		if is_instance_valid(mine) and is_instance_valid(rim):
 			var rest: float = panel.get_combined_minimum_size().y - mine.get_combined_minimum_size().y
-			mine.custom_minimum_size.y = maxf(96.0, minf(rim.get_combined_minimum_size().y, view.y * share - rest))
+			var height := maxf(96.0, minf(rim.get_combined_minimum_size().y, view.y * share - rest))
+			if mine == _scroll:
+				_full = height
+				if _lift > 0.0:
+					return
+			mine.custom_minimum_size.y = height
 	rim.minimum_size_changed.connect(fit)
 	foot.minimum_size_changed.connect(fit)
 	mine.custom_minimum_size.y = 120.0
@@ -202,6 +217,28 @@ func _again(opener: Callable) -> void:
 		await mine.get_tree().process_frame
 		if is_instance_valid(mine):
 			mine.scroll_vertical = at).call_deferred()
+
+
+## While somebody types a name the sheet stands on the keyboard, and the field stays in sight.
+func follow_keyboard() -> void:
+	if page != "people" or _panel == null or not is_instance_valid(_panel):
+		return
+	var view: Vector2 = g.get_viewport_rect().size
+	var lift := float(keyboard.call()) * view.y / maxf(1.0, g.get_window().size.y)
+	# The sheet takes its new size a moment later; until then keep the field in sight.
+	var field := g.get_viewport().gui_get_focus_owner()
+	if _settling > 0:
+		_settling -= 1
+		if lift > 0.0 and field is LineEdit and _scroll.is_ancestor_of(field):
+			_scroll.ensure_control_visible(field)
+	if is_equal_approx(lift, _lift):
+		return
+	_settling = 8
+	_lift = lift
+	_panel.offset_top = -10.0 - lift
+	_panel.offset_bottom = -10.0 - lift
+	var rest := _panel.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y
+	_scroll.custom_minimum_size.y = _full if lift <= 0.0 else clampf(view.y * 0.93 - lift - rest, 64.0, maxf(64.0, _full))
 
 
 # ── menu ────────────────────────────────────────────────────────────────────

@@ -126,6 +126,22 @@ func _run() -> void:
 	g.sheets.people = ["Rosa"]
 	g.sheets.open_people(false)
 	expect(g.sheets.people.size() == 1, "one person can use the pad alone")
+	# The keyboard takes 45 % of the screen: the last of eight names must stay above it.
+	g.sheets.people = ["A", "B", "C", "D", "E", "F", "G", "H"]
+	g.sheets.open_people(false)
+	await _settle()
+	var fields: Array = g.sheet_layer.find_children("*", "LineEdit", true, false)
+	fields[7].grab_focus()
+	await _settle()
+	var free: float = root.get_visible_rect().size.y * 0.55
+	g.sheets.keyboard = func() -> int: return int(root.size.y * 0.45)
+	await _settle(12)
+	var field: Rect2 = fields[7].get_global_rect()
+	expect(field.end.y <= free and field.end.y <= g.sheets._scroll.get_global_rect().end.y + 1.0 and g.sheets._panel.get_global_rect().position.y >= 0.0,
+		"the name being typed is above the keyboard (%d of %d; sheet from %d)" % [field.end.y, free, g.sheets._panel.get_global_rect().position.y])
+	g.sheets.keyboard = func() -> int: return 0
+	await _settle(6)
+	expect(g.sheets._panel.get_global_rect().end.y > root.get_visible_rect().size.y - 14.0, "and the sheet sits down again")
 	g.start_pad(["Rosa", "Tom"])
 	g.pad_add(1)
 	g.pad_roll_on()
