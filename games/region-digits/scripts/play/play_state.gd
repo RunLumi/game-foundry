@@ -162,12 +162,22 @@ func hint() -> Dictionary:
 			last_hint = _hint_result("forced", i, int(solution[i]), WHY_FORCED % int(solution[i]))
 			selected = i
 			return last_hint
+	# No square is forced: give the answer's digit for the first empty square whose digit does not clash
+	# with what is already on the board, or for the first empty square when every one clashes.
+	var pick := -1
 	for i in range(cell_count()):
-		if int(values[i]) == 0:
-			last_hint = _hint_result("answer", i, int(solution[i]), WHY_ANSWER % int(solution[i]))
-			selected = i
-			return last_hint
-	return {"ok": false, "reason": REASON_BOARD_FULL}
+		if int(values[i]) != 0:
+			continue
+		if pick < 0:
+			pick = i
+		if not Grid.conflicts(w, h, puzzle["regions"], values, i, int(solution[i])):
+			pick = i
+			break
+	if pick < 0:
+		return {"ok": false, "reason": REASON_BOARD_FULL}
+	last_hint = _hint_result("answer", pick, int(solution[pick]), WHY_ANSWER % int(solution[pick]))
+	selected = pick
+	return last_hint
 
 
 # Saved form of the player's digits. Givens are not saved: they come from the board.

@@ -48,6 +48,7 @@ func _run() -> void:
 	_check(screen.board_index() == 0 and screen.play_state() != null, "the first board opens")
 	_check_text_budget(screen)
 	_check_play_flow(screen)
+	_check_input_wiring(screen)
 	_check_help_sheet(screen)
 	screen.queue_free()
 	_remove_progress()
@@ -129,6 +130,68 @@ func _check_play_flow(screen: Control) -> void:
 	_check(screen.board_index() == 2, "next keeps going through the boards")
 	screen.open_board(0)
 	_check(screen.board_index() == 0, "the player can return to the first board")
+
+
+## Real input through the board view and the real buttons, not only the screen's public methods.
+func _check_input_wiring(screen: Control) -> void:
+	var state: PlayState = screen.play_state()
+	var board_view = _find_board_view(screen)
+	_check(board_view != null, "the play screen contains a board view")
+	if board_view == null:
+		return
+	var blank := _first_blank_index(state.puzzle)
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = board_view.cell_rect(blank).get_center()
+	board_view._gui_input(press)
+	_check(state.selected == blank, "a mouse press on a square selects that square")
+	var answer := int(state.puzzle["solution"][blank])
+	var pad := _find_button(screen, str(answer))
+	_check(pad != null, "the pad has a button for digit %d" % answer)
+	if pad != null:
+		pad.pressed.emit()
+	_check(int(state.values[blank]) == answer, "the pad button places its digit in the selected square")
+	var undo := _find_button(screen, "Undo")
+	_check(undo != null and not undo.disabled, "Undo is enabled after a change")
+	if undo != null:
+		undo.pressed.emit()
+	_check(int(state.values[blank]) == 0, "the Undo button takes the digit back")
+	screen.open_board(0)
+	_check(screen.play_state() != state, "reopening a board builds its state again")
+	pad = _find_button(screen, str(answer))
+	if pad != null:
+		screen.tap_cell(blank)
+		pad.pressed.emit()
+	screen.open_board(0)
+	_check(int(screen.play_state().values[blank]) == answer, "reopening a board restores the digit saved for it")
+
+
+func _first_blank_index(board: Dictionary) -> int:
+	for i in range(int(board["w"]) * int(board["h"])):
+		if int(board["givens"][i]) == 0:
+			return i
+	return -1
+
+
+func _find_board_view(node: Node) -> Control:
+	for child in node.get_children():
+		if child is Control and child.has_method("cell_rect"):
+			return child
+		var found := _find_board_view(child)
+		if found != null:
+			return found
+	return null
+
+
+func _find_button(node: Node, text: String) -> Button:
+	for child in node.get_children():
+		if child is Button and child.text == text:
+			return child
+		var found := _find_button(child, text)
+		if found != null:
+			return found
+	return null
 
 
 func _check_help_sheet(screen: Control) -> void:

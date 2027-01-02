@@ -33,9 +33,64 @@ func _run() -> void:
 	_test_undo_and_restart(board)
 	_test_hint_follows_answer(board)
 	_test_hint_refuses_with_marks(board)
+	_test_hint_avoids_clashes(board)
+	_test_oversized_digit_is_marked(board)
 	_test_solved_detection(board)
 	_test_restore_recovers(board)
 	_finish()
+
+
+# A legal but wrong digit is accepted without a mark. The next hint must not name a square whose answer
+# digit clashes with the board, whenever some empty square has a clash-free answer digit.
+func _test_hint_avoids_clashes(board: Dictionary) -> void:
+	var state := PlayState.new(board)
+	var w := int(board["w"])
+	var h := int(board["h"])
+	var wrong_cell := -1
+	var wrong_digit := 0
+	for i in range(state.cell_count()):
+		if state.is_given(i):
+			continue
+		for d in range(1, state.region_size(i) + 1):
+			if d != int(board["solution"][i]) and not Grid.conflicts(w, h, board["regions"], state.values, i, d):
+				wrong_cell = i
+				wrong_digit = d
+				break
+		if wrong_cell >= 0:
+			break
+	_check(wrong_cell >= 0, "the board has a legal wrong digit to test with")
+	if wrong_cell < 0:
+		return
+	state.select(wrong_cell)
+	state.enter_digit(wrong_digit)
+	_check(state.errors().is_empty(), "a legal wrong digit raises no mark")
+	var hint := state.hint()
+	_check(hint["ok"] == true, "a hint is still offered after a wrong digit")
+	if not hint["ok"]:
+		return
+	var any_clash_free := false
+	for i in range(state.cell_count()):
+		if int(state.values[i]) == 0 and not Grid.conflicts(w, h, board["regions"], state.values, i, int(board["solution"][i])):
+			any_clash_free = true
+	if any_clash_free:
+		var cell := int(hint["cell"])
+		_check(not Grid.conflicts(w, h, board["regions"], state.values, cell, int(hint["digit"])), "the hinted digit fits the board as it stands")
+
+
+func _test_oversized_digit_is_marked(board: Dictionary) -> void:
+	var state := PlayState.new(board)
+	var small := -1
+	for i in range(state.cell_count()):
+		if not state.is_given(i) and state.region_size(i) < PlayState.MAX_DIGIT:
+			small = i
+			break
+	_check(small >= 0, "the board has an empty square in a region smaller than 5")
+	if small < 0:
+		return
+	state.select(small)
+	state.enter_digit(PlayState.MAX_DIGIT)
+	_check(state.bad_cells().has(small), "a digit larger than its region is marked as a mistake")
+	_check(state.errors().has(Grid.ERROR_OUT_OF_RANGE), "errors reports the digit out of range")
 
 
 func _test_selection_and_entry(board: Dictionary) -> void:

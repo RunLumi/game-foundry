@@ -17,8 +17,10 @@ FoundryAppleNet="*res://addons/foundry_apple_net/apple_net.gd"
 
 [display]
 
-window/size/viewport_width=414
-window/size/viewport_height=896
+; The base size is the smallest supported phone (375x667), so nothing shrinks below 44 px there.
+; Larger screens get more room through the expand aspect.
+window/size/viewport_width=375
+window/size/viewport_height=667
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

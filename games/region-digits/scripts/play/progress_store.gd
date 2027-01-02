@@ -15,19 +15,26 @@ static func load_progress(path: String = PATH) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return fresh()
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if typeof(parsed) != TYPE_DICTIONARY or int(parsed.get("version", 0)) != VERSION:
+	if typeof(parsed) != TYPE_DICTIONARY or not _is_number(parsed.get("version", null)) or int(parsed["version"]) != VERSION:
 		_set_aside(path)
 		return fresh()
 	return _sanitize(parsed)
 
 
+# Writes the new file beside the old one, then replaces the old one. If the write fails, the old file stays.
 static func save_progress(data: Dictionary, path: String = PATH) -> bool:
 	var tmp := path + ".tmp"
 	var file := FileAccess.open(tmp, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(JSON.stringify(_sanitize(data)))
+	var wrote := file.store_string(JSON.stringify(_sanitize(data)))
 	file.close()
+	if not wrote:
+		DirAccess.remove_absolute(tmp)
+		return false
+	if DirAccess.rename_absolute(tmp, path) == OK:
+		return true
+	# Some platforms refuse to rename over an existing file: remove the old copy and try once more.
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
 	return DirAccess.rename_absolute(tmp, path) == OK
@@ -36,7 +43,7 @@ static func save_progress(data: Dictionary, path: String = PATH) -> bool:
 static func _sanitize(data: Dictionary) -> Dictionary:
 	var clean := fresh()
 	var current = data.get("current", 0)
-	if typeof(current) == TYPE_INT or typeof(current) == TYPE_FLOAT:
+	if _is_number(current):
 		clean["current"] = maxi(int(current), 0)
 	var boards = data.get("boards", {})
 	if typeof(boards) != TYPE_DICTIONARY:
@@ -47,9 +54,14 @@ static func _sanitize(data: Dictionary) -> Dictionary:
 			continue
 		var digits: Array = []
 		for v in entry["values"]:
-			digits.append(int(v) if (typeof(v) == TYPE_INT or typeof(v) == TYPE_FLOAT) else 0)
-		clean["boards"][str(id)] = {"values": digits, "solved": bool(entry.get("solved", false))}
+			digits.append(int(v) if _is_number(v) else 0)
+		var flag = entry.get("solved", false)
+		clean["boards"][str(id)] = {"values": digits, "solved": typeof(flag) == TYPE_BOOL and flag}
 	return clean
+
+
+static func _is_number(value) -> bool:
+	return typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT
 
 
 static func _set_aside(path: String) -> void:

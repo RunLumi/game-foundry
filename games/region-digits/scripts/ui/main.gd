@@ -92,7 +92,7 @@ func open_board(i: int) -> void:
 	_progress["current"] = i
 	_save()
 	_refresh()
-	_status.text = PROMPT_START
+	_status.text = PROMPT_SOLVED if _state.is_solved() else PROMPT_START
 
 
 func tap_cell(i: int) -> void:
@@ -256,6 +256,25 @@ func _message_for(reason: String) -> String:
 	return PROMPT_START
 
 
+# Keeps the header and the controls clear of a notch, a status bar or a home indicator. The safe area is
+# read in screen units and converted to this screen's logical units. Where the platform reports no safe
+# area (desktop, headless), the margins stay as they are.
+func _apply_safe_area(margin: MarginContainer) -> void:
+	var screen := Vector2(DisplayServer.screen_get_size())
+	var safe := DisplayServer.get_display_safe_area()
+	if screen.x <= 0.0 or screen.y <= 0.0 or safe.size == Vector2i.ZERO:
+		return
+	var k := get_viewport_rect().size / screen
+	var left := ceili(maxf(float(safe.position.x), 0.0) * k.x)
+	var top := ceili(maxf(float(safe.position.y), 0.0) * k.y)
+	var right := ceili(maxf(screen.x - float(safe.end.x), 0.0) * k.x)
+	var bottom := ceili(maxf(screen.y - float(safe.end.y), 0.0) * k.y)
+	margin.add_theme_constant_override("margin_left", MARGIN + left)
+	margin.add_theme_constant_override("margin_top", MARGIN + top)
+	margin.add_theme_constant_override("margin_right", MARGIN + right)
+	margin.add_theme_constant_override("margin_bottom", MARGIN + bottom)
+
+
 func _set_play_enabled(on: bool) -> void:
 	for b in _digit_buttons:
 		b.disabled = not on
@@ -277,6 +296,7 @@ func _build_ui() -> void:
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
 	for side in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
 		margin.add_theme_constant_override(side, MARGIN)
+	_apply_safe_area(margin)
 	add_child(margin)
 
 	var column := VBoxContainer.new()

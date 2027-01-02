@@ -37,8 +37,8 @@ func _run() -> void:
 	_check(back["boards"]["5x5-01"]["values"] == [0, 3, 0, 1], "a board's digits are restored")
 	_check(back["boards"]["6x6-02"]["solved"] == true, "the solved flag is restored")
 
-	var messy := {"version": ProgressStore.VERSION, "current": -4, "boards": {"x": {"values": ["a", 2.0]}, "y": "junk"}}
-	ProgressStore.save_progress(messy, PATH)
+	var messy := {"version": ProgressStore.VERSION, "current": -4, "boards": {"x": {"values": ["a", 2.0], "solved": "yes"}, "y": "junk"}}
+	_write_raw(JSON.stringify(messy))
 	var clean := ProgressStore.load_progress(PATH)
 	_check(int(clean["current"]) == 0, "a negative current board becomes 0")
 	_check(clean["boards"].has("x") and clean["boards"]["x"]["values"] == [0, 2], "non-numeric digits become blank")
@@ -50,6 +50,14 @@ func _run() -> void:
 
 	_write_raw(JSON.stringify({"version": 99, "current": 3, "boards": {}}))
 	_check(ProgressStore.load_progress(PATH) == ProgressStore.fresh(), "a save from another version starts fresh")
+
+	_write_raw('{"version": null, "current": 1, "boards": {}}')
+	_check(ProgressStore.load_progress(PATH) == ProgressStore.fresh(), "a save with a null version starts fresh, without a crash")
+
+	ProgressStore.save_progress(data, PATH)
+	_write_raw(JSON.stringify({"version": ProgressStore.VERSION, "current": 2, "boards": {"5x5-01": {"values": [1, 2], "solved": true}}}))
+	var again := ProgressStore.load_progress(PATH)
+	_check(int(again["current"]) == 2 and again["boards"]["5x5-01"]["solved"] == true, "a valid save is read back after a rewrite")
 
 	_cleanup()
 	print("SUMMARY test_progress: %d/%d checks passed" % [_checks - _failures, _checks])
