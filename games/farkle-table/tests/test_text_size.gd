@@ -15,7 +15,7 @@ func expect(ok: bool, message: String) -> void:
 
 
 func _initialize() -> void:
-	var watchdog := create_timer(15.0)
+	var watchdog := create_timer(60.0)
 	watchdog.timeout.connect(func() -> void:
 		push_error("text size test watchdog")
 		quit(1))
@@ -46,13 +46,16 @@ func _run() -> void:
 		await process_frame
 	var seen := 0
 	var small: Array[String] = []
-	for node in scene.find_children("*", "Control", true, false):
-		if not _texty(node):
-			continue
-		seen += 1
-		var px := _px(node)
-		if px < MIN_PX:
-			small.append("%s at %d px" % [_describe(node), px])
+	for mode in load("res://scripts/qa.gd").MODES:
+		scene.qa_mode(mode)
+		await process_frame
+		for node in scene.find_children("*", "Control", true, false):
+			if not _texty(node):
+				continue
+			seen += 1
+			var px := _px(node)
+			if px < MIN_PX:
+				small.append("%s: %s at %d px" % [mode, _describe(node), px])
 	expect(seen > 0, "scene has text controls")
 	expect(small.is_empty(), "all text is at least %d px; too small: %s" % [MIN_PX, ", ".join(small)])
 	for node in scene.find_children("*", "ScrollContainer", true, false):

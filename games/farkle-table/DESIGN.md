@@ -1,77 +1,54 @@
-# Farkle Table — design system
+# Farkle Table: design
 
-> **Telemetry:** Configured native releases send minimal first-party usage statistics (such as app opens, sessions and active days) to count monthly active installs (a proxy for MAU). Collection is on by default with a Settings off switch; builds without telemetry configuration, Web exports and forks send nothing. No user content is sent. See [Game Foundry telemetry policy](../../docs/TELEMETRY.md).
+Store name **Farkle Table: Scorekeeper**; bundle and package `com.streamentry.farkletable`; version 1.1.0, build 10. **Demand, age fit and retention not validated.**
 
-> **Emotional promise:** the warm, slightly reckless *one more roll?* of dice night at a friend's kitchen table — honest odds, generous explanations, no casino.
+**Promise.** Farkle as your family plays it: on the phone, or with the real dice and the phone as the score sheet.
 
-## Why this game exists
-Farkle players 40+ already know the game from family tables; store versions skew toward slot-machine chrome, ads between turns, coins and loss-aversion pop-ups. Our concrete improvement: **readable dice, rules that explain every score, an opponent whose temperament is visible, and zero money language**. Hypothesis, not validated demand (see `docs/research/ten-niche-games-10k-mau-2026-12-01.md`).
+## Why this version
+- **Player and job.** An adult of 40 or older who knows Farkle from a kitchen table. Two jobs: a game in between, and adding up when real dice are on the table.
+- **Evidence, 2027-01-02** ([review](../../docs/research/aso-daily/20270102.md)). "farkle scorekeeper" is Apple's first suggestion for "farkle"; nine of its first ten US results have 300 ratings or fewer. Of 353 low reviews of 23 rivals, 73 name ads, 70 the dice or the odds, 57 crashes or lost games, 30 the rules.
+- **Our answer.** House rules for everything; dice that can be checked; an account of luck and choices; a score sheet that does the sums.
+- **Where we trail.** Ratings, years, play against people elsewhere, iPad layout, any player evidence. No rival was installed.
+- **Stop.** See `docs/discovery.json`.
 
-## Fantasy & context
-A bottle-green felt mat on a walnut table under a warm lamp. Ivory dice clatter, you slide the keepers into a wooden tray, and you decide: push or bank. Sessions: 4–12 minutes (quick match to 3,000; full to 10,000). One hand, portrait, thumb-reachable decisions.
+## The one unusual thing
+**The score is kept on a paper pad, and the pad does both jobs.** In a match the computers write on it; with real dice you do. `scripts/paper.gd` draws it: one column each up to four players, one line each from five to eight; ink for points, a red dash for a farkle.
 
-## First 30 seconds
-1. Launch lands on the table, dice already on the felt, one huge brass **Roll** key at thumb height. Coach: *"Roll the six dice."*
-2. After the roll, scoring dice glow softly and show their points. Coach: *"Tap scoring dice to set them aside — ones are 100, fives are 50."*
-3. Coach: *"Roll the rest to push your luck, or Bank to keep this turn's points."* First bank lands with a satisfying count-up.
+## Rules (`scripts/rules.gd`)
+Ten settings: goal, opening score, last turn for the others, three ones, four to six alike (one more triple, twice as much, or flat 1,000/2,000/3,000), straight, three pairs, two triplets, four alike and a pair, three farkles in a row. "Table rules" are those of 1.0; "Bonus rules" are the other common set. The best way to count the chosen dice is always taken. A tie in the last turn goes to whoever reached the goal first. Rules apply to the next match; a match or pad in progress keeps its own.
 
-## Core loop & pacing
-Roll → choose keepers (live "this selection = 350" readout) → Roll again or **Bank** → opponent turn. The opponent's turn is a short visual sequence, ~0.5 s per step and at most 3 s in total: each roll tumbles, its kept dice lift into the tray, then "Steady Sam banked 500." A **Finish their turn** button skips to the end. Reduce motion makes the whole turn instant. Rules and state apply exactly as they would without the playback; input is never held by it. Hot dice (all six scoring) earns a celebratory "Hot dice — roll all six again". A Farkle is a soft, fair moment: dice dim, and the line names the exact odds so it reads as luck, not a mistake: *"Farkle — 2 dice had a 44.4% chance of no score. This turn's 400 is lost."* (`rules.farkle_text`).
+## Dice (`scripts/dice.gd`)
+Every die is a function of the match's seed (from the device's cryptographic source), the chair, the turn, the roll and its place. Nothing that happens in the match changes it. "Same match with the dice of …" exchanges two chairs and counts in no record. The fair-dice page counts every die and compares farkles with the exact chance of each roll.
 
-**Ask the table (optional help):** during a live roll an "Ask the table" key shows one line: the highest-scoring dice and whether a steady player would bank or roll, with the exact no-score risk (`rules.advise`, the Steady threshold). It never selects or plays dice, and it resets on every roll.
+## What a turn is worth (`scripts/odds.gd`)
+Exact, by working back from large turns to small ones over all rolls and choices: 579.6 points under table rules, 542.1 under bonus rules. Near the goal points beyond it count for nothing; in the last turn only passing the leader counts, and the hint gives that chance. Three farkles in a row are left out of the sum, because that loss hangs on earlier turns.
+- **Hint:** first press points and explains with the number that decides, second press takes those dice. It never rolls or banks.
+- **Account:** points = average turns + what the dice brought − what the choices gave away. Exact, tested. The last turn for the others is not in it.
 
-## Retention (ethical)
-Match history ("Last 5 matches"), personal bests (highest single turn, quickest win in turns), solo wins against each opponent in the Menu, a quiet milestone line on the win card at 1, 5, 10, 25 and 50 wins (`rules.milestone`), three opponent temperaments (Careful, Steady, Bold) described in plain words. No streak pressure, no daily bonus, no currency.
+## Computers (`scripts/match.gd`)
+Cora stops early (350), Sam takes some risk (550), Ben rolls on (800); Vera plays the exact odds. Nobody sees a die before it is rolled. Matches to 10,000, 60 each: Vera beat Cora 45, Sam 44, Ben 46; Sam beat Cora 36; Ben and Sam 30 to 30.
 
-## Visual system
-| Token | Hex | Use | Contrast |
-|---|---|---|---|
-| `FELT` | `#1F4A3A` | table surface (full-bleed) + `Look.grain(#000, .07)` | IVORY on FELT 9.6:1 |
-| `FELT_DEEP` | `#163829` | panels inset in the felt, opponent area | |
-| `WALNUT` | `#5B3B26` | tray/rim frames, 6 px border with 2 px darker inner line | |
-| `IVORY` | `#FFF8EA` | dice faces, primary text on felt | |
-| `PIP` | `#1E2B26` | pips, text on ivory/brass | 14:1 on ivory |
-| `BRASS` | `#D8B26A` | primary key (Roll/Bank), held ring, score accents | PIP on BRASS 8.4:1 |
-| `CHALK` | `#E9DFC8` | secondary text on felt | 7.8:1 on FELT |
-| `EMBER` | `#E0866A` | Farkle state text/outline on felt (with the word "Farkle", never color alone) | 4.6:1 on FELT |
+## Score sheet for real dice (`scripts/pad.gd`)
+One to eight names. Tap the dice set aside in this roll, "Next roll", the next ones, then Bank or Farkle. Or type the points. 60 steps can be taken back, also after a restart. The finished sheet can be copied as text.
 
-**Type:** Alegreya (`games/gateless-gate/fonts/Alegreya-Variable.ttf`) weight 700 for scores and the title, 500 for turn narration; Figtree (`games/slowstep/fonts/Figtree-Variable.ttf`) weight 600 for buttons/labels, 500 body. Scores use tabular feel via large Alegreya 44–56 pt.
-
-**Layout (portrait, top→bottom):** title row "Farkle Table" + Menu; **scoreboard** — two brass-edged plaques side by side (You / opponent name + temperament), score 44 pt, a thin progress bar to target, active player plaque raised with a brass edge and "Your turn" text; **keep tray** — walnut-framed strip showing dice set aside this turn + "Turn total 650"; **felt** — 6 `die_face.gd` dice in a 3×2 loose scatter (deterministic small rotations/offsets per slot so it feels thrown, not gridded), each ≥76 px; **selection readout** "Selected: three 4s + a 5 = 450"; **action keys** — Roll (brass, primary) and Bank (ivory), 60 px tall, full width split; narration line. Opponent turns show the same felt (one board, roles swap).
-
-**Iconography:** dice are the only icon system; drawn pips. App icon: two ivory dice (5 and 1) on green felt, one tilted, brass rim light.
-
-## Motion language
-| Event | Motion | Sound/haptic |
+## Look
+| Token | Hex | Use |
 |---|---|---|
-| Roll | each die `tumble()` with 40 ms stagger, small felt "settle" pop | place ×, tap |
-| Select keeper | die lifts (held) + slides into tray (tween position) | tap |
-| Scoring dice after roll | soft brass `scoring` tint, `pulse` | — |
-| Bank | turn total counts up into plaque over 0.6 s, plaque `pop` | chime |
-| Farkle | dice desaturate (modulate), `shake` 4 px once, ember text | error |
-| Hot dice | all six `sweep` brass | chime |
-| Computer turn | each roll `tumble()`s, kept dice fade up toward the tray, the tray total grows; banner line, then the turn passes | tap per roll |
-| Win | ceremony: plaque grows, brass + ivory `celebrate`, "Match won · 10,250 to 8,900 · 14 turns" card with **Play again** primary | solve |
-Reduced motion: values update instantly, no tumble.
+| `FELT`, `FELT_DEEP` | `#1F4A3A`, `#163829` | table; sheets and dark keys |
+| `WALNUT` | `#5B3B26` | tray, frame of sheets |
+| `PAPER`, `PAPER_INK`, `RED` | `#FBF3DC`, `#22302A`, `#A3261A` | score sheet; the one on a die |
+| `BRASS` | `#D8B26A` | the key that goes on, a kept die, the active player |
+| `HINT` | `#F2C14E` | the hint, always with a pointer |
+| `IVORY` | `#FFF8EA` | text, second key |
 
-## Audio direction
-Dice-table set (CC0 clips from Kenney's sound library (kenney.nl), filtered and levelled by `tools/store_catalog/sfx.py`; exact clips in `assets/sfx/sources.json`): soft, woody, never slot-machine bells. No looping music. Silent switch respected.
+Alegreya 700 (numbers, titles) and Figtree 500/650 (words), both SIL OFL. Alegreya also draws Greek and Cyrillic for Figtree; Chinese uses cut Noto Sans SC/TC; other scripts the device's fonts. The dice are our own 3D model (`tools/dice_model.gd`), rendered by `tools/render_art.gd` into one sheet of 18 pictures; the store art uses the same model.
 
-## Accessibility
-Pips + text names on every die; held state = raised + brass ring + "set aside" in its accessibility name. Score combos explained in words. 60 px primary keys. Bank/Roll never adjacent to a destructive action; New match asks to confirm.
+**Play screen:** name, "?", Menu; Play / Score real dice; paper; tray with this turn; dice; one line of text; hint, Bank, Keep and roll. At most 30 words. Nothing is said by color alone: kept dice rise and get a ring, hinted ones a pointer, dice without a score go dark.
 
-## Copy voice
-Friendly table-mate, dry and brief. "Bank 650?" not "BANK NOW!!!". Fix "You's turn" → "Your turn". Opponent: "Steady Sam banked 500."
+**Motion:** dice roll 0.6 s, scores run up 0.6 s, a computer's step 0.62 s ("Skip ahead" ends it). The state is right at once. Reduce motion: everything stands at once. Sounds: the kit's CC0 clips.
 
-## QA modes
-`mid` (after a roll with dice selected), `cpu` (the computer's turn mid-playback), `win` (a staged finished quick match: 3,050 to 2,000 over 13 turns), `menu`, `farkle` (a farkled roll shown).
+## Voice
+A friendly person at the table. Plain numbers ("3 dice miss 28 times in 100"), no praise, no pressure, no gambling words.
 
-## Not doing
-No coins, chips, betting, wagers, jackpots, loot, timers, ads, or win-streak pressure. Rules are documented house rules (see README) — keep them.
-
-## Key events (E2, definitions only — no detailed gameplay analytics in the build)
-
-First launch (no save) · match start (`restart`) · roll · keep · bank · farkle · hot dice · Ask the table opened · match won/lost. These names define candidate game-specific events that are not sent by the build.
-
-## Open validation
-Age fit not validated. Need 10–15 adults 40+ comparing against two leading Farkle apps on readability, pace and opponent fairness perception.
+## Not met
+Return nudges. Native review of 74 languages. Physical devices, players.
