@@ -1411,6 +1411,15 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Un rompecabezas gratuito y sin conexión de apagar las luces en fachadas de casas."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "Durak",
+   "keep": true
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "Un juego de Durak gratis y sin conexión, para una persona contra uno a tres jugadores de la computadora."
   }
  }
 }

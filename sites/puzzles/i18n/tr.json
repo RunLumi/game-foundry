@@ -1409,6 +1409,15 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Ev cephelerinde oynanan ücretsiz, çevrimdışı bir ışıkları söndürme bulmacası."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "Durak",
+   "keep": true
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "Bir kişinin bir ila üç bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı Durak oyunu."
   }
  }
 }

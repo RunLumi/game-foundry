@@ -1377,6 +1377,14 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "一款免费、可离线游玩的关灯解谜游戏,在房屋的正面进行。"
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "杜拉克"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "免费、可离线的杜拉克纸牌游戏，一个人对一到三位电脑玩家。"
   }
  }
 }

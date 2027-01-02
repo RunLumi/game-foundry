@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "category": "card-games",
+  "game_type": "Durak",
+  "also_called": [
+    "Fool",
+    "Podkidnoy Durak",
+    "Perevodnoy Durak"
+  ],
+  "seo_title": "Durak Offline, No Ads | Night Train Durak",
+  "meta_description": "Night Train Durak is a free, offline game of Durak against one to three computer players who cannot see your cards. Throw-in or transfer rules, no ads.",
+  "answer": "Night Train Durak is a free, offline game of Durak for one person against one to three computer players. Durak is also called Fool. You can play throw-in or transfer rules, and a sheet shows which of the 36 cards are already beaten. No ads, coins, betting or account.",
+  "how_to_play": [
+    "Everybody gets six cards from a deck of 36. The next card is turned up and its suit is trump.",
+    "The attacker leads one card. The defender beats it with a higher card of the same suit or with any trump, or takes the cards.",
+    "When every card on the table is beaten, the attackers may throw in cards of ranks that already lie there.",
+    "If everything is beaten, the cards are swept away and the defender attacks next. A defender who takes misses the turn to attack.",
+    "Everybody draws up to six cards while the deck lasts. When it is gone, the last player holding cards is the fool."
+  ],
+  "rules_notes": [
+    {
+      "heading": "How many cards can be played in one bout?",
+      "text": "At most six attack cards, and never more than the defender held when the bout began. With the switch on, the first bout of a hand has at most five."
+    },
+    {
+      "heading": "What is transfer Durak?",
+      "text": "With the transfer switch on, a defender who has not beaten anything yet may lay a card of the same rank beside the attack and pass it to the next player, if that player holds enough cards."
+    },
+    {
+      "heading": "Who begins?",
+      "text": "In the first hand the player with the lowest trump. After that the player on the fool's right attacks the fool."
+    }
+  ],
+  "tips": [
+    "Lead your low cards of plain suits first and keep trumps for the end.",
+    "Before you throw in a high card, look at the sheet of beaten cards.",
+    "Taking a small bout early can be cheaper than spending a high trump."
+  ],
+  "faq": [
+    {
+      "q": "Can I play against other people?",
+      "a": "No. Night Train Durak is for one person against one to three computer players."
+    },
+    {
+      "q": "Do the computer players see my cards?",
+      "a": "No. Each is given its own cards, the table, the discard pile, how many cards everybody holds and what somebody picked up in front of everyone."
+    },
+    {
+      "q": "Is there betting, money or coins in the game?",
+      "a": "No. Nothing is staked. Each hand you do not lose is one station further on the route."
+    },
+    {
+      "q": "Are there ads or purchases?",
+      "a": "No."
+    },
+    {
+      "q": "Can I play with 52 or 24 cards, or in teams?",
+      "a": "No. The deck has 36 cards and everybody plays alone."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/night-train-durak/scripts/rules.gd"
+    },
+    {
+      "claim": "computer players know only what their seat has seen",
+      "file": "games/night-train-durak/scripts/ai.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/night-train-durak/README.md"
+    }
+  ]
+}

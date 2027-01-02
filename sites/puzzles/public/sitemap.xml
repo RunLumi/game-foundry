@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -202,7 +202,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/cribbage-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/cribbage-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/cribbage-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/cribbage-table/shot-2.webp</image:loc></image:image>
@@ -211,7 +211,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/euchre-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/euchre-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/euchre-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/euchre-table/shot-2.webp</image:loc></image:image>
@@ -220,7 +220,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/spades-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/spades-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/spades-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/spades-table/shot-2.webp</image:loc></image:image>
@@ -229,7 +229,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/hearts-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/hearts-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/hearts-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/hearts-table/shot-2.webp</image:loc></image:image>
@@ -238,7 +238,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/prop-and-cop/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/prop-and-cop/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/prop-and-cop/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/prop-and-cop/shot-2.webp</image:loc></image:image>
@@ -247,7 +247,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/rooftop-two/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/rooftop-two/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/rooftop-two/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/rooftop-two/shot-2.webp</image:loc></image:image>
@@ -255,8 +255,17 @@
     <image:image><image:loc>https://runlumi.app/games/rooftop-two/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/night-train-durak/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/gin-rummy-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/gin-rummy-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/gin-rummy-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/gin-rummy-table/shot-2.webp</image:loc></image:image>
@@ -265,7 +274,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/canasta-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/canasta-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/canasta-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/canasta-table/shot-2.webp</image:loc></image:image>
@@ -274,7 +283,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pinochle-parlor/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/pinochle-parlor/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pinochle-parlor/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pinochle-parlor/shot-2.webp</image:loc></image:image>
@@ -283,7 +292,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/crazy-eights-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/crazy-eights-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/crazy-eights-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/crazy-eights-table/shot-2.webp</image:loc></image:image>
@@ -292,7 +301,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/hanafuda-garden/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/hanafuda-garden/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/hanafuda-garden/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/hanafuda-garden/shot-2.webp</image:loc></image:image>
@@ -301,7 +310,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/freecell-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/freecell-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/freecell-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/freecell-table/shot-2.webp</image:loc></image:image>
@@ -310,7 +319,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pyramid-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/pyramid-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pyramid-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/pyramid-table/shot-2.webp</image:loc></image:image>
@@ -319,7 +328,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/tripeaks-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/tripeaks-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/tripeaks-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/tripeaks-table/shot-2.webp</image:loc></image:image>
@@ -1068,7 +1077,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/zh-cn/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -1293,7 +1302,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/es-mx/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -1518,7 +1527,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/hi/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -1743,7 +1752,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ar/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -1968,7 +1977,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pt-br/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -2193,7 +2202,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/id/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -2418,7 +2427,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/fr/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -2643,7 +2652,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ja/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -2868,7 +2877,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ru/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -3093,7 +3102,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/de/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -3318,7 +3327,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ko/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -3543,7 +3552,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/tr/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -3768,7 +3777,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/it/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
@@ -3993,7 +4002,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pl/card-games/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/card-games/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/card-games/"/>
