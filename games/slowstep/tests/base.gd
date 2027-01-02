@@ -118,16 +118,22 @@ func press(button: BaseButton) -> bool:
     return true
 
 
-## A real finger: down and up in the middle of the control.
+## A real finger, down and up in the middle of the control. A phone sends each of them twice: as the mouse
+## event that Godot makes of it, and as the touch itself. A button may answer only once.
 func touch(control: Control) -> void:
     var at: Vector2 = control.get_global_rect().get_center()
     for down in [true, false]:
         var event := InputEventMouseButton.new()
+        event.device = InputEvent.DEVICE_ID_EMULATION
         event.button_index = MOUSE_BUTTON_LEFT
         event.position = at
         event.global_position = at
         event.pressed = down
         control.get_viewport().push_input(event, true)
+        var finger := InputEventScreenTouch.new()
+        finger.position = at
+        finger.pressed = down
+        control.get_viewport().push_input(finger, true)
 
 
 func controls(node: Node, out: Array = []) -> Array:

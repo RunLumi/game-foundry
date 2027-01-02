@@ -33,6 +33,13 @@ func _init() -> void:
         (what as Signal).connect(queue_redraw)
 
 
+## A phone sends a finger twice: as the mouse event Godot makes of it, and as the touch itself. A button
+## that answers on the way down (Godot 4.7.2) takes both, and one tap would be two steps.
+func _gui_input(event: InputEvent) -> void:
+    if event is InputEventScreenTouch:
+        accept_event()
+
+
 func set_caption(text_: String) -> void:
     if caption.text != text_:
         caption.text = text_
