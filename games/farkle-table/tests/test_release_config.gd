@@ -31,5 +31,6 @@ func _initialize() -> void:
 	check(presets.contains("permissions/vibrate=true"), "Android may play the haptics the game asks for")
 	check(presets.count('include_filter="telemetry.cfg"') == 2, "both store builds carry the statistics settings")
 	check(ProjectSettings.get_setting("application/config/quit_on_go_back") == false, "Back reaches the game before Android leaves it")
+	check(presets.contains('adaptive_monochrome_432x432="res://icon_mono.png"') and FileAccess.file_exists("res://icon_mono.png"), "themed icons on Android show two dice, not the robot of the engine")
 	print("test_release_config failures = ", failures)
 	quit(1 if failures else 0)
