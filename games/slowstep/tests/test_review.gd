@@ -105,8 +105,12 @@ func _late_is_pale() -> void:
 
 func _pages_follow_the_finger(app: Control) -> void:
     for page in ["language", "menu", "gallery"]:
+        # How tall a line is depends on the fonts of the machine: at 100% the menu fits this screen on Linux.
+        app.set_setting("text_scale", 1.5 if page == "menu" else 1.0)
         app._open(page)
         await _frames(40)
+        var beyond: float = app.pages.scroll.get_v_scroll_bar().max_value - app.pages.scroll.size.y
+        expect(beyond > 60.0, "%s is longer than the screen (%d)" % [page, beyond])
         var lang: String = app.data["settings"]["lang"]
         var target: Button = null
         for b in app.pages.column.find_children("*", "Button", true, false):
@@ -120,6 +124,7 @@ func _pages_follow_the_finger(app: Control) -> void:
         expect(app.pages.current == page and app.data["settings"]["lang"] == lang, page + ": the drag presses nothing")
         app.pages.close()
         await _frames(2)
+    app.set_setting("text_scale", 1.0)
 
 
 func _space_is_one_step(app: Control) -> void:

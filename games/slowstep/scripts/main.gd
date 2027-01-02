@@ -230,10 +230,17 @@ func _layout() -> void:
 
 ## The line under the sheet: before the first step one text, then name and count.
 func _lay_plate(begun: bool) -> void:
-    var count_w: float = 96.0 * Look.scale if begun else 0.0
+    var count_w: float = _count_width() if begun else 0.0
     plate_count.visible = begun
     _put(plate_name, _plate.position.x, _plate.position.y, _plate.size.x - count_w - (8.0 if begun else 0.0), _plate.size.y)
     _put(plate_count, _plate.end.x - count_w, _plate.position.y, count_w, _plate.size.y)
+
+
+## Room for the widest count of this walk, so that the name gets the rest and nothing moves on the way.
+func _count_width() -> float:
+    var target: int = int(state["target"])
+    var widest: String = I18n.clue("%d / %d" % [target, target])
+    return minf(96.0 * Look.scale, ceilf(Look.bold.get_string_size(widest, HORIZONTAL_ALIGNMENT_LEFT, -1, Look.px(20)).x) + 4.0)
 
 
 func _put(node: Control, x: float, y: float, w: float, h: float) -> void:
