@@ -92,7 +92,10 @@ func _take_walk() -> void:
         return
     _clock_base_ms = maxi(_clock_base_ms, _ms(float(state["last_event_t"])) + 1000 - int(Time.get_ticks_msec()))
     if not Rules.is_done(state):
-        state = Rules.renewed(state, _now())
+        var carried: Dictionary = Rules.renewed(state, _now())
+        if carried != state:
+            state = carried
+            _save()
     pause_walk()
 
 

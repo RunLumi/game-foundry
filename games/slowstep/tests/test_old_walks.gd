@@ -102,8 +102,9 @@ func _old_save(rng: RandomNumberGenerator) -> void:
 
     var app: Control = await make_app(Vector2i(414, 896), {}, true)
     var want: Dictionary = oracle("normal", current["events"])
-    expect(app.state["outcomes"] == want["outcomes"] and app.state["rules"] == 1, "the walk goes on as it was")
-    expect(app.state["events"].back()["k"] == "p", "with a new beat")
+    expect(app.state["outcomes"] == want["outcomes"] and app.state["born"] == 1, "the steps of the walk stay as they were")
+    expect(app.state["rules"] == 2, "and it goes on under the rules of today")
+    expect(app.state["events"].back()["k"] == "n" and app.state["last_step_t"] < 0.0, "with a new beat")
     press(app.gallery_button)
     await frames(3)
     var hung: int = 0

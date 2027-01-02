@@ -34,7 +34,7 @@ func _bands() -> void:
         expect(Rules.classify(pace, high + E, -1.0) == "loose", pace + ": too late is pale")
         var mid: float = (low + high) * 0.5
         expect(Rules.classify(pace, mid + even - 0.001, mid) == "clean", pace + ": within even")
-        expect(Rules.classify(pace, mid + even + 0.001, mid) == "smudge", pace + ": uneven, slower")
+        expect(Rules.classify(pace, mid + even + 0.001, mid) == "loose", pace + ": slower than the beat is pale, never a blot")
         expect(Rules.classify(pace, mid - even - 0.001, mid) == "smudge", pace + ": uneven, faster")
 
 
@@ -107,8 +107,12 @@ func _why() -> void:
     expect(second["why"] == "" and second["outcome"] == "clean", "clear: no why")
     expect(Rules.add_step(base, 1.5)["why"] == "fast", "hurried: fast")
     expect(Rules.add_step(base, 5.0)["why"] == "late", "long pause: late")
-    var uneven: Dictionary = Rules.add_step(second["state"], 5.45)
-    expect(uneven["outcome"] == "smudge" and uneven["why"] == "uneven", "slower than the beat: uneven")
+    var slower: Dictionary = Rules.add_step(second["state"], 5.45)
+    expect(slower["outcome"] == "loose" and slower["why"] == "late", "slower than the beat: pale and late")
+    var uneven: Dictionary = Rules.add_step(second["state"], 4.55)
+    expect(uneven["outcome"] == "smudge" and uneven["why"] == "uneven", "quicker than the beat: uneven")
+    var long_pause: Dictionary = Rules.add_step(second["state"], 9.0)
+    expect(long_pause["outcome"] == "loose" and long_pause["why"] == "late", "a long pause after an even beat: pale")
     for reason in ["fast", "uneven", "late"]:
         expect(Words.why(reason) != "", "a sentence for " + reason)
     expect(Words.why("") == "", "no sentence without a reason")
@@ -172,9 +176,9 @@ func _model_outcomes(pace: String, events: Array) -> Array:
         var interval: float = -1.0
         if last >= 0.0:
             interval = float(event["t"]) - last
-            if interval < WANT[pace][0] or (previous >= 0.0 and absf(interval - previous) > WANT[pace][2]):
+            if interval < WANT[pace][0] or (previous >= 0.0 and previous - interval > WANT[pace][2]):
                 outcome = "smudge"
-            elif interval > WANT[pace][1]:
+            elif interval > WANT[pace][1] or (previous >= 0.0 and interval - previous > WANT[pace][2]):
                 outcome = "loose"
         out.append(outcome)
         previous = interval if outcome == "clean" else -1.0
@@ -214,7 +218,7 @@ func _model() -> void:
                 while events.back()["k"] != "s":
                     events.pop_back()
                 events.pop_back()
-                if not events.is_empty():
+                if not events.is_empty() and events.back()["k"] == "s":
                     events.append({"k": "p", "t": t})
         if state["outcomes"] != _model_outcomes(pace, events):
             wrong["outcomes"] += 1
