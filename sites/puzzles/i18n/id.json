@@ -1440,6 +1440,23 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "Permainan Durak gratis dan offline untuk satu orang melawan satu sampai tiga pemain komputer."
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "Cassino",
+   "keep": true
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "Cassino, permainan kartu jumlah dan gabungan, untuk satu orang melawan komputer. Gratis dan offline."
+  },
+  "game.erne-spotter.type": {
+   "en": "Crosswordese word drill",
+   "text": "Latihan kata teka-teki silang"
+  },
+  "game.erne-spotter.blurb": {
+   "en": "An offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again.",
+   "text": "Permainan luring untuk mempelajari kata-kata pendek yang berulang kali dipakai teka-teki silang bahasa Inggris, seperti erne, etui, dan olio."
   }
  }
 }

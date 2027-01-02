@@ -15,7 +15,7 @@ npm run preview
 npm run deploy:preview
 ```
 
-`npm run test` exercises the existing one-puzzle browser research slice. That slice is clearly labeled as a research prototype, not the complete mobile game or a native build. The marketing pages contain no analytics, account flow, form submission, or external font dependency.
+`npm run test` exercises the existing one-puzzle browser research slice. That slice is clearly labeled as a research prototype, not the complete mobile game or a native build. The marketing pages use Google Analytics to count visits and contain no account flow, form submission, or external font dependency.
 
 ## Cloudflare Worker deployment
 

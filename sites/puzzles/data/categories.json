@@ -35,6 +35,7 @@
         "pinochle-parlor",
         "crazy-eights-table",
         "hanafuda-garden",
+        "kitchen-cassino",
         "freecell-table",
         "pyramid-table",
         "tripeaks-table"
@@ -119,7 +120,8 @@
         "acrostic-notes",
         "word-ladder-lane",
         "word-square-studio",
-        "vowel-garden"
+        "vowel-garden",
+        "erne-spotter"
       ]
     },
     "board-and-dice-games": {

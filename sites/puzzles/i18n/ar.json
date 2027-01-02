@@ -1393,6 +1393,22 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "لعبة دوراك مجانية تعمل دون اتصال، لشخص واحد ضد لاعب إلى ثلاثة لاعبين من الحاسوب."
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "كاسينو"
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "كاسينو، لعبة الورق بالجمع والبناء، لشخص واحد أمام الكمبيوتر. مجانية وتعمل دون إنترنت."
+  },
+  "game.erne-spotter.type": {
+   "en": "Crosswordese word drill",
+   "text": "تدريب على كلمات الكلمات المتقاطعة"
+  },
+  "game.erne-spotter.blurb": {
+   "en": "An offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again.",
+   "text": "لعبة تعمل دون إنترنت لتعلّم الكلمات القصيرة التي تتكرر في الكلمات المتقاطعة الإنجليزية، مثل erne وetui وolio."
   }
  }
 }

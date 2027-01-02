@@ -1394,6 +1394,22 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "免费、可离线的杜拉克纸牌游戏，一个人对一到三位电脑玩家。"
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "卡西诺纸牌"
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "卡西诺纸牌，一款凑数与组合的纸牌游戏，单人对战电脑。免费，可离线游玩。"
+  },
+  "game.erne-spotter.type": {
+   "en": "Crosswordese word drill",
+   "text": "填字游戏常见词练习"
+  },
+  "game.erne-spotter.blurb": {
+   "en": "An offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again.",
+   "text": "一款离线游戏，帮你记住 erne、etui、olio 这类在英文填字游戏中反复出现的短词。"
   }
  }
 }

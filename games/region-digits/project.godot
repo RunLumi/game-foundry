@@ -1,5 +1,5 @@
 ; Engine configuration file.
-; Region Digits, Godot 4.7.2 project (building stage: rules and tests only).
+; Region Digits, Godot 4.7.2 project. Play screen: tap a square, tap a digit; boards ship in data/.
 
 config_version=5
 
@@ -8,3 +8,22 @@ config_version=5
 config/name="Region Digits"
 config/description="Offline region-digit logic puzzles for adults 40 and over."
 config/features=PackedStringArray("4.7")
+run/main_scene="res://scenes/main.tscn"
+
+[autoload]
+
+FoundryTelemetry="*res://scripts/telemetry/telemetry.gd"
+FoundryAppleNet="*res://addons/foundry_apple_net/apple_net.gd"
+
+[display]
+
+window/size/viewport_width=414
+window/size/viewport_height=896
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.9569, 0.9373, 0.8941, 1)

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "game_slug": "region-digits",
+  "source_commit": "pending",
+  "source_note": "Describes only the play slice on this branch: 24 boards, the play screen, the help sheet, saved progress and the settings switch. No signed build exists yet.",
+  "status": "draft - not release approved",
+  "source_locale": "en-US",
+  "apple": {
+    "name": "Region Digits",
+    "subtitle": "Offline logic grid puzzle",
+    "description": "Region Digits is a calm logic puzzle for adults who like grid puzzles.\n\nThe board is split into regions. Fill every empty square with a digit so that:\n• each region holds the digits 1 to its size, once each\n• equal digits never touch, not even on a diagonal\n\nSome digits are given and cannot be changed. Tap a square, then a digit. Tap the same digit again to clear it. Undo takes back each change.\n\n24 BOARDS\n• Twelve 5 x 5 boards and twelve 6 x 6 boards, each with one complete answer\n• Wrong digits are underlined, so you see the mistake at once\n• Hint puts the next digit in an outlined square, and ? explains why\n\nCALM PLAY\n• No timer, no lives, no streaks, no ads, no account\n• Your place and your digits are saved on the device, so you can stop and come back\n• Plays offline\n\nSends anonymous usage statistics, which you can turn off in Settings. Your answers are never sent.",
+    "keywords": "region,number puzzle,logic grid,offline,digits,grid,no timer,no ads,quiet,adults",
+    "promotional_text": "A calm logic grid for adults: regions, digits, no timer, and a hint that explains itself. Works offline.",
+    "support_url": "https://runlumi.app/games/region-digits/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "release_notes": "First version: 24 offline boards, Undo, Restart, hints with a reason, saved progress and a Settings switch for anonymous usage statistics.",
+    "review_items": {
+      "purpose": "Region Digits is an original offline logic puzzle for adults. The player fills a board of regions with digits under two rules.",
+      "steps": "Open the app. Tap an empty square, then a digit in the pad. Press Hint for a suggested digit and ? for the reason. Undo and Restart undo changes. Next opens the next board. The app needs no account and no network."
+    }
+  },
+  "google_play": {
+    "title": "Region Digits",
+    "short_description": "Fill each region with digits. No timer, no ads, works offline.",
+    "full_description": "Region Digits is a calm logic puzzle for adults who like grid puzzles.\n\nThe board is split into regions. Fill every empty square with a digit so that:\n• each region holds the digits 1 to its size, once each\n• equal digits never touch, not even on a diagonal\n\nSome digits are given and cannot be changed. Tap a square, then a digit. Tap the same digit again to clear it. Undo takes back each change.\n\n24 BOARDS\n• Twelve 5 x 5 boards and twelve 6 x 6 boards, each with one complete answer\n• Wrong digits are underlined, so you see the mistake at once\n• Hint puts the next digit in an outlined square, and ? explains why\n\nCALM PLAY\n• No timer, no lives, no streaks, no ads, no account\n• Your place and your digits are saved on the device, so you can stop and come back\n• Plays offline\n\nSends anonymous usage statistics, which you can turn off in Settings. Your answers are never sent.",
+    "support_url": "https://runlumi.app/games/region-digits/",
+    "privacy_policy_url": "https://runlumi.app/games/privacy/",
+    "support_email": "hi@mosselora.com",
+    "release_notes": "First version: 24 offline boards, Undo, Restart, hints with a reason, saved progress and a Settings switch for anonymous usage statistics.",
+    "promotional_text": "A calm logic grid for adults: regions, digits, no timer, and a hint that explains itself. Works offline."
+  },
+  "release_decisions": {
+    "bundle_id": "com.streamentry.regiondigits",
+    "package_id": "com.streamentry.regiondigits",
+    "version_name": "1.0.0",
+    "version_code": 1,
+    "price": "free",
+    "territories": "all available",
+    "age_rating": "to be confirmed by the owner (no ads, no accounts, no purchases, no user content)",
+    "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Anonymous usage statistics, which the player can turn off in Settings. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit.",
+    "automatic_release": "AFTER_APPROVAL",
+    "audience_fit_45_plus": "unknown"
+  }
+}

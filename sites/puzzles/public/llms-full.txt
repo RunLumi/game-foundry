@@ -612,6 +612,44 @@ Questions:
 - Is this the traditional hanafuda game? No. It is a koi-koi style practice game with its own card text, and it does not include the sake-view or multiplier variants.
 - How do I know what a card is? Each card shows its month number and name, its category as a word, and a shape, so you can tell the cards apart without relying on colour.
 
+### Kitchen Table Cassino (Cassino)
+
+URL: https://runlumi.app/games/kitchen-cassino/
+Available: not available to download yet
+
+Kitchen Table Cassino is Cassino, the card game of sums and builds, for one person against the computer, free and offline. Take cards off the table by matching or adding them, or peg cards together for later. Each take is written as a sum, each point is listed with its card, and the deck can be turned face up after the hand. Nothing is wagered. No ads, no sign-up.
+
+How to play:
+1. Each player gets four cards and four cards are laid face up on the table. When both hands are empty, four more are dealt to each, until the pack is used up.
+2. On your turn play one card. It can capture table cards of the same value, or sets of cards that add up to it. Jacks, queens and kings only take one card of their own rank.
+3. Instead you can build: put your card with table cards to make a value you will take later. You must still hold the card that takes it.
+4. Or you lay the card on the table. While a build of yours is on the table you may not do that.
+5. Taking every card off the table is a sweep. The cards left at the end go to whoever captured last.
+6. Most cards score 3, most spades 1, the ten of diamonds 2, the two of spades 1, each ace 1 and each sweep 1. The game is to 21.
+
+Can I capture cards with a jack, queen or king? Only one card of the same rank at a time. Picture cards have no number, so they cannot be part of a sum or a build.
+
+Must I capture when I can? No. You may lay a card on the table even if it could capture, unless you have a build of your own on the table.
+
+Can the other player take my build? Yes. Anyone holding a card of the build's value may capture it. A single build can also be raised, by a player who holds the card for the new value.
+
+Tips:
+- Aces, the ten of diamonds and the two of spades are worth points by themselves.
+- Leaving a total of 10 or less on the table gives the other side a chance to sweep.
+- A build is only safe if the other player does not hold its value.
+
+Questions:
+- Is Kitchen Table Cassino free? Kitchen Table Cassino will be free. There are no ads, no in-app purchases and no subscription.
+- Does Kitchen Table Cassino work offline? Yes. Kitchen Table Cassino plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Kitchen Table Cassino on? Kitchen Table Cassino is not available to download yet.
+- Does Kitchen Table Cassino collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Kitchen Table Cassino has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Kitchen Table Cassino? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can the computer see what I am holding? No. Nan, Uncle Ray and Great-aunt Dot each get what a person in that chair would see: their own cards, the table, both piles of captured cards and the number of cards still to be dealt.
+- When is the deck shuffled? Once, before the first card of a hand. A short code for the order is put on the table at that moment, and after the hand you can turn the whole deck face up and see every card where it lay.
+- Does it cost anything or involve money? No. It is free, sells nothing and shows no advertising. Cassino is the name of a traditional card game; nothing is wagered.
+- Can two people play, or can I have two opponents? No. This version is one person against one of three computer players.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### FreeCell Table (FreeCell)
 
 URL: https://runlumi.app/games/freecell-table/
@@ -2488,6 +2526,54 @@ Questions:
 - How many phrases are in Vowel Garden? 120 original boards in chapters of ten. Each board unlocks the next once it is solved, and each chapter's garden bed fills with flowers as you solve it.
 - Can I type the vowels on a hardware keyboard? Yes. Type a vowel and the next blank is selected for you. The large on-screen keypad works the same way.
 - Are the phrases in English? Yes. The phrases and their word list are in English, so the puzzles are played in English.
+
+### Erne Spotter (Crosswordese word drill)
+
+URL: https://runlumi.app/games/erne-spotter/
+Available: not available to download yet
+
+Erne Spotter is an offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again. You read an original clue and type the word into a small crossing grid. Words you get wrong or peek at come back soon. It holds 378 words, with no timer and no ads.
+
+How to play:
+1. Tap a square, or use the arrows beside the clue, to choose a word.
+2. Type the word on the letter keys. A full word that is right stays in the grid.
+3. Press the eye key to see one letter when you are stuck. That word will come back sooner.
+4. Fill every word to finish the corner and read the list of its words and notes.
+5. Open the field guide with the book button to look through the words you have met.
+
+When does a word come back? A word typed without help waits longer each time. A word you got wrong or peeked at is offered again within a few corners.
+
+Does a wrong letter cost anything? No. Change the letter and carry on. The word is simply marked to come back sooner.
+
+Are the words in my language? No. The words and clues are in English, like the crosswords they belong to. The menus are in 36 languages.
+
+Features:
+- A word you type without help counts as spotted, and it waits longer before it comes back.
+- A word you get wrong, or peek at, comes back soon.
+- New words join as you go, the most common ones first.
+- After each corner you see its words again with their clues, and for some a field note worth remembering.
+- 378 short words with original clues, in ten groups: wild things, kitchen and table, shore and sea, old words, on the map, music and page, green things, bits and pieces, myths and small talk.
+- A field guide of the words you have met. Words you have not met stay hidden.
+- No timer, no lives, no ads, no purchases, no account. Plays offline.
+- Larger text, high contrast, night colours and reduced motion.
+- Back up your notebook, restore it, or copy your field notes as text.
+
+Tips:
+- Crossing letters often give away a word you only half remember.
+- Read the field note after a corner: one odd fact is usually enough to keep a word.
+- Try the word before you peek, even a wrong guess helps it stick.
+
+Questions:
+- Is Erne Spotter free? Erne Spotter will be free. There are no ads, no in-app purchases and no subscription.
+- Does Erne Spotter work offline? Yes. Erne Spotter plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Erne Spotter on? Erne Spotter is not available to download yet.
+- Does Erne Spotter collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Erne Spotter has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Erne Spotter? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- What is crosswordese? The short, vowel-rich words that crossword makers use often because they fit a grid well, though few people meet them elsewhere.
+- Is there a timer? No. There is no timer and there are no lives.
+- Does it work offline? Yes. All the words are in the app. Anonymous usage statistics are sent when a connection is there, and can be switched off in Settings.
+- Are there ads or purchases? No.
+- Will it solve my crossword for me? No. It teaches a list of common short words; it does not look up answers to other puzzles.
 
 ## Board and dice games
 
