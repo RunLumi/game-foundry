@@ -1,44 +1,46 @@
 {
-  "schema_version": 1,
-  "game_slug": "slowstep",
-  "source_commit": "pending",
-  "source_note": "MM-009 mindful-mechanics prototype (Godot 4.7.2). Research prototype; demand and 40+ fit not validated.",
-  "status": "draft — not release approved",
-  "source_locale": "en-US",
-  "apple": {
-    "name": "Slowstep: Ink Walks",
-    "subtitle": "One step, one brush mark",
-    "description": "Tap Step as each foot lands and watch a landscape take shape in ink. Choose a Short, Medium or Long walk. Every finished walk is saved to a gallery you can open and look at again. Works offline. No account, no sensors, no ads, no scores or rankings. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "walking,ink,painting,landscape,steps,gallery,offline,art",
-    "support_url": "https://runlumi.app/games/slowstep/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "review_items": {
-      "purpose": "Slowstep: Ink Walks is a rhythm-and-drawing game; an original, offline single-player game for adults who enjoy calm, unhurried play. It has large on-screen controls and no ads, purchases or sign-in.",
-      "setup": "no account, login, sample file or configuration. Launch the app, choose a Short, Medium or Long walk, and tap Step in time; each step adds brush marks to an ink landscape. Finished walks are saved to an on-device gallery. The app uses no sensors. Progress is saved on the device only.",
-      "material": "not applicable. All content, text and art are original to this app."
-    },
-    "release_notes": "The app now opens straight onto your walk, so your first tap is your first step. Each finished painting gets a small seal with its walk number. Walks are named by their landscape, and the Gallery shows which of the six landscapes you have painted. A new High contrast option in the Menu makes the ink, washes and buttons easier to see. If a saved file can't be read, the app now says so calmly and opens a fresh page."
+ "schema_version": 1,
+ "game_slug": "slowstep",
+ "source_commit": "pending",
+ "source_note": "Listing master for 1.1.0, written from the build of run 20270102-0403. Demand and 40+ fit not validated.",
+ "status": "release candidate — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Slowstep: Ink Walks",
+  "subtitle": "One step, one brush mark",
+  "description": "A blank sheet of handmade paper, and your own slow steps. With every step a part of an ink painting blooms out of the paper, until a whole landscape stands there and a red seal is pressed into the corner.\n\nONE STEP, ONE BRUSH MARK\n• Tap Step as each foot lands: a walking meditation around the room, or a few quiet minutes in a chair\n• Even steps leave clear ink, a long pause leaves pale ink, a hurried step makes the ink run\n• A brush circle closes round the button and shows when the next step is due. Switch it off when you have the beat\n\n24 INK PAINTINGS TO FIND\n• A river boat, a snow village, two deer at dawn, a lighthouse, three cranes, a whale in the bay\n• Each in black ink with one single color\n• Your last 60 walks hang in the Gallery, with every pale place and every blot\n\nWALKS THAT FIT YOUR DAY\n• 20, 40 or 80 steps\n• Three paces: everyday, slow and very slow\n• Calls and other apps only pause the walk\n• Step back lifts the last step off the paper\n\nTHE SOUND OF WALKING\n• Every clear step plucks the next note of a quiet tune, a low bell ends the walk\n• Sound and vibration have their own switches\n\nEASY ON THE EYES\n• One large button, very few words\n• Text up to 150%, High contrast, Reduce motion\n• 75 languages\n• Backup of all walks by copy and paste\n\nNo points, no streaks, no countdown, nothing to buy. The app does not count your real steps and uses no sensors.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "keywords": "walking,meditation,mindful,calm,relax,drawing,rhythm,zen,sumi,landscape,offline,no wifi,slow,game",
+  "support_url": "https://runlumi.app/games/slowstep/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "review_items": {
+   "purpose": "Slowstep: Ink Walks is an original, offline single-player rhythm game: a steady beat of taps uncovers ink paintings. It has one large control, and no ads, purchases or sign-in. It sends anonymous usage statistics, with a switch in the menu.",
+   "setup": "No account, login, sample file or configuration. Launch the app and tap the round Step button about once every two seconds, when the brush circle around it has closed. Each tap uncovers a part of an ink painting. After 20 steps the painting is sealed and hangs in the Gallery (picture icon). Help is behind the question mark. The app uses no sensors.",
+   "material": "not applicable. All content, text and art are original to this app."
   },
-  "google_play": {
-    "title": "Slowstep: Ink Walks",
-    "short_description": "Tap Step as each foot lands and paint a walk in ink. Works offline.",
-    "full_description": "Tap Step as each foot lands and watch a landscape take shape in ink. Choose a Short, Medium or Long walk. Every finished walk is saved to a gallery you can open and look at again. Works offline. No account, no sensors, no ads, no scores or rankings. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "support_url": "https://runlumi.app/games/slowstep/",
-    "privacy_policy_url": "https://runlumi.app/games/privacy/",
-    "support_email": "hi@mosselora.com"
-  },
-  "release_decisions": {
-    "bundle_id": "com.streamentry.slowstep",
-    "package_id": "com.streamentry.slowstep",
-    "version_name": "1.0.2",
-    "version_code": 9,
-    "price": "free",
-    "apple_id": "6842236429",
-    "play_app_id": null,
-    "audience_fit_45_plus": "unknown",
-    "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
-    "automatic_release": "AFTER_APPROVAL"
-  },
-  "keyword_status": "draft terms; no keyword-demand evidence",
-  "english_review": "not yet reviewed by the account owner"
+  "release_notes": "• 24 real ink paintings take the place of the drawn lines. Every step lets a part of one bloom out of the paper.\n• A brush circle shows when the next step is due.\n• Kinder: one slip leaves one blot, calls only pause the walk, and you can take a step back.\n• Each step has its own note, and a bell ends the walk.\n• A third pace for everyday walking.\n• A Gallery of pictures, backup, and 75 languages.\nYour finished walks stay. They are painted again in the new ink.",
+  "promotional_text": "Walk slowly and a landscape appears: 24 ink paintings that bloom out of blank paper, one step at a time. Offline, no ads, nothing to buy."
+ },
+ "google_play": {
+  "title": "Slowstep: Calm Ink Painting",
+  "short_description": "A walking meditation in ink: step slowly and a painting blooms. Offline, no ads.",
+  "full_description": "A blank sheet of handmade paper, and your own slow steps. With every step a part of an ink painting blooms out of the paper, until a whole landscape stands there and a red seal is pressed into the corner.\n\nONE STEP, ONE BRUSH MARK\n• Tap Step as each foot lands: a walking meditation around the room, or a few quiet minutes in a chair\n• Even steps leave clear ink, a long pause leaves pale ink, a hurried step makes the ink run\n• A brush circle closes round the button and shows when the next step is due. Switch it off when you have the beat\n\n24 INK PAINTINGS TO FIND\n• A river boat, a snow village, two deer at dawn, a lighthouse, three cranes, a whale in the bay\n• Each in black ink with one single color\n• Your last 60 walks hang in the Gallery, with every pale place and every blot\n\nWALKS THAT FIT YOUR DAY\n• 20, 40 or 80 steps\n• Three paces: everyday, slow and very slow\n• Calls and other apps only pause the walk\n• Step back lifts the last step off the paper\n\nTHE SOUND OF WALKING\n• Every clear step plucks the next note of a quiet tune, a low bell ends the walk\n• Sound and vibration have their own switches\n\nEASY ON THE EYES\n• One large button, very few words\n• Text up to 150%, High contrast, Reduce motion\n• 75 languages\n• Backup of all walks by copy and paste\n\nNo points, no streaks, no countdown, nothing to buy. The app does not count your real steps and uses no sensors.\n\nPlays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+  "support_url": "https://runlumi.app/games/slowstep/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com",
+  "release_notes": "• 24 real ink paintings take the place of the drawn lines. Every step lets a part of one bloom out of the paper.\n• A brush circle shows when the next step is due.\n• Kinder: one slip leaves one blot, calls only pause the walk, and you can take a step back.\n• Each step has its own note, and a bell ends the walk.\n• A third pace for everyday walking.\n• A Gallery of pictures, backup, and 75 languages.\nYour finished walks stay. They are painted again in the new ink."
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.slowstep",
+  "package_id": "com.streamentry.slowstep",
+  "version_name": "1.1.0",
+  "version_code": 10,
+  "price": "free",
+  "apple_id": "6842236429",
+  "play_app_id": "4974456917152614225",
+  "audience_fit_45_plus": "unknown",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "automatic_release": "AFTER_APPROVAL"
+ },
+ "keyword_status": "draft terms; no keyword-demand evidence",
+ "english_review": "not yet reviewed by the account owner"
 }

@@ -1236,8 +1236,8 @@
    "text": "Yürüyerek çizim oyunu"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Her ayak yere bastığında Step düğmesine dokunduğunuz, her adımın mürekkep bir manzaraya fırça izi bıraktığı çevrimdışı bir yürüme ve çizim oyunu."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Yavaş ve düzenli adımların bir mürekkep resmini ortaya çıkardığı çevrimdışı bir oyun."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",

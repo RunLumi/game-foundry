@@ -1,196 +1,227 @@
-extends SceneTree
-## Slowstep rules checks: cadence scoring, prompts, timestamps, app switches,
-## replay and deterministic painting.
+extends "res://tests/base.gd"
+## The rules of 1.1.0: bands, the circle's window, one mark for one mistake, pause, undo, prompts,
+## replay, and random walks against a plain model.
 
-const Rules = preload("res://scripts/slowstep_rules.gd")
-const Painting = preload("res://scripts/painting.gd")
-var checks: int = 0
-var failures: int = 0
-
-
-func expect(ok: bool, what: String) -> void:
-    checks += 1
-    if not ok:
-        failures += 1
-        push_error("FAIL: " + what)
+const Words = preload("res://scripts/words.gd")
+## low, high, even: written out here, not read from the game.
+const WANT: Dictionary = {"walking": [0.4, 1.3, 0.25], "normal": [1.2, 2.5, 0.4], "slow": [1.2, 3.6, 0.4]}
+const E: float = 0.000001
 
 
-func _repeat(value: float, count: int) -> Array:
+func run() -> void:
+    _bands()
+    _window_of_any_state()
+    _window_in_play()
+    _one_mistake_one_mark()
+    _why()
+    _pause()
+    _prompts()
+    _refused()
+    _model()
+    finish("rules")
+
+
+func _bands() -> void:
+    expect(Rules.PACES == ["walking", "normal", "slow"], "three paces")
+    for pace in WANT:
+        var low: float = WANT[pace][0]
+        var high: float = WANT[pace][1]
+        var even: float = WANT[pace][2]
+        expect(Rules.classify(pace, -1.0, -1.0) == "clean", pace + ": the first step is clear")
+        expect(Rules.classify(pace, low - E, -1.0) == "smudge", pace + ": too soon is a blot")
+        expect(Rules.classify(pace, low + E, -1.0) == "clean", pace + ": low end is clear")
+        expect(Rules.classify(pace, high - E, -1.0) == "clean", pace + ": high end is clear")
+        expect(Rules.classify(pace, high + E, -1.0) == "loose", pace + ": too late is pale")
+        var mid: float = (low + high) * 0.5
+        expect(Rules.classify(pace, mid + even - 0.001, mid) == "clean", pace + ": within even")
+        expect(Rules.classify(pace, mid + even + 0.001, mid) == "smudge", pace + ": uneven, slower")
+        expect(Rules.classify(pace, mid - even - 0.001, mid) == "smudge", pace + ": uneven, faster")
+
+
+func _window_of_any_state() -> void:
+    for pace in WANT:
+        var wrong: int = 0
+        var previous: float = WANT[pace][0]
+        var previouses: Array = [-1.0]
+        while previous <= WANT[pace][1]:
+            previouses.append(previous)
+            previous += 0.01
+        for p in previouses:
+            var window: Array = Rules.window({"pace": pace, "last_step_t": 5.0, "prev_interval": p})
+            for i in range(500):
+                var interval: float = i * 0.01 + 0.00437
+                var inside: bool = interval >= window[0] and interval <= window[1]
+                if inside != (Rules.classify(pace, interval, p) == "clean"):
+                    wrong += 1
+        expect(wrong == 0, "%s: window() and classify() disagree %d times" % [pace, wrong])
+    expect(Rules.window(Rules.new_walk(1, "normal")) == [0.0, INF], "nothing to measure: open window")
+
+
+## Through real steps, for both rule sets: the circle may only be closed when a step would be clear.
+## Rule set 1 is what an unfinished walk of 1.0 goes on with.
+func _window_in_play() -> void:
+    for rules in [Rules.RULES_NOW, Rules.RULES_OLD]:
+        for pace in WANT:
+            var wrong: int = 0
+            var example: String = ""
+            for tenth in range(1, 50):
+                var second: float = tenth * 0.1 + 0.003
+                var state: Dictionary = Rules.new_walk(1, pace, 40, rules)
+                state = Rules.add_step(state, 1.0)["state"]
+                state = Rules.add_step(state, 1.0 + second)["state"]
+                var window: Array = Rules.window(state)
+                for i in range(100):
+                    var interval: float = i * 0.05 + 0.0117
+                    var result: Dictionary = Rules.add_step(state, 1.0 + second + interval)
+                    var inside: bool = interval >= window[0] and interval <= window[1]
+                    if inside != (result["outcome"] == "clean"):
+                        wrong += 1
+                        if example == "":
+                            example = "after a %.3f s step, a %.3f s step is %s, window %s" % [second, interval, result["outcome"], str(window)]
+            expect(wrong == 0, "rules %d %s: circle and outcome disagree %d times, e.g. %s" % [rules, pace, wrong, example])
+
+
+func _one_mistake_one_mark() -> void:
+    for pace in WANT:
+        var low: float = WANT[pace][0]
+        var high: float = WANT[pace][1]
+        for slip in [low * 0.5, high + 1.0]:
+            var wrong: int = 0
+            var state: Dictionary = Rules.add_step(Rules.new_walk(3, pace, 40), 1.0)["state"]
+            var t: float = 1.0 + (low + high) * 0.5
+            state = Rules.add_step(state, t)["state"]
+            var slipped: Dictionary = Rules.add_step(state, t + slip)
+            expect(slipped["outcome"] != "clean", "%s: a slip of %.2f is marked" % [pace, slip])
+            state = slipped["state"]
+            for i in range(20):
+                var interval: float = low + 0.001 + (high - low - 0.002) * i / 19.0
+                if Rules.add_step(state, t + slip + interval)["outcome"] != "clean":
+                    wrong += 1
+            expect(wrong == 0, "%s: after a slip of %.2f the next step is not judged against it" % [pace, slip])
+
+
+func _why() -> void:
+    var base: Dictionary = Rules.add_step(Rules.new_walk(3, "normal", 40), 1.0)["state"]
+    expect(Rules.add_step(Rules.new_walk(3, "normal", 40), 1.0)["why"] == "", "no why for a clear step")
+    var second: Dictionary = Rules.add_step(base, 3.0)
+    expect(second["why"] == "" and second["outcome"] == "clean", "clear: no why")
+    expect(Rules.add_step(base, 1.5)["why"] == "fast", "hurried: fast")
+    expect(Rules.add_step(base, 5.0)["why"] == "late", "long pause: late")
+    var uneven: Dictionary = Rules.add_step(second["state"], 5.45)
+    expect(uneven["outcome"] == "smudge" and uneven["why"] == "uneven", "slower than the beat: uneven")
+    for reason in ["fast", "uneven", "late"]:
+        expect(Words.why(reason) != "", "a sentence for " + reason)
+    expect(Words.why("") == "", "no sentence without a reason")
+
+
+func _pause() -> void:
+    var state: Dictionary = Rules.new_walk(3, "normal", 40)
+    for i in range(4):
+        state = Rules.add_step(state, 1.0 + i * 1.8)["state"]
+    for gap in [0.05, 0.5, 1.8, 30.0, 4000.0]:
+        var paused: Dictionary = Rules.paused(state, 10.0)
+        var result: Dictionary = Rules.add_step(paused, 10.0 + gap)
+        expect(result["outcome"] == "clean" and result["why"] == "", "after a pause a step %.2f s later is clear" % gap)
+        expect(Rules.count(result["state"], "clean") == 5 and (result["state"]["extra_blots"] as Array).is_empty(),
+            "a pause marks nothing")
+
+
+func _prompts() -> void:
+    expect(Words.prompts().size() == Rules.PROMPT_COUNT, "ten prompts")
+    var state: Dictionary = Rules.new_walk(3, "normal", 80)
+    for i in range(5):
+        expect(Rules.current_prompt(state) == -1, "no prompt before five clear steps")
+        state = Rules.add_step(state, 1.0 + i * 1.8)["state"]
+    var index: int = Rules.current_prompt(state)
+    expect(index >= 0 and index < Rules.PROMPT_COUNT, "a prompt after five clear steps")
+    var at: float = state["last_step_t"]
+    expect(Rules.current_prompt(Rules.tick(state, at + 5.9)) == index, "the prompt stays six seconds")
+    expect(Rules.current_prompt(Rules.tick(state, at + 6.1)) == -1, "the prompt goes")
+    for i in range(5, 10):
+        state = Rules.add_step(state, 1.0 + i * 1.8)["state"]
+    expect(Rules.current_prompt(state) >= 0 and Rules.current_prompt(state) != index, "the next prompt is another one")
+
+
+func _refused() -> void:
+    var state: Dictionary = Rules.add_step(Rules.new_walk(3, "normal", 2), 5.0)["state"]
+    for t in [5.0, 4.0, -1.0, NAN, INF, -INF]:
+        var result: Dictionary = Rules.add_step(state, t)
+        expect(not result["ok"] and result["state"] == state, "time %s is refused" % str(t))
+        expect(Rules.paused(state, t) == state, "pause at %s is refused" % str(t))
+    var done: Dictionary = Rules.add_step(state, 7.0)["state"]
+    expect(Rules.is_done(done) and not Rules.add_step(done, 9.0)["ok"], "no step after the last")
+    expect(Rules.paused(done, 9.0) == done, "no pause after the last")
+    expect(not Rules.can_undo(done) and Rules.undo(done, 9.0) == done, "no undo after the last")
+    var fresh: Dictionary = Rules.new_walk(3, "normal", 40)
+    expect(Rules.undo(fresh, 1.0) == fresh, "nothing to undo on a blank sheet")
+    for events in [[{"k": "x", "t": 1.0}], [{"k": "s", "t": 2.0}, {"k": "s", "t": 2.0}], ["s"], [{"k": "s"}]]:
+        expect(Rules.replay(1, "normal", 20, events).is_empty(), "impossible events %s give no walk" % str(events))
+
+
+## The plain model: outcomes of an event log under rule set 2.
+func _model_outcomes(pace: String, events: Array) -> Array:
     var out: Array = []
-    for i in range(count):
-        out.append(value)
+    var last: float = -1.0
+    var previous: float = -1.0
+    for event in events:
+        if event["k"] == "p":
+            last = -1.0
+            previous = -1.0
+            continue
+        var outcome: String = "clean"
+        var interval: float = -1.0
+        if last >= 0.0:
+            interval = float(event["t"]) - last
+            if interval < WANT[pace][0] or (previous >= 0.0 and absf(interval - previous) > WANT[pace][2]):
+                outcome = "smudge"
+            elif interval > WANT[pace][1]:
+                outcome = "loose"
+        out.append(outcome)
+        previous = interval if outcome == "clean" else -1.0
+        last = event["t"]
     return out
 
 
-## Turns a list of gaps into absolute step times, starting at 0.0.
-func _times(intervals: Array) -> Array:
-    var times: Array = [0.0]
-    for gap in intervals:
-        times.append(float(times[times.size() - 1]) + float(gap))
-    return times
-
-
-func _run(seed_value: int, pace: String, intervals: Array, target: int = 100) -> Dictionary:
-    var state: Dictionary = Rules.new_walk(seed_value, pace, target)
-    for t in _times(intervals):
-        var result: Dictionary = Rules.add_step(state, float(t))
-        if result["ok"]:
-            state = result["state"]
-    return state
-
-
-func _dump(value: Variant) -> String:
-    return var_to_str(value)
-
-
-func _initialize() -> void:
-    _check_steady_cadence()
-    _check_rushed_and_erratic()
-    _check_grasping_versus_letting_go()
-    _check_prompts()
-    _check_timestamps()
-    _check_app_switch()
-    _check_replay_and_determinism()
-    _check_painting()
-    print("Slowstep rules: %d checks, %d failures" % [checks, failures])
-    quit(0 if failures == 0 else 1)
-
-
-func _check_steady_cadence() -> void:
-    var steady: Dictionary = _run(7, "normal", _repeat(2.0, 39), 40)
-    expect(Rules.smudge_count(steady) == 0, "steady slow taps produce zero smudges")
-    expect(Rules.clean_count(steady) == 40, "steady slow taps paint 40 clean strokes")
-    expect(Rules.is_done(steady), "steady walk finishes at its target")
-    var jitter: Array = []
-    for i in range(39):
-        jitter.append(1.9 if i % 2 == 0 else 2.1)
-    expect(Rules.smudge_count(_run(7, "normal", jitter)) == 0, "small even jitter inside the band stays clean")
-    expect(Rules.clean_count(_run(7, "normal", _repeat(1.2, 1))) == 2, "band lower edge 1.2 s is accepted")
-    expect(Rules.progress(_run(7, "normal", _repeat(2.0, 19), 40)) == 0.5, "progress is steps over target")
-
-
-func _check_rushed_and_erratic() -> void:
-    var rushed: Dictionary = _run(7, "normal", _repeat(0.6, 39), 40)
-    expect(Rules.smudge_count(rushed) == 39, "rushed taps smudge every step after the first")
-    expect(Rules.clean_count(rushed) == 1, "rushed taps leave only the first stroke clean")
-    var erratic: Array = []
-    for i in range(39):
-        erratic.append(1.3 if i % 2 == 0 else 2.4)
-    var jagged: Dictionary = _run(7, "normal", erratic, 40)
-    expect(Rules.smudge_count(jagged) == 38, "alternating in-band intervals smudge as erratic")
-    expect(Rules.smudge_count(_run(7, "normal", _repeat(4.0, 39), 40)) == 0, "slow overshoot is loose, not smudged")
-    expect(Rules.clean_count(_run(7, "normal", _repeat(4.0, 39), 40)) == 1, "overshoot past the band is not clean")
-    expect(Rules.clean_count(_run(7, "slow", _repeat(2.8, 39), 40)) == 40, "2.8 s is clean on Slow pace")
-    expect(Rules.clean_count(_run(7, "normal", _repeat(2.8, 39), 40)) == 1, "2.8 s is loose on Normal pace")
-
-
-## Counter-intuitive rule: after one rushed slip, hurrying to catch up is worse
-## than settling straight back into the slow rhythm.
-func _check_grasping_versus_letting_go() -> void:
-    var grasp: Array = _repeat(2.0, 9) + [0.5] + _repeat(0.6, 12) + _repeat(2.0, 17)
-    var letgo: Array = _repeat(2.0, 9) + [0.5] + _repeat(2.0, 29)
-    var grasping: Dictionary = _run(11, "normal", grasp)
-    var letting: Dictionary = _run(11, "normal", letgo)
-    expect(Rules.clean_count(grasping) == 26, "grasping after a slip paints 26 clean strokes")
-    expect(Rules.clean_count(letting) == 38, "letting go after a slip paints 38 clean strokes")
-    expect(Rules.clean_count(letting) > Rules.clean_count(grasping), "letting go beats grasping for clean strokes")
-    expect(Rules.smudge_count(letting) < Rules.smudge_count(grasping), "letting go smudges less than grasping")
-
-
-func _check_prompts() -> void:
-    var four: Dictionary = _run(9, "normal", _repeat(2.0, 3))
-    expect(Rules.current_prompt(four) == "", "no prompt before five clean steps")
-    var five: Dictionary = _run(9, "normal", _repeat(2.0, 4))
-    var text: String = Rules.current_prompt(five)
-    expect(text != "" and Rules.PROMPTS.has(text), "fifth clean step shows one authored prompt")
-    expect(int(five["prompts_shown"]) == 1, "one prompt counted after five clean steps")
-    var stacked: Dictionary = Rules.add_step(five, 10.0)["state"]
-    stacked = Rules.add_step(stacked, 12.0)["state"]
-    expect(Rules.current_prompt(stacked) == text and int(stacked["prompts_shown"]) == 1,
-        "a second prompt never replaces an active one")
-    expect(Rules.current_prompt(Rules.tick(five, 13.9)) == text, "prompt stays until its time is up")
-    expect(Rules.current_prompt(Rules.tick(five, 14.0)) == "", "tick clears a prompt at its end time")
-    expect(Rules.current_prompt(Rules.tick(five, 1.0)) == text, "tick with an earlier time changes nothing")
-    var after_gap: Dictionary = Rules.add_step(stacked, 14.0)["state"]
-    expect(Rules.current_prompt(after_gap) == "", "expired prompt is not shown by the next step")
-    var next_round: Dictionary = Rules.add_step(Rules.add_step(after_gap, 16.0)["state"], 18.0)["state"]
-    expect(int(next_round["prompts_shown"]) == 2, "a new prompt appears after five more clean steps")
-    expect(int(_run(9, "normal", _repeat(2.0, 39), 40)["prompts_shown"]) >= 6, "a 40-step walk shows several prompts")
-    var lengths_ok: bool = true
-    for line in Rules.PROMPTS:
-        lengths_ok = lengths_ok and str(line).length() > 0 and str(line).length() <= 60
-    expect(lengths_ok, "every prompt is non-empty and short")
-
-
-func _check_timestamps() -> void:
-    var walk: Dictionary = _run(3, "normal", _repeat(2.0, 2), 10)
-    var before: String = _dump(walk)
-    var equal: Dictionary = Rules.add_step(walk, 4.0)
-    expect(not equal["ok"] and _dump(equal["state"]) == before, "equal timestamp is refused without mutation")
-    var earlier: Dictionary = Rules.add_step(walk, 1.0)
-    expect(not earlier["ok"] and _dump(earlier["state"]) == before, "earlier timestamp is refused without mutation")
-    var negative: Dictionary = Rules.add_step(Rules.new_walk(3, "normal"), -1.0)
-    expect(not negative["ok"], "negative timestamp is refused")
-    var nan_result: Dictionary = Rules.add_step(walk, NAN)
-    expect(not nan_result["ok"] and _dump(nan_result["state"]) == before, "NaN timestamp is refused without mutation")
-    expect(not equal["clean"] and str(equal["reason"]) != "", "refused step reports a reason")
-    var short: Dictionary = _run(3, "normal", _repeat(2.0, 2), 3)
-    expect(Rules.is_done(short), "three-step walk is done")
-    var late: Dictionary = Rules.add_step(short, 10.0)
-    expect(not late["ok"] and _dump(late["state"]) == _dump(short), "no steps accepted after the walk ends")
-    expect(Rules.new_walk(1, "fast")["pace"] == "normal", "unknown pace falls back to normal")
-    expect(Rules.new_walk(1, "normal", 0)["target"] == 1, "target below minimum is clamped")
-    expect(Rules.new_walk(1, "normal", 9999)["target"] == 200, "target above maximum is clamped")
-    var fresh: Dictionary = Rules.new_walk(5, "normal")
-    expect(Rules.current_prompt(fresh) == "" and Rules.strokes(fresh).is_empty() and not Rules.is_done(fresh),
-        "a new walk has no prompt, no strokes and is not done")
-
-
-func _check_app_switch() -> void:
-    var walking: Dictionary = _run(4, "normal", _repeat(2.0, 4))
-    var switched: Dictionary = Rules.app_switched(walking, 9.0)
-    expect(Rules.smudge_count(switched) == 1, "leaving the app smudges the painting")
-    expect(int(switched["steps"]) == int(walking["steps"]), "leaving the app is not a step")
-    var before: String = _dump(walking)
-    expect(_dump(Rules.app_switched(walking, 8.0)) == before, "app switch with a stale time changes nothing")
-    var resumed: Dictionary = Rules.add_step(switched, 9.1)
-    expect(resumed["ok"] and resumed["outcome"] == "clean", "the first step after returning starts a fresh cadence")
-    var finished: Dictionary = _run(4, "normal", _repeat(2.0, 2), 3)
-    expect(_dump(Rules.app_switched(finished, 99.0)) == _dump(finished), "app switch after the walk ends changes nothing")
-
-
-func _check_replay_and_determinism() -> void:
-    var live: Dictionary = Rules.new_walk(9, "slow", 100)
-    for t in [0.0, 2.5, 5.0]:
-        live = Rules.add_step(live, t)["state"]
-    live = Rules.app_switched(live, 6.0)
-    live = Rules.add_step(live, 8.5)["state"]
-    var replayed: Dictionary = Rules.replay(9, "slow", 100, live["events"])
-    expect(_dump(replayed) == _dump(live), "replaying the event log rebuilds the same walk")
-    expect(Rules.replay(1, "normal", 40, [{"k": "s", "t": 2.0}, {"k": "s", "t": 1.0}]).is_empty(),
-        "replay rejects non-increasing timestamps")
-    expect(Rules.replay(1, "normal", 40, [{"k": "x", "t": 1.0}]).is_empty(), "replay rejects unknown event kinds")
-    var first: String = _dump(_run(7, "normal", _repeat(2.0, 9) + [0.5] + _repeat(0.6, 5)))
-    var second: String = _dump(_run(7, "normal", _repeat(2.0, 9) + [0.5] + _repeat(0.6, 5)))
-    expect(first == second, "same seed and script give the same walk")
-    expect(_dump(_run(8, "normal", _repeat(2.0, 9))) != _dump(_run(9, "normal", _repeat(2.0, 9))),
-        "different seeds give different walks")
-
-
-func _check_painting() -> void:
-    expect(_dump(Painting.landscape(3)) == _dump(Painting.landscape(3)), "landscape is identical for the same seed")
-    expect(_dump(Painting.landscape(3)) != _dump(Painting.landscape(4)), "landscape differs between seeds")
-    expect(_dump(Painting.stroke_at(5, 10, 40)) == _dump(Painting.stroke_at(5, 10, 40)), "brush mark is repeatable")
-    expect(_dump(Painting.stroke_at(5, 10, 40)) != _dump(Painting.stroke_at(5, 11, 40)), "brush marks differ by step")
-    expect(_dump(Painting.smudge_at(5, 10, 40)) == _dump(Painting.smudge_at(5, 10, 40)), "smudge mark is repeatable")
-    var inside: bool = true
-    var busy: Dictionary = _run(42, "normal", _repeat(0.6, 39), 40)
-    for stroke in Rules.strokes(busy):
-        inside = inside and stroke["x"] >= 0.0 and stroke["x"] <= 1.0 and stroke["y"] >= 0.0 and stroke["y"] <= 1.0
-    for mark in Rules.smudges(busy):
-        inside = inside and mark["x"] >= 0.0 and mark["x"] <= 1.0 and mark["y"] >= 0.0 and mark["y"] <= 1.0
-    expect(inside, "every brush and smudge mark lies on the board")
-    expect(Rules.strokes(busy).size() == 40 and Rules.smudges(busy).size() == 39,
-        "stroke and smudge lists match the accepted steps")
-    expect(Rules.strokes(_run(42, "normal", _repeat(2.0, 39), 40)).size() == 40,
-        "every accepted step adds exactly one stroke")
+func _model() -> void:
+    var rng := RandomNumberGenerator.new()
+    rng.seed = 20270102
+    var pace: String = "normal"
+    var state: Dictionary = Rules.new_walk(11, pace, 60)
+    var events: Array = []
+    var ms: int = 1000
+    var wrong: Dictionary = {"outcomes": 0, "events": 0, "replay": 0}
+    var undos: int = 0
+    var walks: int = 0
+    for i in range(1000):
+        if Rules.is_done(state) or (i % 170 == 0 and i > 0):
+            walks += 1
+            pace = Rules.PACES[walks % 3]
+            state = Rules.new_walk(11 + walks, pace, 60)
+            events = []
+        ms += rng.randi_range(100, 5000) if rng.randf() < 0.3 else int(WANT[pace][0] * 1000.0) + rng.randi_range(50, 350)
+        var t: float = ms / 1000.0
+        var roll: float = rng.randf()
+        if roll < 0.72:
+            state = Rules.add_step(state, t)["state"]
+            events.append({"k": "s", "t": t})
+        elif roll < 0.86:
+            state = Rules.paused(state, t)
+            events.append({"k": "p", "t": t})
+        else:
+            undos += 1
+            state = Rules.undo(state, t)
+            if events.any(func(e: Dictionary) -> bool: return e["k"] == "s"):
+                while events.back()["k"] != "s":
+                    events.pop_back()
+                events.pop_back()
+                if not events.is_empty():
+                    events.append({"k": "p", "t": t})
+        if state["outcomes"] != _model_outcomes(pace, events):
+            wrong["outcomes"] += 1
+        if state["events"] != events:
+            wrong["events"] += 1
+        if Rules.replay(int(state["seed"]), pace, 60, state["events"]) != state:
+            wrong["replay"] += 1
+    expect(undos > 50, "the random run undid steps")
+    for key in wrong:
+        expect(wrong[key] == 0, "random walks: %s differ %d times of 1000" % [key, wrong[key]])

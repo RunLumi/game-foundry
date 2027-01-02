@@ -1,0 +1,35 @@
+{
+  "product": "Slowstep: Ink Walks",
+  "type": "game",
+  "bundle_id": "com.streamentry.slowstep",
+  "version": "1.1.0",
+  "build": "10",
+  "commit": null,
+  "stage": "live",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T05:00:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "live",
+      "published": true,
+      "store_id": "6842236429",
+      "reason_code": null,
+      "reason": "1.0.2 (9) is live (App Store Connect API, 2027-01-02). 1.1.0 (10) is in preparation.",
+      "next_action": "Build and sign 1.1.0 (10).",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T04:05:00+07:00"
+    },
+    "google_play": {
+      "status": "not_submitted",
+      "published": false,
+      "store_id": "com.streamentry.slowstep",
+      "reason_code": null,
+      "reason": "The Play Console record 4974456917152614225 is an empty draft (API, 2027-01-02).",
+      "next_action": "First release of 1.1.0 (10).",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T04:05:00+07:00"
+    }
+  }
+}

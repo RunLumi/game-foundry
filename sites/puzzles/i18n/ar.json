@@ -1207,8 +1207,8 @@
    "text": "لعبة المشي والرسم"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "لعبة مشي ورسم دون إنترنت، تنقر فيها على Step مع نزول كل قدم، وترسم كل خطوة ضربة فرشاة على منظر طبيعي بالحبر."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "لعبة بلا إنترنت تكشف فيها الخطوات البطيئة المنتظمة لوحةً مرسومة بالحبر."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",

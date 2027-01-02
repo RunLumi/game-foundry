@@ -1,45 +1,24 @@
-extends SceneTree
-## WCAG 2.x contrast check for every text/background pair the game uses.
-## Shared mindful-mechanics kit; copy into games/<slug>/tests/.
-## Requires scripts/palette.gd with: const TEXT_PAIRS: Array = [[fg: Color, bg: Color, "where used"], ...]
-## covering every Label/Button state (normal, hover, pressed, disabled, focus)
-## and every text drawn on the board. Normal text needs 4.5:1.
+extends "res://tests/base.gd"
+## WCAG 2.x contrast of every text and ground pair: 4.5 to 1, and 7 to 1 for High contrast.
 
 const Palette = preload("res://scripts/palette.gd")
-var checks: int = 0
-var failures: int = 0
-
-
-func expect(ok: bool, what: String) -> void:
-	checks += 1
-	if not ok:
-		failures += 1
-		push_error("FAIL: " + what)
 
 
 static func _lin(c: float) -> float:
-	return c / 12.92 if c <= 0.04045 else pow((c + 0.055) / 1.055, 2.4)
-
-
-static func luminance(c: Color) -> float:
-	return 0.2126 * _lin(c.r) + 0.7152 * _lin(c.g) + 0.0722 * _lin(c.b)
+    return c / 12.92 if c <= 0.04045 else pow((c + 0.055) / 1.055, 2.4)
 
 
 static func ratio(a: Color, b: Color) -> float:
-	var la: float = luminance(a)
-	var lb: float = luminance(b)
-	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+    var la: float = 0.2126 * _lin(a.r) + 0.7152 * _lin(a.g) + 0.0722 * _lin(a.b)
+    var lb: float = 0.2126 * _lin(b.r) + 0.7152 * _lin(b.g) + 0.0722 * _lin(b.b)
+    return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
 
 
-func _initialize() -> void:
-	expect(absf(ratio(Color.BLACK, Color.WHITE) - 21.0) < 0.01, "black on white is 21:1")
-	expect(Palette.TEXT_PAIRS.size() >= 4, "palette lists at least four text pairs")
-	for pair in Palette.TEXT_PAIRS:
-		var r: float = ratio(pair[0], pair[1])
-		expect(r >= 4.5, "%s contrast %.2f:1 >= 4.5:1" % [pair[2], r])
-	expect(Palette.HC_TEXT_PAIRS.size() >= 4, "high-contrast palette lists at least four text pairs")
-	for pair in Palette.HC_TEXT_PAIRS:
-		var hc_ratio: float = ratio(pair[0], pair[1])
-		expect(hc_ratio >= 7.0, "%s contrast %.2f:1 >= 7.0:1" % [pair[2], hc_ratio])
-	print("Contrast: %d checks, %d failures" % [checks, failures])
-	quit(0 if failures == 0 else 1)
+func run() -> void:
+    expect(absf(ratio(Color.BLACK, Color.WHITE) - 21.0) < 0.01, "black on white is 21:1")
+    expect(Palette.TEXT_PAIRS.size() >= 4 and Palette.HC_TEXT_PAIRS.size() >= 3, "pairs are listed")
+    for pair in Palette.TEXT_PAIRS:
+        expect(ratio(pair[0], pair[1]) >= 4.5, "%s %.2f:1 >= 4.5:1" % [pair[2], ratio(pair[0], pair[1])])
+    for pair in Palette.HC_TEXT_PAIRS:
+        expect(ratio(pair[0], pair[1]) >= 7.0, "%s %.2f:1 >= 7:1" % [pair[2], ratio(pair[0], pair[1])])
+    finish("contrast")

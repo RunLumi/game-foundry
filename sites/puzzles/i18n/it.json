@@ -1238,8 +1238,8 @@
    "text": "Gioco di passi e disegno"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Un gioco offline di passi e disegno: tocchi Step a ogni appoggio del piede, e ogni passo traccia una pennellata su un paesaggio a inchiostro."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Un gioco offline in cui passi lenti e regolari svelano un dipinto a inchiostro."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
