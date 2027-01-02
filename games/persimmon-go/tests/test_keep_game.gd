@@ -48,6 +48,16 @@ func _run() -> void:
 		await process_frame
 	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	expect(scene.sheet_layer.get_child_count() == 0 and not left, "Back closes the open sheet and does not leave")
+	for i in 3:
+		await process_frame
+	scene.sheets.open_menu()
+	for i in 3:
+		await process_frame
+	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	expect(scene.sheet_layer.get_child_count() == 0 and not left, "a Back key that Android reports twice counts once")
+	for i in 3:
+		await process_frame
 	scene._notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	expect(left, "Back with no sheet open saves and leaves")
 	var text := Save.backup(scene.data)

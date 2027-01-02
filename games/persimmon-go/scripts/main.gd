@@ -74,6 +74,7 @@ var mid_btn: Button
 var last_btn: Button
 var nell_btn: Button
 var quit_app: Callable  # replaced by tests, so no test really quits
+var _back_frame := -9
 
 var one_tap: bool:
 	get:
@@ -649,8 +650,11 @@ func _notification(what: int) -> void:
 			if is_node_ready() and data.get("look") == "auto" and pal != Palette.tokens("auto") and sheet_layer.get_child_count() == 0:
 				rebuild()
 		NOTIFICATION_WM_GO_BACK_REQUEST:
-			# Android's Back closes the sheet on top first, then saves and leaves.
-			if is_node_ready() and not sheets.back():
+			# Android's Back closes the sheet on top first, then saves and leaves. Android 16 reports a
+			# Back key twice within a frame (a swipe or the button on the screen only once).
+			var again := Engine.get_process_frames() - _back_frame <= 1
+			_back_frame = Engine.get_process_frames()
+			if not again and is_node_ready() and not sheets.back():
 				persist()
 				quit_app.call()
 		NOTIFICATION_APPLICATION_PAUSED:
