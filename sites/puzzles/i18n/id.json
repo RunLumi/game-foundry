@@ -1466,6 +1466,14 @@
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "Versi gratis dan luring dari permainan balap di papan dua puluh kotak, untuk satu orang melawan komputer atau dua orang di satu ponsel."
   },
+  "game.spare-buttons.type": {
+   "en": "Five-in-a-line button puzzle",
+   "text": "Teka-teki kancing lima sebaris"
+  },
+  "game.spare-buttons.blurb": {
+   "en": "An offline puzzle of five in a line, often called color lines.",
+   "text": "Teka-teki luring lima sebaris, yang sering disebut color lines."
+  },
   "game.cluster-clear.type": {
    "en": "SameGame",
    "text": "SameGame",

@@ -1453,6 +1453,14 @@
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "Yirmi karelik tahtada oynanan yarış oyununun ücretsiz, çevrimdışı hâli: bilgisayara karşı tek kişi ya da tek telefonda iki kişi."
   },
+  "game.spare-buttons.type": {
+   "en": "Five-in-a-line button puzzle",
+   "text": "Beşli sıra düğme bulmacası"
+  },
+  "game.spare-buttons.blurb": {
+   "en": "An offline puzzle of five in a line, often called color lines.",
+   "text": "Beş taşı yan yana dizdiğiniz çevrimdışı bir bulmaca; çoğu zaman color lines diye anılır."
+  },
   "game.cluster-clear.type": {
    "en": "SameGame",
    "text": "SameGame",

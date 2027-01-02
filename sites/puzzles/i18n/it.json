@@ -1458,6 +1458,14 @@
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "Versione gratuita e offline del gioco di corsa su un tavoliere di venti caselle, da soli contro il computer o in due su un telefono."
   },
+  "game.spare-buttons.type": {
+   "en": "Five-in-a-line button puzzle",
+   "text": "Rompicapo dei bottoni: cinque in fila"
+  },
+  "game.spare-buttons.blurb": {
+   "en": "An offline puzzle of five in a line, often called color lines.",
+   "text": "Un rompicapo offline di cinque in fila, spesso chiamato color lines."
+  },
   "game.cluster-clear.type": {
    "en": "SameGame",
    "text": "SameGame",

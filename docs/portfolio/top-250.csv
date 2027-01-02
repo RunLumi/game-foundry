@@ -139,7 +139,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 138,Reserve,Other,25,Stained-Glass Window Maker,New concept,,,stained glass puzzle offline,,,Fit colored glass pieces into a window pattern,Cut shards and connect them with lead lines.,IR-430
 139,Reserve,Word / logic,51,Shelf Goods Triple-Match,New concept,,,goods sort offline no wifi,,,Select matching sets of three goods to clear shelves,Cozy grocery sorting without timers.,IR-553
 140,Reserve,Card / board / dice,64,Surakarta,New concept,,,surakarta board game,,,Capture pieces by moving around curved corner tracks,Javanese loop-track movement.,IR-195
-141,Reserve,Word / logic,52,Lines 98 (Color Lines Retro),New concept,,,lines 98 offline,,,Move balls through open paths to form lines,Classic five-in-a-row clearing.,IR-565
+141,Reserve,Word / logic,52,Lines 98 (Color Lines Retro),New concept,spare-buttons,,lines 98 offline,,,Move balls through open paths to form lines,Classic five-in-a-row clearing.,IR-565
 142,Reserve,Card / board / dice,65,Alquerque,New concept,,,alquerque board game,,,Jump and capture opposing pieces on a cross-pattern board,Medieval Spanish precursor to checkers.,IR-193
 143,Reserve,Other,26,Mediterranean Patio Mosaic,New concept,,,mosaic designer offline,,,Arrange colored tiles into a patio mosaic,"Terracotta, cobalt, and grout sound design.",IR-431
 144,Reserve,Word / logic,53,SameGame / Clickomania,New concept,cluster-clear,,samegame block pop offline,,,Remove connected same-color clusters,Plan clears to empty the board.,IR-566
