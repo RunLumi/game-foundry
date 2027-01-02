@@ -1,9 +1,11 @@
 """Google Play publisher scripts must clean up uncommitted and read-only edits."""
 from __future__ import annotations
 
+import io
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 from unittest import mock
 
@@ -70,14 +72,20 @@ class PlayEditCleanupTests(unittest.TestCase):
     def test_play_publish_deletes_main_edit_on_error_and_preserves_original_error(self) -> None:
         for fail_delete in (False, True):
             calls: list[tuple[str, str]] = []
+            stderr = io.StringIO()
             with self.subTest(fail_delete=fail_delete), \
                     mock.patch.object(play_publish.play, "call",
                                       side_effect=self._fake_play(calls, uploaded_code=self.code + 1,
-                                                                  fail_delete=fail_delete)):
+                                                                  fail_delete=fail_delete)), \
+                    redirect_stderr(stderr):
                 with self.assertRaisesRegex(play_publish.play.PlayError, "versionCode"):
                     play_publish.publish(self.game, self.out, "draft", self.code)
             self.assertIn(("DELETE", f"{play_publish.play.BASE}/{self.game.app_id}/edits/e1"), calls)
             self.assertFalse(any(u.endswith(":commit") or u.endswith("/e2") for _, u in calls))
+            if fail_delete:
+                self.assertIn(f"warning: {SLUG}: failed to delete Play edit e1:", stderr.getvalue())
+            else:
+                self.assertEqual(stderr.getvalue(), "")
 
     def test_play_publish_deletes_read_only_edit_when_track_read_fails(self) -> None:
         calls: list[tuple[str, str]] = []

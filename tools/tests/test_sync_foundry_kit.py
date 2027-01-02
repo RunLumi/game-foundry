@@ -1,7 +1,9 @@
 import importlib.util
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -63,6 +65,25 @@ class SyncFoundryKitTests(unittest.TestCase):
             expected,
             "shared/foundry-kit/catalog_siblings.gd is stale; run python3 tools/sync_foundry_kit.py --refresh-catalog",
         )
+
+    def test_malformed_store_master_warns_to_stderr(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            live_path = root / "sites/puzzles/data/store_live.json"
+            live_path.parent.mkdir(parents=True)
+            live_path.write_text(
+                json.dumps({"games": {"demo-game": {"apple": {"live": True, "url": "https://apps.apple.com/app/id1"}}}}),
+                encoding="utf-8",
+            )
+            bad_master = root / "games/demo-game/docs/store/en-US.json"
+            bad_master.parent.mkdir(parents=True)
+            bad_master.write_text("{not valid json", encoding="utf-8")
+            stderr = io.StringIO()
+            with redirect_stderr(stderr):
+                entries = mod.build_catalog_entries(root)
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0]["name"], "Demo Game")
+            self.assertIn("warning: demo-game: could not read", stderr.getvalue())
 
 
 if __name__ == "__main__":
