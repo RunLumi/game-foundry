@@ -284,6 +284,15 @@ class PuzzleSiteTest(unittest.TestCase):
                 self.assertLessEqual(len(apple_links), 1)
                 self.assertLessEqual(len(play_links), 1)
 
+    def test_app_store_banner_only_on_live_apple_game_pages(self) -> None:
+        """iPhone Safari offers the install from Apple's own banner; other pages and unreleased games get none."""
+        wanted = {f"{BASE}/{slug}/": f"app-id={self.live[slug]['apple']['id']}"
+                  for slug in self.slugs if self.live[slug]["apple"].get("live")}
+        self.assertTrue(wanted)
+        for url, page in self.pages.items():
+            with self.subTest(url=url):
+                self.assertEqual(wanted.get(url), page.meta("name", "apple-itunes-app"))
+
     def test_every_game_page_shows_both_stores(self) -> None:
         """A button where the listing is live, and "soon" where it is not, so neither platform is left out."""
         for slug in self.slugs:
