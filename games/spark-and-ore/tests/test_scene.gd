@@ -121,7 +121,9 @@ func _run()->void:
 			filled+=1
 		if Main.box_text(app.cell_parts[i]["name"])!="":
 			named+=1
-	expect(filled==named and filled>=2,"every filled cell shows an element name")
+	# The board is random. In about 3 of 200 the two first elements use each other up in this move,
+	# and only the newly spawned one is left.
+	expect(filled==named and filled>=1,"every filled cell shows an element name")
 	var small:int=0
 	for node in _all_nodes(app):
 		if node is Label or node is Button:
