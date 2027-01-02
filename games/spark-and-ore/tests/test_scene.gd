@@ -10,6 +10,11 @@ const Palette=preload("res://scripts/palette.gd")
 const ForgeBook=preload("res://scripts/forge_book.gd")
 const EmberRing=preload("res://scripts/ember_ring.gd")
 
+## A new board is random, and about 1 opening in 70 is legally left with a single tile
+## after one move. These fixed openings keep every check below repeatable.
+const FIRST_SEED:int=20261130
+const RESTART_SEED:int=20261129
+
 var checks:int=0
 var failures:int=0
 
@@ -56,6 +61,13 @@ func _all_nodes(node:Node)->Array:
 	return out
 
 
+## Puts a fixed opening on the board. qa_reset also turns saving off, so turn it back
+## on: later checks read the saved progress and settings.
+func _seed_board(app,seed_value:int)->void:
+	app.qa_reset(seed_value)
+	app.qa_mode=false
+
+
 ## Number of ember rings currently on the board.
 func _ring_count(app)->int:
 	var n:int=0
@@ -99,6 +111,7 @@ func _run()->void:
 		"keyboard arrows and WASD map to directions")
 	expect(Main.dir_for_key(KEY_SPACE)==-1,"other keys are ignored")
 
+	_seed_board(app,FIRST_SEED)
 	var before:String=var_to_str(app.game)
 	var d:int=_changing_dir(app.game)
 	app.arrow_buttons[d].pressed.emit()
@@ -135,6 +148,7 @@ func _run()->void:
 	expect(int(app.game["moves"])==1,"restart waits for the confirm dialog")
 	app.confirm.confirmed.emit()
 	expect(int(app.game["moves"])==0 and int(app.game["score"])==0,"confirmed restart starts a new board")
+	_seed_board(app,RESTART_SEED)
 
 	app._toggle_help()
 	expect(app.how_panel.visible,"how to play opens")
