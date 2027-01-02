@@ -4,10 +4,10 @@
   "bundle_id": "com.streamentry.persimmongo",
   "version": "1.0.0",
   "build": "1",
-  "commit": "71fa7a9711aa77a3f9a2e2e7130f384aed296b16",
+  "commit": "a20a13110b0506455cb7338c4f45356b84bcfe5c",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2026-12-30T14:40:00+07:00",
+  "updated_at": "2027-01-02T15:30:00+07:00",
   "stores": {
     "app_store": {
       "status": "in_review",
@@ -18,18 +18,18 @@
       "next_action": "Read Apple's answer.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2026-12-30T14:40:00+07:00"
+      "checked_at": "2027-01-02T15:28:00+07:00"
     },
     "google_play": {
-      "status": "not_started",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "weekly_app_limit",
-      "reason": "Signed 1.0.0 (1) from 71fa7a971 is ready. Play Console refused the new app on 2026-12-26 and again on 2026-12-30 at 10:21 (UTC+7): 'You've reached your weekly limit for creating new apps. Try again next week.' The package name com.streamentry.persimmongo was free. Not checked: any device or simulator, screen readers, airplane mode, players, native review of translations.",
-      "next_action": "Create the app when the weekly limit has passed, then play_listing.py, play_bundle.py (STORE_VERSION=1.0.0), the declarations and Send for review.",
+      "store_id": "4972168397680466385",
+      "reason_code": null,
+      "reason": "1.0.0 (1) built from a20a13110 (PR 851) sent for review 2027-01-02 about 15:26 (UTC+7), full rollout, automatic publishing. Checked: 22 test files, CI, Android 16 emulator offline (debug build without statistics). Not checked: a real phone, TalkBack, players, native review of translations. Not approved, not live.",
+      "next_action": "Read Google's answer.",
       "owner_action_required": false,
-      "retry_after": "2027-01-02",
-      "checked_at": "2026-12-30T10:30:00+07:00"
+      "retry_after": null,
+      "checked_at": "2027-01-02T15:30:00+07:00"
     }
   }
 }

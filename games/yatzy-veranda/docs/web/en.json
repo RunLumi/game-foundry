@@ -5,7 +5,7 @@
   "also_called": [],
   "seo_title": "Yatzy Offline for Two, No Ads | Yatzy Veranda",
   "meta_description": "Yatzy Veranda is free, offline Yatzy on a calm score card, for one player, two on one phone, or against Maren. No ads, no timer.",
-  "answer": "Yatzy Veranda is a free, offline Yatzy dice game. You can play alone, pass one phone between two players, or play against the computer opponent Maren. You roll five dice up to three times a turn, then choose a box on the score card, which shows the points each box would score. The Classic card has 13 boxes and the Nordic card has 15. There are no ads, no timer, no money and no account.",
+  "answer": "Yatzy Veranda is a free, offline Yatzy dice game. You can play alone, pass one phone between two players, or play against the computer opponent Maren. You roll five dice up to three times a turn, then choose a box on the score card, which shows the points each box would score. The Classic card has 13 boxes and the Nordic card has 15. The dice of a game are fixed when it starts. There are no ads, no timer, no money and no account.",
   "how_to_play": [
     "Roll five dice, then tap the dice you want to keep and roll the rest. You can roll up to three times in a turn.",
     "After any roll, tap an empty box on the card to score that roll. The grey number shows what the box would give now. Every box is filled once, and a zero is allowed.",
@@ -35,7 +35,7 @@
     "Three of each face makes exactly 63, so the upper bonus is reached with an average of three dice per face. Watch the upper total as you fill it.",
     "When you roll, keep pairs and runs. A pair can become three of a kind, and four in a row can become a straight.",
     "Use a box for zero when every other choice would waste a better box. A zero is allowed.",
-    "Tap ? at any time for the rules in three steps and a key to every mark on the card."
+    "Press the light bulb for a hint: it marks the dice worth keeping or the box worth taking. Tap ? to read why."
   ],
   "faq": [
     {
@@ -52,7 +52,15 @@
     },
     {
       "q": "Who is Maren?",
-      "a": "Maren is the computer opponent. She uses the same dice and rules as you, with no extra dice, and takes her turns at a readable pace."
+      "a": "Maren is the computer opponent. She plays by your rules, at a readable pace. By default you both get the same dice, so only your choices differ. You can switch that off."
+    },
+    {
+      "q": "Are the dice fair?",
+      "a": "Every die of a game is fixed when the game starts, so your score, your choices and Undo never change it. The menu counts every die rolled on your device and shows how close each face is to one in six. You can also play a finished game again with the same dice."
+    },
+    {
+      "q": "What are the dice of the day?",
+      "a": "One set of dice for each date, the same for everyone. Missed days cost nothing. After a solo game you can also see what Maren scored with your dice."
     }
   ],
   "sources": [
@@ -79,6 +87,18 @@
     {
       "claim": "offline, no ads, no timer, no money, no currency, no purchases, no account, anonymous usage statistics with an off switch, Classic 13 boxes and Nordic 15 boxes, Maren, pass one phone, names and turn line, leave and come back to the same dice, ? button rules in three steps and key",
       "file": "games/yatzy-veranda/docs/store/en-US.json"
+    },
+    {
+      "claim": "dice fixed at the start of a game, same dice for both, count of every die, same dice again, dice of the day, Maren's score with your dice, hint with its reason",
+      "file": "games/yatzy-veranda/docs/store/en-US.json"
+    },
+    {
+      "claim": "every die depends only on the game's seed",
+      "file": "games/yatzy-veranda/scripts/fate.gd"
+    },
+    {
+      "claim": "one seed for each date, no streaks",
+      "file": "games/yatzy-veranda/scripts/daily.gd"
     }
   ]
 }

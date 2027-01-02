@@ -6,8 +6,8 @@
     "Tavla"
   ],
   "seo_title": "Backgammon Offline vs Computer, No Ads | Backgammon Table",
-  "meta_description": "Backgammon Table is free, offline backgammon against the computer at Easy, Medium and Hard. Drawn dice, lit legal moves and hints. No ads, no timer.",
-  "answer": "Backgammon Table is a free backgammon game that plays fully offline, with no ads, no timer and no account. You play one player against the computer at three levels, Easy, Medium and Hard. Each game is won by bearing off all 15 of your checkers. Dice are drawn on screen, legal moves are lit, and hints show the move and say why.",
+  "meta_description": "Backgammon Table is free, offline backgammon against the computer, from easy to hard. Dice you can check, lit legal moves and hints. No ads, no timer.",
+  "answer": "Backgammon Table is a free backgammon game that plays fully offline, with no ads, no timer and no account. You play one player against the computer at levels from Easy to Hard. Each game is won by bearing off all 15 of your checkers. Dice are drawn on screen, legal moves are lit, and hints show the move and say why.",
   "how_to_play": [
     "Each side has 15 checkers on the 24 points. You move from point 24 down to point 1, and the computer moves the other way.",
     "Roll two dice. Each die moves one checker, and doubles give four moves. You must play as many dice as you can, and if only one can be played, it must be the larger.",
@@ -34,7 +34,7 @@
   "faq": [
     {
       "q": "Who do I play against in Backgammon Table?",
-      "a": "The computer, at three levels: Easy, Medium and Hard. Easy plays a random legal step for each die. Medium scores each full way to play the roll. Hard re-ranks its top four options by how well you could reply to each. It never sees the dice before they are thrown."
+      "a": "The computer. The Android version has four levels: Beginner, Easy, Medium and Hard. The iPhone version has three: Easy, Medium and Hard. It never sees the dice before they are thrown."
     },
     {
       "q": "How are points counted?",
@@ -43,6 +43,10 @@
     {
       "q": "Is there help for the rules?",
       "a": "Yes. The question mark button opens the rules, and Hint shows each suggested move with a reason."
+    },
+    {
+      "q": "What is different on Android?",
+      "a": "The Android version is newer. It has a stronger computer and a Beginner level, shows after each game how much was the dice and how much the moves, and lets you replay a game with the computer's dice. The iPhone version does not have these yet."
     }
   ],
   "sources": [
@@ -68,6 +72,10 @@
     },
     {
       "claim": "offline, no ads, no timer, no account, three levels, drawn dice, lit legal moves, hints that say why, unlimited undo within turn",
+      "file": "games/backgammon-table/docs/store/en-US.json"
+    },
+    {
+      "claim": "Android 1.1.0: four levels, what decided it, replay with the computer's dice",
       "file": "games/backgammon-table/docs/store/en-US.json"
     }
   ]
