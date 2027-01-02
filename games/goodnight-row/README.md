@@ -2,7 +2,7 @@
 
 Lights out on the fronts of houses: press a window and it switches, and so do the windows directly above, below and beside it, until every shutter is closed. Store name **Goodnight Row: Lights Out**, `com.streamentry.goodnightrow`. Idea IR-574. Design, rules and limits: [DESIGN.md](DESIGN.md).
 
-1.0.0 (1). Submitted to the App Store on 2027-01-02, waiting for review; Google Play not started. Store state: `publishing_status.json`. Age fit not validated; demand not validated; nobody in the audience has played it.
+1.0.0 (1). Submitted to the App Store on 2027-01-02, waiting for review; sent to Google Play the same day, in review. Store state: `publishing_status.json`. Age fit not validated; demand not validated; nobody in the audience has played it.
 
 ## What it is
 - 180 houses in six streets of thirty, from 3 by 3 to 6 by 7 windows. A front can have a gable, a tower, steps, a door or a bricked-up window, so a press has fewer neighbours there.
@@ -31,7 +31,7 @@ Everything on the screen is drawn by code (`scripts/facade.gd`, `scripts/house_v
 
 ## Status
 - Players: nobody has played it. How hard the later streets feel: unknown.
-- Phone, tablet or simulator: not run on any. Signed iOS and Android packages exist; nobody has run them.
-- App Store: Apple ID 6855176633, waiting for review. Google Play: no record, signed bundle ready.
+- Real phone or tablet, iOS simulator: not run on any. Android: an APK of the same game folder without the statistics settings was played on an emulator (Android 16, airplane mode) on 2027-01-02; the signed packages themselves have not been run.
+- App Store: Apple ID 6855176633, waiting for review. Google Play: app 4973638634739072516, 1.0.0 (1) in review.
 - Return reminders: written, not shipped (no native bridge in this build).
 - Search volume for "lights out puzzle": unknown.
