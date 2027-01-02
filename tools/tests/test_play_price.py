@@ -1,8 +1,14 @@
 import json
+import sys
 import unittest
 from decimal import Decimal
+from pathlib import Path
 
-from tools.store_catalog.verify_play import price
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.store_catalog.verify_play import price  # noqa: E402
 
 
 def page(package="example.app", author="Cloudjet Solutions PTE.", **fields):
@@ -22,3 +28,7 @@ class PlayPrices(unittest.TestCase):
                      page(availability="sold out"), page(price="-1"), page(price="NaN")):
             with self.subTest(html=html), self.assertRaises(ValueError):
                 price(html, "example.app")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -18,8 +18,9 @@
   "review_items": {
    "purpose": "An offline tap-to-collect puzzle for one player, in the long-known family of SameGame puzzles. Nothing is staked or won and there is nothing to buy. No ads and no sign-in.",
    "setup": "No account, login, sample file or configuration. The first launch opens tray 1 with a three-step lesson: tap a lit piece, tap it again, empty the tray. The grid button opens all trays, ? opens the rules and the key, and the gear opens settings.",
-   "material": "Tray, sea-glass pieces, marks, jar and icon are drawn by our own code and scripts; the short interface sounds are CC0 and the fonts (Literata, Sofia Sans) are SIL OFL."
-  }
+   "material": "Tray, sea-glass pieces, marks, jar and icon are drawn by our own code and scripts; the short interface sounds are CC0 and the fonts (Literata, Sofia Sans) are SIL OFL; the two App Store banners use original artwork made for this game with an AI image model."
+  },
+  "review_notes": "Cluster Clear is an offline puzzle for one player in the SameGame family. No sign-in, ads or purchases. Tap a group of two or more matching pieces, tap it again to collect it, and try to empty the tray. \"Show a way\" rings a tap that still works; \"Take back\" undoes any number of taps. The grid button at the top left opens all 100 trays, \"?\" opens the rules, and the gear opens Settings.\n\nThe game plays fully offline. It sends anonymous usage statistics (app opens, play time, coarse gameplay events, a random install ID; our server keeps the country of a request) to our own server, used only for analytics, not linked to the user and not used for tracking. They can be switched off in Settings (\"Share anonymous usage statistics\")."
  },
  "google_play": {
   "title": "Cluster Clear: Sea Glass",

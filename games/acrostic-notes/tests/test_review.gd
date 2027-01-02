@@ -75,8 +75,10 @@ func solve(scene: Node) -> void:
 		await settle(2)
 		scene.pick(i)
 		await settle(2)
-		for k in range(scene.a[i].length(), items[i]["answer"].length()):
-			scene.type_letter(items[i]["answer"][k])
+		for k in items[i]["answer"].length():
+			if scene.a[i][k] == " ":
+				scene.set_cursor(k)
+				scene.type_letter(items[i]["answer"][k])
 
 
 func tap(scene: Node) -> void:

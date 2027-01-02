@@ -1,5 +1,5 @@
 game_slug,family,seed_query,market,locale,evidence_status,research_queue
-acrostic-notes,word,acrostic puzzles,US,en-US,hypothesis,backlog
+acrostic-notes,word,acrostic puzzles,US,en-US,hypothesis,active
 akari-evening,logic,akari light up puzzle,US,en-US,hypothesis,backlog
 attention-span,experimental,,,,unassigned,separate-experiment
 battleship-harbor,logic,battleship solitaire puzzles,US,en-US,hypothesis,backlog
