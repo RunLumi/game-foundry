@@ -264,6 +264,15 @@
     <image:image><image:loc>https://runlumi.app/games/chalk-sixty-six/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/night-train-durak/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/night-train-durak/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/gin-rummy-table/</loc>
     <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/gin-rummy-table/icon.png</image:loc></image:image>

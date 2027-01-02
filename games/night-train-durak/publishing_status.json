@@ -1,0 +1,35 @@
+{
+  "product": "Durak Offline: Night Train",
+  "type": "game",
+  "bundle_id": "com.streamentry.nighttraindurak",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T05:30:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "gate_failed",
+      "reason": "Three causes. (1) Needs a Mac: built and tested on the Windows PC (launch-factory run 20270102-013848-46335), which has no macOS, Xcode, store keys or Codex, so no signed build exists (\"commit\" is null for that reason), both App Store banners are missing, no record was created and App Store Connect was not checked. (2) Gate not passed: the game has not been shown to be better than its strongest rivals; Durak Online 3D and Durak game (both rated 4.59 in the US on 2027-01-02) have online play and, by their listings, more deck sizes, and nothing was installed or played for comparison. (3) Apple cited guideline 4.3(a) for Killer Sudoku Table 1.1.0, Cage Hearth and Kropki Pairs since 2026-12-31; two of them still wait for the owner's answer, and the task's rule is to stop new submissions until the owner responds. The independent review measured 17 % of this game's own script lines as identical to any of five sibling games and did not judge it to be the same template. Not run on any phone.",
+      "next_action": "Owner decides whether a new card game may be submitted while the 4.3(a) rejections are open and without proof that it beats the online rivals. Only then, on the Mac: merge after CI, sign a build of that commit, make both banners with Codex, create the record, submit with release type AFTER_APPROVAL.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "technical",
+      "reason": "Needs a Mac: no signed bundle, because the Windows PC has no Android SDK or upload keystore. Play Console not checked. Google last refused a new app on 2026-12-30 (weekly limit, as recorded by earlier runs), and older finished games come first for new-app slots. The better-than-rivals gate recorded for the App Store is not passed here either.",
+      "next_action": "After the owner's decision: build the signed bundle on the Mac, then create the app after the older waiting games.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "game_slug": "night-train-durak",
+  "stage": "draft",
+  "player_job": "Play Durak alone on a phone, offline, against one to three computer players who cannot see your cards, by the house rules you know, without coins, advertisements or an account.",
+  "distinctness": "Our only game of attack and defence in pairs with a trump suit and one loser. Rooftop Two climbs with combinations, Crazy Eights matches suits, the rest are trick games. No score: a route of stations. Court cards, compartment, ticket pages and icon are drawn for this game. Risk: saving, language and telemetry code is vendored from the same kits as our other games, and Apple rejected some of our games under 4.3(a).",
+  "stop_test": "If 60 days after going live the listing has fewer than 50 first downloads, do not expand it.",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "durak offline",
+      "secondary_queries": [
+        "durak card game",
+        "durak"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "iTunes Search API (US) and Apple public customer review feed (US), first page per app",
+        "observed_on": "2027-01-02",
+        "metric": "'durak' (US): six of the first twelve results have more than 300 US ratings, the most 2,853 at 3.03; several updated in December 2026. No search volume, no download figure",
+        "value": null,
+        "coverage": "US App Store, English. API result order approximates store search. Nothing installed or played; Google Play and the Russian and Ukrainian storefronts not observed; Russian reviews not analysed",
+        "competitor_audit": "Five rivals, 182 reviews fetched, 111 with 1 to 3 stars; the English ones read by the agent. Repeated: coins and purchases (paying changes the deals, premium taken away), advertisements that cannot be skipped or cover the cards, opponents who stop moving, the app not opening.",
+        "gap": "Hypothesis, untested: no coins, ads, account or other people; house rules as switches with drawn examples; a sheet that punches out beaten cards; computer players limited to what their seat saw. Behind: ratings, online play, other deck sizes, teams, iPad, any player evidence."
+      },
+      "metadata_file": "games/night-train-durak/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Throw-in or transfer; all attackers or only neighbours throw in; first bout five or six cards: each a switch with a drawn example",
+      "build_evidence": "scripts/rules.gd; scripts/ticket_page.gd; scripts/page_art.gd",
+      "test_evidence": "tests/test_rules.gd; tests/test_menu_links.gd"
+    },
+    {
+      "claim": "A sheet shows all 36 cards with every beaten card punched out; it can be switched off",
+      "build_evidence": "scripts/punched_page.gd",
+      "test_evidence": "tests/test_scene.gd qa_mode ticket36; captures"
+    },
+    {
+      "claim": "The computer players are given only what their seat has seen",
+      "build_evidence": "scripts/rules.gd view(); scripts/ai.gd",
+      "test_evidence": "tests/test_ai.gd (2,200 pairs of deals per level that look alike from one seat)"
+    },
+    {
+      "claim": "After a hand the whole deck is laid out in the order it was dealt",
+      "build_evidence": "scripts/arrival_page.gd",
+      "test_evidence": "tests/test_flow.gd; captures"
+    },
+    {
+      "claim": "The hint lifts a card and says why",
+      "build_evidence": "scripts/ai.gd hint(); scripts/words.gd",
+      "test_evidence": "tests/test_ai.gd; tests/test_words.gd"
+    },
+    {
+      "claim": "Twelve court cards drawn for this game; two colors or four",
+      "build_evidence": "scripts/courts.gd; scripts/cards.gd",
+      "test_evidence": "tests/test_cards.gd; captures"
+    },
+    {
+      "claim": "Three strengths of players",
+      "build_evidence": "scripts/ai.gd",
+      "test_evidence": "tests/test_ai.gd; tools/measure.gd (numbers in README)"
+    },
+    {
+      "claim": "Saved after every move",
+      "build_evidence": "scripts/save.gd",
+      "test_evidence": "tests/test_save.gd; tests/test_scene.gd"
+    },
+    {
+      "claim": "Plays offline",
+      "build_evidence": "no network use except the optional usage statistics",
+      "test_evidence": "not tested in airplane mode on a device"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": 15,
+    "min_cohort": 100,
+    "organic_installs_60d": 1000,
+    "review_date": "2027-04-02",
+    "attribution_limitations": "No demand volume observed. Listing ratings are not install data. The product's own stop rule is 50 first downloads in 60 days."
+  }
+}

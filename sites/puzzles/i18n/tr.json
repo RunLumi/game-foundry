@@ -1418,6 +1418,15 @@
   "game.chalk-sixty-six.blurb": {
    "en": "A free, offline game of Schnapsen for one person against one computer player.",
    "text": "Tek kişinin tek bir bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı Schnapsen oyunu."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "Durak",
+   "keep": true
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "Bir kişinin bir ila üç bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı Durak oyunu."
   }
  }
 }

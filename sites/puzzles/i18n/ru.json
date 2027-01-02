@@ -1386,6 +1386,14 @@
   "game.chalk-sixty-six.blurb": {
    "en": "A free, offline game of Schnapsen for one person against one computer player.",
    "text": "Бесплатная офлайн-игра «Шнапсен» для одного человека против одного компьютерного игрока."
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "Дурак"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "Бесплатная игра в дурака без интернета: один человек против одного–трёх компьютерных игроков."
   }
  }
 }

@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "game_slug": "night-train-durak",
+ "source_commit": "",
+ "source_note": "Drafted from the current build and DESIGN.md; describes only implemented behavior.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Durak Offline: Night Train",
+  "subtitle": "Fool card game, no ads",
+  "promotional_text": "Durak on the little table of a night train. Throw-in or transfer rules, a ticket that punches out every beaten card, and players who never see your hand.",
+  "description": "The folding table, two glasses of tea, a deck of thirty-six. Night Train Durak is the card game Durak (Fool, Podkidnoy, Perevodnoy) for one person against one, two or three computer players, in a sleeper compartment with the night going by outside.\n\nHow it goes. Everybody holds six cards and one suit is trump. The attacker leads a card. The defender beats it with a higher card of the same suit or with a trump, or takes the cards. When everything is beaten, the attackers may throw in cards of ranks already on the table. Whoever is left holding cards when the deck is gone is the fool.\n\nYour family's rules, on the ticket. Throw-in Durak or transfer Durak, where a card of the same rank passes the attack on. All attackers may throw in, or only the defender's neighbors. A first bout of five cards, or six. Each rule is a switch with a drawn example.\n\nThe punched ticket. One sheet shows all thirty-six cards, and every beaten card is punched out, so you do not have to carry the discard pile in your head. You can switch it off.\n\nNobody sees your cards. The computer players are given what a person in their seat has seen: their own hand, the table, the discard pile, how many cards everybody holds and what somebody picked up in front of everyone. After a hand the whole deck is laid out in the order it was dealt.\n\nHelp when you want it. The hint lifts a card and says why in one sentence. The last bout can be looked at again.\n\nCards with big corner numbers, and twelve court cards drawn for this game: the tea boy, the conductor and the stationmaster. Two colors or four.\n\nNo score and no coins: each hand you do not lose is one station further. Three strengths of players; the sharpest counts the cards and thinks the end of a hand through. No clock, no betting, no ads, no purchases, no account. Plays offline. Larger text, high contrast and reduced motion are built in. Menus and help are in 36 languages.\n\nYour hand is saved after every move, on your device. Anonymous usage statistics can be switched off in the menu.\n\nPlaying against other people, online or on one phone, is not in the game. The deck has 36 cards; 24- and 52-card games and teams are not in the game.",
+  "keywords": "fool,podkidnoy,perevodnoy,throw in,transfer,cards,no wifi,solo,classic,36,trump,train",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/night-train-durak/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_CARD",
+  "review_items": {
+   "purpose": "Night Train Durak is an original offline version of the traditional public-domain card game Durak, for one person against one to three computer players. Nothing is staked or won: there is no betting, no currency, no prize and nothing to buy. No ads and no sign-in.",
+   "setup": "no account, login, sample file or configuration. The first launch begins a hand with a three-step coach: tap a raised card to play it; the large button takes the cards or sweeps a beaten bout.",
+   "material": "cards, the twelve court figures, the compartment and the icon are drawn by our own code and scripts; the short interface sounds are CC0 and the fonts are SIL OFL. No real money, wagering or prizes."
+  }
+ },
+ "google_play": {
+  "title": "Durak Offline: Night Train",
+  "short_description": "Durak against players who never see your cards. No ads, no coins. Offline.",
+  "full_description": "The folding table, two glasses of tea, a deck of thirty-six. Night Train Durak is the card game Durak (Fool, Podkidnoy, Perevodnoy) for one person against one, two or three computer players, in a sleeper compartment with the night going by outside.\n\nHow it goes. Everybody holds six cards and one suit is trump. The attacker leads a card. The defender beats it with a higher card of the same suit or with a trump, or takes the cards. When everything is beaten, the attackers may throw in cards of ranks already on the table. Whoever is left holding cards when the deck is gone is the fool.\n\nYour family's rules, on the ticket. Throw-in Durak or transfer Durak, where a card of the same rank passes the attack on. All attackers may throw in, or only the defender's neighbors. A first bout of five cards, or six. Each rule is a switch with a drawn example.\n\nThe punched ticket. One sheet shows all thirty-six cards, and every beaten card is punched out, so you do not have to carry the discard pile in your head. You can switch it off.\n\nNobody sees your cards. The computer players are given what a person in their seat has seen: their own hand, the table, the discard pile, how many cards everybody holds and what somebody picked up in front of everyone. After a hand the whole deck is laid out in the order it was dealt.\n\nHelp when you want it. The hint lifts a card and says why in one sentence. The last bout can be looked at again.\n\nCards with big corner numbers, and twelve court cards drawn for this game: the tea boy, the conductor and the stationmaster. Two colors or four.\n\nNo score and no coins: each hand you do not lose is one station further. Three strengths of players; the sharpest counts the cards and thinks the end of a hand through. No clock, no betting, no ads, no purchases, no account. Plays offline. Larger text, high contrast and reduced motion are built in. Menus and help are in 36 languages.\n\nYour hand is saved after every move, on your device. Anonymous usage statistics can be switched off in the menu.\n\nPlaying against other people, online or on one phone, is not in the game. The deck has 36 cards; 24- and 52-card games and teams are not in the game.",
+  "support_url": "https://runlumi.app/games/night-train-durak/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.nighttraindurak",
+  "package_id": "com.streamentry.nighttraindurak",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (card game without betting, currency or prizes; no simulated gambling: nothing is staked or won)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Card (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'durak offline' and 'durak card game' (US); rival listings and public reviews read 2027-01-02; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}

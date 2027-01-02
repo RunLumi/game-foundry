@@ -26,7 +26,7 @@ func _initialize() -> void:
 	check(profile.search(presets) != null, "the iOS build names its App Store profile")
 	check(presets.contains("permissions/internet=true"), "Android may send the usage statistics")
 	check(presets.count('include_filter="telemetry.cfg"') == 2, "both store builds carry the statistics settings")
-	# The iPhone keeps the icon it is live with; Android shows a queen, as the store icon does.
+	# Both stores show the same queen on a blue square.
 	check(presets.contains('launcher_icons/main_192x192="res://icon_android.png"'), "Android has its own icon")
 	check(presets.count("icon_android.png, icon_mono.png, ") == 2, "the icon picture itself is not packed with the game")
 	var shown := Image.load_from_file(ProjectSettings.globalize_path("res://icon_android.png"))
@@ -38,6 +38,12 @@ func _initialize() -> void:
 	var mono := Image.load_from_file(ProjectSettings.globalize_path("res://icon_mono.png"))
 	check(mono != null and mono.get_size() == Vector2i(432, 432) and mono.get_pixel(0, 0).a == 0.0 and mono.get_pixel(216, 240).a == 1.0,
 		"the themed icon is a shape on nothing")
+	var phone := Image.load_from_file(ProjectSettings.globalize_path("res://icon.png"))
+	check(phone != null and phone.get_size() == Vector2i(1024, 1024) and phone.detect_alpha() == Image.ALPHA_NONE,
+		"the iPhone icon is 1024 pixels wide and has no holes")
+	if phone != null:
+		var blue_phone := phone.get_pixel(213, 256)
+		check(blue_phone.b > 0.6 and blue_phone.b > blue_phone.r + 0.3, "the iPhone shows the queen on the blue square too")
 	if shown != null and layer != null:
 		var blue_icon := shown.get_pixel(40, 48)
 		var blue_layer := layer.get_pixel(132, 144)
