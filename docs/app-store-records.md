@@ -5,7 +5,7 @@ the bundle ID and Apple ID from this table, and do not create a second record.
 
 Read back from the App Store Connect API on 2027-01-01: 106 records, 19 of them created that day as empty placeholders
 (marked "new") on the owner's request. Added on 2027-01-02, read in App Store Connect in the
-browser: the placeholders Still House and Night Train Durak (marked "new", created that day on the owner's request), and the existing
+browser: the placeholders Still House, Night Train Durak, Right of Way, Spark & Ore and Twin Frames (marked "new", created that day on the owner's request), and the existing
 records of Lemon Court and This Big.
 
 ## What a placeholder is
@@ -110,6 +110,7 @@ records of Lemon Court and This Big.
 | `renzoku-meadow`         | Renzoku Meadow                 | `com.streamentry.renzokumeadow`      | 6840300821 | `streamentry-renzoku-meadow`     |
 | `reversi-table`          | Reversi Table: Offline         | `com.streamentry.reversitable`       | 6851992769 | `reversi-table`                  |
 | `ricochet-cove` (new)    | Ricochet Cove                  | `com.streamentry.ricochetcove`       | 6854800729 | `ricochet-cove`                  |
+| `right-of-way` (new)     | Right of Way: Merge Puzzle     | `com.streamentry.rightofway`         | 6855340842 | `right-of-way`                   |
 | `ripple-rooms`           | Ripple Rooms                   | `com.streamentry.ripplerooms`        | 6840300629 | `streamentry-ripple-rooms`       |
 | `rooftop-two`            | Big 2 Offline: Rooftop Two     | `com.streamentry.rooftoptwo`         | 6855036684 | `rooftop-two`                    |
 | `second-arrow`           | The Second Arrow               | `com.streamentry.secondarrow`        | 6842235097 | `second-arrow`                   |
@@ -119,6 +120,7 @@ records of Lemon Court and This Big.
 | `sliding-tiles`          | Sliding Tiles: Quiet Slide     | `com.streamentry.slidingtiles`       | 6840301246 | `streamentry-sliding-tiles`      |
 | `slowstep`               | Slowstep: Ink Walks            | `com.streamentry.slowstep`           | 6842236429 | `slowstep`                       |
 | `spades-table`           | Spades Table: Offline          | `com.streamentry.spadestable`        | 6846689756 | `spades-table`                   |
+| `spark-and-ore` (new)    | Spark & Ore                    | `com.streamentry.sparkandore`        | 6855340873 | `spark-and-ore`                  |
 | `star-atlas`             | Star Atlas: Queens Puzzle      | `com.streamentry.staratlas`          | 6840301027 | `streamentry-star-atlas`         |
 | `stickwright` (new)      | Stickwright: Matchstick Puzzle | `com.streamentry.stickwright`        | 6854802246 | `stickwright`                    |
 | `still-house` (new)      | Still House: Heyawake Puzzle   | `com.streamentry.stillhouse`         | 6855338135 | `still-house`                    |
@@ -133,6 +135,7 @@ records of Lemon Court and This Big.
 | `tile-relay` (new)       | Tile Relay: Mahjong Connect    | `com.streamentry.tilerelay`          | 6854802453 | `tile-relay`                     |
 | `tripeaks-table`         | TriPeaks Table: Offline        | `com.streamentry.tripeakstable`      | 6846724131 | `tripeaks-table`                 |
 | `turncoat-shogi`         | Turncoat Shogi: Japanese Chess | `com.streamentry.turncoatshogi`      | 6854015651 | `turncoat-shogi`                 |
+| `twin-frames` (new)      | Twin Frames                    | `com.streamentry.twinframes`         | 6855340675 | `twin-frames`                    |
 | `twin-target` (new)      | Twin Target: Number Puzzle     | `com.streamentry.twintarget`         | 6854802602 | `twin-target`                    |
 | `unfollow`               | UNFOLLOW: Let Them Go          | `com.streamentry.unfollow`           | 6840959152 | `unfollow`                       |
 | `vowel-garden`           | Vowel Garden                   | `com.streamentry.vowelgarden`        | 6840301785 | `streamentry-vowel-garden`       |
@@ -147,8 +150,7 @@ records of Lemon Court and This Big.
 
 ## No record yet
 
-`right-of-way`, `spark-and-ore` and `twin-frames` wait for the owner to clear the title and store intent
-(`store/release-status.csv`).
+None on 2027-01-02.
 
 ## Notes
 
@@ -156,5 +158,8 @@ records of Lemon Court and This Big.
   on 2027-01-01 before that note was seen. The note still blocks any build upload or submission.
 - `domino-quilt`, `marble-fork`, `matchstick-post`, `phrasebridge`, `phraseframe`, `stickwright`, `tile-relay` and
   `twin-target` are research games without export presets. When one gets presets, use the bundle ID above.
+- **Right of Way, Spark & Ore and Twin Frames:** the owner approved creating their placeholders on 2027-01-02. The titles are not
+  trademark-cleared, and the holds in `store/release-status.csv` still block any build upload or submission. "Right of Way" alone is in
+  use by another developer, so the record carries a longer name than `docs/store/en-US.json`.
 - "Pocket Atlas" and "Rain Garden" are in use by other developers, so those records carry a longer name than `docs/store/en-US.json`.
   Change the store text before the first submission. The names of the four merge prototypes are longer too.
