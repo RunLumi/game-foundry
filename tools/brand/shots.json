@@ -2147,6 +2147,6 @@
    "Larger text built in"
   ]
  ],
-  "chalk-sixty-six": [["mid", "Schnapsen, as at the table"], ["marriage40", "King and queen of trumps: 40"], ["closed", "Close the talon yourself"], ["pack_mid", "Every card, in the order it lay"], ["tally_many", "What each side was dealt"], ["home_mid", "A Bummerl, chalked on a slate"], ["help", "The rules in three steps"], ["large_home", "Larger text built in"]],
+  "chalk-sixty-six": [["mid", "Schnapsen, as at the table"], ["marriage40", "King and queen of trumps: 40"], ["closed", "Close the talon yourself"], ["pack_mid", "Every card, in the order it lay"], ["home_mid", "A Bummerl, chalked on a slate"]],
   "kitchen-cassino": [["play", "Every take is written as a sum"], ["build", "Peg a build for later"], ["receipt", "Every point, on a receipt"], ["sweep", "Clear the table: a sweep"], ["pack", "Open the pack after the hand"], ["home", "Nan, Uncle Ray or Great-aunt Dot"], ["help", "Rules on a recipe card"], ["large", "Larger text built in"]]
 }
