@@ -478,7 +478,7 @@ class PuzzleSiteTest(unittest.TestCase):
 
     def test_site_data_lastmod_and_assets_are_valid(self) -> None:
         lastmod = json.loads((DATA / "lastmod.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(lastmod), 221)
+        self.assertGreaterEqual(len(lastmod), 242)
         for url, entry in lastmod.items():
             self.assertTrue(url.startswith("https://runlumi.app/games/"), f"unexpected URL {url!r}")
             self.assertIsInstance(entry, dict, f"bad entry for {url}")
@@ -486,7 +486,7 @@ class PuzzleSiteTest(unittest.TestCase):
             self.assertRegex(entry.get("lastmod", ""), r"^\d{4}-\d{2}-\d{2}$", f"bad lastmod for {url}")
 
         assets = json.loads((DATA / "assets.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(assets), 490)
+        self.assertGreaterEqual(len(assets), 663)
         for rel, digest in assets.items():
             self.assertRegex(digest, r"^[0-9a-f]{16,64}$", f"bad digest for {rel}")
             self.assertTrue((PUBLIC / rel).is_file(), f"missing asset file {rel}")
@@ -508,7 +508,7 @@ class PuzzleSiteTest(unittest.TestCase):
             data = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(set(data.keys()), {"entries", "lang", "review"}, path.name)
             entries = data["entries"]
-            self.assertGreaterEqual(len(entries), 314, path.name)
+            self.assertGreaterEqual(len(entries), 356, path.name)
             if expected_keys is None:
                 expected_keys = set(entries.keys())
             else:
@@ -526,7 +526,7 @@ class PuzzleSiteTest(unittest.TestCase):
         for key in ("apple", "google_play"):
             self.assertTrue(data["developer"].get(key, "").startswith("https://"), f"bad developer {key} URL")
         games = data["games"]
-        self.assertGreaterEqual(len(games), 86)
+        self.assertGreaterEqual(len(games), 105)
         for slug, entry in games.items():
             self.assertTrue((ROOT / "games" / slug).is_dir(), f"missing games/{slug}")
             for store in ("apple", "play"):
