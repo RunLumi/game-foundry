@@ -87,8 +87,8 @@ def build_catalog_entries(root: Path = ROOT) -> list[dict]:
                 m = json.loads(store_master.read_text(encoding="utf-8"))
                 name = (m.get("apple", {}).get("name") or name).strip()
                 tagline = (m.get("apple", {}).get("subtitle") or tagline).strip()
-            except (OSError, ValueError):
-                pass
+            except (OSError, ValueError) as err:
+                print(f"warning: {slug}: could not read {store_master}: {err}", file=sys.stderr)
         entries.append({
             "slug": slug,
             "name": name,
