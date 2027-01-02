@@ -1432,6 +1432,14 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "Un gioco di Durak gratuito e offline, per una persona contro uno, due o tre giocatori del computer."
+  },
+  "game.erne-spotter.type": {
+   "en": "Crosswordese word drill",
+   "text": "Le parole brevi dei cruciverba"
+  },
+  "game.erne-spotter.blurb": {
+   "en": "An offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again.",
+   "text": "Un gioco offline per imparare le parole brevi che i cruciverba inglesi usano di continuo, come erne, etui e olio."
   }
  }
 }

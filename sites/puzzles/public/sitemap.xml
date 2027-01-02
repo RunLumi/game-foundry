@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -610,7 +610,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/word-search-shores/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/word-search-shores/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/word-search-shores/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/word-search-shores/shot-2.webp</image:loc></image:image>
@@ -619,7 +619,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/daily-fill-in/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/daily-fill-in/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/daily-fill-in/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/daily-fill-in/shot-2.webp</image:loc></image:image>
@@ -628,7 +628,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/codeword-press/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/codeword-press/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/codeword-press/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/codeword-press/shot-2.webp</image:loc></image:image>
@@ -637,7 +637,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/acrostic-notes/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/acrostic-notes/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/acrostic-notes/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/acrostic-notes/shot-2.webp</image:loc></image:image>
@@ -646,7 +646,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/word-ladder-lane/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/word-ladder-lane/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/word-ladder-lane/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/word-ladder-lane/shot-2.webp</image:loc></image:image>
@@ -655,7 +655,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/word-square-studio/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/word-square-studio/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/word-square-studio/shot-1.webp</image:loc></image:image>
   </url>
@@ -667,6 +667,15 @@
     <image:image><image:loc>https://runlumi.app/games/vowel-garden/shot-2.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/vowel-garden/shot-3.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/vowel-garden/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://runlumi.app/games/erne-spotter/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/erne-spotter/shot-4.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://runlumi.app/games/backgammon-table/</loc>
@@ -1164,7 +1173,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/zh-cn/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -1389,7 +1398,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/es-mx/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -1614,7 +1623,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/hi/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -1839,7 +1848,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ar/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -2064,7 +2073,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pt-br/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -2289,7 +2298,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/id/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -2514,7 +2523,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/fr/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -2739,7 +2748,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ja/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -2964,7 +2973,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ru/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -3189,7 +3198,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/de/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -3414,7 +3423,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/ko/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -3639,7 +3648,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/tr/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -3864,7 +3873,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/it/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>
@@ -4089,7 +4098,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/pl/word-puzzles/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://runlumi.app/games/word-puzzles/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://runlumi.app/games/zh-cn/word-puzzles/"/>

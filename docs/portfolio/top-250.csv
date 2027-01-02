@@ -94,7 +94,7 @@ rank,priority,family,family_rank,game,proposed_format,compare_project,comparison
 93,Reserve,Other,16,Pass-and-Play Trivia Deck,New concept,,,trivia game offline 2 player,,,Take turns answering trivia questions on one device.,Curated offline packs for couples and groups.,IR-039
 94,Reserve,Word / logic,33,Bilingual Word-Pair Match,New concept,,,bilingual word match,,,Match equivalent words across two languages,"Offline language pairs include EN/ES, EN/JP, and EN/FR.",IR-274
 95,Reserve,Card / board / dice,46,Cassino (Fishing Card),New concept,,,cassino card game offline,,,Capture cards and build table sums,Clear visual stacks for capture decisions.,IR-172
-96,Reserve,Word / logic,34,Crosswordese Speed Drill,New concept,,,crossword trivia drill,,,Recall recurring short crossword entries,Practice common three-to-five-letter answers.,IR-273
+96,Reserve,Word / logic,34,Crosswordese Speed Drill,New concept,erne-spotter,,crossword trivia drill,,,Recall recurring short crossword entries,Practice common three-to-five-letter answers.,IR-273
 97,Reserve,Card / board / dice,47,10x10 International Draughts,Existing game mode,checkers-porch,9,international draughts 10x10,,,Capture pieces under international draughts rules,Flying kings and mandatory maximum capture.,IR-196
 98,Reserve,Other,17,Offline Charades (Custom Decks),New concept,,,charades offline,,,Act out prompts while others guess the word or phrase.,Custom prompt decks usable without signal.,IR-036
 99,Reserve,Word / logic,35,Morse Code & Cipher Decoder,New concept,,,cipher decoding game offline,,,"Decode short messages with Morse, Caesar, and Vigenere ciphers.",Puzzle-led practice across several classical codes.,IR-098

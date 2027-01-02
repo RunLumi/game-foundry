@@ -1,6 +1,6 @@
 # Streamentry Puzzles
 
-> 101 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
+> 102 free puzzle, card, board and word games for iPhone, iPad and Android, published by Cloudjet Solutions Pte. Ltd. (Singapore). Every game plays fully offline, with no ads, no in-app purchases and no account, and sends anonymous usage statistics that players can switch off. Each game page gives the rules the game uses, tips, store links and answers to common questions.
 
 Facts that apply to every game on this site:
 - Price: free. No ads, no in-app purchases, no subscriptions.
@@ -99,6 +99,7 @@ Other languages: the home page, the game-type pages and the about page are also 
 - [Word Ladder Lane](https://runlumi.app/games/word-ladder-lane/): Word Ladder. Word Ladder Lane is a free word ladder puzzle, also called Doublets, that plays fully offline, with no ads, no timer and no account. Available: not available to download yet.
 - [Word Square Studio](https://runlumi.app/games/word-square-studio/): Word Square. Word Square Studio is a free word square puzzle that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840301933).
 - [Vowel Garden](https://runlumi.app/games/vowel-garden/): Missing Vowels. Vowel Garden is a free missing vowels puzzle that plays fully offline, with no ads, no timer and no account. Available: App Store (https://apps.apple.com/us/app/id6840301785).
+- [Erne Spotter](https://runlumi.app/games/erne-spotter/): Crosswordese word drill. Erne Spotter is an offline game for learning crosswordese, the short words such as erne, etui and olio that English crosswords use again and again. Available: not available to download yet.
 
 ## Board and dice games (https://runlumi.app/games/board-and-dice-games/)
 

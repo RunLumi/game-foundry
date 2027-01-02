@@ -2485,6 +2485,16 @@
     "package": "com.streamentry.yatzyveranda",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.yatzyveranda"
    }
+  },
+  "erne-spotter": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.ernespotter",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.ernespotter"
+   }
   }
  }
 }

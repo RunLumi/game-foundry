@@ -2147,5 +2147,6 @@
    "Larger text built in"
   ]
  ],
-  "chalk-sixty-six": [["mid", "Schnapsen, as at the table"], ["marriage40", "King and queen of trumps: 40"], ["closed", "Close the talon yourself"], ["pack_mid", "Every card, in the order it lay"], ["tally_many", "What each side was dealt"], ["home_mid", "A Bummerl, chalked on a slate"], ["help", "The rules in three steps"], ["large_home", "Larger text built in"]]
+  "chalk-sixty-six": [["mid", "Schnapsen, as at the table"], ["marriage40", "King and queen of trumps: 40"], ["closed", "Close the talon yourself"], ["pack_mid", "Every card, in the order it lay"], ["tally_many", "What each side was dealt"], ["home_mid", "A Bummerl, chalked on a slate"], ["help", "The rules in three steps"], ["large_home", "Larger text built in"]],
+  "erne-spotter": [["mid", "Crosswordese, in tiny crossings"], ["done", "Every word, with its clue"], ["words", "A field guide of your words"], ["peek", "Stuck? Peek at one letter"], ["guide", "378 words in ten groups"], ["first", "Read the clue, type the word"], ["night+mid", "Night colours"], ["mid+bigtext", "Larger text built in"]]
 }
