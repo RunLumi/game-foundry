@@ -59,8 +59,8 @@ def apple_row(game: Game, app_id: str) -> dict:
             stranded = find_stranded_valid_build(current_build, recent)
             if stranded:
                 nxt = f"Live; STRANDED VALID build {stranded} uploaded and unsubmitted"
-        except Exception:
-            pass
+        except (asc.AscError, OSError, KeyError, TypeError, ValueError) as err:
+            print(f"warning: {game.slug}: stranded-build check failed: {err}", file=sys.stderr)
     return {"platform": "iOS", "store_id": f"Apple ID {app_id}", "version": a["versionString"],
             "build": current_build, "state": state,
             "release_setting": a.get("releaseType", "unknown"), "next_step": nxt}
@@ -81,8 +81,8 @@ def play_row(game: Game) -> dict:
     finally:
         try:
             pc.call("DELETE", f"{pc.BASE}/{pkg}/edits/{edit}")
-        except pc.PlayError:
-            pass
+        except pc.PlayError as err:
+            print(f"warning: {game.slug}: failed to delete Play edit {edit}: {err}", file=sys.stderr)
     rel = (track.get("releases") or [{}])[0]
     status = rel.get("status", "none")
     nxt = {"draft": "Owner: declare trader status, then Send for review in Play Console",
@@ -93,6 +93,9 @@ def play_row(game: Game) -> dict:
 
 
 def main(argv: list[str]) -> int:
+    if not argv:
+        print("Usage: python3 tools/store_catalog/release_status.py <apple_apps.json> [slug ...]", file=sys.stderr)
+        return 2
     apps = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
     today = date.today().isoformat()
     rows = []
