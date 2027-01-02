@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "game_slug": "region-digits",
+  "stage": "draft",
+  "player_job": "Finish a 5x5 to 7x7 region-digit board without help, with no timer, and see why a move is wrong.",
+  "distinctness": "Region sizes set the digits and equal digits may not touch, including diagonally. Different from cages with sums (Killer Sudoku Table), dot clues (Kropki Pairs), shaded rooms (Still House), rectangles (Shikaku Garden) and roads (Every Field Once). Hypothesis until reviewed.",
+  "stop_test": "Playtest with ten adults aged 40+ (not run): stop if fewer than seven finish the first 6x6 board unaided. Side-by-side check against a free offline rival: stop if the rival already covers every size, undo and explanation with no purchase (not run).",
+  "intents": [
+    {
+      "platform": "apple",
+      "market": "US",
+      "locale": "en-US",
+      "primary_query": "suguru puzzle offline",
+      "secondary_queries": [
+        "region number puzzle",
+        "logic grid offline"
+      ],
+      "evidence": {
+        "status": "unknown",
+        "source": "App Store search results seen 2027-01-02 (no search-volume source)",
+        "observed_on": "2027-01-02",
+        "metric": "search volume",
+        "value": null,
+        "coverage": "Five competitor listings seen in search results; ratings and review counts not read.",
+        "competitor_audit": "Puzzle Suguru 6760218953; Suguru 1441239692; Suguru & Variants by Logic Wiz 1667284679; Tectonic | Logic puzzles 1628584293; Tectonic 1021176109. Recurring complaint not established (two single review snippets).",
+        "gap": "Hypothesis: a free, offline, purchase-free full game with no timer and explained hints. Not measured."
+      },
+      "metadata_file": "games/region-digits/docs/store/en-US.json",
+      "native_review": {
+        "reviewer": "",
+        "date": "",
+        "evidence": ""
+      }
+    }
+  ],
+  "claim_trace": [
+    {
+      "claim": "Every shipped board has exactly one solution.",
+      "build_evidence": "not yet: no shipped build in this run",
+      "test_evidence": "tests/test_generator.gd (run in this PR)"
+    }
+  ],
+  "web": {
+    "canonical_url": "",
+    "status": "draft",
+    "reviewer": "",
+    "reviewed_on": "",
+    "evidence": ""
+  },
+  "measurement": {
+    "d7_min_percent": null,
+    "min_cohort": null,
+    "organic_installs_60d": null,
+    "review_date": "",
+    "attribution_limitations": "No installs yet. Search volume and retention are unknown."
+  }
+}
