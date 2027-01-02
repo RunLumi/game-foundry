@@ -31,7 +31,7 @@ godot --headless --path games/region-digits --script res://tests/test_solver.gd
 godot --headless --path games/region-digits --script res://tests/test_generator.gd
 ```
 
-The generator suite takes about one minute.
+The generator suite takes about 20 seconds.
 
 ## Results of the run that wrote this slice
 
@@ -39,14 +39,25 @@ Godot 4.7.2 stable, headless, macOS, 2027-01-02:
 
 - `test_grid`: 10 of 10 checks passed, exit 0.
 - `test_solver`: 55 of 55 checks passed, exit 0. The solver matched the brute-force counter on all 24 clue subsets.
-- `test_generator`: 29 of 29 checks passed, exit 0, about 57 seconds.
+- `test_generator`: 29 of 29 checks passed, exit 0, about 19 seconds after the fill budget change (57 seconds before it).
 
 ## What we learned while building it
 
-Random cuts into many small regions almost never have an answer. Every region needs a 1, and no two 1s may touch, so the number of regions is capped by the largest set of cells with no two touching (9 on a 5x5 or 6x6 board). The generator now rejects cuts above that cap and prefers regions of 3 to 5 cells, and it tries up to 600 cuts per seed. Success rates were not measured per size; the tests only check that the three sizes they use produce a board.
+Random cuts into many small regions almost never have an answer. Every region needs a 1, and no two 1s may touch, so the number of regions is capped by the largest set of cells with no two touching (9 on a 5x5 or 6x6 board). The generator now rejects cuts above that cap and prefers regions of 3 to 5 cells, and it tries up to 600 cuts per seed.
+
+Timing, measured headless on this Mac after the fill budget was lowered to 2,000 search steps per cut (12 seeds each):
+
+| Board and clues kept | Mean | Worst |
+| --- | --- | --- |
+| 5x5, target 11 | 0.44 s | 1.5 s |
+| 6x6, target 14 | 1.2 s | 3.5 s |
+| 7x7, target 18 | 39 s | 86 s |
+
+So 7x7 is too slow to generate on a phone, and boards above 6x6 should be generated offline and shipped as verified data. Boards above 7x7 were not tested, and the generator can return an empty result (callers must handle it). A separate reviewer found no correctness bugs in the rules, the solver or the generator's output; its timing finding is the one above.
 
 ## Not built yet (next steps, in order)
 
+0. Decide how boards reach the player: pre-verified puzzle data built offline (recommended; the generator's 7x7 time rules out on-device generation) or on-device generation for 5x5 to 6x6 only.
 1. Play screen: tap a cell, tap a digit, Undo, Restart, Next; no timer.
 2. Help sheet behind "?" with the rules and a "Why?" note for the last hint.
 3. Saved progress, offline resume, backup and restore.

@@ -8,12 +8,14 @@ const Grid := preload("res://scripts/suguru/grid.gd")
 const Solver := preload("res://scripts/suguru/solver.gd")
 
 const ATTEMPTS := 600
-const FILL_BUDGET := 20000
+const FILL_BUDGET := 2000
 # Mostly 3 to 5 cells: every region holds a 1, and no two 1s may touch, so long
 # runs of tiny regions leave no legal answer (checked by tests/test_generator.gd).
 const REGION_SIZES := [3, 4, 4, 5, 5, 5]
 
 
+# Returns a puzzle dictionary, or {} when no cut fits within ATTEMPTS tries (boards above
+# 7x7 were not tested). Callers must handle the empty result.
 static func generate(w: int, h: int, seed_value: int, target_clues: int) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
