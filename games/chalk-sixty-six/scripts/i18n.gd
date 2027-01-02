@@ -167,8 +167,10 @@ static func device_fonts_for(base: Font, known: Array[Font], text: String) -> Ar
 				or found.any(func(f: Font) -> bool: return f.has_char(c)):
 			continue
 		for path in OS.get_system_font_path_for_text("sans-serif", String.chr(c)):
-			if path.get_file().begins_with("LastResort") or tried.has(path):
-				continue  # LastResort draws placeholder boxes, not letters
+			# LastResort draws placeholder boxes, not letters. Godot cannot read PingFang, and trying
+			# its 32 faces loads 60 MB each time; the bundled Noto fonts draw Chinese instead.
+			if path.get_file().begins_with("LastResort") or path.get_file().begins_with("PingFang") or tried.has(path):
+				continue
 			tried[path] = true
 			var probe := FontFile.new()
 			if probe.load_dynamic_font(path) != OK:
