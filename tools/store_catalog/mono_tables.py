@@ -34,6 +34,14 @@ def canasta_table(m: Mono) -> None:
     m.turn()
 
 
+def chalk_sixty_six(m: Mono) -> None:
+    m.box(-39, -36, 39, 36, 6)
+    m.text(-13, -5, "6", 31)
+    m.text(13, -5, "6", 31)
+    m.line([(-23, 20), (10, 20)], 5, 0)
+    m.heart(20, 20, 6.5, 0)
+
+
 def checkers_porch(m: Mono) -> None:
     m.turn(-14)
     for (r, c), b in grid(4, 4, 18, 0).items():

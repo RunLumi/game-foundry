@@ -1378,6 +1378,15 @@
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "집 정면에서 즐기는 무료 오프라인 라이츠 아웃 퍼즐입니다."
   },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "한 사람이 컴퓨터 플레이어 한 명과 겨루는 무료 오프라인 Schnapsen 게임입니다."
+  },
   "game.night-train-durak.type": {
    "en": "Durak",
    "text": "두라크"

@@ -255,6 +255,15 @@
     <image:image><image:loc>https://runlumi.app/games/rooftop-two/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/chalk-sixty-six/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/chalk-sixty-six/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/chalk-sixty-six/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/chalk-sixty-six/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/chalk-sixty-six/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/chalk-sixty-six/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/night-train-durak/</loc>
     <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/night-train-durak/icon.png</image:loc></image:image>
@@ -715,7 +724,7 @@
   </url>
   <url>
     <loc>https://runlumi.app/games/farkle-table/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/farkle-table/icon.png</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/farkle-table/shot-1.webp</image:loc></image:image>
     <image:image><image:loc>https://runlumi.app/games/farkle-table/shot-2.webp</image:loc></image:image>

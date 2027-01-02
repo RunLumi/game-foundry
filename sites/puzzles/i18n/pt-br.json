@@ -1412,6 +1412,15 @@
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Um quebra-cabeça gratuito e offline de apagar as luzes em fachadas de casas."
   },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "Um jogo de Schnapsen gratuito e offline, para uma pessoa contra um jogador do computador."
+  },
   "game.night-train-durak.type": {
    "en": "Durak",
    "text": "Durak",

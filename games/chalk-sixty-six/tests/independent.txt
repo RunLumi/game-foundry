@@ -1,0 +1,8 @@
+# Tests that never open the scene or the save folder, so CI may run them on a second runner,
+# each with its own HOME. Every test not listed here stays in the one ordered, shared-HOME run.
+# See tools/run_game_tests.sh. These four are the rules agent's engine tests (docs/RULES-NOTES.md):
+# they read scripts only through res:// and start up to 8 threads each, so keep them one at a time.
+test_ai.gd
+test_deal.gd
+test_hint.gd
+test_rules.gd

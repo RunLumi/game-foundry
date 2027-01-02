@@ -1410,6 +1410,15 @@
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Ev cephelerinde oynanan ücretsiz, çevrimdışı bir ışıkları söndürme bulmacası."
   },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "Tek kişinin tek bir bilgisayar oyuncusuna karşı oynadığı ücretsiz, çevrimdışı Schnapsen oyunu."
+  },
   "game.night-train-durak.type": {
    "en": "Durak",
    "text": "Durak",
