@@ -1377,6 +1377,14 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "一款免费、可离线游玩的关灯解谜游戏,在房屋的正面进行。"
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "卡西诺纸牌"
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "卡西诺纸牌，一款凑数与组合的纸牌游戏，单人对战电脑。免费，可离线游玩。"
   }
  }
 }

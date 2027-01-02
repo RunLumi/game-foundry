@@ -1414,6 +1414,15 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Un rompicapo Lights Out gratuito e offline sulle facciate delle case."
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "Cassino",
+   "keep": true
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "Cassino, il gioco di carte di somme e mazzetti, per una persona contro il computer. Gratis e offline."
   }
  }
 }

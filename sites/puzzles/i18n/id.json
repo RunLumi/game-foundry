@@ -1422,6 +1422,15 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Teka-teki Lights Out gratis dan offline di bagian depan rumah."
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "Cassino",
+   "keep": true
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "Cassino, permainan kartu jumlah dan gabungan, untuk satu orang melawan komputer. Gratis dan offline."
   }
  }
 }

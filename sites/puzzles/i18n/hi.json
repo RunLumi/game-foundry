@@ -1377,6 +1377,14 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "घरों के सामने के हिस्सों पर खेली जाने वाली एक मुफ़्त, ऑफ़लाइन लाइट्स आउट पहेली।"
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "कासीनो"
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "कासीनो, योग और जोड़ का ताश खेल, एक खिलाड़ी के लिए कंप्यूटर के ख़िलाफ़। मुफ़्त और ऑफ़लाइन।"
   }
  }
 }

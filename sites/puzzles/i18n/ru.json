@@ -1378,6 +1378,14 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Бесплатная офлайн-головоломка «Выключи свет» на фасадах домов."
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "Кассино"
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "Кассино — карточная игра на суммы и наборы для одного человека против компьютера. Бесплатно и офлайн."
   }
  }
 }

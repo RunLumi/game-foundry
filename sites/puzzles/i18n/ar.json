@@ -1377,6 +1377,14 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "لغز مجاني لإطفاء الأنوار على واجهات البيوت، يعمل دون اتصال."
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "كاسينو"
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "كاسينو، لعبة الورق بالجمع والبناء، لشخص واحد أمام الكمبيوتر. مجانية وتعمل دون إنترنت."
   }
  }
 }
