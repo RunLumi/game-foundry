@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "category": "card-games",
+  "game_type": "Cassino",
+  "also_called": [
+    "Casino (the card game)",
+    "Cassino fishing game"
+  ],
+  "seo_title": "Cassino Card Game Offline, No Ads | Kitchen Table",
+  "meta_description": "Play the card game Cassino offline against a relative your phone plays. Takes are written as sums and the score prints on a receipt. Free, no ads.",
+  "answer": "Kitchen Table Cassino is Cassino, the card game of sums and builds, for one person against the computer, free and offline. Take cards off the table by matching or adding them, or peg cards together for later. Each take is written as a sum, each point is listed with its card, and the deck can be turned face up after the hand. Nothing is wagered. No ads, no sign-up.",
+  "how_to_play": [
+    "Each player gets four cards and four cards are laid face up on the table. When both hands are empty, four more are dealt to each, until the pack is used up.",
+    "On your turn play one card. It can capture table cards of the same value, or sets of cards that add up to it. Jacks, queens and kings only take one card of their own rank.",
+    "Instead you can build: put your card with table cards to make a value you will take later. You must still hold the card that takes it.",
+    "Or you lay the card on the table. While a build of yours is on the table you may not do that.",
+    "Taking every card off the table is a sweep. The cards left at the end go to whoever captured last.",
+    "Most cards score 3, most spades 1, the ten of diamonds 2, the two of spades 1, each ace 1 and each sweep 1. The game is to 21."
+  ],
+  "rules_notes": [
+    {
+      "heading": "Can I capture cards with a jack, queen or king?",
+      "text": "Only one card of the same rank at a time. Picture cards have no number, so they cannot be part of a sum or a build."
+    },
+    {
+      "heading": "Must I capture when I can?",
+      "text": "No. You may lay a card on the table even if it could capture, unless you have a build of your own on the table."
+    },
+    {
+      "heading": "Can the other player take my build?",
+      "text": "Yes. Anyone holding a card of the build's value may capture it. A single build can also be raised, by a player who holds the card for the new value."
+    }
+  ],
+  "tips": [
+    "Aces, the ten of diamonds and the two of spades are worth points by themselves.",
+    "Leaving a total of 10 or less on the table gives the other side a chance to sweep.",
+    "A build is only safe if the other player does not hold its value."
+  ],
+  "faq": [
+    {
+      "q": "Can the computer see what I am holding?",
+      "a": "No. Nan, Uncle Ray and Great-aunt Dot each get what a person in that chair would see: their own cards, the table, both piles of captured cards and the number of cards still to be dealt."
+    },
+    {
+      "q": "When is the deck shuffled?",
+      "a": "Once, before the first card of a hand. A short code for the order is put on the table at that moment, and after the hand you can turn the whole deck face up and see every card where it lay."
+    },
+    {
+      "q": "Does it cost anything or involve money?",
+      "a": "No. It is free, sells nothing and shows no advertising. Cassino is the name of a traditional card game; nothing is wagered."
+    },
+    {
+      "q": "Can two people play, or can I have two opponents?",
+      "a": "No. This version is one person against one of three computer players."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/kitchen-cassino/scripts/rules.gd"
+    },
+    {
+      "claim": "the pack is shuffled once from one seed and shown after the hand",
+      "file": "games/kitchen-cassino/scripts/deal.gd"
+    },
+    {
+      "claim": "the computer player is given only its own seat's view",
+      "file": "games/kitchen-cassino/scripts/seat_view.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/kitchen-cassino/README.md"
+    }
+  ]
+}

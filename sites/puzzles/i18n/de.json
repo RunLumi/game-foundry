@@ -1436,6 +1436,15 @@
   "game.night-train-durak.blurb": {
    "en": "A free, offline game of Durak for one person against one to three computer players.",
    "text": "Ein kostenloses Durak-Spiel, das offline läuft, für eine Person gegen einen bis drei Computerspieler."
+  },
+  "game.kitchen-cassino.type": {
+   "en": "Cassino",
+   "text": "Cassino",
+   "keep": true
+  },
+  "game.kitchen-cassino.blurb": {
+   "en": "Cassino, the card game of sums and builds, for one person against the computer, free and offline.",
+   "text": "Cassino, das Kartenspiel mit Summen und Bauten, für eine Person gegen den Computer. Kostenlos und offline."
   }
  }
 }

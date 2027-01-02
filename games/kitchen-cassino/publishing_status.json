@@ -1,0 +1,35 @@
+{
+  "product": "Cassino Offline: Kitchen Table",
+  "type": "game",
+  "bundle_id": "com.streamentry.kitchencassino",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "built",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T13:40:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "technical",
+      "reason": "Needs a Mac: built and tested on the Windows PC by launch-factory run 20270102-103126-74464, which has no macOS, Xcode, store keys or image generator, so no signed build exists (\"commit\" is null for that reason), both App Store banners are missing, no store record was created and the store state was not checked. Not checked and not passed: any phone, tablet or simulator, players of any age, native review of 35 languages, rivals in play. The independent review of 2027-01-02 found the rules correct and the screens and code distinct from sibling games; its two serious findings (a double tap could play a move, and the store text followed a sibling's) were fixed afterwards and those fixes were not reviewed again. The game is not shown to be better than its strongest rival.",
+      "next_action": "On the Mac: merge the pull request after CI, sign a build of that commit, make both App Store banners, create the App Store record, upload, and submit with release type AFTER_APPROVAL.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "blocked",
+      "published": false,
+      "store_id": null,
+      "reason_code": "technical",
+      "reason": "Needs a Mac: built and tested on the Windows PC by launch-factory run 20270102-103126-74464, which has no Android SDK or upload keystore, so no signed bundle exists, no store record was created and the store state was not checked. Older finished games come first for new-app slots; Google last refused a new app on 2026-12-30 (weekly limit, as recorded by earlier runs).",
+      "next_action": "On the Mac: build the signed bundle from the merged commit, then create the app in Play Console after the older waiting games and send it for review.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}

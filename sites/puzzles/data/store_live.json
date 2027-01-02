@@ -2780,6 +2780,16 @@
     "package": "com.streamentry.yatzyveranda",
     "url": "https://play.google.com/store/apps/details?id=com.streamentry.yatzyveranda"
    }
+  },
+  "kitchen-cassino": {
+   "apple": {
+    "live": false
+   },
+   "play": {
+    "live": false,
+    "package": "com.streamentry.kitchencassino",
+    "url": "https://play.google.com/store/apps/details?id=com.streamentry.kitchencassino"
+   }
   }
  }
 }
