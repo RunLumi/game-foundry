@@ -41,9 +41,12 @@ var last_hint := {}
 var review := ReviewBridge.new()
 ## {"area", "frames", "left"}: places where presses are dropped for a moment.
 var _holds: Array = []
+var quit_app: Callable  # replaced by tests, so no test really quits
+var _back_frame := -9
 
 
 func _ready() -> void:
+	quit_app = get_tree().quit
 	set_process(false)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(Cloth.new())
@@ -253,12 +256,17 @@ func go_back() -> void:
 	elif screen.has_method("dismiss") and screen.dismiss():
 		pass
 	else:
-		get_tree().quit()
+		quit_app.call()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		go_back()
+		# Android 16 reports a Back key twice within a frame (a swipe or the button on the screen
+		# only once): the second report is the same press.
+		var again := Engine.get_process_frames() - _back_frame <= 1
+		_back_frame = Engine.get_process_frames()
+		if not again:
+			go_back()
 
 
 func _unhandled_input(event: InputEvent) -> void:
