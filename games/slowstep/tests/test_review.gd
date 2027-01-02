@@ -88,7 +88,9 @@ func _run() -> void:
     _says_when_not_saved(app)
     _damaged_save_is_kept()
     _wipe()
+    app.queue_free()
     print("Slowstep review: %d checks, %d failures" % [checks, failures])
+    await create_timer(0.5).timeout   # the audio server lets go of the last note, or it counts as leaked
     quit(1 if failures > 0 else 0)
 
 

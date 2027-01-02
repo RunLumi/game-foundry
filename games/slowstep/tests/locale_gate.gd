@@ -49,6 +49,7 @@ func run(tree_: SceneTree, part: int, parts: int) -> void:
             for scale in [1.0, 1.5]:
                 await _walk_through(lang, size, scale)
     print("Slowstep languages %d: %d checks, %d failures" % [part + 1, checks, failures])
+    await tree.create_timer(0.5).timeout   # the audio server lets go of the last note, or it counts as leaked
     tree.quit(1 if failures > 0 else 0)
 
 
