@@ -30,4 +30,4 @@ Used: **icon-c**. The full prompts ask for the world above, one crown, no words,
 - **icon-b** (same reference): day and night across a diagonal, two stars on a thread. Too much for a small icon, and the crown stands across borders, which the rules do not allow.
 - **icon-c** (reference icon-a): the same picture with the centre square in sky blue and yellow at the upper left.
 
-Export with `../v1/make_play_icon.py`. The iPhone icon (`../v1/icon-1024.png`) is not changed: the owner decides about live icons.
+Export with `../v1/make_icons.py`. Since 1.1.1 it is the iPhone icon too (owner, 2027-01-02); the one before is `icon-live.png`.
