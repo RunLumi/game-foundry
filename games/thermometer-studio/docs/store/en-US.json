@@ -6,18 +6,18 @@
   "status": "release candidate — owner review pending",
   "source_locale": "en-US",
   "apple": {
-    "name": "Thermometer Studio",
+    "name": "Thermometer Studio: Puzzle",
     "subtitle": "Fill the thermometers",
-    "description": "Fill each of eight two-cell thermometers from its bulb toward its tip, never the other way round. The row and column totals show how many cells in each line are filled.\n\nTap a bulb to fill its first segment, or tap a tip to fill both. Tap the same spot again to empty the tube.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "thermometers,tubes,fill,totals,rows,columns,logic,number,grid,puzzle",
+    "description": "The Thermometers logic puzzle: fill each of eight two-cell thermometers from its bulb toward its tip, never the other way round. The row and column totals show how many cells in each line are filled.\n\nTap a bulb to fill its first segment, or tap a tip to fill both. Tap the same spot again to empty the tube.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "tubes,mercury,totals,rows,columns,logic,number,grid,offline,pencil,japanese",
     "support_url": "https://runlumi.app/games/thermometer-studio/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "release_notes": "A solved rack now gets a BALANCED stamp. A row or column with too much liquid says so on its total, for example 4/3 +1. Under the chapter name, ten small thermometers fill in as you solve that chapter's boards."
   },
   "google_play": {
-    "title": "Thermometer Studio",
-    "short_description": "Fill tubes from the bulb so row and column totals match.",
-    "full_description": "Fill each of eight two-cell thermometers from its bulb toward its tip, never the other way round. The row and column totals show how many cells in each line are filled.\n\nTap a bulb to fill its first segment, or tap a tip to fill both. Tap the same spot again to empty the tube.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Thermometer Studio: Puzzle",
+    "short_description": "Thermometer puzzle: fill tubes from the bulb so row and column totals match.",
+    "full_description": "The Thermometers logic puzzle: fill each of eight two-cell thermometers from its bulb toward its tip, never the other way round. The row and column totals show how many cells in each line are filled.\n\nTap a bulb to fill its first segment, or tap a tip to fill both. Tap the same spot again to empty the tube.\n\n100 original boards, each unlocking the next once solved. Undo and Restart are always available, there is no timer, and your progress saves on this device. Plays offline. No ads, no account. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/thermometer-studio/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com"

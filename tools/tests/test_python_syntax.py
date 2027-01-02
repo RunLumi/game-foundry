@@ -16,7 +16,7 @@ class PythonSyntaxTests(unittest.TestCase):
             text=True, encoding="utf-8",
         )
         files = [line for line in out.splitlines() if line.strip()]
-        self.assertGreaterEqual(len(files), 513)
+        self.assertGreaterEqual(len(files), 535)
         invalid: list[str] = []
         for rel in files:
             path = ROOT / rel
