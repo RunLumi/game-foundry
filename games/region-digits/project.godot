@@ -1,0 +1,10 @@
+; Engine configuration file.
+; Region Digits, Godot 4.7.2 project (building stage: rules and tests only).
+
+config_version=5
+
+[application]
+
+config/name="Region Digits"
+config/description="Offline region-digit logic puzzles for adults 40 and over."
+config/features=PackedStringArray("4.7")

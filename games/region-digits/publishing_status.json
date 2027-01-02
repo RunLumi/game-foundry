@@ -1,0 +1,35 @@
+{
+  "product": "Region Digits",
+  "type": "game",
+  "bundle_id": "com.streamentry.regiondigits (proposed, not registered)",
+  "version": "1.0.0",
+  "build": "1",
+  "commit": null,
+  "stage": "building",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T17:10:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "technical",
+      "reason": "Building: only the rules, solver, generator and three headless test suites exist (94 checks, passing on 2027-01-02 under Godot 4.7.2). No play screen, help sheet, telemetry wiring, icons, screenshots, banners, signed build or App Store Connect record. Not checked: any phone, tablet or simulator; players; rivals side by side; native review; the distinctness gate beyond the brief's own comparison; App Store Connect state (no record exists).",
+      "next_action": "Build the play screen and the help sheet with tests, wire telemetry, then make a signed build on a Mac from the merged commit and create the App Store record after the owner's browser-account check.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    },
+    "google_play": {
+      "status": "not_started",
+      "published": false,
+      "store_id": null,
+      "reason_code": "quota",
+      "reason": "Building, so no signed bundle and no Play Console record. Google refused a new app for the weekly limit at 16:36 on 2027-01-02 (reported on branch feat/game-improve-chalk-sixty-six-20270102-1604, commit 44135aa4b), and about 75 finished products wait for a record first. Play Console not checked in this run.",
+      "next_action": "After the play screen and a signed Android bundle exist, create the Play app only when a new-app slot is open and the finished products ahead of it have theirs.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": null
+    }
+  }
+}
