@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import hashlib
+import os
 from pathlib import Path
+import socket
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -40,6 +43,19 @@ class WebPlaytestTests(unittest.TestCase):
 
     def test_full_http_fetch_and_correct_mime(self) -> None:
         helper.smoke_test(self.directory)
+
+    def test_smoke_ignores_http_proxy(self) -> None:
+        # Reserve a loopback port without listening so a proxied request cannot succeed.
+        with socket.socket() as proxy:
+            proxy.bind(("127.0.0.1", 0))
+            address = f"http://127.0.0.1:{proxy.getsockname()[1]}"
+            env = {**os.environ, "http_proxy": address, "no_proxy": "example.invalid"}
+            result = subprocess.run(
+                [sys.executable, helper.__file__, "--directory", str(self.directory), "--smoke"],
+                env=env, capture_output=True, text=True, encoding="utf-8", timeout=30,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("byte-perfect GET", result.stdout)
 
     def test_missing_wasm_is_detected(self) -> None:
         (self.directory / "index.wasm").unlink()
