@@ -267,7 +267,8 @@ def main(argv: list[str]) -> int:
             org,
         ]
         head = seo.head(title=game.content["seo_title"], description=game.content["meta_description"],
-                        url=game.url, image=og, image_alt=f"{game.name}: {game.subtitle}", graph=graph)
+                        url=game.url, image=og, image_alt=f"{game.name}: {game.subtitle}", graph=graph,
+                        apple_app_id=game.store.apple["id"] if game.store.apple_live else "")
         pages[game.url] = render.shell(head=head, body=render.game_page(game, c, games, checked), accent=c.accent)
         images[game.url] = [f"{game.url}icon.png"] + [f"{game.url}{s.path}" for s in game.shots]
 
