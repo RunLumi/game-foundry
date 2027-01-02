@@ -33,7 +33,8 @@ A separate reviewer with its own referee, written from pagat.com before reading 
 Build PC, Windows, Godot 4.7.2 headless, 2027-01-02:
 
 - Game suite 23 of 23 files after the fixes and all translations. Engine: rules 20,753 checks over 20,000 random hands, deal 1,064, hint 60 over 4,000 positions, computer players 2,654. Crafty beat Careful in 41 of 64 games, Careful beat Gentle in 367 of 400. Computer players against each other; how hard they feel to a person is unknown.
-- Discovery, kit, telemetry, language, font, release-audit, site content and site Worker checks: see the pull request. `check_discovery.py --release` fails, as it must: demand not measured, no native review.
+- On the merged tree: 481 tool tests, discovery, kit, telemetry, language, font, release-audit, site content and site Worker checks pass. `check_discovery.py --release` fails, as it must: demand not measured, no native review.
+- `main` gained a one-colour Android icon rule during the run; `icon_mono.png` was added (a design in `tools/store_catalog/mono_tables.py`), judged at 48 px on a computer screen only.
 - Screens looked at in German, Arabic, French (Canada), Russian, Japanese, Simplified Chinese, Hindi and Thai at 375 by 667. The other 28 languages only through the tests.
 
 ## Not verified

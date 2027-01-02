@@ -608,6 +608,44 @@ Questions:
 - Is this the traditional hanafuda game? No. It is a koi-koi style practice game with its own card text, and it does not include the sake-view or multiplier variants.
 - How do I know what a card is? Each card shows its month number and name, its category as a word, and a shape, so you can tell the cards apart without relying on colour.
 
+### Kitchen Table Cassino (Cassino)
+
+URL: https://runlumi.app/games/kitchen-cassino/
+Available: not available to download yet
+
+Kitchen Table Cassino is Cassino, the card game of sums and builds, for one person against the computer, free and offline. Take cards off the table by matching or adding them, or peg cards together for later. Each take is written as a sum, each point is listed with its card, and the deck can be turned face up after the hand. Nothing is wagered. No ads, no sign-up.
+
+How to play:
+1. Each player gets four cards and four cards are laid face up on the table. When both hands are empty, four more are dealt to each, until the pack is used up.
+2. On your turn play one card. It can capture table cards of the same value, or sets of cards that add up to it. Jacks, queens and kings only take one card of their own rank.
+3. Instead you can build: put your card with table cards to make a value you will take later. You must still hold the card that takes it.
+4. Or you lay the card on the table. While a build of yours is on the table you may not do that.
+5. Taking every card off the table is a sweep. The cards left at the end go to whoever captured last.
+6. Most cards score 3, most spades 1, the ten of diamonds 2, the two of spades 1, each ace 1 and each sweep 1. The game is to 21.
+
+Can I capture cards with a jack, queen or king? Only one card of the same rank at a time. Picture cards have no number, so they cannot be part of a sum or a build.
+
+Must I capture when I can? No. You may lay a card on the table even if it could capture, unless you have a build of your own on the table.
+
+Can the other player take my build? Yes. Anyone holding a card of the build's value may capture it. A single build can also be raised, by a player who holds the card for the new value.
+
+Tips:
+- Aces, the ten of diamonds and the two of spades are worth points by themselves.
+- Leaving a total of 10 or less on the table gives the other side a chance to sweep.
+- A build is only safe if the other player does not hold its value.
+
+Questions:
+- Is Kitchen Table Cassino free? Kitchen Table Cassino will be free. There are no ads, no in-app purchases and no subscription.
+- Does Kitchen Table Cassino work offline? Yes. Kitchen Table Cassino plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Kitchen Table Cassino on? Kitchen Table Cassino is not available to download yet.
+- Does Kitchen Table Cassino collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Kitchen Table Cassino has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Kitchen Table Cassino? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- Can the computer see what I am holding? No. Nan, Uncle Ray and Great-aunt Dot each get what a person in that chair would see: their own cards, the table, both piles of captured cards and the number of cards still to be dealt.
+- When is the deck shuffled? Once, before the first card of a hand. A short code for the order is put on the table at that moment, and after the hand you can turn the whole deck face up and see every card where it lay.
+- Does it cost anything or involve money? No. It is free, sells nothing and shows no advertising. Cassino is the name of a traditional card game; nothing is wagered.
+- Can two people play, or can I have two opponents? No. This version is one person against one of three computer players.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### FreeCell Table (FreeCell)
 
 URL: https://runlumi.app/games/freecell-table/
