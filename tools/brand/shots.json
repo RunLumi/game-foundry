@@ -2112,5 +2112,39 @@
    "day+mid+bigtext",
    "Larger text built in"
   ]
+ ],
+ "night-train-durak": [
+  [
+   "busy",
+   "Durak at the compartment table"
+  ],
+  [
+   "hint",
+   "A hint that tells you why"
+  ],
+  [
+   "menu",
+   "Transfer or not: your house rules"
+  ],
+  [
+   "table4",
+   "One to three computer players"
+  ],
+  [
+   "arrival",
+   "No score. Just the next station"
+  ],
+  [
+   "help",
+   "The rules in three pictures"
+  ],
+  [
+   "four",
+   "No ads, no coins, offline"
+  ],
+  [
+   "large",
+   "Larger text built in"
+  ]
  ]
 }

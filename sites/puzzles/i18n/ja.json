@@ -1381,6 +1381,14 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "家の正面で遊ぶ、無料・オフラインのライツアウトパズルです。"
+  },
+  "game.night-train-durak.type": {
+   "en": "Durak",
+   "text": "ドゥラーク"
+  },
+  "game.night-train-durak.blurb": {
+   "en": "A free, offline game of Durak for one person against one to three computer players.",
+   "text": "1人でコンピューター1〜3人と遊ぶ、無料・オフラインのドゥラークです。"
   }
  }
 }
