@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "category": "card-games",
+  "game_type": "Schnapsen",
+  "also_called": [
+    "Sixty-Six",
+    "66",
+    "Schnapsen for two"
+  ],
+  "seo_title": "Schnapsen Offline, No Ads | Chalk Sixty-Six",
+  "meta_description": "Chalk Sixty-Six is a free, offline game of Schnapsen (Sixty-Six) against one computer player. After each hand you can open the pack and see all 20 cards.",
+  "answer": "Chalk Sixty-Six is a free, offline game of Schnapsen for one person against one computer player. Schnapsen is the Austrian form of Sixty-Six, played with 20 cards. The pack is shuffled once before a hand and a fingerprint of it is shown before the first card; after the hand you can open the pack, see every card in the order it lay, and check the fingerprint. No ads, coins, betting or account.",
+  "how_to_play": [
+    "Each player gets five cards from a pack of 20. The next card is turned up and its suit is trump; the other nine lie face down across it as the talon.",
+    "You each play one card to a trick. The higher card of the suit led wins, but any trump beats another suit. Ace counts 11, ten 10, king 4, queen 3, jack 2.",
+    "While the talon lasts you may play any card. After each trick the winner draws a card, then the loser, and the winner leads.",
+    "When you lead, you may show king and queen of one suit and lead one of them: 20 points, or 40 in trumps. You may also swap the jack of trumps for the card turned up, or close the talon so that nobody draws again.",
+    "Once the talon is used up or closed you must follow suit and beat the card if you can; without the suit you must trump.",
+    "The first to 66 points wins the hand and takes 1, 2 or 3 off the 7 on the slate. Whoever reaches 0 wins the Bummerl."
+  ],
+  "rules_notes": [
+    {
+      "heading": "When do marriage points count?",
+      "text": "King and queen count as soon as the player who showed them has won a trick, whether before or after showing. A player who wins no trick at all has no points."
+    },
+    {
+      "heading": "When can the talon be closed?",
+      "text": "When you are on lead and at least two face-down cards still lie on the trump card. If you close and do not reach 66, the other side gets 2 game points, or 3 if it had no trick when you closed."
+    },
+    {
+      "heading": "How many game points is a hand worth?",
+      "text": "3 if the loser took no trick, 2 if the loser has fewer than 33 card points, otherwise 1. After a close, the loser's points and tricks count as they stood when the talon was closed. If the talon is used up and nobody has gone out, the winner of the last trick wins 1."
+    },
+    {
+      "heading": "What does \"Count my points for me\" do?",
+      "text": "With the switch on, the hand ends by itself when you reach 66. With it off you call 66 yourself on your lead. A wrong call loses the hand, and a 66 nobody calls counts for nothing: if the talon is used up, the last trick then wins 1 game point, and a player who closed the talon and did not call has failed the close. The computer player's points are always counted for it."
+    },
+    {
+      "heading": "When may the jack of trumps be swapped?",
+      "text": "On your lead, before you play a card, as long as the talon is open and at least one face-down card is left."
+    }
+  ],
+  "tips": [
+    "Keep king and queen of a suit together until you are on lead and can show them.",
+    "While the talon lasts you need not follow suit, so you can let a cheap trick go and keep your trumps.",
+    "Close the talon only when the cards in your hand can reach 66 without drawing."
+  ],
+  "faq": [
+    {
+      "q": "How are the cards dealt, and does the computer player see mine?",
+      "a": "The pack of 20 is shuffled once before the first card of a hand is dealt, and its order is not changed after that. Before the first card the game shows a fingerprint of the shuffled pack (eight characters). After the hand, \"Open the pack\" shows all 20 cards in that order, where each one went, the shuffle number and the same fingerprint. The computer player does not see your cards: it is given its own hand, the card turned up, the cards that have been played and what you have shown."
+    },
+    {
+      "q": "How can I check the pack myself?",
+      "a": "The order follows from the shuffle number: cards 0 to 19 (hearts, diamonds, spades, clubs; jack, queen, king, ten, ace in each) are shuffled from place 20 down to place 2, each swap with a place drawn from the top 32 bits of SplitMix64, which starts at the shuffle number and adds 0x9E3779B97F4A7C15 before each draw; a draw too large to be even for all places is thrown away. The fingerprint is the first 8 hex characters of SHA-256 over the shuffle number, a colon, and the 20 card numbers with commas between them. Other Schnapsen games also publish a shuffle fingerprint; this one makes no claim beyond showing its own."
+    },
+    {
+      "q": "What does the tally show?",
+      "a": "Counts since you installed the game of what each side was dealt in its first five cards: hands, aces of trumps, kings with queens, and average card points. It shows numbers and draws no conclusion."
+    },
+    {
+      "q": "Can I play against other people, or with German-suited cards?",
+      "a": "No. Chalk Sixty-Six is for one person against one of three computer players: Poldi, Resi or Franz. The cards are French-suited (hearts, diamonds, spades, clubs), and the four-player game is not included."
+    },
+    {
+      "q": "Is there betting, money, ads or purchases?",
+      "a": "No. Nothing is staked and nothing is sold. The score is a count from 7 down to 0 on a slate."
+    },
+    {
+      "q": "Which languages are the menus and help in?",
+      "a": "Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed."
+    }
+  ],
+  "sources": [
+    {
+      "claim": "rules",
+      "file": "games/chalk-sixty-six/scripts/rules.gd"
+    },
+    {
+      "claim": "the pack is shuffled once from one seed and shown after the hand",
+      "file": "games/chalk-sixty-six/scripts/deal.gd"
+    },
+    {
+      "claim": "the computer player is given only its own seat's view",
+      "file": "games/chalk-sixty-six/scripts/seat_view.gd"
+    },
+    {
+      "claim": "offline, no ads, no account, 36 languages as machine drafts",
+      "file": "games/chalk-sixty-six/README.md"
+    },
+    {
+      "claim": "the fingerprint of the pack and how it is computed",
+      "file": "games/chalk-sixty-six/README.md"
+    }
+  ]
+}

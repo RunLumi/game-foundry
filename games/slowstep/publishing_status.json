@@ -1,0 +1,35 @@
+{
+  "product": "Slowstep: Ink Walks",
+  "type": "game",
+  "bundle_id": "com.streamentry.slowstep",
+  "version": "1.1.0",
+  "build": "10",
+  "commit": "092c402b868aee72fb579c893e71d901b1bcef36",
+  "stage": "live",
+  "demand_validated": false,
+  "updated_at": "2027-01-02T12:25:00+07:00",
+  "stores": {
+    "app_store": {
+      "status": "live",
+      "published": true,
+      "store_id": "6842236429",
+      "reason_code": null,
+      "reason": "1.0.2 (9) is live. 1.1.0 (10) is built and signed, not uploaded: updates of live games wait for the owner's yes since the 4.3(a) rejection of Killer Sudoku Table 1.1.0.",
+      "next_action": "After the yes: upload, add both banners, submit.",
+      "owner_action_required": true,
+      "retry_after": null,
+      "checked_at": "2027-01-02T12:25:00+07:00"
+    },
+    "google_play": {
+      "status": "in_review",
+      "published": false,
+      "store_id": "com.streamentry.slowstep",
+      "reason_code": null,
+      "reason": "First release 1.1.0 (10) sent for review on 2027-01-02, full rollout, 178 countries and regions, 86 listings.",
+      "next_action": "Read Google's answer.",
+      "owner_action_required": false,
+      "retry_after": null,
+      "checked_at": "2027-01-02T12:25:00+07:00"
+    }
+  }
+}

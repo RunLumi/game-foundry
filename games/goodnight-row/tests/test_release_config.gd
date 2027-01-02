@@ -45,5 +45,15 @@ func _initialize() -> void:
 	check(FileAccess.file_exists("res://addons/foundry_review/foundry_review.gdextension")
 		and "res://addons/foundry_review/plugin.cfg" in ProjectSettings.get_setting("editor_plugins/enabled", PackedStringArray()),
 		"the store's own review request is in the build")
+	# the launcher shows a layer's middle two thirds, often as a circle: the window must lie inside it
+	var fg := Image.load_from_file(ProjectSettings.globalize_path("res://icon_fg.png"))
+	var used := fg.get_used_rect()
+	check(fg.get_size() == Vector2i(432, 432) and used.has_area() and Rect2i(72, 72, 288, 288).encloses(used),
+		"the window of the Android icon is its own layer, inside what every launcher shows: %s" % used)
+	check(presets.contains('launcher_icons/adaptive_monochrome_432x432="res://icon_mono.png"'),
+		"themed icons show this game, not the robot of the engine")
+	var mono := Image.load_from_file(ProjectSettings.globalize_path("res://icon_mono.png"))
+	check(mono != null and mono.get_size() == Vector2i(432, 432) and mono.get_pixel(0, 0).a == 0.0 and mono.get_pixel(216, 206).a > 0.9,
+		"the themed icon is a shape on nothing")
 	print("checks=%d failures=%d" % [checks, failures])
 	quit(1 if failures else 0)

@@ -16,20 +16,21 @@ const SHADOW := Color(0, 0, 0, 0.35)
 
 const FONT_DISPLAY := "res://fonts/Alegreya-Variable.ttf"
 const FONT_UI := "res://fonts/Figtree-Variable.ttf"
-const WORDS := ["", "one", "two", "three", "four", "five", "six"]
-const OPPONENTS := ["Careful Cora", "Steady Sam", "Bold Ben"]
-const TEMPERAMENTS := ["Banks early", "Balanced risk", "Rolls on for more"]
+const PAPER := Color("#FBF3DC")
+const PAPER_LINE := Color("#C9D3C4")
+const PAPER_INK := Color("#22302A")
+const PENCIL := Color("#59615A")
+const RED := Color("#A3261A")
+const HINT := Color("#F2C14E")
+const NAMES := ["Cora", "Sam", "Ben", "Vera"]
 const REST_FACES := [5, 2, 6, 3, 1, 4]
-const JITTER := [Vector2(-6, 4), Vector2(5, -5), Vector2(-2, -7), Vector2(7, 6), Vector2(-8, -2), Vector2(4, 3)]
-const COACH := [
-	"Roll the six dice.",
-	"Tap scoring dice to set them aside — ones are 100, fives are 50.",
-	"Roll the rest to push your luck, or Bank to keep this turn's points.",
-]
-const HOW_TO := "Roll six dice. Tap the scoring dice to set them aside: a single 1 is 100 and a single 5 is 50. Three of a kind is the face × 100, and three ones are 1,000. Four, five and six of a kind double, triple and quadruple the triple value. A straight or three pairs is 1,500. Roll the dice you have left to push your luck, or bank the turn's points. A roll with no scoring dice is a farkle: this turn's unbanked points are lost. Hot dice: when all six dice score, you roll six again. First to the target wins."
+const JITTER := [Vector2(-5, 3), Vector2(4, -4), Vector2(-2, -5), Vector2(6, 5), Vector2(-6, -2), Vector2(3, 3)]
+const TILT := [-0.10, 0.07, -0.04, 0.09, -0.06, 0.05]
 
 
+## 12450 as this language writes it; the separator comes from the string table.
 static func fmt(n: int) -> String:
+	var mark := TranslationServer.translate("sep|1,000").trim_prefix("sep|").trim_prefix("1").trim_suffix("000")
 	var digits := str(absi(n))
 	var out := ""
 	var count := 0
@@ -37,5 +38,10 @@ static func fmt(n: int) -> String:
 		out = digits[i] + out
 		count += 1
 		if count % 3 == 0 and i > 0:
-			out = "," + out
-	return ("-" if n < 0 else "") + out
+			out = mark + out
+	return (mark_ltr() + "\u2212" if n < 0 else "") + out
+
+
+## Keeps a sign in front of its number in Arabic, Hebrew, Persian and Urdu. Empty elsewhere.
+static func mark_ltr() -> String:
+	return "\u200e" if TranslationServer.get_locale().get_slice("_", 0) in ["ar", "he", "fa", "ur"] else ""

@@ -293,6 +293,49 @@ Questions:
 - Are there ads or purchases? No.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Chalk Sixty-Six (Schnapsen)
+
+URL: https://runlumi.app/games/chalk-sixty-six/
+Available: not available to download yet
+
+Chalk Sixty-Six is a free, offline game of Schnapsen for one person against one computer player. Schnapsen is the Austrian form of Sixty-Six, played with 20 cards. The pack is shuffled once before a hand and a fingerprint of it is shown before the first card; after the hand you can open the pack, see every card in the order it lay, and check the fingerprint. No ads, coins, betting or account.
+
+How to play:
+1. Each player gets five cards from a pack of 20. The next card is turned up and its suit is trump; the other nine lie face down across it as the talon.
+2. You each play one card to a trick. The higher card of the suit led wins, but any trump beats another suit. Ace counts 11, ten 10, king 4, queen 3, jack 2.
+3. While the talon lasts you may play any card. After each trick the winner draws a card, then the loser, and the winner leads.
+4. When you lead, you may show king and queen of one suit and lead one of them: 20 points, or 40 in trumps. You may also swap the jack of trumps for the card turned up, or close the talon so that nobody draws again.
+5. Once the talon is used up or closed you must follow suit and beat the card if you can; without the suit you must trump.
+6. The first to 66 points wins the hand and takes 1, 2 or 3 off the 7 on the slate. Whoever reaches 0 wins the Bummerl.
+
+When do marriage points count? King and queen count as soon as the player who showed them has won a trick, whether before or after showing. A player who wins no trick at all has no points.
+
+When can the talon be closed? When you are on lead and at least two face-down cards still lie on the trump card. If you close and do not reach 66, the other side gets 2 game points, or 3 if it had no trick when you closed.
+
+How many game points is a hand worth? 3 if the loser took no trick, 2 if the loser has fewer than 33 card points, otherwise 1. After a close, the loser's points and tricks count as they stood when the talon was closed. If the talon is used up and nobody has gone out, the winner of the last trick wins 1.
+
+What does "Count my points for me" do? With the switch on, the hand ends by itself when you reach 66. With it off you call 66 yourself on your lead. A wrong call loses the hand, and a 66 nobody calls counts for nothing: if the talon is used up, the last trick then wins 1 game point, and a player who closed the talon and did not call has failed the close. The computer player's points are always counted for it.
+
+When may the jack of trumps be swapped? On your lead, before you play a card, as long as the talon is open and at least one face-down card is left.
+
+Tips:
+- Keep king and queen of a suit together until you are on lead and can show them.
+- While the talon lasts you need not follow suit, so you can let a cheap trick go and keep your trumps.
+- Close the talon only when the cards in your hand can reach 66 without drawing.
+
+Questions:
+- Is Chalk Sixty-Six free? Chalk Sixty-Six will be free. There are no ads, no in-app purchases and no subscription.
+- Does Chalk Sixty-Six work offline? Yes. Chalk Sixty-Six plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Chalk Sixty-Six on? Chalk Sixty-Six is not available to download yet.
+- Does Chalk Sixty-Six collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Chalk Sixty-Six has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Chalk Sixty-Six? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- How are the cards dealt, and does the computer player see mine? The pack of 20 is shuffled once before the first card of a hand is dealt, and its order is not changed after that. Before the first card the game shows a fingerprint of the shuffled pack (eight characters). After the hand, "Open the pack" shows all 20 cards in that order, where each one went, the shuffle number and the same fingerprint. The computer player does not see your cards: it is given its own hand, the card turned up, the cards that have been played and what you have shown.
+- How can I check the pack myself? The order follows from the shuffle number: cards 0 to 19 (hearts, diamonds, spades, clubs; jack, queen, king, ten, ace in each) are shuffled from place 20 down to place 2, each swap with a place drawn from the top 32 bits of SplitMix64, which starts at the shuffle number and adds 0x9E3779B97F4A7C15 before each draw; a draw too large to be even for all places is thrown away. The fingerprint is the first 8 hex characters of SHA-256 over the shuffle number, a colon, and the 20 card numbers with commas between them. Other Schnapsen games also publish a shuffle fingerprint; this one makes no claim beyond showing its own.
+- What does the tally show? Counts since you installed the game of what each side was dealt in its first five cards: hands, aces of trumps, kings with queens, and average card points. It shows numbers and draws no conclusion.
+- Can I play against other people, or with German-suited cards? No. Chalk Sixty-Six is for one person against one of three computer players: Poldi, Resi or Franz. The cards are French-suited (hearts, diamonds, spades, clubs), and the four-player game is not included.
+- Is there betting, money, ads or purchases? No. Nothing is staked and nothing is sold. The score is a count from 7 down to 0 on a slate.
+- Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
+
 ### Night Train Durak (Durak)
 
 URL: https://runlumi.app/games/night-train-durak/
@@ -2737,13 +2780,12 @@ Which Farkle rules does this build use? Farkle Table plays a disclosed practice 
 How does the computer decide when to bank? The computer uses only its own rolls and the public score. It banks when its turn total reaches a threshold that depends on its temperament and on how many dice it has left. Careful Cora banks early, Steady Sam balances the risk, and Bold Ben rolls on for more.
 
 Features:
-- Play the computer or pass the phone to a second player
-- Three computer temperaments, Careful, Steady and Bold, described in plain words. The computer uses its own rolls and the public score, and never gets better dice.
-- A quick match to 3,000 or a classic match to 10,000
-- Every selection shows its points, with a score guide always available
-- Optional exact odds of a no-score roll, off by default
-- Leave in the middle of a turn and come back to the same dice
-- Larger text, High contrast, Reduce motion, and Sound and Vibration switches
+- Large dice, and a score sheet like paper
+- Hints that say why, with the numbers
+- Larger text, High contrast, Reduce motion
+- Leave in the middle of a turn and find the same dice again
+- A backup you can copy to a new phone
+- 75 languages (machine translated)
 
 Tips:
 - Set aside only the dice you need. Keeping a single 5 and rolling five dice gives you more chances than setting everything aside.
@@ -4124,26 +4166,44 @@ Questions:
 URL: https://runlumi.app/games/slowstep/
 Available: App Store (https://apps.apple.com/us/app/id6842236429)
 
-Slowstep is an offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape. You choose a Short, Medium or Long walk, and finished walks are kept in a gallery to look at again. There are no scores, no rankings and no account, and the app uses no sensors.
+Slowstep is an offline game in which slow, even steps uncover an ink painting. You tap one large button as each foot lands, and with every step a part of the landscape blooms out of blank paper. A walk has 20, 40 or 80 steps, there are 24 paintings to find, and finished walks hang in a gallery. There are no ads, no scores and no account, and the app uses no sensors.
 
 How to play:
-1. Choose Short (20 steps), Medium (40) or Long (80) before you begin. The length locks once the walk has started.
-2. Tap Step, or press the space bar, as each foot lands. Each step paints the next piece of a landscape in ink, starting from blank paper.
-3. Each step is judged and paints its piece in ink or in grey. A finished walk shows its count of clean strokes and smudges.
-4. When the walk is finished, a small seal with its number settles into the corner, and the walk is saved to the Gallery. New walk starts the next one.
+1. Choose 20, 40 or 80 steps before the first one.
+2. Tap Step, or press the space bar, as each foot lands. You can walk around the room or sit in a chair.
+3. Watch the brush circle round the button. When it closes, the next step is due.
+4. Even steps leave clear ink. A long pause leaves pale ink. A hurried or uneven step makes the ink run.
+5. After the last step a red seal with the number of the walk is pressed into the corner, and the painting hangs in the Gallery.
 
-What does the Gallery keep? The Gallery keeps the last 60 walks. Open a painting to see it redrawn from its saved steps. Delete painting asks you to confirm first, and a deleted painting cannot be brought back.
+How slow is slow? At the pace called Slow the next step is clear between 1.2 and 2.5 seconds after the last one. Everyday goes from 0.4 to 1.3 seconds, Very slow from 1.2 to 3.6. Each step should also be close to the one before.
 
-Which landscapes can a walk paint? Each walk paints one of six landscapes: hills, a river, a forest edge, a coast, a village or a mountain pass. The walk caption and the Gallery name it, and the Gallery shows which of the six you have painted.
+What does the Gallery keep? The last 60 walks, each with its pale places and blots. Pictures you have found stay counted, even when a walk is taken down.
 
-What happens if I leave the app during a walk? Switching away from the app or pausing it during a walk leaves a grey blot on the painting.
+What happens if I leave the app during a walk? Nothing is marked. Calls, other apps and the menu only pause the walk, and the beat starts again with your next step.
+
+Features:
+- Tap Step as each foot lands: a slow walk around the room, or a few quiet minutes in a chair
+- Even steps leave clear ink, a long pause leaves pale ink, a hurried step makes the ink run
+- A brush circle closes round the button and shows when the next step is due. Switch it off when you have the beat
+- A river boat, a snow village, two deer at dawn, a lighthouse, three cranes, a whale in the bay
+- Each in black ink with one single color
+- Your last 60 walks hang in the Gallery, with every pale place and every blot
+- 20, 40 or 80 steps
+- Three paces: everyday, slow and very slow
+- Calls and other apps only pause the walk
+- Step back lifts the last step off the paper
+- Every clear step plucks the next note of a quiet tune, a low bell ends the walk
+- Sound and vibration have their own switches
+- One large button, very few words
+- Text up to 150%, High contrast, Reduce motion
+- 75 languages
+- Backup of all walks by copy and paste
 
 Tips:
-- The painting keeps its place on screen, so the Step button does not move during a walk.
-- The length locks once a walk begins. Choose it before your first step.
-- Restart this walk clears the painting so far and asks you first. Use New walk to start the next walk after a finished one.
-- Hints appear after repeated walks with many smudges, a question first and a plainer hint after more of them.
-- High contrast in the Menu makes the ink, washes and buttons easier to see.
+- Switch the circle off in the menu once you have the beat, and listen to the notes instead.
+- One slip leaves one blot. After it the beat starts again, so do not try to catch up.
+- Step back lifts the last step off the paper.
+- Outside, put the phone away near traffic and look where you go.
 
 Questions:
 - Is Slowstep free? Yes. Slowstep is free to download and play. There are no ads, no in-app purchases and no subscription.
@@ -4151,9 +4211,9 @@ Questions:
 - Which devices can I play Slowstep on? Slowstep is available for iPhone and iPad (iOS 15.0 or later) from the App Store. It is not on Google Play yet.
 - Does Slowstep collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Slowstep has no ads, no account and no third-party analytics. The statistics are not sold or shared.
 - Where is my progress saved in Slowstep? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
-- Is there a score? No. Slowstep has no score, streak or ranking. Each finished walk shows its count of clean strokes and smudges, and it is kept in the Gallery.
-- Does Slowstep use my phone's sensors? No. Each step is a tap. The app asks for no GPS, pedometer, motion or microphone access, has no accounts and sends only anonymous usage statistics, which you can switch off in the Menu.
-- Can I change the pace or the text size? The Menu sets the pace for new walks to Normal or Slow. It also has text size at 100, 125 or 150 percent, Reduce motion and High contrast.
+- Is there a score? No. There is no score, streak or ranking. A finished walk shows how many steps were clear, pale or blots, and that is all.
+- Does Slowstep count my real steps? No. Each step is a tap. The app asks for no GPS, pedometer, motion or microphone access, has no accounts and sends only anonymous usage statistics, which you can switch off in the menu.
+- Can I make the text larger? Yes, to 125 or 150 percent. There are also High contrast, Reduce motion, and switches for sound and vibration.
 
 ### Note and Dissolve (Sorting puzzle game)
 

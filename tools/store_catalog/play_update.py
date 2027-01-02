@@ -82,8 +82,8 @@ def update(game: Game, out: Path) -> str:
     except Exception:
         try:
             play.call("DELETE", f"{edits}/{edit}")
-        except play.PlayError:
-            pass
+        except play.PlayError as err:
+            print(f"warning: {game.slug}: failed to delete Play edit {edit}: {err}", file=sys.stderr)
         raise
     return f"{version} ({code}) sent to production with {count} listings"
 

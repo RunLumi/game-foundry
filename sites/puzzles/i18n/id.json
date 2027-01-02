@@ -1248,8 +1248,8 @@
    "text": "Game berjalan sambil melukis"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Game berjalan sambil melukis yang offline: Anda mengetuk Step setiap kali kaki menapak, dan tiap langkah menorehkan sapuan kuas pada lukisan tinta pemandangan."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Gim offline di mana langkah yang pelan dan teratur menyingkap sebuah lukisan tinta."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1422,6 +1422,15 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Teka-teki Lights Out gratis dan offline di bagian depan rumah."
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "Permainan Schnapsen gratis dan offline untuk satu orang melawan satu pemain komputer."
   },
   "game.night-train-durak.type": {
    "en": "Durak",

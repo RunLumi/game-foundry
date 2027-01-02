@@ -1236,8 +1236,8 @@
    "text": "Juego de caminar y dibujar"
   },
   "game.slowstep.blurb": {
-   "en": "An offline walking drawing game in which you tap Step as each foot lands, and each step paints a brush mark on an ink landscape.",
-   "text": "Un juego sin conexión de caminar y dibujar en el que tocas Step cuando cada pie toca el suelo, y cada paso pinta un trazo de pincel en un paisaje de tinta."
+   "en": "An offline game in which slow, even steps uncover an ink painting.",
+   "text": "Un juego sin conexión en el que los pasos lentos y parejos descubren una pintura en tinta."
   },
   "game.note-and-dissolve.type": {
    "en": "Sorting puzzle game",
@@ -1411,6 +1411,15 @@
   "game.goodnight-row.blurb": {
    "en": "A free, offline lights out puzzle on the fronts of houses.",
    "text": "Un rompecabezas gratuito y sin conexión de apagar las luces en fachadas de casas."
+  },
+  "game.chalk-sixty-six.type": {
+   "en": "Schnapsen",
+   "text": "Schnapsen",
+   "keep": true
+  },
+  "game.chalk-sixty-six.blurb": {
+   "en": "A free, offline game of Schnapsen for one person against one computer player.",
+   "text": "Un juego de Schnapsen gratuito y sin conexión, para una persona contra un jugador de la computadora."
   },
   "game.night-train-durak.type": {
    "en": "Durak",

@@ -1,5 +1,6 @@
 extends SceneTree
 const R = preload("res://scripts/rules.gd")
+var house: Dictionary = R.preset("table")
 var failures = 0
 func check(ok: bool, description: String) -> void:
     if not ok:
@@ -28,10 +29,10 @@ func _initialize() -> void:
         var busts := 0
         for i in range(total):
             var dice := roll_from_index(i, n)
-            var scores_ok: bool = R.has_score(dice)
+            var scores_ok: bool = R.has_score(dice, house)
             if not scores_ok:
                 busts += 1
-            var best_positive: bool = R.best(dice)["score"] > 0
+            var best_positive: bool = R.best(dice, house)["score"] > 0
             if scores_ok != best_positive:
                 note_failure("has_score disagrees with best for %s" % str(dice))
         check(busts == R.BUST_COUNTS[n], "bust count n=%d: got %d expected %d" % [n, busts, R.BUST_COUNTS[n]])
@@ -44,7 +45,7 @@ func _initialize() -> void:
         sampled += 1
         for m in range(1, 64):
             var sub: Array = R.subset(dice, m)
-            var s: int = R.score(sub)
+            var s: int = R.score(sub, house)
             if s < 0 or s % 50 != 0:
                 note_failure("score not a non-negative multiple of 50: %s -> %d" % [str(sub), s])
             if s > 0:
