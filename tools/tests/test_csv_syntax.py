@@ -24,7 +24,7 @@ class CsvSyntaxTests(unittest.TestCase):
             for line in out.splitlines()
             if line.strip() and line not in EXTERNAL_UTF16_EXPORTS
         ]
-        self.assertGreaterEqual(len(files), 107)
+        self.assertGreaterEqual(len(files), 110)
         issues: list[str] = []
         for rel in files:
             path = ROOT / rel
