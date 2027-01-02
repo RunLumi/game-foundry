@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The Android icon: a queen on one painted square, its neighbours met by the dark borders of the board.
+"""The icon of both stores: a queen on one painted square, its neighbours met by the dark borders of the board.
 
-Usage: python3 make_play_icon.py   (reads ../concepts/icon-c.png)
-Writes play-icon-512.png here and icon_android.png, icon_fg.png, icon_bg.png and icon_mono.png of the game. icon.png and icon-1024.png,
-the icon of the live iPhone app, are left alone: the owner decides about them."""
+Usage: python3 make_icons.py   (reads ../concepts/icon-c.png)
+Writes play-icon-512.png here and icon_android.png, icon_fg.png, icon_bg.png and icon_mono.png of the game, and for the iPhone
+icon-1024.png here and icon.png of the game (the owner chose the queen for both stores on 2027-01-02)."""
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageOps
@@ -52,6 +52,8 @@ def main() -> None:
     art = Image.open(HERE.parent / "concepts" / "icon-c.png").convert("RGB")
     icon = square(art, SHOWN)
     icon.resize((512, 512), Image.LANCZOS).save(HERE / "play-icon-512.png", optimize=True)
+    for path in (HERE / "icon-1024.png", GAME / "icon.png"):
+        icon.resize((1024, 1024), Image.LANCZOS).save(path, optimize=True)
     icon.resize((192, 192), Image.LANCZOS).save(GAME / "icon_android.png", optimize=True)
     layer(art).save(GAME / "icon_bg.png", optimize=True)
     crown().save(GAME / "icon_mono.png", optimize=True)
