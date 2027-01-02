@@ -7,7 +7,7 @@
   "commit": "9767c84854e8f3f63b9f4274296a314cc59a0db7",
   "stage": "submitted",
   "demand_validated": false,
-  "updated_at": "2027-01-02T00:52:00+07:00",
+  "updated_at": "2027-01-02T13:02:00+07:00",
   "stores": {
     "app_store": {
       "status": "in_review",
@@ -18,18 +18,18 @@
       "next_action": "Read Apple's answer. After a 4.3(a) rejection stop and tell the owner.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": "2027-01-02T00:51:00+07:00"
+      "checked_at": "2027-01-02T13:02:00+07:00"
     },
     "google_play": {
-      "status": "not_started",
+      "status": "in_review",
       "published": false,
-      "store_id": null,
-      "reason_code": "quota",
-      "reason": "Not tried, Play Console not read in this run. New-app slots are shared by all products and about 75 older finished ones still wait for a record. The signed bundle 1.0.0 (1) from 9767c8485 is ready.",
-      "next_action": "Create the app after the older waiting games, then listing, content forms, bundle and first release.",
+      "store_id": "4973638634739072516",
+      "reason_code": null,
+      "reason": "First release 1.0.0 (1) sent for review on 2027-01-02 at 13:01 (UTC+7), 57 changes; Play Console reads 'Your changes are now in review'. Not approved. The Android bundle is from c4241a973b50e549a22367277075f4b3d2da14bd (PR 842, CI 8 of 8), SHA-256 aea5535dd68a90f1d621ecce3d114cdfa787a38968a8671774076cee6ff16bc9; the iOS build stays the one from the commit above. 45 listings read back equal to the repository. Not checked: a real phone, TalkBack, players, native review of 35 languages.",
+      "next_action": "Read Google's answer. Managed publishing is off, so an approval puts it live.",
       "owner_action_required": false,
       "retry_after": null,
-      "checked_at": null
+      "checked_at": "2027-01-02T13:02:00+07:00"
     }
   }
 }
