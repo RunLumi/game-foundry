@@ -3469,6 +3469,42 @@ Questions:
 - Can two people play? Yes, on one phone, taking turns. There is no online play.
 - Which languages are the menus and help in? Menus and help come in 36 languages. The translations other than English are machine drafts that native speakers have not reviewed.
 
+### Royal Ur (Royal Game of Ur)
+
+URL: https://runlumi.app/games/royal-ur/
+Available: not available to download yet
+
+Royal Ur is a free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone. You may throw four coins at your own table for either side, or let the app throw: every app throw follows from one number chosen before the first move, which is shown with the list of throws when the game ends. No ads, purchases or account.
+
+How to play:
+1. Each side has seven pieces. They start off the board and travel a path of fourteen squares: four of their own, eight shared squares in the middle, then two more of their own.
+2. Throw four two-sided dice. The result, 0 to 4, is the number of squares one of your pieces moves. A new piece enters on the square equal to the throw.
+3. You may not land on your own piece. Landing on the other side's piece in the shared row sends it back to the start.
+4. Landing on a rosette gives another throw. A piece on the middle rosette cannot be captured.
+5. A piece leaves the board only with the exact throw. The first side to take all its pieces off wins.
+
+Are these the original rules? Nobody knows for certain how the game was played. These are the rules most players use today, a modern reconstruction.
+
+What happens on a throw of zero? The turn passes. It also passes when no piece can move. If any move is possible, one has to be made.
+
+Can the rules be changed? A game can use five pieces a side instead of seven, and the safety of the middle rosette can be switched off.
+
+Tips:
+- A piece on the middle rosette cannot be hit and blocks the other side from that square.
+- Before you move, look at the chance of being hit: a piece two squares in front of an enemy is in more danger than one square in front.
+- Keeping a waiting piece back is sometimes safer than crowding the shared row.
+
+Questions:
+- Is Royal Ur free? Royal Ur will be free. There are no ads, no in-app purchases and no subscription.
+- Does Royal Ur work offline? Yes. Royal Ur plays fully offline, with no account or sign-in. You can play with Wi-Fi and mobile data turned off.
+- Which devices can I play Royal Ur on? Royal Ur is not available to download yet.
+- Does Royal Ur collect any data? Only anonymous usage statistics, such as when the game is opened and how long a session lasts, sent to our own server with a random install ID that is not linked to you. You can turn this off in Settings, which also deletes that ID from your device. We use these statistics to count monthly active players by game, not to identify you or show ads. Royal Ur has no ads, no account and no third-party analytics. The statistics are not sold or shared.
+- Where is my progress saved in Royal Ur? Progress is saved on your device only. Deleting the app removes it; there is no cloud backup.
+- How can I know the computer's dice are not chosen to suit it? Throw them yourself: choose "Own coins" for the computer and tap the total of your four coins. If the app throws instead, all throws of a game follow from one number picked before the first move; a short code of it is shown while you play and the number itself when the game ends. That shows the number did not change during the game. It does not show how the number was picked.
+- How can an app throw be checked? Throw number i of a game is the count of set bits among the four lowest bits of the first byte of SHA-256 of the text ur:NUMBER:i, counting i from 0. The code is the first eight hex characters of SHA-256 of ur-seed:NUMBER.
+- Can two people play? Yes, on one phone, taking turns. There is no online play.
+- Is there money, ads or anything to buy? No. Nothing is staked and nothing is sold.
+
 ## Shape and picture puzzles
 
 Puzzles you solve with your eyes as much as with logic: fitting shapes, sliding tiles, connecting pipes and spotting the one thing that is different.
