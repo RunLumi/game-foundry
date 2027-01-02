@@ -6,18 +6,18 @@
   "status": "draft — not release approved",
   "source_locale": "en-US",
   "apple": {
-    "name": "Odd Bloom",
-    "subtitle": "Find the different bloom",
-    "description": "Find the one original flower whose structure differs from the others. Boards grow from 6 to 25 flowers across 200 deterministic rounds. Tap to choose, revisit earlier rounds, replay a pattern, and save progress on this device. There is no timer, score penalty, or forced streak. Sends anonymous usage statistics, which you can turn off in Settings.",
-    "keywords": "flower,pattern,visual,logic,spot difference,puzzle",
+    "name": "Odd Bloom: Odd One Out",
+    "subtitle": "Find the different flower",
+    "description": "Spot the odd one out: find the one original flower whose structure differs from the others. Boards grow from 6 to 25 flowers across 200 deterministic rounds. Tap to choose, revisit earlier rounds, replay a pattern, and save progress on this device. There is no timer, score penalty, or forced streak. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "keywords": "pattern,visual,logic,spot,difference,puzzle,shapes,observation,flowers",
     "support_url": "https://runlumi.app/games/odd-bloom/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "release_notes": "When you find the flower, the game now says what was different and shows it beside one of the others. Three short tips guide your first board. A herbarium presses one flower for each chapter you finish. Screen readers now describe each flower's petals, rings, leaves and centre."
   },
   "google_play": {
-    "title": "Odd Bloom",
-    "short_description": "Find the flower with the different structure.",
-    "full_description": "Find the one original flower whose structure differs from the others. Boards grow from 6 to 25 flowers across 200 deterministic rounds. Tap to choose, revisit earlier rounds, replay a pattern, and save progress on this device. There is no timer, score penalty, or forced streak. Sends anonymous usage statistics, which you can turn off in Settings.",
+    "title": "Odd Bloom: Odd One Out",
+    "short_description": "Odd one out: find the flower with the different structure.",
+    "full_description": "Spot the odd one out: find the one original flower whose structure differs from the others. Boards grow from 6 to 25 flowers across 200 deterministic rounds. Tap to choose, revisit earlier rounds, replay a pattern, and save progress on this device. There is no timer, score penalty, or forced streak. Sends anonymous usage statistics, which you can turn off in Settings.",
     "support_url": "https://runlumi.app/games/odd-bloom/",
     "privacy_policy_url": "https://runlumi.app/games/privacy/",
     "support_email": "hi@mosselora.com"
