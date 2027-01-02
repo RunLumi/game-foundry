@@ -2,6 +2,8 @@
 
 Store name **Chalk Sixty-Six: Schnapsen**; on the phone **Chalk Sixty-Six**; `com.streamentry.chalksixtysix`; 1.0.0 (1). Queue rank 90, idea IR-170. Godot 4.7.2, GDScript, portrait phone first, tablet supported. The agreement between the agents that built it is [docs/CONTRACT.md](docs/CONTRACT.md); the rules as built and their sources are [docs/RULES-NOTES.md](docs/RULES-NOTES.md).
 
+Store pictures are five of the eight states listed under Screenshot story (the tally, rule card and larger-text pictures were dropped on 2027-01-02, when the build was signed on the Mac and sent to Apple).
+
 **Demand not validated. Age fit not validated. Nothing here was run on a phone or a tablet:** everything was measured and looked at on a Windows desktop (headless tests and windowed captures).
 
 ## Brief (read 2027-01-02, Apple's public search and review feeds, Austrian storefront)
