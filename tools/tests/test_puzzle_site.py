@@ -32,7 +32,10 @@ BASE = "https://runlumi.app/games"
 MOUNT = "/games/"
 BROWSER_GAMES = "https://runlumi.app/webgames"
 # The only pages on our own host outside /games/ that this site may link to.
-SIBLING_PAGES = frozenset({BROWSER_GAMES})
+# The browser version of a phone game may be linked only from that game's own page (tested below).
+BROWSER_VERSIONS = {slug: f"{BROWSER_GAMES}/{entry['path']}" for slug, entry in json.loads(
+    (DATA / "browser_versions.json").read_text(encoding="utf-8"))["games"].items()}
+SIBLING_PAGES = frozenset({BROWSER_GAMES, *BROWSER_VERSIONS.values()})
 
 
 class Page(HTMLParser):
@@ -261,6 +264,21 @@ class PuzzleSiteTest(unittest.TestCase):
         for name in ("llms.txt", "llms-full.txt"):
             with self.subTest(file=name):
                 self.assertIn(BROWSER_GAMES, (PUBLIC / name).read_text(encoding="utf-8"))
+
+    def test_only_the_same_game_links_to_its_browser_version(self) -> None:
+        self.assertLessEqual(set(BROWSER_VERSIONS), set(self.slugs))
+        self.assertEqual(len(BROWSER_VERSIONS), len(set(BROWSER_VERSIONS.values())), "one browser game, one phone game")
+        wanted = {f"{BASE}/{slug}/": [link] for slug, link in BROWSER_VERSIONS.items()}
+        for link in BROWSER_VERSIONS.values():
+            self.assertRegex(link, r"^https://runlumi\.app/webgames/[a-z0-9]+(?:-[a-z0-9]+)*$")
+        for url, page in self.pages.items():
+            links = [a["href"] for t, a in page.tags if t == "a" and a.get("href", "").startswith(BROWSER_GAMES + "/")]
+            with self.subTest(url=url):
+                self.assertEqual(wanted.get(url, []), links)
+        for slug, link in BROWSER_VERSIONS.items():
+            for name in ("llms.txt", "llms-full.txt"):
+                with self.subTest(slug=slug, file=name):
+                    self.assertEqual(1, len(re.findall(re.escape(link) + r"(?![\w-])", (PUBLIC / name).read_text(encoding="utf-8"))))
 
     def test_images_have_dimensions_and_alt(self) -> None:
         for url, page in self.pages.items():
