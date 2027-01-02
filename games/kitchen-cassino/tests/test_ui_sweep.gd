@@ -50,6 +50,8 @@ func run() -> void:
 					buttons = buttons.filter(func(b: Node) -> bool: return app.overlay.is_ancestor_of(b))
 				elif app.screen_name == "home" and app.screen.asking >= 0:
 					buttons = buttons.filter(func(b: Node) -> bool: return app.screen.note.is_ancestor_of(b))
+				# The screen the tap is made on counts: a tap may leave it at once.
+				visited[app.screen_name if app.overlay == null else String(app.overlay.name)] = true
 				if buttons.is_empty() or rng.randf() < 0.04:
 					app.go_back() if app.screen_name != "home" or app.overlay != null else app.pick_up()
 				else:
