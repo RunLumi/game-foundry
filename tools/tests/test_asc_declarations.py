@@ -83,13 +83,13 @@ class ReleaseTypeTests(unittest.TestCase):
                 ):
                     if f"{key}={expected}" not in txt:
                         bad.append(f"{ep.parent.name}: missing {key}={expected}")
-        self.assertGreaterEqual(checked, 113)
+        self.assertGreaterEqual(checked, 115)
         self.assertEqual(bad, [])
 
     def test_ios_export_presets_declare_non_exempt_encryption(self):
         missing = []
         presets = sorted((ROOT / "games").glob("*/export_presets.cfg"))
-        self.assertGreaterEqual(len(presets), 113)
+        self.assertGreaterEqual(len(presets), 115)
         for ep in presets:
             txt = ep.read_text(encoding="utf-8", errors="replace")
             if 'platform="iOS"' not in txt:
@@ -101,7 +101,7 @@ class ReleaseTypeTests(unittest.TestCase):
     def test_mobile_export_presets_core_invariants(self):
         import re
         presets = sorted((ROOT / "games").glob("*/export_presets.cfg"))
-        self.assertGreaterEqual(len(presets), 113)
+        self.assertGreaterEqual(len(presets), 115)
         issues = []
         for ep in presets:
             slug = ep.parent.name
