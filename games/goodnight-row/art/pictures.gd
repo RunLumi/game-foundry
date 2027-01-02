@@ -55,6 +55,8 @@ class Picture extends Control:
 			if house == 1.0:
 				_moon(Vector2(880, 108), 78.0)  # a round mask would cut it, so the layer does without
 			draw_set_transform(Vector2.ZERO)
+			if not things:
+				_glow(Vector2(SIDE * 0.5, SIDE * 0.5 + 92.0 * k), 470.0 * k)  # the light falls on the wall, not on the splash screen
 		if not things:
 			return
 		_window(Vector2(SIDE * 0.5, SIDE * 0.5 + 92.0 * k), 470.0 * k)
@@ -77,6 +79,16 @@ class Picture extends Control:
 			y += 58.0
 			row += 1
 
+	func _glow(c: Vector2, wide: float) -> void:
+		var cell := wide / 0.7
+		var f := Rect2(c.x - wide * 0.5, c.y - wide * 0.56, wide, wide * 1.12)
+		var g: Color = Palette.DUSK["glow"]
+		# many thin layers, each a little smaller: the light falls off smoothly, with no band to see
+		g.a = 0.008
+		for i in 64:
+			var out := cell * 0.24 * (1.0 - i / 64.0)
+			_rr(f.grow(out), g, cell * 0.07 + out)
+
 	func _moon(c: Vector2, r: float) -> void:
 		var pal := Palette.DUSK
 		draw_circle(c, r, pal["moon"], true, -1.0, true)
@@ -94,12 +106,8 @@ class Picture extends Control:
 		var pal := Palette.DUSK
 		var cell := wide / 0.7
 		var f := Rect2(c.x - wide * 0.5, c.y - wide * 0.56, wide, wide * 1.12)
-		var g: Color = pal["glow"]
-		# many thin layers, each a little smaller: the light falls off smoothly, with no band to see
-		g.a = 0.008
-		for i in 64:
-			var out := cell * 0.24 * (1.0 - i / 64.0)
-			_rr(f.grow(out), g, cell * 0.07 + out)
+		if ground:
+			_glow(c, wide)
 		_rr(f, pal["frame"], cell * 0.07)
 		var pane := f.grow(-cell * 0.05)
 		_rr(pane, pal["lit"], cell * 0.035)
@@ -154,7 +162,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	# name, ground, things, size of the window, size of the gable
-	for job in [["icon.png", true, true, 1.0, 1.0], ["icon_bg.png", true, false, 1.0, GABLE], ["icon_fg.png", false, true, 0.62, 1.0], ["icon_mono.png", false, false, 0.7, 1.0]]:
+	for job in [["icon.png", true, true, 1.0, 1.0], ["icon_bg.png", true, false, 0.62, GABLE], ["icon_fg.png", false, true, 0.62, 1.0], ["icon_mono.png", false, false, 0.7, 1.0]]:
 		if job[0] == "icon.png" and "layers" in OS.get_cmdline_user_args():
 			continue
 		var vp := SubViewport.new()
