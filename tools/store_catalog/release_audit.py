@@ -19,6 +19,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import math
 import csv
 import io
 import json
@@ -57,6 +58,24 @@ def _latest_row(group: list[dict]) -> dict:
         is_live = 1 if ("READY_FOR_SALE" in st or "PRODUCTION:COMPLETED" in st or "LIVE" in nxt) else 0
         return (r.get("checked", ""), is_live)
     return max(group, key=sort_key)
+
+
+def download_prices(games: dict) -> dict:
+    """Only live listings with explicit numeric zero count as free downloads."""
+    result = {}
+    for platform in ("apple", "play"):
+        groups = {"free": [], "paid": [], "unknown": []}
+        for slug, game in sorted(games.items()):
+            listing = game.get(platform) or {}
+            if listing.get("live") is not True:
+                continue
+            price = listing.get("price")
+            status = "unknown"
+            if type(price) in (int, float) and math.isfinite(price) and price >= 0:
+                status = "free" if price == 0 else "paid"
+            groups[status].append(slug)
+        result[platform] = groups
+    return result
 
 
 def audit(root: Path = ROOT) -> dict:
@@ -180,6 +199,7 @@ def audit(root: Path = ROOT) -> dict:
 
     return {
         "store_live_checked": live_doc.get("checked", "unknown"),
+        "download_prices": download_prices(live_games),
         "csv_rows": len(rows),
         "ios_live_count": ios_live_count,
         "play_live_count": play_live_count,
@@ -318,6 +338,11 @@ def main(argv: list[str] | None = None) -> int:
         return strict_rc
     print(f"Release Control-Plane Audit (store_live checked: {report['store_live_checked']})")
     print(f"  CSV rows: {report['csv_rows']} | Live iOS: {report['ios_live_count']} (0-rating: {report['ios_zero_rating_count']}) | Live Play: {report['play_live_count']}")
+    for platform, groups in report["download_prices"].items():
+        print(f"  {platform} downloads: {len(groups['free'])} free, "
+              f"{len(groups['paid'])} paid, {len(groups['unknown'])} unknown")
+        for slug in groups["paid"]:
+            print(f"  [PAID] {slug} ({platform}) — check free access and prior purchases")
     print(f"  Duplicate (store_id, platform) entries in release-status.csv: {len(report['duplicate_entries'])}")
     print(f"  Exact duplicate rows (identical in every column, safe to delete): {len(report['exact_duplicate_rows'])}")
     for item in report["exact_duplicate_rows"]:
