@@ -1455,6 +1455,14 @@
   "game.royal-ur.blurb": {
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "Une version gratuite et hors ligne du jeu de course sur un plateau de vingt cases, seul contre l’ordinateur ou à deux sur un même téléphone."
+  },
+  "game.spare-buttons.type": {
+   "en": "Five-in-a-line button puzzle",
+   "text": "Casse-tête de boutons : cinq alignés"
+  },
+  "game.spare-buttons.blurb": {
+   "en": "An offline puzzle of five in a line, often called color lines.",
+   "text": "Un casse-tête hors ligne où l’on aligne cinq pièces, souvent appelé color lines."
   }
  }
 }

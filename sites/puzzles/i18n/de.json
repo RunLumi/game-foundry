@@ -1461,6 +1461,14 @@
   "game.royal-ur.blurb": {
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "Eine kostenlose Offline-Fassung des Wettlaufspiels auf einem Brett mit zwanzig Feldern, allein gegen den Computer oder zu zweit an einem Telefon."
+  },
+  "game.spare-buttons.type": {
+   "en": "Five-in-a-line button puzzle",
+   "text": "Knopf-Puzzle: fünf in einer Reihe"
+  },
+  "game.spare-buttons.blurb": {
+   "en": "An offline puzzle of five in a line, often called color lines.",
+   "text": "Ein Offline-Puzzle mit fünf in einer Reihe, oft Color Lines genannt."
   }
  }
 }

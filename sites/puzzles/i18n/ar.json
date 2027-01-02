@@ -1417,6 +1417,14 @@
   "game.royal-ur.blurb": {
    "en": "A free, offline version of the race game played on a board of twenty squares, for one person against the computer or two people on one phone.",
    "text": "نسخة مجانية تعمل دون إنترنت من لعبة السباق على لوح من عشرين مربعًا، للاعب واحد ضد الحاسوب أو لشخصين على هاتف واحد."
+  },
+  "game.spare-buttons.type": {
+   "en": "Five-in-a-line button puzzle",
+   "text": "لغز أزرار: خمسة في صف"
+  },
+  "game.spare-buttons.blurb": {
+   "en": "An offline puzzle of five in a line, often called color lines.",
+   "text": "لغز يعمل دون اتصال: خمسة في صف واحد، ويُعرف غالبًا باسم الخطوط الملوّنة."
   }
  }
 }
