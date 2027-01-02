@@ -318,6 +318,15 @@
     <image:image><image:loc>https://runlumi.app/games/hanafuda-garden/shot-4.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://runlumi.app/games/kitchen-cassino/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/icon.png</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://runlumi.app/games/kitchen-cassino/shot-4.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://runlumi.app/games/freecell-table/</loc>
     <lastmod>2027-01-02</lastmod>
     <image:image><image:loc>https://runlumi.app/games/freecell-table/icon.png</image:loc></image:image>

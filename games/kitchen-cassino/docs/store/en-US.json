@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "game_slug": "kitchen-cassino",
+ "source_commit": "",
+ "source_note": "Checked against the build after the independent review of 2027-01-02; rewritten so that it does not follow the listing of another of our card games.",
+ "status": "draft — owner review pending",
+ "source_locale": "en-US",
+ "apple": {
+  "name": "Cassino Offline: Kitchen Table",
+  "subtitle": "Card game of sums, no ads",
+  "promotional_text": "Take what adds up, peg a build for later, and read the score off a receipt. Nan, Uncle Ray or Great-aunt Dot is across the table.",
+  "description": "Somebody at a kitchen table taught you this one: put down a card, fish off the cloth whatever adds up to it, and argue afterwards about who got the ten of diamonds.\n\nThis is that game, Cassino, between you and a relative your phone plays.\n\nA TURN LOOKS LIKE THIS\nYou hold an 8. On the cloth lie a 5, a 3 and a king. Press the button that reads \"Take: 8 = 5 + 3\" and the two cards are yours. The other side's turns are written up the same way, so you can check each one. Or clip cards together with a clothes peg and come back for them next turn, as long as your hand really holds the number. Both chairs follow the same rule.\n\nWHEN THE HAND IS OVER\nThe score comes out on a receipt, one line for each thing that counts: most cards, most spades, the ten of diamonds, the two of spades, every ace and every sweep, and each line can show you its cards. Then turn the whole deck face up to see the order it came out in. A short code for that order was on the table before the first card.\n\nWHO SITS ACROSS\nNan grabs what she sees. Uncle Ray thinks about what he is leaving you. Great-aunt Dot plays the rest of the deal through in her head. None of them is shown your hand.\n\nTHE SMALL THINGS\nTap one of your cards and the moves open to it light up. The rules are on a recipe card you turn over. Corners and faces are drawn large, with four-colour suits and bigger lettering if you want them. It works without a connection and keeps your place. Thirty-six languages.\n\nIt costs nothing, sells nothing, carries no advertising and asks for no sign-up. It does send anonymous usage counts to our own server, which you can stop in Settings.\n\nCassino here is the old card game, spelled with two s: no wagers and no prizes.\n\nNot in it: play against other people, a second opponent, reminders.",
+  "keywords": "fishing,sweep,build,capture,sum,solo,no wifi,classic,family,table,21,cards,scoring,pack",
+  "release_notes": "First release.",
+  "support_url": "https://runlumi.app/games/kitchen-cassino/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "subcategory": "GAMES_CARD",
+  "review_items": {
+   "purpose": "An offline version, drawn and written by us, of Cassino, a traditional public-domain card game in which cards are captured from the table by matching and adding. It is spelled with two s and has no connection with casinos: nothing is wagered, there is no currency or prize, and nothing is sold. One person plays one computer opponent.",
+   "setup": "Nothing to set up and no sign-in. Open the app, tap the deck on the table, then tap a card in your hand: the button at the bottom says what it will do.",
+   "material": "All pictures, including the cards and court figures, are drawn by our own code. Sounds are CC0; the Bitter and Commissioner fonts are SIL OFL."
+  }
+ },
+ "google_play": {
+  "title": "Cassino Offline: Kitchen Table",
+  "short_description": "Cassino, the old card game of sums and builds, against a relative. Offline.",
+  "full_description": "Somebody at a kitchen table taught you this one: put down a card, fish off the cloth whatever adds up to it, and argue afterwards about who got the ten of diamonds.\n\nThis is that game, Cassino, between you and a relative your phone plays.\n\nA TURN LOOKS LIKE THIS\nYou hold an 8. On the cloth lie a 5, a 3 and a king. Press the button that reads \"Take: 8 = 5 + 3\" and the two cards are yours. The other side's turns are written up the same way, so you can check each one. Or clip cards together with a clothes peg and come back for them next turn, as long as your hand really holds the number. Both chairs follow the same rule.\n\nWHEN THE HAND IS OVER\nThe score comes out on a receipt, one line for each thing that counts: most cards, most spades, the ten of diamonds, the two of spades, every ace and every sweep, and each line can show you its cards. Then turn the whole deck face up to see the order it came out in. A short code for that order was on the table before the first card.\n\nWHO SITS ACROSS\nNan grabs what she sees. Uncle Ray thinks about what he is leaving you. Great-aunt Dot plays the rest of the deal through in her head. None of them is shown your hand.\n\nTHE SMALL THINGS\nTap one of your cards and the moves open to it light up. The rules are on a recipe card you turn over. Corners and faces are drawn large, with four-colour suits and bigger lettering if you want them. It works without a connection and keeps your place. Thirty-six languages.\n\nIt costs nothing, sells nothing, carries no advertising and asks for no sign-up. It does send anonymous usage counts to our own server, which you can stop in Settings.\n\nCassino here is the old card game, spelled with two s: no wagers and no prizes.\n\nNot in it: play against other people, a second opponent, reminders.",
+  "support_url": "https://runlumi.app/games/kitchen-cassino/",
+  "privacy_policy_url": "https://runlumi.app/games/privacy/",
+  "support_email": "hi@mosselora.com"
+ },
+ "release_decisions": {
+  "bundle_id": "com.streamentry.kitchencassino",
+  "package_id": "com.streamentry.kitchencassino",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "price": "free",
+  "territories": "all available",
+  "age_rating": "4+ / Everyone (card game without betting, currency or prizes; no simulated gambling: nothing is staked or won)",
+  "privacy_and_data_safety": "Data Not Linked to You: Usage Data (Product Interaction), Identifiers (Device ID), Location (Coarse Location). Not used for tracking. Google Play Data safety: App activity (App interactions), Device or other IDs and Approximate location, collected, not shared, encrypted in transit; players can switch it off in Settings. No ads, no account, no third-party SDKs.",
+  "category": "Games › Card (primary), Games › Family (secondary)",
+  "automatic_release": "AFTER_APPROVAL",
+  "audience_fit_40_plus": "unknown"
+ },
+ "keyword_status": "targets 'cassino card game' (US); rival listings and public reviews on the US App Store read 2027-01-02; no search volume (unknown); demand not validated",
+ "english_review": "not yet reviewed by the account owner"
+}
